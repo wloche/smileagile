@@ -1,6 +1,6 @@
 <?php
 
-class TeamEntity
+class TeamEntity extends Entity
 {
     protected $team_id;
     protected $user_id;
@@ -51,8 +51,4 @@ class TeamEntity
         ];
     }
 
-    public function toJson()
-    {
-        return json_encode($this->toArray());
-    }
 }

@@ -1,13 +1,22 @@
 <?php
 
+/**
+ * Class Votes
+ *
+ * @uses Stats
+ */
 class Votes
 {
     /** @var array array */
     private $_votes;
 
+    /**
+     * Votes constructor.
+     * @param int $nbSprints
+     */
     public function __construct($nbSprints)
     {
-        for ($sp = 1; $sp <= $nbSprints; ++$sp) {
+        for ($sp = 1; $sp <= (int) $nbSprints; ++$sp) {
             $this->_votes[$sp] = [];
         }
     }
@@ -58,6 +67,12 @@ class Votes
         return $avg;
     }
 
+    /**
+     *
+     * @uses Stats::regression()
+     *
+     * @return array
+     */
     public function getTrend()
     {
         $length = 4;
@@ -77,6 +92,12 @@ class Votes
         return $trends;
     }
 
+    /**
+     *
+     * @uses Stats::standardDeviation()
+     *
+     * @return array
+     */
     public function getDeviations()
     {
         $stdDev = [];
