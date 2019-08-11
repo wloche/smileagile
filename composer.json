@@ -2,13 +2,7 @@
     "require": {
         "slim/slim": "4.0.0-beta",
         "slim/psr7": "^0.3.0",
-        "nyholm/psr7": "^1.1",
-        "nyholm/psr7-server": "^0.3.0",
-        "guzzlehttp/psr7": "^1.6",
-        "http-interop/http-factory-guzzle": "^1.0",
-        "zendframework/zend-diactoros": "^2.1",
-        "monolog/monolog": "^1.24",
-        "slim/php-view": "^2.2"
+        "monolog/monolog": "^1.24"
     },
     "autoload": {
         "psr-4": {
