@@ -1,0 +1,66 @@
+<?php
+
+class VoteEntity
+{
+    protected $vote_id;
+    protected $survey_id;
+    protected $teammate_id;
+    protected $happiness;
+    protected $comment;
+
+    /**
+     * Accept an array of data matching properties of this class
+     * and create the class
+     *
+     * @param array $data The data to use to create
+     */
+    public function __construct(array $data) {
+        // no id if we're creating
+        if(isset($data['vote_id'])) {
+            $this->vote_id = $data['vote_id'];
+        }
+
+        $this->survey_id = $data['survey_id'];
+        $this->teammate_id = $data['teammate_id'];
+        $this->happiness = $data['happiness'];
+        $this->comment = $data['comment'];
+    }
+
+    public function getVoteId() {
+        return $this->vote_id;
+    }
+
+    public function getSurveyId() {
+        return $this->survey_id;
+    }
+
+    public function getTeammateId() {
+        return $this->teammate_id;
+    }
+
+    public function getHappiness()
+    {
+        return $this->happiness;
+    }
+
+    public function getComment()
+    {
+        return $this->comment;
+    }
+
+    public function toArray()
+    {
+        return [
+            'vote_id'       => $this->getVoteId(),
+            'survey_id'     => $this->getSurveyId(),
+            'teammate_id'   => $this->getTeammateid(),
+            'happiness'     => $this->getHappiness(),
+            'comment'       => $this->getComment(),
+        ];
+    }
+    
+    public function toJson()
+    {
+        return json_encode($this->toArray());
+    }
+}

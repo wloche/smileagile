@@ -1,0 +1,181 @@
+<?php
+
+/**
+ * Class Settings
+ *
+ * Simplified version of Zend_Config I used to use :)
+ *
+ * @see https://github.com/zendframework/zend-config/blob/master/src/Config.php
+ */
+class Settings implements ArrayAccess
+{
+
+    private static $_settings = [
+        'votes' => [
+            'color' => 0x0012FF00,
+            'multiplier' => 2,
+            'inside_color' => 0x0000FF6F,
+            'outside_color' => 0x0000806F,
+            'text_color' => 0x00FF0000,
+            'text_size' => 4,
+        ],
+        'chart' => [
+            'bg_color' => 0xFFFFFF7F,
+            'width' => 900,
+            'height' => 450,
+        ],
+        'axis' => [
+            'color' => 0xc0c0c000,
+            'thickness' => 3,
+            'extra_pixels' => 3,
+        ],
+        'grid' => [
+            'color' => 0xd0d0d000,
+            'margin' => 30,
+            'extra_pixels' => 3,
+        ],
+        'sprints' => [
+            'num' => 10,
+        ],
+        'average' => [
+            //'color' => 0xff000000,
+            'color_up' => 0x00ff0000,
+            'color_down' => 0xff000000,
+            'thickness' => 3,
+            'pin_thickness' => 5
+        ],
+        'trend' => [
+            'color' => 0x00ff0000,
+            'bg_color' => 0xc0c0c030,
+            //'color_up' => 0x00ff0000,
+            //'color_down' => 0xff000000,
+            'thickness' => 3,
+            'pin_thickness' => 5
+        ],
+    ];
+
+    private $_data;
+
+    private static $_instance;
+
+    public function __construct($settings)
+    {
+        foreach ($settings as $key => $setting) {
+            if (is_array($setting)) {
+                $this->_data[$key] = new static($setting);
+            } else {
+                $this->_data[$key] = $setting;
+            }
+        }
+    }
+
+    public static function getInstance()
+    {
+        if (null === self::$_instance) {
+            self::$_instance = new self(self::$_settings);
+        }
+
+        return self::$_instance;
+    }
+
+    /**
+     * Retrieve a value and return $default if there is no element set.
+     *
+     * @param  string $name
+     * @param  mixed  $default
+     * @return mixed
+     */
+    public function get($name, $default = null)
+    {
+        if (array_key_exists($name, $this->_data)) {
+            return $this->_data[$name];
+        }
+        return $default;
+    }
+
+    /**
+     * Magic function so that $obj->value will work.
+     *
+     * @param  string $name
+     * @return mixed
+     */
+    public function __get($name)
+    {
+        return $this->get($name);
+    }
+    /**
+     * Set a value in the config.
+     *
+     * Only allow setting of a property if $allowModifications  was set to true
+     * on construction. Otherwise, throw an exception.
+     *
+     * @param  string $name
+     * @param  mixed  $value
+     * @return void
+     * @throws Exception\RuntimeException
+     */
+    public function __set($name, $value)
+    {
+        throw new Exception\RuntimeException('Config is read only');
+    }
+
+    /**
+     * isset() overloading
+     *
+     * @param  string $name
+     * @return bool
+     */
+    public function __isset($name)
+    {
+        return isset($this->_data[$name]);
+    }
+
+    /**
+     * offsetExists(): defined by ArrayAccess interface.
+     *
+     * @see    ArrayAccess::offsetExists()
+     * @param  mixed $offset
+     * @return bool
+     */
+    public function offsetExists($offset)
+    {
+        return $this->__isset($offset);
+    }
+    /**
+     * offsetGet(): defined by ArrayAccess interface.
+     *
+     * @see    ArrayAccess::offsetGet()
+     * @param  mixed $offset
+     * @return mixed
+     */
+    public function offsetGet($offset)
+    {
+        return $this->__get($offset);
+    }
+    /**
+     * offsetSet(): defined by ArrayAccess interface.
+     *
+     * @see    ArrayAccess::offsetSet()
+     * @param  mixed $offset
+     * @param  mixed $value
+     * @return void
+     */
+    public function offsetSet($offset, $value)
+    {
+        $this->__set($offset, $value);
+    }
+    /**
+     * offsetUnset(): defined by ArrayAccess interface.
+     *
+     * @see    ArrayAccess::offsetUnset()
+     * @param  mixed $offset
+     * @return void
+     */
+    public function offsetUnset($offset)
+    {
+        $this->__unset($offset);
+    }
+
+
+
+}

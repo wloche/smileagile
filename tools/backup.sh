@@ -1,0 +1,1 @@
+cd ..; tar cvzf zips/team_happyness-0.1.0.tgz logs src public tools sql

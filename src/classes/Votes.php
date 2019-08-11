@@ -1,0 +1,98 @@
+<?php
+
+class Votes
+{
+    /** @var array array */
+    private $_votes;
+
+    public function __construct($nbSprints)
+    {
+        for ($sp = 1; $sp <= $nbSprints; ++$sp) {
+            $this->_votes[$sp] = [];
+        }
+    }
+
+    /**
+     * @return array Key is sprint rank => [ happiness => nbThisHappiness ]
+     */
+    public function getAggregatedPerSprint()
+    {
+        $aggVotes = [];
+        foreach ($this->_votes as $sprint => $votes) {
+
+            foreach ($votes as $vote) {
+                if (!array_key_exists($sprint, $aggVotes)) {
+                    $aggVotes[$sprint] = [];
+                }
+
+                if (array_key_exists($vote, $aggVotes[$sprint])) {
+                    $aggVotes[$sprint][$vote]++;
+                } else {
+                    $aggVotes[$sprint][$vote] = 1;
+                }
+            }
+        }
+
+        return $aggVotes;
+    }
+
+    public function add($sprint, $vote, $num = 1)
+    {
+        if (!array_key_exists($sprint, $this->_votes)) {
+            throw new OutOfBoundsException('Sprint is out of bound');
+        }
+
+        for ($i = 0; $i < $num; ++$i) {
+            $this->_votes[$sprint][] = $vote;
+        }
+    }
+
+    public function getAverages()
+    {
+        $avg = [];
+        foreach ($this->_votes as $s => $votes) {
+            $avg[$s] = count($votes)
+                ? array_sum($votes) / count($votes)
+                : null;
+        }
+        return $avg;
+    }
+
+    public function getTrend()
+    {
+        $length = 4;
+
+        $trends = [];
+
+        $avgs = $this->getAverages();
+        foreach ($avgs as $s => $avg) {
+            try {
+                $i = max($s-$length+1, 0);
+                $trends[$s] = Stats::regression(array_slice($avgs, $i, $length));
+            } catch (OutOfBoundsException $e) {
+                $trends[$s] = null;
+            }
+        }
+
+        return $trends;
+    }
+
+    public function getDeviations()
+    {
+        $stdDev = [];
+        foreach ($this->_votes as $s => $votes) {
+            try {
+                $stdDev[$s] = Stats::standardDeviation($votes);
+            } catch (OutOfBoundsException $e) {
+                $stdDev[$s] = null;
+            }
+        }
+
+        return $stdDev;
+    }
+
+    public function __toString()
+    {
+        return json_encode($this->_votes);
+    }
+}
