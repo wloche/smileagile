@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * Class Grid
+ *
+ * @uses Votes
+ * @uses Settings
+ */
 class Grid
 {
     /** @var Votes */

@@ -1,6 +1,6 @@
 <?php
 
-class VoteEntity
+class VoteEntity extends Entity
 {
     protected $vote_id;
     protected $survey_id;
@@ -59,8 +59,4 @@ class VoteEntity
         ];
     }
     
-    public function toJson()
-    {
-        return json_encode($this->toArray());
-    }
 }

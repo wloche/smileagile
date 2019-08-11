@@ -1,6 +1,6 @@
 <?php
 
-class SurveyEntity
+class SurveyEntity extends Entity
 {
     protected $survey_id;
     protected $uuid;
@@ -81,9 +81,5 @@ class SurveyEntity
             'valid_to'      => $this->getValidTo()
         ];
     }
-    
-    public function toJson()
-    {
-        return json_encode($this->toArray());
-    }
+
 }
