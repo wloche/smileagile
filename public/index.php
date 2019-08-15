@@ -32,20 +32,33 @@ $container['db'] = function ($c) {
 
     //$db = $c['settings']['db'];
 
-    $db['host']   = $_SERVER['RDS_HOSTNAME'];
-    $db['user']   = $_SERVER['RDS_DB_NAME'];
-    $db['pass']   = $_SERVER['RDS_PASSWORD'];
-    $db['dbname'] = $_SERVER['RDS_DB_NAME'];
+    $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
+        ? $_SERVER['RDS_HOSTNAME']
+        : '127.0.0.1';
+    $db['user']   = array_key_exists('RDS_USER_NAME', $_SERVER)
+        ? $_SERVER['RDS_USER_NAME']
+        : 'th_user';
+    $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
+        ? $_SERVER['RDS_PASSWORD']
+        : 'MySDB4TH';
+    $db['dbname'] = array_key_exists('RDS_DB_NAME', $_SERVER)
+        ? $_SERVER['RDS_DB_NAME']
+        : 'team_happiness';
 
     $pdo = new PDO('mysql:host=' . $db['host'] . ';dbname=' . $db['dbname'],
         $db['user'], $db['pass']);
+
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     return $pdo;
 };
 
 
-$displayErrorDetails = true;
+//ENV::isDev()
+
+$displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
+                     ? $_SERVER['DISPLAY_ERROR_DETAILS']
+                     : false;
 
 // Add error handling middleware
 $callableResolver = $app->getCallableResolver();
