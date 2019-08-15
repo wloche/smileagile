@@ -19,7 +19,7 @@ CREATE TABLE `team_happiness`.`user` (
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`user_id`),
-                                           UNIQUE INDEX `api_key_UNIQUE` (`uuid` ASC),
+                                           UNIQUE INDEX `api_key_UNIQUE` (`api_key` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC));
 
 CREATE TABLE `team_happiness`.`team` (
