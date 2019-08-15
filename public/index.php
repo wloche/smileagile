@@ -3,13 +3,13 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 use Slim\Middleware\ErrorMiddleware;
-
+//$connector = PhpConsole\Connector::getInstance();
 require __DIR__ . '/../vendor/autoload.php';
 
-$config['db']['host']   = $_SERVER['RDS_HOSTNAME'];
-$config['db']['user']   = $_SERVER['RDS_DB_NAME'];
-$config['db']['pass']   = $_SERVER['RDS_PASSWORD'];
-$config['db']['dbname'] = $_SERVER['RDS_DB_NAME'];
+//$config['db']['host']   = $_SERVER['RDS_HOSTNAME'];
+//$config['db']['user']   = $_SERVER['RDS_DB_NAME'];
+//$config['db']['pass']   = $_SERVER['RDS_PASSWORD'];
+//$config['db']['dbname'] = $_SERVER['RDS_DB_NAME'];
 
 // Instantiate app
 $app = AppFactory::create();
@@ -18,8 +18,13 @@ $container = $app->getContainer();
 
 $container['logger'] = function($c) {
     $logger = new \Monolog\Logger('my_logger');
+
     $file_handler = new \Monolog\Handler\StreamHandler(__DIR__ . '/../logs/app.log');
     $logger->pushHandler($file_handler);
+
+//    $php_console_handler = new \Monolog\Handler\PHPConsoleHandler();
+//    $logger->pushHandler($php_console_handler);
+
     return $logger;
 };
 
@@ -27,10 +32,10 @@ $container['db'] = function ($c) {
 
     //$db = $c['settings']['db'];
 
-    $db['host']   = '127.0.0.1';
-    $db['user']   = 'th_user';
-    $db['pass']   = 'MySDB4TH';
-    $db['dbname'] = 'team_happiness';
+    $db['host']   = $_SERVER['RDS_HOSTNAME'];
+    $db['user']   = $_SERVER['RDS_DB_NAME'];
+    $db['pass']   = $_SERVER['RDS_PASSWORD'];
+    $db['dbname'] = $_SERVER['RDS_DB_NAME'];
 
     $pdo = new PDO('mysql:host=' . $db['host'] . ';dbname=' . $db['dbname'],
         $db['user'], $db['pass']);
@@ -185,6 +190,27 @@ $app->get('/teams/{team_id}', function (Request $request, Response $response, ar
 });
 
 
+// https://rigor.com/blog/monitoring-application-health-over-http
+$app->get('/health', function (Request $request, Response $response, array $args) {
+
+    $health = [
+        'app' => [
+            'message' => 'Application is running',
+            'success' => true
+        ],
+        'database' => [
+            'message' => 'Database is connected',
+            'success' => true
+        ]
+    ];
+    $response->getBody()->write(json_encode($health));
+    return $response->withHeader('Content-Type', 'application/json');
+});
+
+$app->get('/admin/database', function (Request $request, Response $response, array $args) {
+    $response->getBody()->write(json_encode($request->getQueryParams()));
+    return $response->withHeader('Content-Type', 'application/json');
+});
 
 // Run application
 $app->run();
