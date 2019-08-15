@@ -6,10 +6,10 @@ use Slim\Middleware\ErrorMiddleware;
 
 require __DIR__ . '/../vendor/autoload.php';
 
-$config['db']['host']   = 'localhost';
-$config['db']['user']   = 'th_user';
-$config['db']['pass']   = 'MySDB4TH';
-$config['db']['dbname'] = 'team_happiness';
+$config['db']['host']   = $_SERVER['RDS_HOSTNAME'];
+$config['db']['user']   = $_SERVER['RDS_DB_NAME'];
+$config['db']['pass']   = $_SERVER['RDS_PASSWORD'];
+$config['db']['dbname'] = $_SERVER['RDS_DB_NAME'];
 
 // Instantiate app
 $app = AppFactory::create();
