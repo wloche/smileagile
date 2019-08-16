@@ -28,6 +28,10 @@ $container['logger'] = function($c) {
     return $logger;
 };
 
+/**
+ * @param $c
+ * @return PDO
+ */
 $container['db'] = function ($c) {
 
     //$db = $c['settings']['db'];
@@ -35,8 +39,12 @@ $container['db'] = function ($c) {
     $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
         ? $_SERVER['RDS_HOSTNAME']
         : '127.0.0.1';
-    $db['user']   = array_key_exists('RDS_USER_NAME', $_SERVER)
-        ? $_SERVER['RDS_USER_NAME']
+    $db['port'] = array_key_exists('RDS_PORT', $_SERVER)
+        ? (int) $_SERVER['RDS_PORT']
+        : 3306;
+
+    $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
+        ? $_SERVER['RDS_USERNAME']
         : 'th_user';
     $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
         ? $_SERVER['RDS_PASSWORD']
@@ -45,14 +53,13 @@ $container['db'] = function ($c) {
         ? $_SERVER['RDS_DB_NAME']
         : 'team_happiness';
 
-    $pdo = new PDO('mysql:host=' . $db['host'] . ';dbname=' . $db['dbname'],
+    $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
         $db['user'], $db['pass']);
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     return $pdo;
 };
-
 
 //ENV::isDev()
 
@@ -70,7 +77,7 @@ $app->add($errorMiddleware);
 $app->get('/', function (Request $request, Response $response, array $args) {
     global $container;
     $container['logger']($container)->addInfo('Hello Root');;
-    $response->getBody()->write('Hello Root');
+    $response->getBody()->write('Team happiness is happening :)');
     return $response;
 });
 $app->get('/hello/{name}', function (Request $request, Response $response, array $args) {
@@ -205,6 +212,33 @@ $app->get('/teams/{team_id}', function (Request $request, Response $response, ar
 
 // https://rigor.com/blog/monitoring-application-health-over-http
 $app->get('/health', function (Request $request, Response $response, array $args) {
+    global $container;
+
+    /* @var $container['db'] PDO */
+    //$container['db']($container)->commit();
+
+
+    try {
+        $mapper = new HealthMapper($container['db']($container));
+
+        if ($mapper->check()) {
+            $dbHealth = [
+                'status' => true,
+                'message' => 'Database is connected'
+            ];
+        } else {
+            $dbHealth = [
+                'status' => false,
+                'message' => $mapper->getError()->getCode() . ': ' . $mapper->getError()->getMessage()
+            ];
+        }
+
+    } catch (PDOException $e) {
+        $dbHealth = [
+            'status' => false,
+            'message' => $e->getCode() . ': ' . $e->getMessage()
+        ];
+    }
 
     $health = [
         'app' => [
@@ -212,8 +246,8 @@ $app->get('/health', function (Request $request, Response $response, array $args
             'success' => true
         ],
         'database' => [
-            'message' => 'Database is connected',
-            'success' => true
+            'message' => $dbHealth['message'],
+            'success' => $dbHealth['status']
         ]
     ];
     $response->getBody()->write(json_encode($health));
