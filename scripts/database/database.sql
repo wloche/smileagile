@@ -1,5 +1,5 @@
 CREATE DATABASE IF NOT EXISTS team_happiness;
-GRANT ALL ON team_happiness.* TO 'thUser'@'localhost';
+GRANT ALL ON team_happiness.* TO 'thUser'@'*';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
