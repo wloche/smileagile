@@ -16,14 +16,18 @@ class VoteEntity extends Entity
      */
     public function __construct(array $data) {
         // no id if we're creating
-        if(isset($data['vote_id'])) {
+        if (isset($data['vote_id'])) {
             $this->vote_id = $data['vote_id'];
         }
 
-        $this->survey_id = $data['survey_id'];
-        $this->teammate_id = $data['teammate_id'];
-        $this->happiness = $data['happiness'];
-        $this->comment = $data['comment'];
+        if (!array_key_exists('happiness', $data)) {
+            throw new OutOfBoundsException('Happiness is mandatory');
+        }
+
+        $this->survey_id   = @$data['survey_id'];
+        $this->teammate_id = @$data['teammate_id'];
+        $this->happiness   = $data['happiness'];
+        $this->comment     = @$data['comment'];
     }
 
     public function getVoteId() {

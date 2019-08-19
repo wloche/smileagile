@@ -16,7 +16,8 @@ class SurveyMapper extends Mapper
             throw new \http\Exception\BadConversionException('"last" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to, svy.valid_from, svy.is_anonymous, svy.is_closed
+        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+                svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.team_id = :team_id and svy.is_closed = :is_closed
             order by svy.valid_from desc, survey_id desc
@@ -33,7 +34,7 @@ class SurveyMapper extends Mapper
         $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => true]);
 
         $results = [];
-        if($result) {
+        if ($result) {
             while ($row = $stmt->fetch()) {
                 $results[] = new SurveyEntity($row);
             }
@@ -52,35 +53,41 @@ class SurveyMapper extends Mapper
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to, svy.valid_from, svy.is_anonymous, svy.is_closed
+        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+                svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.survey_id = :survey_id";
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['survey_id' => $survey_id]);
 
-        if($result) {
+        if ($result) {
             return new SurveyEntity($stmt->fetch());
         }
-
     }
 
-    /*
-    public function save(TicketEntity $ticket) {
-        $sql = "insert into tickets
-            (title, description, component_id) values
-            (:title, :description, 
-            (select id from components where component = :component))";
-
+    /**
+     * Get one survey by its UUID
+     *
+     * @param string $uuid
+     * @return SurveyEntity
+     * @throws RuntimeException
+     */
+    public function getByUuid($uuid) {
+        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+                svy.valid_from, svy.is_anonymous, svy.is_closed
+            from survey svy
+            where svy.uuid = :uuid";
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute([
-            "title" => $ticket->getTitle(),
-            "description" => $ticket->getDescription(),
-            "component" => $ticket->getComponent(),
-        ]);
+        $result = $stmt->execute(['uuid' => $uuid]);
 
-        if(!$result) {
-            throw new Exception("could not save record");
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return new SurveyEntity($res);
+            }
         }
+
+        throw new RuntimeException("Survey uuid='$uuid' does not exist");
     }
-    */
+
 }
