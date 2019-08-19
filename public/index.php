@@ -170,6 +170,40 @@ $app->get('/teams/{team_id}/surveys', function (Request $request, Response $resp
     return $response->withHeader('Content-Type', 'application/json');
 });
 
+$app->get('/surveys/{survey_uuid}/votes', function (Request $request, Response $response, array $args) {
+    global $container;
+    $survey_uuid = $args['survey_uuid'];
+    // a2872d4a-ba18-11e9-b9f9-447377fb839d : closed
+    // 6a312a0c-c226-11e9-b9f9-447377fb839d: !closed
+    $container['logger']($container)->addInfo("POST vote for survey #$survey_uuid");
+
+    try {
+        $mapper = new SurveyMapper($container['db']($container));
+        $survey = $mapper->getByUuid($survey_uuid);
+    } catch (Exception $e) {
+        throw new \Slim\Exception\HttpNotFoundException($request, "Survey does not exist");
+    }
+
+    if ($survey->getIsClosed()) {
+        // @todo valid_from / valid_to not taken yet
+        // 405 Method Not Allowed
+        throw new RuntimeException("Survey is closed", 405);
+    }
+
+    try {
+        $vote = new VoteEntity(['survey_id'     => $survey->getSurveyId()] + $request->getQueryParams());
+
+        $mapper = new VoteMapper($container['db']($container));
+        $mapper->save($vote);
+    } catch (Exception $e) {
+        throw new \Slim\Exception\HttpBadRequestException($request, 'Vote cannot be inserted');
+    }
+
+    $response->getBody()->write($vote->toJson());
+
+    return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+});
+
 $app->get('/teams', function (Request $request, Response $response) {
     global $container;
     $container['logger']($container)->addInfo('GET teams');;

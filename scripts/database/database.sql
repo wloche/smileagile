@@ -103,6 +103,7 @@ INSERT INTO `team_happiness`.`survey` (`name`, `team_id`, `uuid`, `is_anonymous`
 INSERT INTO `team_happiness`.`survey` (`name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES ('Sprint 2019 WK26 Kraftwerk', 2, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES ('Sprint 2019 WK28 Kraftwerk', 2, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES ('Sprint 2019 WK30 Kraftwerk', 2, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES ('Sprint 2019 WK32 Kraftwerk', 2, uuid(), true, false);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (2, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (2, 5);

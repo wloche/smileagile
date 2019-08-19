@@ -19,8 +19,8 @@ class SurveyEntity extends Entity
      */
     public function __construct(array $data) {
         // no id if we're creating
-        if(isset($data['survey_id'])) {
-            $this->survey_id = $data['survey_id'];
+        if (isset($data['survey_id'])) {
+            $this->survey_id = (int) $data['survey_id'];
         }
 
         $this->uuid = $data['uuid'];

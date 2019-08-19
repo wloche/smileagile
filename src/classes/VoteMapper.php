@@ -59,23 +59,21 @@ class VoteMapper extends Mapper
         throw new \Slim\Exception\HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
     }
 
-    /*
-    public function save(TicketEntity $ticket) {
-        $sql = "insert into tickets
-            (title, description, component_id) values
-            (:title, :description,
-            (select id from components where component = :component))";
+    public function save(VoteEntity $vote) {
+        $sql = "insert into vote
+            (survey_id, teammate_id, happiness, comment) values
+            (:survey_id, :teammate_id, :happiness, :comment)";
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute([
-            "title" => $ticket->getTitle(),
-            "description" => $ticket->getDescription(),
-            "component" => $ticket->getComponent(),
+            'survey_id'     => $vote->getSurveyId(),
+            'teammate_id'   => $vote->getTeammateId(),
+            'happiness'     => $vote->getHappiness(),
+            'comment'       => $vote->getComment()
         ]);
 
-        if(!$result) {
+        if (!$result) {
             throw new Exception("could not save record");
         }
     }
-    */
 }
