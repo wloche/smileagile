@@ -3,11 +3,11 @@ GRANT ALL ON team_happiness.* TO 'thUser'@'*';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
-DROP TABLE `team_happiness`.`vote`;
-DROP TABLE `team_happiness`.`teammate`;
-DROP TABLE `team_happiness`.`survey`;
-DROP TABLE `team_happiness`.`team`;
-DROP TABLE `team_happiness`.`user`;
+DROP TABLE IF EXISTS `team_happiness`.`vote`;
+DROP TABLE IF EXISTS `team_happiness`.`teammate`;
+DROP TABLE IF EXISTS `team_happiness`.`survey`;
+DROP TABLE IF EXISTS `team_happiness`.`team`;
+DROP TABLE IF EXISTS `team_happiness`.`user`;
 
 /* CREATE THEM ALL */
 CREATE TABLE `team_happiness`.`user` (

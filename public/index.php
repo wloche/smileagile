@@ -49,9 +49,10 @@ $container['db'] = function ($c) {
     $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
         ? $_SERVER['RDS_PASSWORD']
         : 'MySDB4TH';
-    $db['dbname'] = array_key_exists('RDS_DB_NAME', $_SERVER)
-        ? $_SERVER['RDS_DB_NAME']
-        : 'team_happiness';
+//    $db['dbname'] = array_key_exists('RDS_DB_NAME', $_SERVER)
+//        ? $_SERVER['RDS_DB_NAME']
+//        : 'team_happiness';
+    $db['dbname'] = 'team_happiness';
 
     $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
         $db['user'], $db['pass']);
@@ -61,11 +62,9 @@ $container['db'] = function ($c) {
     return $pdo;
 };
 
-//ENV::isDev()
-
 $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
                      ? $_SERVER['DISPLAY_ERROR_DETAILS']
-                     : false;
+                     : false; // Env::isDev()
 
 // Add error handling middleware
 $callableResolver = $app->getCallableResolver();
@@ -242,7 +241,7 @@ $app->get('/health', function (Request $request, Response $response, array $args
 
     $health = [
         'app' => [
-            'message' => 'Application is running',
+            'message' => 'Application is running, version 0.3.50',
             'success' => true
         ],
         'database' => [
