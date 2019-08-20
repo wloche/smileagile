@@ -100,6 +100,7 @@ INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (111, 'Sprint WK26 99 Luftballons', 1, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (112, 'Sprint WK28 99 Luftballons', 1, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (113, 'Sprint WK30 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (114, 'Sprint WK32 99 Luftballons', 1, uuid(), true, true);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (100, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (100, 4);
@@ -178,6 +179,11 @@ INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (113, 4);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (113, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (113, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (113, 3);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (114, 4);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (114, 4);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (114, 4);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (114, 3);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (114, 2);
 
 /* KW Surveys + Votes */
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (200, 'Sprint 2019 WK01 Kraftwerk', 2, uuid(), true, true);
@@ -194,6 +200,7 @@ INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (211, 'Sprint 2019 WK26 Kraftwerk', 2, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (212, 'Sprint 2019 WK28 Kraftwerk', 2, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (213, 'Sprint 2019 WK30 Kraftwerk', 2, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (214, 'Sprint 2019 WK32 Kraftwerk', 2, uuid(), true, true);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (200, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (200, 5);
@@ -275,7 +282,10 @@ INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (213, 4);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (213, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (213, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (213, 3);
-
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (214, 4);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (214, 3);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (214, 3);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (214, 3);
 
 /* F/Bender Surveys + Votes */
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (301, 'Sprint 2019 WK03 F/Bender', 3, uuid(), true, true);
