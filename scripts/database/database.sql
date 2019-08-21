@@ -39,13 +39,14 @@ CREATE TABLE `team_happiness`.`survey` (
                                            `name` VARCHAR(45) NOT NULL,
                                            `is_anonymous` BOOLEAN NOT NULL,
                                            `is_closed` BOOLEAN NOT NULL DEFAULT false,
-                                           `team_id` INT,
+                                           `team_id` INT NOT NULL,
                                            `valid_from` DATE,
                                            `valid_to` DATE,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`survey_id`),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
+                                           UNIQUE INDEX `name_UNIQUE` (`team_id`, `name`),
                                            FOREIGN KEY (team_id) REFERENCES `team`(`team_id`));
 
 CREATE TABLE `team_happiness`.`teammate` (
