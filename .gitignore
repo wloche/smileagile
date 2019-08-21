@@ -1,2 +1,4 @@
 # Ignore Vendors folder
 vendor/
+# Ignore Zips folder
+zips/
