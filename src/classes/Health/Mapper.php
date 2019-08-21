@@ -1,6 +1,7 @@
 <?php
+namespace Health;
 
-class HealthMapper extends Mapper
+class Mapper extends \Core\Mapper
 {
     /** @var Exception */
     private $_error;
@@ -15,7 +16,7 @@ class HealthMapper extends Mapper
         try {
             $this->db->beginTransaction();
             $this->db->commit();
-        } catch (PDOException $e) {
+        } catch (\PDOException $e) {
             $this->_error = $e;
             return false;
         }

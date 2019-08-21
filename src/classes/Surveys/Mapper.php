@@ -62,8 +62,12 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['survey_id' => $survey_id]);
 
         if ($result) {
-            return new Entity($stmt->fetch());
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return new Entity($res);
+            }
         }
+        throw new \RuntimeException("Survey survey_id='$survey_id' does not exist");
     }
 
     /**

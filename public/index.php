@@ -1,6 +1,4 @@
 <?php
-use Psr\Http\Message\ResponseInterface as Response;
-use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 use Slim\Middleware\ErrorMiddleware;
 //$connector = PhpConsole\Connector::getInstance();
@@ -19,7 +17,7 @@ $container = $app->getContainer();
 $container['logger'] = function($c) {
     $logger = new \Monolog\Logger('my_logger');
 
-    $file_handler = new \Monolog\Handler\StreamHandler(__DIR__ . '/../logs/app.log');
+    $file_handler = new \Monolog\Handler\StreamHandler(__DIR__ . '/../logs/app2.log');
     $logger->pushHandler($file_handler);
 
 //    $php_console_handler = new \Monolog\Handler\PHPConsoleHandler();
@@ -72,252 +70,33 @@ $responseFactory = $app->getResponseFactory();
 $errorMiddleware = new ErrorMiddleware($callableResolver, $responseFactory, $displayErrorDetails, false, false);
 $app->add($errorMiddleware);
 
-// Add route callbacks
-$app->get('/', function (Request $request, Response $response, array $args) {
-    global $container;
-    $container['logger']($container)->addInfo('Hello Root');;
-    $response->getBody()->write('Team happiness is happening :)');
-    return $response;
-});
-$app->get('/hello/{name}', function (Request $request, Response $response, array $args) {
-    $name = $args['name'];
-    $response->getBody()->write("Hello '$name'");
-    return $response;
-});
+//### Add route callbacks
+//- Root/Core
+$app->get('/', "\Health\Controller::home");
+$app->get('/health', "\Health\Controller::health");
 
+//- Chart
+$app->get('/teams/{team_id}/chart', "\Charts\Controller::draw");
 
-$app->get('/teams/{team_id}/chart', function (Request $request, Response $response, array $args) {
-    global $container;
-    $team_id = (int) $args['team_id'];
+//- Surveys
+$app->get('/teams/{team_id}/surveys', "\Surveys\Controller::getAll");
+$app->post('/teams/{team_id}/surveys', "\Surveys\Controller::create");
+$app->patch('/surveys/{survey_uuid}', "\Surveys\Controller::update");
 
-    $container['logger']($container)->addInfo("GET chart for team #$team_id");
-    //$this->logger->addInfo('GET surveys');
+//- Votes
+$app->post('/surveys/{survey_uuid}/votes', "Votes\Controller::post");
 
-    $surveyMapper = new \Surveys\Mapper($container['db']($container));
-    $surveys = $surveyMapper->getByTeamId($team_id);
+//- Teams
+$app->get('/teams', "\Teams\Controller::getAll");
+$app->get('/teams/{team_id}', "\Teams\Controller::getOne");
 
-    $voteMapper = new \Votes\Mapper($container['db']($container));
-    $votes = new Votes(Settings::getInstance()->sprints->num);
-
-
-    $surveysTemp = [];
-
-    /* @var $survey \Surveys\Entity */
-    foreach ($surveys as $rank => $survey) {
-
-        $surveysTemp[] = $survey->toArray();
-
-        /* @var $vote \Votes\Entity */
-        foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
-            //$votesPerSprint[$survey->getSurveyId()][] = $vote->getHappiness();
-            $votes->add($rank+1, $vote->getHappiness());
-        }
-
-        //$res[] = $survey->toArray();
-        //$votes[] = $voteMapper->getBySurveyId($survey->getSurveyId());
-    }
-    //$response->withHeader('Content-Type', 'application/json; charset=utf-8');
-    //$response->getBody()->write(json_encode($votesPerSprint));
-
-    header('surveys: ' . json_encode($surveysTemp));
-
-    $grid = new Grid(Settings::getInstance(), $votes);
-
-    // 'Sprint 2019 WK03 Kraftwerk'
-    // /(20[1-2][0-9]) (WK ?[0-9]?)\w+/ig
-    // ''
-//    $grid->setAxisLabels();
-
-    $grid->drawVotes();
-    $grid->drawDeviation();
-    $grid->drawAverage();
-
-    //header('Content-Type: image/png');
-    //unset($grid);
-
-    //return $response->withHeader('Content-Type', 'image/png');
-
-    //$response->withHeader('Content-Type', 'image/png');
-    $response->getBody()->write($grid->getImage());
-
-//    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
-    return $response->withHeader('Content-Type', 'image/png');
-});
-
-//$app->get('/surveys', function (Request $request, Response $response) {
-$app->get('/teams/{team_id}/surveys', function (Request $request, Response $response, array $args) {
-    global $container;
-    $team_id = (int) $args['team_id'];
-
-    $container['logger']($container)->addInfo("GET surveys for team #$team_id");
-    //$this->logger->addInfo('GET surveys');
-
-    try {
-        $mapper = new \Teams\Mapper($container['db']($container));
-        $team = $mapper->getById($team_id);
-    } catch (RuntimeException $e) {
-        $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
-        throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
-    }
-
-    $mapper = new \Surveys\Mapper($container['db']($container));
-    $surveys = $mapper->getByTeamId($team_id);
-
-
-//    $response->header('Content-Type', 'application/json; charset=utf-8');
-
-    $res = [];
-    /* @var $survey \Survey\Entity */
-    foreach ($surveys as $survey) {
-        $res[] = $survey->toArray();
-    }
-    $response->withHeader('Content-Type', 'application/json; charset=utf-8');
-    $response->getBody()->write(json_encode($res));
-
-//    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
-    return $response->withHeader('Content-Type', 'application/json');
-});
-
-$app->post('/teams/{team_id}/surveys', function (Request $request, Response $response, array $args) {
-
-    $team_id = (int) $args['team_id'];
-
-    global $container;
-    $container['logger']($container)->addInfo("POST team #$team_id a new survey");
-
-    try {
-        $mapper = new \Teams\Mapper($container['db']($container));
-        $team = $mapper->getById($team_id);
-    } catch (RuntimeException $e) {
-        $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
-        throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
-    }
-
-    try {
-        $survey = new \Surveys\Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
-
-        $mapper = new \Surveys\Mapper($container['db']($container));
-        $newSurvey = $mapper->save($survey);
-    } catch (Exception $e) {
-        $container['logger']($container)->addError($e->getMessage());
-        throw new \Slim\Exception\HttpBadRequestException($request, 'Survey cannot be inserted');
-    }
-
-    $response->getBody()->write($newSurvey->toJson());
-
-    return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
-});
-
-// https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
-//[{ "op": "replace", "path": "/is_closed", "value": 1 }]
-//[
-//    { "op": "test", "path": "/a/b/c", "value": "foo" },
-//    { "op": "remove", "path": "/a/b/c" },
-//    { "op": "add", "path": "/a/b/c", "value": [ "foo", "bar" ] },
-//    { "op": "replace", "path": "/a/b/c", "value": 42 },
-//    { "op": "move", "from": "/a/b/c", "path": "/a/b/d" },
-//    { "op": "copy", "from": "/a/b/d", "path": "/a/b/e" }
-//]
-$app->patch('/surveys/{survey_uuid}', function (Request $request, Response $response, array $args) {
-    global $container;
-    $survey_uuid = $args['survey_uuid'];
-
-    $body = $request->getParsedBody();
-
-    throw new \Slim\Exception\HttpNotImplementedException();
-    //$response->getBody()->write($newVote->toJson());
-
-    return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
-});
-
-$app->post('/surveys/{survey_uuid}/votes', 'Votes\Controller::post');
-
-$app->get('/teams', function (Request $request, Response $response) {
-    global $container;
-    $container['logger']($container)->addInfo('GET teams');;
-    //$this->logger->addInfo('GET surveys');
-
-    $mapper = new \Teams\Mapper($container['db']($container));
-    $teams = $mapper->get();
-
-//    $response->header('Content-Type', 'application/json; charset=utf-8');
-
-    $res = [];
-    /* @var $team \Teams\Entity */
-    foreach ($teams as $team) {
-        $res[] = $team->toArray();
-    }
-    $response->getBody()->write(json_encode($res));
-//    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
-    return $response->withHeader('Content-Type', 'application/json');
-});
-
-$app->get('/teams/{team_id}', function (Request $request, Response $response, array $args) {
-
-    $team_id = (int) $args['team_id'];
-
-    global $container;
-    $container['logger']($container)->addInfo("GET team #$team_id");;
-    //$this->logger->addInfo('GET surveys');
-
-    $mapper = new \Teams\Mapper($container['db']($container));
-    $team = $mapper->getById($team_id);
-
-    $response->withAddedHeader('Content-Type', 'application/json; charset=utf-8');
-    $response->getBody()->write($team->toJson());
-
-//    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
-    return $response->withHeader('Content-Type', 'application/json');
-});
 
 // https://rigor.com/blog/monitoring-application-health-over-http
-$app->get('/health', function (Request $request, Response $response, array $args) {
-    global $container;
 
-    /* @var $container['db'] PDO */
-    //$container['db']($container)->commit();
-
-
-    try {
-        $mapper = new HealthMapper($container['db']($container));
-
-        if ($mapper->check()) {
-            $dbHealth = [
-                'status' => true,
-                'message' => 'Database is connected'
-            ];
-        } else {
-            $dbHealth = [
-                'status' => false,
-                'message' => $mapper->getError()->getCode() . ': ' . $mapper->getError()->getMessage()
-            ];
-        }
-
-    } catch (PDOException $e) {
-        $dbHealth = [
-            'status' => false,
-            'message' => $e->getCode() . ': ' . $e->getMessage()
-        ];
-    }
-
-    $health = [
-        'app' => [
-            'message' => 'Application is running, version 0.3.50',
-            'success' => true
-        ],
-        'database' => [
-            'message' => $dbHealth['message'],
-            'success' => $dbHealth['status']
-        ]
-    ];
-    $response->getBody()->write(json_encode($health));
-    return $response->withHeader('Content-Type', 'application/json');
-});
-
-$app->get('/admin/database', function (Request $request, Response $response, array $args) {
-    $response->getBody()->write(json_encode($request->getQueryParams()));
-    return $response->withHeader('Content-Type', 'application/json');
-});
+//$app->get('/admin/database', function (Request $request, Response $response, array $args) {
+//    $response->getBody()->write(json_encode($request->getQueryParams()));
+//    return $response->withHeader('Content-Type', 'application/json');
+//});
 
 // Run application
 $app->run();

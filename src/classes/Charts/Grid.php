@@ -1,4 +1,5 @@
 <?php
+namespace Charts;
 
 /**
  * Class Grid
@@ -8,10 +9,10 @@
  */
 class Grid
 {
-    /** @var Votes */
+    /** @var \Votes */
     private $_votes;
 
-    /** @var Settings */
+    /** @var \Settings */
     private $_settings;
     /** @var resource */
     private $_image;
@@ -20,7 +21,7 @@ class Grid
 
     const VOTE_MAX = 5;
 
-    public function __construct(Settings $settings, Votes $votes)
+    public function __construct(\Settings $settings, \Votes $votes)
     {
         $this->_settings = $settings;
         $this->_votes    = $votes;
@@ -35,7 +36,7 @@ class Grid
     /**
      * Initialization
      *
-     * @uses Votes
+     * @uses \Votes
      */
     private function _init()
     {
