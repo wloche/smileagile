@@ -40,9 +40,9 @@ class SurveyEntity extends Entity
 
     public function setId($id)
     {
-        $this->setSurveyId((int) $id);
+        $this->setSurveyId($id);
     }
-    public function getId($id)
+    public function getId()
     {
         return $this->getSurveyId();
     }

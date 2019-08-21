@@ -105,10 +105,11 @@ class SurveyMapper extends Mapper
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
 
-        $entity->setId($this->db->lastInsertId());
         if (!$result) {
             throw new RuntimeException("could not save record: {$stmt->errorInfo()}");
         }
+
+        $entity->setId($this->db->lastInsertId());
         return $entity;
     }
 }

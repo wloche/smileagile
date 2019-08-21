@@ -233,12 +233,13 @@ $app->post('/surveys/{survey_uuid}/votes', function (Request $request, Response 
         $vote = new VoteEntity(['survey_id'     => $survey->getSurveyId()] + $request->getQueryParams());
 
         $mapper = new VoteMapper($container['db']($container));
-        $mapper->save($vote);
+        $newVote = $mapper->save($vote);
     } catch (Exception $e) {
+        $container['logger']($container)->addError($e->getMessage());
         throw new \Slim\Exception\HttpBadRequestException($request, 'Vote cannot be inserted');
     }
 
-    $response->getBody()->write($vote->toJson());
+    $response->getBody()->write($newVote->toJson());
 
     return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
 });

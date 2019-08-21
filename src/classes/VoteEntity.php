@@ -30,6 +30,18 @@ class VoteEntity extends Entity
         $this->comment     = @$data['comment'];
     }
 
+    public function setId($id)
+    {
+        $this->setVoteId($id);
+    }
+    public function getId()
+    {
+        return $this->getVoteId();
+    }
+
+    public function setVoteId($vote_id) {
+        return $this->vote_id = (int) $vote_id;
+    }
     public function getVoteId() {
         return $this->vote_id;
     }
@@ -52,15 +64,18 @@ class VoteEntity extends Entity
         return $this->comment;
     }
 
-    public function toArray()
+    public function toArray($includeKey = true)
     {
-        return [
-            'vote_id'       => $this->getVoteId(),
-            'survey_id'     => $this->getSurveyId(),
-            'teammate_id'   => $this->getTeammateid(),
-            'happiness'     => $this->getHappiness(),
-            'comment'       => $this->getComment(),
-        ];
+        return
+            array_merge(
+                $includeKey ? ['vote_id' => $this->getVoteId()] : [],
+                [
+                    'survey_id'     => $this->getSurveyId(),
+                    'teammate_id'   => $this->getTeammateid(),
+                    'happiness'     => $this->getHappiness(),
+                    'comment'       => $this->getComment(),
+                ]
+            );
     }
     
 }
