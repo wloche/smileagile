@@ -1,12 +1,13 @@
 <?php
+namespace Teams;
 
-class TeamMapper extends Mapper
+class Mapper extends \Core\Mapper
 {
     /**
      * Get surveys
      *
      * @param $team_id
-     * @return array of TeamEntity
+     * @return array of Entity
      */
     public function get() {
         $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name
@@ -16,7 +17,7 @@ class TeamMapper extends Mapper
         $results = [];
         if($stmt) {
             while ($row = $stmt->fetch()) {
-                $results[] = new TeamEntity($row);
+                $results[] = new Entity($row);
             }
         }
         return $results;
@@ -26,7 +27,7 @@ class TeamMapper extends Mapper
      * Get one team by its ID
      *
      * @param int $team_id
-     * @return TeamEntity
+     * @return Entity
      *
      * @throws RuntimeException
      */
@@ -44,11 +45,11 @@ class TeamMapper extends Mapper
         if ($result) {
             $res = $stmt->fetch();
             if ($res !== false) {
-                return new TeamEntity($res);
+                return new Entity($res);
             }
         }
 
-        throw new RuntimeException("Team id='$team_id' does not exist");
+        throw new \RuntimeException("Team id='$team_id' does not exist");
     }
 
 }

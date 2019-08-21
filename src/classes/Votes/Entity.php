@@ -1,6 +1,7 @@
 <?php
+namespace Votes;
 
-class VoteEntity extends Entity
+class Entity extends \Core\Entity
 {
     protected $vote_id;
     protected $survey_id;
@@ -21,7 +22,7 @@ class VoteEntity extends Entity
         }
 
         if (!array_key_exists('happiness', $data)) {
-            throw new OutOfBoundsException('Happiness is mandatory');
+            throw new \OutOfBoundsException('Happiness is mandatory');
         }
 
         $this->survey_id   = @$data['survey_id'];

@@ -1,6 +1,7 @@
 <?php
+namespace Surveys;
 
-class SurveyEntity extends Entity
+class Entity extends \Core\Entity
 {
     protected $survey_id;
     protected $uuid;
@@ -23,9 +24,8 @@ class SurveyEntity extends Entity
             $this->survey_id = (int) $data['survey_id'];
         }
 
-
         if (!array_key_exists('uuid', $data)) {
-            $this->uuid = uniqid('', true);
+            $this->uuid = bin2hex(random_bytes(18));
         } else {
             $this->uuid = $data['uuid'];
         }

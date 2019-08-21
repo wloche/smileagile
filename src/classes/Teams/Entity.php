@@ -1,6 +1,7 @@
 <?php
+namespace Teams;
 
-class TeamEntity extends Entity
+class Entity extends \Core\Entity
 {
     protected $team_id;
     protected $user_id;
@@ -24,6 +25,10 @@ class TeamEntity extends Entity
         $this->name = $data['name'];
     }
 
+    public function getId()
+    {
+        return $this->getTeamId();
+    }
     public function getTeamId()
     {
         return $this->team_id;

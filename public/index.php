@@ -93,21 +93,21 @@ $app->get('/teams/{team_id}/chart', function (Request $request, Response $respon
     $container['logger']($container)->addInfo("GET chart for team #$team_id");
     //$this->logger->addInfo('GET surveys');
 
-    $surveyMapper = new SurveyMapper($container['db']($container));
+    $surveyMapper = new \Surveys\Mapper($container['db']($container));
     $surveys = $surveyMapper->getByTeamId($team_id);
 
-    $voteMapper = new VoteMapper($container['db']($container));
+    $voteMapper = new \Votes\Mapper($container['db']($container));
     $votes = new Votes(Settings::getInstance()->sprints->num);
 
 
     $surveysTemp = [];
 
-    /* @var $survey SurveyEntity */
+    /* @var $survey \Surveys\Entity */
     foreach ($surveys as $rank => $survey) {
 
         $surveysTemp[] = $survey->toArray();
 
-        /* @var $vote VoteEntity */
+        /* @var $vote \Votes\Entity */
         foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
             //$votesPerSprint[$survey->getSurveyId()][] = $vote->getHappiness();
             $votes->add($rank+1, $vote->getHappiness());
@@ -153,21 +153,21 @@ $app->get('/teams/{team_id}/surveys', function (Request $request, Response $resp
     //$this->logger->addInfo('GET surveys');
 
     try {
-        $mapper = new TeamMapper($container['db']($container));
+        $mapper = new \Teams\Mapper($container['db']($container));
         $team = $mapper->getById($team_id);
     } catch (RuntimeException $e) {
         $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
         throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
     }
 
-    $mapper = new SurveyMapper($container['db']($container));
+    $mapper = new \Surveys\Mapper($container['db']($container));
     $surveys = $mapper->getByTeamId($team_id);
 
 
 //    $response->header('Content-Type', 'application/json; charset=utf-8');
 
     $res = [];
-    /* @var $survey SurveyEntity */
+    /* @var $survey \Survey\Entity */
     foreach ($surveys as $survey) {
         $res[] = $survey->toArray();
     }
@@ -186,7 +186,7 @@ $app->post('/teams/{team_id}/surveys', function (Request $request, Response $res
     $container['logger']($container)->addInfo("POST team #$team_id a new survey");
 
     try {
-        $mapper = new TeamMapper($container['db']($container));
+        $mapper = new \Teams\Mapper($container['db']($container));
         $team = $mapper->getById($team_id);
     } catch (RuntimeException $e) {
         $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
@@ -194,9 +194,9 @@ $app->post('/teams/{team_id}/surveys', function (Request $request, Response $res
     }
 
     try {
-        $survey = new SurveyEntity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
+        $survey = new \Surveys\Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
 
-        $mapper = new SurveyMapper($container['db']($container));
+        $mapper = new \Surveys\Mapper($container['db']($container));
         $newSurvey = $mapper->save($survey);
     } catch (Exception $e) {
         $container['logger']($container)->addError($e->getMessage());
@@ -208,54 +208,42 @@ $app->post('/teams/{team_id}/surveys', function (Request $request, Response $res
     return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
 });
 
-$app->post('/surveys/{survey_uuid}/votes', function (Request $request, Response $response, array $args) {
+// https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
+//[{ "op": "replace", "path": "/is_closed", "value": 1 }]
+//[
+//    { "op": "test", "path": "/a/b/c", "value": "foo" },
+//    { "op": "remove", "path": "/a/b/c" },
+//    { "op": "add", "path": "/a/b/c", "value": [ "foo", "bar" ] },
+//    { "op": "replace", "path": "/a/b/c", "value": 42 },
+//    { "op": "move", "from": "/a/b/c", "path": "/a/b/d" },
+//    { "op": "copy", "from": "/a/b/d", "path": "/a/b/e" }
+//]
+$app->patch('/surveys/{survey_uuid}', function (Request $request, Response $response, array $args) {
     global $container;
     $survey_uuid = $args['survey_uuid'];
 
-    $container['logger']($container)->addInfo("POST vote for survey #$survey_uuid");
+    $body = $request->getParsedBody();
 
-    try {
-        $mapper = new SurveyMapper($container['db']($container));
-        $survey = $mapper->getByUuid($survey_uuid);
-    } catch (Exception $e) {
-        $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
-        throw new \Slim\Exception\HttpNotFoundException($request, "Survey does not exist");
-    }
-
-    if ($survey->getIsClosed()) {
-        // @todo valid_from / valid_to not taken yet
-        // 405 Method Not Allowed
-        $container['logger']($container)->addError("POST vote for survey #$survey_uuid is closedsafa");
-        throw new RuntimeException("Survey is closed", 405);
-    }
-
-    try {
-        $vote = new VoteEntity(['survey_id'     => $survey->getSurveyId()] + $request->getQueryParams());
-
-        $mapper = new VoteMapper($container['db']($container));
-        $newVote = $mapper->save($vote);
-    } catch (Exception $e) {
-        $container['logger']($container)->addError($e->getMessage());
-        throw new \Slim\Exception\HttpBadRequestException($request, 'Vote cannot be inserted');
-    }
-
-    $response->getBody()->write($newVote->toJson());
+    throw new \Slim\Exception\HttpNotImplementedException();
+    //$response->getBody()->write($newVote->toJson());
 
     return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
 });
+
+$app->post('/surveys/{survey_uuid}/votes', 'Votes\Controller::post');
 
 $app->get('/teams', function (Request $request, Response $response) {
     global $container;
     $container['logger']($container)->addInfo('GET teams');;
     //$this->logger->addInfo('GET surveys');
 
-    $mapper = new TeamMapper($container['db']($container));
+    $mapper = new \Teams\Mapper($container['db']($container));
     $teams = $mapper->get();
 
 //    $response->header('Content-Type', 'application/json; charset=utf-8');
 
     $res = [];
-    /* @var $team TeamEntity */
+    /* @var $team \Teams\Entity */
     foreach ($teams as $team) {
         $res[] = $team->toArray();
     }
@@ -272,7 +260,7 @@ $app->get('/teams/{team_id}', function (Request $request, Response $response, ar
     $container['logger']($container)->addInfo("GET team #$team_id");;
     //$this->logger->addInfo('GET surveys');
 
-    $mapper = new TeamMapper($container['db']($container));
+    $mapper = new \Teams\Mapper($container['db']($container));
     $team = $mapper->getById($team_id);
 
     $response->withAddedHeader('Content-Type', 'application/json; charset=utf-8');
@@ -281,7 +269,6 @@ $app->get('/teams/{team_id}', function (Request $request, Response $response, ar
 //    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
     return $response->withHeader('Content-Type', 'application/json');
 });
-
 
 // https://rigor.com/blog/monitoring-application-health-over-http
 $app->get('/health', function (Request $request, Response $response, array $args) {

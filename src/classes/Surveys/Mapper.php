@@ -1,12 +1,13 @@
 <?php
+namespace Surveys;
 
-class SurveyMapper extends Mapper
+class Mapper extends \Core\Mapper
 {
     /**
      * Get last n closed surveys
      *
      * @param $team_id
-     * @return array of SurveyEntity
+     * @return array of Entity
      */
     public function getByTeamId($team_id, $last = 10) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
@@ -36,7 +37,7 @@ class SurveyMapper extends Mapper
         $results = [];
         if ($result) {
             while ($row = $stmt->fetch()) {
-                $results[] = new SurveyEntity($row);
+                $results[] = new Entity($row);
             }
         }
         return array_reverse($results);
@@ -46,7 +47,7 @@ class SurveyMapper extends Mapper
      * Get one survey by its ID
      *
      * @param int $survey_id
-     * @return SurveyEntity
+     * @return Entity
      */
     public function getById($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT) && !$survey_id) {
@@ -61,7 +62,7 @@ class SurveyMapper extends Mapper
         $result = $stmt->execute(['survey_id' => $survey_id]);
 
         if ($result) {
-            return new SurveyEntity($stmt->fetch());
+            return new Entity($stmt->fetch());
         }
     }
 
@@ -69,7 +70,7 @@ class SurveyMapper extends Mapper
      * Get one survey by its UUID
      *
      * @param string $uuid
-     * @return SurveyEntity
+     * @return Entity
      * @throws RuntimeException
      */
     public function getByUuid($uuid) {
@@ -83,19 +84,19 @@ class SurveyMapper extends Mapper
         if ($result) {
             $res = $stmt->fetch();
             if ($res !== false) {
-                return new SurveyEntity($res);
+                return new Entity($res);
             }
         }
 
-        throw new RuntimeException("Survey uuid='$uuid' does not exist");
+        throw new \RuntimeException("Survey uuid='$uuid' does not exist");
     }
 
     /**
-     * @param SurveyEntity $survey
-     * @return SurveyEntity
-     * @throws RuntimeException
+     * @param Entity $survey
+     * @return Entity
+     * @throws \RuntimeException
      */
-    public function save(SurveyEntity $survey) {
+    public function save(Entity $survey) {
         $entity = clone $survey;
 
         $sql = "insert into survey
@@ -106,7 +107,7 @@ class SurveyMapper extends Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new RuntimeException("could not save record: {$stmt->errorInfo()}");
+            throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
         }
 
         $entity->setId($this->db->lastInsertId());

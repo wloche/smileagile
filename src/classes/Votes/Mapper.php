@@ -1,12 +1,13 @@
 <?php
+namespace Votes;
 
-class VoteMapper extends Mapper
+class Mapper extends \Core\Mapper
 {
     /**
      * Get votes
      *
      * @param $survey_id
-     * @return array of VoteEntity
+     * @return array of Entity
      */
     public function getBySurveyId($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
@@ -23,10 +24,10 @@ class VoteMapper extends Mapper
         $results = [];
         if($result) {
             while ($row = $stmt->fetch()) {
-                $results[] = new VoteEntity($row);
+                $results[] = new Entity($row);
             }
         }
-//var_dump($results);
+
         return $results;
     }
 
@@ -34,7 +35,7 @@ class VoteMapper extends Mapper
      * Get one vote by its ID
      *
      * @param int $vote_id
-     * @return VoteEntity
+     * @return Entity
      */
     public function getById($vote_id) {
         if (!filter_var($vote_id, FILTER_SANITIZE_NUMBER_INT) && !$vote_id) {
@@ -44,12 +45,11 @@ class VoteMapper extends Mapper
         throw new \Slim\Exception\HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
     }
 
-
     /**
      * Get votes for a team
      *
      * @param int $team_id
-     * @return VoteEntity
+     * @return Entity
      */
     public function getByTeamId($team_id) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT) && !$team_id) {
@@ -60,7 +60,7 @@ class VoteMapper extends Mapper
     }
 
 
-    public function save(VoteEntity $vote) {
+    public function save(Entity $vote) {
         $entity = clone $vote;
 
         $sql = "insert into vote
@@ -71,7 +71,7 @@ class VoteMapper extends Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new Exception("could not save record");
+            throw new \Exception("could not save record");
         }
 
         $entity->setId($this->db->lastInsertId());

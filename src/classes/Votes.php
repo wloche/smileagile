@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 /**
  * Class Votes
@@ -24,7 +25,7 @@ class Votes
     /**
      * @return array Key is sprint rank => [ happiness => nbThisHappiness ]
      */
-    public function getAggregatedPerSprint()
+    public function getAggregatedPerSprint(): array
     {
         $aggVotes = [];
         foreach ($this->_votes as $sprint => $votes) {
@@ -45,7 +46,7 @@ class Votes
         return $aggVotes;
     }
 
-    public function add($sprint, $vote, $num = 1)
+    public function add($sprint, $vote, $num = 1): void
     {
         if (!array_key_exists($sprint, $this->_votes)) {
             throw new OutOfBoundsException('Sprint is out of bound');
@@ -56,7 +57,7 @@ class Votes
         }
     }
 
-    public function getAverages()
+    public function getAverages(): array
     {
         $avg = [];
         foreach ($this->_votes as $s => $votes) {
@@ -73,7 +74,7 @@ class Votes
      *
      * @return array
      */
-    public function getTrend()
+    public function getTrend(): array
     {
         $length = 4;
 
@@ -98,7 +99,7 @@ class Votes
      *
      * @return array
      */
-    public function getDeviations()
+    public function getDeviations(): array
     {
         $stdDev = [];
         foreach ($this->_votes as $s => $votes) {
@@ -112,7 +113,7 @@ class Votes
         return $stdDev;
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return json_encode($this->_votes);
     }
