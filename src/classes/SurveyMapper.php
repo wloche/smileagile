@@ -16,7 +16,7 @@ class SurveyMapper extends Mapper
             throw new \http\Exception\BadConversionException('"last" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.team_id = :team_id and svy.is_closed = :is_closed
@@ -53,7 +53,7 @@ class SurveyMapper extends Mapper
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.survey_id = :survey_id";
@@ -73,7 +73,7 @@ class SurveyMapper extends Mapper
      * @throws RuntimeException
      */
     public function getByUuid($uuid) {
-        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to,
+        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.uuid = :uuid";
@@ -90,4 +90,25 @@ class SurveyMapper extends Mapper
         throw new RuntimeException("Survey uuid='$uuid' does not exist");
     }
 
+    /**
+     * @param SurveyEntity $survey
+     * @return SurveyEntity
+     * @throws RuntimeException
+     */
+    public function save(SurveyEntity $survey) {
+        $entity = clone $survey;
+
+        $sql = "insert into survey
+            (uuid, name, team_id, valid_to, valid_from, is_anonymous, is_closed) values
+            (:uuid, :name, :team_id, :valid_to, :valid_from, :is_anonymous, :is_closed)";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(false));
+
+        $entity->setId($this->db->lastInsertId());
+        if (!$result) {
+            throw new RuntimeException("could not save record: {$stmt->errorInfo()}");
+        }
+        return $entity;
+    }
 }

@@ -28,7 +28,7 @@ class TeamMapper extends Mapper
      * @param int $team_id
      * @return TeamEntity
      *
-     * @throws \http\Exception\BadConversionException
+     * @throws RuntimeException
      */
     public function getById($team_id) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
@@ -41,29 +41,14 @@ class TeamMapper extends Mapper
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['team_id' => (int) $team_id]);
 
-        if($result) {
-            return new TeamEntity($stmt->fetch());
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return new TeamEntity($res);
+            }
         }
 
+        throw new RuntimeException("Team id='$team_id' does not exist");
     }
 
-    /*
-    public function save(TicketEntity $ticket) {
-        $sql = "insert into tickets
-            (title, description, component_id) values
-            (:title, :description, 
-            (select id from components where component = :component))";
-
-        $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute([
-            "title" => $ticket->getTitle(),
-            "description" => $ticket->getDescription(),
-            "component" => $ticket->getComponent(),
-        ]);
-
-        if(!$result) {
-            throw new Exception("could not save record");
-        }
-    }
-    */
 }

@@ -23,15 +23,33 @@ class SurveyEntity extends Entity
             $this->survey_id = (int) $data['survey_id'];
         }
 
-        $this->uuid = $data['uuid'];
-        $this->name = $data['name'];
-        $this->is_anonymous = $data['is_anonymous'];
-        $this->is_closed = $data['is_closed'];
-        $this->team_id = $data['team_id'];
-        $this->valid_from = $data['valid_from'];
-        $this->valid_to = $data['valid_to'];
+
+        if (!array_key_exists('uuid', $data)) {
+            $this->uuid = uniqid('', true);
+        } else {
+            $this->uuid = $data['uuid'];
+        }
+
+        $this->name         = $data['name'];
+        @$this->is_anonymous = (bool) $data['is_anonymous'] ?: true;
+        @$this->is_closed    = (bool) $data['is_closed'] ?: false;
+        $this->team_id      = (int) $data['team_id'];
+        @$this->valid_from   = $data['valid_from'];
+        @$this->valid_to     = $data['valid_to'];
     }
 
+    public function setId($id)
+    {
+        $this->setSurveyId((int) $id);
+    }
+    public function getId($id)
+    {
+        return $this->getSurveyId();
+    }
+
+    public function setSurveyId($survey_id) {
+        $this->survey_id = (int) $survey_id;
+    }
     public function getSurveyId() {
         return $this->survey_id;
     }
@@ -67,19 +85,21 @@ class SurveyEntity extends Entity
         return $this->valid_to;
     }
 
-
-    public function toArray()
+    public function toArray($includeKey = true)
     {
-        return [
-            'survey_id'     => $this->getSurveyId(),
-            'uuid'          => $this->getUuid(),
-            'name'          => $this->getName(),
-            'is_anonymous'  => $this->getIsAnonymous(),
-            'is_closed'     => $this->getIsClosed(),
-            'team_id'       => $this->getTeamId(),
-            'valid_from'    => $this->getValidFrom(),
-            'valid_to'      => $this->getValidTo()
-        ];
+        return
+            array_merge(
+                $includeKey ? ['survey_id' => $this->getSurveyId()] : [],
+                [
+                    'uuid' => $this->getUuid(),
+                    'name' => $this->getName(),
+                    'is_anonymous' => $this->getIsAnonymous(),
+                    'is_closed' => $this->getIsClosed(),
+                    'team_id' => $this->getTeamId(),
+                    'valid_from' => $this->getValidFrom(),
+                    'valid_to' => $this->getValidTo()
+                ]
+            );
     }
 
 }

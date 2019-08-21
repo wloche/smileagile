@@ -15,7 +15,7 @@ class TeamEntity extends Entity
      */
     public function __construct(array $data) {
         // no id if we're creating
-        if(isset($data['team_id'])) {
+        if (isset($data['team_id'])) {
             $this->team_id = $data['team_id'];
         }
 

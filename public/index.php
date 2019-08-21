@@ -64,7 +64,7 @@ $container['db'] = function ($c) {
 
 $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
                      ? $_SERVER['DISPLAY_ERROR_DETAILS']
-                     : false; // Env::isDev()
+                     : true; // Env::isDev()
 
 // Add error handling middleware
 $callableResolver = $app->getCallableResolver();
@@ -152,6 +152,14 @@ $app->get('/teams/{team_id}/surveys', function (Request $request, Response $resp
     $container['logger']($container)->addInfo("GET surveys for team #$team_id");
     //$this->logger->addInfo('GET surveys');
 
+    try {
+        $mapper = new TeamMapper($container['db']($container));
+        $team = $mapper->getById($team_id);
+    } catch (RuntimeException $e) {
+        $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
+        throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
+    }
+
     $mapper = new SurveyMapper($container['db']($container));
     $surveys = $mapper->getByTeamId($team_id);
 
@@ -170,23 +178,54 @@ $app->get('/teams/{team_id}/surveys', function (Request $request, Response $resp
     return $response->withHeader('Content-Type', 'application/json');
 });
 
-$app->get('/surveys/{survey_uuid}/votes', function (Request $request, Response $response, array $args) {
+$app->post('/teams/{team_id}/surveys', function (Request $request, Response $response, array $args) {
+
+    $team_id = (int) $args['team_id'];
+
+    global $container;
+    $container['logger']($container)->addInfo("POST team #$team_id a new survey");
+
+    try {
+        $mapper = new TeamMapper($container['db']($container));
+        $team = $mapper->getById($team_id);
+    } catch (RuntimeException $e) {
+        $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
+        throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
+    }
+
+    try {
+        $survey = new SurveyEntity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
+
+        $mapper = new SurveyMapper($container['db']($container));
+        $newSurvey = $mapper->save($survey);
+    } catch (Exception $e) {
+        $container['logger']($container)->addError($e->getMessage());
+        throw new \Slim\Exception\HttpBadRequestException($request, 'Survey cannot be inserted');
+    }
+
+    $response->getBody()->write($newSurvey->toJson());
+
+    return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+});
+
+$app->post('/surveys/{survey_uuid}/votes', function (Request $request, Response $response, array $args) {
     global $container;
     $survey_uuid = $args['survey_uuid'];
-    // a2872d4a-ba18-11e9-b9f9-447377fb839d : closed
-    // 6a312a0c-c226-11e9-b9f9-447377fb839d: !closed
+
     $container['logger']($container)->addInfo("POST vote for survey #$survey_uuid");
 
     try {
         $mapper = new SurveyMapper($container['db']($container));
         $survey = $mapper->getByUuid($survey_uuid);
     } catch (Exception $e) {
+        $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
         throw new \Slim\Exception\HttpNotFoundException($request, "Survey does not exist");
     }
 
     if ($survey->getIsClosed()) {
         // @todo valid_from / valid_to not taken yet
         // 405 Method Not Allowed
+        $container['logger']($container)->addError("POST vote for survey #$survey_uuid is closedsafa");
         throw new RuntimeException("Survey is closed", 405);
     }
 
