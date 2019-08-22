@@ -72,22 +72,31 @@ $app->add($errorMiddleware);
 
 //### Add route callbacks
 //- Root/Core
+/* @uses \Health\Controller::home() */
 $app->get('/', "\Health\Controller::home");
+/* @uses \Health\Controller::health() */
 $app->get('/health', "\Health\Controller::health");
 
 //- Chart
+/* @uses \Charts\Controller::draw() */
 $app->get('/teams/{team_id}/chart', "\Charts\Controller::draw");
 
 //- Surveys
+/* @uses \Surveys\Controller::getAll() */
 $app->get('/teams/{team_id}/surveys', "\Surveys\Controller::getAll");
+/* @uses \Surveys\Controller::create() */
 $app->post('/teams/{team_id}/surveys', "\Surveys\Controller::create");
+/* @uses \Surveys\Controller::update() */
 $app->patch('/surveys/{survey_uuid}', "\Surveys\Controller::update");
 
 //- Votes
+/* @uses \Votes\Controller::post() */
 $app->post('/surveys/{survey_uuid}/votes', "Votes\Controller::post");
 
 //- Teams
+/* @uses \Teams\Controller::getAll() */
 $app->get('/teams', "\Teams\Controller::getAll");
+/* @uses \Teams\Controller::getOne() */
 $app->get('/teams/{team_id}', "\Teams\Controller::getOne");
 
 
