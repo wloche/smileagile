@@ -46,7 +46,7 @@ class Entity extends \Core\DatabaseEntity
         return $this->name;
     }
 
-    public function toArray()
+    public function toArray($includeKey = true)
     {
         return [
             'team_id'   => $this->getTeamId(),

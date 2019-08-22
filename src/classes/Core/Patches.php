@@ -1,0 +1,67 @@
+<?php
+
+
+namespace Core;
+
+
+class Patches implements \Iterator
+{
+    private $_collection = [];
+
+    public function __construct(array $data)
+    {
+        foreach ($data as $v) {
+            $this->_collection[] = new Patch($v);
+        }
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function current()
+    {
+        return current($this->_collection);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function next()
+    {
+        return next($this->_collection);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function key()
+    {
+        return key($this->_collection);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function valid()
+    {
+        $key = $this->key();
+        return ($key !== null && $key !== false);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function rewind()
+    {
+        reset($this->_collection);
+    }
+
+    public function __toString()
+    {
+        $s = '';
+        foreach ($this as $k => $v) {
+            $s .= (string) $v . "\n";
+        }
+        return $s;
+    }
+}

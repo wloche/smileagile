@@ -66,6 +66,9 @@ class Entity extends \Core\DatabaseEntity
         return $this->is_anonymous;
     }
 
+    public function setIsClosed($is_closed) {
+        return $this->is_closed = (bool) $is_closed;
+    }
     public function getIsClosed() {
         return $this->is_closed;
     }
@@ -83,6 +86,26 @@ class Entity extends \Core\DatabaseEntity
     public function getValidTo()
     {
         return $this->valid_to;
+    }
+
+    /**
+     * @param string $k
+     * @param $v
+     * @throws \RuntimeException
+     */
+    public function set(string $k, $v)
+    {
+        if (strpos($k, '/') === 0) {
+            $k = substr($k, 1);
+        }
+
+        switch ($k) {
+            case 'is_closed':
+                $this->setIsClosed($v);
+                break;
+            default:
+                throw new \RuntimeException(__METHOD__ . "($k): column not supported");
+        }
     }
 
     public function toArray($includeKey = true)

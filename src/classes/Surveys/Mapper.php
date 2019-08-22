@@ -117,4 +117,20 @@ class Mapper extends \Core\Mapper
         $entity->setId($this->db->lastInsertId());
         return $entity;
     }
+
+
+    public function update(Entity $survey) {
+        $sql = "update survey
+            set uuid = :uuid, name = :name, team_id = :team_id,
+            valid_from = :valid_from, valid_to = :valid_to,
+            is_anonymous = :is_anonymous, is_closed = :is_closed
+            where survey_id = :survey_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($survey->toArray());
+
+        if (!$result) {
+            throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
+        }
+    }
 }

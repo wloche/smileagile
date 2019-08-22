@@ -1,9 +1,11 @@
 <?php
 namespace Surveys;
 
+use Core\Patch;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use RuntimeException;
+use Slim\Exception\HttpNotImplementedException;
 
 class Controller
 {
@@ -71,23 +73,45 @@ class Controller
 
 
 // https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
-//[{ "op": "replace", "path": "/is_closed", "value": 1 }]
+
 //[
-//    { "op": "test", "path": "/a/b/c", "value": "foo" },
-//    { "op": "remove", "path": "/a/b/c" },
-//    { "op": "add", "path": "/a/b/c", "value": [ "foo", "bar" ] },
-//    { "op": "replace", "path": "/a/b/c", "value": 42 },
-//    { "op": "move", "from": "/a/b/c", "path": "/a/b/d" },
-//    { "op": "copy", "from": "/a/b/d", "path": "/a/b/e" }
+//{ "op": "replace", "path": "/is_closed", "value": 1 }
 //]
     public static function update(Request $request, Response $response, array $args) {
         global $container;
         $survey_uuid = $args['survey_uuid'];
 
-        //$body = $request->getParsedBody();
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
 
-        throw new \Slim\Exception\HttpNotImplementedException($request);
-        //$response->getBody()->write($newVote->toJson());
+
+        $container['logger']($container)->addInfo("UPDATE survey UUID #$survey_uuid");
+
+        try {
+            $mapper = new Mapper($container['db']($container));
+            $survey = $mapper->getByUuid($survey_uuid);
+        } catch (\Exception $e) {
+            $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
+            throw new HttpNotFoundException($request, "Survey does not exist");
+        }
+
+        $container['logger']($container)->addInfo("UPDATE survey #{$survey->getId()}");
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new HttpNotImplementedException($request, 'Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            try {
+                $survey->set($patch->getPath(), $patch->getValue());
+            } catch (\RuntimeException $e) {
+                throw new HttpNotImplementedException($request, 'Path ' . $patch->getPath() . ' is not supported');
+            }
+        }
+
+        $mapper->update($survey);
+        $response->getBody()->write($survey->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }

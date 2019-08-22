@@ -100,10 +100,19 @@
 		{
 			"name": "(DEV) PATCH Teams/surveys",
 			"request": {
-				"url": "http://{{domain}}/surveys/5d5cd0aece5db3.92474499",
+				"url": "http://{{domain}}/surveys/2d7272abe8101a6e21e87467dc058e2efafa",
 				"method": "PATCH",
-				"header": [],
-				"body": {},
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"description": ""
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    { \"op\": \"replace\", \"path\": \"/is_closed\", \"value\": 1 }\n]"
+				},
 				"description": ""
 			},
 			"response": []
