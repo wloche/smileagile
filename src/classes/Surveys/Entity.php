@@ -1,7 +1,7 @@
 <?php
 namespace Surveys;
 
-class Entity extends \Core\Entity
+class Entity extends \Core\DatabaseEntity
 {
     protected $survey_id;
     protected $uuid;

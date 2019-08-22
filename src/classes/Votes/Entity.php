@@ -1,7 +1,7 @@
 <?php
 namespace Votes;
 
-class Entity extends \Core\Entity
+class Entity extends \Core\DatabaseEntity
 {
     protected $vote_id;
     protected $survey_id;

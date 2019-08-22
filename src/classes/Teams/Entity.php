@@ -1,7 +1,7 @@
 <?php
 namespace Teams;
 
-class Entity extends \Core\Entity
+class Entity extends \Core\DatabaseEntity
 {
     protected $team_id;
     protected $user_id;
