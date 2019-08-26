@@ -4,23 +4,49 @@ namespace Health;
 use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use Core\Env as Env;
 
+/**
+ * Class Controller
+ * @package Health
+ */
 class Controller
 {
 
+    /**
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
     public static function home(Request $request, Response $response, array $args) {
         global $container;
-        $container['logger']($container)->addInfo('Hello Root');;
+        $container['logger']($container)->addInfo('/Root');;
         $response->getBody()->write('Team happiness is happening :)');
         return $response;
     }
 
+    /**
+     * Return service health status
+     *
+     * - app
+     * -- message: Application is running, version Env::getVersion()
+     * -- success: true
+     * - database
+     * -- message: string
+     * -- success: boolean
+     *
+     * @uses Env::getVersion()
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
     public static function health(Request $request, Response $response, array $args) {
         global $container;
 
         /* @var $container['db'] PDO */
         //$container['db']($container)->commit();
-
 
         try {
             $mapper = new Mapper($container['db']($container));
@@ -46,7 +72,7 @@ class Controller
 
         $health = [
             'app' => [
-                'message' => 'Application is running, version 0.3.50',
+                'message' => 'Application is running, version ' . Env::getVersion(),
                 'success' => true
             ],
             'database' => [
