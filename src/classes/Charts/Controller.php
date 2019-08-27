@@ -35,7 +35,13 @@ class Controller
         $grid->drawLabels($surveys->getNames());
 
         $response->getBody()->write($grid->getImage());
-        return $response->withHeader('Content-Type', 'image/png');
+
+        $filename = \Core\Request::getQueryParam($request, 'filename')
+            ?: Settings::getInstance()->chart->filename;
+
+        return $response
+            ->withHeader('Content-Type', 'image/png')
+            ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
     }
 
 }

@@ -1,15 +1,34 @@
 <?php
 
-
 namespace Core;
 
 use Psr\Http\Message\ServerRequestInterface;
 use Fig\Http\Message\RequestMethodInterface;
 use Slim\Exception\HttpBadRequestException;
 
-//ServerRequestInterface
+/**
+ * Class Request
+ * @package Core
+ */
 class Request
 {
+
+    /**
+     * Get a specific parameter from @link ServerRequestInterface
+     *
+     * @param ServerRequestInterface $request
+     * @param string $param
+     * @param mixed $default
+     * @return mixed|null
+     */
+    public static function getQueryParam(ServerRequestInterface $request, string $param, $default = null)
+    {
+        $queryParams = $request->getQueryParams();
+        if (array_key_exists($param, $queryParams)) {
+            return $queryParams[$param];
+        }
+        return $default;
+    }
 
     /**
      *
@@ -17,6 +36,8 @@ class Request
      *
      * @return null|array|object|Patches The deserialized body parameters, if any.
      *     These will typically be an array or object.
+     *
+     * @throws HttpBadRequestException
      */
     public static function getParsedBody(ServerRequestInterface $request)
     {
@@ -32,7 +53,6 @@ class Request
                 if ($header[0] == 'application/json') {
                     $arr = @json_decode($body, true);
                     if (json_last_error() != JSON_ERROR_NONE) {
-                        //var_dump(json_last_error_msg(), json_last_error());
                         throw new HttpBadRequestException($request, 'JSON Body expected: ' . json_last_error_msg());
                     }
 

@@ -23,6 +23,7 @@ class Settings implements ArrayAccess
             'bg_color' => 0xFFFFFF7F,
             'width' => 900,
             'height' => 450,
+            'filename' => 'happiness.png'
         ],
         'axis' => [
             'color' => 0xc0c0c000,
