@@ -1,10 +1,16 @@
 <?php
 declare(strict_types=1);
 
+namespace Votes;
+
+use \Core\Stats;
+
 /**
  * Class Votes
  *
  * @uses Stats
+ *
+ * @package Votes
  */
 class Votes
 {
@@ -49,7 +55,7 @@ class Votes
     public function add($sprint, $vote, $num = 1): void
     {
         if (!array_key_exists($sprint, $this->_votes)) {
-            throw new OutOfBoundsException('Sprint is out of bound');
+            throw new \OutOfBoundsException('Sprint is out of bound');
         }
 
         for ($i = 0; $i < $num; ++$i) {
@@ -69,6 +75,7 @@ class Votes
     }
 
     /**
+     * Return the trend per sprint
      *
      * @uses Stats::regression()
      *
@@ -85,7 +92,7 @@ class Votes
             try {
                 $i = max($s-$length+1, 0);
                 $trends[$s] = Stats::regression(array_slice($avgs, $i, $length));
-            } catch (OutOfBoundsException $e) {
+            } catch (\OutOfBoundsException $e) {
                 $trends[$s] = null;
             }
         }
@@ -94,6 +101,7 @@ class Votes
     }
 
     /**
+     * Return the standard deviation per sprint
      *
      * @uses Stats::standardDeviation()
      *
@@ -105,7 +113,7 @@ class Votes
         foreach ($this->_votes as $s => $votes) {
             try {
                 $stdDev[$s] = Stats::standardDeviation($votes);
-            } catch (OutOfBoundsException $e) {
+            } catch (\OutOfBoundsException $e) {
                 $stdDev[$s] = null;
             }
         }
@@ -113,6 +121,9 @@ class Votes
         return $stdDev;
     }
 
+    /**
+     * @return string
+     */
     public function __toString(): string
     {
         return json_encode($this->_votes);

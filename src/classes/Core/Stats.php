@@ -1,6 +1,13 @@
 <?php
 declare(strict_types=1);
 
+namespace Core;
+
+/**
+ * Class Stats
+ *
+ * @package Core
+ */
 class Stats
 {
 

@@ -1,15 +1,20 @@
 <?php
 
+namespace Core;
+
 /**
  * Class Settings
  *
  * Simplified version of Zend_Config I used to use :)
  *
+ * @package Core
+ *
  * @see https://github.com/zendframework/zend-config/blob/master/src/Config.php
  */
-class Settings implements ArrayAccess
+final class Settings implements \ArrayAccess
 {
 
+    /** @var array Settings */
     private static $_settings = [
         'votes' => [
             'color' => 0x0012FF00,
@@ -50,7 +55,6 @@ class Settings implements ArrayAccess
             'num' => 10,
         ],
         'average' => [
-            //'color' => 0xff000000,
             'color_up' => 0x00ff0000,
             'color_down' => 0xff000000,
             'thickness' => 3,
@@ -59,18 +63,24 @@ class Settings implements ArrayAccess
         'trend' => [
             'color' => 0x00ff0000,
             'bg_color' => 0xc0c0c030,
-            //'color_up' => 0x00ff0000,
-            //'color_down' => 0xff000000,
             'thickness' => 3,
             'pin_thickness' => 5
         ],
     ];
 
+    /** @var array */
     private $_data;
-
+    /** @var self Singleton */
     private static $_instance;
 
-    public function __construct($settings)
+    /**
+     * Settings constructor
+     *
+     * Not callable from the outside: it's a singleton.
+     *
+     * @param $settings
+     */
+    private function __construct($settings)
     {
         foreach ($settings as $key => $setting) {
             if (is_array($setting)) {
@@ -81,6 +91,11 @@ class Settings implements ArrayAccess
         }
     }
 
+    /**
+     * Singleton pattern
+     *
+     * @return Settings
+     */
     public static function getInstance()
     {
         if (null === self::$_instance) {
@@ -187,7 +202,5 @@ class Settings implements ArrayAccess
     {
         $this->__unset($offset);
     }
-
-
 
 }
