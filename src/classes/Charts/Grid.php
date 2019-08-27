@@ -1,6 +1,8 @@
 <?php
 namespace Charts;
 
+use \Core\Settings;
+
 /**
  * Class Grid
  *
@@ -21,7 +23,7 @@ class Grid
 
     const VOTE_MAX = 5;
 
-    public function __construct(\Settings $settings, \Votes $votes)
+    public function __construct(Settings $settings, \Votes\Votes $votes)
     {
         $this->_settings = $settings;
         $this->_votes    = $votes;

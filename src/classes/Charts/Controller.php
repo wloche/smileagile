@@ -3,7 +3,7 @@ namespace Charts;
 
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Settings;
+use \Core\Settings;
 
 class Controller
 {
@@ -17,7 +17,7 @@ class Controller
         $surveys = new \Surveys\Entities();
 
         $voteMapper = new \Votes\Mapper($container['db']($container));
-        $votes = new \Votes(Settings::getInstance()->sprints->num);
+        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
         /* @var $survey \Surveys\Entity */
         foreach ($surveys->getByTeamId($team_id) as $rank => $survey) {
