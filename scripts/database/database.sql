@@ -87,21 +87,21 @@ INSERT INTO `team_happiness`.`teammate` (`team_id`, `first_name`, `last_name`, `
 delete from `team_happiness`.`vote`;
 delete from `team_happiness`.`survey`;
 */
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (100, 'Sprint WK01 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (101, 'Sprint WK03 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (102, 'Sprint WK05 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (103, 'Sprint WK07 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (104, 'Sprint WK09 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (105, 'Sprint WK12 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (106, 'Sprint WK14 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (107, 'Sprint WK16 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (108, 'Sprint WK18 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (109, 'Sprint WK20 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (110, 'Sprint WK24 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (111, 'Sprint WK26 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (112, 'Sprint WK28 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (113, 'Sprint WK30 99 Luftballons', 1, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (114, 'Sprint WK32 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (100, 'Sprint 2019 WK01 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (101, 'Sprint 2019 WK03 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (102, 'Sprint 2019 WK05 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (103, 'Sprint 2019 WK07 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (104, 'Sprint 2019 WK09 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (105, 'Sprint 2019 WK12 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (106, 'Sprint 2019 WK14 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (107, 'Sprint 2019 WK16 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (108, 'Sprint 2019 WK18 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (109, 'Sprint 2019 WK20 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (110, 'Sprint 2019 WK24 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (111, 'Sprint 2019 WK26 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (112, 'Sprint 2019 WK28 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (113, 'Sprint 2019 WK30 99 Luftballons', 1, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (114, 'Sprint 2019 WK32 99 Luftballons', 1, uuid(), true, false);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (100, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (100, 4);
@@ -301,6 +301,7 @@ INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (310, 'Sprint 2019 WK27 F/Bender', 3, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (311, 'Sprint 2019 WK29 F/Bender', 3, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (312, 'Sprint 2019 WK31 F/Bender', 3, uuid(), true, true);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (313, 'Sprint 2019 WK33 F/Bender', 3, uuid(), true, false);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (301, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (301, 5);

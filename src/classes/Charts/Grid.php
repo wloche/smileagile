@@ -99,13 +99,11 @@ class Grid
 
         //- Sprints grid
         for ($sp = 1; $sp <= $this->_settings->sprints->num; ++$sp) {
-            //header("X-sprint-$sp: {$this->_getAbs($sp)}");
             imageline($this->_image, $this->_getAbs($sp), 0, $this->_getAbs($sp), $h-$m + $ep, $c);
         }
 
-        //- Sprints grid
+        //- Scale grid
         for ($v = 1; $v <= self::VOTE_MAX; ++$v) {
-            //header("X-sprint-$v: {$this->_getOrd($v)}");
             imageline($this->_image, $m - $ep, $this->_getOrd($v), $w, $this->_getOrd($v), $c);
         }
     }
@@ -151,14 +149,10 @@ class Grid
     private function _colorAllocateHex($hex)
     {
         $s = dechex($hex);
-        //header("X-colorAllocateHex-$s: $s");
 
         if (isset($this->_colorAllocatedHex[$s])) {
-            //header("X-colorAllocateHex-$s: already allocated");
             return $this->_colorAllocatedHex[$s];
         }
-
-        //header("X-colorAllocateHex: " . json_encode($this->_colorAllocatedHex));
 
         return $this->_colorAllocatedHex[$s] = imagecolorallocatealpha($this->_image,
             0xFF & ($hex >> 0x18),
@@ -215,8 +209,6 @@ class Grid
         $width = (int) (($w - $m) * .5 / $numSp) + $m;
         $height = (int) (($h - $m) / (self::VOTE_MAX + .5));
 
-        //header("X-Vote: $width, $height");
-
         $this->_gradientEllipseAlpha(//_gradientEllipse(
             $this->_getAbs($sprint), $this->_getOrd($vote),
             $width/3 * $num, $height/3 * $num,
@@ -229,23 +221,55 @@ class Grid
         imagestring($this->_image, $ts, $this->_getAbs($sprint)-$ts/2, $this->_getOrd($vote)-$ts, $num, $tc);
     }
 
+    private function drawSprints(array $sprintNames)
+    {
+        $tc = $this->_colorAllocateHex($this->_settings->axis->sprints->text_color);
+        $ts = $this->_settings->axis->sprints->text_size;
+        $h  = $this->_settings->chart->height;
+
+        $oneCharWidth  = ImageFontWidth($ts);
+        $oneCharHeight = ImageFontHeight($ts);
+
+        //- Sprints grid
+        for ($sp = 1; $sp <= $this->_settings->sprints->num; ++$sp) {
+            imagestring($this->_image, $ts, $this->_getAbs($sp)-$oneCharWidth*strlen($sprintNames[$sp])/2, $h-$oneCharHeight, $sprintNames[$sp], $tc);
+        }
+    }
+
+    private function drawScale()
+    {
+        $tc = $this->_colorAllocateHex($this->_settings->axis->votes->text_color);
+        $tcs = $this->_colorAllocateHex($this->_settings->axis->votes->shadow_text_color);
+        $ts = $this->_settings->axis->votes->text_size;
+
+        for ($v = 0; $v <= self::VOTE_MAX; ++$v) {
+            imagestring($this->_image, $ts, 2, $this->_getOrd($v)-$ts, $v, $tc);
+            imagestring($this->_image, $ts, 2+1, $this->_getOrd($v)-$ts+1, $v, $tcs);
+
+        }
+    }
+
+    public function drawLabels(array $sprintNames)
+    {
+        $this->drawSprints($sprintNames);
+        $this->drawScale();
+    }
+
     public function drawVotes()
     {
         foreach ($this->_votes->getAggregatedPerSprint() as $sprint => $votes) {
             foreach ($votes as $happiness => $n) {
                 $this->drawVote($sprint, $happiness, $n);
             }
-
         }
     }
 
     public function drawAverage()
     {
         $averages = $this->_votes->getAverages();
-        //header("X-Votes-Avg: " . json_encode($averages));
 
         $prevAvg = 0;
-        //$c = $this->_colorAllocateHex($this->_settings->average->color);
+
         $cUp = $this->_colorAllocateHex($this->_settings->average->color_up);
         $cDown = $this->_colorAllocateHex($this->_settings->average->color_down);
 
@@ -279,7 +303,6 @@ class Grid
     public function drawDeviation()
     {
         $deviations = $this->_votes->getDeviations();
-        header('stdDev: ' . json_encode($deviations));
 
         $trends = $this->_votes->getTrend();
 

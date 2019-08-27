@@ -27,8 +27,6 @@ class Controller
         $mapper = new Mapper($container['db']($container));
         $surveys = $mapper->getByTeamId($team_id);
 
-//    $response->header('Content-Type', 'application/json; charset=utf-8');
-
         $res = [];
         /* @var $survey Entity */
         foreach ($surveys as $survey) {
@@ -37,7 +35,6 @@ class Controller
         $response->withHeader('Content-Type', 'application/json; charset=utf-8');
         $response->getBody()->write(json_encode($res));
 
-//    $response = $this->view->render($response, "tickets.phtml", ["tickets" => $tickets, "router" => $this->router]);
         return $response->withHeader('Content-Type', 'application/json');
     }
 
