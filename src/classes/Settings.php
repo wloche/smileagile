@@ -28,10 +28,21 @@ class Settings implements ArrayAccess
             'color' => 0xc0c0c000,
             'thickness' => 3,
             'extra_pixels' => 3,
+            'sprints' => [
+                'text_color' => 0x50505000,
+                'text_size' => 2,
+                'reg_exp_search' => '/.*(20\d+).?wk(\d+).*/i',
+                'reg_exp_replace' => '\1 WK\2',
+            ],
+            'votes' => [
+                'shadow_text_color' => 0xffffff20,
+                'text_color' => 0x50505000,
+                'text_size' => 6,
+            ],
         ],
         'grid' => [
             'color' => 0xd0d0d000,
-            'margin' => 30,
+            'margin' => 25,
             'extra_pixels' => 3,
         ],
         'sprints' => [
