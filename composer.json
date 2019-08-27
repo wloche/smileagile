@@ -2,11 +2,19 @@
     "require": {
         "slim/slim": "4.0.0-beta",
         "slim/psr7": "^0.3.0",
-        "monolog/monolog": "^1.24"
+        "monolog/monolog": "^1.24",
+        "ext-gd": "^7.1",
+        "ext-json": "^1.5",
+        "php": "^7.1",
+        "ext-PDO": "^7.1"
     },
     "autoload": {
         "psr-4": {
             "": "src/classes/"
         }
+    },
+    "require-dev": {
+        "phpdocumentor/phpdocumentor": "dev-master",
+        "doctrine/cache": "dev-master"
     }
 }
