@@ -1,13 +1,32 @@
 <?php
-
+/**
+ * Class Patches
+ *
+ * @package Core
+ */
 
 namespace Core;
 
-
+/**
+ * Class Patches
+ *
+ * @uses Patch
+ *
+ * @package Core
+ *
+ * @todo Why not using \Core\Entities?
+ */
 class Patches implements \Iterator
 {
+
+    /** @var array  */
     private $_collection = [];
 
+    /**
+     * Patches constructor.
+     *
+     * @param array $data
+     */
     public function __construct(array $data)
     {
         foreach ($data as $v) {
@@ -56,6 +75,11 @@ class Patches implements \Iterator
         reset($this->_collection);
     }
 
+    /**
+     * To String
+     *
+     * @return string
+     */
     public function __toString()
     {
         $s = '';

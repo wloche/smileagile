@@ -1,4 +1,9 @@
 <?php
+/**
+ * Class Request
+ *
+ * @package Core
+ */
 
 namespace Core;
 
@@ -8,6 +13,7 @@ use Slim\Exception\HttpBadRequestException;
 
 /**
  * Class Request
+ *
  * @package Core
  */
 class Request

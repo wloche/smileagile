@@ -1,6 +1,17 @@
 <?php
+/**
+ * Class Mapper
+ *
+ * @package Teams
+ */
+
 namespace Teams;
 
+/**
+ * Class Mapper
+ *
+ * @package Teams
+ */
 class Mapper extends \Core\Mapper
 {
     /**

@@ -1,6 +1,17 @@
 <?php
+/**
+ * Class Mapper
+ *
+ * @package Health
+ */
+
 namespace Health;
 
+/**
+ * Class Mapper
+ *
+ * @package Health
+ */
 class Mapper extends \Core\Mapper
 {
     /** @var Exception */
@@ -24,6 +35,10 @@ class Mapper extends \Core\Mapper
         return true;
     }
 
+    /**
+     * Get the last PDO error
+     * @return Exception
+     */
     public function getError()
     {
         return $this->_error;

@@ -1,4 +1,10 @@
 <?php
+/**
+ * Class Votes
+ *
+ * @package Votes
+ */
+
 declare(strict_types=1);
 
 namespace Votes;
@@ -14,11 +20,12 @@ use \Core\Stats;
  */
 class Votes
 {
-    /** @var array array */
+    /** @var array */
     private $_votes;
 
     /**
      * Votes constructor.
+     *
      * @param int $nbSprints
      */
     public function __construct($nbSprints)
@@ -29,6 +36,8 @@ class Votes
     }
 
     /**
+     * Get aggregated votes per sprints
+     *
      * @return array Key is sprint rank => [ happiness => nbThisHappiness ]
      */
     public function getAggregatedPerSprint(): array
@@ -52,6 +61,13 @@ class Votes
         return $aggVotes;
     }
 
+    /**
+     * Add a vote
+     *
+     * @param int $sprint
+     * @param int $vote
+     * @param int $num
+     */
     public function add($sprint, $vote, $num = 1): void
     {
         if (!array_key_exists($sprint, $this->_votes)) {
@@ -63,6 +79,11 @@ class Votes
         }
     }
 
+    /**
+     * Get averages per sprint
+     *
+     * @return array
+     */
     public function getAverages(): array
     {
         $avg = [];
@@ -77,6 +98,7 @@ class Votes
     /**
      * Return the trend per sprint
      *
+     * @uses getAverages()
      * @uses Stats::regression()
      *
      * @return array
@@ -122,10 +144,13 @@ class Votes
     }
 
     /**
+     * To String
+     *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode($this->_votes);
     }
+
 }

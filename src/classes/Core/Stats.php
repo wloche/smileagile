@@ -1,4 +1,10 @@
 <?php
+/**
+ * Class Stats
+ *
+ * @package Core
+ */
+
 declare(strict_types=1);
 
 namespace Core;
@@ -28,7 +34,7 @@ class Stats
     {
         $n = count($a);
         if ($n === 0) {
-            throw new OutOfBoundsException("The array has zero elements");
+            throw new \OutOfBoundsException("The array has zero elements");
             return false;
         }
         if ($sample && $n === 1) {

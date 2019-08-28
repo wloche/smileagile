@@ -1,4 +1,10 @@
 <?php
+/**
+ * Class Controller
+ *
+ * @package Health
+ */
+
 namespace Health;
 
 use PDOException;
@@ -8,12 +14,15 @@ use Core\Env as Env;
 
 /**
  * Class Controller
+ *
  * @package Health
  */
 class Controller
 {
 
     /**
+     * Home of the service
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -63,7 +72,7 @@ class Controller
                 ];
             }
 
-        } catch (PDOException $e) {
+        } catch (\PDOException $e) {
             $dbHealth = [
                 'status' => false,
                 'message' => $e->getCode() . ': ' . $e->getMessage()

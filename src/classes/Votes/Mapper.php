@@ -1,17 +1,33 @@
 <?php
+/**
+ * Class Mapper
+ *
+ * @package Votes
+ */
+
 namespace Votes;
 
+use \Slim\Exception\HttpNotImplementedException;
+
+/**
+ * Class Mapper
+ *
+ * @package Votes
+ */
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get votes
+     * Get votes of a given Survey
      *
-     * @param $survey_id
+     * @param int $survey_id
+     *
      * @return array of Entity
+     *
+     * @throws \RuntimeException
      */
     public function getBySurveyId($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \http\Exception\BadConversionException('"survey_id" must be an INT');
+            throw new \RuntimeException('"survey_id" must be an INT');
         }
 
         $sql = "SELECT vte.vote_id, vte.survey_id, vte.teammate_id, vte.happiness, vte.comment
@@ -35,31 +51,44 @@ class Mapper extends \Core\Mapper
      * Get one vote by its ID
      *
      * @param int $vote_id
+     *
      * @return Entity
+     *
+     * @throws \RuntimeException
+     * @throws HttpNotImplementedException
      */
     public function getById($vote_id) {
         if (!filter_var($vote_id, FILTER_SANITIZE_NUMBER_INT) && !$vote_id) {
-            throw new \http\Exception\BadConversionException('"vote_id" must be an INT');
+            throw new \RuntimeException('"vote_id" must be an INT');
         }
 
-        throw new \Slim\Exception\HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
+        throw new HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
     }
 
     /**
      * Get votes for a team
      *
      * @param int $team_id
-     * @return Entity
+     *
+     * @throws HttpNotImplementedException
      */
     public function getByTeamId($team_id) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT) && !$team_id) {
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        throw new \Slim\Exception\HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
+        throw new HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
     }
 
-
+    /**
+     * Save a Vote
+     *
+     * @param Entity $vote
+     *
+     * @return Entity
+     *
+     * @throws \RuntimeException
+     */
     public function save(Entity $vote) {
         $entity = clone $vote;
 
@@ -71,10 +100,11 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new \Exception("could not save record");
+            throw new \RuntimeException("could not save record");
         }
 
         $entity->setId($this->db->lastInsertId());
         return $entity;
     }
+
 }

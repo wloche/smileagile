@@ -1,9 +1,17 @@
 <?php
-
+/**
+ * Class Entities
+ *
+ * @package Core
+ */
 
 namespace Core;
 
-
+/**
+ * Class Entities
+ *
+ * @package Core
+ */
 abstract class Entities implements \Iterator
 {
 
