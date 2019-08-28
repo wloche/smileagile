@@ -1,6 +1,17 @@
 <?php
+/**
+ * Class Mapper
+ *
+ * @package Surveys
+ */
+
 namespace Surveys;
 
+/**
+ * Class Mapper
+ *
+ * @package Surveys
+ */
 class Mapper extends \Core\Mapper
 {
     /**
@@ -8,13 +19,15 @@ class Mapper extends \Core\Mapper
      *
      * @param $team_id
      * @return array of Entity
+     *
+     * @throws \OutOfBoundsException
      */
     public function getByTeamId($team_id, $last = 10) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \http\Exception\BadConversionException('"team_id" must be an INT');
+            throw new \OutOfBoundsException('"team_id" must be an INT');
         }
         if (!$last = filter_var($last, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \http\Exception\BadConversionException('"last" must be an INT');
+            throw new \OutOfBoundsException('"last" must be an INT');
         }
 
         $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
@@ -48,10 +61,13 @@ class Mapper extends \Core\Mapper
      *
      * @param int $survey_id
      * @return Entity
+     *
+     * @throws \OutOfBoundsException
+     * @throws \RuntimeException
      */
     public function getById($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT) && !$survey_id) {
-            throw new \http\Exception\BadConversionException('"team_id" must be an INT');
+            throw new \OutOfBoundsException('"team_id" must be an INT');
         }
 
         $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
@@ -75,6 +91,7 @@ class Mapper extends \Core\Mapper
      *
      * @param string $uuid
      * @return Entity
+     *
      * @throws RuntimeException
      */
     public function getByUuid($uuid) {
@@ -96,8 +113,11 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Save
+     *
      * @param Entity $survey
      * @return Entity
+     *
      * @throws \RuntimeException
      */
     public function save(Entity $survey) {
@@ -118,7 +138,13 @@ class Mapper extends \Core\Mapper
         return $entity;
     }
 
-
+    /**
+     *  Update
+     *
+     * @param Entity $survey
+     *
+     * @throws \RuntimeException
+     */
     public function update(Entity $survey) {
         $sql = "update survey
             set uuid = :uuid, name = :name, team_id = :team_id,
@@ -133,4 +159,5 @@ class Mapper extends \Core\Mapper
             throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
         }
     }
+
 }

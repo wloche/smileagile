@@ -1,13 +1,32 @@
 <?php
+/**
+ * Class Controller
+ *
+ * @package Charts
+ */
 namespace Charts;
 
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Core\Settings;
 
+/**
+ * Class Controller
+ *
+ * @package Charts
+ */
 class Controller
 {
 
+    /**
+     * Draw the chart
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
     public static function draw(Request $request, Response $response, array $args) {
         global $container;
         $team_id = (int) $args['team_id'];

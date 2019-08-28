@@ -1,11 +1,26 @@
 <?php
+/**
+ * Class Entity
+ *
+ * @package Teams
+ */
+
 namespace Teams;
 
+/**
+ * Class Entity
+ *
+ * @package Teams
+ */
 class Entity extends \Core\DatabaseEntity
 {
+    /** @var int */
     protected $team_id;
+    /** @var int */
     protected $user_id;
+    /** @var string */
     protected $uuid;
+    /** @var string */
     protected $name;
 
     /**
@@ -25,10 +40,13 @@ class Entity extends \Core\DatabaseEntity
         $this->name = $data['name'];
     }
 
+    /** @inheritDoc */
     public function getId()
     {
         return $this->getTeamId();
     }
+
+    /**#@+ Getter */
     public function getTeamId()
     {
         return $this->team_id;
@@ -45,7 +63,11 @@ class Entity extends \Core\DatabaseEntity
     public function getName() {
         return $this->name;
     }
+    /**#@- */
 
+    /**
+     * @inheritDoc
+     */
     public function toArray($includeKey = true)
     {
         return [

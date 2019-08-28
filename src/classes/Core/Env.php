@@ -1,8 +1,15 @@
 <?php
+/**
+ * Class Env
+ *
+ * @package Core
+ */
+
 namespace Core;
 
 /**
  * Class Env
+ *
  * @package Core
  */
 class Env

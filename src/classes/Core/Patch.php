@@ -1,17 +1,27 @@
 <?php
+/**
+ * Class Patch
+ *
+ * @package Core
+ */
+
 namespace Core;
 
-
+/**
+ * Class Patch
+ *
+ * @package Core
+ */
 class Patch extends Entity
 {
-    const OP_TEST    = 'test';
-    const OP_REMOVE  = 'remove';
-    const OP_ADD     = 'add';
-    const OP_REPLACE = 'replace';
-    const OP_MOVE    = 'move';
-    const OP_COPY    = 'copy';
+    public const OP_TEST    = 'test';
+    public const OP_REMOVE  = 'remove';
+    public const OP_ADD     = 'add';
+    public const OP_REPLACE = 'replace';
+    public const OP_MOVE    = 'move';
+    public const OP_COPY    = 'copy';
 
-    const AUTHORIZED_OPS = [
+    private const AUTHORIZED_OPS = [
         self::OP_TEST,
         self::OP_REMOVE,
         self::OP_ADD,
@@ -37,8 +47,6 @@ class Patch extends Entity
      * @param array $data The data to use to create
      */
     public function __construct(array $data) {
-        //var_dump($data);
-
         //### op
         if (!array_key_exists('op', $data)) {
             throw new \RuntimeException(__CLASS__ . ': op attribute is mandatory');
@@ -108,10 +116,9 @@ class Patch extends Entity
     }
 
     /**
-     * @return array
+     * @inheritDoc
      */
     public function toArray($includeKey = true)
-    //public function toArray(): array
     {
         return [
             'op'    => $this->getOp(),
@@ -121,6 +128,11 @@ class Patch extends Entity
         ];
     }
 
+    /**
+     * To String
+     *
+     * @return string
+     */
     public function __toString()
     {
         $v = is_array($this->value) ? implode(', ', $this->value) : $this->value;

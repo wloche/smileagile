@@ -1,4 +1,10 @@
 <?php
+/**
+ * Index file
+ *
+ * @package Public
+ */
+
 use Slim\Factory\AppFactory;
 use Slim\Middleware\ErrorMiddleware;
 //$connector = PhpConsole\Connector::getInstance();

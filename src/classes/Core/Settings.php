@@ -1,4 +1,13 @@
 <?php
+/**
+ * Class Settings
+ *
+ * Simplified version of Zend_Config I used to use :)
+ *
+ * @package Core
+ *
+ * @see https://github.com/zendframework/zend-config/blob/master/src/Config.php
+ */
 
 namespace Core;
 
@@ -139,11 +148,11 @@ final class Settings implements \ArrayAccess
      * @param  string $name
      * @param  mixed  $value
      * @return void
-     * @throws Exception\RuntimeException
+     * @throws \RuntimeException
      */
     public function __set($name, $value)
     {
-        throw new Exception\RuntimeException('Config is read only');
+        throw new \RuntimeException('Config is read only');
     }
 
     /**

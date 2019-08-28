@@ -1,4 +1,10 @@
 <?php
+/**
+ * Class Grid
+ *
+ * @package Core
+ */
+
 namespace Charts;
 
 use \Core\Settings;
@@ -8,13 +14,15 @@ use \Core\Settings;
  *
  * @uses Votes
  * @uses Settings
+ *
+ * @package Core
  */
 class Grid
 {
-    /** @var \Votes */
+    /** @var \Votes\Votes */
     private $_votes;
 
-    /** @var \Settings */
+    /** @var Settings */
     private $_settings;
     /** @var resource */
     private $_image;
@@ -118,7 +126,7 @@ class Grid
     {
         $numSp = $this->_settings->sprints->num;
         if ($sprint > $numSp || $sprint < 0) {
-            throw new OutOfBoundsException("Sprint must be between 0 and $numSp");
+            throw new \OutOfBoundsException("Sprint must be between 0 and $numSp");
         }
 
         $m = $this->_settings->grid->margin;

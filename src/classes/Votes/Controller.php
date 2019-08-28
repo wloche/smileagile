@@ -1,11 +1,37 @@
 <?php
+/**
+ * Class Controller
+ *
+ * @package Votes
+ */
+
 namespace Votes;
 
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use \Slim\Exception\HttpNotFoundException;
+use \Slim\Exception\HttpBadRequestException;
 
+/**
+ * Class Controller
+ *
+ * @package Votes
+ */
 class Controller
 {
+    /**
+     * Create a Vote
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     *
+     * @return Response
+     *
+     * @throws HttpBadRequestException
+     * @throws HttpNotFoundException
+     */
     public static function post(Request $request, Response $response, array $args) {
         global $container;
         $survey_uuid = $args['survey_uuid'];
@@ -17,7 +43,7 @@ class Controller
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (\Exception $e) {
             $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new \Slim\Exception\HttpNotFoundException($request, "Survey does not exist");
+            throw new HttpNotFoundException($request, "Survey does not exist");
         }
 
         if ($survey->getIsClosed()) {
@@ -34,7 +60,7 @@ class Controller
             $newVote = $mapper->save($vote);
         } catch (\Exception $e) {
             $container['logger']($container)->addError($e->getMessage());
-            throw new \Slim\Exception\HttpBadRequestException($request, 'Vote cannot be inserted');
+            throw new HttpBadRequestException($request, 'Vote cannot be inserted');
         }
 
         $response->getBody()->write($newVote->toJson());

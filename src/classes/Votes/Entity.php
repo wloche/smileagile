@@ -1,12 +1,28 @@
 <?php
+/**
+ * Class Entity
+ *
+ * @package Votes
+ */
+
 namespace Votes;
 
+/**
+ * Class Entity
+ *
+ * @package Votes
+ */
 class Entity extends \Core\DatabaseEntity
 {
+    /** @var int */
     protected $vote_id;
+    /** @var int */
     protected $survey_id;
+    /** @var int */
     protected $teammate_id;
+    /** @var int */
     protected $happiness;
+    /** @var string */
     protected $comment;
 
     /**
@@ -31,18 +47,24 @@ class Entity extends \Core\DatabaseEntity
         $this->comment     = @$data['comment'];
     }
 
-    public function setId($id)
-    {
-        $this->setVoteId($id);
-    }
+    /** @inheritDoc */
     public function getId()
     {
         return $this->getVoteId();
     }
 
+    /**#@+ Setter */
+    public function setId($id)
+    {
+        $this->setVoteId($id);
+    }
+
     public function setVoteId($vote_id) {
         return $this->vote_id = (int) $vote_id;
     }
+    /**#@- */
+
+    /**#@+ Getter */
     public function getVoteId() {
         return $this->vote_id;
     }
@@ -64,7 +86,9 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->comment;
     }
+    /**#@- */
 
+    /** @inheritDoc */
     public function toArray($includeKey = true)
     {
         return

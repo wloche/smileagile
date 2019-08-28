@@ -1,17 +1,38 @@
 <?php
-
+/**
+ * Class Entities
+ *
+ * @package Surveys
+ */
 
 namespace Surveys;
 
+use \Core\Settings as Settings;
 
+/**
+ * Class Entities
+ *
+ * @package Surveys
+ */
 class Entities extends \Core\Entities
 {
 
+    /**
+     * Initialization
+     * @todo To be removed?
+     */
     protected function _init()
     {
-
     }
 
+    /**
+     * Get the Surveys that belong to a team
+     *
+     * @param $team_id
+     * @param int $last
+     *
+     * @return self
+     */
     public function getByTeamId($team_id, $last = 10)
     {
         global $container;
@@ -24,14 +45,21 @@ class Entities extends \Core\Entities
         return $this;
     }
 
+    /**
+     * Get the Surveys' names
+     *
+     * Apply a RegExp based on the @see Settings
+     *
+     * @return array
+     */
     public function getNames()
     {
         $names = [];
         /* @var $survey Entity */
         foreach ($this as $k => $survey) {
             $names[$k] = preg_replace(
-                \Settings::getInstance()->axis->sprints->reg_exp_search,
-                \Settings::getInstance()->axis->sprints->reg_exp_replace,
+                Settings::getInstance()->axis->sprints->reg_exp_search,
+                Settings::getInstance()->axis->sprints->reg_exp_replace,
                 $survey->getName()
             );
         }

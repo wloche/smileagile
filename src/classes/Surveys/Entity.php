@@ -1,15 +1,34 @@
 <?php
+/**
+ * Class Entity
+ *
+ * @package Surveys
+ */
+
 namespace Surveys;
 
+/**
+ * Class Entity
+ *
+ * @package Surveys
+ */
 class Entity extends \Core\DatabaseEntity
 {
+    /** @var int */
     protected $survey_id;
+    /** @var string */
     protected $uuid;
+    /** @var string */
     protected $name;
+    /** @var bool */
     protected $is_anonymous;
+    /** @var bool */
     protected $is_closed;
+    /** @var int */
     protected $team_id;
+    /** @var string */
     protected $valid_from;
+    /** @var string */
     protected $valid_to;
 
     /**
@@ -38,18 +57,28 @@ class Entity extends \Core\DatabaseEntity
         @$this->valid_to     = $data['valid_to'];
     }
 
-    public function setId($id)
-    {
-        $this->setSurveyId($id);
-    }
+    /** @inheritDoc */
     public function getId()
     {
         return $this->getSurveyId();
     }
 
+    /**#@+ Setter */
+    public function setId($id)
+    {
+        $this->setSurveyId($id);
+    }
+
     public function setSurveyId($survey_id) {
         $this->survey_id = (int) $survey_id;
     }
+
+    public function setIsClosed($is_closed) {
+        return $this->is_closed = (bool) $is_closed;
+    }
+    /**#@- */
+
+    /**#@+ Getter */
     public function getSurveyId() {
         return $this->survey_id;
     }
@@ -66,9 +95,6 @@ class Entity extends \Core\DatabaseEntity
         return $this->is_anonymous;
     }
 
-    public function setIsClosed($is_closed) {
-        return $this->is_closed = (bool) $is_closed;
-    }
     public function getIsClosed() {
         return $this->is_closed;
     }
@@ -87,8 +113,11 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->valid_to;
     }
+    /**#@- */
 
     /**
+     * Kinda a generic setter... for 'is_closed' only!
+     *
      * @param string $k
      * @param $v
      * @throws \RuntimeException
@@ -108,6 +137,9 @@ class Entity extends \Core\DatabaseEntity
         }
     }
 
+    /**
+     * @inheritDoc
+     */
     public function toArray($includeKey = true)
     {
         return

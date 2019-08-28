@@ -1,4 +1,10 @@
 <?php
+/**
+ * Class Controller
+ *
+ * @package Surveys
+ */
+
 namespace Surveys;
 
 use Core\Patch;
@@ -6,9 +12,27 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use RuntimeException;
 use Slim\Exception\HttpNotImplementedException;
+use Slim\Exception\HttpNotFoundException;
+use Slim\Exception\HttpBadRequestException;
 
+/**
+ * Class Controller
+ *
+ * @package Surveys
+ */
 class Controller
 {
+    /**
+     * Get all the Surveys
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws HttpNotFoundException
+     */
     public static function getAll(Request $request, Response $response, array $args) {
         global $container;
         $team_id = (int) $args['team_id'];
@@ -21,7 +45,7 @@ class Controller
             $team = $mapper->getById($team_id);
         } catch (RuntimeException $e) {
             $container['logger']($container)->addError("GET team #$team_id: team does not exist");
-            throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
+            throw new HttpNotFoundException($request, "Team does not exist");
         }
 
         $mapper = new Mapper($container['db']($container));
@@ -38,6 +62,18 @@ class Controller
         return $response->withHeader('Content-Type', 'application/json');
     }
 
+    /**
+     * Create a Survey
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws HttpBadRequestException
+     * @throws HttpNotFoundException
+     */
     public static function create(Request $request, Response $response, array $args) {
         global $container;
 
@@ -50,7 +86,7 @@ class Controller
             $team = $mapper->getById($team_id);
         } catch (RuntimeException $e) {
             $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
-            throw new \Slim\Exception\HttpNotFoundException($request, "Team does not exist");
+            throw new HttpNotFoundException($request, "Team does not exist");
         }
 
         try {
@@ -60,7 +96,7 @@ class Controller
             $newSurvey = $mapper->save($survey);
         } catch (\Exception $e) {
             $container['logger']($container)->addError($e->getMessage());
-            throw new \Slim\Exception\HttpBadRequestException($request, 'Survey cannot be inserted');
+            throw new HttpBadRequestException($request, 'Survey cannot be inserted');
         }
 
         $response->getBody()->write($newSurvey->toJson());
@@ -68,12 +104,24 @@ class Controller
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
-
-// https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
-
-//[
-//{ "op": "replace", "path": "/is_closed", "value": 1 }
-//]
+    /**
+     * Update a Survey
+     *
+     * Body must be as:
+     * [{ "op": "replace", "path": "/is_closed", "value": 1 }]
+     *
+     * @see https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws HttpBadRequestException
+     * @throws HttpNotFoundException
+     * @throws HttpNotImplementedException
+     */
     public static function update(Request $request, Response $response, array $args) {
         global $container;
         $survey_uuid = $args['survey_uuid'];
