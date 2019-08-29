@@ -29,6 +29,7 @@ class Grid
 
     private $_colorAllocatedHex = [];
 
+    /** @var int  */
     const VOTE_MAX = 5;
 
     public function __construct(Settings $settings, \Votes\Votes $votes)
@@ -99,9 +100,13 @@ class Grid
         $w = $this->_settings->chart->width;
         $h = $this->_settings->chart->height;
         $t = $this->_settings->axis->thickness;
+        $ah = $this->_settings->axis->arrow_height;
+        $aw = $this->_settings->axis->arrow_width;
 
-        imagefilledrectangle($this->_image, $m-$t/2, 0, $m+$t/2, $h-$m, $c);
-        imagefilledrectangle($this->_image, $m, $h-$m-$t/2, $w, $h-$m+$t/2, $c);
+        //- Votes axis
+        imagefilledrectangle($this->_image, $m-$t/2, $ah, $m+$t/2, $h-$m, $c);
+        //- Sprints axis
+        imagefilledrectangle($this->_image, $m, $h-$m-$t/2, $w-$ah, $h-$m+$t/2, $c);
 
         //--- Grid
         $ep = $this->_settings->grid->extra_pixels;
@@ -112,10 +117,34 @@ class Grid
             imageline($this->_image, $this->_getAbs($sp), 0, $this->_getAbs($sp), $h-$m + $ep, $c);
         }
 
-        //- Scale grid
+        //- Votes grid
         for ($v = 1; $v <= self::VOTE_MAX; ++$v) {
             imageline($this->_image, $m - $ep, $this->_getOrd($v), $w, $this->_getOrd($v), $c);
         }
+
+        //--- Arrows
+
+        //- Sprint arrow
+        $x0 = $w-1;
+        $y0 = $h-$m;
+
+        $points = [
+            $x0-$ah, $y0-$aw, // x1, y1
+            $x0,     $y0,     // x2, y2
+            $x0-$ah, $y0+$aw, // x3, y3
+        ];
+        imagefilledpolygon($this->_image, $points, 3, $c);
+
+        //- Votes arrow
+        $x0 = $m;
+        $y0 = 0;
+
+        $points = [
+            $x0-$aw, $y0+$ah, // x1, y1
+            $x0,     $y0,     // x2, y2
+            $x0+$aw, $y0+$ah, // x3, y3
+        ];
+        imagefilledpolygon($this->_image, $points, 3, $c);
     }
 
     /**

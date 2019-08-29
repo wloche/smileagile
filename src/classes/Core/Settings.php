@@ -28,10 +28,10 @@ final class Settings implements \ArrayAccess
         'votes' => [
             'color' => 0x0012FF00,
             'multiplier' => 2,
-            'inside_color' => 0x0000FF6F,
-            'outside_color' => 0x0000806F,
-            'text_color' => 0x00FF0000,
-            'text_size' => 4,
+            'inside_color' => 0x6464C86F,
+            'outside_color' => 0x6464C86F,
+            'text_color' => 0x80FF8000,
+            'text_size' => 3,
         ],
         'chart' => [
             'bg_color' => 0xFFFFFF7F,
@@ -41,8 +41,10 @@ final class Settings implements \ArrayAccess
         ],
         'axis' => [
             'color' => 0xc0c0c000,
-            'thickness' => 3,
+            'thickness' => 2,
             'extra_pixels' => 3,
+            'arrow_height' => 8,
+            'arrow_width' => 4,
             'sprints' => [
                 'text_color' => 0x50505000,
                 'text_size' => 2,
@@ -64,8 +66,8 @@ final class Settings implements \ArrayAccess
             'num' => 10,
         ],
         'average' => [
-            'color_up' => 0x00ff0000,
-            'color_down' => 0xff000000,
+            'color_up' => 0x4Dff4D00,
+            'color_down' => 0xFF4D4D00,
             'thickness' => 3,
             'pin_thickness' => 5
         ],
