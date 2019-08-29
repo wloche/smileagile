@@ -8,6 +8,7 @@
 namespace Surveys;
 
 use Core\Patch;
+use Core\Settings;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use RuntimeException;
@@ -48,8 +49,11 @@ class Controller
             throw new HttpNotFoundException($request, "Team does not exist");
         }
 
+        $is_closed = \Core\Request::getQueryParam($request, 'is_closed', \Core\Request::TYPE_BOOL);
+        $limit = \Core\Request::getQueryParam($request, 'limit', \Core\Request::TYPE_INT)
+            ?: Settings::getInstance()->sprints->num;;
         $mapper = new Mapper($container['db']($container));
-        $surveys = $mapper->getByTeamId($team_id);
+        $surveys = $mapper->getByTeamId($team_id, $is_closed, $limit);
 
         $res = [];
         /* @var $survey Entity */

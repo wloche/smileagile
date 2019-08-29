@@ -28,19 +28,20 @@ class Entities extends \Core\Entities
     /**
      * Get the Surveys that belong to a team
      *
-     * @param $team_id
-     * @param int $last
+     * @param int $team_id
+     * @param bool $is_closed
+     * @param int $limit
      *
      * @return self
      */
-    public function getByTeamId($team_id, $last = 10)
+    public function getByTeamId($team_id, $is_closed = null, $limit)
     {
         global $container;
 
         $this->setOptions(parent::START_WITH_ONE);
 
         $surveyMapper = new Mapper($container['db']($container));
-        $this->_setEntities($surveyMapper->getByTeamId($team_id));
+        $this->_setEntities($surveyMapper->getByTeamId($team_id, $is_closed, $limit));
 
         return $this;
     }

@@ -26,6 +26,8 @@ class Controller
      * @param array $args
      *
      * @return Response
+     *
+     * @todo Implement limit parameter
      */
     public static function draw(Request $request, Response $response, array $args) {
         global $container;
@@ -39,7 +41,7 @@ class Controller
         $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
         /* @var $survey \Surveys\Entity */
-        foreach ($surveys->getByTeamId($team_id) as $rank => $survey) {
+        foreach ($surveys->getByTeamId($team_id, true, 10) as $rank => $survey) {
             /* @var $vote \Votes\Entity */
             foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
                 $votes->add($rank, $vote->getHappiness());
