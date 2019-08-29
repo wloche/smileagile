@@ -19,21 +19,67 @@ use Slim\Exception\HttpBadRequestException;
 class Request
 {
 
+    /** @var string Boolean type */
+    public const TYPE_BOOL = 'bool';
+    /** @var string Boolean type */
+    public const TYPE_INT = 'int';
+    /** @var string Boolean type */
+    public const TYPE_STRING = 'string';
+
     /**
      * Get a specific parameter from @link ServerRequestInterface
      *
      * @param ServerRequestInterface $request
      * @param string $param
+     * @param string $type
      * @param mixed $default
-     * @return mixed|null
+     *
+     * @return bool|string|int|null
+     *
+     * @throws \OutOfRangeException
      */
-    public static function getQueryParam(ServerRequestInterface $request, string $param, $default = null)
+    public static function getQueryParam(ServerRequestInterface $request, string $param, $type = self::TYPE_STRING, $default = null)
     {
         $queryParams = $request->getQueryParams();
         if (array_key_exists($param, $queryParams)) {
-            return $queryParams[$param];
+            return self::_setType($queryParams[$param], $type);
         }
         return $default;
+    }
+
+    /**
+     * Set a given type to a variable
+     *
+     * @param $value
+     * @param $type
+     *
+     * @return bool|string|int|null
+     *
+     * @throws \OutOfRangeException
+     */
+    private static function _setType($value, $type)
+    {
+        switch ($type) {
+            case self::TYPE_BOOL:
+                switch ($value) {
+                    case 'true': return true;
+                    case 'false': return false;
+                }
+                return null;
+
+            case self::TYPE_INT:
+                $v = $value;
+                if (!settype($v, 'int')) {
+                    return null;
+                }
+                return $v;
+
+            case self::TYPE_STRING:
+                return (string) $value;
+
+            default:
+                throw new \OutOfRangeException(__CLASS__ . '::' . __METHOD__ . '(): Type must be one the defined constants');
+        }
     }
 
     /**

@@ -14,28 +14,33 @@ namespace Surveys;
  */
 class Mapper extends \Core\Mapper
 {
+
     /**
      * Get last n closed surveys
      *
-     * @param $team_id
+     * @param int $team_id
+     * @param bool|null $is_closed
+     * @param int $limit
+     *
      * @return array of Entity
      *
      * @throws \OutOfBoundsException
      */
-    public function getByTeamId($team_id, $last = 10) {
+    public function getByTeamId($team_id, $is_closed = null, int $limit) {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \OutOfBoundsException('"team_id" must be an INT');
         }
-        if (!$last = filter_var($last, FILTER_SANITIZE_NUMBER_INT)) {
+        if (!$limit = filter_var($limit, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \OutOfBoundsException('"last" must be an INT');
         }
 
         $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
-            where svy.team_id = :team_id and svy.is_closed = :is_closed
-            order by svy.valid_from desc, survey_id desc
-            limit $last";
+            where svy.team_id = :team_id"
+            . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
+            . " order by svy.valid_from desc, survey_id desc
+            limit $limit";
 
 //        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to, svy.valid_from, svy.is_anonymous, svy.is_closed
 //                    , @curRank := @curRank - 1 AS rank
@@ -45,7 +50,12 @@ class Mapper extends \Core\Mapper
 //            limit $last";
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => true]);
+        $result = $stmt->execute(
+            array_merge(
+                ($is_closed !== null)?['is_closed' => $is_closed]:[],
+                ['team_id' => $team_id]
+            )
+        );
 
         $results = [];
         if ($result) {
