@@ -10,7 +10,7 @@ namespace Health;
 use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Core\Env as Env;
+use Core\Env;
 
 /**
  * Class Controller
@@ -39,24 +39,26 @@ class Controller
      * Return service health status
      *
      * - app
-     * -- message: Application is running, version Env::getVersion()
+     * -- name: 'Team Happiness Service'
+     * -- message: Application is running, @see version Env::getVersion()
      * -- success: true
      * - database
      * -- message: string
      * -- success: boolean
+     * - environment
+     * -- is_dev: @see Env::isDev()
      *
      * @uses Env::getVersion()
      * @param Request $request
      * @param Response $response
      * @param array $args
+     *
      * @return Response
      */
     public static function health(Request $request, Response $response, array $args) {
         global $container;
 
         /* @var $container['db'] PDO */
-        //$container['db']($container)->commit();
-
         try {
             $mapper = new Mapper($container['db']($container));
 
@@ -72,7 +74,7 @@ class Controller
                 ];
             }
 
-        } catch (\PDOException $e) {
+        } catch (PDOException $e) {
             $dbHealth = [
                 'status' => false,
                 'message' => $e->getCode() . ': ' . $e->getMessage()
@@ -81,12 +83,16 @@ class Controller
 
         $health = [
             'app' => [
+                'name'    => 'Team :) Service',
                 'message' => 'Application is running, version ' . Env::getVersion(),
                 'success' => true
             ],
             'database' => [
                 'message' => $dbHealth['message'],
                 'success' => $dbHealth['status']
+            ],
+            'environment' => [
+                'is_dev' => Env::isDev()
             ]
         ];
         $response->getBody()->write(json_encode($health));
