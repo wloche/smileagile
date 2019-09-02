@@ -380,5 +380,10 @@ INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (312, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (312, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (312, 3);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (312, 2);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (313, 3);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (313, 2);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (313, 2);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (313, 2);
+INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (313, 2);
 
 COMMIT;
