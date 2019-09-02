@@ -301,7 +301,7 @@ INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (310, 'Sprint 2019 WK27 F/Bender', 3, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (311, 'Sprint 2019 WK29 F/Bender', 3, uuid(), true, true);
 INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (312, 'Sprint 2019 WK31 F/Bender', 3, uuid(), true, true);
-INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (313, 'Sprint 2019 WK33 F/Bender', 3, uuid(), true, false);
+INSERT INTO `team_happiness`.`survey` (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`) VALUES (313, 'Sprint 2019 WK33 F/Bender', 3, uuid(), true, true);
 
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (301, 5);
 INSERT INTO `team_happiness`.`vote` (`survey_id`, `happiness`) VALUES (301, 5);
