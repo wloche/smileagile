@@ -49,7 +49,7 @@ $container['db'] = function ($c) {
 
     $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
         ? $_SERVER['RDS_USERNAME']
-        : 'th_user';
+        : 'thUser';
     $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
         ? $_SERVER['RDS_PASSWORD']
         : 'MySDB4TH';
@@ -98,6 +98,8 @@ $app->patch('/surveys/{survey_uuid}', "\Surveys\Controller::update");
 //- Votes
 /* @uses \Votes\Controller::post() */
 $app->post('/surveys/{survey_uuid}/votes', "Votes\Controller::post");
+/* @uses \Votes\Controller::count() */
+$app->get('/surveys/{survey_uuid}/votes/count', "Votes\Controller::count");
 
 //- Teams
 /* @uses \Teams\Controller::getAll() */
