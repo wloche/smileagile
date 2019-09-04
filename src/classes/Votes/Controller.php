@@ -20,7 +20,7 @@ use \Slim\Exception\HttpBadRequestException;
 class Controller
 {
     /**
-     * Create a Vote
+     * Create a Vote on a given survey_uuid
      *
      * @param Request $request
      * @param Response $response
@@ -34,22 +34,12 @@ class Controller
      */
     public static function post(Request $request, Response $response, array $args) {
         global $container;
-        $survey_uuid = $args['survey_uuid'];
 
-        $container['logger']($container)->addInfo("POST vote for survey #$survey_uuid");
-
-        try {
-            $mapper = new \Surveys\Mapper($container['db']($container));
-            $survey = $mapper->getByUuid($survey_uuid);
-        } catch (\Exception $e) {
-            $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new HttpNotFoundException($request, "Survey does not exist");
-        }
-
+        $survey = self::_getSurveyByUuid($request, $args);
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $container['logger']($container)->addError("POST vote for survey #$survey_uuid is closedsafa");
+            $container['logger']($container)->addError("POST vote for survey #{$args['survey_uuid']} is closed");
             throw new \RuntimeException("Survey is closed", 405);
         }
 
@@ -67,4 +57,69 @@ class Controller
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
+
+    /**
+     * Count on Vote for a given survey_uuid
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     *
+     * @return Response
+     *
+     * @throws HttpBadRequestException
+     * @throws HttpNotFoundException
+     */
+    public static function count(Request $request, Response $response, array $args)
+    {
+        global $container;
+
+        $survey = self::_getSurveyByUuid($request, $args);
+
+        try {
+            $mapper = new Mapper($container['db']($container));
+            $count = $mapper->getCountBySurveyId($survey->getSurveyId());
+        } catch (\Exception $e) {
+            $container['logger']($container)->addError($e->getMessage());
+            throw new HttpBadRequestException($request, 'Count Votes cannot be fetched');
+        }
+
+        $response->getBody()->write(json_encode(['count' => $count]));
+
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Get a Survey given its UUID
+     *
+     * @param Request $request
+     * @param array   $args
+     *
+     * @return \Surveys\Entity
+     *
+     * @throws HttpBadRequestException
+     * @throws HttpNotFoundException
+     */
+    private static function _getSurveyByUuid(Request $request, $args)
+    {
+        if (!array_key_exists('survey_uuid', $args)) {
+            throw new HttpBadRequestException($request, 'Missing survey_uuid in path');
+        }
+
+        global $container;
+
+        $survey_uuid = $args['survey_uuid'];
+
+        try {
+            $mapper = new \Surveys\Mapper($container['db']($container));
+            $survey = $mapper->getByUuid($survey_uuid);
+        } catch (\Exception $e) {
+            $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
+            throw new HttpNotFoundException($request, "Survey does not exist");
+        }
+
+        return $survey;
+    }
+
 }

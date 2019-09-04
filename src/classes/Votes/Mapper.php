@@ -48,6 +48,39 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get #votes of a given Survey
+     *
+     * @param int $survey_id
+     *
+     * @return int
+     *
+     * @throws \RuntimeException
+     */
+    public function getCountBySurveyId($survey_id) {
+        if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new \RuntimeException('"survey_id" must be an INT');
+        }
+
+        $sql = "SELECT count(vte.vote_id) as 'nb'
+            from vote vte
+            where vte.survey_id = :survey_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['survey_id' => $survey_id]);
+
+        if ($result) {
+            $results = $stmt->fetchAll();
+            if (count($results) !== 1) {
+                throw new \RuntimeException('Votes for this survey cannot be fetched');
+            }
+
+            return (int) $results[0]['nb'];
+        }
+
+        return 0;
+    }
+
+    /**
      * Get one vote by its ID
      *
      * @param int $vote_id

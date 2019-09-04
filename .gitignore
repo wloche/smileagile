@@ -2,3 +2,5 @@
 vendor/
 # Ignore Zips folder
 zips/
+# composer.lock file
+/composer.lock
