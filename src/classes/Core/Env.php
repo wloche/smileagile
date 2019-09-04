@@ -20,7 +20,7 @@ class Env
     /** Minor version */
     const VERSION_MINOR = 3;
     /** Patch version */
-    const VERSION_PATCH = 61;
+    const VERSION_PATCH = 62;
 
     /**
      * Is-it a dev instance?
