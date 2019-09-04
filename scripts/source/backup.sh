@@ -1,3 +1,7 @@
+#!/bin/bash
+
+cd "$(dirname "$0")"
 cd ../..;
-# zip -r zips/team_happiness-0.3.2.zip .ebextensions/ opt/ public/ scripts/ src/ composer.json
-zip -r zips/team_happiness-0.3.62.zip .ebextensions/ public/ scripts/ src/ composer.json
+
+version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
+zip -r zips/team_happiness-${version}.zip .ebextensions/ public/ scripts/ src/ composer.json
