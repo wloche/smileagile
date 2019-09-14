@@ -15,7 +15,7 @@ use \Core\Settings;
  *
  * @package Charts
  */
-class Controller
+class Controller extends \Core\Controller
 {
 
     /**
@@ -29,15 +29,15 @@ class Controller
      *
      * @todo Implement limit parameter
      */
-    public static function draw(Request $request, Response $response, array $args) {
-        global $container;
+    public function draw(Request $request, Response $response, array $args)
+    {
         $team_id = (int) $args['team_id'];
 
-        $container['logger']($container)->addInfo("GET chart for team #$team_id");
+        $this->getModule('logger')->addInfo("GET chart for team #$team_id");
 
-        $surveys = new \Surveys\Entities();
+        $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
 
-        $voteMapper = new \Votes\Mapper($container['db']($container));
+        $voteMapper = new \Votes\Mapper($this->getModule('db'));
         $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
         /* @var $survey \Surveys\Entity */

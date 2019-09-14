@@ -7,8 +7,10 @@
 
 namespace Surveys;
 
+use Core\Exception\Conflict;
 use Core\Patch;
 use Core\Settings;
+use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use RuntimeException;
@@ -21,7 +23,7 @@ use Slim\Exception\HttpBadRequestException;
  *
  * @package Surveys
  */
-class Controller
+class Controller extends \Core\Controller
 {
     /**
      * Get all the Surveys
@@ -34,25 +36,24 @@ class Controller
      *
      * @throws HttpNotFoundException
      */
-    public static function getAll(Request $request, Response $response, array $args) {
-        global $container;
+    public function getAll(Request $request, Response $response, array $args)
+    {
         $team_id = (int) $args['team_id'];
 
-        $container['logger']($container)->addInfo("GET surveys for team #$team_id");
-        //$this->logger->addInfo('GET surveys');
+        $this->getModule('logger')->addInfo("GET surveys for team #$team_id");
 
         try {
-            $mapper = new \Teams\Mapper($container['db']($container));
+            $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
-        } catch (RuntimeException $e) {
-            $container['logger']($container)->addError("GET team #$team_id: team does not exist");
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError("GET team #$team_id: team does not exist");
             throw new HttpNotFoundException($request, "Team does not exist");
         }
 
         $is_closed = \Core\Request::getQueryParam($request, 'is_closed', \Core\Request::TYPE_BOOL);
         $limit = \Core\Request::getQueryParam($request, 'limit', \Core\Request::TYPE_INT)
             ?: Settings::getInstance()->sprints->num;;
-        $mapper = new Mapper($container['db']($container));
+        $mapper = new Mapper($this->getModule('db'));
         $surveys = $mapper->getByTeamId($team_id, $is_closed, $limit);
 
         $res = [];
@@ -75,32 +76,35 @@ class Controller
      *
      * @return Response
      *
-     * @throws HttpBadRequestException
      * @throws HttpNotFoundException
+     * @throws Conflict
      */
-    public static function create(Request $request, Response $response, array $args) {
-        global $container;
+    public function create(Request $request, Response $response, array $args)
+    {
+        $team_id = (int)$args['team_id'];
 
-        $team_id = (int) $args['team_id'];
-
-        $container['logger']($container)->addInfo("POST team #$team_id a new survey");
+        $this->getModule('logger')->addInfo("POST team #$team_id a new survey");
 
         try {
-            $mapper = new \Teams\Mapper($container['db']($container));
+            $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
-        } catch (RuntimeException $e) {
-            $container['logger']($container)->addError("POST team #$team_id a new survey, team does not exist");
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError("POST team #$team_id a new survey, team does not exist");
             throw new HttpNotFoundException($request, "Team does not exist");
         }
 
-        try {
-            $survey = new Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
+        $survey = new Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
 
-            $mapper = new Mapper($container['db']($container));
+        try {
+            $mapper = new Mapper($this->getModule('db'));
             $newSurvey = $mapper->save($survey);
-        } catch (\Exception $e) {
-            $container['logger']($container)->addError($e->getMessage());
-            throw new HttpBadRequestException($request, 'Survey cannot be inserted');
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Survey already exist');
+            }
+
+            throw $e;
         }
 
         $response->getBody()->write($newSurvey->toJson());
@@ -126,25 +130,25 @@ class Controller
      * @throws HttpNotFoundException
      * @throws HttpNotImplementedException
      */
-    public static function update(Request $request, Response $response, array $args) {
-        global $container;
+    public function update(Request $request, Response $response, array $args)
+    {
         $survey_uuid = $args['survey_uuid'];
 
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
 
-        $container['logger']($container)->addInfo("UPDATE survey UUID #$survey_uuid");
+        $this->getModule('logger')->addInfo("UPDATE survey UUID #$survey_uuid");
 
         try {
-            $mapper = new Mapper($container['db']($container));
+            $mapper = new Mapper($this->getModule('db'));
             $survey = $mapper->getByUuid($survey_uuid);
-        } catch (\Exception $e) {
-            $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
             throw new HttpNotFoundException($request, "Survey does not exist");
         }
 
-        $container['logger']($container)->addInfo("UPDATE survey #{$survey->getId()}");
+        $this->getModule('logger')->addInfo("UPDATE survey #{$survey->getId()}");
 
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {

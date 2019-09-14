@@ -7,15 +7,17 @@
 
 namespace Teams;
 
+use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use Slim\Exception\HttpInternalServerErrorException;
 
 /**
  * Class Controller
  *
  * @package Teams
  */
-class Controller
+class Controller extends \Core\Controller
 {
 
     /**
@@ -26,12 +28,11 @@ class Controller
      *
      * @return Response
      */
-    public static function getAll(Request $request, Response $response) {
-        global $container;
-        $container['logger']($container)->addInfo('GET teams');;
-        //$this->logger->addInfo('GET surveys');
+    public function getAll(Request $request, Response $response)
+    {
+        $this->getModule('logger')->addInfo('GET teams');
 
-        $mapper = new Mapper($container['db']($container));
+        $mapper = new Mapper($this->getModule('db'));
         $teams = $mapper->get();
 
         $res = [];
@@ -52,19 +53,18 @@ class Controller
      * @param array $args
      *
      * @return Response
+     *
+     * @throws NotFound
      */
-    public static function getOne(Request $request, Response $response, array $args) {
-
+    public function getOne(Request $request, Response $response, array $args)
+    {
         $team_id = (int) $args['team_id'];
+        $this->getModule('logger')->addInfo("GET team #$team_id");
 
-        global $container;
-        $container['logger']($container)->addInfo("GET team #$team_id");;
-        //$this->logger->addInfo('GET surveys');
-
-        $mapper = new Mapper($container['db']($container));
+        $mapper = new Mapper($this->getModule('db'));
         $team = $mapper->getById($team_id);
 
-        $response->withAddedHeader('Content-Type', 'application/json; charset=utf-8');
+        //$response->withAddedHeader('Content-Type', 'application/json; charset=utf-8');
         $response->getBody()->write($team->toJson());
 
         return $response->withHeader('Content-Type', 'application/json');

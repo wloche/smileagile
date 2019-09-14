@@ -7,7 +7,7 @@
 
 namespace Surveys;
 
-use \Core\Settings as Settings;
+use \Core\Settings;
 
 /**
  * Class Entities
@@ -16,14 +16,6 @@ use \Core\Settings as Settings;
  */
 class Entities extends \Core\Entities
 {
-
-    /**
-     * Initialization
-     * @todo To be removed?
-     */
-    protected function _init()
-    {
-    }
 
     /**
      * Get the Surveys that belong to a team
@@ -36,11 +28,9 @@ class Entities extends \Core\Entities
      */
     public function getByTeamId($team_id, $is_closed = null, $limit)
     {
-        global $container;
-
         $this->setOptions(parent::START_WITH_ONE);
 
-        $surveyMapper = new Mapper($container['db']($container));
+        $surveyMapper = new Mapper($this->_getDatabase());
         $this->_setEntities($surveyMapper->getByTeamId($team_id, $is_closed, $limit));
 
         return $this;

@@ -5,8 +5,12 @@
  * @package Public
  */
 
+use DI\Container;
+use Slim\Exception\HttpNotFoundException;
 use Slim\Factory\AppFactory;
 use Slim\Middleware\ErrorMiddleware;
+use Psr\Http\Message\ServerRequestInterface;
+
 //$connector = PhpConsole\Connector::getInstance();
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -15,12 +19,14 @@ require __DIR__ . '/../vendor/autoload.php';
 //$config['db']['pass']   = $_SERVER['RDS_PASSWORD'];
 //$config['db']['dbname'] = $_SERVER['RDS_DB_NAME'];
 
-// Instantiate app
-$app = AppFactory::create();
-global $container;
-$container = $app->getContainer();
+// Create Container using PHP-DI
+$container = new Container();
 
-$container['logger'] = function($c) {
+// Set container to create App with on AppFactory
+AppFactory::setContainer($container);
+$app = AppFactory::create();
+
+$container->set('logger', function($c) {
     $logger = new \Monolog\Logger('my_logger');
 
     $file_handler = new \Monolog\Handler\StreamHandler(__DIR__ . '/../logs/app2.log');
@@ -30,16 +36,13 @@ $container['logger'] = function($c) {
 //    $logger->pushHandler($php_console_handler);
 
     return $logger;
-};
+});
 
 /**
  * @param $c
  * @return PDO
  */
-$container['db'] = function ($c) {
-
-    //$db = $c['settings']['db'];
-
+$container->set('db', function ($c) {
     $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
         ? $_SERVER['RDS_HOSTNAME']
         : '127.0.0.1';
@@ -64,7 +67,7 @@ $container['db'] = function ($c) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     return $pdo;
-};
+});
 
 $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
                      ? $_SERVER['DISPLAY_ERROR_DETAILS']
@@ -73,40 +76,87 @@ $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
 // Add error handling middleware
 $callableResolver = $app->getCallableResolver();
 $responseFactory = $app->getResponseFactory();
-$errorMiddleware = new ErrorMiddleware($callableResolver, $responseFactory, $displayErrorDetails, false, false);
+
+// Define Custom Error Handler
+$customErrorHandler = function (
+    ServerRequestInterface $request,
+    Throwable $exception,
+    bool $displayErrorDetails,
+    bool $logErrors,
+    bool $logErrorDetails
+) use ($app) {
+    switch (true) {
+        case is_a($exception, PDOException::class):
+            $payload = ['error' => 'Database error'];
+            $code = 500;
+            break;
+
+        case is_a($exception, \Core\Exception\NotFound::class):
+        case is_a($exception, \Core\Exception\Conflict::class):
+        case is_a($exception, HttpNotFoundException::class):
+        case is_a($exception, HttpInternalServerErrorException::class):
+        case is_a($exception, Slim\Exception\HttpMethodNotAllowedException::class):
+            $payload = ['error' => $exception->getMessage()];
+            $code = $exception->getCode();
+            break;
+
+        default:
+            $payload = ['error' => get_class($exception) . ': Internal Server Error'];
+            $code = 500;
+    }
+
+    if ($logErrors || $logErrorDetails) {
+        $app->getContainer()->get('logger')->error(
+            $payload['error']
+            . '.' . get_class($exception)
+            . ': ' . $exception->getMessage());
+    }
+
+    $response = $app->getResponseFactory()->createResponse();
+    $response->getBody()->write(
+        json_encode($payload, JSON_UNESCAPED_UNICODE)
+    );
+
+    return $response->withStatus($code)
+        ->withHeader('Content-Type', $request->getHeader('Accept'));
+};
+
+// Add Error Middleware
+$errorMiddleware = $app->addErrorMiddleware(true, true, true);
+$errorMiddleware->setDefaultErrorHandler($customErrorHandler);
+
 $app->add($errorMiddleware);
 
 //### Add route callbacks
 //- Root/Core
 /* @uses \Health\Controller::home() */
-$app->get('/', "\Health\Controller::home");
+$app->get('/', Health\Controller::class . ':home');
 /* @uses \Health\Controller::health() */
-$app->get('/health', "\Health\Controller::health");
+$app->get('/health', Health\Controller::class . ':health');
 
 //- Chart
 /* @uses \Charts\Controller::draw() */
-$app->get('/teams/{team_id}/chart', "\Charts\Controller::draw");
+$app->get('/teams/{team_id}/chart', Charts\Controller::class . ':draw');
 
 //- Surveys
 /* @uses \Surveys\Controller::getAll() */
-$app->get('/teams/{team_id}/surveys', "\Surveys\Controller::getAll");
+$app->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll');
 /* @uses \Surveys\Controller::create() */
-$app->post('/teams/{team_id}/surveys', "\Surveys\Controller::create");
+$app->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create');
 /* @uses \Surveys\Controller::update() */
-$app->patch('/surveys/{survey_uuid}', "\Surveys\Controller::update");
+$app->patch('/surveys/{survey_uuid}', Surveys\Controller::class . ':update');
 
 //- Votes
 /* @uses \Votes\Controller::post() */
-$app->post('/surveys/{survey_uuid}/votes', "Votes\Controller::post");
+$app->post('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':post');
 /* @uses \Votes\Controller::count() */
-$app->get('/surveys/{survey_uuid}/votes/count', "Votes\Controller::count");
+$app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
 
 //- Teams
 /* @uses \Teams\Controller::getAll() */
-$app->get('/teams', "\Teams\Controller::getAll");
+$app->get('/teams', Teams\Controller::class . ':getAll');
 /* @uses \Teams\Controller::getOne() */
-$app->get('/teams/{team_id}', "\Teams\Controller::getOne");
-
+$app->get('/teams/{team_id}', Teams\Controller::class . ':getOne');
 
 // https://rigor.com/blog/monitoring-application-health-over-http
 
