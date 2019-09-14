@@ -15,33 +15,44 @@ namespace Core;
 abstract class Entities implements \Iterator
 {
 
-    const START_WITH_ZERO = 0x01;
-    const START_WITH_ONE = 0x02;
-    const KEEP_INDEXES = 0x02;
+    public const START_WITH_ZERO = 0x01;
+    public const START_WITH_ONE = 0x02;
+    public const KEEP_INDEXES = 0x02;
+    public const DEFAULT = self::KEEP_INDEXES;
 
     private $_options;
+    private $_database;
 
     /**
      * @var array Entities
      */
     private $_entities = [];
 
-    final public function __construct($options = self::KEEP_INDEXES)
+    final public function __construct($options = self::KEEP_INDEXES, \PDO $database = null)
     {
         $this->setOptions($options);
+        if (null !== $database) {
+            $this->_database = $database;
+        }
     }
 
     final public function setOptions($options)
     {
         switch ($options) {
+            case self::DEFAULT:
             case self::START_WITH_ZERO:
             case self::START_WITH_ONE:
             case self::KEEP_INDEXES:
                 $this->_options = $options;
                 break;
             default:
-                throw new \OutOfRangeException('Invalid optiop');
+                throw new \OutOfRangeException('Invalid option');
         }
+    }
+
+    final protected function _getDatabase(): \PDO
+    {
+        return $this->_database;
     }
 
     final protected function _getEntities(): array

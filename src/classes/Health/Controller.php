@@ -17,7 +17,7 @@ use Core\Env;
  *
  * @package Health
  */
-class Controller
+class Controller extends \Core\Controller
 {
 
     /**
@@ -26,11 +26,12 @@ class Controller
      * @param Request $request
      * @param Response $response
      * @param array $args
+     *
      * @return Response
      */
-    public static function home(Request $request, Response $response, array $args) {
-        global $container;
-        $container['logger']($container)->addInfo('/Root');;
+    public function home(Request $request, Response $response, array $args)
+    {
+        $this->getModule('logger')->addInfo('/Root');
         $response->getBody()->write('Team happiness is happening :)');
         return $response;
     }
@@ -55,12 +56,10 @@ class Controller
      *
      * @return Response
      */
-    public static function health(Request $request, Response $response, array $args) {
-        global $container;
-
-        /* @var $container['db'] PDO */
+    public function health(Request $request, Response $response, array $args)
+    {
         try {
-            $mapper = new Mapper($container['db']($container));
+            $mapper = new Mapper($this->getModule('db'));
 
             if ($mapper->check()) {
                 $dbHealth = [
@@ -70,15 +69,18 @@ class Controller
             } else {
                 $dbHealth = [
                     'status' => false,
-                    'message' => $mapper->getError()->getCode() . ': ' . $mapper->getError()->getMessage()
+                    'message' => $mapper->getError()->getCode() . ': Cannot connect to DataBase'
                 ];
+
+                $this->getModule('logger')->error(__METHOD__ . '():' . $mapper->getError()->getMessage());
             }
 
         } catch (PDOException $e) {
             $dbHealth = [
                 'status' => false,
-                'message' => $e->getCode() . ': ' . $e->getMessage()
+                'message' => $e->getCode() . ': Cannot connect to DataBase'
             ];
+            $this->getModule('logger')->error(__METHOD__ . '():' . $e->getMessage());
         }
 
         $health = [

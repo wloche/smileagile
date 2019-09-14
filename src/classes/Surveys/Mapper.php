@@ -7,6 +7,9 @@
 
 namespace Surveys;
 
+use Core\Exception\NotFound;
+use Core\Exception\Conflict;
+
 /**
  * Class Mapper
  *
@@ -73,7 +76,7 @@ class Mapper extends \Core\Mapper
      * @return Entity
      *
      * @throws \OutOfBoundsException
-     * @throws \RuntimeException
+     * @throws NotFound
      */
     public function getById($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT) && !$survey_id) {
@@ -93,7 +96,7 @@ class Mapper extends \Core\Mapper
                 return new Entity($res);
             }
         }
-        throw new \RuntimeException("Survey survey_id='$survey_id' does not exist");
+        throw new NotFound("Survey survey_id='$survey_id' does not exist");
     }
 
     /**
@@ -102,13 +105,14 @@ class Mapper extends \Core\Mapper
      * @param string $uuid
      * @return Entity
      *
-     * @throws RuntimeException
+     * @throws NotFound
      */
     public function getByUuid($uuid) {
         $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.uuid = :uuid";
+
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['uuid' => $uuid]);
 
@@ -119,7 +123,7 @@ class Mapper extends \Core\Mapper
             }
         }
 
-        throw new \RuntimeException("Survey uuid='$uuid' does not exist");
+        throw new NotFound("Survey uuid='$uuid' does not exist");
     }
 
     /**

@@ -7,6 +7,8 @@
 
 namespace Votes;
 
+use Core\Exception\Conflict;
+use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Slim\Exception\HttpNotFoundException;
@@ -17,7 +19,7 @@ use \Slim\Exception\HttpBadRequestException;
  *
  * @package Votes
  */
-class Controller
+class Controller extends \Core\Controller
 {
     /**
      * Create a Vote on a given survey_uuid
@@ -31,25 +33,25 @@ class Controller
      *
      * @throws HttpBadRequestException
      * @throws HttpNotFoundException
+     * @throws Conflict
      */
-    public static function post(Request $request, Response $response, array $args) {
-        global $container;
-
-        $survey = self::_getSurveyByUuid($request, $args);
+    public function post(Request $request, Response $response, array $args)
+    {
+        $survey = $this->_getSurveyByUuid($request, $args);
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $container['logger']($container)->addError("POST vote for survey #{$args['survey_uuid']} is closed");
-            throw new \RuntimeException("Survey is closed", 405);
+            $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
+            throw new Conflict("Survey is closed");
         }
 
         try {
             $vote = new Entity(['survey_id'     => $survey->getSurveyId()] + $request->getQueryParams());
 
-            $mapper = new Mapper($container['db']($container));
+            $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
         } catch (\Exception $e) {
-            $container['logger']($container)->addError($e->getMessage());
+            $this->getModule('logger')->addError($e->getMessage());
             throw new HttpBadRequestException($request, 'Vote cannot be inserted');
         }
 
@@ -71,19 +73,12 @@ class Controller
      * @throws HttpBadRequestException
      * @throws HttpNotFoundException
      */
-    public static function count(Request $request, Response $response, array $args)
+    public function count(Request $request, Response $response, array $args)
     {
-        global $container;
+        $survey = $this->_getSurveyByUuid($request, $args);
 
-        $survey = self::_getSurveyByUuid($request, $args);
-
-        try {
-            $mapper = new Mapper($container['db']($container));
-            $count = $mapper->getCountBySurveyId($survey->getSurveyId());
-        } catch (\Exception $e) {
-            $container['logger']($container)->addError($e->getMessage());
-            throw new HttpBadRequestException($request, 'Count Votes cannot be fetched');
-        }
+        $mapper = new Mapper($this->getModule('db'));
+        $count = $mapper->getCountBySurveyId($survey->getSurveyId());
 
         $response->getBody()->write(json_encode(['count' => $count]));
 
@@ -101,21 +96,19 @@ class Controller
      * @throws HttpBadRequestException
      * @throws HttpNotFoundException
      */
-    private static function _getSurveyByUuid(Request $request, $args)
+    private function _getSurveyByUuid(Request $request, $args)
     {
         if (!array_key_exists('survey_uuid', $args)) {
             throw new HttpBadRequestException($request, 'Missing survey_uuid in path');
         }
 
-        global $container;
-
         $survey_uuid = $args['survey_uuid'];
 
         try {
-            $mapper = new \Surveys\Mapper($container['db']($container));
+            $mapper = new \Surveys\Mapper($this->getModule('db'));
             $survey = $mapper->getByUuid($survey_uuid);
-        } catch (\Exception $e) {
-            $container['logger']($container)->addError("POST vote for survey #$survey_uuid does not exist");
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
             throw new HttpNotFoundException($request, "Survey does not exist");
         }
 
