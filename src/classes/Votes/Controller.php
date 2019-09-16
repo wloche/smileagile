@@ -9,6 +9,7 @@ namespace Votes;
 
 use Core\Exception\Conflict;
 use Core\Exception\NotFound;
+use Core\Exception\Range;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Slim\Exception\HttpNotFoundException;
@@ -50,9 +51,12 @@ class Controller extends \Core\Controller
 
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
+        } catch (\OutOfBoundsException $e) {
+            $this->getModule('logger')->addError($e->getMessage());
+            throw new Range('Vote cannot be inserted: ' . $e->getMessage());
         } catch (\Exception $e) {
             $this->getModule('logger')->addError($e->getMessage());
-            throw new HttpBadRequestException($request, 'Vote cannot be inserted');
+            throw new Range('Vote cannot be inserted');
         }
 
         $response->getBody()->write($newVote->toJson());
