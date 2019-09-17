@@ -10,7 +10,7 @@ namespace Teams;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Slim\Exception\HttpInternalServerErrorException;
+use Core\Exception\Conflict;
 
 /**
  * Class Controller
@@ -68,6 +68,45 @@ class Controller extends \Core\Controller
         $response->getBody()->write($team->toJson());
 
         return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Create a Team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws \Core\Exception\Range
+     * @throws \Slim\Exception\HttpBadRequestException
+     */
+    public function create(Request $request, Response $response, array $args)
+    {
+        $this->getModule('logger')->addInfo("POST team");
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $team = new Entity($parsedBody);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newTeam = $mapper->save($team);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Team already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
 }

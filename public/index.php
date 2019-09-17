@@ -91,6 +91,7 @@ $customErrorHandler = function (
             $code = 500;
             break;
 
+        case is_a($exception, \Core\Exception\Range::class):
         case is_a($exception, \Core\Exception\NotFound::class):
         case is_a($exception, \Core\Exception\Conflict::class):
         case is_a($exception, HttpNotFoundException::class):
@@ -157,6 +158,8 @@ $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':coun
 $app->get('/teams', Teams\Controller::class . ':getAll');
 /* @uses \Teams\Controller::getOne() */
 $app->get('/teams/{team_id}', Teams\Controller::class . ':getOne');
+/* @uses \Teams\Controller::create() */
+$app->post('/teams', Teams\Controller::class . ':create');
 
 // https://rigor.com/blog/monitoring-application-health-over-http
 

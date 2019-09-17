@@ -70,4 +70,32 @@ class Mapper extends \Core\Mapper
         throw new NotFound("Team id='$team_id' does not exist");
     }
 
+    /**
+     * Save a Team
+     *
+     * @param Entity $team
+     *
+     * @return Entity
+     *
+     * @throws \RuntimeException
+     */
+    public function save(Entity $team)
+    {
+        $entity = clone $team;
+
+        $sql = "insert into team
+            (user_id, uuid, name) values
+            (:user_id, :uuid, :name)";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(false));
+
+        if (!$result) {
+            throw new \RuntimeException("could not save record");
+        }
+
+        $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
+
 }

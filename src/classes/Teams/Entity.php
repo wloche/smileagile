@@ -7,6 +7,8 @@
 
 namespace Teams;
 
+use \Core\Exception\Range;
+
 /**
  * Class Entity
  *
@@ -28,15 +30,32 @@ class Entity extends \Core\DatabaseEntity
      * and create the class
      *
      * @param array $data The data to use to create
+     *
+     * @throws Range
+     *
+     * @todo Sanity checks
      */
     public function __construct(array $data) {
-        // no id if we're creating
-        if (isset($data['team_id'])) {
-            $this->team_id = $data['team_id'];
+        $this->team_id = $data['team_id'] ?? null;
+
+        if (!array_key_exists('user_id', $data)) {
+            throw new Range('"user_id" is mandatory');
+        }
+        $this->user_id = (int) $data['user_id'];
+
+        if (!array_key_exists('uuid', $data)) {
+            $this->uuid = bin2hex(random_bytes(18));
+        } else {
+            $this->uuid = $data['uuid'];
         }
 
-        $this->user_id = $data['user_id'];
-        $this->uuid = $data['uuid'];
+        $data['name'] = trim($data['name'] ?? '');
+        if (!$data['name']) {
+            throw new Range('"name" is mandatory');
+        }
+        if (strlen($data['name']) > 45) {
+            throw new Range('"name" cannot exceed 45 chars');
+        }
         $this->name = $data['name'];
     }
 
@@ -45,6 +64,18 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->getTeamId();
     }
+
+    /**#@+ Setter */
+    public function setId($id): void
+    {
+        $this->setTeamId($id);
+    }
+
+    public function setTeamId($team_id): int
+    {
+        return $this->team_id = (int) $team_id;
+    }
+    /**#@- */
 
     /**#@+ Getter */
     public function getTeamId()
@@ -68,14 +99,17 @@ class Entity extends \Core\DatabaseEntity
     /**
      * @inheritDoc
      */
-    public function toArray($includeKey = true)
+    public function toArray($includeKey = true): array
     {
-        return [
-            'team_id'   => $this->getTeamId(),
-            'user_id'   => $this->getUserId(),
-            'uuid'      => $this->getUuid(),
-            'name'      => $this->getName()
-        ];
+        return
+            array_merge(
+                $includeKey ? ['team_id' => $this->getTeamId()] : [],
+                [
+                    'user_id'   => $this->getUserId(),
+                    'uuid'      => $this->getUuid(),
+                    'name'      => $this->getName()
+                ]
+            );
     }
 
 }

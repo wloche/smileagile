@@ -95,24 +95,27 @@ class Request
     {
         $header = $request->getHeader('Content-type');
         if (count($header) !== 1) {
-            throw new BadHeaderException("'Content-type' header must be present", 500);
+            throw new HttpBadRequestException("'Content-type' header must be present", 500);
         }
 
         switch ($request->getMethod()) {
             case RequestMethodInterface::METHOD_PATCH:
+            case RequestMethodInterface::METHOD_POST:
                 $body = file_get_contents('php://input');
 
                 if ($header[0] == 'application/json') {
-                    $arr = @json_decode($body, true);
-                    if (json_last_error() != JSON_ERROR_NONE) {
+                    $json = @json_decode($body, true);
+                    if (json_last_error() !== JSON_ERROR_NONE) {
                         throw new HttpBadRequestException($request, 'JSON Body expected: ' . json_last_error_msg());
                     }
 
-                    $patches = new Patches($arr);
-
-                    return $patches;
+                    if ($request->getMethod() === RequestMethodInterface::METHOD_PATCH) {
+                        return new Patches($json);
+                    }
+                    return $json;
                 }
                 break;
+
             default:
                 return $request->getParsedBody();
         }
