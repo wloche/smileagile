@@ -22,3 +22,8 @@ Generating autoload files`
 Debug perspective:
 https://chrome.google.com/webstore/detail/php-console/nfhmhhlpfleoednkpnnnkolmclajemef
 
+
+
+
+php-di/php-di suggests installing doctrine/annotations (Install it if you want to use annotations (version ~1.2))
+php-di/php-di suggests installing ocramius/proxy-manager (Install it if you want to use lazy injection (version ~2.0))
