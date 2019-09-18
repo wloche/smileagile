@@ -16,11 +16,11 @@ class Env
 {
 
     /** Major version */
-    const VERSION_MAJOR = 0;
+    private const VERSION_MAJOR = 0;
     /** Minor version */
-    const VERSION_MINOR = 4;
+    private const VERSION_MINOR = 4;
     /** Patch version */
-    const VERSION_PATCH = 1;
+    private const VERSION_PATCH = 1;
 
     /**
      * Is-it a dev instance?
@@ -28,7 +28,7 @@ class Env
      * @return bool
      * @todo Code it thanks to AWS $_SERVER values
      */
-    public static function isDev()
+    public static function isDev(): bool
     {
         return false;
     }
@@ -37,7 +37,7 @@ class Env
      * Get the current version
      * @return string
      */
-    public static function getVersion()
+    public static function getVersion(): string
     {
         return implode('.', [self::VERSION_MAJOR, self::VERSION_MINOR, self::VERSION_PATCH]);
     }
@@ -47,7 +47,7 @@ class Env
      * @return string
      * @todo Code it thanks to AWS $_SERVER values
      */
-    public static function getApiKey()
+    public static function getApiKey(): string
     {
         return '';
     }
