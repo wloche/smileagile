@@ -79,7 +79,7 @@ final class Settings implements \ArrayAccess
         ],
     ];
 
-    /** @var array */
+    /** @var array Data */
     private $_data;
     /** @var self Singleton */
     private static $_instance;
