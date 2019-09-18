@@ -1,12 +1,16 @@
 <?php
 /**
  * Class HealthTest
+ *
+ * @package IntegrationTests
  */
 
 use GuzzleHttp\Client as HttpClient;
 
 /**
  * Class HealthTest
+ *
+ * @package IntegrationTests
  */
 class HealthTest extends PHPUnit\Framework\TestCase
 {

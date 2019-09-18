@@ -136,7 +136,7 @@ class App
             );
 
             return $response->withStatus($code)
-                ->withHeader('Content-Type', $request->getHeader('Accept'));
+                ->withHeader('Content-Type', 'application/json');
         };
 
         // Add Error Middleware
@@ -189,6 +189,8 @@ class App
         $app->get('/teams/{team_id}', Teams\Controller::class . ':getOne');
         /* @uses \Teams\Controller::create() */
         $app->post('/teams', Teams\Controller::class . ':create');
+        /* @uses \Teams\Controller::delete() */
+        $app->delete('/teams/{team_id}', Teams\Controller::class . ':delete');
     }
 
     /**

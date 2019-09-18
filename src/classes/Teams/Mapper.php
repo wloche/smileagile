@@ -7,7 +7,10 @@
 
 namespace Teams;
 
+use Core\Env;
+use Core\Exception\Forbidden;
 use \Core\Exception\NotFound;
+use Core\Exception\Runtime;
 
 /**
  * Class Mapper
@@ -63,8 +66,6 @@ class Mapper extends \Core\Mapper
             if ($res !== false) {
                 return new Entity($res);
             }
-        } else {
-            die($stmt->errorCode());
         }
 
         throw new NotFound("Team id='$team_id' does not exist");
@@ -96,6 +97,35 @@ class Mapper extends \Core\Mapper
 
         $entity->setId($this->db->lastInsertId());
         return $entity;
+    }
+
+    /**
+     * Delete a Team
+     *
+     * @param $team_id
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Forbidden
+     */
+    public function delete($team_id)
+    {
+        //--- Sanity + check it exists => NotFound
+        $team = $this->getById($team_id);
+
+        if (!Env::isDev()) {
+            throw new Forbidden('Teams cannot only be deleted in DEV');
+        }
+
+        //--- Delete the team
+        $sql = "DELETE from team
+            where team_id = :team_id";
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['team_id' => $team->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Team #{$team->getId()}");
+        }
     }
 
 }

@@ -7,10 +7,13 @@
 
 namespace Teams;
 
+use Core\Env;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Exception\Conflict;
+use Core\Exception\Forbidden;
+use Core\Exception\Runtime;
 
 /**
  * Class Controller
@@ -107,6 +110,35 @@ class Controller extends \Core\Controller
         $response->getBody()->write($newTeam->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Create a Team
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Forbidden
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function delete(Request $request, Response $response, array $args)
+    {
+        $team_id = (int) $args['team_id'];
+        $this->getModule('logger')->addInfo("DELETE team#$team_id");
+
+        if (!Env::isDev()) {
+            throw new Forbidden('Teams cannot only be deleted in DEV');
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($team_id);
+
+        return $response->withStatus(204);
     }
 
 }
