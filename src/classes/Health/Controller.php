@@ -32,8 +32,10 @@ class Controller extends \Core\Controller
     public function home(Request $request, Response $response, array $args)
     {
         $this->getModule('logger')->addInfo('/Root');
-        $response->getBody()->write('Team happiness is happening :)');
-        return $response;
+        $message = [ 'service_name' => 'Team happiness is happening :)' ];
+
+        $response->getBody()->write(json_encode($message));
+        return $response->withHeader('Content-Type', 'application/json');
     }
 
     /**
