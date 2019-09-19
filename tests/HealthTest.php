@@ -14,26 +14,33 @@ use GuzzleHttp\Client as HttpClient;
  */
 class HealthTest extends PHPUnit\Framework\TestCase
 {
-    /** @var HttpClient */
+    /** @var HttpClient Guzzle Http client */
     private $http;
 
-    /** @inheritDoc */
+    /**
+     * This method is called before each test
+     */
     public function setUp()
     {
         $this->http = new HttpClient(['base_uri' => 'http://localhost/']);
     }
 
-    /** @inheritDoc */
-    public function tearDown() {
+    /**
+     * This method is called after each test
+     */
+    public function tearDown()
+    {
         $this->http = null;
     }
 
     /**
-     * @test Test GET /
+     * Test GET /
+     *
+     * @test
      *
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function getRoot()
+    public function getRoot(): void
     {
         $response = $this->http->request('GET', '/');
 
@@ -49,10 +56,12 @@ class HealthTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test GET /health
+     * Test GET /health
+     *
+     * @test
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function getHealth()
+    public function getHealth(): void
     {
         $response = $this->http->request('GET', '/health');
 

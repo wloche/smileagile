@@ -19,19 +19,25 @@ use \Core\Settings;
  */
 class Grid
 {
-    /** @var \Votes\Votes */
+    /** @var \Votes\Votes Votes */
     private $_votes;
 
-    /** @var Settings */
+    /** @var Settings Settings */
     private $_settings;
-    /** @var resource */
+    /** @var resource Image */
     private $_image;
-
+    /** @var array Hash map on allocated colors */
     private $_colorAllocatedHex = [];
 
-    /** @var int  */
-    const VOTE_MAX = 5;
+    /** @var int Max vote */
+    public const VOTE_MAX = 5;
 
+    /**
+     * Grid constructor
+     *
+     * @param Settings $settings
+     * @param \Votes\Votes $votes
+     */
     public function __construct(Settings $settings, \Votes\Votes $votes)
     {
         $this->_settings = $settings;
@@ -39,6 +45,9 @@ class Grid
         $this->_init();
     }
 
+    /**
+     * Destructor
+     */
     public function __destruct()
     {
         imagedestroy($this->_image);
@@ -47,7 +56,7 @@ class Grid
     /**
      * Initialization
      *
-     * @uses \Votes
+     * @uses Votes
      */
     private function _init()
     {
@@ -66,6 +75,11 @@ class Grid
         $this->_axis();
     }
 
+    /**
+     * Get the PNG
+     *
+     * @return false|string
+     */
     public function getImage()
     {
         ob_start();
@@ -91,6 +105,9 @@ class Grid
         return $s;
     }
 
+    /**
+     * Draw the axis
+     */
     private function _axis()
     {
         //--- Axis
@@ -148,10 +165,13 @@ class Grid
     }
 
     /**
+     * Get X based on the sprint
+     *
      * @param int $sprint 1-10
+     *
      * @return int
      */
-    private function _getAbs($sprint)
+    private function _getAbs($sprint): int
     {
         $numSp = $this->_settings->sprints->num;
         if ($sprint > $numSp || $sprint < 0) {
@@ -165,9 +185,11 @@ class Grid
     }
 
     /**
+     * Get Y given a vote
+     *
      * @param int $vote 0-{VOTE_MAX}
+     *
      * @return int
-     * @throws OutOfBoundsException
      */
     private function _getOrd($vote)
     {
@@ -182,7 +204,10 @@ class Grid
     }
 
     /**
+     * Allocate a color
+     *
      * @param $hex RGB + Alpha (00-7f)
+     *
      * @return false|int
      */
     private function _colorAllocateHex($hex)
@@ -201,7 +226,18 @@ class Grid
         );
     }
 
-    private function _gradientEllipseAlpha($cx, $cy, $w, $h, $ic, $oc){
+    /**
+     * Draw a gradient ellipse using alpha
+     *
+     * @param int $cx Center X
+     * @param int $cy Center Y
+     * @param int $w Width
+     * @param int $h Height
+     * @param int $ic Internal color
+     * @param int $oc Outer color
+     */
+    private function _gradientEllipseAlpha($cx, $cy, $w, $h, $ic, $oc)
+    {
         $w = abs($w);
         $h = abs($h);
 
@@ -237,6 +273,13 @@ class Grid
         }
     }
 
+    /**
+     * Draw a Vote (bubble)
+     *
+     * @param int $sprint Sprint [1-10]
+     * @param int $vote Score [0-5]
+     * @param int $num How many votes
+     */
     private function drawVote($sprint, $vote, $num)
     {
         $numSp = $this->_settings->sprints->num;
@@ -260,6 +303,11 @@ class Grid
         imagestring($this->_image, $ts, $this->_getAbs($sprint)-$ts/2, $this->_getOrd($vote)-$ts, $num, $tc);
     }
 
+    /**
+     * Draw the sprint labels
+     *
+     * @param array $sprintNames Sprint names
+     */
     private function drawSprints(array $sprintNames)
     {
         $tc = $this->_colorAllocateHex($this->_settings->axis->sprints->text_color);
@@ -275,6 +323,9 @@ class Grid
         }
     }
 
+    /**
+     * Draw scale
+     */
     private function drawScale()
     {
         $tc = $this->_colorAllocateHex($this->_settings->axis->votes->text_color);
@@ -284,16 +335,23 @@ class Grid
         for ($v = 0; $v <= self::VOTE_MAX; ++$v) {
             imagestring($this->_image, $ts, 2, $this->_getOrd($v)-$ts, $v, $tc);
             imagestring($this->_image, $ts, 2+1, $this->_getOrd($v)-$ts+1, $v, $tcs);
-
         }
     }
 
+    /**
+     * Draw the labels on axis
+     *
+     * @param array $sprintNames Sprint names
+     */
     public function drawLabels(array $sprintNames)
     {
         $this->drawSprints($sprintNames);
         $this->drawScale();
     }
 
+    /**
+     * Draw the votes (bubbles)
+     */
     public function drawVotes()
     {
         foreach ($this->_votes->getAggregatedPerSprint() as $sprint => $votes) {
@@ -303,6 +361,9 @@ class Grid
         }
     }
 
+    /**
+     * Draw the average
+     */
     public function drawAverage()
     {
         $averages = $this->_votes->getAverages();
@@ -316,7 +377,7 @@ class Grid
         $pt = $this->_settings->average->pin_thickness;
 
         foreach ($averages as $sp => $avg) {
-            $c = ($prevAvg < $avg) ? $cUp : $cDown;
+            $c = ($prevAvg <= $avg) ? $cUp : $cDown;
             if ($sp > 1 && null !== $prevAvg && null !== $avg) {
                 for ($i = 0; $i < $t; ++$i) {
                     imageline(
@@ -339,6 +400,9 @@ class Grid
         }
     }
 
+    /**
+     * Draw the deviation
+     */
     public function drawDeviation()
     {
         $deviations = $this->_votes->getDeviations();

@@ -20,11 +20,11 @@ use \Core\Stats;
  */
 class Votes
 {
-    /** @var array */
+    /** @var array Votes */
     private $_votes;
 
     /**
-     * Votes constructor.
+     * Votes constructor
      *
      * @param int $nbSprints
      */
