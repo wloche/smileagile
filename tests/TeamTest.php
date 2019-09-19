@@ -18,7 +18,7 @@ use \Core\Env;
  */
 class TeamTest extends PHPUnit\Framework\TestCase
 {
-    /** @var HttpClient */
+    /** @var HttpClient Guzzle Http client */
     private $http;
 
     /** @var int User Id */
@@ -26,20 +26,26 @@ class TeamTest extends PHPUnit\Framework\TestCase
     /** @var string Team name for tests */
     private $teamName = 'UnitTest';
 
-    /** @inheritDoc */
+    /**
+     * This method is called before each test
+     */
     public function setUp()
     {
         $this->http = new HttpClient(['base_uri' => 'http://localhost/']);
     }
 
-    /** @inheritDoc */
+    /**
+     * This method is called after each test
+     */
     public function tearDown()
     {
         $this->http = null;
     }
 
     /**
-     * @test Test POST /teams
+     * Test POST /teams
+     *
+     * @test
      *
      * @return Entity
      */
@@ -89,7 +95,9 @@ class TeamTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test POST /teams (again, expect a 409)
+     * Test POST /teams (again, expect a 409)
+     *
+     * @test
      * @depends postTeam
      *
      * @param Entity $team
@@ -110,7 +118,9 @@ class TeamTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test GET /teams
+     * Test GET /teams
+     *
+     * @test
      * @depends postTeam
      *
      * @param Entity $team
@@ -148,7 +158,9 @@ class TeamTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test GET /teams/{team_id}
+     * Test GET /teams/{team_id}
+     *
+     * @test
      * @depends postTeam
      *
      * @param Entity $team
@@ -176,7 +188,9 @@ class TeamTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test DELETE /teams/{team_id}
+     * Test DELETE /teams/{team_id}
+     *
+     * @test
      * @depends postTeam
      *
      * @uses Env::isDev() to check wether the delete is authorized
@@ -193,7 +207,9 @@ class TeamTest extends PHPUnit\Framework\TestCase
     }
 
     /**
-     * @test Test DELETE /teams/{team_id} (again, expect a 404)
+     * Test DELETE /teams/{team_id} (again, expect a 404)
+     *
+     * @test
      * @depends postTeam
      *
      * @uses Env::isDev() to check wether the delete is authorized
