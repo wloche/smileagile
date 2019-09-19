@@ -14,21 +14,21 @@ namespace Surveys;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int */
+    /** @var int survey_id */
     protected $survey_id;
-    /** @var string */
+    /** @var string uuid */
     protected $uuid;
-    /** @var string */
+    /** @var string name */
     protected $name;
-    /** @var bool */
+    /** @var bool is_anonymous */
     protected $is_anonymous;
-    /** @var bool */
+    /** @var bool is_closed */
     protected $is_closed;
-    /** @var int */
+    /** @var int team_id */
     protected $team_id;
-    /** @var string */
+    /** @var string valid_from */
     protected $valid_from;
-    /** @var string */
+    /** @var string valid_to */
     protected $valid_to;
 
     /**
@@ -37,7 +37,8 @@ class Entity extends \Core\DatabaseEntity
      *
      * @param array $data The data to use to create
      */
-    public function __construct(array $data) {
+    public function __construct(array $data)
+    {
         // no id if we're creating
         if (isset($data['survey_id'])) {
             $this->survey_id = (int) $data['survey_id'];
@@ -57,69 +58,113 @@ class Entity extends \Core\DatabaseEntity
         @$this->valid_to     = $data['valid_to'];
     }
 
+    /**
+     * Set primary key (survey_id)
+     * @param int $id
+     */
+    public function setId($id)
+    {
+        $this->setSurveyId($id);
+    }
+
+    /**
+     * Set survey_id (the primary key)
+     * @param int $survey_id
+     */
+    public function setSurveyId($survey_id)
+    {
+        $this->survey_id = (int) $survey_id;
+    }
+
+    /**
+     * Set is_closed
+     * @param bool $is_closed
+     */
+    public function setIsClosed($is_closed)
+    {
+        $this->is_closed = (bool) $is_closed;
+    }
+
+
     /** @inheritDoc */
     public function getId()
     {
         return $this->getSurveyId();
     }
 
-    /**#@+ Setter */
-    public function setId($id)
-    {
-        $this->setSurveyId($id);
-    }
-
-    public function setSurveyId($survey_id) {
-        $this->survey_id = (int) $survey_id;
-    }
-
-    public function setIsClosed($is_closed) {
-        return $this->is_closed = (bool) $is_closed;
-    }
-    /**#@- */
-
-    /**#@+ Getter */
+    /**
+     * Get survey_id
+     * @return int
+     */
     public function getSurveyId() {
         return $this->survey_id;
     }
 
+    /**
+     * Get uuid
+     * @return string
+     */
     public function getUuid() {
         return $this->uuid;
     }
 
+    /**
+     * Get name
+     * @return string
+     */
     public function getName() {
         return $this->name;
     }
 
+    /**
+     * Get is_anonymous
+     * @return bool
+     */
     public function getIsAnonymous() {
         return $this->is_anonymous;
     }
 
+    /**
+     * Get is_closed
+     * @return bool
+     */
     public function getIsClosed() {
         return $this->is_closed;
     }
 
+    /**
+     * Get team_id
+     * @return int
+     */
     public function getTeamId()
     {
         return $this->team_id;
     }
 
+    /**
+     * Get valid_from
+     * @return string
+     */
     public function getValidFrom()
     {
         return $this->valid_from;
     }
 
+    /**
+     * Get valid_to
+     * @return string
+     */
     public function getValidTo()
     {
         return $this->valid_to;
     }
-    /**#@- */
 
     /**
      * Kinda a generic setter... for 'is_closed' only!
      *
      * @param string $k
      * @param $v
+     *
      * @throws \RuntimeException
      */
     public function set(string $k, $v)

@@ -7,6 +7,8 @@
 
 namespace Health;
 
+use PDOException;
+
 /**
  * Class Mapper
  *
@@ -14,20 +16,20 @@ namespace Health;
  */
 class Mapper extends \Core\Mapper
 {
-    /** @var Exception */
+    /** @var PDOException Error reported */
     private $_error;
 
     /**
      * Get last n closed surveys
      *
-     * @return boolean
+     * @return bool
      */
-    public function check() {
-
+    public function check()
+    {
         try {
             $this->db->beginTransaction();
             $this->db->commit();
-        } catch (\PDOException $e) {
+        } catch (PDOException $e) {
             $this->_error = $e;
             return false;
         }
@@ -37,9 +39,9 @@ class Mapper extends \Core\Mapper
 
     /**
      * Get the last PDO error
-     * @return Exception
+     * @return PDOException
      */
-    public function getError()
+    public function getError(): PDOException
     {
         return $this->_error;
     }

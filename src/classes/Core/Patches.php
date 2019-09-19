@@ -19,7 +19,7 @@ namespace Core;
 class Patches implements \Iterator
 {
 
-    /** @var array  */
+    /** @var array Collection */
     private $_collection = [];
 
     /**
@@ -88,4 +88,5 @@ class Patches implements \Iterator
         }
         return $s;
     }
+
 }

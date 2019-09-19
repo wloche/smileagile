@@ -14,15 +14,15 @@ namespace Votes;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int */
+    /** @var int vote_id */
     protected $vote_id;
-    /** @var int */
+    /** @var int survey_id */
     protected $survey_id;
-    /** @var int */
+    /** @var int teammate_id */
     protected $teammate_id;
-    /** @var int */
+    /** @var int happiness */
     protected $happiness;
-    /** @var string */
+    /** @var string comment */
     protected $comment;
 
     /**
@@ -31,7 +31,8 @@ class Entity extends \Core\DatabaseEntity
      *
      * @param array $data The data to use to create
      */
-    public function __construct(array $data) {
+    public function __construct(array $data)
+    {
         // no id if we're creating
         if (isset($data['vote_id'])) {
             $this->vote_id = $data['vote_id'];
@@ -61,46 +62,71 @@ class Entity extends \Core\DatabaseEntity
         $this->comment     = $data['comment'];
     }
 
+    /**
+     * Set primary key (vote_id)
+     * @param int $id
+     */
+    public function setId($id)
+    {
+        $this->setVoteId($id);
+    }
+
+    /**
+     * Set vote_id (the primary key)
+     * @param int $vote_id
+     */
+    public function setVoteId($vote_id)
+    {
+        $this->vote_id = (int) $vote_id;
+    }
+
     /** @inheritDoc */
     public function getId()
     {
         return $this->getVoteId();
     }
 
-    /**#@+ Setter */
-    public function setId($id)
-    {
-        $this->setVoteId($id);
-    }
-
-    public function setVoteId($vote_id) {
-        return $this->vote_id = (int) $vote_id;
-    }
-    /**#@- */
-
-    /**#@+ Getter */
+    /**
+     * Get vote_id
+     * @return int
+     */
     public function getVoteId() {
         return $this->vote_id;
     }
 
+    /**
+     * Get survey_id
+     * @return int
+     */
     public function getSurveyId() {
         return $this->survey_id;
     }
 
+    /**
+     * Get teammate_id
+     * @return int
+     */
     public function getTeammateId() {
         return $this->teammate_id;
     }
 
+    /**
+     * Get happiness
+     * @return int
+     */
     public function getHappiness()
     {
         return $this->happiness;
     }
 
+    /**
+     * Get comment
+     * @return string
+     */
     public function getComment()
     {
         return $this->comment;
     }
-    /**#@- */
 
     /** @inheritDoc */
     public function toArray($includeKey = true)

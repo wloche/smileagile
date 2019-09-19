@@ -16,13 +16,13 @@ use \Core\Exception\Range;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int */
+    /** @var int team_id */
     protected $team_id;
-    /** @var int */
+    /** @var int user_id */
     protected $user_id;
-    /** @var string */
+    /** @var string uuid */
     protected $uuid;
-    /** @var string */
+    /** @var string name */
     protected $name;
 
     /**
@@ -59,42 +59,63 @@ class Entity extends \Core\DatabaseEntity
         $this->name = $data['name'];
     }
 
+    /**
+     * Set primary key (team_id)
+     * @param int $id
+     */
+    public function setId($id): void
+    {
+        $this->setTeamId($id);
+    }
+
+    /**
+     * Set team_id (primary key)
+     * @param $team_id
+     */
+    public function setTeamId($team_id)
+    {
+        $this->team_id = (int) $team_id;
+    }
+
     /** @inheritDoc */
     public function getId()
     {
         return $this->getTeamId();
     }
 
-    /**#@+ Setter */
-    public function setId($id): void
-    {
-        $this->setTeamId($id);
-    }
-
-    public function setTeamId($team_id): int
-    {
-        return $this->team_id = (int) $team_id;
-    }
-    /**#@- */
-
-    /**#@+ Getter */
+    /**
+     * Get team_id (primary key)
+     * @return int
+     */
     public function getTeamId()
     {
         return $this->team_id;
     }
 
-    public function getUserId() {
+    /**
+     * Get user_id
+     * @return int
+     */
+    public function getUserId()
+    {
         return $this->user_id;
     }
 
+    /**
+     * Get uuid
+     * @return string
+     */
     public function getUuid() {
         return $this->uuid;
     }
 
+    /**
+     * Get name
+     * @return string
+     */
     public function getName() {
         return $this->name;
     }
-    /**#@- */
 
     /**
      * @inheritDoc
