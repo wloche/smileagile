@@ -10,4 +10,4 @@ fi
 
 command -v php >/dev/null 2>&1 || { echo >&2 "PHP CLI is mandatory"; exit 1; }
 
-php $PHPDOC_PHAR -d public/ -d src/ -t docs/php/
+php $PHPDOC_PHAR -d ./ -t docs/php/ --ignore=vendor/*
