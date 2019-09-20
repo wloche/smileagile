@@ -7,8 +7,11 @@
 
 namespace Surveys;
 
+use Core\Env;
+use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
 use Core\Exception\Conflict;
+use Core\Exception\Runtime;
 
 /**
  * Class Mapper
@@ -107,7 +110,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      */
-    public function getByUuid($uuid) {
+    public function getByUuid($uuid)
+    {
         $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
@@ -171,6 +175,35 @@ class Mapper extends \Core\Mapper
 
         if (!$result) {
             throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
+        }
+    }
+
+    /**
+     * Delete a Survey
+     *
+     * @param string $uuid
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Forbidden
+     */
+    public function deleteByUuid($uuid):void
+    {
+        //--- Sanity + check it exists => NotFound
+        $survey = $this->getByUuid($uuid);
+
+        if (!Env::isDev()) {
+            throw new Forbidden('Surveys cannot only be deleted in DEV');
+        }
+
+        //--- Delete the team
+        $sql = "DELETE from survey
+            where survey_id = :survey_id";
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['survey_id' => $survey->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Team #{$survey->getId()}");
         }
     }
 

@@ -5,42 +5,26 @@
  * @package IntegrationTests
  */
 
+namespace Tests\IntegrationTests;
+
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\ClientException;
 use Teams\Entity;
 use \Core\Exception\Range;
 use \Core\Env;
+use Tests\Core\IntegrationTest;
 
 /**
  * Class HealthTest
  *
  * @package IntegrationTests
  */
-class TeamTest extends PHPUnit\Framework\TestCase
+class TeamTest extends IntegrationTest
 {
-    /** @var HttpClient Guzzle Http client */
-    private $http;
-
     /** @var int User Id */
     private $userId = 1;
     /** @var string Team name for tests */
     private $teamName = 'UnitTest';
-
-    /**
-     * This method is called before each test
-     */
-    public function setUp()
-    {
-        $this->http = new HttpClient(['base_uri' => 'http://localhost/']);
-    }
-
-    /**
-     * This method is called after each test
-     */
-    public function tearDown()
-    {
-        $this->http = null;
-    }
 
     /**
      * Test POST /teams
@@ -52,7 +36,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
     public function postTeam(): Entity
     {
         try {
-            $response = $this->http->post('/teams',
+            $response = $this->getHttp()->post('/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => ['user_id' => $this->userId, 'name' => $this->teamName]
@@ -105,7 +89,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
     public function rePostTeam($team): void
     {
         try {
-            $this->http->post('/teams',
+            $this->getHttp()->post('/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => ['user_id' => $this->userId, 'name' => $team->getName()]
@@ -129,7 +113,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
      */
     public function getTeams($team): void
     {
-        $response = $this->http->get('/teams');
+        $response = $this->getHttp()->get('/teams');
 
         //--- Basic
         $this->assertEquals(200, $response->getStatusCode());
@@ -167,7 +151,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
      */
     public function getOneTeam($team): void
     {
-        $response = $this->http->get('/teams/' . $team->getId());
+        $response = $this->getHttp()->get('/teams/' . $team->getId());
 
         //--- Basic
         $this->assertEquals(200, $response->getStatusCode());
@@ -202,7 +186,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
         if (!Env::isDev()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
-        $response = $this->http->delete('/teams/' . $team->getId());
+        $response = $this->getHttp()->delete('/teams/' . $team->getId());
         $this->assertEquals(204, $response->getStatusCode());
     }
 
@@ -222,7 +206,7 @@ class TeamTest extends PHPUnit\Framework\TestCase
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         try {
-            $response = $this->http->delete('/teams/' . $team->getId());
+            $response = $this->getHttp()->delete('/teams/' . $team->getId());
             $this->fail('Expected GuzzleHttp\Exception\ClientException');
         } catch (ClientException $e) {
             $this->assertEquals(404, $e->getCode(), 'A Not Found should have been raised');

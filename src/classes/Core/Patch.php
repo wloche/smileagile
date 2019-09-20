@@ -7,6 +7,8 @@
 
 namespace Core;
 
+use Core\Exception\Range;
+
 /**
  * Class Patch
  *
@@ -45,39 +47,41 @@ class Patch extends Entity
      * and create the class
      *
      * @param array $data The data to use to create
+     *
+     * @throws Range
      */
     public function __construct(array $data) {
         //### op
         if (!array_key_exists('op', $data)) {
-            throw new \RuntimeException(__CLASS__ . ': op attribute is mandatory');
+            throw new Range(__CLASS__ . ': op attribute is mandatory');
         }
         if (!in_array($data['op'], self::AUTHORIZED_OPS, true)) {
-            throw new \RuntimeException(__CLASS__ . ": operation '{$data['op']}' is not authorized");
+            throw new Range(__CLASS__ . ": operation '{$data['op']}' is not authorized");
         }
         $this->op = $data['op'];
 
         //### from
         if (in_array($this->op, [self::OP_COPY, self::OP_MOVE], true)) {
             if (!array_key_exists('from', $data)) {
-                throw new \RuntimeException(__CLASS__ . ': from attribute is mandatory with copy or move ops');
+                throw new Range(__CLASS__ . ': from attribute is mandatory with copy or move ops');
             }
             $this->from = $data['from'];
         }
 
         //### path
         if (!array_key_exists('path', $data)) {
-            throw new \RuntimeException(__CLASS__ . ': path attribute is mandatory');
+            throw new Range(__CLASS__ . ': path attribute is mandatory');
         }
         $this->path = $data['path'];
 
         //### value
         if (in_array($this->op, [self::OP_REMOVE, self::OP_COPY, self::OP_MOVE], true)) {
             if (array_key_exists('value', $data)) {
-                throw new \RuntimeException(__CLASS__ . ': value attribute must be avoided with remove, copy or move ops');
+                throw new Range(__CLASS__ . ': value attribute must be avoided with remove, copy or move ops');
             }
         } else {
             if (!array_key_exists('value', $data)) {
-                throw new \RuntimeException(__CLASS__ . ': value attribute is mandatory with non remove op');
+                throw new Range(__CLASS__ . ': value attribute is mandatory with non remove op');
             }
             $this->value = $data['value'];
         }

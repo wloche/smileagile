@@ -113,7 +113,7 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * Create a Team
+     * Delete a Team
      *
      * @param Request $request
      * @param Response $response

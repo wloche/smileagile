@@ -7,16 +7,19 @@
 
 namespace Surveys;
 
+use Core\Env;
+
 use Core\Exception\Conflict;
+use Core\Exception\Forbidden;
+use Core\Exception\Runtime;
+use Core\Exception\NotFound;
+use Core\Exception\NotImplemented;
+
 use Core\Patch;
 use Core\Settings;
-use Core\Exception\NotFound;
+
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use RuntimeException;
-use Slim\Exception\HttpNotImplementedException;
-use Slim\Exception\HttpNotFoundException;
-use Slim\Exception\HttpBadRequestException;
 
 /**
  * Class Controller
@@ -34,7 +37,7 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws HttpNotFoundException
+     * @throws NotFound
      */
     public function getAll(Request $request, Response $response, array $args)
     {
@@ -47,7 +50,7 @@ class Controller extends \Core\Controller
             $team = $mapper->getById($team_id);
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("GET team #$team_id: team does not exist");
-            throw new HttpNotFoundException($request, "Team does not exist");
+            throw new NotFound( "Team does not exist");
         }
 
         $is_closed = \Core\Request::getQueryParam($request, 'is_closed', \Core\Request::TYPE_BOOL);
@@ -76,7 +79,7 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws HttpNotFoundException
+     * @throws NotFound
      * @throws Conflict
      */
     public function create(Request $request, Response $response, array $args)
@@ -90,7 +93,7 @@ class Controller extends \Core\Controller
             $team = $mapper->getById($team_id);
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("POST team #$team_id a new survey, team does not exist");
-            throw new HttpNotFoundException($request, "Team does not exist");
+            throw new NotFound( "Team does not exist");
         }
 
         $survey = new Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
@@ -126,9 +129,9 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws HttpBadRequestException
-     * @throws HttpNotFoundException
-     * @throws HttpNotImplementedException
+     * @throws NotFound
+     * @throws NotImplemented
+     * @throws \Slim\Exception\HttpBadRequestException
      */
     public function update(Request $request, Response $response, array $args)
     {
@@ -137,7 +140,6 @@ class Controller extends \Core\Controller
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-
         $this->getModule('logger')->addInfo("UPDATE survey UUID #$survey_uuid");
 
         try {
@@ -145,7 +147,7 @@ class Controller extends \Core\Controller
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new HttpNotFoundException($request, "Survey does not exist");
+            throw new NotFound("Survey does not exist");
         }
 
         $this->getModule('logger')->addInfo("UPDATE survey #{$survey->getId()}");
@@ -153,13 +155,13 @@ class Controller extends \Core\Controller
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
-                throw new HttpNotImplementedException($request, 'Operation ' . $patch->getOp() . ' is not supported');
+                throw new NotImplemented('Operation ' . $patch->getOp() . ' is not supported');
             }
 
             try {
                 $survey->set($patch->getPath(), $patch->getValue());
-            } catch (\RuntimeException $e) {
-                throw new HttpNotImplementedException($request, 'Path ' . $patch->getPath() . ' is not supported');
+            } catch (NotImplemented $e) {
+                throw new NotImplemented('Path ' . $patch->getPath() . ' is not supported');
             }
         }
 
@@ -167,6 +169,35 @@ class Controller extends \Core\Controller
         $response->getBody()->write($survey->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Delete a Survey
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Forbidden
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        $survey_uuid = $args['survey_uuid'];
+        $this->getModule('logger')->addInfo("DELETE survey#$survey_uuid");
+
+        if (!Env::isDev()) {
+            throw new Forbidden('Votes cannot only be deleted in DEV');
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->deleteByUuid($survey_uuid);
+
+        return $response->withStatus(204);
     }
 
 }

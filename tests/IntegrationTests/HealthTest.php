@@ -5,33 +5,18 @@
  * @package IntegrationTests
  */
 
+namespace Tests\IntegrationTests;
+
 use GuzzleHttp\Client as HttpClient;
+use Tests\Core\IntegrationTest;
 
 /**
  * Class HealthTest
  *
  * @package IntegrationTests
  */
-class HealthTest extends PHPUnit\Framework\TestCase
+class HealthTest extends IntegrationTest
 {
-    /** @var HttpClient Guzzle Http client */
-    private $http;
-
-    /**
-     * This method is called before each test
-     */
-    public function setUp()
-    {
-        $this->http = new HttpClient(['base_uri' => 'http://localhost/']);
-    }
-
-    /**
-     * This method is called after each test
-     */
-    public function tearDown()
-    {
-        $this->http = null;
-    }
 
     /**
      * Test GET /
@@ -42,7 +27,7 @@ class HealthTest extends PHPUnit\Framework\TestCase
      */
     public function getRoot(): void
     {
-        $response = $this->http->request('GET', '/');
+        $response = $this->getHttp()->request('GET', '/');
 
         $this->assertEquals(200, $response->getStatusCode());
 
@@ -63,7 +48,7 @@ class HealthTest extends PHPUnit\Framework\TestCase
      */
     public function getHealth(): void
     {
-        $response = $this->http->request('GET', '/health');
+        $response = $this->getHttp()->request('GET', '/health');
 
         $this->assertEquals(200, $response->getStatusCode());
 
