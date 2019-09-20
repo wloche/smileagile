@@ -7,6 +7,8 @@
 
 namespace Surveys;
 
+use Core\Exception\NotImplemented;
+
 /**
  * Class Entity
  *
@@ -165,7 +167,7 @@ class Entity extends \Core\DatabaseEntity
      * @param string $k
      * @param $v
      *
-     * @throws \RuntimeException
+     * @throws NotImplemented
      */
     public function set(string $k, $v)
     {
@@ -178,7 +180,7 @@ class Entity extends \Core\DatabaseEntity
                 $this->setIsClosed($v);
                 break;
             default:
-                throw new \RuntimeException(__METHOD__ . "($k): column not supported");
+                throw new NotImplemented(__METHOD__ . "($k): column not supported");
         }
     }
 

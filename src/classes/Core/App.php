@@ -108,6 +108,7 @@ class App
                     $code = 500;
                     break;
 
+                case is_a($exception, \Core\Exception\NotImplemented::class):
                 case is_a($exception, \Core\Exception\Range::class):
                 case is_a($exception, \Core\Exception\NotFound::class):
                 case is_a($exception, \Core\Exception\Conflict::class):
@@ -175,6 +176,8 @@ class App
         $app->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create');
         /* @uses \Surveys\Controller::update() */
         $app->patch('/surveys/{survey_uuid}', Surveys\Controller::class . ':update');
+        /* @uses \Surveys\Controller::update() */
+        $app->delete('/surveys/{survey_uuid}', Surveys\Controller::class . ':delete');
 
         //- Votes
         /* @uses \Votes\Controller::post() */
