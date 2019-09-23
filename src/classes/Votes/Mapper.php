@@ -7,6 +7,8 @@
 
 namespace Votes;
 
+use Core\Exception\Conflict;
+use Core\Exception\Runtime;
 use \Slim\Exception\HttpNotImplementedException;
 
 /**
@@ -78,6 +80,35 @@ class Mapper extends \Core\Mapper
         }
 
         return 0;
+    }
+
+    /**
+     * Delete any votes for an open survey
+     *
+     * @param \Surveys\Entity $survey Survey
+     *
+     * @throws Runtime
+     * @throws Conflict
+     */
+    public function deleteBySurveyId(\Surveys\Entity $survey)
+    {
+        if (!$survey->getId()) {
+            throw new Runtime('"survey_id" must be an INT');
+        }
+
+        if ($survey->getIsClosed()) {
+            throw new Conflict('The survey is closed, hence read only');
+        }
+
+        //--- Delete the votes
+        $sql = "DELETE from vote
+            where survey_id = :survey_id";
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['survey_id' => $survey->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Votes on survey #{$survey->getId()}");
+        }
     }
 
     /**

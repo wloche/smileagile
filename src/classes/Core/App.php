@@ -182,6 +182,8 @@ class App
         //- Votes
         /* @uses \Votes\Controller::post() */
         $app->post('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':post');
+        /* @uses \Votes\Controller::post() */
+        $app->delete('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':deleteAll');
         /* @uses \Votes\Controller::count() */
         $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
 

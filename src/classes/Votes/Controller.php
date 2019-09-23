@@ -10,9 +10,9 @@ namespace Votes;
 use Core\Exception\Conflict;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
+use Core\Exception\Runtime;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use \Slim\Exception\HttpNotFoundException;
 use \Slim\Exception\HttpBadRequestException;
 
 /**
@@ -32,9 +32,10 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
+     * @throws Conflict Survey is closed
      * @throws HttpBadRequestException
-     * @throws HttpNotFoundException
-     * @throws Conflict
+     * @throws NotFound Survey does not exist
+     * @throws Range    Vote cannot be inserted
      */
     public function post(Request $request, Response $response, array $args)
     {
@@ -71,15 +72,15 @@ class Controller extends \Core\Controller
      * @param Response $response
      * @param array $args
      *
-     *
      * @return Response
      *
      * @throws HttpBadRequestException
-     * @throws HttpNotFoundException
+     * @throws NotFound
      */
     public function count(Request $request, Response $response, array $args)
     {
         $survey = $this->_getSurveyByUuid($request, $args);
+        $this->getModule('logger')->addInfo("COUNT votes #{$args['survey_uuid']}");
 
         $mapper = new Mapper($this->getModule('db'));
         $count = $mapper->getCountBySurveyId($survey->getSurveyId());
@@ -87,6 +88,31 @@ class Controller extends \Core\Controller
         $response->getBody()->write(json_encode(['count' => $count]));
 
         return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Delete any votes on an open survey
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws HttpBadRequestException
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function deleteAll(Request $request, Response $response, array $args): Response
+    {
+        $survey = $this->_getSurveyByUuid($request, $args);
+        $this->getModule('logger')->addInfo("DELETE votes #{$args['survey_uuid']}");
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->deleteBySurveyId($survey);
+
+        return $response->withStatus(204);
     }
 
     /**
@@ -98,9 +124,9 @@ class Controller extends \Core\Controller
      * @return \Surveys\Entity
      *
      * @throws HttpBadRequestException
-     * @throws HttpNotFoundException
+     * @throws NotFound
      */
-    private function _getSurveyByUuid(Request $request, $args)
+    private function _getSurveyByUuid(Request $request, $args): \Surveys\Entity
     {
         if (!array_key_exists('survey_uuid', $args)) {
             throw new HttpBadRequestException($request, 'Missing survey_uuid in path');
@@ -113,7 +139,7 @@ class Controller extends \Core\Controller
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new HttpNotFoundException($request, "Survey does not exist");
+            throw new NotFound($request, "Survey does not exist");
         }
 
         return $survey;
