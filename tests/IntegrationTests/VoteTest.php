@@ -88,7 +88,7 @@ class VoteTest extends IntegrationTest
     }
 
     /**
-     * Serial vote poster :)
+     * Serial valid vote poster :)
      *
      * @test
      * @depends initiateSurvey
@@ -167,7 +167,7 @@ class VoteTest extends IntegrationTest
     }
 
     /**
-     * Serial vote poster :)
+     * Serial invalid vote poster :)
      *
      * @test
      * @depends initiateSurvey
@@ -192,6 +192,27 @@ class VoteTest extends IntegrationTest
             $this->fail("Expected the HTTP error code: $errorCode, got {$response->getStatusCode()}");
         } catch (\Exception $e) {
             $this->assertEquals($errorCode, $e->getCode(), 'Wrongly HTTP error code expected');
+        }
+    }
+
+    /**
+     * Invalid survey UUID vote
+     *
+     * @test
+     */
+    public function postInvalidSurveyUuid(): void
+    {
+        try {
+            $response = $this->getHttp()->post('/surveys/zz00zzz/votes',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'query' => ['happiness' => 1, 'comment' => 'wrong UUID']
+                ]
+            );
+
+            $this->fail("Expected the HTTP error code: 404, got {$response->getStatusCode()}");
+        } catch (\Exception $e) {
+            $this->assertEquals(404, $e->getCode(), 'Wrongly HTTP error code expected');
         }
     }
 
