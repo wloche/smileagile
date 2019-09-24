@@ -37,7 +37,7 @@ class Controller extends \Core\Controller
      * @throws NotFound Survey does not exist
      * @throws Range    Vote cannot be inserted
      */
-    public function post(Request $request, Response $response, array $args)
+    public function post(Request $request, Response $response, array $args): Response
     {
         $survey = $this->_getSurveyByUuid($request, $args);
         if ($survey->getIsClosed()) {
@@ -48,7 +48,9 @@ class Controller extends \Core\Controller
         }
 
         try {
-            $vote = new Entity(['survey_id'     => $survey->getSurveyId()] + $request->getQueryParams());
+            /* @var $parsedBody \Core\Patches */
+            $parsedBody = \Core\Request::getParsedBody($request);
+            $vote = new Entity(['survey_id'     => $survey->getSurveyId()] + $parsedBody);
 
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
