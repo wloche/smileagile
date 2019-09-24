@@ -33,7 +33,7 @@ class Controller extends \Core\Controller
      * @return Response
      *
      * @throws Conflict Survey is closed
-     * @throws HttpBadRequestException
+     * @throws Runtime  Missing {survey_id} in the path
      * @throws NotFound Survey does not exist
      * @throws Range    Vote cannot be inserted
      */
@@ -44,7 +44,7 @@ class Controller extends \Core\Controller
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
             $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
-            throw new Conflict("Survey is closed");
+            throw new Conflict('Survey is closed');
         }
 
         try {
@@ -74,8 +74,8 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws HttpBadRequestException
-     * @throws NotFound
+     * @throws Runtime  Missing {survey_id} in the path
+     * @throws NotFound Survey does not exist
      */
     public function count(Request $request, Response $response, array $args)
     {
@@ -100,9 +100,8 @@ class Controller extends \Core\Controller
      * @return Response
      *
      * @throws Conflict
-     * @throws HttpBadRequestException
-     * @throws NotFound
-     * @throws Runtime
+     * @throws Runtime  Missing {survey_id} in the path
+     * @throws NotFound Survey does not exist
      */
     public function deleteAll(Request $request, Response $response, array $args): Response
     {
@@ -123,13 +122,13 @@ class Controller extends \Core\Controller
      *
      * @return \Surveys\Entity
      *
-     * @throws HttpBadRequestException
+     * @throws Runtime
      * @throws NotFound
      */
     private function _getSurveyByUuid(Request $request, $args): \Surveys\Entity
     {
         if (!array_key_exists('survey_uuid', $args)) {
-            throw new HttpBadRequestException($request, 'Missing survey_uuid in path');
+            throw new Runtime('Missing survey_uuid in path');
         }
 
         $survey_uuid = $args['survey_uuid'];
@@ -139,7 +138,7 @@ class Controller extends \Core\Controller
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new NotFound($request, "Survey does not exist");
+            throw new NotFound('Survey does not exist');
         }
 
         return $survey;
