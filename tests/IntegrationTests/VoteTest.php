@@ -16,7 +16,7 @@ use \Core\Env;
  *
  * @package Tests\IntegrationTests
  */
-class VoteHappyPathTest extends IntegrationTest
+class VoteTest extends IntegrationTest
 {
 
     /**
@@ -73,7 +73,7 @@ class VoteHappyPathTest extends IntegrationTest
      *
      * @return array
      */
-    public function votesProvider(): array
+    public function validVotesProvider(): array
     {
         return [
             [4, 'Super duper happy!'],
@@ -82,7 +82,8 @@ class VoteHappyPathTest extends IntegrationTest
             [5, 'Insanely happy!!!'],
             [3, 'So so happy!!!'],
             [2, 'So so unhappy!!!'],
-            [4, 'Super duper happy (bis)!!!'],
+            [4, 'Très très content... pour un français ;)'],
+            [3, str_pad('TEST 500c',  500, '___')],
         ];
     }
 
@@ -91,15 +92,16 @@ class VoteHappyPathTest extends IntegrationTest
      *
      * @test
      * @depends initiateSurvey
-     * @dataProvider votesProvider
+     * @dataProvider validVotesProvider
      *
-     * @param int $happiness Happiness (from votesProvider())
-     * @param string $comment Comment (from votesProvider())
-     * @param \Surveys\Entity $survey
+     *
+     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param string          $comment   Comment (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey    Survey
      *
      * @return \Votes\Entity
      */
-    public function postVotes($happiness, $comment, $survey): \Votes\Entity
+    public function postValidVotes($happiness, $comment, $survey): \Votes\Entity
     {
         try {
             //# http://{{domain}}/surveys/{{survey_uuid}}/votes?happiness=5&comment=Yahoo
@@ -145,6 +147,52 @@ class VoteHappyPathTest extends IntegrationTest
         $this->assertEquals($comment, $vote->getComment());
 
         return $vote;
+    }
+
+    /**
+     * Invalid votes
+     *
+     * @return array
+     */
+    public function invalidVotesProvider(): array
+    {
+        return [
+            [-1, 'Cannot handle negative vote!', 416],
+            [6, '6 is too much', 416],
+            [null, 'Happiness is mandatory', 416],
+            [2.4, 'Must be an INT', 416],
+            ['re', 'No strings allowed', 416],
+            [3, str_pad('TEST 501c',  501, '___'), 416],
+        ];
+    }
+
+    /**
+     * Serial vote poster :)
+     *
+     * @test
+     * @depends initiateSurvey
+     * @dataProvider invalidVotesProvider
+     *
+     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param string          $comment   Comment (from invalidVotesProvider())
+     * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey    Survey
+     */
+    public function postInvalidVotes($happiness, $comment, $errorCode, $survey): void
+    {
+        try {
+            //# http://{{domain}}/surveys/{{survey_uuid}}/votes?happiness=5&comment=Yahoo
+            $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'query' => ['happiness' => $happiness, 'comment' => $comment]
+                ]
+            );
+
+            $this->fail("Expected the HTTP error code: $errorCode, got {$response->getStatusCode()}");
+        } catch (\Exception $e) {
+            $this->assertEquals($errorCode, $e->getCode(), 'Wrongly HTTP error code expected');
+        }
     }
 
     /**
