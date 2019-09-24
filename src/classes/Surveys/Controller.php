@@ -96,7 +96,9 @@ class Controller extends \Core\Controller
             throw new NotFound( "Team does not exist");
         }
 
-        $survey = new Entity(['team_id' => $team->getTeamId()] + $request->getQueryParams());
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $survey = new Entity(['team_id'     => $team->getTeamId()] + $parsedBody);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
