@@ -108,7 +108,7 @@ class VoteTest extends IntegrationTest
             $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'query' => ['happiness' => $happiness, 'comment' => $comment]
+                    'json' => ['happiness' => $happiness, 'comment' => $comment]
                 ]
             );
         } catch (BadResponseException $e) {
@@ -185,7 +185,7 @@ class VoteTest extends IntegrationTest
             $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'query' => ['happiness' => $happiness, 'comment' => $comment]
+                    'json' => ['happiness' => $happiness, 'comment' => $comment]
                 ]
             );
 
@@ -206,7 +206,7 @@ class VoteTest extends IntegrationTest
             $response = $this->getHttp()->post('/surveys/zz00zzz/votes',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'query' => ['happiness' => 1, 'comment' => 'wrong UUID']
+                    'json' => ['happiness' => 1, 'comment' => 'wrong UUID']
                 ]
             );
 
