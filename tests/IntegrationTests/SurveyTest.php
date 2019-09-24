@@ -58,7 +58,7 @@ class SurveyTest extends IntegrationTest
             $response = $this->getHttp()->post('/teams/' . $team->getTeamId() . '/surveys',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'query' => ['name' => $this->surveyName]
+                    'json' => ['name' => $this->surveyName]
                 ]
             );
         } catch (BadResponseException $e) {
