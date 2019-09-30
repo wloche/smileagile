@@ -26,6 +26,8 @@ class Controller extends \Core\Controller
      * @param array $args
      *
      * @return Response
+     * 
+     * @throws \Core\Exception\NotFound
      *
      * @todo Implement limit parameter
      */
@@ -35,13 +37,18 @@ class Controller extends \Core\Controller
 
         $this->getModule('logger')->addInfo("GET chart for team #$team_id");
 
+        //--- Check the team exists
+        $mapper = new \Teams\Mapper($this->getModule('db'));
+        $team = $mapper->getById($team_id);
+
+        //--- Team exists
         $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
 
         $voteMapper = new \Votes\Mapper($this->getModule('db'));
         $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
         /* @var $survey \Surveys\Entity */
-        foreach ($surveys->getByTeamId($team_id, true, 10) as $rank => $survey) {
+        foreach ($surveys->getByTeamId($team->getTeamId(), true, 10) as $rank => $survey) {
             /* @var $vote \Votes\Entity */
             foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
                 $votes->add($rank, $vote->getHappiness());
