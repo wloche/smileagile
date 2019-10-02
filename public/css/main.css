@@ -1,0 +1,77 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    color: #1f6377;
+}
+
+h2 {
+    color: #4bb1cf;
+}
+
+.column {
+    float: left;
+    width: 50%;
+    padding: 10px;
+}
+
+div.center {
+    text-align: center;
+    alignment: center;
+}
+
+/* Clear floats after the columns */
+.columns:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.votes label {
+    display: block;
+    clear: right;
+}
+
+#col-0 {
+    color: #57a957;
+}
+#col-1 {
+    color: #e94d47;
+}
+
+input[type="submit"] {
+    color: #fff996;
+    background-color: #3152b3;
+    width: 10em;
+    height: 3em;
+    font-size: large;
+}
+
+textarea {
+    font-size: medium;
+}
+
+.error {
+    font-size: medium;
+    background-color: darkred;
+    color: white;
+    text-align: center;
+    padding: 1em;
+    display: none;
+}
+
+.info {
+    font-size: medium;
+    background-color: #25dc02;
+    color: #1f6377;
+    text-align: center;
+    padding: 1em;
+    display: none;
+}

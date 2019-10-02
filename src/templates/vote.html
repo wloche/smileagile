@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="/js/jquery-3.4.1.min.js"></script>
+    <script src="/js/vote.js"></script>
+    <link type="text/css" rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<h1>{{ survey.getName() }}</h1>
+
+<div id="voting-error" class="error">Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!</div>
+<div id="voting-complete" class="info">Thank you for voting!</div>
+
+<form name="vote" onsubmit="return votes_submit(this)">
+    <h2>1. On a scale of 0 to 5, how happy are you with the last sprint?</h2>
+
+    <div id="missing-happiness" class="error">Your happiness level is required :).</div>
+
+    <div class="columns">
+        <div class="column votes" id="col-0">
+            {% for vote in votes_happy %}
+                <label>
+                    <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
+                    {{ vote.label }}
+                </label>
+            {% endfor %}
+        </div>
+
+        <div class="column votes" id="col-1">
+            {% for vote in votes_unhappy %}
+            <label>
+                <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
+                {{ vote.label }}
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2>2. What happened during this sprint that made you feel that way?</h2>
+
+    <label><textarea name="comment" id="comment" rows="3" cols="50"></textarea></label>
+
+    <div class="center">
+        <input type="submit" value="Vote" />
+    </div>
+</form>
+
+</body>
+</html>

@@ -22,6 +22,10 @@ use Slim\Exception\HttpNotFoundException;
 use Slim\Factory\AppFactory;
 use Throwable;
 
+use Slim\Views\Twig;
+use Slim\Views\TwigExtension;
+use Slim\Views\TwigMiddleware;
+//https://github.com/slimphp/Slim-Views
 /**
  * Class App
  *
@@ -86,6 +90,14 @@ class App
             return $pdo;
         });
 
+        // Add Twig-View Middleware
+        $basePath = '/';
+        $routeParser = $app->getRouteCollector()->getRouteParser();
+        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
+        $app->add($twigMiddleware);
+        $container->set('view', $twig);
+
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
             ? $_SERVER['DISPLAY_ERROR_DETAILS']
             : true; // Env::isDev()
@@ -108,10 +120,12 @@ class App
                     $code = 500;
                     break;
 
-                case is_a($exception, \Core\Exception\NotImplemented::class):
-                case is_a($exception, \Core\Exception\Range::class):
-                case is_a($exception, \Core\Exception\NotFound::class):
-                case is_a($exception, \Core\Exception\Conflict::class):
+                case is_a($exception, \Core\Exception::class):
+//                case is_a($exception, \Core\Exception\BadRequest::class):
+//                case is_a($exception, \Core\Exception\NotImplemented::class):
+//                case is_a($exception, \Core\Exception\Range::class):
+//                case is_a($exception, \Core\Exception\NotFound::class):
+//                case is_a($exception, \Core\Exception\Conflict::class):
                 case is_a($exception, HttpNotFoundException::class):
                 case is_a($exception, HttpInternalServerErrorException::class):
                 case is_a($exception, HttpMethodNotAllowedException::class):
@@ -129,6 +143,11 @@ class App
                     $payload['error']
                     . '.' . get_class($exception)
                     . ': ' . $exception->getMessage());
+            }
+
+            if ($displayErrorDetails && Env::isDev()) {
+                $payload['backtrace'] = $exception->getTrace();
+                $payload['file'] = $exception->getFile();
             }
 
             $response = $app->getResponseFactory()->createResponse();
@@ -180,6 +199,8 @@ class App
         $app->delete('/surveys/{survey_uuid}', Surveys\Controller::class . ':delete');
 
         //- Votes
+        /* @uses \Votes\Controller::form() */
+        $app->get('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':form');
         /* @uses \Votes\Controller::post() */
         $app->post('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':post');
         /* @uses \Votes\Controller::post() */
