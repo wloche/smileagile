@@ -9,7 +9,7 @@ namespace Core;
 
 use Psr\Http\Message\ServerRequestInterface;
 use Fig\Http\Message\RequestMethodInterface;
-use Slim\Exception\HttpBadRequestException;
+use Core\Exception\BadRequest;
 
 /**
  * Class Request
@@ -89,13 +89,13 @@ class Request
      * @return null|array|object|Patches The deserialized body parameters, if any.
      *     These will typically be an array or object.
      *
-     * @throws HttpBadRequestException
+     * @throws BadRequest
      */
     public static function getParsedBody(ServerRequestInterface $request)
     {
         $header = $request->getHeader('Content-type');
         if (count($header) !== 1) {
-            throw new HttpBadRequestException("'Content-type' header must be present", 500);
+            throw new BadRequest("'Content-type' header must be present");
         }
 
         switch ($request->getMethod()) {
@@ -103,17 +103,19 @@ class Request
             case RequestMethodInterface::METHOD_POST:
                 $body = file_get_contents('php://input');
 
-                if ($header[0] == 'application/json') {
-                    $json = @json_decode($body, true);
-                    if (json_last_error() !== JSON_ERROR_NONE) {
-                        throw new HttpBadRequestException($request, 'JSON Body expected: ' . json_last_error_msg());
-                    }
-
-                    if ($request->getMethod() === RequestMethodInterface::METHOD_PATCH) {
-                        return new Patches($json);
-                    }
-                    return $json;
+                if (strpos($header[0], 'application/json') === false) {
+                    throw new BadRequest('Content-type must be "application/json", "' . $header[0] . '"" provided');
                 }
+
+                $json = @json_decode($body, true);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    throw new BadRequest('JSON Body expected: ' . json_last_error_msg());
+                }
+
+                if ($request->getMethod() === RequestMethodInterface::METHOD_PATCH) {
+                    return new Patches($json);
+                }
+                return $json;
                 break;
 
             default:
