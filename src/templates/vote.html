@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Title</title>
+    <title>{{ survey.getName() | escape }}</title>
     <script src="/js/jquery-3.4.1.min.js"></script>
     <script src="/js/vote.js"></script>
     <link type="text/css" rel="stylesheet" href="/css/main.css">
 </head>
 <body>
 
-<h1>{{ survey.getName() }}</h1>
+<h1>{{ survey.getName() | escape }}</h1>
 
 <div id="voting-error" class="error">Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!</div>
 <div id="voting-complete" class="info">Thank you for voting!</div>
@@ -25,7 +25,7 @@
             {% for vote in votes_happy %}
                 <label>
                     <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
-                    {{ vote.label }}
+                    {{ vote.label | escape }}
                 </label>
             {% endfor %}
         </div>
@@ -34,7 +34,7 @@
             {% for vote in votes_unhappy %}
             <label>
                 <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
-                {{ vote.label }}
+                {{ vote.label | escape }}
             </label>
             {% endfor %}
         </div>
