@@ -18,7 +18,7 @@ class Env
     /** Major version */
     private const VERSION_MAJOR = 0;
     /** Minor version */
-    private const VERSION_MINOR = 6;
+    private const VERSION_MINOR = 7;
     /** Patch version */
     private const VERSION_PATCH = 0;
 
@@ -34,7 +34,17 @@ class Env
     }
 
     /**
+     * Get the service's name
+     *
+     * @return string
+     */
+    public static function getName(): string
+    {
+        return 'Team happiness is happening';
+    }
+    /**
      * Get the current version
+     *
      * @return string
      */
     public static function getVersion(): string
@@ -44,6 +54,7 @@ class Env
 
     /**
      * Get the API key
+     *
      * @return string
      * @todo Code it thanks to AWS $_SERVER values
      */

@@ -61,6 +61,9 @@ class HealthTest extends IntegrationTest
         //--- app
         $this->assertObjectHasAttribute('app', $body, 'The attribute "app" is expected');
         $this->assertObjectHasAttribute('name', $body->app, 'The attribute "app.name" is expected');
+        $this->assertEquals(\Core\Env::getName(), $body->app->name);
+        $this->assertObjectHasAttribute('version', $body->app, 'The attribute "app.version" is expected');
+        $this->assertEquals(\Core\Env::getVersion(), $body->app->version);
         $this->assertObjectHasAttribute('message', $body->app, 'The attribute "app.message" is expected');
         $this->assertObjectHasAttribute('success', $body->app, 'The attribute "app.success" is expected');
         $this->assertTrue($body->app->success, 'The attribute "app.success" is true');

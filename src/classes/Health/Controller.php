@@ -32,7 +32,7 @@ class Controller extends \Core\Controller
     public function home(Request $request, Response $response, array $args)
     {
         $this->getModule('logger')->addInfo('/Root');
-        $message = [ 'service_name' => 'Team happiness is happening :)' ];
+        $message = [ 'service_name' => Env::getName() ];
 
         $response->getBody()->write(json_encode($message));
         return $response->withHeader('Content-Type', 'application/json');
@@ -87,8 +87,9 @@ class Controller extends \Core\Controller
 
         $health = [
             'app' => [
-                'name'    => 'Team :) Service',
-                'message' => 'Application is running, version ' . Env::getVersion(),
+                'name'    => Env::getName(),
+                'version' => Env::getVersion(),
+                'message' => 'Application is running, v' . Env::getVersion(),
                 'success' => true
             ],
             'database' => [
