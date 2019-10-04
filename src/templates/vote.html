@@ -4,50 +4,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ survey.getName() | escape }}</title>
-    <script src="/js/jquery-3.4.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="/js/vote.js"></script>
-    <link type="text/css" rel="stylesheet" href="/css/main.css">
+    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css"/>
+    <link type="text/css" rel="stylesheet" href="/css/main.css"/>
 </head>
 <body>
 
-<h1>{{ survey.getName() | escape }}</h1>
+<section class="section">
 
-<div id="voting-error" class="error">Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!</div>
-<div id="voting-complete" class="info">Thank you for voting!</div>
+    <h1 class="title">{{ survey.getName() | escape }}</h1>
 
-<form name="vote" onsubmit="return votes_submit(this)">
-    <h2>1. On a scale of 0 to 5, how happy are you with the last sprint?</h2>
-
-    <div id="missing-happiness" class="error">Your happiness level is required :).</div>
-
-    <div class="columns">
-        <div class="column votes" id="col-0">
-            {% for vote in votes_happy %}
-                <label>
-                    <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
-                    {{ vote.label | escape }}
-                </label>
-            {% endfor %}
-        </div>
-
-        <div class="column votes" id="col-1">
-            {% for vote in votes_unhappy %}
-            <label>
-                <input name="happiness" type="radio" value="{{ vote.value }}" onchange="check_happiness()">
-                {{ vote.label | escape }}
-            </label>
-            {% endfor %}
-        </div>
+    <div id="already-voted" class="notification is-danger">
+        You already voted for this survey, thanks again!
     </div>
 
-    <h2>2. What happened during this sprint that made you feel that way?</h2>
-
-    <label><textarea name="comment" id="comment" rows="3" cols="50"></textarea></label>
-
-    <div class="center">
-        <input type="submit" value="Vote" />
+    <div id="voting-error" class="notification is-danger">
+        <button class="delete"></button>
+        Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!
     </div>
-</form>
+
+    <div id="voting-complete" class="notification is-success">
+        Thank you for voting!
+    </div>
+
+    <form name="vote" onsubmit="return votes_submit(this)">
+        <h2 class="subtitle">1. On a scale of 0 to 5, how happy are you with the last sprint?</h2>
+
+        <div id="missing-happiness" class="notification is-warning">
+            <button class="delete"></button>
+            Your happiness level is required :).
+        </div>
+
+        <div class="columns">
+
+            <div class="column votes" id="col-0">
+                <div class="control">
+                {% for vote in votes_happy %}
+                    <div class="field">
+                        <label class="radio has-text-success">
+                            <input class="is-checkradio" type="radio" name="happiness" value="{{ vote.value }}" onchange="check_happiness()">
+                            {{ vote.label | escape }}
+                        </label>
+                    </div>
+                {% endfor %}
+                </div>
+            </div>
+
+            <div class="column votes" id="col-1">
+                <div class="control">
+                {% for vote in votes_unhappy %}
+                    <div class="field">
+                        <label class="radio has-text-danger">
+                            <input class="is-checkradio" type="radio" name="happiness" value="{{ vote.value }}" onchange="check_happiness()">
+                            {{ vote.label | escape }}
+                        </label>
+                    </div>
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <h2 class="subtitle">2. What happened during this sprint that made you feel that way?</h2>
+
+        <div class="field">
+            <div class="control">
+                <textarea name="comment" id="comment" class="textarea is-info" placeholder="Add a comment..."></textarea>
+            </div>
+        </div>
+
+        <div class="field is-grouped is-grouped-centered">
+            <div class="control">
+                <button id="button-vote" class="button is-primary is-medium" type="submit">
+                    Vote
+                </button>
+            </div>
+        </div>
+
+    </form>
+</section>
+
+<footer class="footer">
+
+    <div class="content has-text-centered">
+        <p class="is-grouped">
+
+            <span class="tag is-dark is-small">
+                <span class="icon has-text-danger">
+                    <i class="far fa-sad-tear"></i>
+                </span>
+
+                <span class="icon has-text-warning">
+                    <i class="fas fa-chart-line"></i>
+                </span>
+
+                <span class="icon has-text-success">
+                    <i class="far fa-laugh-beam"></i>
+                </span>
+            </span>
+
+            <span class="tag is-small">
+                Powered by Wil&nbsp;<i class="far fa-grin-wink"></i>
+            </span>
+
+        </p>
+
+    </div>
+
+</footer>
 
 </body>
 </html>
