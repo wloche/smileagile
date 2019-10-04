@@ -87,8 +87,9 @@ class Controller extends \Core\Controller
 
         $health = [
             'app' => [
-                'name'    => 'Team :) Service',
-                'message' => 'Application is running, version ' . Env::getVersion(),
+                'name'    => Env::getName(),
+                'version' => Env::getVersion(),
+                'message' => 'Application is running, v' . Env::getVersion(),
                 'success' => true
             ],
             'database' => [
