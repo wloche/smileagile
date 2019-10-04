@@ -103,7 +103,9 @@ class Controller extends \Core\Controller
                 ['value' => 1, 'label' => 'Very Unhappy'],
                 ['value' => 0, 'label' => 'Extremely Unhappy'],
             ]),
-            'survey' => $survey
+            'survey' => $survey,
+            'service_name' => \Core\Env::getName(),
+            'service_version' => \Core\Env::getVersion()
         ]);
 
         return $response;
