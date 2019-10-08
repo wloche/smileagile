@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title | escape }}</title>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    {% block javascript %}
+    {% endblock %}
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css"/>
+    <link type="text/css" rel="stylesheet" href="/css/main.css"/>
+</head>
+<body>
+
+<section class="section">
+
+    <h1 class="title">{{ page_title | escape }}</h1>
+
+    {% block content %}
+    {% endblock %}
+
+</section>
+
+<footer class="footer">
+
+    <div class="content has-text-centered">
+        <p class="is-grouped">
+
+            <span class="tag is-dark is-small">
+                <span class="icon has-text-danger">
+                    <i class="far fa-sad-tear"></i>
+                </span>
+
+                <span class="icon has-text-warning">
+                    <i class="fas fa-chart-line"></i>
+                </span>
+
+                <span class="icon has-text-success">
+                    <i class="far fa-laugh-beam"></i>
+                </span>
+            </span>
+
+            <span class="tag is-small">
+                &ldquo;{{ service_name }}&bdquo; v{{ service_version }},&nbsp;
+                <span>
+                    by <a href="mailto:wloche@hotmail.com?subject=Team%20Happiness"><span class="icon"><i class="fas fa-envelope"></i></span>Wil</a>&nbsp;<i class="far fa-grin-wink"></i>
+                </span>
+            </span>
+
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

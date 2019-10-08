@@ -1,27 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ survey.getName() | escape }}</title>
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="/js/vote.js"></script>
-    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
-    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css"/>
-    <link type="text/css" rel="stylesheet" href="/css/main.css"/>
-</head>
-<body>
+{% extends "layout.html" %}
 
-<section class="section">
+{% block javascript %}
+<script src="/js/vote.js"></script>
+{% endblock %}
 
-    <h1 class="title">{{ survey.getName() | escape }}</h1>
-
+{% block content %}
     <div id="already-voted" class="notification is-danger">
         You already voted for this survey, thanks again!
     </div>
 
     <div id="voting-error" class="notification is-danger">
-        <button class="delete"></button>
         Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!
     </div>
 
@@ -29,11 +17,11 @@
         Thank you for voting!
     </div>
 
-    <form name="vote" onsubmit="return votes_submit(this)">
+    <form name="vote">
         <h2 class="subtitle">1. On a scale of 0 to 5, how happy are you with the last sprint?</h2>
 
         <div id="missing-happiness" class="notification is-warning">
-            <button class="delete"></button>
+            <button class="delete" type="button"></button>
             Your happiness level is required :).
         </div>
 
@@ -76,46 +64,11 @@
 
         <div class="field is-grouped is-grouped-centered">
             <div class="control">
-                <button id="button-vote" class="button is-primary is-medium" type="submit">
+                <button id="button-vote" class="button is-primary is-medium" type="button">
                     Vote
                 </button>
             </div>
         </div>
 
     </form>
-</section>
-
-<footer class="footer">
-
-    <div class="content has-text-centered">
-        <p class="is-grouped">
-
-            <span class="tag is-dark is-small">
-                <span class="icon has-text-danger">
-                    <i class="far fa-sad-tear"></i>
-                </span>
-
-                <span class="icon has-text-warning">
-                    <i class="fas fa-chart-line"></i>
-                </span>
-
-                <span class="icon has-text-success">
-                    <i class="far fa-laugh-beam"></i>
-                </span>
-            </span>
-
-            <span class="tag is-small">
-                &ldquo;{{ service_name }}&bdquo; v{{ service_version }},&nbsp;
-                <span>
-                    by <a href="mailto:wloche@hotmail.com?subject=Team%20Happiness"><span class="icon"><i class="fas fa-envelope"></i></span>Wil</a>&nbsp;<i class="far fa-grin-wink"></i>
-                </span>
-            </span>
-
-        </p>
-
-    </div>
-
-</footer>
-
-</body>
-</html>
+{% endblock %}
