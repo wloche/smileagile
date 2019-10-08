@@ -2,24 +2,23 @@ function check_happiness() {
     let happiness = $( "input[type=radio][name=happiness]:checked" ).val();
 
     if (isNaN(happiness)) {
-        $( "#missing-happiness" ).show();
+        $( "#missing-happiness" ).fadeIn( "slow");
 
         $([document.documentElement, document.body]).animate({
             scrollTop: $("#missing-happiness").offset().top
         }, 1000);
-
         return false;
     } else {
-        $( "#missing-happiness" ).hide();
+        $( "#missing-happiness" ).fadeOut("fast");
     }
 }
 
-function votes_submit(form) {
+function votes_submit() {
     let happiness = $( "input[type=radio][name=happiness]:checked" ).val();
     let comment = $( "#comment" ).val();
 
     if (isNaN(happiness)) {
-        $( "#missing-happiness" ).show();
+        $( "#missing-happiness" ).fadeIn( "slow");
 
         $([document.documentElement, document.body]).animate({
             scrollTop: $("#missing-happiness").offset().top
@@ -27,7 +26,7 @@ function votes_submit(form) {
 
         return false;
     } else {
-        $( "#missing-happiness" ).hide();
+        $( "#missing-happiness" ).fadeOut("fast");
     }
 
     $("#button-vote").addClass("is-loading");
@@ -45,8 +44,6 @@ function votes_submit(form) {
         $("#button-vote").removeClass("is-loading");
         $("#button-vote").prop('disabled', false);
     });
-
-    return false;
 }
 
 function get_survey_uuid() {
@@ -54,15 +51,12 @@ function get_survey_uuid() {
 
     const path = pathname.split("/");
     if (path[1] !== "surveys") {
-        console.error(path[1]);
         return null;
     }
     if (path[3] !== "votes") {
-        console.error(path[3]);
         return null;
     }
 
-    console.info(path[2]);
     return path[2];
 }
 
@@ -77,6 +71,18 @@ function has_voted() {
 }
 
 function init() {
+    $( ".notification .delete" ).each(function( index ) {
+        $( this ).click(function() {
+            $( this ).parent().fadeOut();
+        });
+    });
+
+    $( "#button-vote" ).click(
+        function () {
+            votes_submit();
+        }
+    );
+
     $( "#already-voted" ).hide();
     $( "#voting-error" ).hide();
     $( "#missing-happiness" ).hide();
@@ -91,13 +97,3 @@ function init() {
 $( document ).ready(function() {
     init();
 });
-/*
-document.addEventListener('DOMContentLoaded', () => {
-    (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
-        $notification = $delete.parentNode;
-        $delete.addEventListener('click', () => {
-            $notification.parentNode.removeChild($notification);
-        });
-    });
-});
- */
