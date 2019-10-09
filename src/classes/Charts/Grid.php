@@ -282,6 +282,9 @@ class Grid
      */
     private function drawVote($sprint, $vote, $num)
     {
+        $maxVotes = $this->_votes->getMaxOverall();
+        $multiplier = $num * 2 / $maxVotes;
+
         $numSp = $this->_settings->sprints->num;
 
         $m = $this->_settings->grid->margin;
@@ -293,7 +296,7 @@ class Grid
 
         $this->_gradientEllipseAlpha(//_gradientEllipse(
             $this->_getAbs($sprint), $this->_getOrd($vote),
-            $width/3 * $num, $height/3 * $num,
+            $width * $multiplier, $height * $multiplier,
             $this->_settings->votes->inside_color, $this->_settings->votes->outside_color
         );
 
@@ -318,7 +321,8 @@ class Grid
         $oneCharHeight = ImageFontHeight($ts);
 
         //- Sprints grid
-        for ($sp = 1; $sp <= $this->_settings->sprints->num; ++$sp) {
+        $nbSprints = min(count($sprintNames), $this->_settings->sprints->num);
+        for ($sp = 1; $sp <= $nbSprints; ++$sp) {
             imagestring($this->_image, $ts, $this->_getAbs($sp)-$oneCharWidth*strlen($sprintNames[$sp])/2, $h-$oneCharHeight, $sprintNames[$sp], $tc);
         }
     }
@@ -367,7 +371,6 @@ class Grid
     public function drawAverage()
     {
         $averages = $this->_votes->getAverages();
-
         $prevAvg = 0;
 
         $cUp = $this->_colorAllocateHex($this->_settings->average->color_up);
@@ -377,6 +380,10 @@ class Grid
         $pt = $this->_settings->average->pin_thickness;
 
         foreach ($averages as $sp => $avg) {
+            if ($avg === null) {
+                continue;
+            }
+
             $c = ($prevAvg <= $avg) ? $cUp : $cDown;
             if ($sp > 1 && null !== $prevAvg && null !== $avg) {
                 for ($i = 0; $i < $t; ++$i) {
@@ -406,7 +413,6 @@ class Grid
     public function drawDeviation()
     {
         $deviations = $this->_votes->getDeviations();
-
         $trends = $this->_votes->getTrend();
 
         $c = $this->_colorAllocateHex($this->_settings->trend->color);
@@ -414,13 +420,16 @@ class Grid
         $pt = $this->_settings->trend->pin_thickness;
 
         foreach ($trends as $sp => $trend) {
+            if ($deviations[$sp] === null) {
+                continue;
+            }
             imagefilledrectangle(
                 $this->_image,
                 $this->_getAbs($sp) - $pt/2, $this->_getOrd($trend['a']) - $pt/2,
                 $this->_getAbs($sp) + $pt/2, $this->_getOrd($trend['a']) + $pt/2,
                 $c);
 
-            if ($sp < count($trends)) {
+            if ($sp < count($trends) && $deviations[$sp + 1] !== null) {
                 $points = [
                     $this->_getAbs($sp), $this->_getOrd($trend['a'] + $deviations[$sp]),// x1, y1
                     $this->_getAbs($sp + 1), $this->_getOrd($trends[$sp + 1]['a'] + $deviations[$sp + 1]),// x2, y2
