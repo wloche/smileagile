@@ -144,6 +144,20 @@ class Votes
     }
 
     /**
+     * Get the maximum amount of votes for a sprint, across all the sprints
+     *
+     * @return int
+     */
+    public function getMaxOverall(): int
+    {
+        $max = 0;
+        foreach ($this->_votes as $s => $votes) {
+            $max = max($max, count($votes));
+        }
+        return $max;
+    }
+
+    /**
      * To String
      *
      * @return string
