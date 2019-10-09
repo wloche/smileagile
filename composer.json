@@ -10,7 +10,8 @@
         "nikic/php-parser": "^4.2",
         "php-di/php-di": "^6.0",
         "guzzlehttp/guzzle": "^6.3",
-        "slim/twig-view": "3.0.0-beta"
+        "slim/twig-view": "3.0.0-beta",
+        "twig/extensions": "^1.5"
     },
     "autoload": {
         "psr-4": {
