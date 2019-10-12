@@ -11,7 +11,8 @@
         "php-di/php-di": "^6.0",
         "guzzlehttp/guzzle": "^6.3",
         "slim/twig-view": "3.0.0-beta",
-        "twig/extensions": "^1.5"
+        "twig/extensions": "^1.5",
+        "ext-gettext": "^7.2"
     },
     "autoload": {
         "psr-4": {
