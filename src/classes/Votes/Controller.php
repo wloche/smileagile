@@ -29,7 +29,6 @@ class Controller extends \Core\Controller
      * @param Response $response
      * @param array $args
      *
-     *
      * @return Response
      *
      * @throws Conflict Survey is closed
@@ -70,6 +69,9 @@ class Controller extends \Core\Controller
     /**
      * Show the webview to Vote on a given survey_uuid
      *
+     * @uses Votes::getHappyVotes()
+     * @uses Votes::getUnhappyVotes()
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -93,16 +95,8 @@ class Controller extends \Core\Controller
         }
 
         $this->getModule('view')->render($response, 'vote.html', [
-            'votes_happy' => new \ArrayObject([
-                ['value' => 5, 'label' => 'Extremely Happy'],
-                ['value' => 4, 'label' => 'Very Happy'],
-                ['value' => 3, 'label' => 'Happy'],
-            ]),
-            'votes_unhappy' => new \ArrayObject([
-                ['value' => 2, 'label' => 'Unhappy'],
-                ['value' => 1, 'label' => 'Very Unhappy'],
-                ['value' => 0, 'label' => 'Extremely Unhappy'],
-            ]),
+            'votes_happy' => Votes::getHappyVotes(),
+            'votes_unhappy' => Votes::getUnhappyVotes(),
             'page_title' => $survey->getName(),
             'survey' => $survey,
             'service_name' => \Core\Env::getName(),

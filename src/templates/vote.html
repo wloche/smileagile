@@ -2,73 +2,92 @@
 
 {% block javascript %}
 <script src="/js/vote.js"></script>
+<script>
+    class Votes {
+        votes = [
+            '{% trans "Extremely Unhappy" %}',
+            '{% trans "Very Unhappy" %}',
+            '{% trans "Unhappy" %}',
+            '{% trans "Happy" %}',
+            '{% trans "Very Happy" %}',
+            '{% trans "Extremely Happy" %}'
+        ];
+
+        getLabel(vote) {
+            if (typeof this.votes[vote] === 'undefined') {
+                return '{% trans "Out of boundary vote!" %}';
+            }
+            return this.votes[vote];
+        }
+    }
+</script>
 {% endblock %}
 
 {% block content %}
-    <div id="already-voted" class="notification is-danger">
-        You already voted for this survey, thanks again!
+<div id="already-voted" class="notification is-danger">
+    {% trans "You already voted for this survey, thanks again!" %}
+</div>
+
+<div id="voting-error" class="notification is-danger">
+    {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
+</div>
+
+<div id="voting-complete" class="notification is-success">
+    {% trans "Thank you for voting!" %}
+</div>
+
+<form name="vote">
+    <h2 class="subtitle">{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}</h2>
+
+    <div id="missing-happiness" class="notification is-warning">
+        <button class="delete" type="button"></button>
+        {% trans "Your happiness level is required :)." %}
     </div>
 
-    <div id="voting-error" class="notification is-danger">
-        Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!
-    </div>
+    <div class="columns">
 
-    <div id="voting-complete" class="notification is-success">
-        Thank you for voting!
-    </div>
-
-    <form name="vote">
-        <h2 class="subtitle">1. On a scale of 0 to 5, how happy are you with the last sprint?</h2>
-
-        <div id="missing-happiness" class="notification is-warning">
-            <button class="delete" type="button"></button>
-            Your happiness level is required :).
-        </div>
-
-        <div class="columns">
-
-            <div class="column votes" id="col-0">
-                <div class="control">
+        <div class="column votes" id="col-0">
+            <div class="control">
                 {% for vote in votes_happy %}
-                    <div class="field">
-                        <label class="radio has-text-success">
-                            <input class="is-checkradio" type="radio" name="happiness" value="{{ vote.value }}" onchange="check_happiness()">
-                            {{ vote.label | escape }}
-                        </label>
-                    </div>
-                {% endfor %}
+                <div class="field">
+                    <label class="radio has-text-success">
+                        <input class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <span></span>
+                    </label>
                 </div>
+                {% endfor %}
             </div>
+        </div>
 
-            <div class="column votes" id="col-1">
-                <div class="control">
+        <div class="column votes" id="col-1">
+            <div class="control">
                 {% for vote in votes_unhappy %}
-                    <div class="field">
-                        <label class="radio has-text-danger">
-                            <input class="is-checkradio" type="radio" name="happiness" value="{{ vote.value }}" onchange="check_happiness()">
-                            {{ vote.label | escape }}
-                        </label>
-                    </div>
-                {% endfor %}
+                <div class="field">
+                    <label class="radio has-text-danger">
+                        <input class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <span></span>
+                    </label>
                 </div>
+                {% endfor %}
             </div>
         </div>
+    </div>
 
-        <h2 class="subtitle">2. What happened during this sprint that made you feel that way?</h2>
+    <h2 class="subtitle">{% trans "2. What happened during this sprint that made you feel that way?" %}</h2>
 
-        <div class="field">
-            <div class="control">
-                <textarea name="comment" id="comment" class="textarea is-info" placeholder="Add a comment..."></textarea>
-            </div>
+    <div class="field">
+        <div class="control">
+            <textarea name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
         </div>
+    </div>
 
-        <div class="field is-grouped is-grouped-centered">
-            <div class="control">
-                <button id="button-vote" class="button is-primary is-medium" type="button">
-                    Vote
-                </button>
-            </div>
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button id="button-vote" class="button is-primary is-medium" type="button">
+                {% trans "Vote" %}
+            </button>
         </div>
+    </div>
 
-    </form>
+</form>
 {% endblock %}

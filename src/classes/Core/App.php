@@ -23,9 +23,8 @@ use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
-use Slim\Views\TwigExtension;
 use Slim\Views\TwigMiddleware;
-//https://github.com/slimphp/Slim-Views
+
 /**
  * Class App
  *
@@ -94,13 +93,14 @@ class App
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
         $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->add($twigMiddleware);
         $container->set('view', $twig);
 
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
             ? $_SERVER['DISPLAY_ERROR_DETAILS']
-            : true; // Env::isDev()
+            : Env::isDev();
 
         // Add error handling middleware
         //        $callableResolver = $app->getCallableResolver();

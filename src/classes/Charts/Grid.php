@@ -29,7 +29,10 @@ class Grid
     /** @var array Hash map on allocated colors */
     private $_colorAllocatedHex = [];
 
-    /** @var int Max vote */
+    /**
+     * @todo Use \Votes\Votes::getMaxVote()
+     * @var int Max vote
+     */
     public const VOTE_MAX = 5;
 
     /**

@@ -1,0 +1,73 @@
+#: /tmp/cache/i18n/07/0781fcc40be296cf838f9c406df90318e0d1e6b000ea5a9efc06e0cac0281fcf.php:102
+msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:57
+msgid "Extremely Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:61
+msgid "Very Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:65
+msgid "Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:69
+msgid "Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:73
+msgid "Very Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:77
+msgid "Extremely Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:85
+msgid "Out of boundary vote!"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:103
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:63
+msgid "You already voted for this survey, thanks again!"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:110
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:70
+msgid ""
+"Sorry, an error occurred. Please, contact Wil for some investigation and... "
+"keep voting!!"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:117
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:77
+msgid "Thank you for voting!"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:124
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:84
+msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:131
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:91
+msgid "Your happiness level is required :)."
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:192
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:158
+msgid "2. What happened during this sprint that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:199
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:165
+msgid "Add a comment..."
+msgstr ""
+
+#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:209
+#: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:175
+msgid "Vote"
+msgstr ""
