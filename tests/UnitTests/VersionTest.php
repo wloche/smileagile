@@ -1,0 +1,86 @@
+<?php
+/**
+ * Class VersionTest
+ *
+ * @package Tests\UnitTests
+ */
+
+namespace Tests\UnitTests;
+
+use PHPUnit\Framework\TestCase;
+use Core\Version;
+use Core\Exception\Runtime;
+
+/**
+ * Class VersionTest
+ *
+ * @package Tests\UnitTests
+ */
+class VersionTest extends TestCase
+{
+
+    /**
+     * Valid versions
+     *
+     * @return array
+     */
+    public function validVersionsProvider(): array
+    {
+        return [
+            ['1.2.3', [1, 2, 3]],
+            [[1, 2, 3], [1, 2, 3]],
+            ['1.2', [1, 2, 0]],
+            ['1', [1, 0, 0]],
+            ['0', [0, 0, 0]],
+            ['432423', [432423, 0, 0]],
+            [['432', '43', '1'], [432, 43, 1]],
+            [[0xff], [255, 0, 0]],
+        ];
+    }
+
+    /**
+     * Test valid versions
+     *
+     * @test
+     * @dataProvider validVersionsProvider
+     */
+    public function validVersionFromString($tested, $expected): void
+    {
+        $version = new Version($tested);
+        $this->assertEquals($expected, $version->toArray());
+    }
+
+    /**
+     * Invalid versions
+     *
+     * @return array
+     */
+    public function invalidVersionsProvider(): array
+    {
+        return [
+            [[]],
+            ['rewrwe'],
+            ['qeqwq'],
+            [['#']],
+            [['1e']],
+            [[0, 0, 0, 43]],
+        ];
+    }
+
+    /**
+     * Test invalid versions
+     *
+     * @test
+     * @dataProvider invalidVersionsProvider
+     */
+    public function invalidVersionFromString($tested): void
+    {
+        try {
+            $version = new Version($tested);
+            $this->fail('Expected a Runtime exception for "' . $version . '"');
+        } catch (\Exception $e) {
+            $this->assertInstanceOf(Runtime::class, $e, 'Wrongly reported exception');
+        }
+    }
+
+}
