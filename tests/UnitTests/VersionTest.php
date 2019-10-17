@@ -69,6 +69,8 @@ class VersionTest extends TestCase
             [['#']],
             [['1e']],
             [[0, 0, 0, 43]],
+            [[0, 0, 0, -43]],
+            [[0, -1, 0]],
         ];
     }
 
@@ -84,10 +86,12 @@ class VersionTest extends TestCase
     {
         try {
             $version = new Version($tested);
-            $this->fail('Expected a Runtime exception for "' . $version . '"');
         } catch (\Exception $e) {
             $this->assertInstanceOf(Runtime::class, $e, 'Wrongly reported exception');
+            return;
         }
+
+        $this->fail('Expected a Runtime exception for "' . $version . '"');
     }
 
 }
