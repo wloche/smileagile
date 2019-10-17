@@ -43,6 +43,11 @@ class VersionTest extends TestCase
      *
      * @test
      * @dataProvider validVersionsProvider
+     *
+     * @param string|array $tested   Tested Version
+     * @param string|array $expected Expected Version
+     *
+     * @throws Runtime
      */
     public function validVersionFromString($tested, $expected): void
     {
@@ -72,6 +77,8 @@ class VersionTest extends TestCase
      *
      * @test
      * @dataProvider invalidVersionsProvider
+     *
+     * @param string|array $tested Tested Version
      */
     public function invalidVersionFromString($tested): void
     {
