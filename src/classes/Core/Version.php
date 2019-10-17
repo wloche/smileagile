@@ -111,21 +111,21 @@ class Version
 
         if (count($v) >= 1) {
             if (false === filter_var($v[0], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])) {
-                throw new Runtime('Major version must be an INT');
+                throw new Runtime('Major version must be a positive INT');
             }
             $this->_major = $v[0];
         }
 
         if (count($v) >= 2) {
             if (false === filter_var($v[1], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])) {
-                throw new Runtime('Minor version must be an INT');
+                throw new Runtime('Minor version must be a positive INT');
             }
             $this->_minor = $v[1];
         }
 
         if (count($v) >= 3) {
             if (false === filter_var($v[2], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]])) {
-                throw new Runtime('Patch version must be an INT');
+                throw new Runtime('Patch version must be a positive INT');
             }
             $this->_patch = $v[2];
         }
