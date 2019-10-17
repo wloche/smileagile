@@ -31,6 +31,19 @@ class Versions
     }
 
     /**
+     * Are 2 versions equal?
+     *
+     * @param Version $v1 Version 1
+     * @param Version $v2 Version 2
+     *
+     * @return bool
+     */
+    public static function isEqual(Version $v1, Version $v2): bool
+    {
+        return self::compare($v1, $v2) === 0;
+    }
+
+    /**
      * Get the max version
      *
      * @param Version $v1 Version 1

@@ -23,6 +23,9 @@ class Version
     /** @var int Patch version */
     private $_patch = 0;
 
+    /** @var string Separator */
+    private const SEPARATOR = '.';
+
     /**
      * Version constructor.
      *
@@ -84,13 +87,15 @@ class Version
     /**
      * Initialize version from a string
      *
-     * @param string $v Version
+     * @param string $v Version, might start with 'V' or 'v'
      *
      * @throws Runtime
      */
     private function _fromString(string $v): void
     {
-        $this->_fromArray(explode('.', $v));
+        //--- remove any leading 'V', commonly used
+        $v = preg_replace('/^V/i', '', $v);
+        $this->_fromArray(explode(self::SEPARATOR, $v));
     }
 
     /**
@@ -132,13 +137,23 @@ class Version
     }
 
     /**
+     * Get the milestone "{major}.{minor}"
+     *
+     * @return string
+     */
+    public function getMilestone(): string
+    {
+        return $this->_major . self::SEPARATOR . $this->getMinor();
+    }
+
+    /**
      * String representation
      *
      * @return string
      */
     public function __toString()
     {
-        return implode('.', $this->toArray());
+        return implode(self::SEPARATOR, $this->toArray());
     }
 
 }
