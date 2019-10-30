@@ -1,0 +1,72 @@
+<?php
+echo '<pre>';
+//var_dump($_SERVER);
+
+//--- Make sure there is no visible errors!
+ini_set('display_errors', true);
+
+//$connector = PhpConsole\Connector::getInstance();
+require __DIR__ . '/../vendor/autoload.php';
+
+use \Core\Locale;
+use \Monolog\Logger;
+
+$installedLocales = Locale::getInstalled();
+var_dump($installedLocales);
+
+$locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+
+$locales = Locale::parseHttpAcceptLanguage($locale);
+var_dump($locales);
+
+$logger = new Logger('i18n');
+$logger->pushHandler(new \Monolog\Handler\ErrorLogHandler());
+$logger->pushHandler(new \Monolog\Handler\StreamHandler("php://stdout"));
+//$logger->pushHandler(new StreamHandler("php://stdout", $level));
+
+$logger->info('TEST WILL INFO');
+$logger->warn('TEST WILL WARNING');
+$logger->alert('TEST WILL ALERT');
+
+Locale::setLogger($logger);
+Locale::setLocale($locales);
+
+exit();
+
+
+$locale = 'fr_FR';
+//$locale = 'fr_FR.UTF-8';
+//$locale = 'fr';
+//$locale = 'fr';
+//if (isset($_GET["locale"])) $locale = $_GET["locale"];
+
+$domain = 'happiness';
+
+$results = putenv("LC_ALL=$locale");
+if (!$results) {
+    exit ('putenv failed');
+}
+
+// http://msdn.microsoft.com/en-us/library/39cwe7zf%28v=vs.100%29.aspx
+//$results = setlocale(LC_ALL, $locale);
+$results = setlocale(LC_ALL, 'fr_FR');
+if (!$results) {
+    exit ('setlocale failed: locale function is not available on this platform, or the given local does not exist in this environment');
+}
+
+$results = bindtextdomain($domain, realpath(__DIR__ . '/../src/locale'));
+echo 'new text domain is set: ' . $results. "\n";
+
+$results = textdomain($domain);
+echo 'current message domain is set: ' . $results. "\n";
+
+$results = gettext("by");
+if ($results === "by") {
+    echo "Original English was returned. Something wrong\n";
+}
+echo $results . "\n";
+
+echo 'Extremely Happy: ' . _('Extremely Happy') . "\n";
+
+
+exit();
