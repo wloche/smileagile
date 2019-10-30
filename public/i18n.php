@@ -3,6 +3,7 @@ echo '<pre>';
 //var_dump($_SERVER);
 
 //--- Make sure there is no visible errors!
+error_reporting(E_ALL);
 ini_set('display_errors', true);
 
 //$connector = PhpConsole\Connector::getInstance();
@@ -31,9 +32,19 @@ $logger->warn('TEST WILL WARNING');
 $logger->alert('TEST WILL ALERT');
 
 Locale::setLogger($logger);
-Locale::setLocale($locales);
+$l = Locale::setLocale($locales);
+var_dump("Used locale: $l");
 
 //exit();
+
+$results = gettext("by");
+if ($results === "by") {
+    echo "Original English was returned. Something wrong\n";
+}
+echo $results . "\n";
+
+echo 'Extremely Happy: ' . _('Extremely Happy') . "\n";
+
 
 echo "================================================\n";
 
