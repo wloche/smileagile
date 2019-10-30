@@ -29,6 +29,13 @@ class Locale
         }
     }
 
+    private static function _logNotice($message): void
+    {
+        if (null !== self::$_logger) {
+            self::$_logger->notice($message);
+        }
+    }
+
     public static function getInstalled(): array
     {
         if (count(self::$_installed)) {
@@ -89,24 +96,21 @@ class Locale
             }
 
             $results = bindtextdomain($domain, realpath(__DIR__ . '/../../locale'));
-            echo 'new text domain is set: ' . $results . ", path=" . realpath(__DIR__ . '/../../locale') . "\n";
+            self::_logNotice('new text domain is set: ' . $results . ", path=" . realpath(__DIR__ . '/../../locale'));
 
             $results = textdomain($domain);
-            echo 'current message domain is set: ' . $results . "\n";
-
-            echo $results . "\n";
-            echo 'Extremely Happy: ' . _('Extremely Happy') . "\n";
+            self::_logNotice('current message domain is set: ' . $results);
 
             $results = gettext("by");
             if ($results === "by") {
-                echo "Original English was returned. Something wrong\n";
+                self::_logError("Original English was returned. Something wrong");
             } else {
-                echo "Translated content was returned. ALL GOOD with $locale\n";
+                self::_logNotice("Translated content was returned. ALL GOOD with $locale");
                 return true;
             }
         }
 
-        echo "Could't find a match...\n";
+        self::_logError("Could't find a match...");
         return false;
     }
 
