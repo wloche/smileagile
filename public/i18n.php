@@ -18,6 +18,8 @@ $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
 
 $locales = Locale::parseHttpAcceptLanguage($locale);
 var_dump($locales);
+//$locales = [$locale];
+//var_dump($locales);
 
 $logger = new Logger('i18n');
 $logger->pushHandler(new \Monolog\Handler\ErrorLogHandler());
@@ -31,11 +33,12 @@ $logger->alert('TEST WILL ALERT');
 Locale::setLogger($logger);
 Locale::setLocale($locales);
 
-exit();
+//exit();
 
+echo "================================================\n";
 
-$locale = 'fr_FR';
-//$locale = 'fr_FR.UTF-8';
+//$locale = 'fr_FR';
+$locale = $_GET['locale'] ?? 'fr_FR.UTF-8';
 //$locale = 'fr';
 //$locale = 'fr';
 //if (isset($_GET["locale"])) $locale = $_GET["locale"];
@@ -49,9 +52,9 @@ if (!$results) {
 
 // http://msdn.microsoft.com/en-us/library/39cwe7zf%28v=vs.100%29.aspx
 //$results = setlocale(LC_ALL, $locale);
-$results = setlocale(LC_ALL, 'fr_FR');
+$results = setlocale(LC_ALL, $locale);
 if (!$results) {
-    exit ('setlocale failed: locale function is not available on this platform, or the given local does not exist in this environment');
+    exit ("setlocale failed: locale function is not available on this platform, or the given local does not exist in this environment ($locale)");
 }
 
 $results = bindtextdomain($domain, realpath(__DIR__ . '/../src/locale'));

@@ -5,6 +5,7 @@ namespace Core;
 
 use \Monolog\Logger;
 use \Core\Exception\Runtime;
+use phpDocumentor\Reflection\DocBlock\Tags\Uses;
 
 class Locale
 {
@@ -45,6 +46,29 @@ class Locale
         return $output;
     }
 
+    private static function _getSanitized($locale): string
+    {
+        $locale = trim($locale);
+
+        if (in_array($locale, self::$_installed, true)) {
+            return $locale;
+        }
+
+        $lowerLocale = strtolower($locale);
+        foreach (self::$_installed as $installedLocale) {
+            $lowerInstalled = strtolower($installedLocale);
+            if ($lowerInstalled === $lowerLocale) {
+                return $installedLocale;
+            }
+
+            if (strpos($lowerInstalled, $lowerLocale) === 0) {
+                return $installedLocale;
+            }
+        }
+
+        return '';
+    }
+
     public static function setLocale(array $locales): bool
     {
         $domain = 'happiness';
@@ -52,6 +76,8 @@ class Locale
             if (in_array($locale, self::DEFAULT_LOCALES, true)) {
                 return true;
             }
+
+            $locale = self::_getSanitized($locale);
 
             $results = putenv("LC_ALL=$locale");
             if (!$results) {
@@ -62,8 +88,8 @@ class Locale
                 self::_logError("setlocale failed using '$locale': check the installed locales");
             }
 
-            $results = bindtextdomain($domain, realpath(__DIR__ . '/../src/locale'));
-            echo 'new text domain is set: ' . $results . "\n";
+            $results = bindtextdomain($domain, realpath(__DIR__ . '/../../locale'));
+            echo 'new text domain is set: ' . $results . ", path=" . realpath(__DIR__ . '/../../locale') . "\n";
 
             $results = textdomain($domain);
             echo 'current message domain is set: ' . $results . "\n";
