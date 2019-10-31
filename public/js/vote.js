@@ -77,6 +77,15 @@ function init() {
         });
     });
 
+    $(".votes input[name='happiness']").each(function() {
+        let v = $(this).val();
+        $(this).next().text(new Votes().getLabel(v));
+    });
+
+    $(".votes input[name='happiness']").change(function() {
+        check_happiness();
+    });
+
     $( "#button-vote" ).click(
         function () {
             votes_submit();

@@ -23,9 +23,8 @@ use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
-use Slim\Views\TwigExtension;
 use Slim\Views\TwigMiddleware;
-//https://github.com/slimphp/Slim-Views
+
 /**
  * Class App
  *
@@ -94,13 +93,14 @@ class App
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
         $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->add($twigMiddleware);
         $container->set('view', $twig);
 
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
             ? $_SERVER['DISPLAY_ERROR_DETAILS']
-            : true; // Env::isDev()
+            : Env::isDev();
 
         // Add error handling middleware
         //        $callableResolver = $app->getCallableResolver();
@@ -164,10 +164,32 @@ class App
         $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 
         $app->add($errorMiddleware);
+
+        //--- Set localization
+        $this->_setLocalization($app);
+
         $this->_setRoutes($app);
 
         $this->_app = $app;
 
+    }
+
+    /**
+     * Set Localization
+     *
+     * @param \Slim\App $app
+     *
+     * @throws Exception\Runtime
+     *
+     * @todo Enable localization on Web Views only
+     */
+    private function _setLocalization(\Slim\App $app): void
+    {
+        $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+        $locales = Locale::parseHttpAcceptLanguage($locale);
+
+//        Locale::setLogger($logger);
+        Locale::setLocale($locales);
     }
 
     /**

@@ -23,6 +23,9 @@ class Votes
     /** @var array Votes */
     private $_votes;
 
+    /** @var int Max vote */
+    private const VOTE_MAX = 5;
+
     /**
      * Votes constructor
      *
@@ -167,4 +170,33 @@ class Votes
         return json_encode($this->_votes);
     }
 
+    /**
+     * Get the MAX Vote
+     *
+     * @return int
+     */
+    public static function getMaxVote(): int
+    {
+        return self::VOTE_MAX;
+    }
+
+    /**
+     * Get the range of "Happy" Votes
+     *
+     * @return array
+     */
+    public static function getHappyVotes(): array
+    {
+        return range(self::VOTE_MAX, (int) ceil(self::VOTE_MAX/2), -1);
+    }
+
+    /**
+     * Get the range of "Unhappy" Votes
+     *
+     * @return array
+     */
+    public static function getUnhappyVotes(): array
+    {
+        return range((int) floor(self::VOTE_MAX/2), 0, -1);
+    }
 }
