@@ -4,20 +4,20 @@
 <script src="/js/vote.js"></script>
 <script>
     class Votes {
-        votes = [
-            '{% trans "Extremely Unhappy" %}',
-            '{% trans "Very Unhappy" %}',
-            '{% trans "Unhappy" %}',
-            '{% trans "Happy" %}',
-            '{% trans "Very Happy" %}',
-            '{% trans "Extremely Happy" %}'
-        ];
-
         getLabel(vote) {
-            if (typeof this.votes[vote] === 'undefined') {
+            const votes = [
+                '{% trans "Extremely Unhappy" %}',
+                '{% trans "Very Unhappy" %}',
+                '{% trans "Unhappy" %}',
+                '{% trans "Happy" %}',
+                '{% trans "Very Happy" %}',
+                '{% trans "Extremely Happy" %}'
+            ];
+
+            if (typeof votes[vote] === 'undefined') {
                 return '{% trans "Out of boundary vote!" %}';
             }
-            return this.votes[vote];
+            return votes[vote];
         }
     }
 </script>
