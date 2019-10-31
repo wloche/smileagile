@@ -1,59 +1,114 @@
 <?php
-
+/**
+ * Class Locale
+ *
+ * @package Core
+ */
 
 namespace Core;
 
 use \Monolog\Logger;
 use \Core\Exception\Runtime;
-use phpDocumentor\Reflection\DocBlock\Tags\Uses;
 
+/**
+ * Class Locale
+ *
+ * @package Core
+ */
 class Locale
 {
 
     /** @var Logger Logger */
     private static $_logger;
-
+    /** @var array Installed locales */
     private static $_installed = [];
-
-//    private const DEFAULT_LOCALES = [ 'en_US' ];
+    /** @var string Default locale */
     private const DEFAULT_LOCALE = 'en_US';
+    /** @var string Path where the <language>/LC_MESSAGES/happiness.po files are */
+    private static $_path = '';
 
-    private static $_path;
-
+    /**
+     * Get the locales path
+     *
+     * @return string Path
+     *
+     * @throws Runtime
+     */
     private static function _getPath()
     {
         if (self::$_path !== '') {
             return self::$_path;
         }
 
-        return self::$_path = realpath(__DIR__ . '/../../locale');
+        $path = realpath(__DIR__ . '/../../locale');
+        if ($path === false || $path === '') {
+            self::_logError('"' . __DIR__ . '/../../locale" is not a valid path');
+            throw new Runtime('Wrong locales path');
+        }
+        return self::$_path = $path;
     }
 
+    /**
+     * Set the logger
+     *
+     * @param Logger $logger
+     */
     public static function setLogger(Logger $logger): void
     {
         //self::$_logger = $logger;
     }
 
+    /**
+     * Log (via the $_logger) an error
+     *
+     * @param string $message Message
+     */
     private static function _logError($message): void
     {
         if (null !== self::$_logger) {
             self::$_logger->error($message);
-        } else {
-            echo $message;
-            trigger_error($message, E_USER_WARNING);
+//        } else {
+//            echo $message;
+//            trigger_error($message, E_USER_WARNING);
         }
     }
 
+    /**
+     * Log (via the $_logger) a notice
+     *
+     * @param string $message Message
+     */
     private static function _logNotice($message): void
     {
         if (null !== self::$_logger) {
             self::$_logger->notice($message);
-        } else {
-            echo $message;
-            trigger_error($message, E_USER_NOTICE);
+//        } else {
+//            echo $message;
+//            trigger_error($message, E_USER_NOTICE);
         }
     }
 
+    /**
+     * Check whether a locale is installed
+     *
+     * @param string $locale Locale
+     *
+     * @return bool
+     *
+     * @throws Runtime
+     */
+    private static function _isInstalled($locale)
+    {
+        return (in_array($locale . '.utf8', self::getInstalled(), true)) ;
+    }
+
+    /**
+     * Get the installed locales
+     *
+     * @return array
+     *
+     * @throws Runtime
+     */
     public static function getInstalled(): array
     {
         if (count(self::$_installed)) {
@@ -71,57 +126,63 @@ class Locale
         return $output;
     }
 
-
     /**
+     * Get the closest locale that is installed (but may not have the translations yet...)
+     *
+     * Note: levenshtein() was not working so fine for this usecase. similar_text() seems better.
+     *
      * @param $locale
+     *
      * @return string
      *
-     * @see https://www.php.net/manual/en/function.levenshtein.php
+     * @throws Runtime
+     *
+     * @todo Still sending the closest or of self::DEFAULT_LOCALE?
+     * @todo Log the missing translations?
      */
     private static function _getSanitized($locale): string
     {
         $locale = trim($locale);
 
-        if (in_array($locale, self::$_installed, true)) {
-            echo "## Exact match: $locale\n";
+        if (self::_isInstalled($locale)) {
             return $locale;
         }
 
-
-        // no shortest distance found, yet
+        //--- no shortest distance found, yet
         $shortest = -1;
         $closest = '';
 
         $percent = 0;
 
         $lowerLocale = strtolower($locale);
-        foreach (self::$_installed as $installedLocale) {
+        foreach (self::getInstalled() as $installedLocale) {
             $lowerInstalled = strtolower($installedLocale);
 
-            //$lev = levenshtein($lowerInstalled, $lowerLocale);
-            $lev = similar_text($lowerInstalled, $lowerLocale, $percent);
-//            if ($lev === 0) {
+            similar_text($lowerInstalled, $lowerLocale, $percent);
             if ($percent === 1) {
                 //-- Exact match
-                echo "## Exact match: $installedLocale\n";
                 return $installedLocale;
             }
 
-//            if ($lev <= $shortest || $shortest < 0) {
             if ($percent > $shortest) {
                 //--- Better match or first one
-//                echo "## Better match: $lowerInstalled vs $lowerLocale: $lev\n";
-                echo "## Better match: $lowerInstalled vs $lowerLocale: $percent\n";
                 $closest  = $installedLocale;
-//                $shortest = $lev;
                 $shortest = $percent;
             }
         }
 
-        echo "## Closest match: $closest\n";
         return $closest;
     }
 
+    /**
+     * Set a locale from a prioritized list
+     *
+     * @param array $locales Prioritized locales
+     *
+     * @return string
+     *
+     * @throws Runtime
+     */
     public static function setLocale(array $locales): string
     {
         if (!count($locales)) {
@@ -130,20 +191,12 @@ class Locale
         }
 
         $localesPath = self::_getPath();
-        if ('' === $localesPath) {
-            self::_logError('"' . __DIR__ . '/../../locale" is not a valid path');
-            throw new \Core\Exception\Runtime('Wrong locales path');
-        }
-
         $domain = 'happiness';
         foreach ($locales as $locale) {
-            var_dump(__METHOD__ . "($locale)");
-//            if (in_array($locale, self::DEFAULT_LOCALES, true)) {
             if ($locale === self::DEFAULT_LOCALE) {
                 self::_logNotice("Default locale => nothing to apply '$locale'");
                 return $locale;
             }
-            var_dump(__METHOD__ . "($locale)");
 
             $locale = self::_getSanitized($locale);
 
@@ -178,9 +231,13 @@ class Locale
     }
 
     /**
+     * Parse the HTTP Accept Languages
+     *
+     * To ensure a higher resilience, add the '.utf8' suffix and add a default region.
+     *
      * @param string $s f.e. "en-US,en;q=0.9,fr;q=0.8"
      *
-     * @return array f.e. ["en_US", "en", "fr"]
+     * @return array f.e. ["fr_FR.utf8", "fr_FR", "en_US.utf8", "en_US"]
      */
     public static function parseHttpAcceptLanguage($s): array
     {
@@ -189,26 +246,29 @@ class Locale
             return [];
         }
 
-
-        var_dump('BEGIN ' . __METHOD__ . "($s)", $res, $res[0]);
-
-        array_walk(
-            $res[0],
-            function (&$s) {
-                if (strlen($s) === 2) {
-                    //--- Missing the region
-                    $s .= '_' . self::_getDefaultRegion($s);
-                } else {
-                    $s = str_replace('-', '_', $s);
-                }
+        $r = [];
+        foreach (array_unique($res[0]) as $s) {
+            if (strlen($s) === 2) {
+                //--- Missing the region
+                $s .= '_' . self::_getDefaultRegion($s);
+            } else {
+                $s = str_replace('-', '_', $s);
             }
-        );
 
-        var_dump('FINAL ' . __METHOD__ . "($s)", $res, $res[0]);
+            $r[] = $s . '.utf8';
+            $r[] = $s;
+        }
 
-        return $res[0];
+        return array_unique($r);
     }
 
+    /**
+     * Get the default region of a given language
+     *
+     * @param $language Language f.e. fr
+     *
+     * @return string f.e. FR
+     */
     private static function _getDefaultRegion($language): string
     {
         switch ($language) {
