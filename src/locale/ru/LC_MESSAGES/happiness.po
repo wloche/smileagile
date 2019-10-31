@@ -20,15 +20,15 @@ msgstr "от"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:57
 msgid "Extremely Unhappy"
-msgstr "Чрезвычайно несчастный"
+msgstr "Чрезвычайно несчастлив/несчастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:61
 msgid "Very Unhappy"
-msgstr "Очень несчастный"
+msgstr "Очень несчастлив/несчастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:65
 msgid "Unhappy"
-msgstr "Несчастным"
+msgstr "Несчастлив/несчастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:69
 msgid "Happy"
@@ -36,15 +36,15 @@ msgstr "Счастлив/счастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:73
 msgid "Very Happy"
-msgstr "Очень счастливы"
+msgstr "Очень счастлив/счастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:77
 msgid "Extremely Happy"
-msgstr "Чрезвычайно счастливы"
+msgstr "Чрезвычайно счастлив/счастлива"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:85
 msgid "Out of boundary vote!"
-msgstr "Вне пограничного голосования!"
+msgstr "Выбранное значение недопустимо!"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:103
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:63
@@ -58,7 +58,7 @@ msgid ""
 "keep voting!!"
 msgstr ""
 "К сожалению, произошла ошибка. Пожалуйста, свяжитесь с Wil для некоторого "
-"расследования и ... продолжать голосовать!!"
+"расследования и ... продолжайте голосовать!!"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:117
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:77
@@ -68,18 +68,18 @@ msgstr "Спасибо за голосование!"
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:124
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:84
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
-msgstr "1. По шкале от 0 до 5, насколько вы счастливы с последним спринтом?"
+msgstr "1. По шкале от 0 до 5, насколько вы счастливы после последнего спринтом?"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:131
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:91
 msgid "Your happiness level is required :)."
-msgstr "Ваш уровень счастья требуется :)."
+msgstr "Нужно указать ваш уровень счастья :)."
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:192
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:158
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
-"2. Что произошло во время этого спринта, который заставил вас чувствовать "
+"2. Что произошло во время этого спринта, что заставило вас чувствовать "
 "себя таким образом?"
 
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:199
@@ -90,4 +90,4 @@ msgstr "Добавить комментарий..."
 #: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:209
 #: /tmp/cache/i18n/61/612623297af4cd58191d128cb854d3693c6277905c55fb817d4d3516a6fd4869.php:175
 msgid "Vote"
-msgstr "Голос"
+msgstr "Голосовать"
