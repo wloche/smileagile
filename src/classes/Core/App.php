@@ -178,10 +178,13 @@ class App
      * Set Localization
      *
      * @param \Slim\App $app
+     *
+     * @throws Exception\Runtime
+     *
+     * @todo Enable localization on Web Views only
      */
     private function _setLocalization(\Slim\App $app): void
     {
-        $installedLocales = Locale::getInstalled();
         $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         $locales = Locale::parseHttpAcceptLanguage($locale);
 
