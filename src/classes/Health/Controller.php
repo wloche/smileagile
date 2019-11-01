@@ -50,8 +50,11 @@ class Controller extends \Core\Controller
      * -- success: boolean
      * - environment
      * -- is_dev: @see Env::isDev()
+     * -- up_time_since: string f.e. "2019-10-31 21:05:33"
+     * -- up_time: string f.e. "up 34 minutes"
      *
      * @uses Env::getVersion()
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -99,9 +102,23 @@ class Controller extends \Core\Controller
             'environment' => [
                 'is_dev' => Env::isDev()
             ]
+            + self::_getUpTime()
         ];
         $response->getBody()->write(json_encode($health));
         return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Return the uptime in pretty and TS format
+     *
+     * @return array 'up_time_since' and 'up_time' keys
+     */
+    private static function _getUpTime(): array
+    {
+        return [
+            'up_time_since' => trim(shell_exec('uptime -s')),
+            'up_time'       => trim(shell_exec('uptime -p'))
+        ];
     }
 
 }
