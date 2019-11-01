@@ -100,9 +100,9 @@ class Controller extends \Core\Controller
                 'success' => $dbHealth['status']
             ],
             'environment' => [
-                'is_dev' => Env::isDev()
+                'is_dev' => Env::isDev(),
+                'up_time' => self::_getUpTime()
             ]
-            + self::_getUpTime()
         ];
         $response->getBody()->write(json_encode($health));
         return $response->withHeader('Content-Type', 'application/json');
@@ -111,14 +111,11 @@ class Controller extends \Core\Controller
     /**
      * Return the uptime in pretty and TS format
      *
-     * @return array 'up_time_since' and 'up_time' keys
+     * @return string
      */
-    private static function _getUpTime(): array
+    private static function _getUpTime(): string
     {
-        return [
-            'up_time_since' => trim(shell_exec('uptime -s')),
-            'up_time'       => trim(shell_exec('uptime -p'))
-        ];
+        return trim(shell_exec('uptime'));
     }
 
 }
