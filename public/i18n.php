@@ -1,6 +1,7 @@
 <?php
-echo '<pre>';
-//var_dump($_SERVER);
+/**
+ * i18 test only
+ */
 
 //--- Make sure there is no visible errors!
 error_reporting(E_ALL);
@@ -8,6 +9,13 @@ ini_set('display_errors', true);
 
 //$connector = PhpConsole\Connector::getInstance();
 require __DIR__ . '/../vendor/autoload.php';
+
+if (!\Core\Env::isDev()) {
+    die('i18n is dev tool only');
+}
+
+echo '<pre>';
+//var_dump($_SERVER);
 
 use \Core\Locale;
 use \Monolog\Logger;
