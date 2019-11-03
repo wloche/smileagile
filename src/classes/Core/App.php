@@ -186,10 +186,14 @@ class App
      */
     private function _setLocalization(\Slim\App $app): void
     {
-        $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+        if (!array_key_exists('HTTP_ACCEPT_LANGUAGE', $_SERVER)) {
+            //--- Most likely coming from POSTMAN of XHR: don't need any translations
+            return;
+        }
+
+        $locale = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         $locales = Locale::parseHttpAcceptLanguage($locale);
 
-//        Locale::setLogger($logger);
         Locale::setLocale($locales);
     }
 
