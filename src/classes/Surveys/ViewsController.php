@@ -48,9 +48,13 @@ class ViewsController extends Views
             throw new NotFound( "Team does not exist");
         }
 
+        $mapper = new Mapper($this->getModule('db'));
+        $surveys = $mapper->getByTeamId($team_id, false, 20);
+
         $this->getModule('view')->render($response, 'survey.html', [
             'page_title'      => $team->getName(),
             'team'            => $team,
+            'surveys'         => $surveys,
             'service_name'    => Env::getName(),
             'service_version' => Env::getVersion()
         ]);

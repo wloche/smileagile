@@ -30,7 +30,8 @@ Error template
 {% if error['file'] %}
 <article class="message is-warning">
     <div class="message-body">
-        {{ error['file'] }}
+        <p>{{ error['file'] }} @line {{ error['line'] }}</p>
+        <p>{{ error['message'] }}</p>
     </div>
     {% if error['backtrace'] %}
         <div class="field">
