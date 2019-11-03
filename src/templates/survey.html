@@ -8,6 +8,27 @@ Create a survey for a team
 {% endblock %}
 
 {% block content %}
+
+{% if surveys|length %}
+<article class="message is-warning">
+    <div class="message-header">
+        {% trans %}
+        There is already one opened survey.
+        {% plural surveys|length %}
+        There are already {{ count }} opened surveys.
+        {% endtrans %}
+    </div>
+    <div class="message-body">
+        <p>{% trans "Click to see the survey:" %}</p>
+        <ul class="list is-hoverable">
+            {% for survey in surveys %}
+            <li class="survey list-item" id="uuid-{{ survey.uuid }}">{{ survey.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</article>
+{% endif %}
+
 <div id="submitted-error" class="notification is-danger">
     {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>

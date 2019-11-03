@@ -77,6 +77,14 @@ class Surveys {
                 new Surveys().submit();
             }
         );
+
+        $("li.survey").each(function (index) {
+            $(this).click(function () {
+                let uuid = $(this).attr('id').replace('uuid-', '');
+                window.location.href = "/surveys/" + uuid + "/votes";
+            });
+        });
+
         this.resetForm();
     }
 

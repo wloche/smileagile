@@ -144,6 +144,8 @@ class App
             if ($displayErrorDetails && Env::isDev()) {
                 $payload['backtrace'] = $exception->getTrace();
                 $payload['file'] = $exception->getFile();
+                $payload['line'] = $exception->getLine();
+                $payload['message'] = $exception->getMessage();
             }
 
             $response = $app->getResponseFactory()->createResponse();
