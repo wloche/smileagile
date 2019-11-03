@@ -81,8 +81,6 @@ class Controller extends \Core\Controller
      * @throws Conflict Survey is closed
      * @throws NotFound Survey does not exist
      * @throws Runtime  Missing {survey_id} in the path
-     *
-     * @todo Put votes_happy and votes_unhappy as constants
      */
     public function form(Request $request, Response $response, array $args): Response
     {

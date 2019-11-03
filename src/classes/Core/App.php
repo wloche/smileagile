@@ -7,6 +7,7 @@
 
 namespace Core;
 
+use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 use Charts;
 use Health;
@@ -203,6 +204,11 @@ class App
      */
     private function _setRoutes(\Slim\App $app): void
     {
+        $app->group('/views', function (RouteCollectorProxy $group) {
+            /* @uses \Surveys\ViewsController::get() */
+            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form');
+        });
+
         //### Add route callbacks
         //- Root/Core
         /* @uses \Health\Controller::home() */

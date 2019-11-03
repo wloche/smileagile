@@ -1,0 +1,93 @@
+/**
+ * Create a survey logic
+ *
+ * @namespace Surveys
+ */
+class Surveys {
+
+    submit() {
+        this.resetForm();
+
+        if (!this.check()) {
+            return false;
+        }
+
+        let name = $("#name").val();
+
+        $("#button-submit").addClass("is-loading");
+        $("#button-submit").prop('disabled', true);
+
+        let jqxhr = $.ajax({
+            url: "/teams/3/surveys",
+            type: "POST",
+            data: JSON.stringify({name: name}),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            new Surveys().submitted(jqXHR);
+        })
+        .fail(function (jqXHR) {
+            if (jqXHR.status == 409) {
+                $("#submitted-conflict").show();
+            } else {
+                $("#submitted-error").show();
+            }
+            $("#button-submit").removeClass("is-loading");
+            $("#button-submit").prop('disabled', false);
+        });
+    }
+
+    check() {
+        let name = $("#name").val();
+
+        if (name === '') {
+            $("#missing-name").fadeIn( "slow");
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $("#missing-name").offset().top
+            }, 1000);
+            return false;
+        } else {
+            $( "#missing-name" ).fadeOut("fast");
+            return true;
+        }
+    }
+
+    submitted(jqXHR) {
+        let uuid = jqXHR.uuid;
+
+        $("#survey-link").click(
+            function () {
+                window.location.href = "/surveys/" + uuid + "/votes";
+            }
+        );
+
+        $("#submitted-complete").show();
+        $("form[name=survey]").hide();
+    }
+
+    init() {
+        $(".notification .delete").each(function (index) {
+            $(this).click(function () {
+                $(this).parent().fadeOut();
+            });
+        });
+
+        $("#button-submit").click(
+            function () {
+                new Surveys().submit();
+            }
+        );
+        this.resetForm();
+    }
+
+    resetForm() {
+        $("#missing-name").hide();
+        $("#submitted-complete").hide();
+        $("#submitted-error").hide();
+        $("#submitted-conflict").hide();
+    }
+}
+
+$(document).ready(function() {
+    new Surveys().init();
+});
