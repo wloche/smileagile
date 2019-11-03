@@ -121,12 +121,7 @@ class App
                     $code = 500;
                     break;
 
-                case is_a($exception, \Core\Exception::class):
-//                case is_a($exception, \Core\Exception\BadRequest::class):
-//                case is_a($exception, \Core\Exception\NotImplemented::class):
-//                case is_a($exception, \Core\Exception\Range::class):
-//                case is_a($exception, \Core\Exception\NotFound::class):
-//                case is_a($exception, \Core\Exception\Conflict::class):
+                case is_a($exception, Exception::class):
                 case is_a($exception, HttpNotFoundException::class):
                 case is_a($exception, HttpInternalServerErrorException::class):
                 case is_a($exception, HttpMethodNotAllowedException::class):
@@ -152,10 +147,25 @@ class App
             }
 
             $response = $app->getResponseFactory()->createResponse();
+
+            if (strpos($request->getUri()->getPath(), '/views') === 0) {
+                //--- a Web View/HTML
+
+                $app->getContainer()->get('view')->render($response, 'error.html', [
+                    'page_title'      => 'Error',
+                    'error'           => $payload,
+                    'code'            => $code,
+                    'service_name'    => Env::getName(),
+                    'service_version' => Env::getVersion()
+                ]);
+
+                return $response->withStatus($code);
+            }
+
+            //--- Not a Web View/HTML => Default to JSON
             $response->getBody()->write(
                 json_encode($payload, JSON_UNESCAPED_UNICODE)
             );
-
             return $response->withStatus($code)
                 ->withHeader('Content-Type', 'application/json');
         };
@@ -205,7 +215,7 @@ class App
     private function _setRoutes(\Slim\App $app): void
     {
         $app->group('/views', function (RouteCollectorProxy $group) {
-            /* @uses \Surveys\ViewsController::get() */
+            /* @uses \Surveys\ViewsController::form() */
             $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form');
         });
 
