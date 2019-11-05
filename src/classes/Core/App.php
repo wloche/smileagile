@@ -157,9 +157,7 @@ class App
                 $app->getContainer()->get('view')->render($response, 'error.html', [
                     'page_title'      => 'Error',
                     'error'           => $payload,
-                    'code'            => $code,
-                    'service_name'    => Env::getName(),
-                    'service_version' => Env::getVersion()
+                    'code'            => $code
                 ]);
 
                 return $response->withStatus($code);

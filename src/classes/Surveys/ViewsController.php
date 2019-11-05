@@ -54,9 +54,7 @@ class ViewsController extends Views
         $this->getModule('view')->render($response, 'survey.html', [
             'page_title'      => $team->getName(),
             'team'            => $team,
-            'surveys'         => $surveys,
-            'service_name'    => Env::getName(),
-            'service_version' => Env::getVersion()
+            'surveys'         => $surveys
         ]);
 
         return $response;
