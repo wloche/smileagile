@@ -42,9 +42,9 @@
             </span>
 
             <span class="tag is-small">
-                &ldquo;{{ service_name }}&bdquo; v{{ service_version }},&nbsp;
+                &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }},&nbsp;
                 <span>
-                    {% trans "by" %} <a href="mailto:wloche@hotmail.com?subject=Team%20Happiness"><span class="icon"><i class="fas fa-envelope"></i></span>Wil</a>&nbsp;<i class="far fa-grin-wink"></i>
+                    {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
             </span>
 
