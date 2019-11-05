@@ -93,12 +93,10 @@ class Controller extends \Core\Controller
         }
 
         $this->getModule('view')->render($response, 'vote.html', [
-            'votes_happy' => Votes::getHappyVotes(),
+            'votes_happy'   => Votes::getHappyVotes(),
             'votes_unhappy' => Votes::getUnhappyVotes(),
-            'page_title' => $survey->getName(),
-            'survey' => $survey,
-            'service_name' => \Core\Env::getName(),
-            'service_version' => \Core\Env::getVersion()
+            'page_title'    => $survey->getName(),
+            'survey'        => $survey
         ]);
 
         return $response;

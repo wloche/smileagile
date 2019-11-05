@@ -97,6 +97,7 @@ class App
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->add($twigMiddleware);
+        $twig->addExtension(new AppTwigExtension());
         $container->set('view', $twig);
 
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
@@ -156,9 +157,7 @@ class App
                 $app->getContainer()->get('view')->render($response, 'error.html', [
                     'page_title'      => 'Error',
                     'error'           => $payload,
-                    'code'            => $code,
-                    'service_name'    => Env::getName(),
-                    'service_version' => Env::getVersion()
+                    'code'            => $code
                 ]);
 
                 return $response->withStatus($code);
