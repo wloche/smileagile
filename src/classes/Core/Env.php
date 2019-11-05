@@ -20,7 +20,14 @@ class Env
     /** Minor version */
     private const VERSION_MINOR = 9;
     /** Patch version */
-    private const VERSION_PATCH = 0;
+    private const VERSION_PATCH = 1;
+
+    /** @var string Admin's email */
+    private const ADMIN_EMAIL = 'admin@happiness.loche.info';
+    /** @var string Admin's name */
+    private const ADMIN_NAME = 'Admin';
+    /** @var string Subject used on the contact email */
+    private const ADMIN_EMAIL_SUBJECT = 'Team Happiness';
 
     /**
      * Is-it a dev instance?
@@ -42,6 +49,7 @@ class Env
     {
         return 'Team happiness is happening';
     }
+
     /**
      * Get the current version
      *
@@ -61,6 +69,36 @@ class Env
     public static function getApiKey(): string
     {
         return '';
+    }
+
+    /**
+     * Get the admin's email
+     *
+     * @return string
+     */
+    public static function getAdminEmail(): string
+    {
+        return self::ADMIN_EMAIL;
+    }
+
+    /**
+     * Get the admin's name
+     *
+     * @return string
+     */
+    public static function getAdminName(): string
+    {
+        return self::ADMIN_NAME;
+    }
+
+    /**
+     * Get the subject for the admin's email
+     *
+     * @return string
+     */
+    public static function getAdminEmailSubject(): string
+    {
+        return self::ADMIN_EMAIL_SUBJECT;
     }
 
 }
