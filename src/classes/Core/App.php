@@ -97,6 +97,7 @@ class App
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->add($twigMiddleware);
+        $twig->addExtension(new AppTwigExtension());
         $container->set('view', $twig);
 
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
