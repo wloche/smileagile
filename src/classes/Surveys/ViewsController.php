@@ -12,6 +12,7 @@ use Core\Controller\Views;
 use Core\Env;
 use Core\Exception\NotFound;
 
+use Core\Exception\Runtime;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -51,10 +52,19 @@ class ViewsController extends Views
         $mapper = new Mapper($this->getModule('db'));
         $surveys = $mapper->getByTeamId($team_id, false, 20);
 
+        try {
+            $surveyPattern = new SurveyPattern($team);
+            $surveyName = $surveyPattern->getProcessed();
+        } catch (Runtime $e) {
+            $this->getModule('logger')->addError($e->getMessage());
+            $surveyName = '';
+        }
+
         $this->getModule('view')->render($response, 'survey.html', [
-            'page_title'      => $team->getName(),
-            'team'            => $team,
-            'surveys'         => $surveys
+            'page_title'   => $team->getName(),
+            'team'         => $team,
+            'surveys'      => $surveys,
+            'survey_name'  => $surveyName
         ]);
 
         return $response;
