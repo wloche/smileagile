@@ -1,6 +1,6 @@
 <?php
 /**
- * Class VoteHappyPathTest
+ * Class VoteTest
  *
  * @package Tests\IntegrationTests
  */
@@ -12,7 +12,7 @@ use Tests\Core\IntegrationTest;
 use \Core\Env;
 
 /**
- * Class VoteHappyPathTest
+ * Class VoteTest
  *
  * @package Tests\IntegrationTests
  */

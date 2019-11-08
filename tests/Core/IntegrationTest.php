@@ -1,11 +1,20 @@
 <?php
-
+/**
+ * Class IntegrationTest
+ *
+ * @package Tests\Core
+ */
 
 namespace Tests\Core;
 
 use \GuzzleHttp\Client as HttpClient;
 use \PHPUnit\Framework\TestCase;
 
+/**
+ * Class IntegrationTest
+ *
+ * @package Tests\Core
+ */
 abstract class IntegrationTest extends TestCase
 {
 

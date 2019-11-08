@@ -1,8 +1,8 @@
 <?php
 /**
- * Class HealthTest
+ * Class TeamTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 
 namespace Tests\IntegrationTests;
@@ -15,9 +15,9 @@ use \Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
- * Class HealthTest
+ * Class TeamTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 class TeamTest extends IntegrationTest
 {
