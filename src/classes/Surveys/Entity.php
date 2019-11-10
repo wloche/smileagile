@@ -102,7 +102,7 @@ class Entity extends \Core\DatabaseEntity
      * Get survey_id
      * @return int
      */
-    public function getSurveyId(): string
+    public function getSurveyId(): int
     {
         return $this->survey_id;
     }
