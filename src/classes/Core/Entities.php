@@ -7,6 +7,8 @@
 
 namespace Core;
 
+use Core\Exception\Runtime;
+
 /**
  * Class Entities
  *
@@ -14,13 +16,18 @@ namespace Core;
  */
 abstract class Entities implements \Iterator, \Countable
 {
-
+    /** @var int Reindex the associative array, starting with 0 */
     public const START_WITH_ZERO = 0x01;
+    /** @var int Reindex the associative array, starting with 1 */
     public const START_WITH_ONE = 0x02;
+    /** @var int DO NOT reindex the associative array: keep the keys as they are */
     public const KEEP_INDEXES = 0x02;
+    /** @var int What is the default behavior for the indexes */
     public const DEFAULT = self::KEEP_INDEXES;
 
+    /** @var int One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES */
     private $_options;
+    /** @var \PDO Database instance */
     private $_database;
 
     /**
@@ -28,6 +35,15 @@ abstract class Entities implements \Iterator, \Countable
      */
     private $_entities = [];
 
+    /**
+     * Entities constructor
+     *
+     * @param int $options One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES
+     *
+     * @param \PDO|null $database Database instance
+     *
+     * @throws Runtime
+     */
     final public function __construct($options = self::KEEP_INDEXES, \PDO $database = null)
     {
         $this->setOptions($options);
@@ -36,7 +52,14 @@ abstract class Entities implements \Iterator, \Countable
         }
     }
 
-    final public function setOptions($options)
+    /**
+     * Set options
+     *
+     * @param int $options One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES
+     *
+     * @throws Runtime
+     */
+    final public function setOptions($options): void
     {
         switch ($options) {
             case self::DEFAULT:
@@ -46,7 +69,7 @@ abstract class Entities implements \Iterator, \Countable
                 $this->_options = $options;
                 break;
             default:
-                throw new \OutOfRangeException('Invalid option');
+                throw new Runtime('Invalid option');
         }
     }
 
@@ -60,16 +83,31 @@ abstract class Entities implements \Iterator, \Countable
         return count($this->_entities);
     }
 
+    /**
+     * Get Database
+     *
+     * @return \PDO
+     */
     final protected function _getDatabase(): \PDO
     {
         return $this->_database;
     }
 
+    /**
+     * Get entities
+     *
+     * @return array
+     */
     final protected function _getEntities(): array
     {
         return $this->_entities;
     }
 
+    /**
+     * Set entities
+     *
+     * @param array $entities
+     */
     final protected function _setEntities(array $entities): void
     {
         if (count($entities) === 0) {
@@ -116,7 +154,7 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function valid()
+    final public function valid(): bool
     {
         $key = $this->key();
         return ($key !== null && $key !== false);
@@ -125,7 +163,7 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function rewind()
+    final public function rewind(): void
     {
         reset($this->_entities);
     }
