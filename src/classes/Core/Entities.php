@@ -12,7 +12,7 @@ namespace Core;
  *
  * @package Core
  */
-abstract class Entities implements \Iterator
+abstract class Entities implements \Iterator, \Countable
 {
 
     public const START_WITH_ZERO = 0x01;
@@ -50,6 +50,16 @@ abstract class Entities implements \Iterator
         }
     }
 
+    /**
+     * Count elements of an object
+     *
+     * @return int
+     */
+    public function count(): int
+    {
+        return count($this->_entities);
+    }
+
     final protected function _getDatabase(): \PDO
     {
         return $this->_database;
@@ -60,14 +70,19 @@ abstract class Entities implements \Iterator
         return $this->_entities;
     }
 
-    final protected function _setEntities(array $entities)
+    final protected function _setEntities(array $entities): void
     {
+        if (count($entities) === 0) {
+            $this->_entities = [];
+            return;
+        }
+
         switch ($this->_options) {
             case self::START_WITH_ZERO:
                 $entities = array_values($entities);
                 break;
             case self::START_WITH_ONE:
-                $entities = array_combine (range(1, count($entities)) , array_values($entities));
+                $entities = array_combine(range(1, count($entities)) , array_values($entities));
                 break;
         }
 
