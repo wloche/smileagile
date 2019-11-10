@@ -38,8 +38,8 @@ class SurveyPattern
      * Process the Survey Pattern to propose a Survey Name
      *
      * Examples:
-     * - 'Sprint %%year%% WK%%week-1%% %%team%%' => 'Sprint 2019 WK42% Team8'
-     * - 'Sprint %%year%% WK%%week%% %%team%%' => 'Sprint 2019 WK43% Team8'
+     * - 'Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%' => 'Sprint 2019 WK42% Team8'
+     * - 'Sprint %%YEAR%% WK%%WEEK%% %%TEAM%%' => 'Sprint 2019 WK43% Team8'
      *
      * @return string
      *
