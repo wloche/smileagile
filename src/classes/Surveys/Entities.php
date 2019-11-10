@@ -18,6 +18,18 @@ class Entities extends \Core\Entities
 {
 
     /**
+     * @param array $entities
+     */
+    public function setEntities(array $entities): void
+    {
+        $e = [];
+        foreach ($entities as $entity) {
+            $e[] = new Entity($entity);
+        }
+        $this->_setEntities($e);
+    }
+
+    /**
      * Get the Surveys that belong to a team
      *
      * @param int $team_id
