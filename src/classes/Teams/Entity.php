@@ -62,7 +62,7 @@ class Entity extends \Core\DatabaseEntity
         }
         $this->name = $data['name'];
 
-        $this->survey_pattern = $data['survey_pattern'] ?? 'Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%';
+        $this->survey_pattern = $data['survey_pattern'] ?? '';
     }
 
     /**
