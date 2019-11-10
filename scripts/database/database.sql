@@ -26,6 +26,7 @@ CREATE TABLE `team_happiness`.`team` (
                                            `user_id` INT NOT NULL,
                                            `uuid` VARCHAR(36) NOT NULL,
                                            `name` VARCHAR(45) NOT NULL,
+                                           `survey_pattern` VARCHAR(255),
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`team_id`),
