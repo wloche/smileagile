@@ -50,7 +50,6 @@ class Controller extends \Core\Controller
      * -- success: boolean
      * - environment
      * -- is_dev: @see Env::isDev()
-     * -- up_time_since: string f.e. "2019-10-31 21:05:33"
      * -- up_time: string f.e. "up 34 minutes"
      *
      * @uses Env::getVersion()
