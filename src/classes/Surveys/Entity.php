@@ -204,8 +204,8 @@ class Entity extends \Core\DatabaseEntity
                 [
                     'uuid'         => $this->getUuid(),
                     'name'         => $this->getName(),
-                    'is_anonymous' => $this->getIsAnonymous(),
-                    'is_closed'    => $this->getIsClosed(),
+                    'is_anonymous' => (int) $this->getIsAnonymous(),
+                    'is_closed'    => (int) $this->getIsClosed(),
                     'team_id'      => $this->getTeamId(),
                     'valid_from'   => $this->getValidFrom(),
                     'valid_to'     => $this->getValidTo()
