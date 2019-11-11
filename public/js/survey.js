@@ -18,7 +18,7 @@ class Surveys {
         $("#button-submit").prop('disabled', true);
 
         let jqxhr = $.ajax({
-            url: "/teams/3/surveys",
+            url: "/teams/" + this.getTeamId() + "/surveys",
             type: "POST",
             data: JSON.stringify({name: name}),
             contentType: "application/json; charset=utf-8"
@@ -93,6 +93,20 @@ class Surveys {
         $("#submitted-complete").hide();
         $("#submitted-error").hide();
         $("#submitted-conflict").hide();
+    }
+
+    getTeamId() {
+        const pathname = window.location.pathname;
+
+        const path = pathname.split("/");
+        if (path[2] !== "teams") {
+            return null;
+        }
+        if (path[4] !== "surveys") {
+            return null;
+        }
+
+        return path[3];
     }
 }
 
