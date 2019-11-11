@@ -1,2 +1,4 @@
 USE `team_happiness` ;
-update `team_happiness`.`survey` set team_id = 4 where survey_id = 335;
+delete `team_happiness`.vote where survey_id in (333, 337, 338, 339);
+delete `team_happiness`.survey where survey_id in (333, 337, 338, 339);
+commit ;
