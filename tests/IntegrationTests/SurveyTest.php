@@ -1,5 +1,9 @@
 <?php
-
+/**
+ * Class SurveyTest
+ *
+ * @package Tests\IntegrationTests
+ */
 
 namespace Tests\IntegrationTests;
 
@@ -9,6 +13,11 @@ use Core\Exception\Range;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
 
+/**
+ * Class SurveyTest
+ *
+ * @package Tests\IntegrationTests
+ */
 class SurveyTest extends IntegrationTest
 {
 

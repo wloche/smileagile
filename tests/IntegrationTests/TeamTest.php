@@ -1,8 +1,8 @@
 <?php
 /**
- * Class HealthTest
+ * Class TeamTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 
 namespace Tests\IntegrationTests;
@@ -15,16 +15,16 @@ use \Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
- * Class HealthTest
+ * Class TeamTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 class TeamTest extends IntegrationTest
 {
     /** @var int User Id */
     private $userId = 1;
     /** @var string Team name for tests */
-    private $teamName = 'UnitTest';
+    private const TEAM_NAME = 'UnitTest';
 
     /**
      * Test POST /teams
@@ -39,7 +39,7 @@ class TeamTest extends IntegrationTest
             $response = $this->getHttp()->post('/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['user_id' => $this->userId, 'name' => $this->teamName]
+                    'json' => ['user_id' => $this->userId, 'name' => self::getTeamName()]
                 ]
             );
         } catch (ClientException $e) {
@@ -73,7 +73,7 @@ class TeamTest extends IntegrationTest
         $this->assertNotEmpty($team->getUuid());
 
         $this->assertObjectHasAttribute('name', $team);
-        $this->assertEquals($this->teamName, $team->getName());
+        $this->assertEquals(self::getTeamName(), $team->getName());
 
         return $team;
     }
@@ -211,6 +211,16 @@ class TeamTest extends IntegrationTest
         } catch (ClientException $e) {
             $this->assertEquals(404, $e->getCode(), 'A Not Found should have been raised');
         }
+    }
+
+    /**
+     * Get the team test's name
+     *
+     * @return string
+     */
+    public static function getTeamName(): string
+    {
+        return self::TEAM_NAME;
     }
 
 }

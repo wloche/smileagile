@@ -7,10 +7,11 @@
 
 namespace Teams;
 
-use Core\Env;
-use Core\Exception\Forbidden;
+use \Core\Env;
+use \Core\Exception\Forbidden;
 use \Core\Exception\NotFound;
-use Core\Exception\Runtime;
+use \Core\Exception\Runtime;
+use \Core\Exception\Range;
 
 /**
  * Class Mapper
@@ -23,10 +24,12 @@ class Mapper extends \Core\Mapper
      * Get surveys
      *
      * @return array of Entity
+     *
+     * @throws Range
      */
-    public function get()
+    public function get(): array
     {
-        $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name
+        $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern
             from team t";
         $stmt = $this->db->query($sql);
 
@@ -48,14 +51,15 @@ class Mapper extends \Core\Mapper
      * @return Entity
      *
      * @throws NotFound
+     * @throws Range
      */
-    public function getById($team_id)
+    public function getById($team_id): Entity
     {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name
+        $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern
             from team t
             where t.team_id = :team_id";
         $stmt = $this->db->prepare($sql);
@@ -78,21 +82,21 @@ class Mapper extends \Core\Mapper
      *
      * @return Entity
      *
-     * @throws \RuntimeException
+     * @throws Runtime
      */
-    public function save(Entity $team)
+    public function save(Entity $team): Entity
     {
         $entity = clone $team;
 
         $sql = "insert into team
-            (user_id, uuid, name) values
-            (:user_id, :uuid, :name)";
+            (user_id, uuid, name, survey_pattern) values
+            (:user_id, :uuid, :name, :survey_pattern)";
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new \RuntimeException("could not save record");
+            throw new Runtime('Could not save record');
         }
 
         $entity->setId($this->db->lastInsertId());
@@ -107,8 +111,9 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Runtime
      * @throws Forbidden
+     * @throws Range
      */
-    public function delete($team_id)
+    public function delete($team_id): void
     {
         //--- Sanity + check it exists => NotFound
         $team = $this->getById($team_id);

@@ -2,7 +2,7 @@
 /**
  * Class HealthTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 
 namespace Tests\IntegrationTests;
@@ -13,7 +13,7 @@ use Tests\Core\IntegrationTest;
 /**
  * Class HealthTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 class HealthTest extends IntegrationTest
 {
