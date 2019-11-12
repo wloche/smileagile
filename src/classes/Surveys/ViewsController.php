@@ -34,6 +34,7 @@ class ViewsController extends Views
      * @return Response
      *
      * @throws NotFound
+     * @throws \Core\Exception\Range
      */
     public function form(Request $request, Response $response, array $args): Response
     {
@@ -51,9 +52,13 @@ class ViewsController extends Views
 
         $mapper = new Mapper($this->getModule('db'));
         $surveys = $mapper->getByTeamId($team_id, false, 20);
+        $lastSurveys = $mapper->getByTeamId($team_id, null, 1);
+        $lastSurvey = (count($lastSurveys) > 0)
+                    ? $lastSurveys[0]
+                    : null;
 
         try {
-            $surveyPattern = new SurveyPattern($team);
+            $surveyPattern = new SurveyPattern($team, $lastSurvey);
             $surveyName = $surveyPattern->getProcessed();
         } catch (Runtime $e) {
             $this->getModule('logger')->addError($e->getMessage());
