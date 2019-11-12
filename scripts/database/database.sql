@@ -76,9 +76,9 @@ CREATE TABLE `team_happiness`.`vote` (
 /* INSERT THEM ALL */
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`) VALUES ('wloche@hotmail.com', uuid(), uuid());
 
-INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`) VALUES (1, '99 Luftballons', uuid(), 1);
-INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`) VALUES (2, 'Kraftwerk', uuid(), 1);
-INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`) VALUES (3, 'F/Bender', uuid(), 1);
+INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (1, '99 Luftballons', uuid(), 1, 'Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%');
+INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (2, 'Kraftwerk', uuid(), 1, 'Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%');
+INSERT INTO `team_happiness`.`team` (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (3, 'F/Bender', uuid(), 1, 'Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%');
 
 INSERT INTO `team_happiness`.`teammate` (`team_id`, `first_name`, `last_name`, `nickname`, `email`) VALUES (1, 'Wilfried', 'Loche', 'Wil', 'wloche@hotmail.com');
 
