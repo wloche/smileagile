@@ -67,42 +67,6 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * Show the webview to Vote on a given survey_uuid
-     *
-     * @uses Votes::getHappyVotes()
-     * @uses Votes::getUnhappyVotes()
-     *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
-     *
-     * @return Response
-     *
-     * @throws Conflict Survey is closed
-     * @throws NotFound Survey does not exist
-     * @throws Runtime  Missing {survey_id} in the path
-     */
-    public function form(Request $request, Response $response, array $args): Response
-    {
-        $survey = $this->_getSurveyByUuid($request, $args);
-        if ($survey->getIsClosed()) {
-            // @todo valid_from / valid_to not taken yet
-            // 405 Method Not Allowed
-            $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
-            throw new Conflict('Survey is closed');
-        }
-
-        $this->getModule('view')->render($response, 'vote.html', [
-            'votes_happy'   => Votes::getHappyVotes(),
-            'votes_unhappy' => Votes::getUnhappyVotes(),
-            'page_title'    => $survey->getName(),
-            'survey'        => $survey
-        ]);
-
-        return $response;
-    }
-
-    /**
      * Count on Vote for a given survey_uuid
      *
      * @param Request $request

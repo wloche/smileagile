@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.2.4\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=(n >= 2);\n"
 
 #: /tmp/cache/i18n/07/0781fcc40be296cf838f9c406df90318e0d1e6b000ea5a9efc06e0cac0281fcf.php:102
 msgid "by"

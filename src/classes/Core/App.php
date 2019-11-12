@@ -216,12 +216,18 @@ class App
     private function _setRoutes(\Slim\App $app): void
     {
         $app->group('/views', function (RouteCollectorProxy $group) {
+            //- Teams
             /* @uses \Surveys\ViewsController::form() */
             $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form');
+
+            //- Votes
+            /* @uses \Votes\Controller::form() */
+            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form');
         });
 
         //### Add route callbacks
         //- Root/Core
+
         /* @uses \Health\Controller::home() */
         $app->get('/', Health\Controller::class . ':home');
         /* @uses \Health\Controller::health() */
@@ -242,8 +248,6 @@ class App
         $app->delete('/surveys/{survey_uuid}', Surveys\Controller::class . ':delete');
 
         //- Votes
-        /* @uses \Votes\Controller::form() */
-        $app->get('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':form');
         /* @uses \Votes\Controller::post() */
         $app->post('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':post');
         /* @uses \Votes\Controller::post() */

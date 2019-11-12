@@ -33,6 +33,7 @@ function votes_submit() {
     $("#button-vote").prop('disabled', true);
 
     let jqxhr = $.ajax({
+        url: "/surveys/" + get_survey_uuid() + "/votes",
         type: "POST",
         data: JSON.stringify({ happiness: happiness, comment: comment }),
         contentType: "application/json; charset=utf-8"
@@ -50,14 +51,14 @@ function get_survey_uuid() {
     const pathname = window.location.pathname;
 
     const path = pathname.split("/");
-    if (path[1] !== "surveys") {
+    if (path[2] !== "surveys") {
         return null;
     }
-    if (path[3] !== "votes") {
+    if (path[4] !== "votes") {
         return null;
     }
 
-    return path[2];
+    return path[3];
 }
 
 function voted() {
