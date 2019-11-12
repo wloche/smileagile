@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace Votes;
 
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
 use \Core\Stats;
+use Psr\Http\Message\ServerRequestInterface as Request;
 
 /**
  * Class Votes
@@ -199,4 +202,35 @@ class Votes
     {
         return range((int) floor(self::VOTE_MAX/2), 0, -1);
     }
+
+    /**
+     * Get a Survey given its UUID
+     *
+     * @param \Core\Controller $controller
+     * @param array            $args
+     *
+     * @return \Surveys\Entity
+     *
+     * @throws Runtime
+     * @throws NotFound
+     */
+    public static function getSurveyByUuid(\Core\Controller $controller, $args): \Surveys\Entity
+    {
+        if (!array_key_exists(  'survey_uuid', $args)) {
+            throw new Runtime('Missing survey_uuid in path');
+        }
+
+        $survey_uuid = $args['survey_uuid'];
+
+        try {
+            $mapper = new \Surveys\Mapper($controller->getModule('db'));
+            $survey = $mapper->getByUuid($survey_uuid);
+        } catch (NotFound $e) {
+            $controller->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
+            throw new NotFound('Survey does not exist');
+        }
+
+        return $survey;
+    }
+
 }

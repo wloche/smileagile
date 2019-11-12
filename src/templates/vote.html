@@ -51,7 +51,7 @@
                 {% for vote in votes_happy %}
                 <div class="field">
                     <label class="radio has-text-success">
-                        <input class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <input accesskey="{{ 6 - vote }}" tabindex="{{ 6 - vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
                         <span></span>
                     </label>
                 </div>
@@ -64,7 +64,7 @@
                 {% for vote in votes_unhappy %}
                 <div class="field">
                     <label class="radio has-text-danger">
-                        <input class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <input accesskey="{{ 6 - vote }}" tabindex="{{ 6 - vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
                         <span></span>
                     </label>
                 </div>
@@ -77,13 +77,14 @@
 
     <div class="field">
         <div class="control">
-            <textarea name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
+            <label for="comment">Comment:</label>
+            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
         </div>
     </div>
 
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
-            <button id="button-vote" class="button is-primary is-medium" type="button">
+            <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">
                 {% trans "Vote" %}
             </button>
         </div>
