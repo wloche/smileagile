@@ -21,17 +21,21 @@ class SurveyPattern
 
     /** @var \Teams\Entity Team */
     private $_team;
+    /** @var Entity Last closed survey */
+    private $_lastSurvey;
     /** @var int 1 week converted in seconds */
     private const ONE_WEEK_IN_SECONDS = 7 * 24 * 60 * 60;
 
     /**
      * Survey constructor
      *
-     * @param \Teams\Entity $team Team
+     * @param \Teams\Entity $team       Team
+     * @param Entity        $lastSurvey Last survey
      */
-    public function __construct(\Teams\Entity $team)
+    public function __construct(\Teams\Entity $team, Entity $lastSurvey = null)
     {
-        $this->_team = $team;
+        $this->_team       = $team;
+        $this->_lastSurvey = $lastSurvey;
     }
 
     /**
@@ -39,7 +43,9 @@ class SurveyPattern
      *
      * Examples:
      * - 'Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%' => 'Sprint 2019 WK42% Team8'
-     * - 'Sprint %%YEAR%% WK%%WEEK%% %%TEAM%%' => 'Sprint 2019 WK43% Team8'
+     * - 'Sprint %%YEAR%% WK%%WEEK%% %%TEAM%%'   => 'Sprint 2019 WK43% Team8'
+     * - 'Sprint %%YEAR%% WK%%LAST+1%% %%TEAM%%' => 'Sprint 2019 WK44% Team8'
+     * - 'Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%' => 'Sprint 2019 WK45% Team8'
      *
      * @return string
      *
@@ -67,11 +73,40 @@ class SurveyPattern
             $p = str_replace('%%TEAM%%', $this->_team->getName(), $p);
         }
 
+        if ($this->_lastSurvey !== null && preg_match('/%%LAST\+(\d)%%/', $p, $matches) === 1) {
+            $match = $matches[0];      // f.e. %%LAST+2%%
+            $incr = (int) $matches[1]; // increment = LAST + incr
+
+            $lastName = $this->_lastSurvey->getName();
+            $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
+            $newIncr = $lastIncr + $incr;
+            $p = str_replace($match, $newIncr, $p);
+        }
+
         if (strpos($p, '%%') !== false) {
             throw new Runtime("Missing patterns in '$p'");
         }
 
         return $p;
+    }
+
+    /**
+     * Match the last survey increment
+     *
+     * @param string $prev  Last survey, f.e. 'Sprint 2019 WK41 Koala-T'
+     * @param string $new   New survey, f.e. 'Sprint 2019 WK%%LAST+2%% Koala-T'
+     * @param string $match f.e. %%LAST+2%%
+     *
+     * @return int
+     */
+    private static function _getPreviousIncrement($prev, $new, $match): int
+    {
+        $p = '/' . str_replace($match, '(\d+)', $new) . '/';
+        if (preg_match($p, $prev, $matches) === 1) {
+            return (int) $matches[1];
+        }
+
+        return 0;
     }
 
 }
