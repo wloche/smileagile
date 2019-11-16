@@ -20,7 +20,7 @@ Create a survey for a team
     </div>
     <div class="message-body">
         <p>{% trans "Click to see the survey:" %}</p>
-        <ul class="list is-hoverable">
+        <ul class="list">
             {% for survey in surveys %}
             <li class="survey list-item" id="uuid-{{ survey.uuid }}">{{ survey.name }}</li>
             {% endfor %}

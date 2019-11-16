@@ -1,3 +1,13 @@
 .footer {
     padding: 1rem;
 }
+
+/* Surveys */
+.is-warning .list-item:hover {
+    background-color: #ffdd57;
+    color: black;
+}
+li.list-item {
+    background-color: whitesmoke;
+    cursor: pointer;
+}
