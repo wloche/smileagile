@@ -1,6 +1,7 @@
 ################################################
 # Undecided's Surveys + Votes
 # Demo team only
+# Sprint pattern: 'Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%'
 ################################################
 
 USE `team_happiness` ;

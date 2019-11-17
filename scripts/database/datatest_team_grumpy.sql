@@ -1,6 +1,7 @@
 ################################################
 # Grumpy's Surveys + Votes
 # Demo team only
+# Sprint pattern: 'Sprint %%LAST+1%% %%TEAM%%'
 ################################################
 
 USE `team_happiness` ;
