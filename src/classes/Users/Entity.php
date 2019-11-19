@@ -1,0 +1,135 @@
+<?php
+/**
+ * Class Entity
+ *
+ * @package Users
+ */
+
+namespace Users;
+
+/**
+ * Class Entity
+ *
+ * @package Users
+ */
+class Entity extends \Core\DatabaseEntity
+{
+    /** @var string Obfuscated Hash */
+    private const OBFUSCATED_HASH = '######';
+
+    /** @var int user_id */
+    protected $user_id;
+    /** @var string uuid */
+    protected $uuid;
+    /** @var string email */
+    protected $email;
+    /** @var string hash */
+    protected $hash;
+
+    /**
+     * Accept an array of data matching properties of this class
+     * and create the class
+     *
+     * @param array $data The data to use to create
+     */
+    public function __construct(array $data)
+    {
+        // no id if we're creating
+        if (isset($data['user_id'])) {
+            $this->user_id = (int) $data['user_id'];
+        }
+
+        if (!array_key_exists('uuid', $data)) {
+            try {
+                $this->uuid = bin2hex(random_bytes(18));
+            } catch (\Exception $e) {
+                $this->uuid = uniqid('', true);
+            }
+        } else {
+            $this->uuid = $data['uuid'];
+        }
+
+        $this->email = $data['email'];
+        $this->hash  = $data['hash'];
+    }
+
+    /**
+     * Set primary key (user_id)
+     * @param int $id
+     */
+    public function setId($id): void
+    {
+        $this->setUserId($id);
+    }
+
+    /**
+     * Set survey_id (the primary key)
+     * @param int $survey_id
+     */
+    public function setUserId($user_id): void
+    {
+        $this->user_id = (int) $user_id;
+    }
+
+    /** @inheritDoc */
+    public function getId(): int
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * Get user_id
+     * @return int
+     */
+    public function getUserId(): int
+    {
+        return $this->user_id;
+    }
+
+    /**
+     * Get uuid
+     * @return string
+     */
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
+
+    /**
+     * Get email
+     * @return string
+     */
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    /**
+     * Get hash
+     * @return string
+     */
+    public function getHash(): string
+    {
+        if (\Core\Env::isDev()) {
+            return $this->hash;
+        }
+        return self::OBFUSCATED_HASH;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function toArray($includeKey = true): array
+    {
+        return
+            array_merge(
+                $includeKey ? ['user_id' => $this->getUserId()] : [],
+                [
+                    'uuid'      => $this->getUuid(),
+                    'email'     => $this->getEmail(),
+                    'hash'      => $this->getHash()
+                ]
+            );
+    }
+
+}

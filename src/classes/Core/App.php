@@ -14,6 +14,7 @@ use Health;
 use Surveys;
 use Teams;
 use Votes;
+use Users;
 
 use PDO;
 use PDOException;
@@ -25,6 +26,10 @@ use Throwable;
 
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
+
+use Tuupola\Middleware\JwtAuthentication;
+//use Tuupola\Middleware\HttpBasicAuthentication;
+//use Tuupola\Middleware\HttpBasicAuthentication\PdoAuthenticator;
 
 /**
  * Class App
@@ -177,8 +182,39 @@ class App
 
         $app->add($errorMiddleware);
 
+
+
+        $logger = new \Monolog\Logger("jwt");
+        $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
+        $logger->pushHandler($rotating);
+
+        $app->add(new JwtAuthentication([
+            'secret' => getenv('JWT_SECRET') ?: 'JWT_SECRET',
+            //'path' => ['/api', '/admin'],
+            'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/surveys'],
+            'logger' => $logger,
+            'error' => function ($response, $arguments) use ($app) {
+                $app->getContainer()->get('view')->render($response, 'errors.401.html', [
+                    'page_title' => _('Authentication'),
+                    'message'    => Env::isDev() ? $arguments['message'] : null
+                ]);
+
+                return $response;
+
+//                /* @var $response \Slim\Psr7\Response */
+//                $response->;
+                $data["status"] = "error";
+                $data["message"] = $arguments["message"];
+                return $response
+                    ->withHeader("Content-Type", "application/json")
+                    ->getBody()->write(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            }
+        ]));
+
         //--- Set localization
         $this->_setLocalization($app);
+
+        $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_setRoutes($app);
 
@@ -223,9 +259,23 @@ class App
             //- Votes
             /* @uses \Votes\Controller::form() */
             $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form');
+
+            //- Users
+            /* @uses \Users\ViewsController::auth() */
+            $group->get('/users/auth', Users\ViewsController::class . ':auth');
+            //- Users
+            /* @uses \Users\ViewsController::check() */
+            $group->get('/users/check', Users\ViewsController::class . ':check');
         });
 
-        //### Add route callbacks
+
+        $app->group('/api', function (RouteCollectorProxy $group) {
+            //- Users
+            /* @uses \Users\ApiController::auth() */
+            $group->post('/users/auth', Users\ApiController::class . ':auth');
+        });
+
+
         //- Root/Core
 
         /* @uses \Health\Controller::home() */

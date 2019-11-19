@@ -1,0 +1,71 @@
+{#
+Create a survey for a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@beta/dist/js.cookie.min.js"></script>
+<script src="/js/users.auth.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<div id="submitted-error" class="notification is-danger">
+    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<div id="submitted-complete" class="notification is-success">
+    {% trans "Your authentication has passed, congrats!" %}
+</div>
+
+<form name="auth">
+    <div id="page-information" class="notification is-information">
+        {% trans "Authentication." %}
+    </div>
+
+    <div id="missing-email" class="notification is-warning">
+        <button class="delete" type="button"></button>
+        {% trans "Your email is required." %}
+    </div>
+
+    <div id="missing-password" class="notification is-warning">
+        <button class="delete" type="button"></button>
+        {% trans "Your password is required." %}
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Email" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-primary" type="text" name="email" id="email" value="">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Password" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-primary" type="text" name="password" id="password" value="">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans "Submit" %}
+            </button>
+        </div>
+    </div>
+
+</form>
+{% endblock %}
