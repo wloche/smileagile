@@ -191,23 +191,23 @@ class App
         $app->add(new JwtAuthentication([
             'secret' => getenv('JWT_SECRET') ?: 'JWT_SECRET',
             //'path' => ['/api', '/admin'],
-            'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/surveys'],
+            'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
-                $app->getContainer()->get('view')->render($response, 'errors.401.html', [
-                    'page_title' => _('Authentication'),
-                    'message'    => Env::isDev() ? $arguments['message'] : null
-                ]);
+                if ($arguments['message'] === 'Token not found.') {
+                    $routeParser = $app->getRouteCollector()->getRouteParser();
+                    $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
 
-                return $response;
-
-//                /* @var $response \Slim\Psr7\Response */
-//                $response->;
-                $data["status"] = "error";
-                $data["message"] = $arguments["message"];
-                return $response
-                    ->withHeader("Content-Type", "application/json")
-                    ->getBody()->write(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+                    return $response
+                        ->withHeader('Location', $loginUrl)
+                        ->withStatus(302);
+                } else {
+                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
+                        'page_title' => _('Authentication'),
+                        'message' => Env::isDev() ? $arguments['message'] : null
+                    ]);
+                    return $response;
+                }
             }
         ]));
 
@@ -262,7 +262,7 @@ class App
 
             //- Users
             /* @uses \Users\ViewsController::auth() */
-            $group->get('/users/auth', Users\ViewsController::class . ':auth');
+            $group->get('/users/auth', Users\ViewsController::class . ':auth')->setName('users.login');
             //- Users
             /* @uses \Users\ViewsController::check() */
             $group->get('/users/check', Users\ViewsController::class . ':check');
