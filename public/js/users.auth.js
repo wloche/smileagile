@@ -5,6 +5,24 @@
  */
 class UsersAuth {
 
+    // @see https://html-online.com/articles/get-url-parameters-javascript/
+    getUrlVars() {
+        let vars = {};
+        let parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+            vars[key] = value;
+        });
+        return vars;
+    }
+
+    // @see https://html-online.com/articles/get-url-parameters-javascript/
+    getUrlParam(parameter, defaultValue) {
+        let urlparameter = defaultValue;
+        if (window.location.href.indexOf(parameter) > -1){
+            urlparameter = this.getUrlVars()[parameter];
+        }
+        return decodeURIComponent(urlparameter);
+    }
+
     submit() {
         this.resetForm();
 
@@ -72,6 +90,9 @@ class UsersAuth {
         Cookies.set('token', token);
         $("#submitted-complete").show();
         $("form[name=survey]").hide();
+
+        //--- Back to the requested URI
+        window.location.href = this.getUrlParam('back_uri', '/');
     }
 
     init() {
