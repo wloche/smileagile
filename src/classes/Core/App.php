@@ -194,20 +194,20 @@ class App
             'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
-                if ($arguments['message'] === 'Token not found.') {
+//                if ($arguments['message'] === 'Token not found.') {
                     $routeParser = $app->getRouteCollector()->getRouteParser();
                     $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
 
                     return $response
                         ->withHeader('Location', $loginUrl)
                         ->withStatus(302);
-                } else {
-                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
-                        'page_title' => _('Authentication'),
-                        'message' => Env::isDev() ? $arguments['message'] : null
-                    ]);
-                    return $response;
-                }
+//                } else {
+//                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
+//                        'page_title' => _('Authentication'),
+//                        'message' => Env::isDev() ? $arguments['message'] : null
+//                    ]);
+//                    return $response;
+//                }
             }
         ]));
 
