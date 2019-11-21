@@ -20,27 +20,27 @@ class Mapper extends \Core\Mapper
 {
 
     /**
-     * Get a user of a given email and password
+     * Get a user of a given email
      *
-     * @param string $email
-     * @param string $password
+     * @param string $email Email
      *
      * @return Entity
      *
      * @throws NotFound
      */
-    public function getBySurveyId($email, $password)
+    public function getByEmail($email)
     {
         $sql = "SELECT *
             from user
-            where email = :email and hash = :hash";
+            where email = :email";
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['email' => $email, 'hash' => hash('sha512', $password, false)]);
-
-        if($result) {
+        $result = $stmt->execute(['email' => $email]);
+        if ($result) {
             $row = $stmt->fetch();
-            return new Entity($row);
+            if ($row !== false) {
+                return new Entity($row);
+            }
         }
 
         throw new NotFound('Either the email and/or the password is wrong');

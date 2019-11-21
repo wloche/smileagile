@@ -117,6 +117,35 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
+     * Check the password against the hash
+     *
+     * @param $password
+     *
+     * @return bool
+     */
+    public function checkPassword($password): bool
+    {
+        return password_verify($password, $this->hash);
+    }
+
+    /**
+     * Compute the hash for a given password
+     *
+     * @param $password
+     *
+     * @throws \Core\Exception\Runtime
+     */
+    public function computeHash($password): void
+    {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        if ($hash === false) {
+            throw new \Core\Exception\Runtime('Cannot compute the hash');
+        }
+        var_dump($password, $hash);
+        $this->hash = $hash;
+    }
+
+    /**
      * @inheritDoc
      */
     public function toArray($includeKey = true): array

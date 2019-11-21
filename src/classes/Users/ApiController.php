@@ -13,12 +13,14 @@ declare(strict_types=1);
 namespace Users;
 
 
+use Core\Settings;
+
 use Lcobucci\JWT\Builder;
 use Lcobucci\JWT\Signer\Key;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 
 use Core\Env;
-use Core\Exception\Range;
+use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -30,6 +32,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class ApiController extends \Core\Controller\Api
 {
 
+
     /**
      * Authenticate a user
      *
@@ -38,6 +41,8 @@ class ApiController extends \Core\Controller\Api
      * @param array $args
      *
      * @return Response
+     *
+     * @throws NotFound
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -48,6 +53,34 @@ class ApiController extends \Core\Controller\Api
         ///
         ///
 
+        //---- Check the user credentials
+
+        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        //var_dump($parsedBody);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByEmail($parsedBody['email']);
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError('Could not fetch user by email');
+            throw new NotFound('Credentials error' . (Env::isDev() ? ' #email' : ''));
+        }
+
+        //$user->computeHash('password :)');
+
+        if (!$user->checkPassword($parsedBody['password'])) {
+            $this->getModule('logger')->addError('Password not matching');
+            throw new NotFound('Credentials error' . (Env::isDev() ? ' #password' : ''));
+        }
+
+        $mapper = new \Roles\Mapper($this->getModule('db'));
+//        $roles = '|' . implode('|', $mapper->getByUserId($user->getUserId())->toArray('role')) . '|';
+        $roles = $mapper->getByUserId($user->getUserId())->getClaim();
+//var_dump($roles);
+
+        //--- Generate the JWT
         $host = $request->getUri()->getHost();
         $time = time();
         $signer = new Sha256();
@@ -59,9 +92,9 @@ class ApiController extends \Core\Controller\Api
             ->identifiedBy('4f1g23a12aa', true) // Configures the id (jti claim), replicating as a header item
             ->issuedAt($time) // Configures the time that the token was issue (iat claim)
     //        ->canOnlyBeUsedAfter($time + 60) // Configures the time that the token can be used (nbf claim)
-            ->expiresAt($time + 3600) // Configures the expiration time of the token (exp claim)
-            ->withClaim('user-id', 12) // Configures a new claim, called "user-id"
-            ->withClaim('roles', 'admin') // Configures a new claim, called "roles"
+            ->expiresAt($time + Settings::getInstance()->jwt->expiration) // Configures the expiration time of the token (exp claim)
+            ->withClaim('user-id', $user->getUserId()) // Configures a new claim, called "user-id"
+            ->withClaim('roles', $roles) // Configures a new claim, called "roles"
             ->getToken($signer, new Key($secret)); // Retrieves the generated token
 
 
