@@ -42,17 +42,16 @@ class Entities extends \Core\Entities
      * Claim to put in the JWT
      *
      * @return string f.e. |USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER|
-     *
-     * @throws NotImplemented
-     *
-     * @throws \ReflectionException
-     *
-     * @todo Though I enjoy this code, a foreach and explicit getter would be way more efficient :(
      */
     public function getClaim()
     {
+        $claim = [];
+        foreach ($this as $entity) {
+            /** @var $entity Entity */
+            $claim[] = $entity->getRole();
+        }
         return self::CLAIM_SEPARATOR
-            . implode(self::CLAIM_SEPARATOR, $this->toArray('role'))
+            . implode(self::CLAIM_SEPARATOR, $claim)
             . self::CLAIM_SEPARATOR;
     }
 

@@ -155,4 +155,32 @@ class RoleTest extends UnitTest
             );
         }
     }
+
+    /**
+     * Test claim
+     *
+     * @test
+     *
+     * @throws NotImplemented
+     * @throws Runtime
+     * @throws \ReflectionException
+     */
+    public function claim(): void
+    {
+        $entities = new Entities();
+        foreach (['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'] as $role) {
+            try {
+                $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
+            } catch (Exception $e) {
+                $this->fail("Role '$role' should be valid");
+                continue;
+            }
+            $entities->addEntity($entity);
+        }
+
+        //--- Test the actual method
+        $this->assertEquals('|USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER|', $entities->getClaim());
+        //--- Testing the "cool" code that is no longer used in \Roles\Entities::getClaim() ;)
+        $this->assertEquals(['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'], $entities->toArray('role'));
+    }
 }
