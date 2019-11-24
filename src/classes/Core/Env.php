@@ -7,6 +7,8 @@
 
 namespace Core;
 
+use Core\Exception\Env as EnvException;
+
 /**
  * Class Env
  *
@@ -69,6 +71,21 @@ class Env
     public static function getApiKey(): string
     {
         return '';
+    }
+
+    /**
+     * Get the JWT secret
+     *
+     * @return string
+     *
+     * @throws EnvException "JWT_SECRET env variable is not set"
+     */
+    public static function getJwtSecret(): string
+    {
+        if (!self::isDev() && !getenv('JWT_SECRET')) {
+            throw new EnvException('JWT_SECRET env variable is not set');
+        }
+        return getenv('JWT_SECRET') ?: 'JWT_SECRET';
     }
 
     /**

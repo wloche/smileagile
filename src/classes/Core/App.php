@@ -189,7 +189,7 @@ class App
         $logger->pushHandler($rotating);
 
         $app->add(new JwtAuthentication([
-            'secret' => getenv('JWT_SECRET') ?: 'JWT_SECRET',
+            'secret' => Env::getJwtSecret(),
             //'path' => ['/api', '/admin'],
             'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
