@@ -17,9 +17,6 @@ use Core\Exception\NotImplemented;
 class Entities extends \Core\Entities
 {
 
-    /** @var string Claim separator */
-    private const CLAIM_SEPARATOR = '|';
-
     /**
      * Does this collection has the given role?
      *
@@ -39,20 +36,18 @@ class Entities extends \Core\Entities
     }
 
     /**
-     * Claim to put in the JWT
+     * Get the roles the current user has
      *
-     * @return string f.e. |USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER|
+     * @return array f.e. ['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER']
      */
-    public function getClaim()
+    public function getRoles(): array
     {
-        $claim = [];
+        $roles = [];
         foreach ($this as $entity) {
             /** @var $entity Entity */
-            $claim[] = $entity->getRole();
+            $roles[] = $entity->getRole();
         }
-        return self::CLAIM_SEPARATOR
-            . implode(self::CLAIM_SEPARATOR, $claim)
-            . self::CLAIM_SEPARATOR;
+        return $roles;
     }
 
 }
