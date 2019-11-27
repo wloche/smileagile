@@ -165,8 +165,8 @@ class App
 
         $app->add(new JwtAuthentication([
             'secret' => Env::getJwtSecret(),
-            //'path' => ['/api', '/admin'],
-            'ignore' => ['/health', '/api/users/auth', '/views/users/auth', '/views/surveys/'],
+            'path' => ['/api', '/views', '/teams'],
+            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
 //                if ($arguments['message'] === 'Token not found.') {
