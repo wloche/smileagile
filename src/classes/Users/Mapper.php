@@ -7,9 +7,8 @@
 
 namespace Users;
 
-use Core\Exception\Conflict;
-use Core\Exception\Runtime;
 use Core\Exception\NotFound;
+use Core\Exception\Range;
 
 /**
  * Class Mapper
@@ -20,6 +19,37 @@ class Mapper extends \Core\Mapper
 {
 
     /**
+     * Get one user by its ID
+     *
+     * @param int $user_id
+     *
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     */
+    public function getById($user_id): Entity
+    {
+        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"team_id" must be an INT');
+        }
+
+        $sql = 'SELECT *
+            from user
+            where user_id = :user_id';
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['user_id' => (int) $user_id]);
+
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return new Entity($res);
+            }
+        }
+
+        throw new NotFound("User id='$user_id' does not exist");
+    }
+    /**
      * Get a user of a given email
      *
      * @param string $email Email
@@ -28,11 +58,11 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      */
-    public function getByEmail($email)
+    public function getByEmail($email): Entity
     {
-        $sql = "SELECT *
+        $sql = 'SELECT *
             from user
-            where email = :email";
+            where email = :email';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['email' => $email]);
