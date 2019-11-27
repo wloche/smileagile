@@ -7,7 +7,11 @@
 
 namespace Tests\Core;
 
-use \GuzzleHttp\Client as HttpClient;
+use \Core\Env;
+use Core\Exception\Runtime;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+
 use \PHPUnit\Framework\TestCase;
 
 /**
@@ -18,15 +22,52 @@ use \PHPUnit\Framework\TestCase;
 abstract class IntegrationTest extends TestCase
 {
 
+    /** @var int User Id to be used for the tests (optional, to be overridden) */
+    protected $_userId;
+
     /** @var HttpClient Guzzle Http client */
     private $_http;
 
+
+    /** @var \Users\Entity */
+    private $_user;
+    /** @var \PDO */
+    private $_db;
+
+    /** @var string Default domain name */
+    private const DEFAULT_URI = 'http://localhost/';
+
     /**
-     * This method is called before each test
+     * Set the current User
+     *
+     * @return IntegrationTest
+     *
+     * @throws Runtime
+     * @throws NotFound
+     * @throws Range
      */
-    final public function setUp()
+    private function _setUser(): self
     {
-        $this->_http = new HttpClient(['base_uri' => 'http://localhost/']);
+        if (!$this->_userId || $this->_db === null) {
+            throw new Runtime('UserId or DB not set yet');
+        }
+        $this->_user = (new \Users\Mapper($this->_db))->getById($this->_userId);
+        return $this;
+    }
+
+    /**
+     * Set the Database
+     *
+     * @use Env::getDb()
+     *
+     * @return IntegrationTest
+     *
+     * @todo Use the DI...
+     */
+    private function _setDb(): self
+    {
+        $this->_db = Env::getDb();
+        return $this;
     }
 
     /**
@@ -39,10 +80,31 @@ abstract class IntegrationTest extends TestCase
 
     /**
      * Accessor on _http
+     *
      * @return HttpClient
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     final public function getHttp(): HttpClient
     {
+        if ($this->_http === null) {
+            $this->_http = (new HttpClient(['base_uri' => self::DEFAULT_URI]))
+                ->withDomainName(self::DEFAULT_URI);
+
+            if ($this->_user === null && $this->_userId !== null) {
+                $this
+                    ->_setDb()
+                    ->_setUser();
+
+                return $this->_http
+                    ->withUser($this->_user)
+                    ->withDb($this->_db);
+
+            }
+        }
+
         return $this->_http;
     }
 

@@ -19,14 +19,21 @@ use \Core\Env;
 class VoteTest extends IntegrationTest
 {
 
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
     /**
      * Initiate Surveys testing by creating a team
      *
+     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     *
      * @test
      *
-     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
-     *
      * @return \Teams\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
@@ -45,14 +52,18 @@ class VoteTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
+     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     *
      * @test
      * @depends initiateTeam
-     *
-     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @param \Teams\Entity $team
      *
      * @return \Surveys\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
@@ -91,15 +102,18 @@ class VoteTest extends IntegrationTest
      * Serial valid vote poster :)
      *
      * @test
-     * @depends initiateSurvey
+     * @depends      initiateSurvey
      * @dataProvider validVotesProvider
      *
-     *
-     * @param int             $happiness Happiness (from invalidVotesProvider())
-     * @param string          $comment   Comment (from invalidVotesProvider())
-     * @param \Surveys\Entity $survey    Survey
+     * @param int $happiness Happiness (from invalidVotesProvider())
+     * @param string $comment Comment (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey Survey
      *
      * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function postValidVotes($happiness, $comment, $survey): \Votes\Entity
     {
@@ -217,11 +231,16 @@ class VoteTest extends IntegrationTest
     }
 
     /**
+     * Delete Votes
      *
      * @test
      * @depends initiateSurvey
      *
      * @param \Surveys\Entity $survey
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function deleteVotes($survey): void
     {
@@ -241,6 +260,10 @@ class VoteTest extends IntegrationTest
      * @depends initiateSurvey
      *
      * @param \Surveys\Entity $survey
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function finalizeSurvey($survey): void
     {
@@ -258,6 +281,10 @@ class VoteTest extends IntegrationTest
      * @depends initiateTeam
      *
      * @param \Teams\Entity $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function finalizeTeam($team): void
     {

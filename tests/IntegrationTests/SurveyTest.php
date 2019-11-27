@@ -24,6 +24,9 @@ class SurveyTest extends IntegrationTest
     /** @var string Team name for tests */
     private $surveyName = 'UnitTest Survey';
 
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
     /**
      * Initiate Surveys testing by creating a team
      *
@@ -59,6 +62,10 @@ class SurveyTest extends IntegrationTest
      * @param \Teams\Entity $team
      *
      * @return Entity
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function postSurvey(\Teams\Entity $team): Entity
     {
@@ -118,6 +125,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function closeSurvey(Entity $survey): void
     {
@@ -165,6 +176,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function reOpenSurvey(Entity $survey): void
     {
@@ -209,6 +224,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function noUpdateSurvey(Entity $survey): void
     {
@@ -250,6 +269,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function updateNonexistentOp(Entity $survey): void
     {
@@ -275,6 +298,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function updateUnsupportedOp(Entity $survey): void
     {
@@ -300,6 +327,10 @@ class SurveyTest extends IntegrationTest
      * @depends postSurvey
      *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function updateBadAttribute(Entity $survey): void
     {
@@ -321,14 +352,19 @@ class SurveyTest extends IntegrationTest
     /**
      * Test DELETE /surveys/{survey_uuid}
      *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
      * @test
      * @depends postSurvey
-     *
-     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $survey
      *
      * @return Entity
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     *
      */
     public function deleteSurvey($survey): Entity
     {
@@ -344,12 +380,17 @@ class SurveyTest extends IntegrationTest
     /**
      * Test DELETE /surveys/{survey_uuid}
      *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
      * @test
      * @depends deleteSurvey
      *
-     * @uses Env::isDev() to check whether the delete is authorized
-     *
      * @param Entity $survey
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     *
      */
     public function reDeleteSurvey($survey): void
     {

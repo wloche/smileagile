@@ -21,8 +21,10 @@ use Tests\Core\IntegrationTest;
  */
 class TeamTest extends IntegrationTest
 {
-    /** @var int User Id */
-    private $userId = 1;
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
 
@@ -32,6 +34,10 @@ class TeamTest extends IntegrationTest
      * @test
      *
      * @return Entity
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function postTeam(): Entity
     {
@@ -39,7 +45,7 @@ class TeamTest extends IntegrationTest
             $response = $this->getHttp()->post('/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['user_id' => $this->userId, 'name' => self::getTeamName()]
+                    'json' => ['user_id' => $this->_userId, 'name' => self::getTeamName()]
                 ]
             );
         } catch (ClientException $e) {
@@ -67,7 +73,7 @@ class TeamTest extends IntegrationTest
 
         $this->assertObjectHasAttribute('user_id', $team);
         $this->assertIsInt($team->getUserId(), 'user_id is supposed to be an INT');
-        $this->assertEquals($this->userId, $team->getUserId());
+        $this->assertEquals($this->_userId, $team->getUserId());
 
         $this->assertObjectHasAttribute('uuid', $team);
         $this->assertNotEmpty($team->getUuid());
@@ -85,6 +91,10 @@ class TeamTest extends IntegrationTest
      * @depends postTeam
      *
      * @param Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function rePostTeam($team): void
     {
@@ -92,7 +102,7 @@ class TeamTest extends IntegrationTest
             $this->getHttp()->post('/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['user_id' => $this->userId, 'name' => $team->getName()]
+                    'json' => ['user_id' => $this->_userId, 'name' => $team->getName()]
                 ]
             );
             $this->fail('Expected GuzzleHttp\Exception\ClientException');
@@ -109,7 +119,9 @@ class TeamTest extends IntegrationTest
      *
      * @param Entity $team
      *
-     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function getTeams($team): void
     {
@@ -148,6 +160,10 @@ class TeamTest extends IntegrationTest
      * @depends postTeam
      *
      * @param Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      */
     public function getOneTeam($team): void
     {
@@ -174,12 +190,17 @@ class TeamTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
      * @test
      * @depends postTeam
      *
-     * @uses Env::isDev() to check wether the delete is authorized
-     *
      * @param Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     *
      */
     public function deleteTeam($team): void
     {
@@ -193,12 +214,17 @@ class TeamTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id} (again, expect a 404)
      *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
      * @test
      * @depends postTeam
      *
-     * @uses Env::isDev() to check wether the delete is authorized
-     *
      * @param Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     *
      */
     public function reDeleteTeam($team): void
     {
