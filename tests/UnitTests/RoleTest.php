@@ -179,7 +179,7 @@ class RoleTest extends UnitTest
         }
 
         //--- Test the actual method
-        $this->assertEquals('|USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER|', $entities->getClaim());
+        $this->assertEquals(['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'], $entities->getRoles());
         //--- Testing the "cool" code that is no longer used in \Roles\Entities::getClaim() ;)
         $this->assertEquals(['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'], $entities->toArray('role'));
     }
