@@ -11,7 +11,8 @@ declare(strict_types=1);
 
 namespace Auth;
 
-use Psr\Http\Message\ServerRequestInterface as Request;
+use PDO;
+use Psr\Http\Message\RequestInterface;
 use Lcobucci\JWT\Builder;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key;
@@ -25,7 +26,7 @@ use Core\Env;
  */
 class Jwt
 {
-    /** @var Request */
+    /** @var RequestInterface */
     private $_request;
     /** @var \Users\Entity */
     private $_user;
@@ -38,9 +39,9 @@ class Jwt
     /**
      * Jwt constructor
      *
-     * @param Request $request
+     * @param RequestInterface $request
      */
-    public function __construct(Request $request)
+    public function __construct(RequestInterface $request)
     {
         $this->_request = $request;
     }
@@ -67,7 +68,7 @@ class Jwt
      *
      * @todo Use the DI...
      */
-    public function withDb(\PDO $db): self
+    public function withDb(PDO $db): self
     {
         $this->_db = $db;
         return $this;
