@@ -56,7 +56,7 @@ class Mapper extends \Core\Mapper
     public function getById($team_id): Entity
     {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \http\Exception\BadConversionException('"team_id" must be an INT');
+            throw new Range('"team_id" must be an INT');
         }
 
         $sql = "SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern
