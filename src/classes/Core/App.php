@@ -3,6 +3,7 @@
  * Class App
  *
  * @package Core
+ * @OA\Info(title="Team Happiness", version="0.9")
  */
 
 namespace Core;
@@ -67,33 +68,7 @@ class App
             return $logger;
         });
 
-        /**
-         * @param $c
-         * @return PDO
-         */
-        $container->set('db', function ($c) {
-            $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
-                ? $_SERVER['RDS_HOSTNAME']
-                : '127.0.0.1';
-            $db['port'] = array_key_exists('RDS_PORT', $_SERVER)
-                ? (int) $_SERVER['RDS_PORT']
-                : 3306;
-
-            $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
-                ? $_SERVER['RDS_USERNAME']
-                : 'th_user';
-            $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
-                ? $_SERVER['RDS_PASSWORD']
-                : 'MySDB4TH';
-            $db['dbname'] = 'team_happiness';
-
-            $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
-                $db['user'], $db['pass']);
-
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-            return $pdo;
-        });
+        $container->set('db', Env::getDb());
 
         // Add Twig-View Middleware
         $basePath = '/';
