@@ -57,7 +57,7 @@ class Surveys {
 
         $("#survey-link").click(
             function () {
-                window.location.href = "/surveys/" + uuid + "/votes";
+                window.location.href = "/views/surveys/" + uuid + "/votes";
             }
         );
 
@@ -81,7 +81,7 @@ class Surveys {
         $("li.survey").each(function (index) {
             $(this).click(function () {
                 let uuid = $(this).attr('id').replace('uuid-', '');
-                window.location.href = "/surveys/" + uuid + "/votes";
+                window.location.href = "/views/surveys/" + uuid + "/votes";
             });
         });
 
