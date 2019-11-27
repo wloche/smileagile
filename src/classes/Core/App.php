@@ -3,6 +3,7 @@
  * Class App
  *
  * @package Core
+ * @OA\Info(title="Team Happiness", version="0.9")
  */
 
 namespace Core;
@@ -14,6 +15,7 @@ use Health;
 use Surveys;
 use Teams;
 use Votes;
+use Users;
 
 use PDO;
 use PDOException;
@@ -25,6 +27,10 @@ use Throwable;
 
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
+
+use Tuupola\Middleware\JwtAuthentication;
+//use Tuupola\Middleware\HttpBasicAuthentication;
+//use Tuupola\Middleware\HttpBasicAuthentication\PdoAuthenticator;
 
 /**
  * Class App
@@ -62,33 +68,7 @@ class App
             return $logger;
         });
 
-        /**
-         * @param $c
-         * @return PDO
-         */
-        $container->set('db', function ($c) {
-            $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
-                ? $_SERVER['RDS_HOSTNAME']
-                : '127.0.0.1';
-            $db['port'] = array_key_exists('RDS_PORT', $_SERVER)
-                ? (int) $_SERVER['RDS_PORT']
-                : 3306;
-
-            $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
-                ? $_SERVER['RDS_USERNAME']
-                : 'th_user';
-            $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
-                ? $_SERVER['RDS_PASSWORD']
-                : 'MySDB4TH';
-            $db['dbname'] = 'team_happiness';
-
-            $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
-                $db['user'], $db['pass']);
-
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-            return $pdo;
-        });
+        $container->set('db', Env::getDb());
 
         // Add Twig-View Middleware
         $basePath = '/';
@@ -177,8 +157,39 @@ class App
 
         $app->add($errorMiddleware);
 
+
+
+        $logger = new \Monolog\Logger("jwt");
+        $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
+        $logger->pushHandler($rotating);
+
+        $app->add(new JwtAuthentication([
+            'secret' => Env::getJwtSecret(),
+            'path' => ['/api', '/views', '/teams'],
+            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
+            'logger' => $logger,
+            'error' => function ($response, $arguments) use ($app) {
+//                if ($arguments['message'] === 'Token not found.') {
+                    $routeParser = $app->getRouteCollector()->getRouteParser();
+                    $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
+
+                    return $response
+                        ->withHeader('Location', $loginUrl)
+                        ->withStatus(302);
+//                } else {
+//                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
+//                        'page_title' => _('Authentication'),
+//                        'message' => Env::isDev() ? $arguments['message'] : null
+//                    ]);
+//                    return $response;
+//                }
+            }
+        ]));
+
         //--- Set localization
         $this->_setLocalization($app);
+
+        $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_setRoutes($app);
 
@@ -223,9 +234,23 @@ class App
             //- Votes
             /* @uses \Votes\Controller::form() */
             $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form');
+
+            //- Users
+            /* @uses \Users\ViewsController::auth() */
+            $group->get('/users/auth', Users\ViewsController::class . ':auth')->setName('users.login');
+            //- Users
+            /* @uses \Users\ViewsController::check() */
+            $group->get('/users/check', Users\ViewsController::class . ':check');
         });
 
-        //### Add route callbacks
+
+        $app->group('/api', function (RouteCollectorProxy $group) {
+            //- Users
+            /* @uses \Users\ApiController::auth() */
+            $group->post('/users/auth', Users\ApiController::class . ':auth');
+        });
+
+
         //- Root/Core
 
         /* @uses \Health\Controller::home() */

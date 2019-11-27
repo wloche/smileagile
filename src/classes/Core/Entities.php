@@ -57,9 +57,11 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @param int $options One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES
      *
+     * @return self
+     *
      * @throws Runtime
      */
-    final public function setOptions($options): void
+    final public function setOptions($options): self
     {
         switch ($options) {
             case self::DEFAULT:
@@ -71,6 +73,8 @@ abstract class Entities implements \Iterator, \Countable
             default:
                 throw new Runtime('Invalid option');
         }
+
+        return $this;
     }
 
     /**
@@ -128,6 +132,16 @@ abstract class Entities implements \Iterator, \Countable
     }
 
     /**
+     * Add one entity
+     *
+     * @param Entity $entity
+     */
+    final public function addEntity(Entity $entity): void
+    {
+        $this->_entities[] = $entity;
+    }
+
+    /**
      * @inheritDoc
      */
     final public function current()
@@ -166,6 +180,29 @@ abstract class Entities implements \Iterator, \Countable
     final public function rewind(): void
     {
         reset($this->_entities);
+    }
+
+    /**
+     * To Array
+     *
+     * @param string|null $col Only one column to extract?
+     *
+     * @return array
+     *
+     * @throws Exception\NotImplemented
+     * @throws \ReflectionException
+     */
+    final public function toArray(string $col = null): array
+    {
+        if ($col === null) {
+            return $this->_entities;
+        }
+         $res = [];
+        /** @var $entity \Roles\Entity */
+        foreach ($this as $entity) {
+            $res[] = $entity->get($col);
+        }
+        return $res;
     }
 
 }

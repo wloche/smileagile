@@ -77,6 +77,9 @@ final class Settings implements \ArrayAccess
             'thickness' => 3,
             'pin_thickness' => 5
         ],
+        'jwt' => [
+            'expiration' => 60 // seconds before the token expires
+        ]
     ];
 
     /** @var array Data */

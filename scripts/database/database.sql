@@ -15,6 +15,7 @@ DROP TABLE IF EXISTS `team_happiness`.`vote`;
 DROP TABLE IF EXISTS `team_happiness`.`teammate`;
 DROP TABLE IF EXISTS `team_happiness`.`survey`;
 DROP TABLE IF EXISTS `team_happiness`.`team`;
+DROP TABLE IF EXISTS `team_happiness`.`role`;
 DROP TABLE IF EXISTS `team_happiness`.`user`;
 
 /* CREATE THEM ALL */
@@ -22,12 +23,24 @@ CREATE TABLE `team_happiness`.`user` (
                                            `user_id` INT NOT NULL AUTO_INCREMENT,
                                            `uuid` VARCHAR(36) NOT NULL,
                                            `email` VARCHAR(255) NOT NULL,
+                                           `hash` VARCHAR(255) NOT NULL,
                                            `api_key` VARCHAR(36) NOT NULL,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`user_id`),
                                            UNIQUE INDEX `api_key_UNIQUE` (`uuid` ASC),
-                                           UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC));
+                                           UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
+                                           UNIQUE INDEX `email_UNIQUE` (`email` ASC)
+                                           );
+
+CREATE TABLE `team_happiness`.`role` (
+                                         `user_id` INT NOT NULL,
+                                         `role` ENUM('USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER')  NOT NULL,
+                                         `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                         `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                         PRIMARY KEY (`user_id`, `role`),
+                                         FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
+                                    );
 
 CREATE TABLE `team_happiness`.`team` (
                                            `team_id` INT NOT NULL AUTO_INCREMENT,

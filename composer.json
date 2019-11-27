@@ -12,7 +12,11 @@
         "guzzlehttp/guzzle": "^6.3",
         "slim/twig-view": "3.0.0-beta",
         "twig/extensions": "^1.5",
-        "ext-gettext": "^7.2"
+        "ext-gettext": "^7.2",
+        "tuupola/slim-jwt-auth": "^3.4",
+        "tuupola/server-timing-middleware": "^0.8.2",
+        "tuupola/slim-basic-auth": "^3.2",
+        "lcobucci/jwt": "^3.3"
     },
     "autoload": {
         "psr-4": {

@@ -19,6 +19,9 @@ use \Core\Env;
 class CleanupTest extends IntegrationTest
 {
 
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
     /**
      * Get the UnitTest Team
      *
@@ -26,7 +29,9 @@ class CleanupTest extends IntegrationTest
      *
      * @return \Teams\Entity
      *
+     * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function getTeam(): \Teams\Entity
     {
@@ -37,7 +42,7 @@ class CleanupTest extends IntegrationTest
         try {
             $response = $this->getHttp()->get('/teams',
                 [
-                    'headers' => ['Content-Type' => 'application/json']
+                    'headers' => ['Content-Type' => 'application/json'],
                 ]
             );
         } catch (ClientException $e) {
@@ -49,13 +54,14 @@ class CleanupTest extends IntegrationTest
         //--- Check the body is valid
         $json = @json_decode($response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
+            echo $response->getBody();
             $this->fail('Expected a valid JSON');
         }
 
         foreach ($json as $jsonTeam) {
             $team = new \Teams\Entity($jsonTeam);
             if ($team->getName() === TeamTest::getTeamName()) {
-                $this->assertIsInt($team->getId(), "Team ID should be an INT");
+                $this->assertIsInt($team->getId(), 'Team ID should be an INT');
                 return $team;
             }
         }
@@ -71,8 +77,10 @@ class CleanupTest extends IntegrationTest
      *
      * @param \Teams\Entity $team
      *
-     * @return \Surveys\Entity
+     * @return \Surveys\Entities
      *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
     public function getSurveys(\Teams\Entity $team): \Surveys\Entities
@@ -108,6 +116,10 @@ class CleanupTest extends IntegrationTest
      * @depends getSurveys
      *
      * @param \Surveys\Entities $surveys
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function deleteVotes(\Surveys\Entities $surveys): void
     {
