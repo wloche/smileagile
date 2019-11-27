@@ -11,3 +11,14 @@ li.list-item {
     background-color: whitesmoke;
     cursor: pointer;
 }
+
+.survey-info, .survey-close {
+    height: 1.5rem !important;
+    cursor: help !important;
+    z-index: 10 !important;
+}
+
+.icon.is-action {
+    cursor: pointer;
+    pointer-events: initial !important;
+}

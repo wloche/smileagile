@@ -22,7 +22,17 @@ Create a survey for a team
         <p>{% trans "Click to see the survey:" %}</p>
         <ul class="list">
             {% for survey in surveys %}
-            <li class="survey list-item" id="uuid-{{ survey.uuid }}">{{ survey.name }}</li>
+            <li class="survey list-item" id="uuid-{{ survey.uuid }}">
+                <p class="control has-icons-right icon-stack">
+                {{ survey.name }}
+                    <span class="icon has-text-info is-right survey-info is-action">
+                        <i class="fas fa-info-circle"></i>
+                    </span>
+                    <span class="icon has-text-info is-right survey-close is-action is-hidden">
+                        <i class="fas fa-check-circle"></i>
+                    </span>
+                </p>
+            </li>
             {% endfor %}
         </ul>
     </div>
