@@ -6,7 +6,9 @@ Create a survey for a team
 {% block javascript %}
 <script src="/js/survey.js"></script>
 {% endblock %}
-
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-badge.min.css" rel="stylesheet"/>
+{% endblock %}
 {% block content %}
 
 {% if surveys|length %}
@@ -24,12 +26,14 @@ Create a survey for a team
             {% for survey in surveys %}
             <li class="survey list-item" id="uuid-{{ survey.uuid }}">
                 <p class="control has-icons-right icon-stack">
-                {{ survey.name }}
+                    <span class="has-badge-rounded has-badge-success" data-badge="?" id="badge-{{ survey.uuid }}">
+                        {{ survey.name }}
+                    </span>
                     <span class="icon has-text-info is-right survey-info is-action">
                         <i class="fas fa-info-circle"></i>
                     </span>
-                    <span class="icon has-text-info is-right survey-close is-action is-hidden">
-                        <i class="fas fa-check-circle"></i>
+                    <span class="icon has-text-danger is-right survey-close is-action is-hidden">
+                        <i class="fas fa-times-circle"></i>
                     </span>
                 </p>
             </li>
