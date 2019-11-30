@@ -55,6 +55,7 @@ class Surveys {
     submitted(jqXHR) {
         let uuid = jqXHR.uuid;
 
+
         $("#survey-link").click(
             function () {
                 window.location.href = "/views/surveys/" + uuid + "/votes";
@@ -77,6 +78,15 @@ class Surveys {
                 new Surveys().submit();
             }
         );
+
+        $(".survey-info").each(function (index) {
+            $(this).click(function (event) {
+                event.stopPropagation();
+
+                let uuid = $(this).parents(".survey").attr('id').replace('uuid-', '');
+                new Surveys().getCountVotes(uuid);
+            });
+        });
 
         $("li.survey").each(function (index) {
             $(this).click(function () {
@@ -107,6 +117,43 @@ class Surveys {
         }
 
         return path[3];
+    }
+
+    getCountVotes(uuid) {
+
+        let jqxhr = $.ajax({
+            url: "/surveys/" + uuid + "/votes/count",
+            type: "GET",
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            let count = jqXHR.count;
+            $('#badge-' + uuid).attr('data-badge', count);``
+            new Surveys().initClose(uuid);
+        })
+    }
+
+    initClose(uuid) {
+        $('#uuid-' + uuid).find('.survey-info').addClass('is-hidden');
+        $('#uuid-' + uuid).find('.survey-close').removeClass('is-hidden');
+
+        $('#uuid-' + uuid).find('.survey-close').click(
+            function (event) {
+                event.stopPropagation();
+                new Surveys().closeSurvey(uuid);
+            }
+        );
+    }
+
+    closeSurvey(uuid) {
+        let jqxhr = $.ajax({
+            url: "/surveys/" + uuid, // /surveys/f00eea0bd29e1598627327851a737b54b137
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            //--- Reload the page to get rid of counting and empty list :)
+            window.location.reload();
+        })
     }
 }
 
