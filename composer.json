@@ -16,7 +16,8 @@
         "tuupola/slim-jwt-auth": "^3.4",
         "tuupola/server-timing-middleware": "^0.8.2",
         "tuupola/slim-basic-auth": "^3.2",
-        "lcobucci/jwt": "^3.3"
+        "lcobucci/jwt": "^3.3",
+        "zendframework/zend-permissions-acl": "^2.7"
     },
     "autoload": {
         "psr-4": {
@@ -25,11 +26,13 @@
         }
     },
     "require-dev": {
-        "phpunit/phpunit": "^7"
+        "phpunit/phpunit": "^7",
+        "zircote/swagger-php": "^3.0"
     },
     "scripts": {
         "test": "./vendor/bin/phpunit",
         "doc": "./scripts/source/phpdoc.sh",
-        "zip": "./scripts/source/backup.sh"
+        "zip": "./scripts/source/backup.sh",
+        "swagger": "./scripts/source/swagger.sh"
     }
 }

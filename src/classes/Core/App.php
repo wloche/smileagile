@@ -8,6 +8,7 @@
 
 namespace Core;
 
+use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 use Charts;
@@ -69,6 +70,14 @@ class App
         });
 
         $container->set('db', Env::getDb());
+
+        $container->set('resourceFactory', function($container) {
+            return new \Auth\ResouceFactory($container->get(‘db’));
+        });
+
+//        $container[‘myController’] = function($c) {
+//            return new MyController($c->get(‘db’));
+//        };
 
         // Add Twig-View Middleware
         $basePath = '/';
@@ -159,6 +168,12 @@ class App
 
 
 
+        $this->_setRoutes($app);
+
+
+        $app->add(new \Auth\AclMiddleware);
+        $app->add(new \Core\ResourcesMiddleware($container));
+
         $logger = new \Monolog\Logger("jwt");
         $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
         $logger->pushHandler($rotating);
@@ -189,9 +204,16 @@ class App
         //--- Set localization
         $this->_setLocalization($app);
 
+
+        $contentLengthMiddleware = new ContentLengthMiddleware();
+        $app->add($contentLengthMiddleware);
+
+
+// The RoutingMiddleware should be added after our CORS middleware so routing is performed first
+        $app->addRoutingMiddleware();
+
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
-        $this->_setRoutes($app);
 
         $this->_app = $app;
 
@@ -229,7 +251,8 @@ class App
         $app->group('/views', function (RouteCollectorProxy $group) {
             //- Teams
             /* @uses \Surveys\ViewsController::form() */
-            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form');
+            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
+                ->setArgument('permission', 'teams.canCreateSurveys');
 
             //- Votes
             /* @uses \Votes\Controller::form() */
@@ -280,15 +303,24 @@ class App
         /* @uses \Votes\Controller::count() */
         $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
 
-        //- Teams
-        /* @uses \Teams\Controller::getAll() */
-        $app->get('/teams', Teams\Controller::class . ':getAll');
-        /* @uses \Teams\Controller::getOne() */
-        $app->get('/teams/{team_id}', Teams\Controller::class . ':getOne');
-        /* @uses \Teams\Controller::create() */
-        $app->post('/teams', Teams\Controller::class . ':create');
-        /* @uses \Teams\Controller::delete() */
-        $app->delete('/teams/{team_id}', Teams\Controller::class . ':delete');
+        $app->group('/api', function (RouteCollectorProxy $group) {
+            //- Teams
+            /* @uses \Teams\Controller::getAll() */
+            $group->get('/teams', Teams\Controller::class . ':getAll')
+                ->setArgument('permission', 'teams.canReadAny');
+            /* @uses \Teams\Controller::getOne() */
+            $group->get('/teams/{team_id}', Teams\Controller::class . ':getOne')
+                ->setArgument('permission', 'teams.canReadOwn');
+            /* @uses \Teams\Controller::create() */
+            $group->post('/teams', Teams\Controller::class . ':create')
+                ->setArgument('permission', 'teams.canCreate');
+            /* @uses \Teams\Controller::delete() */
+            $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
+                ->setArgument('permission', 'teams.canDeleteOwn');
+        });
+
+//        $app->add(new \Auth\AclCheckMiddleware);
+//        ->addMiddleware(\Core\AclCheckMiddleware::class)
     }
 
     /**

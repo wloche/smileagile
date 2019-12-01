@@ -11,12 +11,16 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
+use Zend\Permissions\Acl\ProprietaryInterface;
+use Zend\Permissions\Acl\Role\RoleInterface;
+
+
 /**
  * Class Entity
  *
  * @package Roles
  */
-class Entity extends \Core\DatabaseEntity
+class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryInterface
 {
     /** @var int user_id */
     protected $user_id;
@@ -132,5 +136,22 @@ class Entity extends \Core\DatabaseEntity
             'role'    => $this->getRole()
         ];
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function getOwnerId()
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getRoleId()
+    {
+        return $this->getRole();
+    }
+
 
 }

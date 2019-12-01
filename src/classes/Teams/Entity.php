@@ -8,13 +8,15 @@
 namespace Teams;
 
 use \Core\Exception\Range;
+use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Zend\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entity
  *
  * @package Teams
  */
-class Entity extends \Core\DatabaseEntity
+class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
     /** @var int team_id */
     protected $team_id;
@@ -149,6 +151,22 @@ class Entity extends \Core\DatabaseEntity
                     'survey_pattern' => $this->getSurveyPattern()
                 ]
             );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getOwnerId()
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getResourceId()
+    {
+        return 'teams';
     }
 
 }
