@@ -214,7 +214,8 @@ class App
 
         //- Chart
         /* @uses \Charts\Controller::draw() */
-        $app->get('/teams/{team_id}/chart', Charts\Controller::class . ':draw');
+        $app->get('/views/teams/{team_id}/chart', Charts\Controller::class . ':draw')
+            ->setArgument('permission', 'teams.canReadOwn');
 
         //- Surveys
         /* @uses \Surveys\Controller::getAll() */

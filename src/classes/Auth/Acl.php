@@ -57,7 +57,14 @@ class Acl extends ZendAcl
 
 
 //        $this->allow('TEAMS.ADMIN', 'teams', ['view', 'edit', 'delete']);
-        $this->allow('TEAMS.OWNER', 'teams', ['teams.canCreateSurveys'], new OwnershipAssertion());
+
+
+        $this->allow(
+            'TEAMS.OWNER',
+            'teams',
+            ['teams.canReadOwn', 'teams.canCreateSurveys'],
+            new OwnershipAssertion()
+        );
 
 
 
