@@ -51,8 +51,6 @@ class AclMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $response = $handler->handle($request);
-
         $token = $request->getAttribute('token');
 
         $routeContext = RouteContext::fromRequest($request);
@@ -81,7 +79,7 @@ class AclMiddleware implements MiddlewareInterface
             $this->_container->get('logger')->error($error);
         }
 
-        return $response;
+        return $handler->handle($request);
     }
 
     /**
