@@ -89,13 +89,8 @@ class App
         $twig->addExtension(new AppTwigExtension());
         $container->set('view', $twig);
 
-        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
-            ? $_SERVER['DISPLAY_ERROR_DETAILS']
-            : Env::isDev();
-
-        // Add error handling middleware
-        //        $callableResolver = $app->getCallableResolver();
-        //        $responseFactory = $app->getResponseFactory();
+        $app->add(new \Auth\AclMiddleware($container));
+        $app->add(new \Core\ResourcesMiddleware($container));
 
         // Define Custom Error Handler
         $customErrorHandler = function (
@@ -105,74 +100,20 @@ class App
             bool $logErrors,
             bool $logErrorDetails
         ) use ($app) {
-            switch (true) {
-                case is_a($exception, PDOException::class):
-                    $payload = ['error' => 'Database error'];
-                    $code = 500;
-                    break;
-
-                case is_a($exception, Exception::class):
-                case is_a($exception, HttpNotFoundException::class):
-                case is_a($exception, HttpInternalServerErrorException::class):
-                case is_a($exception, HttpMethodNotAllowedException::class):
-                    $payload = ['error' => $exception->getMessage()];
-                    $code = $exception->getCode();
-                    break;
-
-                default:
-                    $payload = ['error' => get_class($exception) . ': Internal Server Error'];
-                    $code = 500;
-            }
-
-            if ($logErrors || $logErrorDetails) {
-                $app->getContainer()->get('logger')->error(
-                    $payload['error']
-                    . '.' . get_class($exception)
-                    . ': ' . $exception->getMessage());
-            }
-
-            if ($displayErrorDetails && Env::isDev()) {
-                $payload['backtrace'] = $exception->getTrace();
-                $payload['file'] = $exception->getFile();
-                $payload['line'] = $exception->getLine();
-                $payload['message'] = $exception->getMessage();
-            }
-
-            $response = $app->getResponseFactory()->createResponse();
-
-            if (strpos($request->getUri()->getPath(), '/views') === 0) {
-                //--- a Web View/HTML
-
-                $app->getContainer()->get('view')->render($response, 'error.html', [
-                    'page_title'      => 'Error',
-                    'error'           => $payload,
-                    'code'            => $code
-                ]);
-
-                return $response->withStatus($code);
-            }
-
-            //--- Not a Web View/HTML => Default to JSON
-            $response->getBody()->write(
-                json_encode($payload, JSON_UNESCAPED_UNICODE)
-            );
-            return $response->withStatus($code)
-                ->withHeader('Content-Type', 'application/json');
+            return \Core\Error::error($request, $exception, $displayErrorDetails, $logErrors, $logErrorDetails, $app);
         };
 
         // Add Error Middleware
-        $errorMiddleware = $app->addErrorMiddleware(true, true, true);
+        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
+            ? $_SERVER['DISPLAY_ERROR_DETAILS']
+            : Env::isDev();
+
+        $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
         $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 
         $app->add($errorMiddleware);
 
-
-
         $this->_setRoutes($app);
-
-
-        $app->add(new \Auth\AclMiddleware);
-        $app->add(new \Core\ResourcesMiddleware($container));
 
         $logger = new \Monolog\Logger("jwt");
         $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
@@ -184,32 +125,22 @@ class App
             'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
-//                if ($arguments['message'] === 'Token not found.') {
-                    $routeParser = $app->getRouteCollector()->getRouteParser();
-                    $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
+                $routeParser = $app->getRouteCollector()->getRouteParser();
+                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
 
-                    return $response
-                        ->withHeader('Location', $loginUrl)
-                        ->withStatus(302);
-//                } else {
-//                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
-//                        'page_title' => _('Authentication'),
-//                        'message' => Env::isDev() ? $arguments['message'] : null
-//                    ]);
-//                    return $response;
-//                }
+                return $response
+                    ->withHeader('Location', $loginUrl)
+                    ->withStatus(302);
             }
         ]));
 
         //--- Set localization
         $this->_setLocalization($app);
 
-
         $contentLengthMiddleware = new ContentLengthMiddleware();
         $app->add($contentLengthMiddleware);
 
-
-// The RoutingMiddleware should be added after our CORS middleware so routing is performed first
+        // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
         $app->addRoutingMiddleware();
 
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
