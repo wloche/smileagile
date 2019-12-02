@@ -183,7 +183,7 @@ class App
             //- Teams
             /* @uses \Surveys\ViewsController::form() */
             $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
-                ->setArgument('permission', 'teams.canCreateSurveys');
+                ->setArgument('permission', 'teams.surveys.canCreateOwn');
 
             //- Votes
             /* @uses \Votes\Controller::form() */
@@ -197,11 +197,24 @@ class App
             $group->get('/users/check', Users\ViewsController::class . ':check');
         });
 
-
         $app->group('/api', function (RouteCollectorProxy $group) {
             //- Users
             /* @uses \Users\ApiController::auth() */
             $group->post('/users/auth', Users\ApiController::class . ':auth');
+
+            //- Surveys management (hence based on the team resource to fetch the ownership)
+            /* @uses \Surveys\Controller::getAll() */
+            $group->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll')
+                ->setArgument('permission', 'teams.surveys.canViewOwn');
+            /* @uses \Surveys\Controller::create() */
+            $group->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create')
+                ->setArgument('permission', 'teams.surveys.canCreateOwn');
+            /* @uses \Surveys\Controller::update() */
+            $group->patch('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':update')
+                ->setArgument('permission', 'teams.surveys.canUpdateOwn');
+            /* @uses \Surveys\Controller::delete() */
+            $group->delete('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':delete')
+                ->setArgument('permission', 'teams.surveys.canDeleteOwn');
         });
 
 
@@ -216,16 +229,6 @@ class App
         /* @uses \Charts\Controller::draw() */
         $app->get('/views/teams/{team_id}/chart', Charts\Controller::class . ':draw')
             ->setArgument('permission', 'teams.canReadOwn');
-
-        //- Surveys
-        /* @uses \Surveys\Controller::getAll() */
-        $app->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll');
-        /* @uses \Surveys\Controller::create() */
-        $app->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create');
-        /* @uses \Surveys\Controller::update() */
-        $app->patch('/surveys/{survey_uuid}', Surveys\Controller::class . ':update');
-        /* @uses \Surveys\Controller::update() */
-        $app->delete('/surveys/{survey_uuid}', Surveys\Controller::class . ':delete');
 
         //- Votes
         /* @uses \Votes\Controller::post() */
@@ -251,8 +254,6 @@ class App
                 ->setArgument('permission', 'teams.canDeleteOwn');
         });
 
-//        $app->add(new \Auth\AclCheckMiddleware);
-//        ->addMiddleware(\Core\AclCheckMiddleware::class)
     }
 
     /**

@@ -62,101 +62,13 @@ class Acl extends ZendAcl
         $this->allow(
             'TEAMS.OWNER',
             'teams',
-            ['teams.canReadOwn', 'teams.canCreateSurveys'],
+            [
+                'teams.canReadOwn',
+                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+            ],
             new OwnershipAssertion()
         );
-
-
 
     }
 
 }
-
-
-
-
-
-
-//namespace Auth;
-//
-//use Core\Exception\Runtime;
-//
-//class Acl
-//{
-//    /** @var \Users\Entity */
-//    private $_user;
-//    /** @var \Teams\Entity */
-//    private $_team;
-//    /** @var string */
-////    private $_permission;
-//    /** @var array */
-//    private $_roles;
-//
-//    public const PERMISSION_NONE = 'none';
-//
-//    private const PERMISSIONS = [
-//        'teams' => ['teams.canReadAny', 'teams.canReadOwn', 'teams.canCreate', 'teams.canDeleteOwn'],
-//    ];
-//
-//    public function __construct()
-//    {
-//    }
-//
-//    public function withUser(\Users\Entity $user): self
-//    {
-//        $this->_user = $user;
-//        return $this;
-//    }
-//
-//    public function withTeam(\Teams\Entity $team): self
-//    {
-//        $this->_team = $team;
-//        return $this;
-//    }
-//
-//    public function withRoles($roles): self
-//    {
-//        if (is_string($roles)) {
-//            $roles = Jwt::claimToArray($roles);
-//        }
-//        if (!is_array($roles)) {
-//            throw new Runtime('Roles must be a string or an array');
-//        }
-//        $this->_roles = $roles;
-//        return $this;
-//    }
-//
-//    public function check($permission): bool
-//    {
-//        var_dump(__METHOD__ . "($permission)");
-//        if (!self::isValid($permission)) {
-//            return false;
-//        }
-//
-//
-//        return true;
-//    }
-//
-//
-//    private static function isValid($permission): bool
-//    {
-//        if ($permission === self::PERMISSION_NONE) {
-//            return true;
-//        }
-//
-//        if (strpos($permission, '.') === false) {
-//            throw new Runtime('Permission must contain a period as separator: ' . $permission);
-//        }
-//
-//        [$entity, $perm] = explode('.', $permission);
-//        if (!array_key_exists($entity, self::PERMISSIONS)) {
-//            throw new Runtime('Permission must ne prefixed by a valid entity: ' . $permission);
-//        }
-//
-//        if (!in_array($permission, self::PERMISSIONS[$entity], true)) {
-//            throw new Runtime('Permission does not exist for the entity: ' . $permission);
-//        }
-//
-//        return true;
-//    }
-//}

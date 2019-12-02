@@ -18,7 +18,7 @@ class Surveys {
         $("#button-submit").prop('disabled', true);
 
         let jqxhr = $.ajax({
-            url: "/teams/" + this.getTeamId() + "/surveys",
+            url: "/api/teams/" + this.getTeamId() + "/surveys",
             type: "POST",
             data: JSON.stringify({name: name}),
             contentType: "application/json; charset=utf-8"
@@ -146,14 +146,21 @@ class Surveys {
 
     closeSurvey(uuid) {
         let jqxhr = $.ajax({
-            url: "/surveys/" + uuid, // /surveys/f00eea0bd29e1598627327851a737b54b137
+            url: "/api/teams/" + this.getTeamId() + "/surveys/" + uuid,
             type: "PATCH",
             data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
             //--- Reload the page to get rid of counting and empty list :)
             window.location.reload();
-        })
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 403) {
+                $("#survey-update-403").removeClass('is-hidden');
+            } else {
+                $("#survey-update-error").removeClass('is-hidden');
+            }
+            $('#uuid-' + uuid).addClass('is-warning');
+        });
     }
 }
 
