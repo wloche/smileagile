@@ -7,6 +7,7 @@
 
 namespace Core;
 
+use Core\Exception\Range;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Zend\Permissions\Acl\Resource\ResourceInterface;
@@ -74,10 +75,18 @@ class ResourcesMiddleware implements MiddlewareInterface
      */
     private function _getResource(ServerRequestInterface $request): ResourceInterface
     {
-        [/* $context */, $resource, $id] = explode('/', trim($request->getUri()->getPath(), '/'));
+        $splitUri = explode('/', trim($request->getUri()->getPath(), '/'));
+        if (!in_array($splitUri[0], ['views', 'api'])) {
+            throw new Range("Unsupported URI '{$splitUri[0]}', must be either 'views' or 'api'");
+        }
 
-        $factory = new \Auth\ResourceFactory($this->_container->get('db'));
-        return $factory->factory($resource, $id);
+        if (count($splitUri) >= 3) {
+            [/* $context */, $resource, $id] = $splitUri;
+
+            $factory = new \Auth\ResourceFactory($this->_container->get('db'));
+            return $factory->factory($resource, $id);
+        }
+        throw new Range('Unsupported resource');
     }
 
 }
