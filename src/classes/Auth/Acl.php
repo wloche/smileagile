@@ -4,18 +4,24 @@ namespace Auth;
 use Zend\Permissions\Acl\Acl as ZendAcl;
 use Zend\Permissions\Acl\Assertion\OwnershipAssertion;
 
+/**
+ * Class Acl
+ *
+ * @package Auth
+ */
 class Acl extends ZendAcl
 {
-//    public const PERMISSION_NONE = 'none';
+    /** @var string No privileges set: Should be a 500 */
     public const PRIVILEGE_NONE = 'none';
+    /** @var string No privileges required: guests are welcome */
+    public const PRIVILEGE_GUEST = 'guest';
 
-    private const PRIVILEGES = [
-        'view', 'submit', 'edit', 'delete',
-    ];
-
+    /**
+     * Acl constructor
+     */
     public function __construct()
     {
-        // APPLICATION ROLES // USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER
+        //--- Roles: USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER
         $this->addRole('GUEST');
 
         $this->addRole('TEAMS.OWNER', 'GUEST');
@@ -23,42 +29,20 @@ class Acl extends ZendAcl
 
         $this->addRole('USERS.ADMIN', 'GUEST');
 
-        // APPLICATION RESOURCES
-        // Application resources == Slim route patterns
-//        $this->addResource('/');
-//        $this->addResource('/login');
-//        $this->addResource('/logout');
-//        $this->addResource('/member');
-//        $this->addResource('/admin');
-
+        //--- Resources
         $this->addResource('teams');
         $this->addResource('users');
 
 
-        // APPLICATION PERMISSIONS
-        // Now we allow or deny a role's access to resources. The third argument
-        // is 'privilege'. We're using HTTP method as 'privilege'.
-//        $this->allow('guest', '/', 'GET');
-//        $this->allow('guest', '/login', array('GET', 'POST'));
-//        $this->allow('guest', '/logout', 'GET');
-//
-//        $this->allow('member', '/member', 'GET');
-//
-//        // This allows admin access to everything
-//        $this->allow('admin');
+        //--- Permissions
+        //- Guest
+        $this->allow(
+            'GUEST',
+            null,
+            self::PRIVILEGE_GUEST
+        );
 
-
-
-
-        // view, submit, write, edit, delete
-
-//        $this->allow('TEAMS.OWNER', 'teams', ['view', 'edit', 'delete'], new OwnershipAssertion());
-//        $this->allow('TEAMS.ADMIN', 'teams', ['view', 'edit', 'delete']);
-
-
-//        $this->allow('TEAMS.ADMIN', 'teams', ['view', 'edit', 'delete']);
-
-
+        //- TEAMS.OWNER
         $this->allow(
             'TEAMS.OWNER',
             'teams',
@@ -67,6 +51,16 @@ class Acl extends ZendAcl
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
             ],
             new OwnershipAssertion()
+        );
+
+        //- TEAMS.ADMIN
+        $this->allow(
+            'TEAMS.ADMIN',
+            'teams',
+            [
+                'teams.canReadOwn', 'teams.canDeleteOwn',
+                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+            ]
         );
 
     }
