@@ -18,11 +18,17 @@
 <body>
 
 <section class="section">
+    <h1 class="title has-logout">{{ page_title | escape }}</h1>
+    <button class="button is-danger is-small is-hidden" id="logout">
+            <span class="icon is-small">
+                <i class="fas fa-sign-out-alt"></i>
+            </span>
+    </button>
+</section>
 
-    <h1 class="title">{{ page_title | escape }}</h1>
-    {% block content %}
-    {% endblock %}
-
+<section class="section">
+{% block content %}
+{% endblock %}
 </section>
 
 <footer class="footer">
@@ -51,11 +57,7 @@
                 </span>
             </span>
 
-            <button class="button is-danger is-small is-hidden" id="logout">
-                <span class="icon is-small">
-                    <i class="fas fa-sign-out-alt"></i>
-                </span>
-            </button>
+
 
         </p>
     </div>
