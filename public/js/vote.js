@@ -93,10 +93,10 @@ function init() {
         }
     );
 
-    $( "#already-voted" ).hide();
-    $( "#voting-error" ).hide();
-    $( "#missing-happiness" ).hide();
-    $( "#voting-complete" ).hide();
+    $( "#already-voted" ).hide().removeClass("is-hidden");
+    $( "#voting-error" ).hide().removeClass("is-hidden");
+    $( "#missing-happiness" ).hide().removeClass("is-hidden");
+    $( "#voting-complete" ).hide().removeClass("is-hidden");
 
     if (has_voted()) {
         $( "#already-voted" ).show();
