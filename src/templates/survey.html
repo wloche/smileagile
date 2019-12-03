@@ -12,6 +12,14 @@ Create a survey for a team
 {% block content %}
 
 {% if surveys|length %}
+<div id="survey-update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this survey!" %}
+    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+<div id="survey-update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this survey. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
 <article class="message is-warning">
     <div class="message-header">
         {% trans %}
@@ -20,6 +28,7 @@ Create a survey for a team
         There are already {{ count }} opened surveys.
         {% endtrans %}
     </div>
+
     <div class="message-body">
         <p>{% trans "Click to see the survey:" %}</p>
         <ul class="list">

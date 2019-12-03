@@ -1,5 +1,5 @@
 ################################################
-# Happy's Surveys + Votes
+# Happy s Surveys + Votes
 # Demo team only
 # Sprint pattern: '%%TEAM%% Sprint %%LAST+1%%'
 ################################################

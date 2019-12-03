@@ -8,6 +8,7 @@
 
 namespace Core;
 
+use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 use Charts;
@@ -70,6 +71,14 @@ class App
 
         $container->set('db', Env::getDb());
 
+        $container->set('resourceFactory', function($container) {
+            return new \Auth\ResouceFactory($container->get(‘db’));
+        });
+
+//        $container[‘myController’] = function($c) {
+//            return new MyController($c->get(‘db’));
+//        };
+
         // Add Twig-View Middleware
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
@@ -80,13 +89,8 @@ class App
         $twig->addExtension(new AppTwigExtension());
         $container->set('view', $twig);
 
-        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
-            ? $_SERVER['DISPLAY_ERROR_DETAILS']
-            : Env::isDev();
-
-        // Add error handling middleware
-        //        $callableResolver = $app->getCallableResolver();
-        //        $responseFactory = $app->getResponseFactory();
+        $app->add(new \Auth\AclMiddleware($container));
+        $app->add(new \Core\ResourcesMiddleware($container));
 
         // Define Custom Error Handler
         $customErrorHandler = function (
@@ -96,68 +100,20 @@ class App
             bool $logErrors,
             bool $logErrorDetails
         ) use ($app) {
-            switch (true) {
-                case is_a($exception, PDOException::class):
-                    $payload = ['error' => 'Database error'];
-                    $code = 500;
-                    break;
-
-                case is_a($exception, Exception::class):
-                case is_a($exception, HttpNotFoundException::class):
-                case is_a($exception, HttpInternalServerErrorException::class):
-                case is_a($exception, HttpMethodNotAllowedException::class):
-                    $payload = ['error' => $exception->getMessage()];
-                    $code = $exception->getCode();
-                    break;
-
-                default:
-                    $payload = ['error' => get_class($exception) . ': Internal Server Error'];
-                    $code = 500;
-            }
-
-            if ($logErrors || $logErrorDetails) {
-                $app->getContainer()->get('logger')->error(
-                    $payload['error']
-                    . '.' . get_class($exception)
-                    . ': ' . $exception->getMessage());
-            }
-
-            if ($displayErrorDetails && Env::isDev()) {
-                $payload['backtrace'] = $exception->getTrace();
-                $payload['file'] = $exception->getFile();
-                $payload['line'] = $exception->getLine();
-                $payload['message'] = $exception->getMessage();
-            }
-
-            $response = $app->getResponseFactory()->createResponse();
-
-            if (strpos($request->getUri()->getPath(), '/views') === 0) {
-                //--- a Web View/HTML
-
-                $app->getContainer()->get('view')->render($response, 'error.html', [
-                    'page_title'      => 'Error',
-                    'error'           => $payload,
-                    'code'            => $code
-                ]);
-
-                return $response->withStatus($code);
-            }
-
-            //--- Not a Web View/HTML => Default to JSON
-            $response->getBody()->write(
-                json_encode($payload, JSON_UNESCAPED_UNICODE)
-            );
-            return $response->withStatus($code)
-                ->withHeader('Content-Type', 'application/json');
+            return \Core\Error::error($request, $exception, $displayErrorDetails, $logErrors, $logErrorDetails, $app);
         };
 
         // Add Error Middleware
-        $errorMiddleware = $app->addErrorMiddleware(true, true, true);
+        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
+            ? $_SERVER['DISPLAY_ERROR_DETAILS']
+            : Env::isDev();
+
+        $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
         $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 
         $app->add($errorMiddleware);
 
-
+        $this->_setRoutes($app);
 
         $logger = new \Monolog\Logger("jwt");
         $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
@@ -169,29 +125,26 @@ class App
             'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
-//                if ($arguments['message'] === 'Token not found.') {
-                    $routeParser = $app->getRouteCollector()->getRouteParser();
-                    $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
+                $routeParser = $app->getRouteCollector()->getRouteParser();
+                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
 
-                    return $response
-                        ->withHeader('Location', $loginUrl)
-                        ->withStatus(302);
-//                } else {
-//                    $app->getContainer()->get('view')->render($response, 'errors.401.html', [
-//                        'page_title' => _('Authentication'),
-//                        'message' => Env::isDev() ? $arguments['message'] : null
-//                    ]);
-//                    return $response;
-//                }
+                return $response
+                    ->withHeader('Location', $loginUrl)
+                    ->withStatus(302);
             }
         ]));
 
         //--- Set localization
         $this->_setLocalization($app);
 
+        $contentLengthMiddleware = new ContentLengthMiddleware();
+        $app->add($contentLengthMiddleware);
+
+        // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
+        $app->addRoutingMiddleware();
+
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
-        $this->_setRoutes($app);
 
         $this->_app = $app;
 
@@ -229,7 +182,8 @@ class App
         $app->group('/views', function (RouteCollectorProxy $group) {
             //- Teams
             /* @uses \Surveys\ViewsController::form() */
-            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form');
+            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
+                ->setArgument('permission', 'teams.surveys.canCreateOwn');
 
             //- Votes
             /* @uses \Votes\Controller::form() */
@@ -243,11 +197,24 @@ class App
             $group->get('/users/check', Users\ViewsController::class . ':check');
         });
 
-
         $app->group('/api', function (RouteCollectorProxy $group) {
             //- Users
             /* @uses \Users\ApiController::auth() */
             $group->post('/users/auth', Users\ApiController::class . ':auth');
+
+            //- Surveys management (hence based on the team resource to fetch the ownership)
+            /* @uses \Surveys\Controller::getAll() */
+            $group->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll')
+                ->setArgument('permission', 'teams.surveys.canViewOwn');
+            /* @uses \Surveys\Controller::create() */
+            $group->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create')
+                ->setArgument('permission', 'teams.surveys.canCreateOwn');
+            /* @uses \Surveys\Controller::update() */
+            $group->patch('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':update')
+                ->setArgument('permission', 'teams.surveys.canUpdateOwn');
+            /* @uses \Surveys\Controller::delete() */
+            $group->delete('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':delete')
+                ->setArgument('permission', 'teams.surveys.canDeleteOwn');
         });
 
 
@@ -260,17 +227,8 @@ class App
 
         //- Chart
         /* @uses \Charts\Controller::draw() */
-        $app->get('/teams/{team_id}/chart', Charts\Controller::class . ':draw');
-
-        //- Surveys
-        /* @uses \Surveys\Controller::getAll() */
-        $app->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll');
-        /* @uses \Surveys\Controller::create() */
-        $app->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create');
-        /* @uses \Surveys\Controller::update() */
-        $app->patch('/surveys/{survey_uuid}', Surveys\Controller::class . ':update');
-        /* @uses \Surveys\Controller::update() */
-        $app->delete('/surveys/{survey_uuid}', Surveys\Controller::class . ':delete');
+        $app->get('/views/teams/{team_id}/chart', Charts\Controller::class . ':draw')
+            ->setArgument('permission', 'teams.canReadOwn');
 
         //- Votes
         /* @uses \Votes\Controller::post() */
@@ -280,15 +238,22 @@ class App
         /* @uses \Votes\Controller::count() */
         $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
 
-        //- Teams
-        /* @uses \Teams\Controller::getAll() */
-        $app->get('/teams', Teams\Controller::class . ':getAll');
-        /* @uses \Teams\Controller::getOne() */
-        $app->get('/teams/{team_id}', Teams\Controller::class . ':getOne');
-        /* @uses \Teams\Controller::create() */
-        $app->post('/teams', Teams\Controller::class . ':create');
-        /* @uses \Teams\Controller::delete() */
-        $app->delete('/teams/{team_id}', Teams\Controller::class . ':delete');
+        $app->group('/api', function (RouteCollectorProxy $group) {
+            //- Teams
+            /* @uses \Teams\Controller::getAll() */
+            $group->get('/teams', Teams\Controller::class . ':getAll')
+                ->setArgument('permission', 'teams.canReadAny');
+            /* @uses \Teams\Controller::getOne() */
+            $group->get('/teams/{team_id}', Teams\Controller::class . ':getOne')
+                ->setArgument('permission', 'teams.canReadOwn');
+            /* @uses \Teams\Controller::create() */
+            $group->post('/teams', Teams\Controller::class . ':create')
+                ->setArgument('permission', 'teams.canCreate');
+            /* @uses \Teams\Controller::delete() */
+            $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
+                ->setArgument('permission', 'teams.canDeleteOwn');
+        });
+
     }
 
     /**

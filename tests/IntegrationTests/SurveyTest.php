@@ -71,7 +71,7 @@ class SurveyTest extends IntegrationTest
     {
         try {
             //# http://{{domain}}/teams/2/surveys?name=Sprint XX
-            $response = $this->getHttp()->post('/teams/' . $team->getTeamId() . '/surveys',
+            $response = $this->getHttp()->post('/api/teams/' . $team->getTeamId() . '/surveys',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => ['name' => $this->surveyName]
@@ -123,17 +123,19 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function closeSurvey(Entity $survey): void
+    public function closeSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $response = $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $response = $this->getHttp()->patch('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
@@ -174,17 +176,20 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function reOpenSurvey(Entity $survey): void
+    public function reOpenSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $response = $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $response = $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
@@ -222,17 +227,20 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function noUpdateSurvey(Entity $survey): void
+    public function noUpdateSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $response = $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $response = $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => []
@@ -267,17 +275,20 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function updateNonexistentOp(Entity $survey): void
+    public function updateNonexistentOp(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
@@ -296,17 +307,20 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function updateUnsupportedOp(Entity $survey): void
+    public function updateUnsupportedOp(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
@@ -325,17 +339,20 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
-    public function updateBadAttribute(Entity $survey): void
+    public function updateBadAttribute(Entity $survey, \Teams\Entity $team): void
     {
         try {
-            $this->getHttp()->patch('/surveys/' . $survey->getUuid(),
+            $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
@@ -356,8 +373,10 @@ class SurveyTest extends IntegrationTest
      *
      * @test
      * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @return Entity
      *
@@ -366,12 +385,12 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\Runtime
      *
      */
-    public function deleteSurvey($survey): Entity
+    public function deleteSurvey(Entity $survey, \Teams\Entity $team): Entity
     {
         if (!Env::isDev()) {
             $this->markTestSkipped('Cannot delete surveys by Env settings');
         }
-        $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid());
+        $response = $this->getHttp()->delete('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid());
         $this->assertEquals(204, $response->getStatusCode());
 
         return $survey;
@@ -383,23 +402,25 @@ class SurveyTest extends IntegrationTest
      * @use Env::isDev() to check whether the delete is authorized
      *
      * @test
-     * @depends deleteSurvey
+     * @depends postSurvey
+     * @depends initiate
      *
      * @param Entity $survey
+     * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      *
      */
-    public function reDeleteSurvey($survey): void
+    public function reDeleteSurvey(Entity $survey, \Teams\Entity $team): void
     {
         if (!Env::isDev()) {
             $this->markTestSkipped('Cannot delete surveys by Env settings');
         }
 
         try {
-            $this->getHttp()->delete('/surveys/' . $survey->getUuid());
+            $this->getHttp()->delete('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid());
             $this->fail('Expected GuzzleHttp\Exception\BadResponseException');
         } catch (BadResponseException $e) {
             $this->assertEquals(404, $e->getCode(), 'A Not Found should have been raised');

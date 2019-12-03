@@ -1,0 +1,68 @@
+<?php
+namespace Auth;
+
+use Zend\Permissions\Acl\Acl as ZendAcl;
+use Zend\Permissions\Acl\Assertion\OwnershipAssertion;
+
+/**
+ * Class Acl
+ *
+ * @package Auth
+ */
+class Acl extends ZendAcl
+{
+    /** @var string No privileges set: Should be a 500 */
+    public const PRIVILEGE_NONE = 'none';
+    /** @var string No privileges required: guests are welcome */
+    public const PRIVILEGE_GUEST = 'guest';
+
+    /**
+     * Acl constructor
+     */
+    public function __construct()
+    {
+        //--- Roles: USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER
+        $this->addRole('GUEST');
+
+        $this->addRole('TEAMS.OWNER', 'GUEST');
+        $this->addRole('TEAMS.ADMIN', 'TEAMS.OWNER');
+
+        $this->addRole('USERS.ADMIN', 'GUEST');
+
+        //--- Resources
+        $this->addResource('teams');
+        $this->addResource('users');
+
+
+        //--- Permissions
+        //- Guest
+        $this->allow(
+            'GUEST',
+            null,
+            self::PRIVILEGE_GUEST
+        );
+
+        //- TEAMS.OWNER
+        $this->allow(
+            'TEAMS.OWNER',
+            'teams',
+            [
+                'teams.canReadOwn',
+                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+            ],
+            new OwnershipAssertion()
+        );
+
+        //- TEAMS.ADMIN
+        $this->allow(
+            'TEAMS.ADMIN',
+            'teams',
+            [
+                'teams.canReadOwn', 'teams.canDeleteOwn',
+                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+            ]
+        );
+
+    }
+
+}

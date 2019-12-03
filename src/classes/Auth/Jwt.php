@@ -136,6 +136,12 @@ class Jwt
         return $token;
     }
 
+    public static function claimToArray($claim): array
+    {
+        $claim = trim($claim, self::ROLES_CLAIM_SEPARATOR);
+        return explode(self::ROLES_CLAIM_SEPARATOR, $claim);
+    }
+
     /**
      * Get the token as a string
      *

@@ -12,6 +12,11 @@ li.list-item {
     cursor: pointer;
 }
 
+li.list-item.is-warning {
+    background-color: #ff3860;
+    color: #fff;
+}
+
 .survey-info, .survey-close {
     height: 1.5rem !important;
     z-index: 10 !important;

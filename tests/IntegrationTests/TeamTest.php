@@ -42,7 +42,8 @@ class TeamTest extends IntegrationTest
     public function postTeam(): Entity
     {
         try {
-            $response = $this->getHttp()->post('/teams',
+            $response = $this->getHttp()->post(
+                '/api/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => ['user_id' => $this->_userId, 'name' => self::getTeamName()]
@@ -99,7 +100,7 @@ class TeamTest extends IntegrationTest
     public function rePostTeam($team): void
     {
         try {
-            $this->getHttp()->post('/teams',
+            $this->getHttp()->post('/api/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => ['user_id' => $this->_userId, 'name' => $team->getName()]
@@ -125,7 +126,7 @@ class TeamTest extends IntegrationTest
      */
     public function getTeams($team): void
     {
-        $response = $this->getHttp()->get('/teams');
+        $response = $this->getHttp()->get('/api/teams');
 
         //--- Basic
         $this->assertEquals(200, $response->getStatusCode());
@@ -167,7 +168,7 @@ class TeamTest extends IntegrationTest
      */
     public function getOneTeam($team): void
     {
-        $response = $this->getHttp()->get('/teams/' . $team->getId());
+        $response = $this->getHttp()->get('/api/teams/' . $team->getId());
 
         //--- Basic
         $this->assertEquals(200, $response->getStatusCode());
@@ -207,7 +208,7 @@ class TeamTest extends IntegrationTest
         if (!Env::isDev()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
-        $response = $this->getHttp()->delete('/teams/' . $team->getId());
+        $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
         $this->assertEquals(204, $response->getStatusCode());
     }
 
@@ -232,7 +233,7 @@ class TeamTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         try {
-            $response = $this->getHttp()->delete('/teams/' . $team->getId());
+            $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
             $this->fail('Expected GuzzleHttp\Exception\ClientException');
         } catch (ClientException $e) {
             $this->assertEquals(404, $e->getCode(), 'A Not Found should have been raised');

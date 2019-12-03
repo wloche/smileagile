@@ -40,7 +40,7 @@ class CleanupTest extends IntegrationTest
         }
 
         try {
-            $response = $this->getHttp()->get('/teams',
+            $response = $this->getHttp()->get('/api/teams',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                 ]
@@ -86,7 +86,7 @@ class CleanupTest extends IntegrationTest
     public function getSurveys(\Teams\Entity $team): \Surveys\Entities
     {
         try {
-            $response = $this->getHttp()->get('/teams/' . $team->getId() . '/surveys',
+            $response = $this->getHttp()->get('/api/teams/' . $team->getId() . '/surveys',
                 [
                     'headers' => ['Content-Type' => 'application/json']
                 ]
@@ -138,11 +138,13 @@ class CleanupTest extends IntegrationTest
      * Delete Votes
      *
      * @test
+     * @depends getTeam
      * @depends getSurveys
      *
+     * @param \Teams\Entity $team
      * @param \Surveys\Entities $surveys
      */
-    public function deleteSurveys(\Surveys\Entities $surveys): void
+    public function deleteSurveys(\Teams\Entity $team, \Surveys\Entities $surveys): void
     {
         if (count($surveys) === 0) {
             $this->markTestSkipped('There was no test surveys');
@@ -152,7 +154,7 @@ class CleanupTest extends IntegrationTest
         foreach ($surveys as $survey) {
             $teamTest = new SurveyTest();
             $teamTest->setUp();
-            $teamTest->deleteSurvey($survey);
+            $teamTest->deleteSurvey($survey, $team);
             $teamTest->tearDown();
         }
     }

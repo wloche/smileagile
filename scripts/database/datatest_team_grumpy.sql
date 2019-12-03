@@ -1,5 +1,5 @@
 ################################################
-# Grumpy's Surveys + Votes
+# Grumpy s Surveys + Votes
 # Demo team only
 # Sprint pattern: 'Sprint %%LAST+1%% %%TEAM%%'
 ################################################
