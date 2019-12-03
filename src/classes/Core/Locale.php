@@ -26,6 +26,18 @@ class Locale
     private const DEFAULT_LOCALE = 'en_US';
     /** @var string Path where the <language>/LC_MESSAGES/happiness.po files are */
     private static $_path = '';
+    /** @var string Current locale */
+    private static $_locale = self::DEFAULT_LOCALE;
+
+    /**
+     * Get the current locale
+     *
+     * @return string
+     */
+    public static function getLocale(): string
+    {
+        return self::$_locale;
+    }
 
     /**
      * Get the locales path
@@ -187,7 +199,7 @@ class Locale
     {
         if (!count($locales)) {
             //--- no locales provided (XHR queries?)
-            return '';
+            return self::$_locale = self::DEFAULT_LOCALE;
         }
 
         $localesPath = self::_getPath();
@@ -195,7 +207,7 @@ class Locale
         foreach ($locales as $locale) {
             if ($locale === self::DEFAULT_LOCALE) {
                 self::_logNotice("Default locale => nothing to apply '$locale'");
-                return $locale;
+                return self::$_locale = $locale;
             }
 
             $locale = self::_getSanitized($locale);
@@ -222,12 +234,12 @@ class Locale
                 self::_logError("Original English was returned. Something wrong");
             } else {
                 self::_logNotice("Translated content was returned. ALL GOOD with $locale");
-                return $locale;
+                return self::$_locale = $locale;
             }
         }
 
         self::_logError("Could't find a match... back to the default: " . self::DEFAULT_LOCALE);
-        return self::DEFAULT_LOCALE;
+        return self::$_locale = self::DEFAULT_LOCALE;
     }
 
     /**
