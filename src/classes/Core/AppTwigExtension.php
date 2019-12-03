@@ -48,6 +48,7 @@ class AppTwigExtension extends AbstractExtension
             new TwigFunction('adminName',         [$this, 'adminName']),
             new TwigFunction('adminEmail',        [$this, 'adminEmail']),
             new TwigFunction('adminEmailSubject', [$this, 'adminEmailSubject']),
+            new TwigFunction('currentLocale',     [$this, 'currentLocale']),
         ];
     }
 
@@ -99,6 +100,16 @@ class AppTwigExtension extends AbstractExtension
     public function adminEmailSubject(): string
     {
         return Env::getAdminEmailSubject();
+    }
+
+    /**
+     * Return the current locale
+     *
+     * @return string
+     */
+    public function currentLocale(): string
+    {
+        return Locale::getLocale();
     }
 
 }
