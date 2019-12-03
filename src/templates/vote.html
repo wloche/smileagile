@@ -24,22 +24,22 @@
 {% endblock %}
 
 {% block content %}
-<div id="already-voted" class="notification is-danger">
+<div id="already-voted" class="notification is-danger is-hidden">
     {% trans "You already voted for this survey, thanks again!" %}
 </div>
 
-<div id="voting-error" class="notification is-danger">
+<div id="voting-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
 </div>
 
-<div id="voting-complete" class="notification is-success">
+<div id="voting-complete" class="notification is-success is-hidden">
     {% trans "Thank you for voting!" %}
 </div>
 
 <form name="vote">
     <h2 class="subtitle">{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}</h2>
 
-    <div id="missing-happiness" class="notification is-warning">
+    <div id="missing-happiness" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
         {% trans "Your happiness level is required :)." %}
     </div>
