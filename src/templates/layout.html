@@ -6,6 +6,8 @@
     <title>{{ page_title | escape }}</title>
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@beta/dist/js.cookie.min.js"></script>
+    <script src="/js/main.js"></script>
     {% block javascript %}
     {% endblock %}
     <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css"/>
@@ -16,12 +18,17 @@
 <body>
 
 <section class="section">
+    <h1 class="title has-logout">{{ page_title | escape }}</h1>
+    <button class="button is-danger is-small is-hidden" id="logout">
+            <span class="icon is-small">
+                <i class="fas fa-sign-out-alt"></i>
+            </span>
+    </button>
+</section>
 
-    <h1 class="title">{{ page_title | escape }}</h1>
-
-    {% block content %}
-    {% endblock %}
-
+<section class="section">
+{% block content %}
+{% endblock %}
 </section>
 
 <footer class="footer">
@@ -50,8 +57,9 @@
                 </span>
             </span>
 
-        </p>
 
+
+        </p>
     </div>
 
 </footer>
