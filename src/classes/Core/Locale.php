@@ -32,11 +32,21 @@ class Locale
     /**
      * Get the current locale
      *
-     * @return string
+     * @return string f.e. fr_FR.utf8
      */
     public static function getLocale(): string
     {
         return self::$_locale;
+    }
+
+    /**
+     * Get the current locale
+     *
+     * @return string f.e. fr-FR
+     */
+    public static function getHtmlLocale(): string
+    {
+        return str_replace('_', '-', explode('.', self::$_locale)[0]);
     }
 
     /**

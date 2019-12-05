@@ -109,7 +109,7 @@ class AppTwigExtension extends AbstractExtension
      */
     public function currentLocale(): string
     {
-        return Locale::getLocale();
+        return Locale::getHtmlLocale();
     }
 
 }
