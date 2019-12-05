@@ -33,6 +33,7 @@
         "test": "./vendor/bin/phpunit",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
-        "swagger": "./scripts/source/swagger.sh"
+        "swagger": "./scripts/source/swagger.sh",
+        "i18n": "./scripts/source/i18n.sh"
     }
 }
