@@ -1,130 +1,181 @@
-#: /tmp/cache/i18n/07/0781fcc40be296cf838f9c406df90318e0d1e6b000ea5a9efc06e0cac0281fcf.php:102
-msgid "by"
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:78
+msgid "You are not allowed to update this survey!"
 msgstr ""
 
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:58
-msgid "Extremely Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:62
-msgid "Very Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:66
-msgid "Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:70
-msgid "Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:74
-msgid "Very Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:78
-msgid "Extremely Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:85
-msgid "Out of boundary vote!"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:103
-msgid "You already voted for this survey, thanks again!"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:110
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:81
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:149
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:64
 msgid ""
-"Sorry, an error occurred. Please, contact Wil for some investigation and... "
-"keep voting!!"
+"Sorry, an error occurred. Please, contact your admin for some investigation "
+"and/or try in a few minutes!"
 msgstr ""
 
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:117
-msgid "Thank you for voting!"
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:87
+msgid ""
+"Sorry, an error occurred when updating this survey. Please, contact your "
+"admin for some investigation and/or try in a few minutes!"
 msgstr ""
 
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:124
-msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:131
-msgid "Your happiness level is required :)."
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:200
-msgid "2. What happened during this sprint that made you feel that way?"
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:208
-msgid "Add a comment..."
-msgstr ""
-
-#: /tmp/cache/i18n/16/169fa9df937bfa9e9a20b84cd043b5739b3a82878eead61bfbc043a50c49016f.php:218
-msgid "Vote"
-msgstr ""
-
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:69
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:95
 #, php-format
 msgid "There is already one opened survey."
 msgid_plural "There are already %count% opened surveys."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:76
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:103
 msgid "Click to see the survey:"
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:106
-msgid ""
-"Sorry, an error occurred. Please, contact your admin for some investigation "
-"and/or try in a few minutes!"
-msgstr ""
-
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:113
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:156
 msgid "This survey already exist. Please, try another name."
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:120
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:163
 msgid "The survey has been created."
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:126
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:169
 msgid "Go to the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:136
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:179
 msgid "Create a survey for this team."
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:144
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:187
 msgid "The survey name is is required."
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:152
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:195
 msgid "Team"
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:171
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:214
 msgid "Survey's name"
 msgstr ""
 
-#: /tmp/cache/i18n/28/281a1db6a3fc3526ff4e73dad81cf40c1132cd1811d61784b1608f02c2b1f197.php:188
+#: /tmp/cache/i18n/b0/b0dfc7f09fe93dc45eacdaa8ec2b04fd3d0964b2261bb9d24d53a59d727dae9c.php:234
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:142
 msgid "Submit"
 msgstr ""
 
-#: /tmp/cache/i18n/96/9626f8c43e30ad4b0694a8e5066f9613de592589d2b84184fdb4da8a75a2b918.php:65
+#: /tmp/cache/i18n/fb/fbd015b64be0a488aed3e6fd91a362b844162f384d72eefe9839471892dee7c7.php:65
 msgid "Happiness is not Found!"
 msgstr ""
 
-#: /tmp/cache/i18n/96/9626f8c43e30ad4b0694a8e5066f9613de592589d2b84184fdb4da8a75a2b918.php:71
+#: /tmp/cache/i18n/fb/fbd015b64be0a488aed3e6fd91a362b844162f384d72eefe9839471892dee7c7.php:71
 msgid "Happiness is conflicted"
 msgstr ""
 
-#: /tmp/cache/i18n/96/9626f8c43e30ad4b0694a8e5066f9613de592589d2b84184fdb4da8a75a2b918.php:77
+#: /tmp/cache/i18n/fb/fbd015b64be0a488aed3e6fd91a362b844162f384d72eefe9839471892dee7c7.php:77
 msgid "Internal Happiness Error"
 msgstr ""
 
-#: /tmp/cache/i18n/96/9626f8c43e30ad4b0694a8e5066f9613de592589d2b84184fdb4da8a75a2b918.php:83
+#: /tmp/cache/i18n/fb/fbd015b64be0a488aed3e6fd91a362b844162f384d72eefe9839471892dee7c7.php:83
 msgid "Happiness error"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:58
+msgid "Extremely Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:62
+msgid "Very Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:66
+msgid "Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:70
+msgid "Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:74
+msgid "Very Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:78
+msgid "Extremely Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:85
+msgid "Out of boundary vote!"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:103
+msgid "You already voted for this survey, thanks again!"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:110
+msgid ""
+"Sorry, an error occurred. Please, contact Wil for some investigation and... "
+"keep voting!!"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:117
+msgid "Thank you for voting!"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:124
+msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:131
+msgid "Your happiness level is required :)."
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:200
+msgid "2. What happened during this sprint that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:207
+msgid "Comment:"
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:211
+msgid "Add a comment..."
+msgstr ""
+
+#: /tmp/cache/i18n/d8/d883eca1c4cc694a0ffca4e984ca4fcf10c98deb8ba956354a60422ab1616d54.php:221
+msgid "Vote"
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:71
+msgid "Your authentication has passed, congrats!"
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:79
+msgid "Authentication."
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:87
+msgid "Your email is required."
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:95
+msgid "Your password is required."
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:103
+msgid "Email"
+msgstr ""
+
+#: /tmp/cache/i18n/6d/6d2a8836e1e6e10f10f04511fc3e7410dc869a370ab2d49e1a00ae77cd9dc03a.php:122
+msgid "Password"
+msgstr ""
+
+#: /tmp/cache/i18n/93/9306595869f3161aefd9f0f3a4861d859ab8d72182f65316df916880fbbf5c16.php:76
+msgid "Logout"
+msgstr ""
+
+#: /tmp/cache/i18n/93/9306595869f3161aefd9f0f3a4861d859ab8d72182f65316df916880fbbf5c16.php:120
+msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/fc/fcf6297cf1affc128fd2960c21a0a2e8b54ddbf642b1ef4cab08fffd250f3409.php:62
+msgid ""
+"Hoping your happiness won't be much affected, it seems you are not "
+"authorized to go this path!"
 msgstr ""
