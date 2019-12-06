@@ -6,15 +6,18 @@
 use Core\AppTwigExtension;
 
 require __DIR__ . '/../../vendor/autoload.php';
+require __DIR__ . '/classes/FilesystemCache.php';
 
 $tplDir = realpath(__DIR__ . '/../../src/templates');
 $tmpDir = '/tmp/cache/i18n/';
+
+$cache = new Scripts\FilesystemCache($tmpDir);
 
 $loader = new \Twig\Loader\FilesystemLoader($tplDir);
 
 // force auto-reload to always have the latest version of the template
 $twig = new \Twig\Environment($loader, array(
-    'cache' => $tmpDir,
+    'cache' => $cache,
     'auto_reload' => true
 ));
 $twig->addExtension(new \Twig\Extensions\I18nExtension());
@@ -27,6 +30,8 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), 
 {
     // force compilation
     if ($file->isFile()) {
-        $twig->loadTemplate(str_replace($tplDir.'/', '', $file));
+        $tplName = str_replace($tplDir.'/', '', $file);
+        echo "> $tplName\n";
+        $twig->loadTemplate($tplName);
     }
 }
