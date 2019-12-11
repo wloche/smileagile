@@ -84,31 +84,37 @@ msgstr ""
 msgid "Survey's name"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:234 /tmp/cache/i18n/users.auth.html.php:142
+#: /tmp/cache/i18n/survey.html.php:234 /tmp/cache/i18n/users.auth.html.php:147
 msgid "Submit"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:71
+#: /tmp/cache/i18n/users.auth.html.php:70
+msgid ""
+"Your credentials have failed: either your email or your password are "
+"incorrect. Please try again."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:76
 msgid "Your authentication has passed, congrats!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:79
+#: /tmp/cache/i18n/users.auth.html.php:84
 msgid "Authentication."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:87
+#: /tmp/cache/i18n/users.auth.html.php:92
 msgid "Your email is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:95
+#: /tmp/cache/i18n/users.auth.html.php:100
 msgid "Your password is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:103
+#: /tmp/cache/i18n/users.auth.html.php:108
 msgid "Email"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:122
+#: /tmp/cache/i18n/users.auth.html.php:127
 msgid "Password"
 msgstr ""
 
