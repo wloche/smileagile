@@ -119,25 +119,45 @@ class Entity extends \Core\DatabaseEntity
     /**
      * Check the password against the hash
      *
+     * @see https://www.php.net/manual/en/function.password-hash.php#124138
+     *
      * @param $password
      *
      * @return bool
+     *
+     * @throws \Core\Exception\Env
+     * @throws \Core\Exception\Runtime
      */
     public function checkPassword($password): bool
     {
-        return password_verify($password, $this->hash);
+        $pepper = \Core\Env::getPwdPepper();
+        $pwdPeppered = hash_hmac('sha256', $password, $pepper);
+        if ($pwdPeppered === false) {
+            throw new \Core\Exception\Runtime('Cannot pepper the password');
+        }
+
+        return password_verify($pwdPeppered, $this->hash);
     }
 
     /**
      * Compute the hash for a given password
      *
+     * @see https://www.php.net/manual/en/function.password-hash.php#124138
+     *
      * @param $password
      *
      * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception\Env
      */
     public function computeHash($password): void
     {
-        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $pepper = \Core\Env::getPwdPepper();
+        $pwdPeppered = hash_hmac('sha256', $password, $pepper);
+        if ($pwdPeppered === false) {
+            throw new \Core\Exception\Runtime('Cannot pepper the password');
+        }
+
+        $hash = password_hash($pwdPeppered, PASSWORD_DEFAULT);
         if ($hash === false) {
             throw new \Core\Exception\Runtime('Cannot compute the hash');
         }
