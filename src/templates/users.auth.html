@@ -12,7 +12,9 @@ Create a survey for a team
 <div id="submitted-error" class="notification is-danger">
     {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
-
+<div id="submitted-error-404" class="notification is-danger">
+    {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
+</div>
 <div id="submitted-complete" class="notification is-success">
     {% trans "Your authentication has passed, congrats!" %}
 </div>

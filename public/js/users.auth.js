@@ -46,8 +46,8 @@ class UsersAuth {
         }).done(function (data, textStatus, jqXHR) {
             new UsersAuth().submitted(jqXHR);
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
-                $("#submitted-conflict").show();
+            if (jqXHR.status == 404) {
+                $("#submitted-error-404").show();
             } else {
                 $("#submitted-error").show();
             }
@@ -116,6 +116,7 @@ class UsersAuth {
         $("#missing-password").hide();
         $("#submitted-complete").hide();
         $("#submitted-error").hide();
+        $("#submitted-error-404").hide();
     }
 
 }
