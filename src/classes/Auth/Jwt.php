@@ -108,8 +108,6 @@ class Jwt
      * @return \Lcobucci\JWT\Token
      *
      * @throws \Core\Exception\Env
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
      */
     public function get(): \Lcobucci\JWT\Token
     {
@@ -118,11 +116,6 @@ class Jwt
         $signer = new Sha256();
         $secret = Env::getJwtSecret();
 
-
-        $roleClaim = self::ROLES_CLAIM_SEPARATOR
-            . implode(self::ROLES_CLAIM_SEPARATOR, $this->_getRoles())
-            . self::ROLES_CLAIM_SEPARATOR;
-
         $token = (new Builder())
             ->issuedBy($host)
             ->permittedFor($host)
@@ -130,16 +123,9 @@ class Jwt
             ->issuedAt($time)
             ->expiresAt($time + Settings::getInstance()->jwt->expiration)
             ->withClaim('user-id', $this->_user->getUserId())
-            ->withClaim('roles', $roleClaim)
             ->getToken($signer, new Key($secret));
 
         return $token;
-    }
-
-    public static function claimToArray($claim): array
-    {
-        $claim = trim($claim, self::ROLES_CLAIM_SEPARATOR);
-        return explode(self::ROLES_CLAIM_SEPARATOR, $claim);
     }
 
     /**
