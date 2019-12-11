@@ -9,16 +9,11 @@ namespace Auth;
 
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
-//use Auth\Acl;
 use Core\Exception\Forbidden;
-//use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-//use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-//use Slim\Psr7\Response;
 use Slim\Routing\Route;
-//use Tuupola\Http\Factory\ResponseFactory;
 use Slim\Routing\RouteContext;
 use Zend\Permissions\Acl\Resource\ResourceInterface;
 use Zend\Permissions\Acl\Role\RoleInterface;
@@ -51,8 +46,6 @@ class AclMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $token = $request->getAttribute('token');
-
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
@@ -61,7 +54,10 @@ class AclMiddleware implements MiddlewareInterface
 
         $resource = $request->getAttribute('resource');
         if ($resource !== null && $permission !== Acl::PRIVILEGE_NONE) {
-            //$roles = \Auth\Jwt::claimToArray($token['roles']);
+            $token = $request->getAttribute('token');
+            if (!is_array($token) || !array_key_exists('user-id', $token)) {
+                throw new Forbidden('Invalid token');
+            }
 
             $mapper = new \Roles\Mapper($this->_container->get('db'));
             $roles = $mapper->getByUserId($token['user-id']);
