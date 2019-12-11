@@ -33,7 +33,6 @@ use Core\Exception\NotFound;
 class ApiController extends \Core\Controller\Api
 {
 
-
     /**
      * Authenticate a user
      *
@@ -45,6 +44,8 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws NotFound
      * @throws \Core\Exception\BadRequest
+     * @throws \Core\Exception\Env
+     * @throws \Core\Exception\Runtime
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -74,6 +75,32 @@ class ApiController extends \Core\Controller\Api
             ->withHeader('Content-Type', 'application/json')
             ->withHeader('Authorization', (string) $jwt)
             ->withStatus(201);
+    }
+
+    /**
+     * Generate a password
+     *
+     * !!!WARNING!!! BACKDOOR ONLY. WILL BE REMOVED AS SOON AS A PROPER USER ADMINISTRATION IS DONE!!!
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws \Core\Exception\BadRequest
+     * @throws \Core\Exception\Env
+     * @throws \Core\Exception\Runtime
+     */
+    public function password(Request $request, Response $response, array $args): Response
+    {
+        //---- Check the user credentials
+        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
+        $parsedBody = \Core\Request::getParsedBody($request);
+        (new Entity(['email' => 'will@loche.info', 'hash' => '***']))->computeHash($parsedBody['password']);
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(200);
     }
 
 }

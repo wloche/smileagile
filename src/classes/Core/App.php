@@ -8,6 +8,7 @@
 
 namespace Core;
 
+use Auth\Acl;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
@@ -253,6 +254,10 @@ class App
             $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
                 ->setArgument('permission', 'teams.canDeleteOwn');
         });
+
+        //*** Backdoor ***//
+        $app->post('/backdoor/password', Users\ApiController::class . ':password')
+            ->setArgument('permission', Acl::PRIVILEGE_NONE);
 
     }
 
