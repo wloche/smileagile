@@ -2,16 +2,31 @@
 cd "$(dirname "$0")"
 
 TMP_FOLDER=/tmp/happy
+ZIP_FOLDER=~/happy_zips
 
 # Cloning from Git
-rm -rf $TMP_FOLDER; mkdir $TMP_FOLDER
-cd $TMP_FOLDER
+rm -rf ${TMP_FOLDER}; mkdir ${TMP_FOLDER}
+cd ${TMP_FOLDER}
 
 git clone https://github.com/wloche/team_happiness_service.git
 
+# Check the Env::isDev() returns false
+
+cd ${TMP_FOLDER}/team_happiness_service
+#mkdir zips
+
+isDev=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isDev();'`
+if [ ! -z "${isDev}" ]
+then
+    echo "ERROR: '\Core\Env::isDev()' must return false"
+    exit -1
+fi
+
 # Zip it
-cd $TMP_FOLDER/team_happiness_service
-mkdir zips
+mkdir -p ${ZIP_FOLDER}
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
-zip -r zips/team_happiness-${version}.zip .ebextensions/ public/ scripts/ src/ tests/ composer.json
+zip -r ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/ src/ tests/ composer.json
+
+# Clean-up
+rm -rf ${TMP_FOLDER}
