@@ -23,7 +23,7 @@ class Env
     /** Minor version */
     private const VERSION_MINOR = 11;
     /** Patch version */
-    private const VERSION_PATCH = 1;
+    private const VERSION_PATCH = 2;
 
     /** @var string Admin's email */
     private const ADMIN_EMAIL = 'admin@happiness.loche.info';
@@ -40,7 +40,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -87,6 +87,21 @@ class Env
             throw new EnvException('JWT_SECRET env variable is not set');
         }
         return getenv('JWT_SECRET') ?: 'JWT_SECRET';
+    }
+
+    /**
+     * Get the Password Pepper
+     *
+     * @return string
+     *
+     * @throws EnvException "PWD_PEPPER env variable is not set"
+     */
+    public static function getPwdPepper(): string
+    {
+        if (!self::isDev() && !getenv('PWD_PEPPER')) {
+            throw new EnvException('PWD_PEPPER env variable is not set');
+        }
+        return getenv('PWD_PEPPER') ?: 'PWD_PEPPER';
     }
 
     /**

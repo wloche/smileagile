@@ -3,3 +3,6 @@ RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.gif|robots\.txt|favicon\.i
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]
+
+#SetEnv JWT_SECRET superSecretKey
+#SetEnv PWD_PEPPER superSecretPepper
