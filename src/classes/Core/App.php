@@ -79,9 +79,17 @@ class App
 //            return new MyController($c->get(‘db’));
 //        };
 
-        // Add Twig-View Middleware
+        //--- Setup the routes cache
+        $routesFile = __DIR__ . '/../../../cache/routes.php';
+        @chmod($routesFile, 0666);
+
         $basePath = '/';
-        $routeParser = $app->getRouteCollector()->getRouteParser();
+        $routeParser = $app
+            ->getRouteCollector()
+            ->setCacheFile($routesFile)
+            ->getRouteParser();
+
+        //--- Add Twig-View Middleware
         $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
