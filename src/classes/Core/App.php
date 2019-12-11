@@ -121,6 +121,7 @@ class App
         $logger->pushHandler($rotating);
 
         $app->add(new JwtAuthentication([
+            'secure' => false, // Waiting for HTTPS to be done
             'secret' => Env::getJwtSecret(),
             'path' => ['/api', '/views', '/teams'],
             'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
