@@ -79,6 +79,11 @@ final class Settings implements \ArrayAccess
         ],
         'jwt' => [
             'expiration' => 6000 // seconds before the token expires
+        ],
+        'host' => [
+            'https_redirect'  => true,
+            'domain_redirect' => true,
+            'domain_name'     => 'www.smileagile.io'
         ]
     ];
 

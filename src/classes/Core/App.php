@@ -90,6 +90,7 @@ class App
         $twig->addExtension(new AppTwigExtension());
         $container->set('view', $twig);
 
+        $app->add(new \Core\Middleware\Redirect($container));
         $app->add(new \Auth\AclMiddleware($container));
         $app->add(new \Core\ResourcesMiddleware($container));
 

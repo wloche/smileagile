@@ -1,0 +1,87 @@
+<?php
+/**
+ * Class Redirect
+ *
+ * @package Core\Middleware
+ */
+
+declare(strict_types=1);
+
+namespace Core\Middleware;
+
+use Core\Settings;
+use Core\Env;
+use Psr\Http\Server\MiddlewareInterface;
+use DI\Container;
+use Slim\Psr7\Factory\ResponseFactory as SlimPsr7ResponseFactory;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+use Fig\Http\Message\StatusCodeInterface;
+
+/**
+ * Class Redirect
+ *
+ * @package Core\Middleware
+ */
+class Redirect implements MiddlewareInterface
+{
+
+    /** @var Container */
+    private $_container;
+
+    /**
+     * ResourcesMiddleware constructor
+     *
+     * @param Container $container
+     */
+    public function __construct(Container $container)
+    {
+        $this->_container = $container;
+    }
+
+    /**
+     * Based on the scheme and domain name + settings, might redirect to the expected host
+     *
+     * @inheritDoc
+     */
+    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    {
+        if (Env::isDev()) {
+            //--- DEV => proceed
+            return $handler->handle($request);
+        }
+
+        $redirect = false;
+        $uri = $request->getUri();
+
+        if (
+            Settings::getInstance()->host->https_redirect
+            && $request->getUri()->getScheme() !== 'https'
+        ) {
+            $this->_container->get('logger')->warning('http => https');
+            $uri = $uri->withScheme('https')->withPort(443);
+            $redirect = true;
+        }
+
+        if (
+            Settings::getInstance()->host->domain_redirect
+            && $request->getUri()->getHost() !== Settings::getInstance()->host->domain_name
+        ) {
+            $host = Settings::getInstance()->host->domain_name;
+            $this->_container->get('logger')->warning($request->getUri()->getHost() . ' => ' . $host);
+            $uri = $uri->withHost($host);
+            $redirect = true;
+        }
+
+        if ($redirect) {
+            $response = (new SlimPsr7ResponseFactory)->createResponse(StatusCodeInterface::STATUS_MOVED_PERMANENTLY);
+            $this->_container->get('logger')->warning( "Redirect to '$uri'");
+            return $response->withHeader('Location', (string) $uri);
+        }
+
+        //--- URI as expected => proceed
+        return $handler->handle($request);
+    }
+
+}
