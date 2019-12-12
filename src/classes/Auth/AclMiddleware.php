@@ -87,7 +87,7 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return bool
      */
-    private function _check($roles, $resource, $privilege)
+    private function _check($roles, $resource, $privilege): bool
     {
         $acl = new \Auth\Acl();
 
