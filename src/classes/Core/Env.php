@@ -18,9 +18,9 @@ class Env
     /** Major version */
     private const VERSION_MAJOR = 0;
     /** Minor version */
-    private const VERSION_MINOR = 7;
+    private const VERSION_MINOR = 12;
     /** Patch version */
-    private const VERSION_PATCH = 2;
+    private const VERSION_PATCH = 0;
 
     /**
      * Is-it a dev instance?
@@ -30,7 +30,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return false;
+        return true;
     }
 
     /**
