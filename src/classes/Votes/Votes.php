@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace Votes;
 
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
 use \Core\Stats;
+use Psr\Http\Message\ServerRequestInterface as Request;
 
 /**
  * Class Votes
@@ -22,6 +25,9 @@ class Votes
 {
     /** @var array Votes */
     private $_votes;
+
+    /** @var int Max vote */
+    private const VOTE_MAX = 5;
 
     /**
      * Votes constructor
@@ -165,6 +171,66 @@ class Votes
     public function __toString(): string
     {
         return json_encode($this->_votes);
+    }
+
+    /**
+     * Get the MAX Vote
+     *
+     * @return int
+     */
+    public static function getMaxVote(): int
+    {
+        return self::VOTE_MAX;
+    }
+
+    /**
+     * Get the range of "Happy" Votes
+     *
+     * @return array
+     */
+    public static function getHappyVotes(): array
+    {
+        return range(self::VOTE_MAX, (int) ceil(self::VOTE_MAX/2), -1);
+    }
+
+    /**
+     * Get the range of "Unhappy" Votes
+     *
+     * @return array
+     */
+    public static function getUnhappyVotes(): array
+    {
+        return range((int) floor(self::VOTE_MAX/2), 0, -1);
+    }
+
+    /**
+     * Get a Survey given its UUID
+     *
+     * @param \Core\Controller $controller
+     * @param array            $args
+     *
+     * @return \Surveys\Entity
+     *
+     * @throws Runtime
+     * @throws NotFound
+     */
+    public static function getSurveyByUuid(\Core\Controller $controller, $args): \Surveys\Entity
+    {
+        if (!array_key_exists(  'survey_uuid', $args)) {
+            throw new Runtime('Missing survey_uuid in path');
+        }
+
+        $survey_uuid = $args['survey_uuid'];
+
+        try {
+            $mapper = new \Surveys\Mapper($controller->getModule('db'));
+            $survey = $mapper->getByUuid($survey_uuid);
+        } catch (NotFound $e) {
+            $controller->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
+            throw new NotFound('Survey does not exist');
+        }
+
+        return $survey;
     }
 
 }

@@ -7,6 +7,9 @@
 
 namespace Core;
 
+use Core\Exception\Env as EnvException;
+use PDO;
+
 /**
  * Class Env
  *
@@ -21,6 +24,13 @@ class Env
     private const VERSION_MINOR = 12;
     /** Patch version */
     private const VERSION_PATCH = 0;
+
+    /** @var string Admin's email */
+    private const ADMIN_EMAIL = 'admin@happiness.loche.info';
+    /** @var string Admin's name */
+    private const ADMIN_NAME = 'Admin';
+    /** @var string Subject used on the contact email */
+    private const ADMIN_EMAIL_SUBJECT = 'Team Happiness';
 
     /**
      * Is-it a dev instance?
@@ -42,6 +52,7 @@ class Env
     {
         return 'Team happiness is happening';
     }
+
     /**
      * Get the current version
      *
@@ -61,6 +72,96 @@ class Env
     public static function getApiKey(): string
     {
         return '';
+    }
+
+    /**
+     * Get the JWT secret
+     *
+     * @return string
+     *
+     * @throws EnvException "JWT_SECRET env variable is not set"
+     */
+    public static function getJwtSecret(): string
+    {
+        if (!self::isDev() && !getenv('JWT_SECRET')) {
+            throw new EnvException('JWT_SECRET env variable is not set');
+        }
+        return getenv('JWT_SECRET') ?: 'JWT_SECRET';
+    }
+
+    /**
+     * Get the Password Pepper
+     *
+     * @return string
+     *
+     * @throws EnvException "PWD_PEPPER env variable is not set"
+     */
+    public static function getPwdPepper(): string
+    {
+        if (!self::isDev() && !getenv('PWD_PEPPER')) {
+            throw new EnvException('PWD_PEPPER env variable is not set');
+        }
+        return getenv('PWD_PEPPER') ?: 'PWD_PEPPER';
+    }
+
+    /**
+     * Get the admin's email
+     *
+     * @return string
+     */
+    public static function getAdminEmail(): string
+    {
+        return self::ADMIN_EMAIL;
+    }
+
+    /**
+     * Get the admin's name
+     *
+     * @return string
+     */
+    public static function getAdminName(): string
+    {
+        return self::ADMIN_NAME;
+    }
+
+    /**
+     * Get the subject for the admin's email
+     *
+     * @return string
+     */
+    public static function getAdminEmailSubject(): string
+    {
+        return self::ADMIN_EMAIL_SUBJECT;
+    }
+
+    /**
+     * Get the database instance
+     *
+     * @return PDO
+     */
+    public static function getDb(): PDO
+    {
+        $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
+            ? $_SERVER['RDS_HOSTNAME']
+            : '127.0.0.1';
+        $db['port'] = array_key_exists('RDS_PORT', $_SERVER)
+            ? (int) $_SERVER['RDS_PORT']
+            : 3306;
+
+        $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
+            ? $_SERVER['RDS_USERNAME']
+            : 'th_user';
+        $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
+            ? $_SERVER['RDS_PASSWORD']
+            : 'MySDB4TH';
+        $db['dbname'] = 'team_happiness';
+
+        $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
+            $db['user'], $db['pass']);
+
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        return $pdo;
     }
 
 }

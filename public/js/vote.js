@@ -33,6 +33,7 @@ function votes_submit() {
     $("#button-vote").prop('disabled', true);
 
     let jqxhr = $.ajax({
+        url: "/surveys/" + get_survey_uuid() + "/votes",
         type: "POST",
         data: JSON.stringify({ happiness: happiness, comment: comment }),
         contentType: "application/json; charset=utf-8"
@@ -50,14 +51,14 @@ function get_survey_uuid() {
     const pathname = window.location.pathname;
 
     const path = pathname.split("/");
-    if (path[1] !== "surveys") {
+    if (path[2] !== "surveys") {
         return null;
     }
-    if (path[3] !== "votes") {
+    if (path[4] !== "votes") {
         return null;
     }
 
-    return path[2];
+    return path[3];
 }
 
 function voted() {
@@ -77,16 +78,25 @@ function init() {
         });
     });
 
+    $(".votes input[name='happiness']").each(function() {
+        let v = $(this).val();
+        $(this).next().text(new Votes().getLabel(v));
+    });
+
+    $(".votes input[name='happiness']").change(function() {
+        check_happiness();
+    });
+
     $( "#button-vote" ).click(
         function () {
             votes_submit();
         }
     );
 
-    $( "#already-voted" ).hide();
-    $( "#voting-error" ).hide();
-    $( "#missing-happiness" ).hide();
-    $( "#voting-complete" ).hide();
+    $( "#already-voted" ).hide().removeClass("is-hidden");
+    $( "#voting-error" ).hide().removeClass("is-hidden");
+    $( "#missing-happiness" ).hide().removeClass("is-hidden");
+    $( "#voting-complete" ).hide().removeClass("is-hidden");
 
     if (has_voted()) {
         $( "#already-voted" ).show();

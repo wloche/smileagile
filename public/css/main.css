@@ -1,3 +1,45 @@
 .footer {
     padding: 1rem;
 }
+
+/* Surveys */
+.is-warning .list-item:hover {
+    background-color: #ffdd57;
+    color: black;
+}
+li.list-item {
+    background-color: whitesmoke;
+    cursor: pointer;
+}
+
+li.list-item.is-warning {
+    background-color: #ff3860;
+    color: #fff;
+}
+
+.survey-info, .survey-close {
+    height: 1.5rem !important;
+    z-index: 10 !important;
+}
+.survey-close {
+    cursor: alias !important;
+}
+.survey-info {
+    cursor: help !important;
+}
+
+.icon.is-action {
+    cursor: pointer;
+    pointer-events: initial !important;
+}
+
+h1.has-logout {
+    float: left;
+}
+
+#logout {
+    float: right;
+    position: relative;
+    top: 10px;
+    right: 10px;
+}

@@ -1,0 +1,179 @@
+<?php
+/**
+ * Class CleanupTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use GuzzleHttp\Exception\ClientException;
+use Tests\Core\IntegrationTest;
+use \Core\Env;
+
+/**
+ * Class CleanupTest
+ *
+ * @package Tests\IntegrationTests
+ */
+class CleanupTest extends IntegrationTest
+{
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /**
+     * Get the UnitTest Team
+     *
+     * @test
+     *
+     * @return \Teams\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getTeam(): \Teams\Entity
+    {
+        if (!Env::isDev()) {
+            $this->markTestSkipped('Cannot run the tests when the environment is not DEV');
+        }
+
+        try {
+            $response = $this->getHttp()->get('/api/teams',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                ]
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot get the teams: ' . $e->getMessage());
+        }
+
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            echo $response->getBody();
+            $this->fail('Expected a valid JSON');
+        }
+
+        foreach ($json as $jsonTeam) {
+            $team = new \Teams\Entity($jsonTeam);
+            if ($team->getName() === TeamTest::getTeamName()) {
+                $this->assertIsInt($team->getId(), 'Team ID should be an INT');
+                return $team;
+            }
+        }
+
+        $this->markTestSkipped("The Test team '" . TeamTest::getTeamName() . "' has already been deleted");
+    }
+
+    /**
+     * Get the UnitTest Survey
+     *
+     * @test
+     * @depends getTeam
+     *
+     * @param \Teams\Entity $team
+     *
+     * @return \Surveys\Entities
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getSurveys(\Teams\Entity $team): \Surveys\Entities
+    {
+        try {
+            $response = $this->getHttp()->get('/api/teams/' . $team->getId() . '/surveys',
+                [
+                    'headers' => ['Content-Type' => 'application/json']
+                ]
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot get the surveys: ' . $e->getMessage());
+        }
+
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $surveys = new \Surveys\Entities();
+        $surveys->setEntities($json);
+
+        return $surveys;
+    }
+
+    /**
+     * Delete Votes
+     *
+     * @test
+     * @depends getSurveys
+     *
+     * @param \Surveys\Entities $surveys
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function deleteVotes(\Surveys\Entities $surveys): void
+    {
+        if (count($surveys) === 0) {
+            $this->markTestSkipped('There was no test surveys');
+            return;
+        }
+
+        foreach ($surveys as $survey) {
+            $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
+            $this->assertEquals(204, $response->getStatusCode());
+        }
+    }
+
+    /**
+     * Delete Votes
+     *
+     * @test
+     * @depends getTeam
+     * @depends getSurveys
+     *
+     * @param \Teams\Entity $team
+     * @param \Surveys\Entities $surveys
+     */
+    public function deleteSurveys(\Teams\Entity $team, \Surveys\Entities $surveys): void
+    {
+        if (count($surveys) === 0) {
+            $this->markTestSkipped('There was no test surveys');
+            return;
+        }
+
+        foreach ($surveys as $survey) {
+            $teamTest = new SurveyTest();
+            $teamTest->setUp();
+            $teamTest->deleteSurvey($survey, $team);
+            $teamTest->tearDown();
+        }
+    }
+
+    /**
+     * Deleting the test team
+     *
+     * @test
+     *
+     * @depends getTeam
+     *
+     * @param \Teams\Entity $team
+     */
+    public function deleteTeam(\Teams\Entity $team): void
+    {
+        $teamTest = new TeamTest();
+        $teamTest->setUp();
+        $teamTest->deleteTeam($team);
+        $teamTest->tearDown();
+    }
+
+}

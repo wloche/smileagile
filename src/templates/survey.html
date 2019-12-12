@@ -1,0 +1,117 @@
+{#
+Create a survey for a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/survey.js"></script>
+{% endblock %}
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-badge.min.css" rel="stylesheet"/>
+{% endblock %}
+{% block content %}
+
+{% if surveys|length %}
+<div id="survey-update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this survey!" %}
+    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+<div id="survey-update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this survey. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<article class="message is-warning">
+    <div class="message-header">
+        {% trans %}
+        There is already one opened survey.
+        {% plural surveys|length %}
+        There are already {{ count }} opened surveys.
+        {% endtrans %}
+    </div>
+
+    <div class="message-body">
+        <p>{% trans "Click to see the survey:" %}</p>
+        <ul class="list">
+            {% for survey in surveys %}
+            <li class="survey list-item" id="uuid-{{ survey.uuid }}">
+                <p class="control has-icons-right icon-stack">
+                    <span class="has-badge-rounded has-badge-success" data-badge="?" id="badge-{{ survey.uuid }}">
+                        {{ survey.name }}
+                    </span>
+                    <span class="icon has-text-info is-right survey-info is-action">
+                        <i class="fas fa-info-circle"></i>
+                    </span>
+                    <span class="icon has-text-danger is-right survey-close is-action is-hidden">
+                        <i class="fas fa-times-circle"></i>
+                    </span>
+                </p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</article>
+{% endif %}
+
+<div id="submitted-error" class="notification is-danger">
+    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<div id="submitted-conflict" class="notification is-danger">
+    {% trans "This survey already exist. Please, try another name." %}
+</div>
+
+<div id="submitted-complete" class="notification is-success">
+    {% trans "The survey has been created." %}
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button name="survey-link" id="survey-link" class="button is-primary is-inverted">{% trans "Go to the survey" %}</button>
+        </div>
+    </div>
+</div>
+
+<form name="survey">
+    <div id="page-information" class="notification is-information">
+        {% trans "Create a survey for this team." %}
+    </div>
+
+    <div id="missing-name" class="notification is-warning">
+        <button class="delete" type="button"></button>
+        {% trans "The survey name is is required." %}
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Team" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-static" type="text" value="{{ team.name }}" readonly>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Survey's name" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-primary" type="text" name="name" id="name" value="{{ survey_name }}">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans "Submit" %}
+            </button>
+        </div>
+    </div>
+
+</form>
+{% endblock %}

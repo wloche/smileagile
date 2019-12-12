@@ -2,7 +2,7 @@
 /**
  * Class HealthTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 
 namespace Tests\IntegrationTests;
@@ -13,7 +13,7 @@ use Tests\Core\IntegrationTest;
 /**
  * Class HealthTest
  *
- * @package IntegrationTests
+ * @package Tests\IntegrationTests
  */
 class HealthTest extends IntegrationTest
 {
@@ -77,6 +77,7 @@ class HealthTest extends IntegrationTest
         //--- environment
         $this->assertObjectHasAttribute('environment', $body, 'The attribute "environment" is expected');
         $this->assertObjectHasAttribute('is_dev', $body->environment, 'The attribute "environment.is_dev" is expected');
+        $this->assertObjectHasAttribute('up_time', $body->environment, 'The attribute "environment.up_time" is expected');
     }
 
 }

@@ -25,10 +25,11 @@ class Controller extends \Core\Controller
     /**
      * Create a Vote on a given survey_uuid
      *
+     * @uses Votes::getSurveyByUuid()
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
-     *
      *
      * @return Response
      *
@@ -39,7 +40,7 @@ class Controller extends \Core\Controller
      */
     public function post(Request $request, Response $response, array $args): Response
     {
-        $survey = $this->_getSurveyByUuid($request, $args);
+        $survey = Votes::getSurveyByUuid($this, $args);
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
@@ -68,52 +69,9 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * Show the webview to Vote on a given survey_uuid
-     *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
-     *
-     * @return Response
-     *
-     * @throws Conflict Survey is closed
-     * @throws NotFound Survey does not exist
-     * @throws Runtime  Missing {survey_id} in the path
-     *
-     * @todo Put votes_happy and votes_unhappy as constants
-     */
-    public function form(Request $request, Response $response, array $args): Response
-    {
-        $survey = $this->_getSurveyByUuid($request, $args);
-        if ($survey->getIsClosed()) {
-            // @todo valid_from / valid_to not taken yet
-            // 405 Method Not Allowed
-            $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
-            throw new Conflict('Survey is closed');
-        }
-
-        $this->getModule('view')->render($response, 'vote.html', [
-            'votes_happy' => new \ArrayObject([
-                ['value' => 5, 'label' => 'Extremely Happy'],
-                ['value' => 4, 'label' => 'Very Happy'],
-                ['value' => 3, 'label' => 'Happy'],
-            ]),
-            'votes_unhappy' => new \ArrayObject([
-                ['value' => 2, 'label' => 'Unhappy'],
-                ['value' => 1, 'label' => 'Very Unhappy'],
-                ['value' => 0, 'label' => 'Extremely Unhappy'],
-            ]),
-            'page_title' => $survey->getName(),
-            'survey' => $survey,
-            'service_name' => \Core\Env::getName(),
-            'service_version' => \Core\Env::getVersion()
-        ]);
-
-        return $response;
-    }
-
-    /**
      * Count on Vote for a given survey_uuid
+     *
+     * @uses Votes::getSurveyByUuid()
      *
      * @param Request $request
      * @param Response $response
@@ -126,7 +84,7 @@ class Controller extends \Core\Controller
      */
     public function count(Request $request, Response $response, array $args)
     {
-        $survey = $this->_getSurveyByUuid($request, $args);
+        $survey = Votes::getSurveyByUuid($this, $args);
         $this->getModule('logger')->addInfo("COUNT votes #{$args['survey_uuid']}");
 
         $mapper = new Mapper($this->getModule('db'));
@@ -140,6 +98,8 @@ class Controller extends \Core\Controller
     /**
      * Delete any votes on an open survey
      *
+     * @uses Votes::getSurveyByUuid()
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -152,43 +112,13 @@ class Controller extends \Core\Controller
      */
     public function deleteAll(Request $request, Response $response, array $args): Response
     {
-        $survey = $this->_getSurveyByUuid($request, $args);
+        $survey = Votes::getSurveyByUuid($this, $args);
         $this->getModule('logger')->addInfo("DELETE votes #{$args['survey_uuid']}");
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteBySurveyId($survey);
 
         return $response->withStatus(204);
-    }
-
-    /**
-     * Get a Survey given its UUID
-     *
-     * @param Request $request
-     * @param array   $args
-     *
-     * @return \Surveys\Entity
-     *
-     * @throws Runtime
-     * @throws NotFound
-     */
-    private function _getSurveyByUuid(Request $request, $args): \Surveys\Entity
-    {
-        if (!array_key_exists('survey_uuid', $args)) {
-            throw new Runtime('Missing survey_uuid in path');
-        }
-
-        $survey_uuid = $args['survey_uuid'];
-
-        try {
-            $mapper = new \Surveys\Mapper($this->getModule('db'));
-            $survey = $mapper->getByUuid($survey_uuid);
-        } catch (NotFound $e) {
-            $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
-            throw new NotFound('Survey does not exist');
-        }
-
-        return $survey;
     }
 
 }

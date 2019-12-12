@@ -1,0 +1,189 @@
+#: /tmp/cache/i18n/error.html.php:65
+msgid "Happiness is not Found!"
+msgstr ""
+
+#: /tmp/cache/i18n/error.html.php:71
+msgid "Happiness is conflicted"
+msgstr ""
+
+#: /tmp/cache/i18n/error.html.php:77
+msgid "Internal Happiness Error"
+msgstr ""
+
+#: /tmp/cache/i18n/error.html.php:83
+msgid "Happiness error"
+msgstr ""
+
+#: /tmp/cache/i18n/errors.401.html.php:62
+msgid ""
+"Hoping your happiness won't be much affected, it seems you are not "
+"authorized to go this path!"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:76
+msgid "Logout"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:120
+msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:78
+msgid "You are not allowed to update this survey!"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:81 /tmp/cache/i18n/survey.html.php:149
+#: /tmp/cache/i18n/users.auth.html.php:64
+msgid ""
+"Sorry, an error occurred. Please, contact your admin for some investigation "
+"and/or try in a few minutes!"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:87
+msgid ""
+"Sorry, an error occurred when updating this survey. Please, contact your "
+"admin for some investigation and/or try in a few minutes!"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:95
+#, php-format
+msgid "There is already one opened survey."
+msgid_plural "There are already %count% opened surveys."
+msgstr[0] ""
+msgstr[1] ""
+
+#: /tmp/cache/i18n/survey.html.php:103
+msgid "Click to see the survey:"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:156
+msgid "This survey already exist. Please, try another name."
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:163
+msgid "The survey has been created."
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:169
+msgid "Go to the survey"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:179
+msgid "Create a survey for this team."
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:187
+msgid "The survey name is is required."
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:195
+msgid "Team"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:214
+msgid "Survey's name"
+msgstr ""
+
+#: /tmp/cache/i18n/survey.html.php:234 /tmp/cache/i18n/users.auth.html.php:147
+msgid "Submit"
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:70
+msgid ""
+"Your credentials have failed: either your email or your password are "
+"incorrect. Please try again."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:76
+msgid "Your authentication has passed, congrats!"
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:84
+msgid "Authentication."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:92
+msgid "Your email is required."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:100
+msgid "Your password is required."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:108
+msgid "Email"
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:127
+msgid "Password"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:58
+msgid "Extremely Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:62
+msgid "Very Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:66
+msgid "Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:70
+msgid "Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:74
+msgid "Very Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:78
+msgid "Extremely Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:85
+msgid "Out of boundary vote!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:103
+msgid "You already voted for this survey, thanks again!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:110
+msgid ""
+"Sorry, an error occurred. Please, contact Wil for some investigation and... "
+"keep voting!!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:117
+msgid "Thank you for voting!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:124
+msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:131
+msgid "Your happiness level is required :)."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:200
+msgid "2. What happened during this sprint that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:207
+msgid "Comment:"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:211
+msgid "Add a comment..."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:221
+msgid "Vote"
+msgstr ""
+
+#: src/classes/Users/ViewsController.php:41
+msgid "Authentication"
+msgstr ""

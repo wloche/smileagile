@@ -1,4 +1,34 @@
-# team_happiness_service
+# Purpose of Smile Agile
+
+## Some background
+As a Scrum Master, I'm very aware of the teams' satisfaction. A team that is unhappy directly impact its velocity but more 
+importantly the team members are more likely to quit.
+
+I identified this trend, I alerted my management. I received an escape question in return:
+> Do you have any data to confirm your gut feelings?
+
+Well... I showed my Excel charts and I had a victory feeling :).
+
+## Examples
+Being French, my scale starts at 0. For 2 reasons:
+* 1 star at the Michelin Guide is already something!!
+* Starting at 0, my team mates have to choose between 2 which is bellow the average and 3, above it.
+
+### The Happy team
+![alt test](docs/examples/happiness_happy.png)
+This team is around 4 which is fantastic!
+The had an extra developer at the sprint 16 which caused some flux on the previous sprint but then kept the mood high!
+
+### The Grumpy team
+![alt test](docs/examples/happiness_grumpy.png)
+Because not all the teams are happy, it's important to measure the emerging trends.
+The next step is to identify the causes: is it a shared feeling or coming from a few teammates?
+
+### The Undecided team
+![alt test](docs/examples/happiness_undecided.png)
+Finally, especially when starting a team from scratch, the team is not stabilized yet. Everybody is gauging her/his peers and seniors.
+
+# Installation
 `~/team_happiness_service$ composer install
 Loading composer repositories with package information
 Updating dependencies (including require-dev)
