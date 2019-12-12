@@ -16,6 +16,20 @@ use \Core\Settings;
  */
 class Entities extends \Core\Entities
 {
+    /** @var \Teams\Entity Current team */
+    private $_team;
+
+    /**
+     * @param array $entities
+     */
+    public function setEntities(array $entities): void
+    {
+        $e = [];
+        foreach ($entities as $entity) {
+            $e[] = new Entity($entity);
+        }
+        $this->_setEntities($e);
+    }
 
     /**
      * Get the Surveys that belong to a team
@@ -28,6 +42,9 @@ class Entities extends \Core\Entities
      */
     public function getByTeamId($team_id, $is_closed = null, $limit)
     {
+        $team = new \Teams\Mapper($this->_getDatabase());
+        $this->_team = $team->getById($team_id);
+
         $this->setOptions(parent::START_WITH_ONE);
 
         $surveyMapper = new Mapper($this->_getDatabase());
@@ -39,21 +56,23 @@ class Entities extends \Core\Entities
     /**
      * Get the Surveys' names
      *
-     * Apply a RegExp based on the @see Settings
+     * Get rid of the teamname and 'sprint' word
      *
      * @return array
      */
     public function getNames()
     {
+        $teamName = $this->_team->getName();
         $names = [];
         /* @var $survey Entity */
         foreach ($this as $k => $survey) {
-            $names[$k] = preg_replace(
-                Settings::getInstance()->axis->sprints->reg_exp_search,
-                Settings::getInstance()->axis->sprints->reg_exp_replace,
+            $names[$k] = trim(str_ireplace(
+                ['sprint', $teamName],
+                ['', ''],
                 $survey->getName()
-            );
+            ));
         }
+
         return $names;
     }
 

@@ -8,13 +8,15 @@
 namespace Teams;
 
 use \Core\Exception\Range;
+use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Zend\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entity
  *
  * @package Teams
  */
-class Entity extends \Core\DatabaseEntity
+class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
     /** @var int team_id */
     protected $team_id;
@@ -24,6 +26,8 @@ class Entity extends \Core\DatabaseEntity
     protected $uuid;
     /** @var string name */
     protected $name;
+    /** @var string Survey pattern */
+    protected $survey_pattern;
 
     /**
      * Accept an array of data matching properties of this class
@@ -34,8 +38,10 @@ class Entity extends \Core\DatabaseEntity
      * @throws Range
      *
      * @todo Sanity checks
+     * @todo Populate $survey_pattern from the database
      */
-    public function __construct(array $data) {
+    public function __construct(array $data)
+    {
         $this->team_id = $data['team_id'] ?? null;
 
         if (!array_key_exists('user_id', $data)) {
@@ -57,6 +63,8 @@ class Entity extends \Core\DatabaseEntity
             throw new Range('"name" cannot exceed 45 chars');
         }
         $this->name = $data['name'];
+
+        $this->survey_pattern = $data['survey_pattern'] ?? '';
     }
 
     /**
@@ -72,13 +80,13 @@ class Entity extends \Core\DatabaseEntity
      * Set team_id (primary key)
      * @param $team_id
      */
-    public function setTeamId($team_id)
+    public function setTeamId($team_id): void
     {
         $this->team_id = (int) $team_id;
     }
 
     /** @inheritDoc */
-    public function getId()
+    public function getId(): int
     {
         return $this->getTeamId();
     }
@@ -87,7 +95,7 @@ class Entity extends \Core\DatabaseEntity
      * Get team_id (primary key)
      * @return int
      */
-    public function getTeamId()
+    public function getTeamId(): int
     {
         return $this->team_id;
     }
@@ -96,7 +104,7 @@ class Entity extends \Core\DatabaseEntity
      * Get user_id
      * @return int
      */
-    public function getUserId()
+    public function getUserId(): int
     {
         return $this->user_id;
     }
@@ -105,7 +113,8 @@ class Entity extends \Core\DatabaseEntity
      * Get uuid
      * @return string
      */
-    public function getUuid() {
+    public function getUuid(): string
+    {
         return $this->uuid;
     }
 
@@ -113,8 +122,18 @@ class Entity extends \Core\DatabaseEntity
      * Get name
      * @return string
      */
-    public function getName() {
+    public function getName(): string
+    {
         return $this->name;
+    }
+
+    /**
+     * Get survey pattern
+     * @return string
+     */
+    public function getSurveyPattern(): string
+    {
+        return $this->survey_pattern;
     }
 
     /**
@@ -126,11 +145,28 @@ class Entity extends \Core\DatabaseEntity
             array_merge(
                 $includeKey ? ['team_id' => $this->getTeamId()] : [],
                 [
-                    'user_id'   => $this->getUserId(),
-                    'uuid'      => $this->getUuid(),
-                    'name'      => $this->getName()
+                    'user_id'        => $this->getUserId(),
+                    'uuid'           => $this->getUuid(),
+                    'name'           => $this->getName(),
+                    'survey_pattern' => $this->getSurveyPattern()
                 ]
             );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getOwnerId()
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getResourceId()
+    {
+        return 'teams';
     }
 
 }

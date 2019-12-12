@@ -77,6 +77,14 @@ final class Settings implements \ArrayAccess
             'thickness' => 3,
             'pin_thickness' => 5
         ],
+        'jwt' => [
+            'expiration' => 6000 // seconds before the token expires
+        ],
+        'host' => [
+            'https_redirect'  => true,
+            'domain_redirect' => true,
+            'domain_name'     => 'www.smileagile.io'
+        ]
     ];
 
     /** @var array Data */

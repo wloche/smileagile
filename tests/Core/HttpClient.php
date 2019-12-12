@@ -1,0 +1,127 @@
+<?php
+/**
+ * Class HttpClient
+ *
+ * @package Tests\Core
+ */
+
+declare(strict_types=1);
+
+namespace Tests\Core;
+
+use PDO;
+use Auth\Jwt;
+use GuzzleHttp\Cookie\CookieJar;
+use GuzzleHttp\Psr7;
+use \GuzzleHttp\Promise\PromiseInterface;
+use Psr\Http\Message\RequestInterface;
+
+/**
+ * Class HttpClient
+ *
+ * Override {@see \GuzzleHttp\Client} to add the JWT in the cookies
+ *
+ * @package Tests\Core
+ */
+class HttpClient extends \GuzzleHttp\Client
+{
+
+    /** @var \Users\Entity */
+    private $_user;
+    /** @var PDO */
+    private $_db;
+    /** @var string */
+    private $_domainName = 'localhost';
+
+    /**
+     * Override the parent to add the JWT in the cookies
+     *
+     * @param string $method
+     * @param string $uri
+     * @param array $options
+     *
+     * @return PromiseInterface
+     */
+    public function requestAsync($method, $uri = '', array $options = []): PromiseInterface
+    {
+        //+++ Duplicated code from the parent... :(
+        $headers = $options['headers'] ?? [];
+        $body = $options['body'] ?? null;
+        $version = $options['version'] ?? '1.1';
+        $request = new Psr7\Request($method, $uri, $headers, $body, $version);
+        //+++ Just to get the request!
+
+        $options['cookies'] = $this->getJwtCookieJar($request);
+        return parent::requestAsync($method, $uri, $options);
+    }
+
+    /**
+     * Set the current User
+     *
+     * @param \Users\Entity $user
+     *
+     * @return HttpClient
+     */
+    public function withUser(\Users\Entity $user): self
+    {
+        $this->_user = $user;
+        return $this;
+    }
+
+    /**
+     * Set the Database
+     *
+     * @param PDO $db
+     *
+     * @return HttpClient
+     *
+     * @todo Use the DI...
+     */
+    public function withDb(PDO $db): self
+    {
+        $this->_db = $db;
+        return $this;
+    }
+
+    /**
+     * Set the Database
+     *
+     * @param string $domainName
+     *
+     * @return HttpClient
+     *
+     * @todo Use the DI...
+     */
+    public function withDomainName(string $domainName): self
+    {
+        $this->_domainName = parse_url($domainName, PHP_URL_HOST);
+        return $this;
+    }
+
+    /**
+     * Generate and return the cookie containing the JWT
+     *
+     * @use Jwt
+     *
+     * @param $request RequestInterface
+     *
+     * @return CookieJar
+     */
+    final public function getJwtCookieJar(RequestInterface $request): CookieJar
+    {
+        if ($this->_user === null || $this->_db === null) {
+            return CookieJar::fromArray([], $this->_domainName);
+        }
+
+        //--- Generate the JWT
+        $jwt = (new Jwt($request))
+            ->withUser($this->_user)
+            ->withDb($this->_db);
+
+        return CookieJar::fromArray(
+            ['token' => (string) $jwt],
+            $this->_domainName
+        );
+    }
+
+}

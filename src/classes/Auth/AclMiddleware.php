@@ -1,0 +1,103 @@
+<?php
+/**
+ * Class AclMiddleware
+ *
+ * @package Auth
+ */
+
+namespace Auth;
+
+use Psr\Http\Server\MiddlewareInterface;
+use DI\Container;
+use Core\Exception\Forbidden;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+use Slim\Routing\Route;
+use Slim\Routing\RouteContext;
+use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Zend\Permissions\Acl\Role\RoleInterface;
+
+/**
+ * Class AclMiddleware
+ *
+ * @package Auth
+ */
+class AclMiddleware implements MiddlewareInterface
+{
+
+    /** @var Container */
+    private $_container;
+
+    /**
+     * AclMiddleware constructor
+     *
+     * @param Container $container
+     */
+    public function __construct(Container $container)
+    {
+        $this->_container = $container;
+    }
+
+    /**
+     * Process a request in PSR-15 style and return a response
+     *
+     * @inheritDoc
+     */
+    public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
+    {
+        $routeContext = RouteContext::fromRequest($request);
+        $route = $routeContext->getRoute();
+
+        /** @var $route Route */
+        $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+
+        $resource = $request->getAttribute('resource');
+        if ($resource !== null && $permission !== Acl::PRIVILEGE_NONE) {
+            $token = $request->getAttribute('token');
+            if (!is_array($token) || !array_key_exists('user-id', $token)) {
+                throw new Forbidden('Invalid token');
+            }
+
+            $mapper = new \Roles\Mapper($this->_container->get('db'));
+            $roles = $mapper->getByUserId($token['user-id']);
+
+            $bl = $this->_check($roles, $resource, $permission);
+            if (!$bl) {
+                throw new Forbidden('Resource is not allowed');
+            }
+        } else {
+            $error = __METHOD__ . "(): NOT PASSED: permission=$permission";
+            if ($resource === null) {
+                $error .= ', resource IS null';
+            }
+
+            $this->_container->get('logger')->error($error);
+        }
+
+        return $handler->handle($request);
+    }
+
+    /**
+     * Check for all the roles the user have, if at least one works
+     *
+     * @param \Roles\Entities $roles
+     * @param ResourceInterface $resource
+     * @param string $privilege
+     *
+     * @return bool
+     */
+    private function _check($roles, $resource, $privilege): bool
+    {
+        $acl = new \Auth\Acl();
+
+        foreach ($roles as $role) {
+            /** @var $role RoleInterface */
+            if ($acl->isAllowed($role, $resource, $privilege)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}

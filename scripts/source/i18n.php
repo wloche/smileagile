@@ -1,0 +1,37 @@
+<?php
+/**
+ * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
+ */
+
+use Core\AppTwigExtension;
+
+require __DIR__ . '/../../vendor/autoload.php';
+require __DIR__ . '/classes/FilesystemCache.php';
+
+$tplDir = realpath(__DIR__ . '/../../src/templates');
+$tmpDir = '/tmp/cache/i18n/';
+
+$cache = new Scripts\FilesystemCache($tmpDir);
+
+$loader = new \Twig\Loader\FilesystemLoader($tplDir);
+
+// force auto-reload to always have the latest version of the template
+$twig = new \Twig\Environment($loader, array(
+    'cache' => $cache,
+    'auto_reload' => true
+));
+$twig->addExtension(new \Twig\Extensions\I18nExtension());
+$twig->addExtension(new AppTwigExtension());
+
+// configure Twig the way you want
+
+// iterate over all your templates
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY) as $file)
+{
+    // force compilation
+    if ($file->isFile()) {
+        $tplName = str_replace($tplDir.'/', '', $file);
+        echo "> $tplName\n";
+        $twig->loadTemplate($tplName);
+    }
+}

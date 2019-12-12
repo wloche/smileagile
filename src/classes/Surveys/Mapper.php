@@ -21,6 +21,9 @@ use Core\Exception\Runtime;
 class Mapper extends \Core\Mapper
 {
 
+    /** @var int Default limit */
+    private const DEFAULT_LIMIT = 10;
+
     /**
      * Get last n closed surveys
      *
@@ -32,7 +35,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws \OutOfBoundsException
      */
-    public function getByTeamId($team_id, $is_closed = null, int $limit) {
+    public function getByTeamId($team_id, $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
+    {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \OutOfBoundsException('"team_id" must be an INT');
         }

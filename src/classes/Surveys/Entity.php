@@ -47,24 +47,28 @@ class Entity extends \Core\DatabaseEntity
         }
 
         if (!array_key_exists('uuid', $data)) {
-            $this->uuid = bin2hex(random_bytes(18));
+            try {
+                $this->uuid = bin2hex(random_bytes(18));
+            } catch (\Exception $e) {
+                $this->uuid = uniqid('', true);
+            }
         } else {
             $this->uuid = $data['uuid'];
         }
 
-        $this->name         = $data['name'];
+        $this->name          = $data['name'];
         @$this->is_anonymous = (bool) $data['is_anonymous'] ?: true;
         @$this->is_closed    = (bool) $data['is_closed'] ?: false;
-        $this->team_id      = (int) $data['team_id'];
-        @$this->valid_from   = $data['valid_from'];
-        @$this->valid_to     = $data['valid_to'];
+        $this->team_id       = (int) $data['team_id'];
+        $this->valid_from    = $data['valid_from'] ?? null;
+        $this->valid_to      = $data['valid_to'] ?? null;
     }
 
     /**
      * Set primary key (survey_id)
      * @param int $id
      */
-    public function setId($id)
+    public function setId($id): void
     {
         $this->setSurveyId($id);
     }
@@ -73,7 +77,7 @@ class Entity extends \Core\DatabaseEntity
      * Set survey_id (the primary key)
      * @param int $survey_id
      */
-    public function setSurveyId($survey_id)
+    public function setSurveyId($survey_id): void
     {
         $this->survey_id = (int) $survey_id;
     }
@@ -82,14 +86,14 @@ class Entity extends \Core\DatabaseEntity
      * Set is_closed
      * @param bool $is_closed
      */
-    public function setIsClosed($is_closed)
+    public function setIsClosed($is_closed): void
     {
         $this->is_closed = (bool) $is_closed;
     }
 
 
     /** @inheritDoc */
-    public function getId()
+    public function getId(): int
     {
         return $this->getSurveyId();
     }
@@ -98,7 +102,8 @@ class Entity extends \Core\DatabaseEntity
      * Get survey_id
      * @return int
      */
-    public function getSurveyId() {
+    public function getSurveyId(): int
+    {
         return $this->survey_id;
     }
 
@@ -106,7 +111,8 @@ class Entity extends \Core\DatabaseEntity
      * Get uuid
      * @return string
      */
-    public function getUuid() {
+    public function getUuid(): string
+    {
         return $this->uuid;
     }
 
@@ -114,7 +120,8 @@ class Entity extends \Core\DatabaseEntity
      * Get name
      * @return string
      */
-    public function getName() {
+    public function getName(): string
+    {
         return $this->name;
     }
 
@@ -122,7 +129,8 @@ class Entity extends \Core\DatabaseEntity
      * Get is_anonymous
      * @return bool
      */
-    public function getIsAnonymous() {
+    public function getIsAnonymous(): bool
+    {
         return $this->is_anonymous;
     }
 
@@ -130,7 +138,8 @@ class Entity extends \Core\DatabaseEntity
      * Get is_closed
      * @return bool
      */
-    public function getIsClosed() {
+    public function getIsClosed(): bool
+    {
         return $this->is_closed;
     }
 
@@ -138,7 +147,7 @@ class Entity extends \Core\DatabaseEntity
      * Get team_id
      * @return int
      */
-    public function getTeamId()
+    public function getTeamId(): int
     {
         return $this->team_id;
     }
@@ -147,7 +156,7 @@ class Entity extends \Core\DatabaseEntity
      * Get valid_from
      * @return string
      */
-    public function getValidFrom()
+    public function getValidFrom(): ?string
     {
         return $this->valid_from;
     }
@@ -156,7 +165,7 @@ class Entity extends \Core\DatabaseEntity
      * Get valid_to
      * @return string
      */
-    public function getValidTo()
+    public function getValidTo(): ?string
     {
         return $this->valid_to;
     }
@@ -169,7 +178,7 @@ class Entity extends \Core\DatabaseEntity
      *
      * @throws NotImplemented
      */
-    public function set(string $k, $v)
+    public function set(string $k, $v): void
     {
         if (strpos($k, '/') === 0) {
             $k = substr($k, 1);
@@ -187,19 +196,19 @@ class Entity extends \Core\DatabaseEntity
     /**
      * @inheritDoc
      */
-    public function toArray($includeKey = true)
+    public function toArray($includeKey = true): array
     {
         return
             array_merge(
                 $includeKey ? ['survey_id' => $this->getSurveyId()] : [],
                 [
-                    'uuid' => $this->getUuid(),
-                    'name' => $this->getName(),
-                    'is_anonymous' => $this->getIsAnonymous(),
-                    'is_closed' => $this->getIsClosed(),
-                    'team_id' => $this->getTeamId(),
-                    'valid_from' => $this->getValidFrom(),
-                    'valid_to' => $this->getValidTo()
+                    'uuid'         => $this->getUuid(),
+                    'name'         => $this->getName(),
+                    'is_anonymous' => (int) $this->getIsAnonymous(),
+                    'is_closed'    => (int) $this->getIsClosed(),
+                    'team_id'      => $this->getTeamId(),
+                    'valid_from'   => $this->getValidFrom(),
+                    'valid_to'     => $this->getValidTo()
                 ]
             );
     }
