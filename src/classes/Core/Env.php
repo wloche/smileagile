@@ -21,9 +21,9 @@ class Env
     /** Major version */
     private const VERSION_MAJOR = 0;
     /** Minor version */
-    private const VERSION_MINOR = 11;
+    private const VERSION_MINOR = 12;
     /** Patch version */
-    private const VERSION_PATCH = 2;
+    private const VERSION_PATCH = 0;
 
     /** @var string Admin's email */
     private const ADMIN_EMAIL = 'admin@happiness.loche.info';
@@ -40,7 +40,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return false;
+        return true;
     }
 
     /**
