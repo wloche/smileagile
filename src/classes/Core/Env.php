@@ -40,7 +40,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return true;
+        return false;
     }
 
     /**
