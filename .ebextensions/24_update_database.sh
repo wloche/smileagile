@@ -1,7 +1,9 @@
 #!/bin/sh
 set -ex
 
-#echo "++ 24_update_database.sh: Update already completed"
+echo "++ 24_update_database.sh: Update already completed"
+exit
+
 echo "// 24_update_database.sh in progress \\"
 
 /usr/bin/mysql \
