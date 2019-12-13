@@ -27,6 +27,7 @@ mkdir -p ${ZIP_FOLDER}
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip -r ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/ src/ tests/ composer.json
+echo "ZIP available here: " ${ZIP_FOLDER}/team_happiness-${version}.zip
 
 # Clean-up
 rm -rf ${TMP_FOLDER}

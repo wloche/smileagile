@@ -23,7 +23,7 @@ class Env
     /** Minor version */
     private const VERSION_MINOR = 12;
     /** Patch version */
-    private const VERSION_PATCH = 1;
+    private const VERSION_PATCH = 9;
 
     /** @var string Admin's email */
     private const ADMIN_EMAIL = 'admin@happiness.loche.info';
