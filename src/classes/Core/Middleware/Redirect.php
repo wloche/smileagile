@@ -57,19 +57,24 @@ class Redirect implements MiddlewareInterface
 
         if (
             Settings::getInstance()->host->https_redirect
-            && $request->getUri()->getScheme() !== 'https'
+            && $uri->getScheme() !== 'https'
         ) {
-            $this->_container->get('logger')->warning('http => https');
-            $uri = $uri->withScheme('https')->withPort(443);
-            $redirect = true;
+            //--- Are we behind a Load Balancer w/ some translation magic?
+            $forwardedScheme = $request->getHeader('X-Forwarded-Proto');
+            if ($forwardedScheme !== ['https']) {
+                // Either null of http
+                $this->_container->get('logger')->warning('http => https');
+                $uri = $uri->withScheme('https')->withPort(443);
+                $redirect = true;
+            }
         }
 
         if (
             Settings::getInstance()->host->domain_redirect
-            && $request->getUri()->getHost() !== Settings::getInstance()->host->domain_name
+            && $uri->getHost() !== Settings::getInstance()->host->domain_name
         ) {
             $host = Settings::getInstance()->host->domain_name;
-            $this->_container->get('logger')->warning($request->getUri()->getHost() . ' => ' . $host);
+            $this->_container->get('logger')->warning($uri->getHost() . ' => ' . $host);
             $uri = $uri->withHost($host);
             $redirect = true;
         }
