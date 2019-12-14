@@ -7,6 +7,7 @@ use Core\AppTwigExtension;
 
 require __DIR__ . '/../../vendor/autoload.php';
 require __DIR__ . '/classes/FilesystemCache.php';
+require __DIR__ . '/classes/SortedFileIterator.php';
 
 $tplDir = realpath(__DIR__ . '/../../src/templates');
 $tmpDir = '/tmp/cache/i18n/';
@@ -26,7 +27,7 @@ $twig->addExtension(new AppTwigExtension());
 // configure Twig the way you want
 
 // iterate over all your templates
-foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY) as $file)
+foreach (new \Scripts\SortedFileIterator(new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY)) as $file)
 {
     // force compilation
     if ($file->isFile()) {
