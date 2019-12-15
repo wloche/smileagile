@@ -9,9 +9,8 @@ namespace Core;
 
 use Slim\App;
 use PDOException;
+use \Slim\Exception\HttpException;
 use Psr\Http\Message\ServerRequestInterface;
-use Slim\Exception\HttpMethodNotAllowedException;
-use Slim\Exception\HttpNotFoundException;
 use Throwable;
 
 /**
@@ -50,9 +49,7 @@ class Error
                 break;
 
             case is_a($exception, Exception::class):
-            case is_a($exception, HttpNotFoundException::class):
-//            case is_a($exception, HttpInternalServerErrorException::class):
-            case is_a($exception, HttpMethodNotAllowedException::class):
+            case is_a($exception, HttpException::class):
                 $payload = ['error' => $exception->getMessage()];
                 $code = $exception->getCode();
                 break;

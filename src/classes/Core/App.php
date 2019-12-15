@@ -94,27 +94,6 @@ class App
         $app->add(new \Auth\AclMiddleware($container));
         $app->add(new \Core\ResourcesMiddleware($container));
 
-        // Define Custom Error Handler
-        $customErrorHandler = function (
-            ServerRequestInterface $request,
-            Throwable $exception,
-            bool $displayErrorDetails,
-            bool $logErrors,
-            bool $logErrorDetails
-        ) use ($app) {
-            return \Core\Error::error($request, $exception, $displayErrorDetails, $logErrors, $logErrorDetails, $app);
-        };
-
-        // Add Error Middleware
-        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
-            ? $_SERVER['DISPLAY_ERROR_DETAILS']
-            : Env::isDev();
-
-        $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
-        $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
-
-        $app->add($errorMiddleware);
-
         $this->_setRoutes($app);
 
         $logger = new \Monolog\Logger("jwt");
@@ -146,8 +125,27 @@ class App
         // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
         $app->addRoutingMiddleware();
 
-        $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
+        // Define Custom Error Handler
+        $customErrorHandler = function (
+            ServerRequestInterface $request,
+            Throwable $exception,
+            bool $displayErrorDetails,
+            bool $logErrors,
+            bool $logErrorDetails
+        ) use ($app) {
+            return \Core\Error::error($request, $exception, $displayErrorDetails, $logErrors, $logErrorDetails, $app);
+        };
 
+        // Add Error Middleware
+        $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
+            ? $_SERVER['DISPLAY_ERROR_DETAILS']
+            : Env::isDev();
+
+        $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
+        $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
+
+        $app->add($errorMiddleware);
+        $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
 
