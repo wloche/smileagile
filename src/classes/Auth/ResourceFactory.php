@@ -34,21 +34,26 @@ class ResourceFactory
      *
      * @param string $resource 'teams' is the only supported resource so far
      * @param int    $id
+     * @param int    $userId
      *
      * @return ResourceInterface
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
      *
      * @todo Implement users, surveys, ...
      */
-    public function factory($resource, $id): ResourceInterface
+    public function factory($resource, $id = null, $userId = null): ResourceInterface
     {
         switch ($resource) {
             case 'teams':
                 $mapper = new \Teams\Mapper($this->_db);
-                return $mapper->getById($id);
-
+                if ($id !== null) {
+                    return $mapper->getById($id);
+                } elseif ($userId !== null) {
+                    return $mapper->getByUserId($userId);
+                }
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
