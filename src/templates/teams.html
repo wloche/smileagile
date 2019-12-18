@@ -1,0 +1,22 @@
+{#
+Create a survey for a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+{#<script src="/js/teams.list.js" xmlns="http://www.w3.org/1999/html"></script>#}
+{% endblock %}
+
+{% block content %}
+{% if teams|length %}
+<ul class="list">
+    {% for team in teams %}
+    <li class="team list-item" id="{{ team.getId() }}">{{ team.getName() }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="notification is-information">
+    {% trans "You have no teams yet." %}
+</div>
+{% endif %}
+{% endblock %}
