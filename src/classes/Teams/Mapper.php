@@ -44,6 +44,43 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get surveys
+     *
+     * @param int $user_id
+     *
+     * @return Entities
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getByUserId($user_id): Entities
+    {
+        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"user_id" must be an INT');
+        }
+
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern
+            from team t
+            where t.user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['user_id' => (int) $user_id]);
+        if (!$result) {
+            throw new NotFound("Team w/ user_id='$user_id' does not exist");
+        }
+
+        $entities = new Entities();
+        if ($result !== false) {
+            while ($row = $stmt->fetch()) {
+                $entities->addEntity(new Entity($row));
+            }
+        }
+
+        return $entities;
+    }
+
+    /**
      * Get one team by its ID
      *
      * @param int $team_id
