@@ -11,17 +11,9 @@ use Core\Exception\Range;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Zend\Permissions\Acl\Resource\ResourceInterface;
-//use Auth\Acl;
-//use Core\Exception\Range;
-//use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-//use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-//use Slim\Psr7\Response;
-//use Slim\Routing\Route;
-//use Tuupola\Http\Factory\ResponseFactory;
-use Slim\Routing\RouteContext;
 
 /**
  * Class ResourcesMiddleware
@@ -51,7 +43,6 @@ class ResourcesMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        //$routeContext = RouteContext::fromRequest($request);
         try {
             $resource = $this->_getResource($request);
             $request = $request->withAttribute('resource', $resource);
@@ -72,6 +63,7 @@ class ResourcesMiddleware implements MiddlewareInterface
      * @throws Exception\Range
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
+     * @throws Exception\NotFound
      */
     private function _getResource(ServerRequestInterface $request): ResourceInterface
     {
@@ -80,13 +72,25 @@ class ResourcesMiddleware implements MiddlewareInterface
             throw new Range("Unsupported URI '{$splitUri[0]}', must be either 'views' or 'api'");
         }
 
-        if (count($splitUri) >= 3) {
-            [/* $context */, $resource, $id] = $splitUri;
-
-            $factory = new \Auth\ResourceFactory($this->_container->get('db'));
-            return $factory->factory($resource, $id);
+        if (count($splitUri) < 2) {
+            throw new Range('Unsupported resource');
         }
-        throw new Range('Unsupported resource');
+
+        if (!in_array($splitUri[0], ['views', 'api'], true)) {
+            throw new Range('Unsupported context: must be either views or api');
+        }
+
+        $resource = $splitUri[1];
+        if (count($splitUri) >= 3) {
+            $id = (int) $splitUri[2];
+        } else {
+            $id = null;
+        }
+
+        $userId = $request->getAttribute('token')['user-id'];
+
+        $factory = new \Auth\ResourceFactory($this->_container->get('db'));
+        return $factory->factory($resource, $id, $userId);
     }
 
 }
