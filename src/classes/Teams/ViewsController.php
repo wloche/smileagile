@@ -7,6 +7,8 @@
 
 namespace Teams;
 
+use Core\Exception\Runtime;
+use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -37,6 +39,39 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
             'teams'        => $resource
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Generate the form to edit a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function form(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        $this->getModule('view')->render($response, 'team.html', [
+            'page_title'   => $resource->getName(),
+            'team'         => $resource
         ]);
 
         return $response;

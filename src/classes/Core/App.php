@@ -186,8 +186,11 @@ class App
             $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
                 ->setArgument('permission', 'teams.surveys.canCreateOwn');
             //- Teams
-            /* @uses \Teams\Controller::getAll() */
+            /* @uses \Teams\ViewsController::getAll() */
             $group->get('/teams', Teams\ViewsController::class . ':getAll')
+                ->setArgument('permission', 'teams.canReadOwn');
+            /* @uses \Teams\ViewsController::form() */
+            $group->get('/teams/{team_id}', Teams\ViewsController::class . ':form')
                 ->setArgument('permission', 'teams.canReadOwn');
 
             //- Votes
