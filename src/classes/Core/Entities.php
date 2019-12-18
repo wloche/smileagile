@@ -8,6 +8,7 @@
 namespace Core;
 
 use Core\Exception\Runtime;
+use Zend\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entities
@@ -30,10 +31,13 @@ abstract class Entities implements \Iterator, \Countable
     /** @var \PDO Database instance */
     private $_database;
 
-    /**
-     * @var array Entities
-     */
+    /** @var array Entities */
     private $_entities = [];
+
+    /** @var int Multiple owners */
+    public const NOT_SINGLE_OWNER = -1;
+    /** @var int user_id */
+    protected $user_id;
 
     /**
      * Entities constructor
@@ -88,6 +92,15 @@ abstract class Entities implements \Iterator, \Countable
     }
 
     /**
+     * Get user_id
+     * @return int
+     */
+    public function getUserId(): int
+    {
+        return $this->user_id;
+    }
+
+    /**
      * Get Database
      *
      * @return \PDO
@@ -139,6 +152,15 @@ abstract class Entities implements \Iterator, \Countable
     final public function addEntity(Entity $entity): void
     {
         $this->_entities[] = $entity;
+
+        if (!($entity instanceof ProprietaryInterface)) {
+            return;
+        }
+        if ($this->user_id === null) {
+            $this->user_id = $entity->getOwnerId();
+        } elseif ($this->user_id !== $entity->getOwnerId()) {
+            $this->user_id = self::NOT_SINGLE_OWNER;
+        }
     }
 
     /**
