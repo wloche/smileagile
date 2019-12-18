@@ -88,6 +88,10 @@ msgstr ""
 msgid "Submit"
 msgstr ""
 
+#: /tmp/cache/i18n/teams.html.php:84
+msgid "You have no teams yet."
+msgstr ""
+
 #: /tmp/cache/i18n/users.auth.html.php:70
 msgid ""
 "Your credentials have failed: either your email or your password are "
@@ -182,6 +186,10 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:221
 msgid "Vote"
+msgstr ""
+
+#: src/classes/Teams/ViewsController.php:38
+msgid "My teams"
 msgstr ""
 
 #: src/classes/Users/ViewsController.php:41
