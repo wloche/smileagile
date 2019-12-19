@@ -108,6 +108,13 @@ class UsersAuth {
             }
         );
 
+        $("form div.field input").keydown(function( event ) {
+            if (event.which == 13) {
+                event.preventDefault();
+                new UsersAuth().submit();
+            }
+        });
+
         this.resetForm();
     }
 
