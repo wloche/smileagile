@@ -43,3 +43,19 @@ h1.has-logout {
     top: 10px;
     right: 10px;
 }
+
+/* Teams */
+#pattern-information li span {
+    font-family: monospace !important;
+}
+
+label[for="survey_pattern"] span {
+    float: right;
+    cursor: help !important;
+    display: block;
+}
+
+.list-item.is-success {
+    background-color: #23d160;
+    color: #fff;
+}
