@@ -122,7 +122,7 @@ class Patch extends Entity
     /**
      * @inheritDoc
      */
-    public function toArray($includeKey = true)
+    protected function _toArray($includeKey = true): array
     {
         return [
             'op'    => $this->getOp(),
