@@ -47,7 +47,7 @@ class Acl extends ZendAcl
             'TEAMS.OWNER',
             'teams',
             [
-                'teams.canReadOwn',
+                'teams.canReadOwn', 'teams.canUpdateOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
             ],
             new OwnershipAssertion()
@@ -58,7 +58,7 @@ class Acl extends ZendAcl
             'TEAMS.ADMIN',
             'teams',
             [
-                'teams.canReadOwn', 'teams.canDeleteOwn',
+                'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canDeleteOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
             ]
         );

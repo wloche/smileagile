@@ -186,9 +186,12 @@ class App
             $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
                 ->setArgument('permission', 'teams.surveys.canCreateOwn');
             //- Teams
-            /* @uses \Teams\Controller::getAll() */
+            /* @uses \Teams\ViewsController::getAll() */
             $group->get('/teams', Teams\ViewsController::class . ':getAll')
                 ->setArgument('permission', 'teams.canReadOwn');
+            /* @uses \Teams\ViewsController::form() */
+            $group->get('/teams/{team_id}', Teams\ViewsController::class . ':form')
+                ->setArgument('permission', 'teams.canUpdateOwn');
 
             //- Votes
             /* @uses \Votes\Controller::form() */
@@ -257,6 +260,9 @@ class App
             /* @uses \Teams\Controller::delete() */
             $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
                 ->setArgument('permission', 'teams.canDeleteOwn');
+            /* @uses \Teams\Controller::update() */
+            $group->put('/teams/{team_id}', Teams\Controller::class . ':update')
+                ->setArgument('permission', 'teams.canUpdateOwn');
         });
 
         //*** Backdoor ***//

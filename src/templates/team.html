@@ -1,0 +1,92 @@
+{#
+Edit a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/team.js" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+<div id="update-409" class="notification is-danger is-hidden">
+    {% trans "A team with this name already exist. Please, choose another name and submit again." %}
+</div>
+<div id="update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this team!" %}
+</div>
+<div id="update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<div id="pattern-information" class="notification is-info is-hidden">
+    <button class="delete" type="button"></button>
+    <p>
+        {% trans "The pattern can use one of the following:" %}
+        <ul class="list-item">
+            <li><span>%%TEAM%%</span>{% trans ": will be replaced by the team name" %}</li>
+            <li><span>%%YEAR%%</span>{% trans ": will be replaced by the current year" %}</li>
+            <li><span>%%WEEK%%</span>{% trans ": will be replaced by the current week number" %}</li>
+            <li><span>%%WEEK-1%%</span>{% trans ": will be replaced by the previous week number" %}</li>
+            <li><span>%%LAST+1%%</span>{% trans ": will be replaced by the last found index, incremented" %}</li>
+            <li><span>%%LAST+n%%</span>{% trans ": will be replaced by the last found index, incremented twice" %}</li>
+        </ul>
+    </p>
+    <p>
+        {% trans "Here are some examples:" %}
+        <ul class="list-item">
+            <li><span>Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%</span></li>
+            <li><span>Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%</span></li>
+            <li><span>%%TEAM%% Sprint %%LAST+1%%</span></li>
+        </ul>
+    </p>
+</div>
+
+<form name="team">
+    <div id="missing-name" class="notification is-warning is-hidden">
+        <button class="delete" type="button"></button>
+        {% trans "The name of the team is required." %}
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="name">{% trans "Team name:" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="missing-survey_pattern" class="notification is-warning is-hidden">
+        <button class="delete" type="button"></button>
+        {% trans "The pattern of the survey is required." %}
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="survey_pattern"><span class="icon has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Team name:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Team name here...' %}" value="{{ team.getSurveyPattern() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button id="button-cancel" class="button is-danger is-medium" type="button">
+                {% trans 'Cancel' %}
+            </button>
+            <button id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans 'Submit' %}
+            </button>
+        </div>
+    </div>
+
+</form>
+{% endblock %}

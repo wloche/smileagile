@@ -196,7 +196,7 @@ class Entity extends \Core\DatabaseEntity
     /**
      * @inheritDoc
      */
-    public function toArray($includeKey = true): array
+    protected function _toArray($includeKey = true): array
     {
         return
             array_merge(

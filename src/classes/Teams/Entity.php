@@ -8,6 +8,7 @@
 namespace Teams;
 
 use \Core\Exception\Range;
+use Core\Exception\Runtime;
 use Zend\Permissions\Acl\Resource\ResourceInterface;
 use Zend\Permissions\Acl\ProprietaryInterface;
 
@@ -119,12 +120,33 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Set name
+     * @param string $name
+     * @return self
+     */
+    public function setName(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
+    /**
      * Get name
      * @return string
      */
     public function getName(): string
     {
         return $this->name;
+    }
+
+    /**
+     * Set survey pattern
+     * @param string $survey_pattern
+     * @return self
+     */
+    public function setSurveyPattern(string $survey_pattern): self
+    {
+        $this->survey_pattern = $survey_pattern;
+        return $this;
     }
 
     /**
@@ -139,7 +161,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function toArray($includeKey = true): array
+    public function fromArray(array $values): \Core\Entity
+    {
+        $newEntity = clone $this;
+
+        $newEntity->setName($values['name']);
+        $newEntity->setSurveyPattern($values['survey-pattern']);
+
+        return $newEntity;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    protected function _toArray($includeKey = true): array
     {
         return
             array_merge(

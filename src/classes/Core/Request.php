@@ -101,6 +101,7 @@ class Request
         switch ($request->getMethod()) {
             case RequestMethodInterface::METHOD_PATCH:
             case RequestMethodInterface::METHOD_POST:
+            case RequestMethodInterface::METHOD_PUT:
                 $body = file_get_contents('php://input');
 
                 if (strpos($header[0], 'application/json') === false) {
