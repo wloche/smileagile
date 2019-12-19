@@ -95,6 +95,13 @@ class Surveys {
             });
         });
 
+        $("form div.field input").keydown(function( event ) {
+            if (event.which == 13) {
+                event.preventDefault();
+                new Surveys().submit();
+            }
+        });
+
         this.resetForm();
     }
 

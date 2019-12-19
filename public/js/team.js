@@ -88,6 +88,13 @@ class Team {
             }, 1000);
         });
 
+        $("form div.field input").keydown(function( event ) {
+            if (event.which == 13) {
+                event.preventDefault();
+                new Team().submit();
+            }
+        });
+
         this.resetForm();
     }
 
