@@ -32,11 +32,51 @@ abstract class Entity
     /**
      * To Array
      *
-     * @param bool $includeKey Should include the primary key or not?
-     *                         Useful for POST or PUT
+     * @param bool  $includeKey Should include the primary key or not?
+     *                          Useful for POST or PUT
+     * @param array $cols       Columns to extract
      * @return array
      */
-    abstract public function toArray($includeKey = true);
+    final public function toArray($includeKey = true, array $cols = []): array
+    {
+        $values = $this->_toArray($includeKey);
+
+        if (count($cols)) {
+            $strippedValues = $values;
+            foreach ($values as $col => $value) {
+                if (!in_array($col, $cols, true)) {
+                    unset($strippedValues[$col]);
+                }
+            }
+            return $strippedValues;
+        }
+
+        return $values;
+    }
+
+    /**
+     * Internal toArray()
+     * @param bool $includeKey
+     * @return array
+     */
+    abstract protected function _toArray($includeKey = true): array;
+
+    /**
+     * From Array
+     *
+     * - Must return a new instance
+     * - Must be overridden w/ the specificity of the Entity (not all the attributes are update-able)
+     *
+     * @param array $entity
+     *
+     * @return Entity
+     *
+     * @throws NotImplemented Not implemented by default
+     */
+    public function fromArray(array $entity): Entity
+    {
+        throw new NotImplemented(get_class($this) . '::' . __FUNCTION__);
+    }
 
     /**
      * Generic getter
