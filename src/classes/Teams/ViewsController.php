@@ -38,7 +38,8 @@ class ViewsController extends \Core\Controller\Views
 
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
-            'teams'        => $resource
+            'teams'        => $resource,
+            'updated_team' => $request->getQueryParams()['updated_team'] ?? null
         ]);
 
         return $response;

@@ -141,6 +141,34 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Update a Team
+     *
+     * @param Entity $team
+     *
+     * @return Entity
+     *
+     * @throws Runtime
+     */
+    public function update(Entity $team): Entity
+    {
+        $entity = clone $team;
+
+        $sql = 'update team
+                set name = :name,
+                    survey_pattern = :survey_pattern
+                where team_id = :team_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(true, ['name', 'survey_pattern', 'team_id']));
+
+        if (!$result) {
+            throw new Runtime('Could not update the team');
+        }
+
+        return $entity;
+    }
+
+    /**
      * Delete a Team
      *
      * @param $team_id

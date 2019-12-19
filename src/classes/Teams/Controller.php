@@ -31,7 +31,7 @@ class Controller extends \Core\Controller
      *
      * @return Response
      */
-    public function getAll(Request $request, Response $response)
+    public function getAll(Request $request, Response $response): Response
     {
         $this->getModule('logger')->addInfo('GET teams');
 
@@ -59,7 +59,7 @@ class Controller extends \Core\Controller
      *
      * @throws NotFound
      */
-    public function getOne(Request $request, Response $response, array $args)
+    public function getOne(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
         $this->getModule('logger')->addInfo("GET team #$team_id");
@@ -86,7 +86,7 @@ class Controller extends \Core\Controller
      * @throws \Core\Exception\Range
      * @throws \Slim\Exception\HttpBadRequestException
      */
-    public function create(Request $request, Response $response, array $args)
+    public function create(Request $request, Response $response, array $args): Response
     {
         $this->getModule('logger')->addInfo("POST team");
 
@@ -126,7 +126,7 @@ class Controller extends \Core\Controller
      * @throws NotFound
      * @throws Runtime
      */
-    public function delete(Request $request, Response $response, array $args)
+    public function delete(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
         $this->getModule('logger')->addInfo("DELETE team#$team_id");
@@ -141,4 +141,49 @@ class Controller extends \Core\Controller
         return $response->withStatus(204);
     }
 
+    /**
+     * Update a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\BadRequest
+     * @throws \Core\Exception\NotImplemented
+     */
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $team = $resource->fromArray($parsedBody);
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newTeam = $mapper->update($team);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Team already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
 }
