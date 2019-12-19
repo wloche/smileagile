@@ -4,10 +4,15 @@ List the teams
 {% extends "layout.html" %}
 
 {% block content %}
+{% if updated_team %}
+<div id="update-200" class="notification is-success">
+    {% trans "The team has been updated." %}
+</div>
+{% endif %}
 {% if teams|length %}
 <ul class="list">
     {% for team in teams %}
-    <a class="team list-item" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a>
+    <a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a>
     {% endfor %}
 </ul>
 {% else %}
