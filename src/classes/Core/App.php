@@ -191,7 +191,7 @@ class App
                 ->setArgument('permission', 'teams.canReadOwn');
             /* @uses \Teams\ViewsController::form() */
             $group->get('/teams/{team_id}', Teams\ViewsController::class . ':form')
-                ->setArgument('permission', 'teams.canReadOwn');
+                ->setArgument('permission', 'teams.canUpdateOwn');
 
             //- Votes
             /* @uses \Votes\Controller::form() */
@@ -260,6 +260,9 @@ class App
             /* @uses \Teams\Controller::delete() */
             $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
                 ->setArgument('permission', 'teams.canDeleteOwn');
+            /* @uses \Teams\Controller::update() */
+            $group->put('/teams/{team_id}', Teams\Controller::class . ':update')
+                ->setArgument('permission', 'teams.canUpdateOwn');
         });
 
         //*** Backdoor ***//
