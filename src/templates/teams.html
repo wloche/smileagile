@@ -1,17 +1,18 @@
 {#
-Create a survey for a team
+List the teams
 #}
 {% extends "layout.html" %}
 
-{% block javascript %}
-{#<script src="/js/teams.list.js" xmlns="http://www.w3.org/1999/html"></script>#}
-{% endblock %}
-
 {% block content %}
+{% if updated_team %}
+<div id="update-200" class="notification is-success">
+    {% trans "The team has been updated." %}
+</div>
+{% endif %}
 {% if teams|length %}
 <ul class="list">
     {% for team in teams %}
-    <li class="team list-item" id="{{ team.getId() }}">{{ team.getName() }}</li>
+    <a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a>
     {% endfor %}
 </ul>
 {% else %}

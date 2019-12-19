@@ -1,0 +1,113 @@
+/**
+ * Create a team logic
+ *
+ * @namespace Teams
+ */
+class Team {
+    submit() {
+        this.resetForm();
+
+        if (!this.check()) {
+            return false;
+        }
+
+        let name = $("#name").val();
+        let surveyPattern = $("#survey_pattern").val();
+
+        $("#button-submit").addClass("is-loading");
+        $("#button-submit").prop('disabled', true);
+
+        let jqxhr = $.ajax({
+            url: "/api/teams/" + this.getTeamId(),
+            type: "PUT",
+            data: JSON.stringify({"name": name, "survey-pattern": surveyPattern}),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            new Team().submitted(jqXHR);
+        }).fail(function (jqXHR) {
+            if ($("#update-" + jqXHR.status)) {
+                $("#update-" + jqXHR.status).show();
+            } else {
+                $("#update-error").show();
+            }
+            $("#button-submit").removeClass("is-loading");
+            $("#button-submit").prop('disabled', false);
+        });
+    }
+
+    check() {
+        let bl = this.checkFieldNotEmpty("name");
+        bl = this.checkFieldNotEmpty("survey_pattern") && bl;
+        return bl;
+    }
+
+    checkFieldNotEmpty(fieldName) {
+        let v = $("#" + fieldName).val();
+
+        if (v === '') {
+            $("#missing-" + fieldName).fadeIn( "slow");
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $("#missing-" + fieldName).offset().top
+            }, 1000);
+            return false;
+        } else {
+            $( "#missing-" + fieldName).fadeOut("fast");
+            return true;
+        }
+    }
+
+    submitted(jqXHR) {
+        window.location.href = "/views/teams?updated_team=" + jqXHR.team_id;
+    }
+
+    init() {
+        $(".notification .delete").each(function (index) {
+            $(this).click(function () {
+                $(this).parent().fadeOut();
+            });
+        });
+
+        $("#button-cancel").click(
+            function () {
+                window.location.href = "/views/teams";
+            }
+        );
+        $("#button-submit").click(
+            function () {
+                new Team().submit();
+            }
+        );
+
+        $("#survey_pattern-info").click(function (event) {
+            event.stopPropagation();
+
+            $("#pattern-information").fadeIn( "slow");
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $("#pattern-information").offset().top
+            }, 1000);
+        });
+
+        this.resetForm();
+    }
+
+    resetForm() {
+        $(".notification").each(function (index) {
+            $(this).hide().removeClass('is-hidden');
+        });
+    }
+
+    getTeamId() {
+        const pathname = window.location.pathname;
+
+        const path = pathname.split("/");
+        if (path[2] !== "teams") {
+            return null;
+        }
+        return path[3];
+    }
+}
+
+$(document).ready(function() {
+    new Team().init();
+});
