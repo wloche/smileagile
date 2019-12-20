@@ -17,6 +17,68 @@
 </head>
 <body>
 
+<nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="https://www.smileagile.io">
+            <img src="/images/smileagile_io.png" height="28" width="179"/>
+        </a>
+
+        <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasicExample" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="/">
+                {% trans 'Home' %}
+            </a>
+
+            <a class="navbar-item" href="/views/documentation">
+                {% trans 'Documentation' %}
+            </a>
+
+            <a class="navbar-item" href="/views/teams">
+                {% trans 'My teams' %}
+            </a>
+
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    {% trans 'More' %}
+                </a>
+
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="/views/about">
+                        {% trans 'About' %}
+                    </a>
+                    <a class="navbar-item" href="/views/contact">
+                        {% trans 'Contact' %}
+                    </a>
+                    <hr class="navbar-divider">
+                    <a class="navbar-item" href="/views/bugs">
+                        {% trans 'Report an issue' %}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="navbar-end">
+            <div class="navbar-item">
+                <div class="buttons">
+                    <a class="button is-primary" href="/views/users/signup">
+                        <strong>Sign up</strong>
+                    </a>
+                    <a class="button is-light" href="/views/users/login">
+                        Log in
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
 <section class="section">
     <h1 class="title has-logout">{{ page_title | escape }}</h1>
     <button class="button is-danger is-small is-hidden" id="logout" aria-label="{% trans "Logout" %}">
