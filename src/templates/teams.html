@@ -3,6 +3,10 @@ List the teams
 #}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script src="/js/teams.js" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
 {% block content %}
 {% if updated_team %}
 <div id="update-200" class="notification is-success">
