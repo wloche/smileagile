@@ -77,6 +77,66 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get various statistics on the surveys for a given team
+     *
+     * - closed: Count of closed surveys
+     * -- min_on_closed: Minimum amount of votes on closed surveys
+     * -- max_on_closed: Maximum amount of votes on closed surveys
+     * -- avg_on_closed: Average amount of votes on closed surveys
+     * - opened: Count of opened surveys
+     * -- votes_on_opened: Count of votes on opened surveys
+     *
+     * @param int $team_id
+     * @return array
+     *
+     * @throws NotFound
+     */
+    public function getStatisticsByTeamId($team_id)
+    {
+        $sql = "select sc.count as 'closed', so.count as 'opened', nbVotes.count as 'votes_on_opened'
+                    , statsVotes.minVotes as 'min_on_closed', statsVotes.maxVotes as 'max_on_closed', round(statsVotes.avgVotes, 1) as 'avg_on_closed'
+                from team t
+                left outer join (
+                         select count(survey_id) as 'count', team_id
+                         from survey
+                         where is_closed = 1 and team_id = :team_id
+                     ) sc ON (sc.team_id = t.team_id)
+                left outer join (
+                    select count(survey_id) as 'count', team_id
+                    from survey
+                    where is_closed = 0 and team_id = :team_id
+                ) so ON (so.team_id = t.team_id)
+                left outer join (
+                    select count(vote_id) as 'count', team_id
+                    from vote v, survey s
+                    where is_closed = 0 and v.survey_id = s.survey_id and team_id = :team_id
+                ) nbVotes ON (nbVotes.team_id = t.team_id)
+                left outer join (
+                    select max(nbVotes) as maxVotes, min(nbVotes) as minVotes, avg(nbVotes) as avgVotes, team_id
+                    from (
+                             select count(vote_id) as nbVotes, s.team_id
+                             from vote v,
+                                  survey s
+                             where v.survey_id = s.survey_id and team_id = :team_id
+                             group by s.survey_id, s.team_id
+                         ) statsVotes
+                ) statsVotes ON (statsVotes.team_id = t.team_id)
+                where t.team_id = :team_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['team_id' => $team_id]);
+
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return $res;
+            }
+        }
+
+        throw new NotFound("No surveys info for team #$team_id");
+    }
+
+    /**
      * Get one survey by its ID
      *
      * @param int $survey_id

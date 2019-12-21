@@ -3,6 +3,10 @@ List the teams
 #}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script src="/js/teams.js" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
 {% block content %}
 {% if updated_team %}
 <div id="update-200" class="notification is-success">
@@ -10,14 +14,64 @@ List the teams
 </div>
 {% endif %}
 {% if teams|length %}
-<ul class="list">
+<table class="table is-hoverable is-striped">
+    <thead>
+    <tr>
+        <th>{% trans 'Team' %}</th>
+        <th colspan="2">{% trans 'Surveys' %}</th>
+        <th>{% trans 'Chart' %}</th>
+    </tr>
+    </thead>
+
+    <tfoot>
+    <tr>
+        <th>{% trans 'Team' %}</th>
+        <th colspan="2">{% trans 'Surveys' %}</th>
+        <th>{% trans 'Chart' %}</th>
+    </tr>
+    </tfoot>
+
+    <tbody>
     {% for team in teams %}
-    <a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a>
+        {% set too_many_opened = (team.getAttribute('surveysInfo')['opened'] > 1) %}
+        {% set at_least_one_opened = (team.getAttribute('surveysInfo')['opened'] >= 1) %}
+        <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
+            <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
+            <td>
+                <div class="field is-grouped is-grouped-multiline">
+                    <div class="control">
+                        <div class="tags has-addons">
+                            <span class="tag is-dark">{% trans 'Opened' %}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Votes #' %}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['votes-on-opened'] ?: 0 }}</span>
+                        </div>
+                    </div>
+                    <div class="control">
+                        <div class="tags has-addons">
+                            <span class="tag is-dark">{% trans 'Closed' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Min votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Max votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Avg votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}</span>
+                        </div>
+                    </div>
+                </div>
+            </td>
+            <td><button class="button is-small {% if at_least_one_opened %} is-danger {% else %} is-link {% endif %} add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button></td>
+            <td><button class="button is-small is-info chart" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></button></td>
+        </tr>
     {% endfor %}
-</ul>
+    </tbody>
+</table>
+
 {% else %}
 <div class="notification is-information">
     {% trans "You have no teams yet." %}
 </div>
 {% endif %}
+
 {% endblock %}
