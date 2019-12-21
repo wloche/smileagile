@@ -94,7 +94,7 @@ class Mapper extends \Core\Mapper
     public function getStatisticsByTeamId($team_id)
     {
         $sql = "select sc.count as 'closed', so.count as 'opened', nbVotes.count as 'votes_on_opened'
-                    , statsVotes.minVotes as 'min_on_closed', statsVotes.maxVotes as 'max_on_closed', statsVotes.avgVotes as 'avg_on_closed'
+                    , statsVotes.minVotes as 'min_on_closed', statsVotes.maxVotes as 'max_on_closed', round(statsVotes.avgVotes, 1) as 'avg_on_closed'
                 from team t
                 left outer join (
                          select count(survey_id) as 'count', team_id
