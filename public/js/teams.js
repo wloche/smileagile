@@ -8,19 +8,26 @@ class Teams {
     init() {
         $("button.add-survey").each(function (index) {
             $(this).click(function () {
-                let id = $(this).parents('tr').attr('id');
-                let teamId = new Teams().getTeamId(id);
-                window.location.href = "/views/teams/" + teamId + "/surveys";
+                new Teams().goTo($(this), 'surveys');
             });
         });
 
         $("button.chart").each(function (index) {
             $(this).click(function () {
-                let id = $(this).parents('tr').attr('id');
-                let teamId = new Teams().getTeamId(id);
-                window.location.href = "/views/teams/" + teamId + "/chart";
+                new Teams().goTo($(this), 'chart');
             });
         });
+    }
+
+    /**
+     * Go To a subpage of /views/teams/{team_id}
+     * @param <button> button
+     * @param string page ['surveys', 'chart']
+     */
+    goTo(button, page) {
+        let id = button.parents('tr').attr('id');
+        let teamId = this.getTeamId(id);
+        window.location.href = "/views/teams/" + teamId + "/" + page;
     }
 
     /**
