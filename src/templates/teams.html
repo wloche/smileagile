@@ -21,15 +21,6 @@ List the teams
         <th colspan="2">{% trans 'Surveys' %}</th>
         <th>{% trans 'Chart' %}</th>
     </tr>
-<!--        <tr>-->
-<!--            <th rowspan="2">{% trans 'Team' %}</th>-->
-<!--            <th colspan="2">{% trans 'Surveys' %}</th>-->
-<!--            <th rowspan="2">{% trans 'Chart' %}</th>-->
-<!--        </tr>-->
-<!--        <tr>-->
-<!--            <th>{% trans 'Opened' %}</th>-->
-<!--            <th>{% trans 'Create' %}</th>-->
-<!--        </tr>-->
     </thead>
 
     <tfoot>
@@ -49,19 +40,21 @@ List the teams
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Opened' %}</span>
-                            <span class="tag is-info">xxx</span>
-                        </div>
-                    </div>
-                    <div class="control">
-                        <div class="tags has-addons">
+                            <span class="tag {{ team.getAttribute('surveysInfo')['opened'] ?: 0 }} is-success">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
                             <span class="tag is-dark">{% trans 'Votes' %}</span>
-                            <span class="tag is-success">xx</span>
+                            <span class="tag is-success">{{ team.getAttribute('surveysInfo')['votes-on-opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Closed' %}</span>
-                            <span class="tag is-danger">xx</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Min votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Max votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Avg votes #' %}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}</span>
                         </div>
                     </div>
                 </div>
@@ -78,4 +71,5 @@ List the teams
     {% trans "You have no teams yet." %}
 </div>
 {% endif %}
+
 {% endblock %}
