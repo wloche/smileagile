@@ -36,6 +36,17 @@ class ViewsController extends \Core\Controller\Views
 
         $resource = $request->getAttribute('resource');
 
+        $mapper = new \Surveys\Mapper($this->getModule('db'));
+
+        /** @var $team Entity */
+        foreach ($resource as $team) {
+            try {
+                $team->setAttribute('surveysInfo', $mapper->getStatisticsByTeamId($team->getId()));
+            } catch (NotFound $e) {
+                $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
+            }
+        }
+
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
             'teams'        => $resource,
