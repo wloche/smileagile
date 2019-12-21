@@ -1,0 +1,67 @@
+{#
+Pricing template
+#}
+{% extends "layout.html" %}
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-pricingtable.min.css" rel="stylesheet"/>
+{% endblock %}
+{% block javascript %}
+{% endblock %}
+
+{% block content %}
+<div class="pricing-table">
+    <div class="pricing-plan">
+        <div class="plan-header">{% trans 'Trial (2 months)' %}</div>
+        <div class="plan-price"><span class="plan-price-amount">{% trans 'free' %}</span>{% trans ' for the first 2 months' %}</div>
+        <div class="plan-items">
+            <div class="plan-item">{% trans '1 team' %}</div>
+            <div class="plan-item">{% trans '10 votes max per survey' %}</div>
+            <div class="plan-item">{% trans 'Try-it for free: you\'ll love it!' %}</div>
+        </div>
+        <div class="plan-footer">
+            <button class="button is-fullwidth" disabled="disabled">{% trans 'Current plan' %}</button>
+        </div>
+    </div>
+
+    <div class="pricing-plan is-warning">
+        <div class="plan-header">{% trans 'Monthly' %}</div>
+        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span>10</span>{% trans '/month' %}</div>
+        <div class="plan-items">
+            <div class="plan-item">{% trans '5 team' %}</div>
+            <div class="plan-item">{% trans '15 votes max per survey' %}</div>
+            <div class="plan-item">{% trans 'Still not sure? Go with this no constraint plan.' %}</div>
+        </div>
+        <div class="plan-footer">
+            <button class="button is-fullwidth">{% trans 'Choose' %}</button>
+        </div>
+    </div>
+
+    <div class="pricing-plan is-active">
+        <div class="plan-header">{% trans 'Yearly' %}</div>
+        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span>100</span>{% trans '/year' %}</div>
+        <div class="plan-items">
+            <div class="plan-item">{% trans '5 team' %}</div>
+            <div class="plan-item">{% trans '15 votes max per survey' %}</div>
+            <div class="plan-item">{% trans 'Best deal!' %}</div>
+        </div>
+        <div class="plan-footer">
+            <button class="button is-fullwidth">{% trans 'Choose' %}</button>
+        </div>
+    </div>
+
+    <div class="pricing-plan">
+        <div class="plan-header">{% trans 'Customized' %}</div>
+        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span>??</span>/??</div>
+        <div class="plan-items">
+            <div class="plan-item">{% trans 'Contact-me to tell your requirements' %}</div>
+            <div class="plan-item">{% trans 'f.e. Multi-team report?' %}</div>
+            <div class="plan-item">-</div>
+        </div>
+        <div class="plan-footer">
+            <button class="button is-fullwidth">{% trans 'Contact' %}</button>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

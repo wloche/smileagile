@@ -13,6 +13,7 @@ use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 use Charts;
+use Guest;
 use Health;
 use Surveys;
 use Teams;
@@ -263,6 +264,14 @@ class App
             /* @uses \Teams\Controller::update() */
             $group->put('/teams/{team_id}', Teams\Controller::class . ':update')
                 ->setArgument('permission', 'teams.canUpdateOwn');
+        });
+        
+        $app->group('/views', function (RouteCollectorProxy $group) {
+            //--- Guests
+            /* @uses \Guest\Controller::pricing() */
+            $group->get('/guest/pricing', Guest\ViewsController::class . ':pricing')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
         });
 
         //*** Backdoor ***//
