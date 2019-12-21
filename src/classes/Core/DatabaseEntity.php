@@ -7,6 +7,8 @@
 
 namespace Core;
 
+use Core\Exception\Runtime;
+
 /**
  * Class DatabaseEntity
  *
@@ -15,7 +17,8 @@ namespace Core;
 abstract class DatabaseEntity extends Entity
 {
 
-    //abstract public function toArray($includeKey = true);
+    /** @var array Attributes */
+    private $attributes = [];
 
     /**
      * Get the primary key's value
@@ -23,5 +26,46 @@ abstract class DatabaseEntity extends Entity
      * @return mixed
      */
     abstract public function getId();
+
+    /**
+     * Set an attribute
+     *
+     * @param string $name
+     * @param mixed $value
+     * @return DatabaseEntity
+     *
+     * @throws Runtime
+     */
+    final public function setAttribute($name, $value): self
+    {
+        if (!is_string($name)) {
+            throw new Runtime(get_class($this) . '::' . __FUNCTION__ . '(): name must be a string');
+        }
+
+        $this->attributes[$name] = $value;
+        return $this;
+    }
+
+    /**
+     * Get a previously set attribute
+     *
+     * @param string $name
+     * @param mixed $default
+     *
+     * @return mixed|null
+     *
+     * @throws Runtime
+     */
+    final public function getAttribute($name, $default = null)
+    {
+        if (!is_string($name)) {
+            throw new Runtime(get_class($this) . '::' . __FUNCTION__ . '(): name must be a string');
+        }
+
+        if (array_key_exists($name, $this->attributes)) {
+            return $this->attributes[$name];
+        }
+        return $default;
+    }
 
 }
