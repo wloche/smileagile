@@ -33,6 +33,8 @@ List the teams
 
     <tbody>
     {% for team in teams %}
+        {% set too_many_opened = (team.getAttribute('surveysInfo')['opened'] > 1) %}
+        {% set at_least_one_opened = (team.getAttribute('surveysInfo')['opened'] >= 1) %}
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
             <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
             <td>
@@ -40,9 +42,9 @@ List the teams
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Opened' %}</span>
-                            <span class="tag {{ team.getAttribute('surveysInfo')['opened'] ?: 0 }} is-success">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
-                            <span class="tag is-dark">{% trans 'Votes' %}</span>
-                            <span class="tag is-success">{{ team.getAttribute('surveysInfo')['votes-on-opened'] ?: 0 }}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
+                            <span class="tag is-dark">{% trans 'Votes #' %}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['votes-on-opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     <div class="control">
@@ -59,7 +61,7 @@ List the teams
                     </div>
                 </div>
             </td>
-            <td><button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button></td>
+            <td><button class="button is-small {% if at_least_one_opened %} is-danger {% else %} is-link {% endif %} add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button></td>
             <td><button class="button is-small is-info chart" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></button></td>
         </tr>
     {% endfor %}
