@@ -38,4 +38,46 @@ class ViewsController extends \Core\Controller\Views
         return $response;
     }
 
+    /**
+     * Show the about
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function about(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.about.html', [
+            'page_title'    => _('About')
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the documentation
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function documentation(Request $request, Response $response, array $args): Response
+    {
+
+        $Parsedown = new \Parsedown();
+        echo $Parsedown->text('Hello _Parsedown_!'); # prints: <p>Hello <em>Parsedown</em>!</p>
+
+        $this->getModule('view')->render($response, 'guest.pricing.html', [
+            'page_title'    => _('Documentation')
+        ]);
+
+        return $response;
+    }
+
+
+
 }

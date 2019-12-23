@@ -271,6 +271,9 @@ class App
             /* @uses \Guest\Controller::pricing() */
             $group->get('/guest/pricing', Guest\ViewsController::class . ':pricing')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            /* @uses \Guest\Controller::about() */
+            $group->get('/guest/about', Guest\ViewsController::class . ':about')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         });
 

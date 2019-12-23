@@ -1,0 +1,132 @@
+{#
+Pricing template
+#}
+{% extends "layout.html" %}
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-pricingtable.min.css" rel="stylesheet"/>
+{% endblock %}
+{% block javascript %}
+{% endblock %}
+
+{% block content %}
+<div class="list is-hoverable toc">
+    <a class="list-item" href="#about-product">{% trans "About this product" %}</a>
+    <a class="list-item" href="#about-author">{% trans "About the author" %}</a>
+</div>
+
+<div class="columns is-desktop">
+    <div class="column">
+
+        <article class="message is-info" id="about-product">
+            <div class="message-header">
+                {% trans "About this product" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Genesis" %}</h2>
+                    <p>
+                        {% trans "Informally inquiring the mood of my teams, has always been one of my 'management' pillars." %}
+                        {% trans "That started with some~ish beers at the pubs then I had some official budget for the teams lunch: a revolution for some companies!" %}
+                        {% trans "Though I had a clear picture of the team and desiderata from each individuals, I had no data to back me up when debating with my managers." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Data requested" %}</h2>
+                    <p>
+                    {% set newCountryNewCompany %}
+                    {% trans "New country (the USA %s), new company (%s), I needed official data." %}
+                    {% endset %}
+                    {{ var|default(newCountryNewCompany|trans|format('<i class="fas fa-flag-usa"></i>', '<i class="fas fa-car"></i> <a href="https://www.bmwgroup.com/" target="_blank">BMW</a>'))|raw }}
+
+                    <blockquote class="is-success">{% trans "Beyond the data, I was missing the trend on my teams' mood." %}</blockquote>
+
+                    {% set surveyMonkey %}
+                    {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
+                    {% endset %}
+                    {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
+
+                    {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
+                    {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
+                    {% trans "Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management." %}
+                    </p>
+                </div>
+
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "This product" %}</h2>
+                    <p>
+                        {% trans "Why creating a product if https://www.surveymonkey.com/ and Excel work well, you might wonder..." %}
+                        {% trans "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend." %}
+                        {% trans "As a user of Strava, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
+                        {% trans "Eventually, I guess I missed coding!" %}
+                    </p>
+                </div>
+
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "More about the product" %}</h2>
+
+                    <button class="button is-link" href="/views/guest/about-product">
+                    <span class="icon">
+                      <i class="fas fa-images"></i>
+                    </span>
+                        <span>{% trans "Here it is!" %}</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="column">
+        <article class="message is-info" id="about-author">
+            <div class="message-header">
+                {% trans "About the author" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <h2 class="subtitle is-3">Wilfried Loche</h2>
+                    <p class="is-spaced">As a dynamic, highly motivated and technically talented IT professional I have a history of success translating a technical vision into actionable development plans and leading teams to achieve ambitious goals. I am a dedicated, innovative DevOps professional and a hard worker who values diversity. I expect a lot from myself and my team. I bring transparent communication and a good humored, positive attitude to everything I do from leading highly effective development teams to acting as team captain of the Bike to Work event.</p>
+                    <blockquote class="is-success">I am an innovator who never gives up, fueled by countless cups of tea.</blockquote>
+                    <p class="is-spaced">In my most recent role as Scrum Master at BMW Technologies, I created Smile Agile, a tool for measuring team satisfaction to improve retention by identifying emerging trends after each sprint.</p>
+                    <p class="is-spaced">As a native of France who lives in Chicago and has worked for Expedia in India, I have an appreciation of different perspectives, respect the value of global collaboration and have an ability to transcend cultural barriers. I have a well-deserved reputation as a tolerant, proactive team leader and an insightful mentor.</p>
+                    <blockquote class="is-success">Together, we can accomplish more!</blockquote>
+                    <p>I have had the honor of leading some truly exceptional teams, including increasing team productivity 100% over 9 months and accelerating delivery cadence 100% in 6 months at Expedia by creating a positive, highly collaborative environment and modeling a robust work ethic that inspires teams to overachieve goals.</p>
+                </div>
+                <div>
+                    <h2 class="subtitle is-3">Strengths</h2>
+                    <div class="tags">
+                        <span class="tag is-primary is-light">{% trans "Program Management" %}</span>
+                        <span class="tag is-primary">{% trans "Engineering Management" %}</span>
+                        <span class="tag is-primary">{% trans "Software Development" %}</span>
+                        <span class="tag is-info is-light">{% trans "iOS Apps" %}</span>
+                        <span class="tag is-info is-light">{% trans "Android Apps" %}</span>
+                        <span class="tag is-primary is-light">{% trans "Mobile Computing" %}</span>
+                        <span class="tag is-primary">{% trans "Cloud Computing/SaaS" %}</span>
+                        <span class="tag is-primary">{% trans "Risk Management" %}</span>
+                        <span class="tag is-primary">{% trans "DevOps Team Leadership" %}</span>
+                        <span class="tag is-primary">{% trans "Project Management Tools" %}</span>
+                        <span class="tag is-primary">{% trans "Multicultural Team Leadership" %}</span>
+                        <span class="tag is-primary">{% trans "Diversity" %}</span>
+                        <span class="tag is-info is-light">{% trans "QA, Testing & Documentation" %}</span>
+                        <span class="tag is-primary">{% trans "Product Vision & Roadmap" %}</span>
+                        <span class="tag is-primary">{% trans "Agile, Waterfall & Kanban Development Methodology" %}</span>
+                        <span class="tag is-info is-light">{% trans "Traffic Management & Analysis" %}</span>
+                        <span class="tag is-info is-light">{% trans "Service Oriented Architecture (SOA)" %}</span>
+                        <span class="tag is-primary">{% trans "Leading Onshore & Offshore Teams" %}</span>
+                        <span class="tag is-info is-light">{% trans "Development Standards" %}</span>
+                        <span class="tag is-primary">{% trans "Employee Engagement" %}</span>
+                        <span class="tag is-primary">{% trans "Employee Retention" %}</span>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="subtitle is-3">{% trans "More about me" %}</h2>
+                    <p>{% trans "Feel free to contact me: " %}
+                    <ul>
+                        <li><i class="fab fa-linkedin"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link">{% trans "LinkedIn profile" %}</a></li>
+                        <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" target="_blank">wilfried.wl.loche@gmail.com</a></li>
+                    </ul>
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

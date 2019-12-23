@@ -59,3 +59,36 @@ label[for="survey_pattern"] span {
     background-color: #23d160;
     color: #fff;
 }
+
+/* About (but generic) */
+.message-body div {
+    margin-top: 1rem;
+}
+.message-body div:first-child {
+    margin-top: 0rem;
+}
+
+.fa-linkedin {
+    color: #0077b5;
+    /* #FFFFFF */
+}
+
+article p.is-spaced {
+    margin-bottom: .5rem;
+}
+article p.is-spaced:last-child {
+    margin-bottom: 0;
+}
+
+/* https://codepen.io/shirohana/pen/VMbjjw */
+.content blockquote.is-success {
+    background-color: #ddf9e7;
+    border-color: #4ae07e;
+    color: #00947e;
+}
+
+@media screen and (min-width: 1024px) {
+    .toc {
+        display: none !important;
+    }
+}
