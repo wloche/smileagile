@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page_title | escape }}</title>
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script defer src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.5.0/js/all.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/js-cookie@beta/dist/js.cookie.min.js"></script>
     <script src="/js/main.js"></script>
     {% block javascript %}
     {% endblock %}
-    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.5/css/bulma.min.css"/>
+    <link type="text/css" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.8.0/css/bulma.min.css"/>
     {% block stylesheets %}
     {% endblock %}
     <link type="text/css" rel="stylesheet" href="/css/main.css"/>
@@ -56,11 +56,11 @@
                     <a class="navbar-item" href="/views/guest/about">
                         {% trans 'About' %}
                     </a>
-                    <a class="navbar-item" href="/views/contact">
+                    <a class="navbar-item" href="/views/guest/contact">
                         {% trans 'Contact' %}
                     </a>
                     <hr class="navbar-divider">
-                    <a class="navbar-item" href="/views/bugs">
+                    <a class="navbar-item" href="/views/guest/bugs">
                         {% trans 'Report an issue' %}
                     </a>
                 </div>
@@ -71,10 +71,13 @@
             <div class="navbar-item">
                 <div class="buttons">
                     <a class="button is-primary" href="/views/users/signup">
-                        <strong>Sign up</strong>
+                        <strong>{% trans 'Sign up' %}</strong>
                     </a>
-                    <a class="button is-light" href="/views/users/login">
-                        Log in
+                    <a class="button is-light" href="/views/users/auth">
+                        {% trans 'Log in' %}
+                    </a>
+                    <a class="button is-danger" href="/views/users/login">
+                        {% trans 'Log out' %}
                     </a>
                 </div>
             </div>
