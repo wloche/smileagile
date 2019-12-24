@@ -52,8 +52,13 @@ class AclMiddleware implements MiddlewareInterface
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
 
+        if ($permission === Acl::PRIVILEGE_GUEST) {
+            $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
+            return $handler->handle($request);
+        }
+
         $resource = $request->getAttribute('resource');
-        if ($resource !== null && $permission !== Acl::PRIVILEGE_NONE) {
+        if ($resource !== null && $permission !== Acl::PRIVILEGE_GUEST) {
             $token = $request->getAttribute('token');
             if (!is_array($token) || !array_key_exists('user-id', $token)) {
                 throw new Forbidden('Invalid token');
