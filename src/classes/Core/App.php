@@ -105,7 +105,7 @@ class App
             'secure' => false, // Waiting for HTTPS to be done
             'secret' => Env::getJwtSecret(),
             'path' => ['/api', '/views', '/teams'],
-            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
+            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/', '/views/guest/'],
             'logger' => $logger,
             'error' => function ($response, $arguments) use ($app) {
                 $routeParser = $app->getRouteCollector()->getRouteParser();
@@ -149,7 +149,6 @@ class App
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
-
     }
 
     /**
@@ -196,7 +195,8 @@ class App
 
             //- Votes
             /* @uses \Votes\Controller::form() */
-            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form');
+            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
             //- Users
             /* @uses \Users\ViewsController::auth() */
