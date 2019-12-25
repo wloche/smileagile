@@ -11,6 +11,11 @@ class Main {
         window.location.reload();
     }
 
+    login() {
+        const uri = window.location.pathname;
+        window.location.href = "/views/users/auth?back_uri=" + encodeURIComponent(uri);
+    }
+
     init() {
         if (Cookies.get('token')) {
             $("#login").addClass('is-hidden');
@@ -20,6 +25,12 @@ class Main {
             $("#logout").click(
                 function () {
                     new Main().logout();
+                }
+            );
+        } else {
+            $("#login").click(
+                function () {
+                    new Main().login();
                 }
             );
         }

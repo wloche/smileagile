@@ -70,12 +70,12 @@
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
-                    <a class="button is-primary" href="/views/users/signup">
+                    <a class="button is-primary" href="/views/users/signup" id="signup">
                         <strong>{% trans 'Sign up' %}</strong>
                     </a>
-                    <a class="button is-light" href="/views/users/auth">
+                    <button class="button is-light" id="login">
                         {% trans 'Log in' %}
-                    </a>
+                    </button>
                     <button class="button is-danger is-hidden" id="logout">
                         {% trans 'Log out' %}
                     </button>
