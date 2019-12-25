@@ -192,7 +192,7 @@ class App
             //- Votes
             /* @uses \Votes\Controller::form() */
             $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+                ->setArgument('permission', Acl::PRIVILEGE_NONE);
 
             //- Users
             /* @uses \Users\ViewsController::auth() */

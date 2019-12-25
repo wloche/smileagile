@@ -18,6 +18,8 @@ class Main {
 
     init() {
         if (Cookies.get('token')) {
+            $("#navbar").removeClass('is-hidden');
+
             $("#login").addClass('is-hidden');
             $("#signup").addClass('is-hidden');
 
