@@ -30,6 +30,9 @@ class AclMiddleware implements MiddlewareInterface
     /** @var Container */
     private $_container;
 
+    /** @var string Permissions */
+    private static $permission;
+
     /**
      * AclMiddleware constructor
      *
@@ -52,6 +55,7 @@ class AclMiddleware implements MiddlewareInterface
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        self::$permission = $permission;
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
             $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
@@ -106,6 +110,16 @@ class AclMiddleware implements MiddlewareInterface
             }
         }
         return false;
+    }
+
+    /**
+     * Return the current permission
+     *
+     * @return string
+     */
+    public static function getPermission(): string
+    {
+        return self::$permission;
     }
 
 }

@@ -9,6 +9,7 @@ namespace Core;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
+use Auth\AclMiddleware;
 
 /**
  * Class AppTwigExtension
@@ -49,6 +50,7 @@ class AppTwigExtension extends AbstractExtension
             new TwigFunction('adminEmail',        [$this, 'adminEmail']),
             new TwigFunction('adminEmailSubject', [$this, 'adminEmailSubject']),
             new TwigFunction('currentLocale',     [$this, 'currentLocale']),
+            new TwigFunction('aclPermission',     [$this, 'aclPermission']),
         ];
     }
 
@@ -110,6 +112,16 @@ class AppTwigExtension extends AbstractExtension
     public function currentLocale(): string
     {
         return Locale::getHtmlLocale();
+    }
+
+    /**
+     * Return the current permission
+     *
+     * @return string
+     */
+    public function aclPermission(): string
+    {
+        return AclMiddleware::getPermission();
     }
 
 }
