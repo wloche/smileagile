@@ -197,6 +197,9 @@ class App
             //- Users
             /* @uses \Users\ViewsController::auth() */
             $group->get('/users/auth', Users\ViewsController::class . ':auth')->setName('users.login');
+            /* @uses \Users\ViewsController::signup() */
+            $group->get('/users/signup', Users\ViewsController::class . ':signup')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
             //- Users
             /* @uses \Users\ViewsController::check() */
             $group->get('/users/check', Users\ViewsController::class . ':check');
