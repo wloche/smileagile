@@ -1,0 +1,101 @@
+<?php
+/**
+ * Class ViewsController
+ *
+ * @package Guest
+ */
+
+declare(strict_types=1);
+
+namespace Guest;
+
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+
+/**
+ * Class ViewsController
+ *
+ * @package Guest
+ */
+class ViewsController extends \Core\Controller\Views
+{
+
+    /**
+     * Show the home
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function home(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.home.html', [
+            'page_title'    => ''
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the pricing
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function pricing(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.pricing.html', [
+            'page_title'    => _('Pricing')
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the about
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function about(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.about.html', [
+            'page_title'    => _('About')
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the documentation
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function documentation(Request $request, Response $response, array $args): Response
+    {
+
+        $Parsedown = new \Parsedown();
+        echo $Parsedown->text('Hello _Parsedown_!'); # prints: <p>Hello <em>Parsedown</em>!</p>
+
+        $this->getModule('view')->render($response, 'guest.pricing.html', [
+            'page_title'    => _('Documentation')
+        ]);
+
+        return $response;
+    }
+
+
+
+}

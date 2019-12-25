@@ -12,27 +12,24 @@ use Auth\Acl;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
+
 use Charts;
+use Guest;
 use Health;
 use Surveys;
 use Teams;
 use Votes;
 use Users;
 
-use PDO;
-use PDOException;
 use Psr\Http\Message\ServerRequestInterface;
-use Slim\Exception\HttpMethodNotAllowedException;
-use Slim\Exception\HttpNotFoundException;
 use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
+use Slim\Psr7\Factory\UriFactory;
 
 use Tuupola\Middleware\JwtAuthentication;
-//use Tuupola\Middleware\HttpBasicAuthentication;
-//use Tuupola\Middleware\HttpBasicAuthentication\PdoAuthenticator;
 
 /**
  * Class App
@@ -101,14 +98,14 @@ class App
         $logger->pushHandler($rotating);
 
         $app->add(new JwtAuthentication([
-            'secure' => false, // Waiting for HTTPS to be done
+            'secure' => true,
             'secret' => Env::getJwtSecret(),
-            'path' => ['/api', '/views', '/teams'],
-            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/'],
-            'logger' => $logger,
+            'rules' => [ new \Auth\RequestAclRule() ],
             'error' => function ($response, $arguments) use ($app) {
                 $routeParser = $app->getRouteCollector()->getRouteParser();
-                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
+
+                $uri = (new UriFactory())->createUri($arguments['uri']);
+                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $uri->getPath()]);
 
                 return $response
                     ->withHeader('Location', $loginUrl)
@@ -148,7 +145,6 @@ class App
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
-
     }
 
     /**
@@ -195,7 +191,8 @@ class App
 
             //- Votes
             /* @uses \Votes\Controller::form() */
-            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form');
+            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form')
+                ->setArgument('permission', Acl::PRIVILEGE_NONE);
 
             //- Users
             /* @uses \Users\ViewsController::auth() */
@@ -228,8 +225,10 @@ class App
 
         //- Root/Core
 
-        /* @uses \Health\Controller::home() */
-        $app->get('/', Health\Controller::class . ':home');
+        /* @uses \Guest\ViewsController::home() */
+        $app->get('/', Guest\ViewsController::class . ':home')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
         /* @uses \Health\Controller::health() */
         $app->get('/health', Health\Controller::class . ':health');
 
@@ -264,10 +263,21 @@ class App
             $group->put('/teams/{team_id}', Teams\Controller::class . ':update')
                 ->setArgument('permission', 'teams.canUpdateOwn');
         });
+        
+        $app->group('/views', function (RouteCollectorProxy $group) {
+            //--- Guests
+            /* @uses \Guest\Controller::pricing() */
+            $group->get('/guest/pricing', Guest\ViewsController::class . ':pricing')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            /* @uses \Guest\Controller::about() */
+            $group->get('/guest/about', Guest\ViewsController::class . ':about')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+        });
 
         //*** Backdoor ***//
         $app->post('/backdoor/password', Users\ApiController::class . ':password')
-            ->setArgument('permission', Acl::PRIVILEGE_NONE);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
     }
 

@@ -10,6 +10,7 @@ namespace Auth;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
+use Core\Exception\Unauthorized;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -28,6 +29,9 @@ class AclMiddleware implements MiddlewareInterface
 
     /** @var Container */
     private $_container;
+
+    /** @var string Permissions */
+    private static $permission;
 
     /**
      * AclMiddleware constructor
@@ -51,12 +55,19 @@ class AclMiddleware implements MiddlewareInterface
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        self::$permission = $permission;
+
+        if ($permission === Acl::PRIVILEGE_GUEST) {
+            $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
+            return $handler->handle($request);
+        }
 
         $resource = $request->getAttribute('resource');
-        if ($resource !== null && $permission !== Acl::PRIVILEGE_NONE) {
+        if ($resource !== null && $permission !== Acl::PRIVILEGE_GUEST) {
             $token = $request->getAttribute('token');
             if (!is_array($token) || !array_key_exists('user-id', $token)) {
-                throw new Forbidden('Invalid token');
+                $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
+                throw new Unauthorized('Resource is protected and not logged in');
             }
 
             $mapper = new \Roles\Mapper($this->_container->get('db'));
@@ -64,7 +75,8 @@ class AclMiddleware implements MiddlewareInterface
 
             $bl = $this->_check($roles, $resource, $permission);
             if (!$bl) {
-                throw new Forbidden('Resource is not allowed');
+                $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
+                throw new Forbidden($request, 'Resource is not allowed for the logged in user');
             }
         } else {
             $error = __METHOD__ . "(): NOT PASSED: permission=$permission";
@@ -98,6 +110,16 @@ class AclMiddleware implements MiddlewareInterface
             }
         }
         return false;
+    }
+
+    /**
+     * Return the current permission
+     *
+     * @return string
+     */
+    public static function getPermission(): string
+    {
+        return self::$permission;
     }
 
 }
