@@ -76,9 +76,9 @@
                     <a class="button is-light" href="/views/users/auth">
                         {% trans 'Log in' %}
                     </a>
-                    <a class="button is-danger" href="/views/users/login">
+                    <button class="button is-danger is-hidden" id="logout">
                         {% trans 'Log out' %}
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -86,15 +86,9 @@
 </nav>
 
 <section class="section">
-    <h1 class="title has-logout">{{ page_title | escape }}</h1>
-    <button class="button is-danger is-small is-hidden" id="logout" aria-label="{% trans "Logout" %}">
-            <span class="icon is-small">
-                <i class="fas fa-sign-out-alt"></i>
-            </span>
-    </button>
-</section>
-
-<section class="section">
+{% if page_title %}
+<h1 class="title">{{ page_title | escape }}</h1>
+{% endif %}
 {% block content %}
 {% endblock %}
 </section>
