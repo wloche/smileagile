@@ -227,8 +227,10 @@ class App
 
         //- Root/Core
 
-        /* @uses \Health\Controller::home() */
-        $app->get('/', Health\Controller::class . ':home');
+        /* @uses \Guest\ViewsController::home() */
+        $app->get('/', Guest\ViewsController::class . ':home')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
         /* @uses \Health\Controller::health() */
         $app->get('/health', Health\Controller::class . ':health');
 

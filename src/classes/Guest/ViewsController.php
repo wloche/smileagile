@@ -21,6 +21,24 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /**
+     * Show the home
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function home(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.home.html', [
+            'page_title'    => ''
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the pricing
      *
      * @param Request  $request
