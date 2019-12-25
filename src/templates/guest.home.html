@@ -1,0 +1,93 @@
+{#
+Home template
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+{% endblock %}
+
+{% block content %}
+<article class="message is-info">
+    <div class="message-header">
+        {% trans "Welcome to SmileAgile.io!" %}
+    </div>
+    <div class="message-body">
+        {% trans "This product will help you to keep track of your teams' mood/happiness!" %}
+        {% trans "If you are a ScrumMaster (officially or not!), I created this product for you: " %}
+        <a class="is-link" href="/views/guest/about#about-product">{% trans "Read more about this product" %}</a>.
+    </div>
+</article>
+
+<div class="columns is-desktop">
+    <div class="column">
+
+        <article class="message is-info" id="faq">
+            <div class="message-header">
+                {% trans "FAQ" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "Is-it a finalized product?" %}</h3>
+                    <p>
+                        {% trans "Nope, as finalized might mean... its end of life!" %}
+                        {% trans "That being said, though fully operational for my teams, it's still in beta." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "What is missing to make it production ready?" %}</h3>
+                    <p>
+                        {% trans "Authentication and HTTPS is implemented, huge step achieved!" %}
+                        {% trans "The user registration is the next big piece." %}
+                        {% trans "Also, comments on votes are not exposed yet." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "What is the licence?" %}</h3>
+                    <p>
+                        {% trans "The code is under the" %}
+                        <a class="is-link" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "So, is is free?" %}</h3>
+                    <p>
+                        {% trans "The code is open source. Though AWS is not free!" %}
+                        {% trans "The code is open source. Nevertheless AWS is not free!" %}
+                        {% trans "I'm planning on proposing a cheap pricing, not to make tons or profit (well... I wouldn't be against it!), at least to balance my AWS bill." %}
+                        {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="column">
+        <article class="message is-info" id="contact">
+            <div class="message-header">
+                {% trans "Contact" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-id-card"></i> {% trans "Who am I?" %}</h3>
+                    <p>
+                        {% trans "Interested in knowing more about me? Here it is: " %}
+                        <a class="is-link" href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-at"></i> {% trans "Contact-me" %}</h3>
+                    <p>
+                        <a class="is-link" href="/views/guest/contact">{% trans "Go to the contact page" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-tag"></i> {% trans "Pricing" %}</h3>
+                    <p>
+                        <a class="is-link" href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}
