@@ -12,6 +12,7 @@ use Auth\Acl;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
+
 use Charts;
 use Guest;
 use Health;
@@ -20,20 +21,15 @@ use Teams;
 use Votes;
 use Users;
 
-use PDO;
-use PDOException;
 use Psr\Http\Message\ServerRequestInterface;
-use Slim\Exception\HttpMethodNotAllowedException;
-use Slim\Exception\HttpNotFoundException;
 use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
+use Slim\Psr7\Factory\UriFactory;
 
 use Tuupola\Middleware\JwtAuthentication;
-//use Tuupola\Middleware\HttpBasicAuthentication;
-//use Tuupola\Middleware\HttpBasicAuthentication\PdoAuthenticator;
 
 /**
  * Class App
@@ -107,7 +103,9 @@ class App
             'rules' => [ new \Auth\RequestAclRule() ],
             'error' => function ($response, $arguments) use ($app) {
                 $routeParser = $app->getRouteCollector()->getRouteParser();
-                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
+
+                $uri = (new UriFactory())->createUri($arguments['uri']);
+                $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $uri->getPath()]);
 
                 return $response
                     ->withHeader('Location', $loginUrl)
