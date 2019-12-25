@@ -104,9 +104,7 @@ class App
         $app->add(new JwtAuthentication([
             'secure' => true,
             'secret' => Env::getJwtSecret(),
-            'path' => ['/api', '/views', '/teams'],
-            'ignore' => ['/api/users/auth', '/views/users/auth', '/views/surveys/', '/views/guest/'],
-            'logger' => $logger,
+            'rules' => [ new \Auth\RequestAclRule() ],
             'error' => function ($response, $arguments) use ($app) {
                 $routeParser = $app->getRouteCollector()->getRouteParser();
                 $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $arguments['uri']]);
@@ -279,7 +277,7 @@ class App
 
         //*** Backdoor ***//
         $app->post('/backdoor/password', Users\ApiController::class . ':password')
-            ->setArgument('permission', Acl::PRIVILEGE_NONE);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
     }
 

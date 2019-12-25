@@ -10,6 +10,7 @@ namespace Auth;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
+use Core\Exception\Unauthorized;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -61,7 +62,8 @@ class AclMiddleware implements MiddlewareInterface
         if ($resource !== null && $permission !== Acl::PRIVILEGE_GUEST) {
             $token = $request->getAttribute('token');
             if (!is_array($token) || !array_key_exists('user-id', $token)) {
-                throw new Forbidden('Invalid token');
+                $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
+                throw new Unauthorized('Resource is protected and not logged in');
             }
 
             $mapper = new \Roles\Mapper($this->_container->get('db'));
@@ -69,7 +71,8 @@ class AclMiddleware implements MiddlewareInterface
 
             $bl = $this->_check($roles, $resource, $permission);
             if (!$bl) {
-                throw new Forbidden('Resource is not allowed');
+                $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
+                throw new Forbidden($request, 'Resource is not allowed for the logged in user');
             }
         } else {
             $error = __METHOD__ . "(): NOT PASSED: permission=$permission";
