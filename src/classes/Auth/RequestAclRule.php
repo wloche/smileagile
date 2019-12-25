@@ -1,0 +1,37 @@
+<?php
+/**
+ * Class RequestAclRule
+ *
+ * Rule to decide by route's permission whether the request should be authenticated or not.
+ *
+ * @package Auth
+ */
+
+declare(strict_types=1);
+
+namespace Auth;
+
+use Psr\Http\Message\ServerRequestInterface;
+use Slim\Routing\Route;
+use Slim\Routing\RouteContext;
+use Tuupola\Middleware\JwtAuthentication\RuleInterface;
+
+/**
+ * Class RequestAclRule
+ *
+ * Rule to decide by route's permission whether the request should be authenticated or not.
+ *
+ * @package Auth
+ */
+final class RequestAclRule implements RuleInterface
+{
+    public function __invoke(ServerRequestInterface $request): bool
+    {
+        $routeContext = RouteContext::fromRequest($request);
+        $route = $routeContext->getRoute();
+
+        /** @var $route Route */
+        $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        return ($permission !== Acl::PRIVILEGE_NONE && $permission !== Acl::PRIVILEGE_GUEST);
+    }
+}
