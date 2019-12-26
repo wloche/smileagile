@@ -23,14 +23,24 @@ CREATE TABLE `team_happiness`.`user` (
                                            `user_id` INT NOT NULL AUTO_INCREMENT,
                                            `uuid` VARCHAR(36) NOT NULL,
                                            `email` VARCHAR(255) NOT NULL,
+                                           `firstname` VARCHAR(255) NOT NULL,
+                                           `middlename` VARCHAR(255),
+                                           `lastname` VARCHAR(255) NOT NULL,
+                                           `plan` VARCHAR(20) NOT NULL DEFAULT 'trial',
+                                           `plan_expires` date,
+                                           `is_email_validated` tinyint NOT NULL default 0,
+                                           `is_active` tinyint NOT NULL default 0,
                                            `hash` VARCHAR(255) NOT NULL,
                                            `api_key` VARCHAR(36) NOT NULL,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                           `validated_on` DATETIME,
                                            PRIMARY KEY (`user_id`),
                                            UNIQUE INDEX `api_key_UNIQUE` (`uuid` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
-                                           UNIQUE INDEX `email_UNIQUE` (`email` ASC)
+                                           UNIQUE INDEX `email_UNIQUE` (`email` ASC),
+                                           CONSTRAINT `is_email_validated_CHECK` CHECK (is_email_validated = 0 or is_email_validated = 1),
+                                           CONSTRAINT `is_active_CHECK` CHECK (is_active = 0 or (is_active = 1 and is_email_validated = 1))
                                            );
 
 CREATE TABLE `team_happiness`.`role` (
