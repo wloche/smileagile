@@ -11,3 +11,5 @@ logs/
 # Ignore CDN CSS
 /public/css/bulma.css
 /public/css/bulma.min.css
+# Ignore non .min JS
+/public/js/bulma-steps.js
