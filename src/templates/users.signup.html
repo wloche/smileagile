@@ -4,7 +4,8 @@ Create a survey for a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="/js/bulma-steps.min.js"></script>
+<script src="/js/bulma-steps.js"></script>
+<!--<script src="/js/bulma-steps.min.js"></script>-->
 <script src="/js/users.signup.js"></script>
 {% endblock %}
 {% block stylesheets %}
@@ -12,7 +13,7 @@ Create a survey for a team
 {% endblock %}
 
 {% block content %}
-<div class="steps" id="stepsDemo">
+<div class="steps" id="stepsSignup">
     <div class="step-item is-active is-success">
         <div class="step-marker">1</div>
         <div class="step-details">
@@ -39,24 +40,23 @@ Create a survey for a team
     </div>
 
     <div class="steps-content">
-        {#
-        Account
-        #}
-        <div class="step-content has-text-centered is-active">
 
+        <div class="step-content has-text-centered is-active" content-step-id="0">
+            {#
+            Account
+            #}
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
                     <label class="label">{% trans "Email" %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
-                        <p class="control has-icons-left has-icons-right">
-                            <input class="input is-primary is-danger" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require">
+                        <p class="control has-icons-left">
+                            <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require" data-handler="email">
                             <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
-                            <span class="icon is-small is-right valid is-hidden"><i class="fas fa-check"></i></span>
                         </p>
-                        <p class="help is-danger invalid">{% trans "This email is invalid" %}</p>
-                        <p class="help is-danger mandatory">{% trans "The email is mandatory" %}</p>
+                        <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
                     </div>
                 </div>
             </div>
@@ -68,10 +68,10 @@ Create a survey for a team
                 <div class="field-body">
                     <div class="field">
                         <p class="control has-icons-left">
-                            <input class="input is-primary is-danger" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require">
+                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require">
                             <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                         </p>
-                        <p class="help is-danger mandatory">{% trans "The password is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
                     </div>
                 </div>
             </div>
@@ -82,19 +82,18 @@ Create a survey for a team
                 </div>
                 <div class="field-body">
                     <div class="field">
-                        <p class="control has-icons-left has-icons-right">
-                            <input class="input is-primary is-danger" type="password" name="password_confirm" id="password_confirm" placeholder="{% trans 'Confirm password' %}" data-validate="require">
+                        <p class="control has-icons-left">
+                            <input class="input is-primary" type="password" name="password_confirm" id="password_confirm" placeholder="{% trans 'Confirm password' %}" data-validate="require" data-handler="passwordConfirm">
                             <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
-                            <span class="icon is-small is-right valid is-hidden"><i class="fas fa-check"></i></span>
                         </p>
-                        <p class="help is-danger mandatory">{% trans "The confirmed password is mandatory" %}</p>
-                        <p class="help is-danger invalid">{% trans "The confirmed password is not identical to the password" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The confirmed password is mandatory" %}</p>
+                        <p class="help is-danger invalid is-hidden">{% trans "The confirmed password is not identical to the password" %}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="step-content has-text-centered">
+        <div class="step-content has-text-centered" content-step-id="1">
             {#
             Profile
             #}
@@ -104,11 +103,10 @@ Create a survey for a team
                 </div>
                 <div class="field-body">
                     <div class="field">
-                        <p class="control has-icons-right">
-                            <input class="input is-primary is-danger" name="firstname" id="firstname" type="text" placeholder="{% trans 'Firstname' %}" autofocus data-validate="require">
-                            <span class="icon is-small is-right valid is-hidden"><i class="fas fa-check"></i></span>
+                        <p class="control">
+                            <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'Firstname' %}" autofocus data-validate="require">
                         </p>
-                        <p class="help is-danger mandatory">{% trans "The firstname is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The firstname is mandatory" %}</p>
                     </div>
                 </div>
             </div>
@@ -130,17 +128,16 @@ Create a survey for a team
                 </div>
                 <div class="field-body">
                     <div class="field">
-                        <p class="control has-icons-right">
-                            <input class="input is-primary is-danger" name="lastname" id="lastname" type="text" placeholder="{% trans 'Lastname' %}" autofocus data-validate="require">
-                            <span class="icon is-small is-right valid is-hidden"><i class="fas fa-check"></i></span>
+                        <p class="control">
+                            <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Lastname' %}" autofocus data-validate="require">
                         </p>
-                        <p class="help is-danger mandatory">{% trans "The lastname is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The lastname is mandatory" %}</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="step-content has-text-centered">
+        <div class="step-content has-text-centered" content-step-id="2">
             {#
             Plan
             #}
@@ -223,7 +220,7 @@ Create a survey for a team
         </div>
     </div>
 
-    <div class="steps-actions">
+    <div class="steps-actions" content-step-id="3">
         <div class="steps-action">
             <a href="#" data-nav="previous" class="button is-light">Previous</a>
         </div>
