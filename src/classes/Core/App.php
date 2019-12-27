@@ -200,9 +200,9 @@ class App
             /* @uses \Users\ViewsController::signup() */
             $group->get('/users/signup', Users\ViewsController::class . ':signup')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            //- Users
-            /* @uses \Users\ViewsController::check() */
-            $group->get('/users/check', Users\ViewsController::class . ':check');
+            /* @uses \Users\ViewsController::emailValidation() */
+            $group->get('/users/email-validation/{user_uuid}', Users\ViewsController::class . ':emailValidation')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         });
 
         $app->group('/api', function (RouteCollectorProxy $group) {
@@ -211,6 +211,8 @@ class App
             $group->post('/users/auth', Users\ApiController::class . ':auth');
             /* @uses \Users\ApiController::create() */
             $group->post('/users', Users\ApiController::class . ':create');
+            /* @uses \Users\ApiController::emailValidation() */
+            $group->post('/users/email-validation', Users\ApiController::class . ':emailValidation');
 
             //- Surveys management (hence based on the team resource to fetch the ownership)
             /* @uses \Surveys\Controller::getAll() */
