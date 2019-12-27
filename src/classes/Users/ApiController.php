@@ -12,16 +12,13 @@ declare(strict_types=1);
 
 namespace Users;
 
-
+use Core\Exception\Conflict;
+use Core\Exception\BadRequest;
+use Core\Exception\Range;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-use Lcobucci\JWT\Builder;
-use Lcobucci\JWT\Signer\Key;
-use Lcobucci\JWT\Signer\Hmac\Sha256;
-
 use Core\Env;
-use Core\Settings;
 use Auth\Jwt;
 use Core\Exception\NotFound;
 
@@ -91,6 +88,7 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception\BadRequest
      * @throws \Core\Exception\Env
      * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception\Range
      */
     public function password(Request $request, Response $response, array $args): Response
     {
@@ -101,6 +99,46 @@ class ApiController extends \Core\Controller\Api
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(200);
+    }
+
+    /**
+     * Create a User
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws BadRequest
+     * @throws Range
+     */
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('logger')->addInfo("POST user");
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $user = new Entity($parsedBody);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user->computeHash($parsedBody['password']);
+            $newTeam = $mapper->save($user);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('User already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
 }

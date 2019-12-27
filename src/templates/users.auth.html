@@ -41,10 +41,8 @@ Create a survey for a team
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="email" name="email" id="email" value="" placeholder="Email">
-                    <span class="icon is-small is-left">
-                        <i class="fas fa-envelope"></i>
-                    </span>
+                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autocomplete="email">
+                    <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
             </div>
         </div>
@@ -57,10 +55,8 @@ Create a survey for a team
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="password" name="password" id="password" value="" placeholder="Password">
-                    <span class="icon is-small is-left">
-                        <i class="fas fa-lock"></i>
-                    </span>
+                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" autocomplete="current-password">
+                    <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                 </p>
             </div>
         </div>

@@ -1,0 +1,253 @@
+{#
+Create a survey for a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/bulma-steps.min.js"></script>
+<!--<script src="/js/bulma-steps.min.js"></script>-->
+<script src="/js/users.signup.js"></script>
+{% endblock %}
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-steps.min.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block content %}
+<form name="user" id="user">
+<div class="steps" id="stepsSignup">
+    <div class="step-item is-active is-completed">
+        <div class="step-marker">1</div>
+        <div class="step-details">
+            <p class="step-title">{% trans "Account" %}</p>
+        </div>
+    </div>
+    <div class="step-item">
+        <div class="step-marker">2</div>
+        <div class="step-details">
+            <p class="step-title">{% trans "Profile" %}</p>
+        </div>
+    </div>
+    <div class="step-item">
+        <div class="step-marker">3</div>
+        <div class="step-details">
+            <p class="step-title">{% trans "Plan" %}</p>
+        </div>
+    </div>
+    <div class="step-item">
+        <div class="step-marker">4</div>
+        <div class="step-details">
+            <p class="step-title">{% trans "Activation" %}</p>
+        </div>
+    </div>
+
+    <div class="steps-content">
+
+        <div class="step-content has-text-centered" content-step-id="0">
+            {#
+            Account
+            #}
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Email" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control has-icons-left">
+                            <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete="email">
+                            <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+                        </p>
+                        <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Password" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control has-icons-left">
+                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require" autocomplete="new-password">
+                            <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
+                        </p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Confirm password" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control has-icons-left">
+                            <input class="input is-primary" type="password" name="password_confirm" id="password_confirm" placeholder="{% trans 'Confirm password' %}" data-validate="require" data-handler="passwordConfirm" autocomplete="new-password">
+                            <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
+                        </p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The confirmed password is mandatory" %}</p>
+                        <p class="help is-danger invalid is-hidden">{% trans "The confirmed password is not identical to the password" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content has-text-centered" content-step-id="1">
+            {#
+            Profile
+            #}
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Firstname" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control">
+                            <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'Firstname' %}" autofocus data-validate="require" autocomplete="fname">
+                        </p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The firstname is mandatory" %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Middlename" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control has-icons-right">
+                            <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middlename' %}" autofocus autocomplete="mname">
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label">{% trans "Lastname" %}</label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <p class="control">
+                            <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Lastname' %}" autofocus data-validate="require" autocomplete="lname">
+                        </p>
+                        <p class="help is-danger mandatory is-hidden">{% trans "The lastname is mandatory" %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content has-text-centered" content-step-id="2">
+            {#
+            Plan
+            #}
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label"> </label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <div class="control">
+                            <label class="radio">
+                                <input type="radio" name="plan" checked value="beta">
+                                {% trans "Pilote (a.k.a. beta test)" %}
+                            </label>
+                        </div>
+                        <p class="help is-info">{% trans "When the beta phase is completed, a 50% discount will be offered to reward your help on improving the product." %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label"> </label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <div class="control">
+                            <label class="radio" disabled>
+                                <input type="radio" name="plan" value="trial" disabled>
+                                {% trans "Trial (time limited)" %}
+                            </label>
+                        </div>
+                        <p class="help is-info">{% trans "A trial period of 2 months before you decide to subscribe." %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label"> </label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <div class="control">
+                            <label class="radio" disabled>
+                                <input type="radio" name="plan" value="monthly" disabled>
+                                {% trans "Monthly" %}
+                            </label>
+                        </div>
+                        <p class="help is-info">
+                            {% trans "Refer the plans to see what's included: " %}
+                            <a class="is-link" href="/views/guest/pricing" target="_blank">{% trans "Pricing" %}</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="field is-horizontal">
+                <div class="field-label is-normal">
+                    <label class="label"> </label>
+                </div>
+                <div class="field-body">
+                    <div class="field">
+                        <div class="control">
+                            <label class="radio" disabled>
+                                <input type="radio" name="plan" value="yearly" disabled>
+                                {% trans "Yearly" %}
+                            </label>
+                        </div>
+                        <p class="help is-info">
+                            {% trans "Refer the plans to see what's included: " %}
+                            <a class="is-link" href="/views/guest/pricing" target="_blank">{% trans "Pricing" %}</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content has-text-centered">
+            <h1 class="title is-4">{% trans "Almost done!" %}</h1>
+            <h1 class="is-info">{% trans "When you click on the Sign Up button, an email has been sent: follow the instructions to confirm your email." %}</h1>
+
+            <div id="submitted-error" class="notification is-danger is-hidden">
+                {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+            </div>
+            <div id="submitted-error-409" class="notification is-danger is-hidden">
+                {% trans "This email is already used. Please, go back and use another one. Then submit again." %}
+            </div>
+            <div id="submitted-complete" class="notification is-success is-hidden">
+                <p class="is-info">{% trans "Once your email is confirmed, the administrator will proceed with your account." %}</p>
+                <p class="is-info">{% trans "You'll receive an email when your account is activated." %}</p>
+            </div>
+
+            <div class="field is-grouped is-grouped-centered">
+                <div class="control">
+                    <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
+                        {% trans "Sign Up" %}
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="steps-actions" content-step-id="3">
+        <div class="steps-action">
+            <a href="#" data-nav="previous" class="button is-light">Previous</a>
+        </div>
+        <div class="steps-action">
+            <a href="#" data-nav="next" class="button is-light">Next</a>
+        </div>
+    </div>
+</div>
+</form>
+{% endblock %}

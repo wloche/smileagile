@@ -81,3 +81,8 @@ article p.is-spaced:last-child {
         display: none !important;
     }
 }
+
+/* users.signup (but any forms) */
+.help {
+    text-align: left !important;
+}
