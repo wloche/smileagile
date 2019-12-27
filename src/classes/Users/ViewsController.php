@@ -87,6 +87,20 @@ class ViewsController extends \Core\Controller\Views
             $user = null;
         }
 
+        if ($user->getIsActive()) {
+            // Step 4: login
+            return $response
+                ->withHeader('Location', '/views/users/login')
+                ->withStatus(302);
+        }
+
+        if ($user->getIsEmailValidated()) {
+            // Step 3: login
+            return $response
+                ->withHeader('Location', '/views/users/activation')
+                ->withStatus(302);
+        }
+
         $this->getModule('view')->render($response, 'users.email-validation.html', [
             'page_title' => _('Email validation'),
             'user'       => $user
