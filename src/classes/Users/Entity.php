@@ -7,6 +7,8 @@
 
 namespace Users;
 
+use Core\Exception\Range;
+
 /**
  * Class Entity
  *
@@ -21,19 +23,53 @@ class Entity extends \Core\DatabaseEntity
     protected $user_id;
     /** @var string uuid */
     protected $uuid;
+
     /** @var string email */
     protected $email;
+    /** @var string firstname */
+    protected $firstname;
+    /** @var string middlename */
+    protected $middlename;
+    /** @var string lastname */
+    protected $lastname;
+
+    /** @var string plan */
+    protected $plan;
+    /** @var string plan_expires */
+    protected $plan_expires;
+
+    /** @var bool is_email_validated */
+    protected $is_email_validated;
+    /** @var bool is_active */
+    protected $is_active;
+
     /** @var string hash */
     protected $hash;
+
+    /** @var array Mandatory attributes */
+    protected static $mandatoryAttributes = [
+        'email',
+        'firstname',
+        'lastname',
+        'plan'
+    ];
 
     /**
      * Accept an array of data matching properties of this class
      * and create the class
      *
      * @param array $data The data to use to create
+     *
+     * @throws Range On missing mandatory attributes
      */
     public function __construct(array $data)
     {
+        foreach (static::$mandatoryAttributes as $attribute) {
+            if (!isset($data[$attribute])) {
+                throw new Range("'$attribute' is mandatory");
+            }
+        }
+
         // no id if we're creating
         if (isset($data['user_id'])) {
             $this->user_id = (int) $data['user_id'];
@@ -49,8 +85,18 @@ class Entity extends \Core\DatabaseEntity
             $this->uuid = $data['uuid'];
         }
 
-        $this->email = $data['email'];
-        $this->hash  = $data['hash'];
+        $this->email      = $data['email'];
+        $this->firstname  = $data['firstname'];
+        $this->middlename = $data['middlename'] ?? '';
+        $this->lastname   = $data['lastname'];
+
+        $this->plan         = $data['plan'];
+        $this->plan_expires = $data['plan_expires'];
+
+        $this->is_email_validated = (bool) ($data['is_email_validated'] ?? false);
+        $this->is_active =          (bool) ($data['is_active'] ?? false);
+
+        $this->hash  = $data['hash'] ?? '';
     }
 
     /**
@@ -76,7 +122,6 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->getUserId();
     }
-
     /**
      * Get user_id
      * @return int
@@ -85,7 +130,6 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->user_id;
     }
-
     /**
      * Get uuid
      * @return string
@@ -94,7 +138,6 @@ class Entity extends \Core\DatabaseEntity
     {
         return $this->uuid;
     }
-
     /**
      * Get email
      * @return string
@@ -102,6 +145,67 @@ class Entity extends \Core\DatabaseEntity
     public function getEmail(): string
     {
         return $this->email;
+    }
+
+
+    /**
+     * Get firstname
+     * @return string
+     */
+    public function getFirstname(): string
+    {
+        return $this->firstname;
+    }
+    /**
+     * Get middlename
+     * @return string
+     */
+    public function getMiddlename(): ?string
+    {
+        return $this->middlename;
+    }
+    /**
+     * Get lastname
+     * @return string
+     */
+    public function getLastname(): string
+    {
+        return $this->lastname;
+    }
+
+
+    /**
+     * Get plan
+     * @return string
+     */
+    public function getPlan(): string
+    {
+        return $this->plan;
+    }
+    /**
+     * Get plan_expires
+     * @return string
+     */
+    public function getPlanExpires(): ?string
+    {
+        return $this->plan_expires;
+    }
+
+    /**
+     * Get is_email_validated
+     * @return string
+     */
+    public function getIsEmailValidated(): string
+    {
+        return $this->is_email_validated;
+    }
+    /**
+     * Get is_active
+     * @return string
+     */
+    public function getIsActive(): string
+    {
+        return $this->is_active;
     }
 
     /**
@@ -161,7 +265,7 @@ class Entity extends \Core\DatabaseEntity
         if ($hash === false) {
             throw new \Core\Exception\Runtime('Cannot compute the hash');
         }
-        var_dump($password, $hash);
+        //var_dump($password, $hash);
         $this->hash = $hash;
     }
 
@@ -175,8 +279,19 @@ class Entity extends \Core\DatabaseEntity
                 $includeKey ? ['user_id' => $this->getUserId()] : [],
                 [
                     'uuid'      => $this->getUuid(),
-                    'email'     => $this->getEmail(),
-                    'hash'      => $this->getHash()
+
+                    'email'      => $this->getEmail(),
+                    'firstname'  => $this->getFirstname(),
+                    'middlename' => $this->getMiddlename(),
+                    'lastname'   => $this->getLastname(),
+
+                    'plan'         => $this->getPlan(),
+                    'plan_expires' => $this->getPlanExpires(),
+
+                    'is_email_validated' => $this->getIsEmailValidated(),
+                    'is_active'          => $this->getIsActive(),
+
+                    'hash' => $this->getHash()
                 ]
             );
     }

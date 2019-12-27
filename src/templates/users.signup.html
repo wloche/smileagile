@@ -4,7 +4,7 @@ Create a survey for a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="/js/bulma-steps.js"></script>
+<script src="/js/bulma-steps.min.js"></script>
 <!--<script src="/js/bulma-steps.min.js"></script>-->
 <script src="/js/users.signup.js"></script>
 {% endblock %}
@@ -13,9 +13,9 @@ Create a survey for a team
 {% endblock %}
 
 {% block content %}
-<form name="user">
+<form name="user" id="user">
 <div class="steps" id="stepsSignup">
-    <div class="step-item is-active is-success">
+    <div class="step-item is-active is-completed">
         <div class="step-marker">1</div>
         <div class="step-details">
             <p class="step-title">{% trans "Account" %}</p>
@@ -42,7 +42,7 @@ Create a survey for a team
 
     <div class="steps-content">
 
-        <div class="step-content has-text-centered is-active" content-step-id="0">
+        <div class="step-content has-text-centered" content-step-id="0">
             {#
             Account
             #}
@@ -215,9 +215,28 @@ Create a survey for a team
         </div>
 
         <div class="step-content has-text-centered">
-            <h1 class="title is-4">{% trans "An email has been sent: follow the instructions to confirm your email." %}</h1>
-            <p class="is-info">{% trans "Once your email is confirmed, the administrator will proceed with your account." %}</p>
-            <p class="is-info">{% trans "You'll receive an email when your account is activated." %}</p>
+            <h1 class="title is-4">{% trans "Almost done!" %}</h1>
+            <h1 class="is-info">{% trans "When you click on the Sign Up button, an email has been sent: follow the instructions to confirm your email." %}</h1>
+
+            <div id="submitted-error" class="notification is-danger is-hidden">
+                {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+            </div>
+            <div id="submitted-error-409" class="notification is-danger is-hidden">
+                {% trans "This email is already used. Please, go back and use another one. Then submit again." %}
+            </div>
+            <div id="submitted-complete" class="notification is-success is-hidden">
+                <p class="is-info">{% trans "Once your email is confirmed, the administrator will proceed with your account." %}</p>
+                <p class="is-info">{% trans "You'll receive an email when your account is activated." %}</p>
+            </div>
+
+            <div class="field is-grouped is-grouped-centered">
+                <div class="control">
+                    <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
+                        {% trans "Sign Up" %}
+                    </button>
+                </div>
+            </div>
+
         </div>
     </div>
 
