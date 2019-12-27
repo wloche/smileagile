@@ -211,6 +211,8 @@ class App
             $group->post('/users/auth', Users\ApiController::class . ':auth');
             /* @uses \Users\ApiController::create() */
             $group->post('/users', Users\ApiController::class . ':create');
+            /* @uses \Users\ApiController::emailValidation() */
+            $group->post('/users/email-validation', Users\ApiController::class . ':emailValidation');
 
             //- Surveys management (hence based on the team resource to fetch the ownership)
             /* @uses \Surveys\Controller::getAll() */

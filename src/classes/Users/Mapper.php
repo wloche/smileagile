@@ -9,6 +9,7 @@ namespace Users;
 
 use Core\Exception\NotFound;
 use Core\Exception\Range;
+use Core\Exception\Runtime;
 
 /**
  * Class Mapper
@@ -49,6 +50,7 @@ class Mapper extends \Core\Mapper
 
         throw new NotFound("User id='$user_id' does not exist");
     }
+
     /**
      * Get a user of a given email
      *
@@ -57,6 +59,7 @@ class Mapper extends \Core\Mapper
      * @return Entity
      *
      * @throws NotFound
+     * @throws Range
      */
     public function getByEmail($email): Entity
     {
@@ -74,6 +77,34 @@ class Mapper extends \Core\Mapper
         }
 
         throw new NotFound('Either the email and/or the password is wrong');
+    }
+
+    /**
+     * Get a User by its UUID
+     *
+     * @param $uuid
+     *
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     */
+    public function getByUuid($uuid): Entity
+    {
+        $sql = 'SELECT *
+            from user
+            where uuid = :uuid';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['uuid' => $uuid]);
+        if ($result) {
+            $row = $stmt->fetch();
+            if ($row !== false) {
+                return new Entity($row);
+            }
+        }
+
+        throw new NotFound('The UUID is not not found');
     }
 
     /**
@@ -102,6 +133,31 @@ class Mapper extends \Core\Mapper
 
         $entity->setId($this->db->lastInsertId());
         return $entity;
+    }
+
+    /**
+     * Update is_email_validated
+     *
+     * @param Entity $user
+     * @param bool $bl
+     *
+     * @throws Runtime
+     */
+    public function setIsEmailValidated(Entity $user, $bl = true): void
+    {
+        $sql = 'update user set is_email_validated = :is_email_validated where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'user_id'            => $user->getId(),
+                'is_email_validated' => (int) $bl
+            ]
+        );
+
+        if (!$result) {
+            throw new Runtime('Could not update is_email_validated');
+        }
     }
 
 }
