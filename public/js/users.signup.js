@@ -13,7 +13,66 @@ class UsersSignup {
             }
         });
 
+        $("#button-submit").click(
+            function () {
+                new UsersSignup().submit();
+            }
+        );
+
         this.resetForm();
+    }
+
+    serializedArrayToObject(a) {
+        let o = {};
+        $(a).each(function(index, elt){
+            o[elt.name] = elt.value;
+        });
+        return o;
+    }
+
+    submit() {
+        this.disableButtons();
+        const data = this.serializedArrayToObject($("#user").serializeArray());
+
+        let jqxhr = $.ajax({
+            url: "/api/users",
+            type: "POST",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            new UsersSignup().submitted(jqXHR);
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 409) {
+                $("#submitted-error-409").show();
+            } else {
+                $("#submitted-error").show();
+            }
+            new UsersSignup().enableButtons();
+        });
+    }
+
+    submitted(jqXHR) {
+        $("#submitted-complete").show();
+        $("#button-submit").hide();
+
+        //--- Back to the requested URI
+        //window.location.href = this.getUrlParam('back_uri', '/');
+    }
+
+    disableButtons() {
+        $('a[data-nav="previous"]').attr("disabled", "disabled");
+        $("#button-submit").addClass("is-loading");
+        $("#button-submit").prop('disabled', true);
+    }
+
+    enableButtons() {
+        $('a[data-nav="previous"]').removeAttr("disabled");
+        $("#button-submit").removeClass("is-loading");
+        $("#button-submit").prop('disabled', false);
+    }
+
+    resetNotifications() {
+        $(".notification").hide().removeClass("is-hidden");
     }
 
     resetForm() {
@@ -83,6 +142,7 @@ class UsersSignup {
  */
 class UsersSignupSteps {
     beforeNextStep(step_id) {
+        console.log("beforeNextStep(): " + step_id);
         //--- Removing any previously error marked
         $('div.step-content[content-step-id="' + step_id + '"] .label.has-text-danger').removeClass("has-text-danger")
 
@@ -96,25 +156,28 @@ class UsersSignupSteps {
                 }
             );
         }
+
         if (count > 0) {
             //--- Errors still reported
             return [ count ];
-        } else {
-            return [];
+        } else if (step_id == 2) {
+            //$.delay(2000);
         }
+        return [];
     }
     onShowStep(step_id) {
-        // console.log("onShowStep(): " + step_id);
+        console.log("onShowStep(): " + step_id);
         if (step_id == 3) {
+            new UsersSignup().resetNotifications()
             //--- Too late to go back!
-            $('a[data-nav="previous"]').attr("disabled", "disabled");
+            // $('a[data-nav="previous"]').attr("disabled", "disabled");
         }
     }
-    // onFinishSteps() {
-    //     //--- Can no longer go back!
-    //     // console.log("onFinishSteps");
-    //     $('a[data-nav="previous"]').attr("disabled", "disabled");
-    // }
+    onFinishSteps(step_id) {
+        //--- Can no longer go back!
+        // console.log("onFinishSteps: " + step_id);
+        //$('a[data-nav="previous"]').attr("disabled", "disabled");
+    }
     // onErrorSteps(errors) {
     //     console.log("errorsSteps():");
     //     console.log(errors);
@@ -123,13 +186,14 @@ class UsersSignupSteps {
 
 $(document).ready(function() {
     new UsersSignup().init();
+
     bulmaSteps.attach(
         ".steps",
         {
             beforeNext: function (current_id) { return new UsersSignupSteps().beforeNextStep(current_id)},
             onShow:     function (current_id) { return new UsersSignupSteps().onShowStep(current_id)},
-            // onFinish:   function () { return new UsersSignup().onFinishSteps()},
-            // onError:    function (errors) { return new UsersSignup().onErrorSteps(errors)},
+            onFinish:   function (current_id) { return new UsersSignupSteps().onFinishSteps(current_id)},
+            // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }
     );
 });

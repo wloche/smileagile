@@ -76,4 +76,32 @@ class Mapper extends \Core\Mapper
         throw new NotFound('Either the email and/or the password is wrong');
     }
 
+    /**
+     * Save a User
+     *
+     * @param Entity $user
+     *
+     * @return Entity
+     *
+     * @throws Runtime
+     */
+    public function save(Entity $user): Entity
+    {
+        $entity = clone $user;
+
+        $sql = 'insert into user
+            (uuid, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
+            (:uuid, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(false));
+
+        if (!$result) {
+            throw new Runtime('Could not save record');
+        }
+
+        $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
+
 }
