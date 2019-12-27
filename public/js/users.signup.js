@@ -142,7 +142,7 @@ class UsersSignup {
  */
 class UsersSignupSteps {
     beforeNextStep(step_id) {
-        console.log("beforeNextStep(): " + step_id);
+        // console.log("beforeNextStep(): " + step_id);
         //--- Removing any previously error marked
         $('div.step-content[content-step-id="' + step_id + '"] .label.has-text-danger').removeClass("has-text-danger")
 
@@ -166,7 +166,7 @@ class UsersSignupSteps {
         return [];
     }
     onShowStep(step_id) {
-        console.log("onShowStep(): " + step_id);
+        // console.log("onShowStep(): " + step_id);
         if (step_id == 3) {
             new UsersSignup().resetNotifications()
             //--- Too late to go back!
