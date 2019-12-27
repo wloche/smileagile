@@ -1,0 +1,199 @@
+/**
+ * Users Signup logic
+ *
+ * @namespace Users
+ */
+class UsersSignup {
+    init() {
+        $('.input[data-validate="require"]').keyup(function (event) {
+            const notEmpty = new UsersSignup().toggleMandatoryElement($(this));
+            const handler = $(this).attr("data-handler");
+            if (handler) {
+                new UsersSignup().toggleValidateElement($(this), handler);
+            }
+        });
+
+        $("#button-submit").click(
+            function () {
+                new UsersSignup().submit();
+            }
+        );
+
+        this.resetForm();
+    }
+
+    serializedArrayToObject(a) {
+        let o = {};
+        $(a).each(function(index, elt){
+            o[elt.name] = elt.value;
+        });
+        return o;
+    }
+
+    submit() {
+        this.disableButtons();
+        const data = this.serializedArrayToObject($("#user").serializeArray());
+
+        let jqxhr = $.ajax({
+            url: "/api/users",
+            type: "POST",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            new UsersSignup().submitted(jqXHR);
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 409) {
+                $("#submitted-error-409").show();
+            } else {
+                $("#submitted-error").show();
+            }
+            new UsersSignup().enableButtons();
+        });
+    }
+
+    submitted(jqXHR) {
+        $("#submitted-complete").show();
+        $("#button-submit").hide();
+
+        //--- Back to the requested URI
+        //window.location.href = this.getUrlParam('back_uri', '/');
+    }
+
+    disableButtons() {
+        $('a[data-nav="previous"]').attr("disabled", "disabled");
+        $("#button-submit").addClass("is-loading");
+        $("#button-submit").prop('disabled', true);
+    }
+
+    enableButtons() {
+        $('a[data-nav="previous"]').removeAttr("disabled");
+        $("#button-submit").removeClass("is-loading");
+        $("#button-submit").prop('disabled', false);
+    }
+
+    resetNotifications() {
+        $(".notification").hide().removeClass("is-hidden");
+    }
+
+    resetForm() {
+        $(".help.mandatory").hide().removeClass("is-hidden");
+        $(".help.invalid").hide().removeClass("is-hidden");
+
+        $('.input[data-validate="require"]').each(function (index) {
+            new UsersSignup().toggleMandatoryElement($(this), false);
+        });
+    }
+
+    // https://www.w3resource.com/javascript/form/email-validation.php
+    isValidEmail(email) {
+        return (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
+    }
+
+    toggleValidateElement(elt, handler) {
+        let bl = true;
+        switch (handler) {
+            case 'email':
+                bl = this.isValidEmail(elt.val());
+                break;
+            case 'passwordConfirm':
+                bl = elt.val() === $("#password").val();
+                break;
+            default:
+                console.debug(elt.attr("id") + ": " + handler + " is not implemented");
+                return;
+        }
+        this.toggleValidElement(elt, bl);
+    }
+
+    toggleMandatoryElement(elt, showHelper = true) {
+        const val = elt.val();
+        const eltHelp = elt.parents(".field").find(".help.mandatory");
+        if (val !== "") {
+            eltHelp.hide();
+            elt.removeClass("is-danger");
+        } else {
+            if (showHelper) {
+                eltHelp.show();
+            }
+            elt.addClass("is-danger");
+        }
+        return val !== "";
+    }
+
+    toggleValidElement(elt, isValid) {
+        const eltHelp = elt.parents(".field").find(".help.invalid");
+        if (!elt.val()) {
+            //--- Empty value
+            eltHelp.hide();
+        } else if (isValid) {
+            eltHelp.hide();
+            elt.removeClass("is-danger");
+        } else {
+            eltHelp.show();
+            elt.addClass("is-danger");
+        }
+    }
+}
+
+/**
+ * Users Signup Steps
+ *
+ * @namespace Users
+ */
+class UsersSignupSteps {
+    beforeNextStep(step_id) {
+        console.log("beforeNextStep(): " + step_id);
+        //--- Removing any previously error marked
+        $('div.step-content[content-step-id="' + step_id + '"] .label.has-text-danger').removeClass("has-text-danger")
+
+        const count = $('div.step-content[content-step-id="' + step_id + '"] .input.is-danger').length;
+        if (count) {
+            //--- Add red mark on labels
+            $('div.step-content[content-step-id="' + step_id + '"] .input.is-danger').each(
+                function( index ) {
+                    $(this).parents(".field").find(".label").addClass("has-text-danger");
+                    $(this).focus();
+                }
+            );
+        }
+
+        if (count > 0) {
+            //--- Errors still reported
+            return [ count ];
+        } else if (step_id == 2) {
+            //$.delay(2000);
+        }
+        return [];
+    }
+    onShowStep(step_id) {
+        console.log("onShowStep(): " + step_id);
+        if (step_id == 3) {
+            new UsersSignup().resetNotifications()
+            //--- Too late to go back!
+            // $('a[data-nav="previous"]').attr("disabled", "disabled");
+        }
+    }
+    onFinishSteps(step_id) {
+        //--- Can no longer go back!
+        // console.log("onFinishSteps: " + step_id);
+        //$('a[data-nav="previous"]').attr("disabled", "disabled");
+    }
+    // onErrorSteps(errors) {
+    //     console.log("errorsSteps():");
+    //     console.log(errors);
+    // }
+}
+
+$(document).ready(function() {
+    new UsersSignup().init();
+
+    bulmaSteps.attach(
+        ".steps",
+        {
+            beforeNext: function (current_id) { return new UsersSignupSteps().beforeNextStep(current_id)},
+            onShow:     function (current_id) { return new UsersSignupSteps().onShowStep(current_id)},
+            onFinish:   function (current_id) { return new UsersSignupSteps().onFinishSteps(current_id)},
+            // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
+        }
+    );
+});
