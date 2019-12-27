@@ -46,6 +46,22 @@ class Main {
             }
         );
     }
+
+    /**
+     * Cached version of getScript()
+     * @see https://api.jquery.com/jQuery.getScript/
+     * @param url
+     * @param options
+     * @returns jqXHR
+     */
+    getCachedScript(url, options) {
+        options = $.extend( options || {}, {
+            dataType: "script",
+            cache: true,
+            url: url
+        });
+        return jQuery.ajax( options );
+    }
 }
 
 $(document).ready(function() {

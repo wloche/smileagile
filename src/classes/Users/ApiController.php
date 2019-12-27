@@ -15,6 +15,8 @@ namespace Users;
 use Core\Exception\Conflict;
 use Core\Exception\BadRequest;
 use Core\Exception\Range;
+use Core\Exception\Runtime;
+
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -39,10 +41,10 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
+     * @throws BadRequest
      * @throws NotFound
-     * @throws \Core\Exception\BadRequest
+     * @throws Runtime
      * @throws \Core\Exception\Env
-     * @throws \Core\Exception\Runtime
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -50,18 +52,7 @@ class ApiController extends \Core\Controller\Api
         $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        try {
-            $mapper = new Mapper($this->getModule('db'));
-            $user = $mapper->getByEmail($parsedBody['email']);
-        } catch (NotFound $e) {
-            $this->getModule('logger')->addError('Could not fetch user by email');
-            throw new NotFound('Credentials error' . (Env::isDev() ? ' #email' : ''));
-        }
-
-        if (!$user->checkPassword($parsedBody['password'])) {
-            $this->getModule('logger')->addError('Password not matching');
-            throw new NotFound('Credentials error' . (Env::isDev() ? ' #password' : ''));
-        }
+        $user = $this->getCheckUserEmailPassword($parsedBody);
 
         //--- Generate the JWT
         $jwt = (new Jwt($request))
@@ -75,6 +66,70 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * If the UUID, Email and Password are valid, update 'is_email_validated' to `true`
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequest
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Env
+     */
+    public function emailValidation(Request $request, Response $response, array $args): Response
+    {
+        //---- Check the user credentials
+        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        //--- Check via email and credentials
+        $user = $this->getCheckUserEmailPassword($parsedBody);
+
+        //-- Passed: check uuid/token
+        if ($user->getUuid() !== $parsedBody['uuid']) {
+            $this->getModule('logger')->addError('Uuid not matching');
+            throw new NotFound('Credentials error' . (Env::isDev() ? ' #UUID' : ''));
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->setIsEmailValidated($user, true);
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(200);
+    }
+
+    /**
+     * Get a user via the email and password
+     *
+     * @param $parsedBody
+     * @return Entity
+     * @throws NotFound
+     * @throws \Core\Exception\Env
+     * @throws Runtime
+     */
+    private function getCheckUserEmailPassword($parsedBody): Entity
+    {
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByEmail($parsedBody['email']);
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError('Could not fetch user by email');
+            throw new NotFound('Credentials error' . (Env::isDev() ? ' #email' : ''));
+        }
+
+        if (!$user->checkPassword($parsedBody['password'])) {
+            $this->getModule('logger')->addError('Password not matching');
+            throw new NotFound('Credentials error' . (Env::isDev() ? ' #password' : ''));
+        }
+
+        return $user;
+    }
+
+    /**
      * Generate a password
      *
      * !!!WARNING!!! BACKDOOR ONLY. WILL BE REMOVED AS SOON AS A PROPER USER ADMINISTRATION IS DONE!!!
@@ -85,10 +140,11 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws \Core\Exception\BadRequest
+     * @throws BadRequest
+     * @throws Env
+     * @throws Runtime
+     * @throws Range
      * @throws \Core\Exception\Env
-     * @throws \Core\Exception\Runtime
-     * @throws \Core\Exception\Range
      */
     public function password(Request $request, Response $response, array $args): Response
     {
@@ -110,9 +166,11 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws Conflict
      * @throws BadRequest
+     * @throws Conflict
      * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\Env
      */
     public function create(Request $request, Response $response, array $args): Response
     {
