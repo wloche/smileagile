@@ -11,16 +11,20 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+
+use Core\Exception\BadRequest;
+use Core\Exception\NotImplemented;
 use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
 use Core\Exception\Runtime;
+use Core\Exception\Range;
 
 /**
  * Class Controller
  *
  * @package Teams
  */
-class Controller extends \Core\Controller
+class ApiController extends \Core\Controller\Api
 {
 
     /**
@@ -30,6 +34,7 @@ class Controller extends \Core\Controller
      * @param Response $response
      *
      * @return Response
+     * @throws Range
      */
     public function getAll(Request $request, Response $response): Response
     {
@@ -58,6 +63,7 @@ class Controller extends \Core\Controller
      * @return Response
      *
      * @throws NotFound
+     * @throws Range
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
@@ -83,8 +89,9 @@ class Controller extends \Core\Controller
      * @return Response
      *
      * @throws Conflict
-     * @throws \Core\Exception\Range
-     * @throws \Slim\Exception\HttpBadRequestException
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range
      */
     public function create(Request $request, Response $response, array $args): Response
     {
@@ -125,6 +132,7 @@ class Controller extends \Core\Controller
      * @throws Forbidden
      * @throws NotFound
      * @throws Runtime
+     * @throws Range
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
@@ -152,8 +160,8 @@ class Controller extends \Core\Controller
      * @throws Conflict
      * @throws NotFound
      * @throws Runtime
-     * @throws \Core\Exception\BadRequest
-     * @throws \Core\Exception\NotImplemented
+     * @throws BadRequest
+     * @throws NotImplemented
      */
     public function update(Request $request, Response $response, array $args): Response
     {

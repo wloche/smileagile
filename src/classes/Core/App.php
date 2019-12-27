@@ -252,20 +252,20 @@ class App
 
         $app->group('/api', function (RouteCollectorProxy $group) {
             //- Teams
-            /* @uses \Teams\Controller::getAll() */
-            $group->get('/teams', Teams\Controller::class . ':getAll')
+            /* @uses \Teams\ApiController::getAll() */
+            $group->get('/teams', Teams\ApiController::class . ':getAll')
                 ->setArgument('permission', 'teams.canReadOwn');
-            /* @uses \Teams\Controller::getOne() */
-            $group->get('/teams/{team_id}', Teams\Controller::class . ':getOne')
+            /* @uses \Teams\ApiController::getOne() */
+            $group->get('/teams/{team_id}', Teams\ApiController::class . ':getOne')
                 ->setArgument('permission', 'teams.canReadOwn');
-            /* @uses \Teams\Controller::create() */
-            $group->post('/teams', Teams\Controller::class . ':create')
+            /* @uses \Teams\ApiController::create() */
+            $group->post('/teams', Teams\ApiController::class . ':create')
                 ->setArgument('permission', 'teams.canCreate');
-            /* @uses \Teams\Controller::delete() */
-            $group->delete('/teams/{team_id}', Teams\Controller::class . ':delete')
+            /* @uses \Teams\ApiController::delete() */
+            $group->delete('/teams/{team_id}', Teams\ApiController::class . ':delete')
                 ->setArgument('permission', 'teams.canDeleteOwn');
-            /* @uses \Teams\Controller::update() */
-            $group->put('/teams/{team_id}', Teams\Controller::class . ':update')
+            /* @uses \Teams\ApiController::update() */
+            $group->put('/teams/{team_id}', Teams\ApiController::class . ':update')
                 ->setArgument('permission', 'teams.canUpdateOwn');
         });
         
