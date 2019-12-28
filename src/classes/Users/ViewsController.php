@@ -13,7 +13,6 @@ use Core\Exception\Conflict;
 use Core\Exception\NotFound;
 use Core\Exception\Runtime;
 use Core\Exception\Range;
-use phpDocumentor\Reflection\DocBlock\Tags\Var_;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -24,6 +23,15 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 class ViewsController extends \Core\Controller\Views
 {
+
+    /** @var int Account is not created / UUID no longer valid */
+    public const ACCOUNT_NOT_CREATED = 1;
+    /** @var int Account is only created: email has to be confirmed */
+    public const ACCOUNT_EMAIL_NOT_VALIDATED = 2;
+    /** @var int Email has been confirmed: waiting for admin's activation */
+    public const ACCOUNT_EMAIL_VALIDATED = 3;
+    /** @var int Account is active: the use can login */
+    public const ACCOUNT_ACTIVE = 4;
 
     /**
      * Authentication/Login
@@ -76,7 +84,7 @@ class ViewsController extends \Core\Controller\Views
      *
      * @throws Range
      */
-    public function emailValidation(Request $request, Response $response, array $args): Response
+    public function accountWorkflow(Request $request, Response $response, array $args): Response
     {
         $uuid = $args['user_uuid'];
 
@@ -87,22 +95,22 @@ class ViewsController extends \Core\Controller\Views
             $user = null;
         }
 
-        if ($user->getIsActive()) {
-            // Step 4: login
-            return $response
-                ->withHeader('Location', '/views/users/login')
-                ->withStatus(302);
+        $authPassed = \Core\Request::getQueryParam($request, 'auth-passed', \Core\Request::TYPE_BOOL, false);
+
+        if ($user === null) {
+            $state = self::ACCOUNT_NOT_CREATED;
+        } else if ($user->getIsActive()) {
+            $state = self::ACCOUNT_ACTIVE;
+        } elseif ($user->getIsEmailValidated()) {
+            $state = self::ACCOUNT_EMAIL_VALIDATED;
+        } else {
+            $state = self::ACCOUNT_EMAIL_NOT_VALIDATED;
         }
 
-        if ($user->getIsEmailValidated()) {
-            // Step 3: login
-            return $response
-                ->withHeader('Location', '/views/users/activation')
-                ->withStatus(302);
-        }
-
-        $this->getModule('view')->render($response, 'users.email-validation.html', [
+        $this->getModule('view')->render($response, 'users.account-workflow.html', [
             'page_title' => _('Email validation'),
+            'state'      => $state,
+            'authPassed' => $authPassed,
             'user'       => $user
         ]);
 
