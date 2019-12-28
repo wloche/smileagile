@@ -1,5 +1,5 @@
 /**
- * Users email validation logic
+ * Users account workflow logic
  *
  * @namespace Users
  */

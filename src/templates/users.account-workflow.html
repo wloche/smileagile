@@ -1,0 +1,89 @@
+{#
+Create a survey for a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/users.account-workflow.js"></script>
+{% endblock %}
+
+{% block stylesheets %}
+<link type="text/css" href="/css/bulma-steps.min.css" rel="stylesheet"/>
+{% endblock %}
+
+{% set step_completed %}<div class="step-marker"><span class="icon"><i class="fa fa-check"></i></span></div>{% endset %}
+
+{% block content %}
+
+{% if authPassed and state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
+<div class="notification is-success">
+    {% trans "Your authentication has passed, congrats!" %}
+</div>
+{% endif %}
+
+<div class="steps" id="stepsEmailValidation">
+    <div class="step-item is-completed">
+        <div class="step-marker"><span class="icon"><i class="fa fa-check"></i></span></div>
+        <div class="step-details">
+            <p class="step-title">{% trans "Account created" %}</p>
+        </div>
+    </div>
+    <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %} is-completed{% endif %}">
+        {% if state > constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %}
+            {{ step_completed }}
+        {% else %}
+            <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">2</div>
+        {% endif %}
+        <div class="step-details">
+            <p class="step-title">{% trans "Email Validation" %}</p>
+        </div>
+    </div>
+    <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %} is-completed{% endif %}">
+        {% if state > constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
+            {{ step_completed }}
+        {% else %}
+            <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">3</div>
+        {% endif %}
+        <div class="step-details">
+            <p class="step-title">{% trans "Activation" %}</p>
+        </div>
+    </div>
+    <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-completed{% endif %}">
+        {% if state > constant('Users\\ViewsController::ACCOUNT_ACTIVE') %}
+            {{ step_completed }}
+        {% else %}
+            <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">4</div>
+        {% endif %}
+        <div class="step-details">
+            <p class="step-title">{% trans "Log in" %}</p>
+        </div>
+    </div>
+</div>
+
+{% if state == constant('Users\\ViewsController::ACCOUNT_NOT_CREATED') %}
+<div class="notification is-danger">
+    {% trans "The token you have is no longer valid. Please check the link from the email." %}
+</div>
+{% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %}
+    {% include 'users.sub-auth.html' with {'uuid': user.getUuid()} %}
+{% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
+    <div class="notification is-information">
+        {% trans "The administrator will check your registration and proceed with the activation of your account." %}
+        {% trans "You'll receive an email shortly to inform you when your account is active." %}
+    </div>
+{% elseif state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %}
+    <div class="notification is-success">
+
+        {% set followLoginLink %}
+            {% trans "Your account is already active. You can proceed and Log in: %s." %}
+        {% endset %}
+
+        {% set loginLink %}
+            <a href="/views/users/auth" class="is-link">{% trans "Log in" %}</a>
+        {% endset %}
+
+        {{ var|default(followLoginLink|trans|format(loginLink))|raw }}
+    </div>
+{% endif %}
+
+{% endblock %}
