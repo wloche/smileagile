@@ -200,8 +200,8 @@ class App
             /* @uses \Users\ViewsController::signup() */
             $group->get('/users/signup', Users\ViewsController::class . ':signup')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Users\ViewsController::emailValidation() */
-            $group->get('/users/email-validation/{user_uuid}', Users\ViewsController::class . ':emailValidation')
+            /* @uses \Users\ViewsController::accountWorkflow() */
+            $group->get('/users/account-workflow/{user_uuid}', Users\ViewsController::class . ':accountWorkflow')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         });
 
