@@ -64,7 +64,7 @@ class UsersSubAuth {
             data: JSON.stringify(data),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
-            new UsersSubAuth().submitted(jqXHR);
+            window.location.href = window.location.href + "?auth-passed=1";
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
                 $("#submitted-error-409").show();
@@ -75,11 +75,6 @@ class UsersSubAuth {
             }
             new UsersSubAuth().enableButtons();
         });
-    }
-
-    submitted(jqXHR) {
-        $("#submitted-complete").show();
-        $("#button-submit").hide();
     }
 
     disableButtons() {

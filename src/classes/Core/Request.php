@@ -62,8 +62,13 @@ class Request
         switch ($type) {
             case self::TYPE_BOOL:
                 switch ($value) {
-                    case 'true': return true;
-                    case 'false': return false;
+                    case 'true':
+                    case '1':
+                        return true;
+
+                    case 'false':
+                    case '0':
+                        return false;
                 }
                 return null;
 
