@@ -1,0 +1,51 @@
+{#
+See votes and comments of a team
+#}
+{% extends "layout.html" %}
+
+{% block content %}
+{% if votes|length %}
+
+<table class="table is-hoverable is-striped">
+    <thead>
+    <tr>
+        <th>{% trans 'Survey' %}</th>
+        <th class="vote"><span class="vote">{% trans 'Vote' %}</span><p>{% trans 'Comment' %}</p></th>
+    </tr>
+    </thead>
+
+    <tfoot>
+    <tr>
+        <th>{% trans 'Survey' %}</th>
+        <th><span class="vote">{% trans 'Vote' %}</span>{% trans 'Comment' %}</th>
+    </tr>
+    </tfoot>
+
+    <tbody>
+    {% for survey in surveys %}
+        <tr id="survey-{{ survey['survey_id'] }}">
+            <td>{{ survey['name'] }}</td>
+            <td>
+                <ul class="votes">
+                    {% for vote in votes[survey['survey_id']] %}
+                    <li class="vote-{{ vote['happiness'] }}">
+                        <span class="vote">{{ vote['happiness'] }}</span>
+                        {% if vote['comment'] %}
+                        <p>{{ vote['comment']|nl2br }}</p>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<div class="notification is-information">
+    {% trans "You have no votes on this team." %}
+</div>
+{% endif %}
+
+{% endblock %}

@@ -12,6 +12,7 @@ use Core\Exception\NotFound;
 use Core\Exception\Runtime;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use Teams\Entity;
 
 /**
  * Class ViewsController
@@ -55,6 +56,55 @@ class ViewsController extends \Core\Controller\Views
             'survey'        => $survey
         ]);
 
+        return $response;
+    }
+
+    /**
+     * View the votes and comments based on a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function comments(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $votes = $mapper->getByTeamId($team_id);
+
+        $votesPerSurvey = [];
+        $surveys        = [];
+
+        foreach ($votes as $vote) {
+            $votesPerSurvey[(int) $vote['survey_id']][] = [
+                'happiness' => $vote['happiness'],
+                'comment'   => $vote['comment']
+            ];
+            $surveys[(int) $vote['survey_id']] = [
+                'survey_id' => (int) $vote['survey_id'],
+                'name'      => $vote['name']
+            ];
+        }
+
+        $this->getModule('view')->render($response, 'teams.comments.html', [
+            'page_title' => $resource->getName(),
+            'surveys'    => $surveys,
+            'votes'      => $votesPerSurvey
+        ]);
         return $response;
     }
 
