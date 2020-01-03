@@ -8,8 +8,8 @@
 namespace Votes;
 
 use Core\Exception\Conflict;
+use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
-use \Slim\Exception\HttpNotImplementedException;
 
 /**
  * Class Mapper
@@ -119,14 +119,14 @@ class Mapper extends \Core\Mapper
      * @return Entity
      *
      * @throws \RuntimeException
-     * @throws HttpNotImplementedException
+     * @throws NotImplemented
      */
     public function getById($vote_id) {
         if (!filter_var($vote_id, FILTER_SANITIZE_NUMBER_INT) && !$vote_id) {
             throw new \RuntimeException('"vote_id" must be an INT');
         }
 
-        throw new HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
+        throw new NotImplemented(__METHOD__ . '() is not implemented yet');
     }
 
     /**
@@ -134,14 +134,27 @@ class Mapper extends \Core\Mapper
      *
      * @param int $team_id
      *
-     * @throws HttpNotImplementedException
+     * @return array
      */
-    public function getByTeamId($team_id) {
+    public function getByTeamId($team_id): array
+    {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT) && !$team_id) {
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        throw new HttpNotImplementedException(__METHOD__ . '() is not implemented yet');
+        $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment
+            from vote vte, survey svy
+            where vte.survey_id = svy.survey_id and svy.team_id = :team_id and svy.is_closed = 1
+            order by svy.valid_from, svy.survey_id, vte.happiness';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['team_id' => $team_id]);
+
+        if ($result) {
+            return $stmt->fetchAll();
+        }
+
+        return [];
     }
 
     /**

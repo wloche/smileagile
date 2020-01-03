@@ -252,6 +252,10 @@ class App
         /* @uses \Votes\Controller::count() */
         $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
 
+        /* @uses \Votes\ViewsController::comments() */
+        $app->get('/views/teams/{team_id}/comments', Votes\ViewsController::class . ':comments')
+            ->setArgument('permission', 'teams.canReadOwn');
+
         $app->group('/api', function (RouteCollectorProxy $group) {
             //- Teams
             /* @uses \Teams\ApiController::getAll() */
