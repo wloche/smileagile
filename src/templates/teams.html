@@ -20,6 +20,7 @@ List the teams
         <th>{% trans 'Team' %}</th>
         <th colspan="2">{% trans 'Surveys' %}</th>
         <th>{% trans 'Chart' %}</th>
+        <th>{% trans 'Comments' %}</th>
     </tr>
     </thead>
 
@@ -28,6 +29,7 @@ List the teams
         <th>{% trans 'Team' %}</th>
         <th colspan="2">{% trans 'Surveys' %}</th>
         <th>{% trans 'Chart' %}</th>
+        <th>{% trans 'Comments' %}</th>
     </tr>
     </tfoot>
 
@@ -63,6 +65,7 @@ List the teams
             </td>
             <td><button class="button is-small {% if at_least_one_opened %} is-danger {% else %} is-link {% endif %} add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button></td>
             <td><button class="button is-small is-info chart" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></button></td>
+            <td><button class="button is-small is-info comments" title="{% trans 'View the comments (bubble)' %}"><i class="fas fa-comment"></i></button></td>
         </tr>
     {% endfor %}
     </tbody>
