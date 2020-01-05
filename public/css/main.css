@@ -100,21 +100,18 @@ span.vote::after {
     margin-right: .5em
 }
 
-ul.votes span.vote:last-child {
-    float: none;
+.content ul.votes {
+    margin-left: 0;
 }
 
-ul.votes li p,
-th.votes p
+.card-content {
+    padding: .5rem;
+}
+
+ul.votes li p
 {
     padding-left: 2.5em;
     padding-right: .5em
-}
-
-th.votes p,
-span.vote {
-    position: relative;
-    float: left;
 }
 
 ul.votes li.vote-0,

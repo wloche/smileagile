@@ -3,44 +3,56 @@ See votes and comments of a team
 #}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script src="/js/bulma-carousel.min.js"></script>
+{% endblock %}
+{% block stylesheets %}
+<link href="/css/bulma-carousel.min.css" rel="stylesheet">
+{% endblock %}
+
 {% block content %}
+
 {% if votes|length %}
 
-<table class="table is-hoverable is-striped">
-    <thead>
-    <tr>
-        <th>{% trans 'Survey' %}</th>
-        <th class="vote"><span class="vote">{% trans 'Vote' %}</span><p>{% trans 'Comment' %}</p></th>
-    </tr>
-    </thead>
+<div class="container">
+    <div id="carousel-votes" class="carousel">
+        {% for survey in surveys %}
+        <div class="card" id="survey-{{ survey['survey_id'] }}">
+            <header class="card-header">
+                <p class="card-header-title">
+                    {{ survey['name'] }}
+                </p>
+            </header>
+            <div class="card-content">
+                <div class="content">
+                    <ul class="votes">
+                        {% for vote in votes[survey['survey_id']] %}
+                        <li class="vote-{{ vote['happiness'] }}">
+                            <span class="vote">{{ vote['happiness'] }}</span>
+                            {% if vote['comment'] %}
+                            <p>{{ vote['comment']|nl2br }}</p>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% if survey['updated_on'] %}
+                    <time datetime="{{ survey['updated_on']|date('Y-m-d') }}">{{ survey['updated_on']|date('Y-m-d') }}</time>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 
-    <tfoot>
-    <tr>
-        <th>{% trans 'Survey' %}</th>
-        <th><span class="vote">{% trans 'Vote' %}</span>{% trans 'Comment' %}</th>
-    </tr>
-    </tfoot>
-
-    <tbody>
-    {% for survey in surveys %}
-        <tr id="survey-{{ survey['survey_id'] }}">
-            <td>{{ survey['name'] }}</td>
-            <td>
-                <ul class="votes">
-                    {% for vote in votes[survey['survey_id']] %}
-                    <li class="vote-{{ vote['happiness'] }}">
-                        <span class="vote">{{ vote['happiness'] }}</span>
-                        {% if vote['comment'] %}
-                        <p>{{ vote['comment']|nl2br }}</p>
-                        {% endif %}
-                    </li>
-                    {% endfor %}
-                </ul>
-            </td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
+<script>
+    $(function() {
+        bulmaCarousel.attach('#carousel-votes', {
+            slidesToScroll: 1,
+            slidesToShow: 3
+        });
+    });
+</script>
 
 {% else %}
 <div class="notification is-information">
