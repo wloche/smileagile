@@ -95,8 +95,9 @@ class ViewsController extends \Core\Controller\Views
                 'comment'   => $vote['comment']
             ];
             $surveys[(int) $vote['survey_id']] = [
-                'survey_id' => (int) $vote['survey_id'],
-                'name'      => $vote['name']
+                'survey_id'  => (int) $vote['survey_id'],
+                'name'       => $vote['name'],
+                'updated_on' => $vote['updated_on']
             ];
         }
 

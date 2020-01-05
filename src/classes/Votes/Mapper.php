@@ -142,10 +142,10 @@ class Mapper extends \Core\Mapper
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment
+        $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment, svy.updated_on
             from vote vte, survey svy
             where vte.survey_id = svy.survey_id and svy.team_id = :team_id and svy.is_closed = 1
-            order by svy.valid_from, svy.survey_id, vte.happiness';
+            order by svy.valid_from desc, svy.survey_id desc, vte.happiness';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['team_id' => $team_id]);
