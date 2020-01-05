@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Guest;
 
+use Core\Env;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -32,7 +33,8 @@ class ViewsController extends \Core\Controller\Views
     public function home(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.home.html', [
-            'page_title'    => ''
+            'page_title'     => sprintf(_('%s: Home'), Env::getName()),
+            'no_page_header' => true
         ]);
 
         return $response;
