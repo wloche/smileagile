@@ -86,3 +86,45 @@ article p.is-spaced:last-child {
 .help {
     text-align: left !important;
 }
+
+/* Votes */
+span.vote {
+    font-family: monospace;
+    position: absolute;
+}
+span.vote::before {
+    content: "[";
+}
+span.vote::after {
+    content: "]";
+    margin-right: .5em
+}
+
+.content ul.votes {
+    margin-left: 0;
+}
+
+.card-content {
+    padding: .5rem;
+}
+
+ul.votes li p
+{
+    padding-left: 2.5em;
+    padding-right: .5em
+}
+
+ul.votes li.vote-0,
+ul.votes li.vote-1,
+ul.votes li.vote-2 {
+    background-color: #f14668 !important;
+    color: #fff;
+}
+
+ul.votes li.vote-3,
+ul.votes li.vote-4,
+ul.votes li.vote-5 {
+    background-color: #48c774 !important;
+    color: #fff;
+}
+

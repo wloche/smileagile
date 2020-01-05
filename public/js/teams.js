@@ -12,9 +12,9 @@ class Teams {
             });
         });
 
-        $("button.chart").each(function (index) {
+        $("button.comments").each(function (index) {
             $(this).click(function () {
-                new Teams().goTo($(this), 'chart');
+                new Teams().goTo($(this), 'comments');
             });
         });
     }
