@@ -49,9 +49,19 @@ Pricing template
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "This product" %}</h2>
                     <p>
-                        {% trans "Why creating a product if https://www.surveymonkey.com/ and Excel work well, you might wonder..." %}
+
+                        {% set surveyMonkey %}
+                        {% trans "Why creating a product if %s and Excel work well, you might wonder..." %}
+                        {% endset %}
+                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
+
                         {% trans "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend." %}
-                        {% trans "As a user of Strava, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
+
+                        {% set strava %}
+                        {% trans "As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
+                        {% endset %}
+                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" target="_blank">Strava</a>'))|raw }}
+
                         {% trans "Eventually, I guess I missed coding!" %}
                     </p>
                 </div>
