@@ -42,6 +42,19 @@ Home template
                     </p>
                 </div>
                 <div class="content">
+                    <h3 class="subtitle is-4">{% trans "Are the votes really anonymous?" %}</h3>
+                    <p>
+                        {% trans "Absolutely! It's actually a string requirement I don't want to debate on." %}
+                        {% trans "As a ScrumMaster, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
+                        {% trans "The only storage is done locally to avoid voting twice. Only the survey UUID is stored, not even the actual vote." %}
+
+                        {% trans "Completing the local storage topic, the cookie is used to store the token when you are logged in. Which applies to ScrumMasters only. Nevertheless, ScrumMasters can anonymously vote too!" %}
+                    </p>
+                    <p>
+                        <a class="is-link" href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
                     <h3 class="subtitle is-4">{% trans "What is the licence?" %}</h3>
                     <p>
                         {% trans "The code is under the" %}
