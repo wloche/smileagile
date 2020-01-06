@@ -50,7 +50,7 @@ class Env
      */
     public static function getName(): string
     {
-        return 'Team happiness is happening';
+        return 'Smile Agile';
     }
 
     /**
