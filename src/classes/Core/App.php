@@ -277,13 +277,15 @@ class App
         
         $app->group('/views', function (RouteCollectorProxy $group) {
             //--- Guests
-            /* @uses \Guest\Controller::pricing() */
+            /* @uses \Guest\ViewsController::pricing() */
             $group->get('/guest/pricing', Guest\ViewsController::class . ':pricing')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Guest\Controller::about() */
+            /* @uses \Guest\ViewsController::about() */
             $group->get('/guest/about', Guest\ViewsController::class . ':about')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-
+            /* @uses \Guest\ViewsController::wip() */
+            $group->get('/guest/documentation', Guest\ViewsController::class . ':wip')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         });
 
         //*** Backdoor ***//

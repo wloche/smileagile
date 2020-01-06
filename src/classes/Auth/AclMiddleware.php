@@ -31,7 +31,7 @@ class AclMiddleware implements MiddlewareInterface
     private $_container;
 
     /** @var string Permissions */
-    private static $permission;
+    private static $permission = '';
 
     /**
      * AclMiddleware constructor
@@ -76,7 +76,7 @@ class AclMiddleware implements MiddlewareInterface
             $bl = $this->_check($roles, $resource, $permission);
             if (!$bl) {
                 $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
-                throw new Forbidden($request, 'Resource is not allowed for the logged in user');
+                throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
             }
         } else {
             $error = __METHOD__ . "(): NOT PASSED: permission=$permission";
