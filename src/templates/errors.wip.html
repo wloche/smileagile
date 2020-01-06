@@ -1,0 +1,16 @@
+{#
+Error Work In Progress
+#}
+{% extends "layout.html" %}
+
+{% block content %}
+<div id="error" class="notification is-warning">
+    {% trans "Hoping your happiness won't be much affected, this page is 'Work In Progress'!" %}
+    <i class="far fa-sad-tear"></i>
+</div>
+
+<div id="info" class="notification is-info">
+    <p>{% trans "And maybe to help you keeping the good mood..." %}<i class="far fa-laugh-beam"></i></p>
+    <p class="has-text-centered"><img src="/images/wip.jpg" alt="{% trans 'Work In Progress' %}" height="303" width="430"/></p>
+</div>
+{% endblock %}

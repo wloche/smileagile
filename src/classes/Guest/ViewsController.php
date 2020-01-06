@@ -41,6 +41,24 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the home
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function wip(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'errors.wip.html', [
+            'page_title'     => sprintf(_('%s: Work In Progress'), Env::getName())
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the pricing
      *
      * @param Request  $request
