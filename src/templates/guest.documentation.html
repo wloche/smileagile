@@ -1,0 +1,251 @@
+{#
+Documentation
+#}
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="list is-hoverable toc">
+    <a class="list-item" href="#product">{% trans "Product" %}</a>
+    <a class="list-item" href="#storage">{% trans "Storage" %}</a>
+    <a class="list-item" href="#coding">{% trans "Coding" %}</a>
+    <a class="list-item" href="#roles">{% trans "Roles" %}</a>
+    <a class="list-item" href="#translations">{% trans "Translations" %}</a>
+</div>
+
+<div class="columns is-desktop">
+
+    <div class="column">
+        <article class="message is-info" id="product">
+            <div class="message-header">
+                {% trans "Product" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-success">{% trans "Motto: must provide the confidence to the users their input is anonymous and useful for their ScumMaster." %}</blockquote>
+                </div>
+
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "'Regular' user" %}</h2>
+                    <p>
+                        {% trans "The team member receive a URL from her/his ScrumMaster, f.e.: "%}
+                        <code>https://smileagile.io/views/surveys/38df06b0c39b5e13eb136383cf5167226261/votes</code>
+                    </p>
+                    <p>
+                        {% trans "This basic web page invites the member to vote: "%}
+                        <img src="/images/documentation/product-vote.png" height="646" width="763" alt="{% trans 'Vote form' %}"/>
+                    </p>
+                </div>
+
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Scrum Master" %}</h2>
+                    <p>
+                        {% trans "As a ScrumMaster, you have a dashboard of your teams to manage them and their surveys:" %}
+                        <img src="/images/documentation/product-myTeams-EN.png" height="524" width="1226" alt="{% trans 'My teams dashboard' %}"/>
+                    </p>
+                    <p>
+                        {% trans "You can have an overview of the votes and comments:" %}
+                        <img src="/images/documentation/product-carousel_votes.png" height="634" width="829" alt="{% trans 'Carousel on all votes and comments' %}"/>
+                    </p>
+                    <p>
+                        {% trans "And of course you can follow the trend of your team's happiness:" %}
+                        <img src="/images/documentation/chart-grumpy.png" height="450" width="900" alt="{% trans 'Happiness chart' %}"/>
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="message is-info" id="storage">
+            <div class="message-header">
+                {% trans "Storage" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-success">{% trans "Data Privacy and anonymous votes are the key of getting actual feedback." %}</blockquote>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Cookie" %}</h2>
+                    <p>
+                        {% trans "Cookies are only used to store the token when a user is logged in." %}
+                        {% trans "That means that there is no cookies for a regular user. Only the Scrum Masters have to log in." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Local Storage" %}</h2>
+                    <p>
+                        {% trans "Locale Storage is used to gently prevent a user from voting twice." %}
+                        {% trans "Only the UUID of the survey is put, no data entered by the user is set." %}
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="message is-info" id="coding">
+            <div class="message-header">
+                {% trans "Coding" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-success">{% trans "PHP is a controversial language... even better!" %}</blockquote>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "PHP" %}</h2>
+                    <p>
+                        {% trans "I chose PHP because it's by far the language I know the best." %}
+                        {% trans "That being said, it's been a while since I coded for real!" %}
+                        {% trans "I wanted a very fast start with a REST implementation." %}
+                        {% trans "My MVP was a POST on /surveys/{survey_uuid}/votes and a GET on /teams/{team_id}/chart." %}
+                        {% trans "Slim was like an easy choice." %}
+                    </p>
+                    <p>
+                        {% trans "Weeks in, weeks out, I asked my teams to use a cURL command to vote." %}
+                        {% trans "That was a success for the the developers, not really for my POs!" %}
+                        {% trans "Here I chose https://bulma.io/ for the CSS framework and https://twig.symfony.com/ for the templating." %}
+                    </p>
+                    <p>
+                        {% trans "PHP is still often taken has a second (or 3rd!) class language." %}
+                        {% trans "I did my best as a PHP architect within ADP to elevate the best practices." %}
+                        {% trans "We were not ashamed at all when comparing the code base of the other legitimate 'Java' teams, especially when comparing the performance and scaling!" %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Swagger" %}</h2>
+                    <p>
+                    {% trans "It's a issue in GitHub!" %}
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="message is-info" id="roles">
+            <div class="message-header">
+                {% trans "Roles" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-success">{% trans "In short: keep it simple!" %}</blockquote>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "GUEST" %}</h2>
+                    <p>
+                        {% trans "That's the default role, obviously with no need to log in." %}
+                        {% trans "Guests can see the information (including this page!), but above all: can vote via the link created by the ScrumMaster." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "TEAMS.OWNER" %}</h2>
+                    <p>
+                        {% trans "Basically the ScrumMaster. This role allows the ScrumMaster to manage her/his teams, manage the surveys and get the charts." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "TEAMS.ADMIN" %}</h2>
+                    <p>
+                        {% trans "This role allows the logged user to edit any teams, even if this user is not the owner." %}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "USERS.ADMIN" %}</h2>
+                    <blockquote class="is-danger">{% trans "Not implemented yet!" %}</blockquote>
+                    <p>
+                        {% trans "This role allows the logged user to approve the self-registered users." %}
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="column">
+        <article class="message is-info" id="translations">
+            <div class="message-header">
+                {% trans "Translation" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-success">{% trans "Willing to help and support a new language? You are more than welcome!" %}</blockquote>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Format" %}</h2>
+                    <p>
+                        {% set gettext %}
+                        {% trans "Not a big fan of re-inventing the wheel. I've been using %s for years and it helped me so greatly that I haven't tried to challenge it!" %}
+                        {% endset %}
+                        {{ var|default(gettext|trans|format('<a href="https://www.gnu.org/software/gettext/" target="_blank">gettext</a>'))|raw }}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "Tooling" %}</h2>
+                    <p>
+                        {% trans "Of course you can edit the .po files manually byt I personally like the help of tools." %}
+
+                        {% set poEditTooling %}
+                        {% trans "In this case, I'm using %s: so useful that I highly suggest it." %}
+                        {% endset %}
+                        {{ var|default(poEditTooling|trans|format('<a href="https://poedit.net/" target="_blank">POEDIT</a>'))|raw }}
+                    </p>
+                </div>
+                <div class="content">
+                    <h2 class="subtitle is-3">{% trans "How To" %}</h2>
+                    <blockquote class="is-danger">
+                        {% trans "Because the Git repository is not public yet, contact the author to get the updated PO file." %}
+                        {% trans "The process will be using the regular pull request." %}
+                        {% trans "If you are not a developer, requesting and sending the update to the author can still be used." %}
+                    </blockquote>
+
+                    <p>
+                        {% set poEditHowTo %}
+                        {% trans "This how to is based on the previous suggested tool %s." %}
+                        {% endset %}
+                        {{ var|default(poEditHowTo|trans|format('<a href="https://poedit.net/" target="_blank">POEDIT</a>'))|raw }}
+                    </p>
+
+                    <h3 class="subtitle is-4">{% trans "Improving an existing translation" %}</h3>
+
+                    <p>
+                        {% trans "Opening the tool:" %}
+                        <img src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt="{% trans '' %}"/>
+                    </p>
+                    <p>
+                        {% trans "Click the button 'Edit a Translation' and choose the 'PO' file of the language you'd like to improve:" %}
+                        <img src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="{% trans '' %}"/>
+                    </p>
+                    <p>
+                        {% trans "Updating the translations using 'Catalog/Update from the POT file...':" %}
+                        <img src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="{% trans '' %}"/>
+                    </p>
+                    <p>
+                        {% trans "Correct/add a missing translation:" %}
+                        <img src="/images/documentation/i18n-03_poedit-edit.png" height="696" width="625" alt="{% trans '' %}"/>
+                    </p>
+                    <p>
+                        {% trans "Once your translations are done, save your work via the 'Save' button:" %}
+                        <img src="/images/documentation/i18n-04_poedit-save.png" height="100" width="625" alt="{% trans '' %}"/>
+                        {% trans "For a mysterious reason, you might have this error message, simply discard it:" %}
+                        <img src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="{% trans '' %}"/>
+                    </p>
+                    <p>
+                        {% trans "The .PO file contains your updates. The tool automatically compile it to a .MO file." %}
+                        {% trans "If you can create a PR, create a translation issue, then a PR referencing it." %}
+                        {% trans "In case you can not (let's say, the Git Repo is not public yet!), simply send the author the 2 files." %}
+                        {% trans "I'll make sure your name is on the credits." %}
+                    </p>
+
+
+                    <h3 class="subtitle is-4">{% trans "Translate to a new language" %}</h3>
+
+                    <p>
+                        {% trans "Opening the tool, and choose the POT file." %}
+                        {% trans "Select the language you'd like to provide a translation:" %}
+                        <img src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans 'Language selection' %}"/></p>
+                    <p>
+                        {% trans "When saving the PO and MO files, the structure has to be followed:" %}
+                        <code>~/src/locale/{language}[-{optional region}]/LC_MESSAGES</code>
+                        {% trans "And the filename has to be:" %}
+                        <code>happiness.po</code>
+                        <img src="/images/documentation/i18n-10_poedit-new_language-save.png" height="367" width="642" alt="{% trans 'Save as...' %}"/>
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}
