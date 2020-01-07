@@ -10,7 +10,7 @@ namespace Surveys;
 use Core\Env;
 use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
-use Core\Exception\Conflict;
+use Core\Exception\Range;
 use Core\Exception\Runtime;
 
 /**
@@ -33,21 +33,21 @@ class Mapper extends \Core\Mapper
      *
      * @return array of Entity
      *
-     * @throws \OutOfBoundsException
+     * @throws Range
      */
     public function getByTeamId($team_id, $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
     {
         if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \OutOfBoundsException('"team_id" must be an INT');
+            throw new Range('"team_id" must be an INT');
         }
         if (!$limit = filter_var($limit, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \OutOfBoundsException('"last" must be an INT');
+            throw new Range('"last" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
-            where svy.team_id = :team_id"
+            where svy.team_id = :team_id'
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
             . " order by svy.valid_from desc, survey_id desc
             limit $limit";
@@ -143,18 +143,18 @@ class Mapper extends \Core\Mapper
      * @param int $survey_id
      * @return Entity
      *
-     * @throws \OutOfBoundsException
+     * @throws Range
      * @throws NotFound
      */
     public function getById($survey_id) {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT) && !$survey_id) {
-            throw new \OutOfBoundsException('"team_id" must be an INT');
+            throw new Range('"team_id" must be an INT');
         }
 
-        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
-            where svy.survey_id = :survey_id";
+            where svy.survey_id = :survey_id';
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['survey_id' => $survey_id]);
 
@@ -177,10 +177,10 @@ class Mapper extends \Core\Mapper
      */
     public function getByUuid($uuid)
     {
-        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
-            where svy.uuid = :uuid";
+            where svy.uuid = :uuid';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['uuid' => $uuid]);
@@ -201,20 +201,20 @@ class Mapper extends \Core\Mapper
      * @param Entity $survey
      * @return Entity
      *
-     * @throws \RuntimeException
+     * @throws Runtime
      */
     public function save(Entity $survey) {
         $entity = clone $survey;
 
-        $sql = "insert into survey
+        $sql = 'insert into survey
             (uuid, name, team_id, valid_to, valid_from, is_anonymous, is_closed) values
-            (:uuid, :name, :team_id, :valid_to, :valid_from, :is_anonymous, :is_closed)";
+            (:uuid, :name, :team_id, :valid_to, :valid_from, :is_anonymous, :is_closed)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
+            throw new Runtime("could not save record: {$stmt->errorInfo()}");
         }
 
         $entity->setId($this->db->lastInsertId());
@@ -226,20 +226,20 @@ class Mapper extends \Core\Mapper
      *
      * @param Entity $survey
      *
-     * @throws \RuntimeException
+     * @throws Runtime
      */
     public function update(Entity $survey) {
-        $sql = "update survey
+        $sql = 'update survey
             set uuid = :uuid, name = :name, team_id = :team_id,
             valid_from = :valid_from, valid_to = :valid_to,
             is_anonymous = :is_anonymous, is_closed = :is_closed
-            where survey_id = :survey_id";
+            where survey_id = :survey_id';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($survey->toArray());
 
         if (!$result) {
-            throw new \RuntimeException("could not save record: {$stmt->errorInfo()}");
+            throw new Runtime("could not save record: {$stmt->errorInfo()}");
         }
     }
 
