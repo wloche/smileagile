@@ -41,7 +41,7 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the home
+     * Show the Work In Progress page
      *
      * @param Request  $request
      * @param Response $response
@@ -53,6 +53,24 @@ class ViewsController extends \Core\Controller\Views
     {
         $this->getModule('view')->render($response, 'errors.wip.html', [
             'page_title'     => sprintf(_('%s: Work In Progress'), Env::getName())
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the documentation
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function documentation(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.documentation.html', [
+            'page_title'     => sprintf(_('%s: Documentation'), Env::getName())
         ]);
 
         return $response;
@@ -95,7 +113,7 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the documentation
+     * Show the documentation (from the parsing)
      *
      * @param Request  $request
      * @param Response $response
@@ -103,7 +121,7 @@ class ViewsController extends \Core\Controller\Views
      *
      * @return Response
      */
-    public function documentation(Request $request, Response $response, array $args): Response
+    public function parsingDocumentation(Request $request, Response $response, array $args): Response
     {
 
         $Parsedown = new \Parsedown();
