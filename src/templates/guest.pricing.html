@@ -5,7 +5,9 @@ Pricing template
 {% block stylesheets %}
 <link type="text/css" href="/css/bulma-pricingtable.min.css" rel="stylesheet"/>
 {% endblock %}
+
 {% block javascript %}
+<script src="/js/guest.pricing.js" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
@@ -19,7 +21,7 @@ Pricing template
             <div class="plan-item">{% trans 'Try-it for free: you\'ll love it!' %}</div>
         </div>
         <div class="plan-footer">
-            <button class="button is-fullwidth" disabled="disabled">{% trans 'Current plan' %}</button>
+            <a class="button is-fullwidth" href="/views/users/signup" id="choose-free">{% trans 'Sign up' %}</a>
         </div>
     </div>
 
@@ -32,7 +34,13 @@ Pricing template
             <div class="plan-item">{% trans 'Still not sure? Go with this no constraint plan.' %}</div>
         </div>
         <div class="plan-footer">
-            <button class="button is-fullwidth">{% trans 'Choose' %}</button>
+            <div class="message is-primary has-text-left is-hidden" id="contact-month">
+                {% trans 'Thank you for your interest.' %}<br/>
+                {% trans 'This feature is not implemented yet.' %}<br/>
+                {% trans 'Feel free to contact me so I can assist you: ' %}
+                <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact-me' %}</a>
+            </div>
+            <button class="button is-fullwidth choose" id="choose-month">{% trans 'Choose' %}</button>
         </div>
     </div>
 
@@ -45,7 +53,13 @@ Pricing template
             <div class="plan-item">{% trans 'Best deal!' %}</div>
         </div>
         <div class="plan-footer">
-            <button class="button is-fullwidth">{% trans 'Choose' %}</button>
+            <div class="message is-primary has-text-left is-hidden" id="contact-year">
+                {% trans 'Thank you for your interest.' %}<br/>
+                {% trans 'This feature is not implemented yet.' %}<br/>
+                {% trans 'Feel free to contact me so I can assist you: ' %}
+                <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact-me' %}</a>
+            </div>
+            <button class="button is-fullwidth choose" id="choose-year">{% trans 'Choose' %}</button>
         </div>
     </div>
 
@@ -55,10 +69,10 @@ Pricing template
         <div class="plan-items">
             <div class="plan-item">{% trans 'Contact-me to tell your requirements' %}</div>
             <div class="plan-item">{% trans 'f.e. Multi-team report?' %}</div>
-            <div class="plan-item">-</div>
+            <div class="plan-item">{% trans 'f.e. Personalized style to fit your corporate UI?' %}</div>
         </div>
         <div class="plan-footer">
-            <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact' %}</a>
+            <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact-me' %}</a>
         </div>
     </div>
 
