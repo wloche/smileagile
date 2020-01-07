@@ -22,8 +22,7 @@ class Pricing {
         const s = id.split('-');
         const plan = s[1];
 
-        const contactId = '#contact-' + plan;
-        $('#contact-' + plan).toggle(true);
+        $('#contact-' + plan).removeClass('is-hidden');
         $(button).toggle(false);
     }
 
