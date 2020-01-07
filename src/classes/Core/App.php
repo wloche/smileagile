@@ -286,6 +286,9 @@ class App
             /* @uses \Guest\ViewsController::documentation() */
             $group->get('/guest/documentation', Guest\ViewsController::class . ':documentation')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            /* @uses \Guest\ViewsController::contact() */
+            $group->get('/guest/contact', Guest\ViewsController::class . ':contact')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         });
 
         //*** Backdoor ***//
