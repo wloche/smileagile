@@ -120,6 +120,7 @@ class Mapper extends \Core\Mapper
                              where v.survey_id = s.survey_id and team_id = :team_id
                              group by s.survey_id, s.team_id
                          ) statsVotes
+                    group by statsVotes.team_id
                 ) statsVotes ON (statsVotes.team_id = t.team_id)
                 where t.team_id = :team_id";
 
