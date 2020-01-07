@@ -1,0 +1,21 @@
+{#
+Contact
+#}
+{% extends "layout.html" %}
+
+{% block content %}
+<article class="message is-info" id="contact">
+    <div class="message-body">
+        <div>
+            <p class="is-spaced">
+                {% trans "Any question, request, recommendation, comments are more than welcome!" %}
+                {% trans "Feel free to contact me via email or LinkedIn: " %}
+            </p>
+            <ul>
+                <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" target="_blank">wilfried.wl.loche@gmail.com</a></li>
+                <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
+            </ul>
+        </div>
+    </div>
+</article>
+{% endblock %}
