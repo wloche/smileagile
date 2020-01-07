@@ -77,6 +77,24 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the contact
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function contact(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.contact.html', [
+            'page_title'     => sprintf(_('%s: Contact'), Env::getName())
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the pricing
      *
      * @param Request  $request
