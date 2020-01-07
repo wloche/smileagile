@@ -6,16 +6,16 @@
     class Votes {
         getLabel(vote) {
             const votes = [
-                '{% trans "Extremely Unhappy" %}',
-                '{% trans "Very Unhappy" %}',
-                '{% trans "Unhappy" %}',
-                '{% trans "Happy" %}',
-                '{% trans "Very Happy" %}',
-                '{% trans "Extremely Happy" %}'
+                '{% trans %} Extremely Unhappy {% notes %} Voting {% endtrans %}',
+                '{% trans %} Very Unhappy {% notes %} Voting {% endtrans %}',
+                '{% trans %} Unhappy {% notes %} Voting {% endtrans %}',
+                '{% trans %} Happy {% notes %} Voting {% endtrans %}',
+                '{% trans %} Very Happy {% notes %} Voting {% endtrans %}',
+                '{% trans %} Extremely Happy {% notes %} Voting {% endtrans %}'
             ];
 
             if (typeof votes[vote] === 'undefined') {
-                return '{% trans "Out of boundary vote!" %}';
+                return '{% trans %} Out of boundary vote! {% notes %} Voting {% endtrans %}';
             }
             return votes[vote];
         }
@@ -25,23 +25,23 @@
 
 {% block content %}
 <div id="already-voted" class="notification is-danger is-hidden">
-    {% trans "You already voted for this survey, thanks again!" %}
+     {% trans %} You already voted for this survey, thanks again! {% endtrans %}
 </div>
 
 <div id="voting-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
+     {% trans %} Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!! {% endtrans %}
 </div>
 
 <div id="voting-complete" class="notification is-success is-hidden">
-    {% trans "Thank you for voting!" %}
+     {% trans %} Thank you for voting! {% endtrans %}
 </div>
 
 <form name="vote">
-    <h2 class="subtitle">{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}</h2>
+    <h2 class="subtitle"> {% trans %} 1. On a scale of 0 to 5, how happy are you with the last sprint? {% endtrans %}</h2>
 
     <div id="missing-happiness" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
-        {% trans "Your happiness level is required :)." %}
+         {% trans %} Your happiness level is required :). {% endtrans %}
     </div>
 
     <div class="columns">
@@ -73,19 +73,19 @@
         </div>
     </div>
 
-    <h2 class="subtitle">{% trans "2. What happened during this sprint that made you feel that way?" %}</h2>
+    <h2 class="subtitle"> {% trans %} 2. What happened during this sprint that made you feel that way? {% endtrans %}</h2>
 
     <div class="field">
         <div class="control">
-            <label for="comment">{% trans "Comment:" %}</label>
-            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
+            <label for="comment"> {% trans %} Comment: {% endtrans %}</label>
+            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder=" {% trans %} Add a comment... {% endtrans %}"></textarea>
         </div>
     </div>
 
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">
-                {% trans "Vote" %}
+                 {% trans %} Vote {% endtrans %}
             </button>
         </div>
     </div>
