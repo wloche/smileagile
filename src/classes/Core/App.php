@@ -283,8 +283,8 @@ class App
             /* @uses \Guest\ViewsController::about() */
             $group->get('/guest/about', Guest\ViewsController::class . ':about')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Guest\ViewsController::wip() */
-            $group->get('/guest/documentation', Guest\ViewsController::class . ':wip')
+            /* @uses \Guest\ViewsController::documentation() */
+            $group->get('/guest/documentation', Guest\ViewsController::class . ':documentation')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         });
 

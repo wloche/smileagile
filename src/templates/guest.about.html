@@ -28,28 +28,27 @@ Pricing template
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Data requested" %}</h2>
                     <p>
-                    {% set newCountryNewCompany %}
-                    {% trans "New country (the USA %s), new company (%s), I needed official data." %}
-                    {% endset %}
-                    {{ var|default(newCountryNewCompany|trans|format('<i class="fas fa-flag-usa"></i>', '<i class="fas fa-car"></i> <a href="https://www.bmwgroup.com/" target="_blank">BMW</a>'))|raw }}
-
+                        {% set newCountryNewCompany %}
+                        {% trans "New country (the USA %s), new company (%s), I needed official data." %}
+                        {% endset %}
+                        {{ var|default(newCountryNewCompany|trans|format('<i class="fas fa-flag-usa"></i>', '<i class="fas fa-car"></i> <a href="https://www.bmwgroup.com/" target="_blank">BMW</a>'))|raw }}
+                    </p>
                     <blockquote class="is-success">{% trans "Beyond the data, I was missing the trend on my teams' mood." %}</blockquote>
+                    <p>
+                        {% set surveyMonkey %}
+                        {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
+                        {% endset %}
+                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
 
-                    {% set surveyMonkey %}
-                    {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
-                    {% endset %}
-                    {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
-
-                    {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
-                    {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
-                    {% trans "Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management." %}
+                        {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
+                        {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
+                        {% trans "Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management." %}
                     </p>
                 </div>
 
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "This product" %}</h2>
                     <p>
-
                         {% set surveyMonkey %}
                         {% trans "Why creating a product if %s and Excel work well, you might wonder..." %}
                         {% endset %}
@@ -69,12 +68,12 @@ Pricing template
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "More about the product" %}</h2>
 
-                    <button class="button is-link" href="/views/guest/about-product">
-                    <span class="icon">
-                      <i class="fas fa-images"></i>
-                    </span>
+                    <a class="button is-link" href="/views/guest/documentation#product">
+                        <span class="icon">
+                          <i class="fas fa-images"></i>
+                        </span>
                         <span>{% trans "Here it is!" %}</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </article>
