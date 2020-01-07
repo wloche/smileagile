@@ -21,7 +21,6 @@ class Pricing {
         const id = button.attr('id');
         const s = id.split('-');
         const plan = s[1];
-        console.log(plan);
 
         const contactId = '#contact-' + plan;
         $('#contact-' + plan).toggle(true);
