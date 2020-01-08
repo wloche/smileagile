@@ -60,10 +60,12 @@ class Error
         }
 
         if ($logErrors || $logErrorDetails) {
-            $app->getContainer()->get('logger')->error(
-                $payload['error']
+            $message = $payload['error']
                 . '.' . get_class($exception)
-                . ': ' . $exception->getMessage());
+                . ': ' . $exception->getMessage();
+            $app->getContainer()->get('logger')->error($message);
+            trigger_error($message, E_USER_WARNING);
+            trigger_error((string) $exception, E_USER_WARNING);
         }
 
         if ($displayErrorDetails && Env::isDev()) {
