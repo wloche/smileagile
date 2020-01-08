@@ -100,6 +100,7 @@ class App
         $app->add(new JwtAuthentication([
             'secure' => true,
             'secret' => Env::getJwtSecret(),
+            'relaxed' => Env::getRelaxedHosts(),
             'rules' => [ new \Auth\RequestAclRule() ],
             'error' => function ($response, $arguments) use ($app) {
                 $routeParser = $app->getRouteCollector()->getRouteParser();

@@ -7,6 +7,7 @@
 
 namespace Core;
 
+use Core\Settings;
 use Core\Exception\Env as EnvException;
 use PDO;
 
@@ -87,6 +88,23 @@ class Env
             throw new EnvException('JWT_SECRET env variable is not set');
         }
         return getenv('JWT_SECRET') ?: 'JWT_SECRET';
+    }
+
+    /**
+     * Get the relaxed host names
+     *
+     * @see https://github.com/tuupola/slim-jwt-auth/issues/135
+     * Well... Not convinced of the tweak. Relying on the X-Forwarded-Proto header seems not great as well :(
+     * In the meantime, relying on AWS stack
+     *
+     * @return array
+     *
+     * @todo Redirect http to https call via AWS (currently done via redirect)
+     * @todo Redirect the root to www. via AWS
+     */
+    public static function getRelaxedHosts(): array
+    {
+        return [ Settings::getInstance()->host->domain_name ];
     }
 
     /**
