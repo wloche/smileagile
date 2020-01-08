@@ -164,7 +164,7 @@ class App
             return;
         }
 
-        $locale = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
+        $locale = $_GET['language'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         $locales = Locale::parseHttpAcceptLanguage($locale);
 
         Locale::setLocale($locales);
