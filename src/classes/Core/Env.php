@@ -104,7 +104,7 @@ class Env
      */
     public static function getRelaxedHosts(): array
     {
-        return [ 'localhost', Settings::getInstance()->host->domain_name ];
+        return [ 'localhost', '127.0.0.1', Settings::getInstance()->host->domain_name ];
     }
 
     /**
