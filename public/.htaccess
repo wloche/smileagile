@@ -4,5 +4,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]
 
+FileETag MTime Size
+
 #SetEnv JWT_SECRET superSecretKey
 #SetEnv PWD_PEPPER superSecretPepper
