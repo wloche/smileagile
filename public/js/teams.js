@@ -6,13 +6,19 @@
 class Teams {
 
     init() {
-        $("button.add-survey").each(function (index) {
+        $("button.add-survey").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'surveys');
             });
         });
 
-        $("button.comments").each(function (index) {
+        $("button.chart").each(function () {
+            $(this).click(function () {
+                new Teams().goTo($(this), 'chart');
+            });
+        });
+
+        $("button.comments").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'comments');
             });
@@ -21,8 +27,8 @@ class Teams {
 
     /**
      * Go To a subpage of /views/teams/{team_id}
-     * @param <button> button
-     * @param string page ['surveys', 'chart']
+     * @param button <button>
+     * @param page string ['surveys', 'chart']
      */
     goTo(button, page) {
         let id = button.parents('tr').attr('id');
@@ -32,7 +38,7 @@ class Teams {
 
     /**
      * Extract the team ID
-     * @param string id f.e. team-2
+     * @param id string f.e. team-2
      * @returns {null|string}
      */
     getTeamId(id) {
