@@ -26,40 +26,60 @@ msgstr ""
 msgid "Out of boundary vote!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:103
+#: /tmp/cache/i18n/vote.html.php:93
+msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:107
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:110
+#: /tmp/cache/i18n/vote.html.php:114
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:117
+#: /tmp/cache/i18n/vote.html.php:121
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:124
+#: /tmp/cache/i18n/vote.html.php:129
+msgid ""
+"If you are a ScrumMaster (officially or not!), I created this product for "
+"you."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:133
+msgid ""
+"Either way... feel free to promote this great product to your teammates, "
+"friends and ScrumMasters!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:137
+msgid "Read more about this product"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:145
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:131
+#: /tmp/cache/i18n/vote.html.php:152
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:200
+#: /tmp/cache/i18n/vote.html.php:221
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:207
+#: /tmp/cache/i18n/vote.html.php:228
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:211
+#: /tmp/cache/i18n/vote.html.php:232
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:221
+#: /tmp/cache/i18n/vote.html.php:242
 msgid "Vote"
 msgstr ""
