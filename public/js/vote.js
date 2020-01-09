@@ -64,6 +64,7 @@ function get_survey_uuid() {
 function voted() {
     localStorage.setItem(get_survey_uuid(), '1');
     $( "#voting-complete" ).show();
+    $( "#self-promotion" ).show();
     $( "form[name=vote]" ).hide();
 }
 
@@ -97,9 +98,11 @@ function init() {
     $( "#voting-error" ).hide().removeClass("is-hidden");
     $( "#missing-happiness" ).hide().removeClass("is-hidden");
     $( "#voting-complete" ).hide().removeClass("is-hidden");
+    $( "#self-promotion" ).hide().removeClass("is-hidden");
 
     if (has_voted()) {
         $( "#already-voted" ).show();
+        $( "#self-promotion" ).show();
         $( "form[name=vote]" ).hide();
     }
 }
