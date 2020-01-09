@@ -1359,7 +1359,7 @@ msgstr "Спасибо за голосование!"
 #: /tmp/cache/i18n/vote.html.php:124
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
-"1. По шкале от 0 до 5, насколько вы счастливы после последнего спринтом?"
+"1. По шкале от 0 до 5, насколько вы счастливы после прошедшего спринта?"
 
 #: /tmp/cache/i18n/vote.html.php:131
 msgid "Your happiness level is required :)."
