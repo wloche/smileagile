@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: Vish Muddu <vishwanath.aries@gmail.com>\n"
+"Language-Team: \n"
+"Language: te\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2.4\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: /tmp/cache/i18n/vote.html.php:58
+msgid "Extremely Unhappy"
+msgstr "చాలా చాలా సంతోషంగా లేని"
+
+#: /tmp/cache/i18n/vote.html.php:62
+msgid "Very Unhappy"
+msgstr "చాలా సంతోషంగా లేని"
+
+#: /tmp/cache/i18n/vote.html.php:66
+msgid "Unhappy"
+msgstr "సంతోషం లేని"
+
+#: /tmp/cache/i18n/vote.html.php:70
+msgid "Happy"
+msgstr "సంతోషం"
+
+#: /tmp/cache/i18n/vote.html.php:74
+msgid "Very Happy"
+msgstr "చాలా సంతోషం"
+
+#: /tmp/cache/i18n/vote.html.php:78
+msgid "Extremely Happy"
+msgstr "చాలా చాలా సంతోషంగా ఉంది"
+
+#: /tmp/cache/i18n/vote.html.php:85
+msgid "Out of boundary vote!"
+msgstr "సరిహద్దు ఓటు ముగిసింది!"
+
+#: /tmp/cache/i18n/vote.html.php:94
+msgid "translated"
+msgstr "yes"
+
+#: /tmp/cache/i18n/vote.html.php:97
+msgid "by"
+msgstr "_by_"
+
+#: /tmp/cache/i18n/vote.html.php:111
+msgid "You already voted for this survey, thanks again!"
+msgstr "మీరు ఇప్పటికే ఈ సర్వేకు ఓటు వేశారు, మళ్ళీ ధన్యవాదాలు!"
+
+#: /tmp/cache/i18n/vote.html.php:118
+msgid ""
+"Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!"
+msgstr "క్షమించండి, లోపం సంభవించింది. దయచేసి, కొంత పరిశోధన కోసం విల్‌ను సంప్రదించండి మరియు … ఓటింగ్ కొనసాగించండి !!"
+
+#: /tmp/cache/i18n/vote.html.php:125
+msgid "Thank you for voting!"
+msgstr "ఓటు వేసినందుకు ధన్యవాదాలు!"
+
+#: /tmp/cache/i18n/vote.html.php:133
+msgid "If you are a ScrumMaster (officially or not!), I created this product for you."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:137
+msgid ""
+"Either way... feel free to promote this great product to your teammates, friends and "
+"ScrumMasters!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:141
+msgid "Read more about this product"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:149
+msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
+msgstr "1. 0 నుండి 5 స్కేల్‌లో, చివరి స్ప్రింట్‌తో మీరు ఎంత సంతోషంగా ఉన్నారు?"
+
+#: /tmp/cache/i18n/vote.html.php:156
+msgid "Your happiness level is required :)."
+msgstr "మీ ఆనందం స్థాయి అవసరం :)."
+
+#: /tmp/cache/i18n/vote.html.php:225
+msgid "2. What happened during this sprint that made you feel that way?"
+msgstr "2. ఈ స్ప్రింట్ సమయంలో మీకు ఏమి అనిపించింది?"
+
+#: /tmp/cache/i18n/vote.html.php:232
+msgid "Comment:"
+msgstr "అభిప్రాయం:"
+
+#: /tmp/cache/i18n/vote.html.php:236
+msgid "Add a comment..."
+msgstr "అభిప్రాయం రాయండి…"
+
+#: /tmp/cache/i18n/vote.html.php:246
+msgid "Vote"
+msgstr "ఓటు"
