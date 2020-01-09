@@ -12,6 +12,12 @@ class Teams {
             });
         });
 
+        $("button.chart").each(function (index) {
+            $(this).click(function () {
+                new Teams().goTo($(this), 'chart');
+            });
+        });
+
         $("button.comments").each(function (index) {
             $(this).click(function () {
                 new Teams().goTo($(this), 'comments');
