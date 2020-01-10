@@ -597,32 +597,49 @@ msgstr ""
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:519
+#: /tmp/cache/i18n/guest.documentation.html.php:518
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:525
+#: /tmp/cache/i18n/guest.documentation.html.php:524
 msgid "Opening the tool, and choose the POT file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:528
+#: /tmp/cache/i18n/guest.documentation.html.php:527
 msgid "Select the language you'd like to provide a translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:531
+#: /tmp/cache/i18n/guest.documentation.html.php:530
 msgid "Language selection"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:536
+#: /tmp/cache/i18n/guest.documentation.html.php:535
 msgid "When saving the PO and MO files, the structure has to be followed:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:541
+#: /tmp/cache/i18n/guest.documentation.html.php:540
 msgid "And the filename has to be:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:546
+#: /tmp/cache/i18n/guest.documentation.html.php:545
 msgid "Save as..."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:551
+msgid "Eager for a quick win?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:557
+msgid "The most used page is by far the vote one."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:560
+msgid "So, why not translate this page to quickly gain some popularity?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:566
+msgid ""
+"You got it! Instead of the full happiness.pot file, just use the vote.pot!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:61
@@ -639,7 +656,7 @@ msgid ""
 "you: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:73
+#: /tmp/cache/i18n/guest.home.html.php:73 /tmp/cache/i18n/vote.html.php:137
 msgid "Read more about this product"
 msgstr ""
 
@@ -916,7 +933,7 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:245
+#: /tmp/cache/i18n/layout.html.php:245 /tmp/cache/i18n/vote.html.php:93
 msgid "by"
 msgstr "od"
 
@@ -1323,11 +1340,11 @@ msgstr "Веома несрећна"
 
 #: /tmp/cache/i18n/vote.html.php:66
 msgid "Unhappy"
-msgstr "Несрежна"
+msgstr "Hесрећан"
 
 #: /tmp/cache/i18n/vote.html.php:70
 msgid "Happy"
-msgstr "Срежна"
+msgstr "Cрећан"
 
 #: /tmp/cache/i18n/vote.html.php:74
 msgid "Very Happy"
@@ -1335,17 +1352,17 @@ msgstr "Веома срећан"
 
 #: /tmp/cache/i18n/vote.html.php:78
 msgid "Extremely Happy"
-msgstr "Изузетно сретан"
+msgstr "Изузетно срећан"
 
 #: /tmp/cache/i18n/vote.html.php:85
 msgid "Out of boundary vote!"
 msgstr "Ван граница избора!"
 
-#: /tmp/cache/i18n/vote.html.php:103
+#: /tmp/cache/i18n/vote.html.php:107
 msgid "You already voted for this survey, thanks again!"
 msgstr "Већ сте гласали за ову анкету, хвала још једном!"
 
-#: /tmp/cache/i18n/vote.html.php:110
+#: /tmp/cache/i18n/vote.html.php:114
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
@@ -1353,31 +1370,43 @@ msgstr ""
 "Дошло је до грешке. Молимо вас да се обратите за неку истрагу и на... Задржи "
 "гласање!!"
 
-#: /tmp/cache/i18n/vote.html.php:117
+#: /tmp/cache/i18n/vote.html.php:121
 msgid "Thank you for voting!"
 msgstr "Хвала вам на гласању!"
 
-#: /tmp/cache/i18n/vote.html.php:124
+#: /tmp/cache/i18n/vote.html.php:129
+msgid ""
+"If you are a ScrumMaster (officially or not!), I created this product for "
+"you."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:133
+msgid ""
+"Either way... feel free to promote this great product to your teammates, "
+"friends and ScrumMasters!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:145
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr "1 . на скали од 0 до 5, колико сте задовољни последњим спринт?"
 
-#: /tmp/cache/i18n/vote.html.php:131
+#: /tmp/cache/i18n/vote.html.php:152
 msgid "Your happiness level is required :)."
 msgstr "Ваш ниво среће је потребан :)."
 
-#: /tmp/cache/i18n/vote.html.php:200
+#: /tmp/cache/i18n/vote.html.php:221
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr "2. Шта се догодило током овог спринта због којег сте се осећали тако?"
 
-#: /tmp/cache/i18n/vote.html.php:207
+#: /tmp/cache/i18n/vote.html.php:228
 msgid "Comment:"
 msgstr "Коментар:"
 
-#: /tmp/cache/i18n/vote.html.php:211
+#: /tmp/cache/i18n/vote.html.php:232
 msgid "Add a comment..."
 msgstr "Додај коментар ..."
 
-#: /tmp/cache/i18n/vote.html.php:221
+#: /tmp/cache/i18n/vote.html.php:242
 msgid "Vote"
 msgstr "Гласање"
 
