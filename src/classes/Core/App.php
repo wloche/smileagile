@@ -204,6 +204,10 @@ class App
             /* @uses \Users\ViewsController::accountWorkflow() */
             $group->get('/users/account-workflow/{user_uuid}', Users\ViewsController::class . ':accountWorkflow')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+            /* @uses \Users\ViewsController::getAll() */
+            $group->get('/users', Users\ViewsController::class . ':getAll')
+                ->setArgument('permission', 'users.canReadAny');
         });
 
         $app->group('/api', function (RouteCollectorProxy $group) {
