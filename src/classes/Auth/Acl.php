@@ -63,6 +63,15 @@ class Acl extends ZendAcl
             ]
         );
 
+        //- USERS.ADMIN
+        $this->allow(
+            'USERS.ADMIN',
+            'users',
+            [
+                'users.canReadAny', 'teams.canUpdateAny', 'teams.canDeleteAny',
+            ]
+        );
+
     }
 
 }
