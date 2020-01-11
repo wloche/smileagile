@@ -20,6 +20,35 @@ class Mapper extends \Core\Mapper
 {
 
     /**
+     * Get all users
+     *
+     * @return Entities
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getAll(): Entities
+    {
+        $sql = 'SELECT * from user';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute();
+        if (!$result) {
+            throw new NotFound('No users');
+        }
+
+        $entities = new Entities();
+        if ($result !== false) {
+            while ($row = $stmt->fetch()) {
+                $entities->addEntity(new Entity($row));
+            }
+        }
+
+        return $entities;
+    }
+
+    /**
      * Get one user by its ID
      *
      * @param int $user_id
