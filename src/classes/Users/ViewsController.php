@@ -117,4 +117,24 @@ class ViewsController extends \Core\Controller\Views
         return $response;
     }
 
+    /**
+     * Admin
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function getAll(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        $this->getModule('view')->render($response, 'users.html', [
+            'page_title' => _('Users administration'),
+            'users'      => $resource
+        ]);
+
+        return $response;
+    }
+
 }
