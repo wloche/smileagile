@@ -33,7 +33,7 @@ class ViewsController extends \Core\Controller\Views
     public function home(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.home.html', [
-            'page_title'     => sprintf(_('%s: Home'), Env::getName()),
+            'page_title'     => Env::getName(),
             'no_page_header' => true
         ]);
 
