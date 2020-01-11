@@ -33,11 +33,14 @@ class AppTwigExtension extends AbstractExtension
      * Return the functions to make visible withing the Twig templates
      *
      * Add these functions:
-     * - serviceVersion()
-     * - serviceName()
-     * - adminName()
-     * - adminEmail()
-     * - adminEmailSubject()
+     * - @uses serviceVersion()
+     * - @uses serviceName()
+     * - @uses adminName()
+     * - @uses adminEmail()
+     * - @uses adminEmailSubject()
+     * - @uses currentLocale()
+     * - @uses aclPermission()
+     * - @uses isGranted()
      *
      * @return array
      */
@@ -51,6 +54,7 @@ class AppTwigExtension extends AbstractExtension
             new TwigFunction('adminEmailSubject', [$this, 'adminEmailSubject']),
             new TwigFunction('currentLocale',     [$this, 'currentLocale']),
             new TwigFunction('aclPermission',     [$this, 'aclPermission']),
+            new TwigFunction('isGranted',         [$this, 'isGranted']),
         ];
     }
 
@@ -122,6 +126,19 @@ class AppTwigExtension extends AbstractExtension
     public function aclPermission(): string
     {
         return AclMiddleware::getPermission();
+    }
+
+    /**
+     * Return whether the the current user is granted
+     *
+     * @param string $permission Permission
+     * @return boolean
+     *
+     * @todo Implement Acl check
+     */
+    public function isGranted($permission): string
+    {
+        return true;
     }
 
 }
