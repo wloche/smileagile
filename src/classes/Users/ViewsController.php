@@ -137,4 +137,33 @@ class ViewsController extends \Core\Controller\Views
         return $response;
     }
 
+    /**
+     * Update a user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+
+        $mapper = new \Roles\Mapper($this->getModule('db'));
+        $roles = $mapper->getByUserId($resource->getId());
+
+        $this->getModule('view')->render($response, 'user.html', [
+            'page_title' => _('Users administration'),
+            'user'       => $resource,
+            'all_roles'  => \Auth\Acl::getRoleLabels(),
+            'user_roles' => $roles
+        ]);
+
+        return $response;
+    }
+
 }
