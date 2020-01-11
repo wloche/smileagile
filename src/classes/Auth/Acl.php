@@ -68,7 +68,7 @@ class Acl extends ZendAcl
             'USERS.ADMIN',
             'users',
             [
-                'users.canReadAny', 'teams.canUpdateAny', 'teams.canDeleteAny',
+                'users.canReadAny', 'users.canUpdateAny', 'users.canDeleteAny',
             ]
         );
 
