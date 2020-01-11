@@ -54,6 +54,13 @@ class ResourceFactory
                 } elseif ($userId !== null) {
                     return $mapper->getByUserId($userId);
                 }
+            case 'users':
+                $mapper = new \Users\Mapper($this->_db);
+                if ($id !== null) {
+                    return $mapper->getById($id);
+                } elseif ($userId !== null) {
+                    return $mapper->getAll($userId);
+                }
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
