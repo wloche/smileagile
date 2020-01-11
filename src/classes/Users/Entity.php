@@ -46,6 +46,13 @@ class Entity extends \Core\DatabaseEntity
     /** @var string hash */
     protected $hash;
 
+    /** @var string created_on */
+    protected $created_on;
+    /** @var string updated_on */
+    protected $updated_on;
+    /** @var string validated_on */
+    protected $validated_on;
+
     /** @var array Mandatory attributes */
     protected static $mandatoryAttributes = [
         'email',
@@ -97,6 +104,10 @@ class Entity extends \Core\DatabaseEntity
         $this->is_active =          (bool) ($data['is_active'] ?? false);
 
         $this->hash  = $data['hash'] ?? '';
+
+        $this->created_on   = $data['created_on']   ?? '';
+        $this->updated_on   = $data['updated_on']   ?? '';
+        $this->validated_on = $data['validated_on'] ?? '';
     }
 
     /**
@@ -218,6 +229,33 @@ class Entity extends \Core\DatabaseEntity
             return $this->hash;
         }
         return self::OBFUSCATED_HASH;
+    }
+
+    /**
+     * Get created_on
+     * @return string
+     */
+    public function getCreatedOn(): string
+    {
+        return $this->created_on;
+    }
+
+    /**
+     * Get updated_on
+     * @return string
+     */
+    public function getUpdatedOn(): string
+    {
+        return $this->updated_on;
+    }
+
+    /**
+     * Get validated_on
+     * @return string
+     */
+    public function getValidatedOn(): string
+    {
+        return $this->validated_on;
     }
 
     /**
