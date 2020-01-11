@@ -208,6 +208,9 @@ class App
             /* @uses \Users\ViewsController::getAll() */
             $group->get('/users', Users\ViewsController::class . ':getAll')
                 ->setArgument('permission', 'users.canReadAny');
+            /* @uses \Users\ViewsController::update() */
+            $group->get('/users/{user_id}', Users\ViewsController::class . ':update')
+                ->setArgument('permission', 'users.canUpdateAny');
         });
 
         $app->group('/api', function (RouteCollectorProxy $group) {

@@ -8,13 +8,15 @@
 namespace Users;
 
 use Core\Exception\Range;
+use Zend\Permissions\Acl\ProprietaryInterface;
+use Zend\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Entity
  *
  * @package Users
  */
-class Entity extends \Core\DatabaseEntity
+class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
     /** @var string Obfuscated Hash */
     private const OBFUSCATED_HASH = '######';
@@ -334,4 +336,19 @@ class Entity extends \Core\DatabaseEntity
             );
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function getOwnerId()
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getResourceId()
+    {
+        return 'users';
+    }
 }
