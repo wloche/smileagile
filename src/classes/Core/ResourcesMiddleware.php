@@ -64,6 +64,7 @@ class ResourcesMiddleware implements MiddlewareInterface
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
      * @throws Exception\NotFound
+     * @throws Exception\Runtime
      */
     private function _getResource(ServerRequestInterface $request): ResourceInterface
     {
@@ -74,10 +75,6 @@ class ResourcesMiddleware implements MiddlewareInterface
 
         if (count($splitUri) < 2) {
             throw new Range('Unsupported resource');
-        }
-
-        if (!in_array($splitUri[0], ['views', 'api'], true)) {
-            throw new Range('Unsupported context: must be either views or api');
         }
 
         $resource = $splitUri[1];
