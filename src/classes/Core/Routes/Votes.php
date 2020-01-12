@@ -27,12 +27,6 @@ class Votes extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
-        /* @uses VotesApiController::post() */
-        $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post');
-        /* @uses VotesApiController::post() */
-        $group->delete('/surveys/{survey_uuid}/votes', VotesApiController::class . ':deleteAll');
-        /* @uses VotesApiController::count() */
-        $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count');
     }
 
 }

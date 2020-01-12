@@ -186,7 +186,7 @@ class App
         $app->group('', Routes\Root::class . ':api');
         $app->group('/api', Routes\Teams::class . ':api');
         $app->group('/api', Routes\Users::class . ':api');
-        $app->group('', Routes\Votes::class . ':api');
+        $app->group('', Routes\Surveys::class . ':api');
     }
 
     /**

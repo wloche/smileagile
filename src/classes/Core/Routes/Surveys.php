@@ -7,7 +7,8 @@
 declare(strict_types=1);
 namespace Core\Routes;
 
-use Votes\ViewsController   as VotesViewsController;
+use Votes\ViewsController as VotesViewsController;
+use Votes\Controller      as VotesApiController;
 
 use Auth\Acl;
 use Slim\Routing\RouteCollectorProxy;
@@ -32,6 +33,12 @@ class Surveys extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
+        /* @uses VotesApiController::post() */
+        $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post');
+        /* @uses VotesApiController::post() */
+        $group->delete('/surveys/{survey_uuid}/votes', VotesApiController::class . ':deleteAll');
+        /* @uses VotesApiController::count() */
+        $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count');
     }
 
 }
