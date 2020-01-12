@@ -177,132 +177,16 @@ class App
      */
     private function _setRoutes(\Slim\App $app): void
     {
-        $app->group('/views', function (RouteCollectorProxy $group) {
-            //- Teams
-            /* @uses \Surveys\ViewsController::form() */
-            $group->get('/teams/{team_id}/surveys', Surveys\ViewsController::class . ':form')
-                ->setArgument('permission', 'teams.surveys.canCreateOwn');
-            //- Teams
-            /* @uses \Teams\ViewsController::getAll() */
-            $group->get('/teams', Teams\ViewsController::class . ':getAll')
-                ->setArgument('permission', 'teams.canReadOwn');
-            /* @uses \Teams\ViewsController::form() */
-            $group->get('/teams/{team_id}', Teams\ViewsController::class . ':form')
-                ->setArgument('permission', 'teams.canUpdateOwn');
+        $app->group('', Routes\Root::class . ':views');
+        $app->group('/views', Routes\Guest::class . ':views');
+        $app->group('/views', Routes\Teams::class . ':views');
+        $app->group('/views', Routes\Users::class . ':views');
+        $app->group('/views', Routes\Surveys::class . ':views');
 
-            //- Votes
-            /* @uses \Votes\Controller::form() */
-            $group->get('/surveys/{survey_uuid}/votes', Votes\ViewsController::class . ':form')
-                ->setArgument('permission', Acl::PRIVILEGE_NONE);
-
-            //- Users
-            /* @uses \Users\ViewsController::auth() */
-            $group->get('/users/auth', Users\ViewsController::class . ':auth')->setName('users.login');
-            /* @uses \Users\ViewsController::signup() */
-            $group->get('/users/signup', Users\ViewsController::class . ':signup')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Users\ViewsController::accountWorkflow() */
-            $group->get('/users/account-workflow/{user_uuid}', Users\ViewsController::class . ':accountWorkflow')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-
-            /* @uses \Users\ViewsController::getAll() */
-            $group->get('/users', Users\ViewsController::class . ':getAll')
-                ->setArgument('permission', 'users.canReadAny');
-            /* @uses \Users\ViewsController::update() */
-            $group->get('/users/{user_id}', Users\ViewsController::class . ':update')
-                ->setArgument('permission', 'users.canUpdateAny');
-        });
-
-        $app->group('/api', function (RouteCollectorProxy $group) {
-            //- Users
-            /* @uses \Users\ApiController::auth() */
-            $group->post('/users/auth', Users\ApiController::class . ':auth');
-            /* @uses \Users\ApiController::create() */
-            $group->post('/users', Users\ApiController::class . ':create');
-            /* @uses \Users\ApiController::emailValidation() */
-            $group->post('/users/email-validation', Users\ApiController::class . ':emailValidation');
-
-            //- Surveys management (hence based on the team resource to fetch the ownership)
-            /* @uses \Surveys\Controller::getAll() */
-            $group->get('/teams/{team_id}/surveys', Surveys\Controller::class . ':getAll')
-                ->setArgument('permission', 'teams.surveys.canViewOwn');
-            /* @uses \Surveys\Controller::create() */
-            $group->post('/teams/{team_id}/surveys', Surveys\Controller::class . ':create')
-                ->setArgument('permission', 'teams.surveys.canCreateOwn');
-            /* @uses \Surveys\Controller::update() */
-            $group->patch('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':update')
-                ->setArgument('permission', 'teams.surveys.canUpdateOwn');
-            /* @uses \Surveys\Controller::delete() */
-            $group->delete('/teams/{team_id}/surveys/{survey_uuid}', Surveys\Controller::class . ':delete')
-                ->setArgument('permission', 'teams.surveys.canDeleteOwn');
-        });
-
-
-        //- Root/Core
-
-        /* @uses \Guest\ViewsController::home() */
-        $app->get('/', Guest\ViewsController::class . ':home')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-
-        /* @uses \Health\Controller::health() */
-        $app->get('/health', Health\Controller::class . ':health');
-
-        //- Chart
-        /* @uses \Charts\Controller::draw() */
-        $app->get('/views/teams/{team_id}/chart', Charts\Controller::class . ':draw')
-            ->setArgument('permission', 'teams.canReadOwn');
-
-        //- Votes
-        /* @uses \Votes\Controller::post() */
-        $app->post('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':post');
-        /* @uses \Votes\Controller::post() */
-        $app->delete('/surveys/{survey_uuid}/votes', Votes\Controller::class . ':deleteAll');
-        /* @uses \Votes\Controller::count() */
-        $app->get('/surveys/{survey_uuid}/votes/count', Votes\Controller::class . ':count');
-
-        /* @uses \Votes\ViewsController::comments() */
-        $app->get('/views/teams/{team_id}/comments', Votes\ViewsController::class . ':comments')
-            ->setArgument('permission', 'teams.canReadOwn');
-
-        $app->group('/api', function (RouteCollectorProxy $group) {
-            //- Teams
-            /* @uses \Teams\ApiController::getAll() */
-            $group->get('/teams', Teams\ApiController::class . ':getAll')
-                ->setArgument('permission', 'teams.canReadOwn');
-            /* @uses \Teams\ApiController::getOne() */
-            $group->get('/teams/{team_id}', Teams\ApiController::class . ':getOne')
-                ->setArgument('permission', 'teams.canReadOwn');
-            /* @uses \Teams\ApiController::create() */
-            $group->post('/teams', Teams\ApiController::class . ':create')
-                ->setArgument('permission', 'teams.canCreate');
-            /* @uses \Teams\ApiController::delete() */
-            $group->delete('/teams/{team_id}', Teams\ApiController::class . ':delete')
-                ->setArgument('permission', 'teams.canDeleteOwn');
-            /* @uses \Teams\ApiController::update() */
-            $group->put('/teams/{team_id}', Teams\ApiController::class . ':update')
-                ->setArgument('permission', 'teams.canUpdateOwn');
-        });
-        
-        $app->group('/views', function (RouteCollectorProxy $group) {
-            //--- Guests
-            /* @uses \Guest\ViewsController::pricing() */
-            $group->get('/guest/pricing', Guest\ViewsController::class . ':pricing')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Guest\ViewsController::about() */
-            $group->get('/guest/about', Guest\ViewsController::class . ':about')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Guest\ViewsController::documentation() */
-            $group->get('/guest/documentation', Guest\ViewsController::class . ':documentation')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-            /* @uses \Guest\ViewsController::contact() */
-            $group->get('/guest/contact', Guest\ViewsController::class . ':contact')
-                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-        });
-
-        //*** Backdoor ***//
-        $app->post('/backdoor/password', Users\ApiController::class . ':password')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-
+        $app->group('', Routes\Root::class . ':api');
+        $app->group('/api', Routes\Teams::class . ':api');
+        $app->group('/api', Routes\Users::class . ':api');
+        $app->group('', Routes\Surveys::class . ':api');
     }
 
     /**
