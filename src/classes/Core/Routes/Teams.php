@@ -1,0 +1,90 @@
+<?php
+/**
+ * Implements the routes for Teams
+ *
+ * @package Core\Routes
+ */
+declare(strict_types=1);
+namespace Core\Routes;
+
+use Teams\ViewsController as TeamsViewsController;
+use Teams\ApiController as TeamsApiController;
+
+use Surveys\ViewsController as SurveysViewsController;
+use Surveys\Controller      as SurveysApiController;
+
+use Votes\ViewsController as VotesViewsController;
+use Charts\Controller as ChartsViewsController;
+
+use Slim\Routing\RouteCollectorProxy;
+
+/**
+ * Implements the routes for Teams
+ *
+ * @package Core\Routes
+ */
+class Teams extends Abstracts
+{
+
+    /** @inheritDoc */
+    public static function views(RouteCollectorProxy $group): void
+    {
+        //- Teams
+        /* @uses \Teams\ViewsController::getAll() */
+        $group->get('/teams', TeamsViewsController::class . ':getAll')
+            ->setArgument('permission', 'teams.canReadOwn');
+        /* @uses \Teams\ViewsController::form() */
+        $group->get('/teams/{team_id}', TeamsViewsController::class . ':form')
+            ->setArgument('permission', 'teams.canUpdateOwn');
+
+        //- Surveys management (hence based on the team resource to fetch the ownership)
+        /* @uses \Surveys\ViewsController::form() */
+        $group->get('/teams/{team_id}/surveys', SurveysViewsController::class . ':form')
+            ->setArgument('permission', 'teams.surveys.canCreateOwn');
+
+        /* @uses VotesViewsController::comments() */
+        $group->get('/teams/{team_id}/comments', VotesViewsController::class . ':comments')
+            ->setArgument('permission', 'teams.canReadOwn');
+
+        //- Chart
+        /* @uses ChartsViewsController::draw() */
+        $group->get('/teams/{team_id}/chart', ChartsViewsController::class . ':draw')
+            ->setArgument('permission', 'teams.canReadOwn');
+    }
+
+    /** @inheritDoc */
+    public static function api(RouteCollectorProxy $group): void
+    {
+        //- Teams
+        /* @uses TeamsApiController::getAll() */
+        $group->get('/teams', TeamsApiController::class . ':getAll')
+            ->setArgument('permission', 'teams.canReadOwn');
+        /* @uses TeamsApiController::getOne() */
+        $group->get('/teams/{team_id}', TeamsApiController::class . ':getOne')
+            ->setArgument('permission', 'teams.canReadOwn');
+        /* @uses TeamsApiController::create() */
+        $group->post('/teams', TeamsApiController::class . ':create')
+            ->setArgument('permission', 'teams.canCreate');
+        /* @uses TeamsApiController::delete() */
+        $group->delete('/teams/{team_id}', TeamsApiController::class . ':delete')
+            ->setArgument('permission', 'teams.canDeleteOwn');
+        /* @uses TeamsApiController::update() */
+        $group->put('/teams/{team_id}', TeamsApiController::class . ':update')
+            ->setArgument('permission', 'teams.canUpdateOwn');
+
+        //- Surveys management (hence based on the team resource to fetch the ownership)
+        /* @uses SurveysApiController::getAll() */
+        $group->get('/teams/{team_id}/surveys', SurveysApiController::class . ':getAll')
+            ->setArgument('permission', 'teams.surveys.canViewOwn');
+        /* @uses SurveysApiController::create() */
+        $group->post('/teams/{team_id}/surveys', SurveysApiController::class . ':create')
+            ->setArgument('permission', 'teams.surveys.canCreateOwn');
+        /* @uses SurveysApiController::update() */
+        $group->patch('/teams/{team_id}/surveys/{survey_uuid}', SurveysApiController::class . ':update')
+            ->setArgument('permission', 'teams.surveys.canUpdateOwn');
+        /* @uses SurveysApiController::delete() */
+        $group->delete('/teams/{team_id}/surveys/{survey_uuid}', SurveysApiController::class . ':delete')
+            ->setArgument('permission', 'teams.surveys.canDeleteOwn');
+    }
+
+}
