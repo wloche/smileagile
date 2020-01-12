@@ -1,0 +1,55 @@
+<?php
+/**
+ * Implements the routes for Users
+ *
+ * @package Core\Routes
+ */
+declare(strict_types=1);
+namespace Core\Routes;
+
+use Users\ViewsController as UsersViewsController;
+use Users\ApiController as UsersApiController;
+
+use Auth\Acl;
+use Slim\Routing\RouteCollectorProxy;
+
+/**
+ * Implements the routes for Users
+ *
+ * @package Core\Routes
+ */
+class Users extends Abstracts
+{
+
+    /** @inheritDoc */
+    public static function views(RouteCollectorProxy $group): void
+    {
+        /* @uses \Users\ViewsController::auth() */
+        $group->get('/users/auth', UsersViewsController::class . ':auth')->setName('users.login');
+        /* @uses \Users\ViewsController::signup() */
+        $group->get('/users/signup', UsersViewsController::class . ':signup')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses \Users\ViewsController::accountWorkflow() */
+        $group->get('/users/account-workflow/{user_uuid}', UsersViewsController::class . ':accountWorkflow')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+        /* @uses \Users\ViewsController::getAll() */
+        $group->get('/users', UsersViewsController::class . ':getAll')
+            ->setArgument('permission', 'users.canReadAny');
+        /* @uses \Users\ViewsController::update() */
+        $group->get('/users/{user_id}', UsersViewsController::class . ':update')
+            ->setArgument('permission', 'users.canUpdateAny');
+    }
+
+    /** @inheritDoc */
+    public static function api(RouteCollectorProxy $group): void
+    {
+        /* @uses \Users\ApiController::auth() */
+        $group->post('/users/auth', UsersApiController::class . ':auth');
+        /* @uses \Users\ApiController::create() */
+        $group->post('/users', UsersApiController::class . ':create');
+        /* @uses \Users\ApiController::emailValidation() */
+        $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
+    }
+
+}
