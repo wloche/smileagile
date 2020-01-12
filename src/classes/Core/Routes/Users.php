@@ -24,6 +24,7 @@ class Users extends Abstracts
     /** @inheritDoc */
     public static function views(RouteCollectorProxy $group): void
     {
+        //--- Guest
         /* @uses \Users\ViewsController::auth() */
         $group->get('/users/auth', UsersViewsController::class . ':auth')->setName('users.login');
         /* @uses \Users\ViewsController::signup() */
@@ -33,6 +34,7 @@ class Users extends Abstracts
         $group->get('/users/account-workflow/{user_uuid}', UsersViewsController::class . ':accountWorkflow')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
+        //--- Users Admin
         /* @uses \Users\ViewsController::getAll() */
         $group->get('/users', UsersViewsController::class . ':getAll')
             ->setArgument('permission', 'users.canReadAny');
@@ -44,12 +46,21 @@ class Users extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
+        //--- Guest
         /* @uses \Users\ApiController::auth() */
         $group->post('/users/auth', UsersApiController::class . ':auth');
         /* @uses \Users\ApiController::create() */
         $group->post('/users', UsersApiController::class . ':create');
         /* @uses \Users\ApiController::emailValidation() */
         $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
+
+        //--- Users Admin
+        /* @uses \Users\ApiController::update() */
+        $group->put('/users/{user_id}', UsersApiController::class . ':update')
+            ->setArgument('permission', 'users.canUpdateAny');
+        /* @uses \Users\ApiController::patch() */
+        $group->patch('/users/{user_id}', UsersApiController::class . ':patch')
+            ->setArgument('permission', 'users.canUpdateAny');
     }
 
 }
