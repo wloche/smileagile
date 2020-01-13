@@ -67,7 +67,7 @@ class Mapper extends \Core\Mapper
      */
     public function getById($user_id): Entity
     {
-        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
+        if (!filter_var($user_id, FILTER_VALIDATE_INT)) {
             throw new Range('"team_id" must be an INT');
         }
 
