@@ -32,9 +32,9 @@ class ResourceFactory
     /**
      * Resource (ResourceInterface) factory
      *
-     * @param string $resource 'teams' is the only supported resource so far
-     * @param int    $id
-     * @param int    $userId
+     * @param string     $resource 'teams' is the only supported resource so far
+     * @param int|string $id       'new' or entity_id
+     * @param int        $userId
      *
      * @return ResourceInterface
      *
@@ -46,6 +46,10 @@ class ResourceFactory
      */
     public function factory($resource, $id = null, $userId = null): ResourceInterface
     {
+        if ('new' === $id) {
+            throw new Range("New resource '$resource'");
+        }
+
         switch ($resource) {
             case 'teams':
                 $mapper = new \Teams\Mapper($this->_db);

@@ -71,18 +71,25 @@ class ViewsController extends \Core\Controller\Views
      */
     public function form(Request $request, Response $response, array $args): Response
     {
-        $resource = $request->getAttribute('resource');
-        if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
-        }
+        if ($args['operation'] !== 'new') {
+            $resource = $request->getAttribute('resource');
+            if (!$resource instanceof Entity) {
+                throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            }
 
-        $team_id = (int) $args['team_id'];
-        if ($resource->getId() !== $team_id) {
-            throw new NotFound('Team does not exist');
+            $team_id = (int)$args['team_id'];
+            if ($resource->getId() !== $team_id) {
+                throw new NotFound('Team does not exist');
+            }
+
+            $title = $resource->getName();
+        } else {
+            $title = _('Create a team');
+            $resource = null;
         }
 
         $this->getModule('view')->render($response, 'team.html', [
-            'page_title'   => $resource->getName(),
+            'page_title'   => $title,
             'team'         => $resource
         ]);
 

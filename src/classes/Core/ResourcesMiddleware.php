@@ -79,7 +79,8 @@ class ResourcesMiddleware implements MiddlewareInterface
 
         $resource = $splitUri[1];
         if (count($splitUri) >= 3) {
-            $id = (int) $splitUri[2];
+            //# 'new' or an id
+            $id = $splitUri[2];
         } else {
             $id = null;
         }

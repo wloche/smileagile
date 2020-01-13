@@ -13,6 +13,12 @@ List the teams
     {% trans "The team has been updated." %}
 </div>
 {% endif %}
+
+
+<p class="has-text-right">
+    <a href="/views/teams/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans "Add a new team." %}</a>
+</p>
+
 {% if teams|length %}
 <table class="table is-hoverable is-striped">
     <thead>
