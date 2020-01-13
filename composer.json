@@ -17,7 +17,8 @@
         "tuupola/server-timing-middleware": "^0.8.2",
         "tuupola/slim-basic-auth": "^3.2",
         "lcobucci/jwt": "^3.3",
-        "zendframework/zend-permissions-acl": "^2.7"
+        "zendframework/zend-permissions-acl": "^2.7",
+        "erusev/parsedown": "^1.7"
     },
     "autoload": {
         "psr-4": {
