@@ -14,9 +14,11 @@ namespace Users;
 
 use Core\Exception\Conflict;
 use Core\Exception\BadRequest;
+use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
+use Core\Patch;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -195,6 +197,111 @@ class ApiController extends \Core\Controller\Api
         }
 
         $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\User expected, got ' . get_class($resource));
+        }
+
+        $user_id = (int) $args['user_id'];
+        if ($resource->getId() !== $user_id) {
+            throw new NotFound('User does not exist');
+        }
+
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $user = $resource->fromArray($parsedBody);
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newUser = $mapper->update($user);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('User already exist');
+            }
+
+            throw $e;
+        }
+
+        try {
+            $roles = new \Roles\Entities();
+            foreach ($parsedBody['roles'] as $role) {
+                $roles->addEntity(new \Roles\Entity(['user_id' => $user->getUserId(), 'role' => $role]));
+            }
+            $mapper = new \Roles\Mapper($this->getModule('db'));
+            $newRoles = $mapper->update($roles);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Error updating the roles');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newUser->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * Patch
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequest
+     * @throws NotFound
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     */
+    public function patch(Request $request, Response $response, array $args): Response
+    {
+        $user_id = $args['user_id'];
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $this->getModule('logger')->addInfo("UPDATE user #$user_id");
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getById($user_id);
+        } catch (NotFound $e) {
+            $this->getModule('logger')->addError("PATCH user #$user_id does not exist");
+            throw new NotFound('User does not exist');
+        }
+
+        $this->getModule('logger')->addInfo("PATCH user #{$user->getUserId()}");
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new NotImplemented('Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            try {
+                $user->set($patch->getPath(), $patch->getValue());
+            } catch (NotImplemented $e) {
+                throw new NotImplemented('Path ' . $patch->getPath() . ' is not supported');
+            }
+
+            if ($patch->getPath() === '/is_active') {
+                $mapper->setIsActive($user, (bool) $patch->getValue());
+            }
+        }
+
+        $mapper->update($user);
+        $response->getBody()->write($user->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }

@@ -7,14 +7,17 @@
 
 namespace Users;
 
+use Core\Exception\NotImplemented;
 use Core\Exception\Range;
+use Zend\Permissions\Acl\ProprietaryInterface;
+use Zend\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Entity
  *
  * @package Users
  */
-class Entity extends \Core\DatabaseEntity
+class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
     /** @var string Obfuscated Hash */
     private const OBFUSCATED_HASH = '######';
@@ -35,16 +38,23 @@ class Entity extends \Core\DatabaseEntity
 
     /** @var string plan */
     protected $plan;
-    /** @var string plan_expires */
+    /** @var string|null plan_expires */
     protected $plan_expires;
 
-    /** @var bool is_email_validated */
+    /** @var int is_email_validated */
     protected $is_email_validated;
-    /** @var bool is_active */
+    /** @var int is_active */
     protected $is_active;
 
     /** @var string hash */
     protected $hash;
+
+    /** @var string created_on */
+    protected $created_on;
+    /** @var string updated_on */
+    protected $updated_on;
+    /** @var string validated_on */
+    protected $validated_on;
 
     /** @var array Mandatory attributes */
     protected static $mandatoryAttributes = [
@@ -70,11 +80,12 @@ class Entity extends \Core\DatabaseEntity
             }
         }
 
-        // no id if we're creating
+        //--- no id if we're creating
         if (isset($data['user_id'])) {
             $this->user_id = (int) $data['user_id'];
         }
 
+        //--- Create also a UUID if needed
         if (!array_key_exists('uuid', $data)) {
             try {
                 $this->uuid = bin2hex(random_bytes(18));
@@ -85,18 +96,33 @@ class Entity extends \Core\DatabaseEntity
             $this->uuid = $data['uuid'];
         }
 
+        //--- Create also a api_key if needed
+        if (!array_key_exists('api_key', $data)) {
+            try {
+                $this->api_key = bin2hex(random_bytes(18));
+            } catch (\Exception $e) {
+                $this->api_key = uniqid('', true);
+            }
+        } else {
+            $this->api_key = $data['api_key'];
+        }
+
         $this->email      = $data['email'];
         $this->firstname  = $data['firstname'];
         $this->middlename = $data['middlename'] ?? '';
         $this->lastname   = $data['lastname'];
 
         $this->plan         = $data['plan'];
-        $this->plan_expires = $data['plan_expires'];
+        $this->plan_expires = $data['plan_expires'] ?? null;
 
-        $this->is_email_validated = (bool) ($data['is_email_validated'] ?? false);
-        $this->is_active =          (bool) ($data['is_active'] ?? false);
+        $this->setIsEmailValidated($data['is_email_validated'] ?? 0);
+        $this->setIsActive($data['is_active'] ?? 0);
 
         $this->hash  = $data['hash'] ?? '';
+
+        $this->created_on   = $data['created_on']   ?? '';
+        $this->updated_on   = $data['updated_on']   ?? '';
+        $this->validated_on = $data['validated_on'] ?? '';
     }
 
     /**
@@ -109,8 +135,8 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
-     * Set survey_id (the primary key)
-     * @param int $survey_id
+     * Set user_id (the primary key)
+     * @param int $user_id
      */
     public function setUserId($user_id): void
     {
@@ -139,6 +165,25 @@ class Entity extends \Core\DatabaseEntity
         return $this->uuid;
     }
     /**
+     * Get api_key
+     * @return string
+     */
+    public function getApiKey(): string
+    {
+        return $this->api_key;
+    }
+
+    /**
+     * Set email
+     * @param string $email
+     * @return self
+     */
+    public function setEmail(string $email): self
+    {
+        $this->email = $email;
+        return $this;
+    }
+    /**
      * Get email
      * @return string
      */
@@ -147,7 +192,16 @@ class Entity extends \Core\DatabaseEntity
         return $this->email;
     }
 
-
+    /**
+     * Set firstname
+     * @param string $firstname
+     * @return self
+     */
+    public function setFirstname(string $firstname): self
+    {
+        $this->firstname = $firstname;
+        return $this;
+    }
     /**
      * Get firstname
      * @return string
@@ -155,6 +209,16 @@ class Entity extends \Core\DatabaseEntity
     public function getFirstname(): string
     {
         return $this->firstname;
+    }
+    /**
+     * Set firstname
+     * @param string $firstname
+     * @return self
+     */
+    public function setMiddlename(string $middlename): self
+    {
+        $this->middlename = $middlename;
+        return $this;
     }
     /**
      * Get middlename
@@ -165,6 +229,16 @@ class Entity extends \Core\DatabaseEntity
         return $this->middlename;
     }
     /**
+     * Set lastname
+     * @param string $lastname
+     * @return self
+     */
+    public function setLastname(string $lastname): self
+    {
+        $this->lastname = $lastname;
+        return $this;
+    }
+    /**
      * Get lastname
      * @return string
      */
@@ -173,7 +247,16 @@ class Entity extends \Core\DatabaseEntity
         return $this->lastname;
     }
 
-
+    /**
+     * Set plan
+     * @param string $plan
+     * @return self
+     */
+    public function setPlan(string $plan): self
+    {
+        $this->plan = $plan;
+        return $this;
+    }
     /**
      * Get plan
      * @return string
@@ -183,29 +266,59 @@ class Entity extends \Core\DatabaseEntity
         return $this->plan;
     }
     /**
+     * Set plan_expires
+     * @param string $plan_expires
+     * @return self
+     */
+    public function setPlanExpires(?string $plan_expires): self
+    {
+        $this->plan_expires = $plan_expires;
+        return $this;
+    }
+    /**
      * Get plan_expires
      * @return string
      */
     public function getPlanExpires(): ?string
     {
-        return $this->plan_expires;
+        return $this->plan_expires ?? null;
     }
 
     /**
-     * Get is_email_validated
-     * @return string
+     * Set is_email_validated
+     * @param int $is_email_validated
+     * @return self
      */
-    public function getIsEmailValidated(): string
+    public function setIsEmailValidated($is_email_validated): self
     {
-        return $this->is_email_validated;
+        $this->is_email_validated = (int) (bool) $is_email_validated;
+        return $this;
+    }
+    /**
+     * Get is_email_validated
+     * @return int
+     */
+    public function getIsEmailValidated(): int
+    {
+        return (int) (bool) $this->is_email_validated;
+    }
+    /**
+     * Set is_active
+     * @param int $is_active
+     * @return self
+     */
+    public function setIsActive($is_active): self
+    {
+        $this->is_active = (int) (bool) $is_active;
+        return $this;
     }
     /**
      * Get is_active
-     * @return string
+     * @return int
      */
-    public function getIsActive(): string
+    public function getIsActive(): int
     {
-        return $this->is_active;
+        return (int) (bool) $this->is_active;
     }
 
     /**
@@ -218,6 +331,33 @@ class Entity extends \Core\DatabaseEntity
             return $this->hash;
         }
         return self::OBFUSCATED_HASH;
+    }
+
+    /**
+     * Get created_on
+     * @return string
+     */
+    public function getCreatedOn(): string
+    {
+        return $this->created_on;
+    }
+
+    /**
+     * Get updated_on
+     * @return string
+     */
+    public function getUpdatedOn(): string
+    {
+        return $this->updated_on;
+    }
+
+    /**
+     * Get validated_on
+     * @return string
+     */
+    public function getValidatedOn(): string
+    {
+        return $this->validated_on;
     }
 
     /**
@@ -270,6 +410,29 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
+     * Kinda a generic setter... for 'is_closed' only!
+     *
+     * @param string $k
+     * @param $v
+     *
+     * @throws NotImplemented
+     */
+    public function set(string $k, $v): void
+    {
+        if (strpos($k, '/') === 0) {
+            $k = substr($k, 1);
+        }
+
+        switch ($k) {
+            case 'is_active':
+                $this->setIsActive($v);
+                break;
+            default:
+                throw new NotImplemented(__METHOD__ . "($k): column not supported");
+        }
+    }
+
+    /**
      * @inheritDoc
      */
     protected function _toArray($includeKey = true, array $cols = []): array
@@ -279,6 +442,7 @@ class Entity extends \Core\DatabaseEntity
                 $includeKey ? ['user_id' => $this->getUserId()] : [],
                 [
                     'uuid'      => $this->getUuid(),
+                    'api_key'   => $this->getApiKey(),
 
                     'email'      => $this->getEmail(),
                     'firstname'  => $this->getFirstname(),
@@ -296,4 +460,40 @@ class Entity extends \Core\DatabaseEntity
             );
     }
 
+    /**
+     * @inheritDoc
+     */
+    public function fromArray(array $values): \Core\Entity
+    {
+        $newEntity = clone $this;
+
+        $newEntity
+            ->setEmail($values['email'])
+            ->setFirstname($values['firstname'])
+            ->setMiddlename($values['middlename'] ?? '')
+            ->setLastname($values['lastname'])
+            ->setPlan($values['plan'])
+            ->setPlanExpires($values['plan_expires'] ?? null)
+//            ->setIsActive($values['is_active'])
+//            ->setIsEmailValidated($values['is_email_validated'])
+        ;
+
+        return $newEntity;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getOwnerId()
+    {
+        return $this->getUserId();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getResourceId()
+    {
+        return 'users';
+    }
 }

@@ -19,6 +19,42 @@ use Core\Exception\Runtime;
 class Mapper extends \Core\Mapper
 {
 
+    /** @var array Updatable columns */
+//    private static $updatableCols = [
+//        'email', 'firstname', 'middlename', 'lastname',
+//        'plan', 'plan_expires',
+//        'is_email_validated', 'is_active'
+//    ];
+
+    /**
+     * Get all users
+     *
+     * @return Entities
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getAll(): Entities
+    {
+        $sql = 'SELECT * from user';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute();
+        if (!$result) {
+            throw new NotFound('No users');
+        }
+
+        $entities = new Entities();
+        if ($result !== false) {
+            while ($row = $stmt->fetch()) {
+                $entities->addEntity(new Entity($row));
+            }
+        }
+
+        return $entities;
+    }
+
     /**
      * Get one user by its ID
      *
@@ -121,8 +157,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $user;
 
         $sql = 'insert into user
-            (uuid, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
-            (:uuid, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
+            (uuid, api_key, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
+            (:uuid, :api_key, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
@@ -160,4 +196,74 @@ class Mapper extends \Core\Mapper
         }
     }
 
+    /**
+     * Update is_active
+     *
+     * @param Entity $user
+     * @param bool $bl
+     *
+     * @throws Runtime
+     */
+    public function setIsActive(Entity $user, $bl = true): void
+    {
+        $sql = 'update user 
+                set is_active = :is_active, validated_on = now(), updated_on = now()
+                where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'user_id'   => $user->getId(),
+                'is_active' => (int) $bl
+            ]
+        );
+
+        if (!$result) {
+            throw new Runtime('Could not update is_email_validated');
+        }
+    }
+
+    /**
+     *  Update
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function update(Entity $user): Entity
+    {
+//        $sql = 'update user set';
+//        foreach (self::$updatableCols as $col) {
+//            $sql .= " $col = :$col";
+//        }
+
+        $sql = 'update user
+            set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname,
+                plan = :plan, plan_expires = :plan_expires, 
+                is_email_validated = :is_email_validated,
+                updated_on = now()
+            where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            $user->toArray(
+                true,
+                [
+                    'email', 'firstname', 'middlename', 'lastname',
+                    'plan', 'plan_expires',
+                    'is_email_validated',
+                    'user_id'
+                ]
+            )
+        );
+
+        if (!$result) {
+            throw new Runtime("could not save record: {$stmt->errorInfo()}");
+        }
+
+        return $this->getById($user->getId());
+    }
 }

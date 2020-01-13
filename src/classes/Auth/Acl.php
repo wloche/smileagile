@@ -63,6 +63,30 @@ class Acl extends ZendAcl
             ]
         );
 
+        //- USERS.ADMIN
+        $this->allow(
+            'USERS.ADMIN',
+            'users',
+            [
+                'users.canReadAny', 'users.canUpdateAny', 'users.canDeleteAny',
+            ]
+        );
+
+    }
+
+    /**
+     * Return the roles and their localized labels
+     *
+     * @return array
+     */
+    static public function getRoleLabels(): array
+    {
+        return [
+            'GUEST'       => _('Guest'),
+            'TEAMS.OWNER' => _('ScrumMaster'),
+            'TEAMS.ADMIN' => _('Teams Administrator'),
+            'USERS.ADMIN' => _('Users Administrator')
+        ];
     }
 
 }
