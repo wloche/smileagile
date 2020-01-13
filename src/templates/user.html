@@ -188,9 +188,11 @@ Edit a user
                     {% trans 'Activate' %}
                 </button>
             {% endif %}
+            {% if user.getIsEmailValidated() == 0 %}
             <button id="button-email" class="button is-link is-medium" type="button">
                 {% trans 'Send validation email' %}
             </button>
+            {% endif %}
             <button id="button-submit" class="button is-primary is-medium" type="button">
                 {% trans 'Submit' %}
             </button>
