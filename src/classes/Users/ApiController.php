@@ -226,6 +226,22 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
+        try {
+            $roles = new \Roles\Entities();
+            foreach ($parsedBody['roles'] as $role) {
+                $roles->addEntity(new \Roles\Entity(['user_id' => $user->getUserId(), 'role' => $role]));
+            }
+            $mapper = new \Roles\Mapper($this->getModule('db'));
+            $newRoles = $mapper->update($roles);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Error updating the roles');
+            }
+
+            throw $e;
+        }
+
         $response->getBody()->write($newUser->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
