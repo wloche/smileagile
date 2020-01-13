@@ -46,7 +46,9 @@ class UsersAuth {
         }).done(function (data, textStatus, jqXHR) {
             new UsersAuth().submitted(jqXHR);
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 404) {
+            if (jqXHR.status == 416 && jqXHR.responseJSON && jqXHR.responseJSON.location) {
+                window.location.href = jqXHR.responseJSON.location;
+            } else if (jqXHR.status == 404) {
                 $("#submitted-error-404").show();
             } else {
                 $("#submitted-error").show();
