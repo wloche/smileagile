@@ -122,8 +122,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
-     * Set survey_id (the primary key)
-     * @param int $survey_id
+     * Set user_id (the primary key)
+     * @param int $user_id
      */
     public function setUserId($user_id): void
     {
@@ -151,6 +151,17 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     {
         return $this->uuid;
     }
+
+    /**
+     * Set email
+     * @param string $email
+     * @return self
+     */
+    public function setEmail(string $email): self
+    {
+        $this->email = $email;
+        return $this;
+    }
     /**
      * Get email
      * @return string
@@ -160,7 +171,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->email;
     }
 
-
+    /**
+     * Set firstname
+     * @param string $firstname
+     * @return self
+     */
+    public function setFirstname(string $firstname): self
+    {
+        $this->firstname = $firstname;
+        return $this;
+    }
     /**
      * Get firstname
      * @return string
@@ -168,6 +188,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getFirstname(): string
     {
         return $this->firstname;
+    }
+    /**
+     * Set firstname
+     * @param string $firstname
+     * @return self
+     */
+    public function setMiddlename(string $middlename): self
+    {
+        $this->middlename = $middlename;
+        return $this;
     }
     /**
      * Get middlename
@@ -178,6 +208,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->middlename;
     }
     /**
+     * Set lastname
+     * @param string $lastname
+     * @return self
+     */
+    public function setLastname(string $lastname): self
+    {
+        $this->lastname = $lastname;
+        return $this;
+    }
+    /**
      * Get lastname
      * @return string
      */
@@ -186,7 +226,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->lastname;
     }
 
-
+    /**
+     * Set plan
+     * @param string $plan
+     * @return self
+     */
+    public function setPlan(string $plan): self
+    {
+        $this->plan = $plan;
+        return $this;
+    }
     /**
      * Get plan
      * @return string
@@ -194,6 +243,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getPlan(): string
     {
         return $this->plan;
+    }
+    /**
+     * Set plan_expires
+     * @param string $plan_expires
+     * @return self
+     */
+    public function setPlanExpires(?string $plan_expires): self
+    {
+        $this->plan_expires = $plan_expires;
+        return $this;
     }
     /**
      * Get plan_expires
@@ -205,12 +264,32 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Set is_email_validated
+     * @param int $is_email_validated
+     * @return self
+     */
+    public function setIsEmailValidated(string $is_email_validated): self
+    {
+        $this->is_email_validated = $is_email_validated;
+        return $this;
+    }
+    /**
      * Get is_email_validated
      * @return string
      */
     public function getIsEmailValidated(): string
     {
         return $this->is_email_validated;
+    }
+    /**
+     * Set is_active
+     * @param int $is_email_validated
+     * @return self
+     */
+    public function setIsActive(string $is_active): self
+    {
+        $this->is_active = $is_active;
+        return $this;
     }
     /**
      * Get is_active
@@ -334,6 +413,27 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'hash' => $this->getHash()
                 ]
             );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function fromArray(array $values): \Core\Entity
+    {
+        $newEntity = clone $this;
+
+        $newEntity
+            ->setEmail($values['email'])
+            ->setFirstname($values['firstname'])
+            ->setMiddlename($values['middlename'] ?? '')
+            ->setLastname($values['lastname'])
+            ->setPlan($values['plan'])
+            ->setPlanExpires($values['plan_expires'] ?? '')
+//            ->setIsActive($values['is_active'])
+//            ->setIsEmailValidated($values['is_email_validated'])
+        ;
+
+        return $newEntity;
     }
 
     /**

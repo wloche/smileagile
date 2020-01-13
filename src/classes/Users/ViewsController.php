@@ -130,8 +130,9 @@ class ViewsController extends \Core\Controller\Views
     {
         $resource = $request->getAttribute('resource');
         $this->getModule('view')->render($response, 'users.html', [
-            'page_title' => _('Users administration'),
-            'users'      => $resource
+            'page_title'   => _('Users administration'),
+            'users'        => $resource,
+            'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null)
         ]);
 
         return $response;

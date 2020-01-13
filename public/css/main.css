@@ -146,6 +146,6 @@ ul.votes li.vote-5 {
 }
 
 /* Users */
-table.is-clickable td {
+table.is-clickable td, ul.is-clickable li {
     cursor: pointer;
 }
