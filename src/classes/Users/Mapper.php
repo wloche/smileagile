@@ -19,6 +19,13 @@ use Core\Exception\Runtime;
 class Mapper extends \Core\Mapper
 {
 
+    /** @var array Updatable columns */
+//    private static $updatableCols = [
+//        'email', 'firstname', 'middlename', 'lastname',
+//        'plan', 'plan_expires',
+//        'is_email_validated', 'is_active'
+//    ];
+
     /**
      * Get all users
      *
@@ -189,4 +196,44 @@ class Mapper extends \Core\Mapper
         }
     }
 
+    /**
+     *  Update
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws Runtime
+     */
+    public function update(Entity $user): Entity
+    {
+//        $sql = 'update user set';
+//        foreach (self::$updatableCols as $col) {
+//            $sql .= " $col = :$col";
+//        }
+
+        $sql = 'update user
+            set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname,
+                plan = :plan, plan_expires = :plan_expires, 
+                is_email_validated = :is_email_validated, is_active = :is_active
+            where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            $user->toArray(
+                true,
+                [
+                    'email', 'firstname', 'middlename', 'lastname',
+                    'plan', 'plan_expires',
+                    'is_email_validated', 'is_active',
+                    'user_id'
+                ]
+            )
+        );
+
+        if (!$result) {
+            throw new Runtime("could not save record: {$stmt->errorInfo()}");
+        }
+
+        return $this->getById($user->getId());
+    }
 }

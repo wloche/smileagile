@@ -199,4 +199,41 @@ class ApiController extends \Core\Controller\Api
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\User expected, got ' . get_class($resource));
+        }
+
+        $user_id = (int) $args['user_id'];
+        if ($resource->getId() !== $user_id) {
+            throw new NotFound('User does not exist');
+        }
+
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $user = $resource->fromArray($parsedBody);
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newUser = $mapper->update($user);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('User already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newUser->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    public function patch(Request $request, Response $response, array $args): Response
+    {
+
+    }
+
 }

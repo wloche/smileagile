@@ -64,12 +64,12 @@ class User {
         const data = this.serializedArrayToObject($("#user").serializeArray());
 
         let jqxhr = $.ajax({
-            url: "/api/users/",
+            url: "/api/users/" + this.getUserId(),
             type: "PUT",
             data: JSON.stringify(data),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
-            window.location.href = window.location.href + "?auth-passed=1";
+            window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
                 $("#submitted-error-409").show();
@@ -156,6 +156,16 @@ class User {
             eltHelp.show();
             elt.addClass("is-danger");
         }
+    }
+
+    getUserId() {
+        const pathname = window.location.pathname;
+
+        const path = pathname.split("/");
+        if (path[2] !== "users") {
+            return null;
+        }
+        return path[3];
     }
 }
 
