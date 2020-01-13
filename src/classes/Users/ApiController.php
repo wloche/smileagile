@@ -56,6 +56,24 @@ class ApiController extends \Core\Controller\Api
 
         $user = $this->getCheckUserEmailPassword($parsedBody);
 
+        if (!$user->getIsEmailValidated()) {
+            $this->getModule('logger')->addError('User email not checked');
+
+            $response->getBody()->write(json_encode([ 'location' => '/views/guest/bugs' ]));
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(416);
+        }
+
+        if (!$user->getIsActive()) {
+            $this->getModule('logger')->addError('User is not active');
+
+            $response->getBody()->write(json_encode([ 'location' => '/views/users/account-workflow/' . $user->getUuid() ]));
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(416);
+        }
+
         //--- Generate the JWT
         $jwt = (new Jwt($request))
             ->withUser($user)
@@ -112,6 +130,7 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFound
      * @throws \Core\Exception\Env
      * @throws Runtime
+     * @throws Range
      */
     private function getCheckUserEmailPassword($parsedBody): Entity
     {
