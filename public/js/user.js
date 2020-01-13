@@ -31,7 +31,14 @@ class User {
     serializedArrayToObject(a) {
         let o = {};
         $(a).each(function(index, elt){
-            o[elt.name] = elt.value;
+            if (elt.name.endsWith('[]')) {
+                if (!o[elt.name.replace('[]', '')]) {
+                    o[elt.name.replace('[]', '')] = [];
+                }
+                o[elt.name.replace('[]', '')].push(elt.value);
+            } else {
+                o[elt.name] = elt.value;
+            }
         });
         return o;
     }
