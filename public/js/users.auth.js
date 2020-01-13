@@ -48,8 +48,6 @@ class UsersAuth {
         }).fail(function (jqXHR) {
             if (jqXHR.status == 416 && jqXHR.responseJSON && jqXHR.responseJSON.location) {
                 window.location.href = jqXHR.responseJSON.location;
-            } else if (jqXHR.status == 406) {
-                window.location.href = '/guests/';
             } else if (jqXHR.status == 404) {
                 $("#submitted-error-404").show();
             } else {
