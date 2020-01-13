@@ -27,7 +27,13 @@ class User {
 
         $("#button-activate").click(
             function () {
-                new User().activate();
+                new User().activate(true);
+            }
+        );
+
+        $("#button-inactivate").click(
+            function () {
+                new User().activate(false);
             }
         );
 
@@ -95,7 +101,7 @@ class User {
         });
     }
 
-    activate() {
+    activate(bl) {
         if (!this.isFormValid()) {
             return;
         }
@@ -106,7 +112,7 @@ class User {
         let jqxhr = $.ajax({
             url: "/api/users/" + this.getUserId(),
             type: "PATCH",
-            data: JSON.stringify([ { "op": "replace", "path": "/is_active", "value": 1 } ]),
+            data: JSON.stringify([ { "op": "replace", "path": "/is_active", "value": (bl?1:0) } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
             window.location.href = "/views/users?updated_user=" + data.user_id;
@@ -124,14 +130,14 @@ class User {
 
     disableButtons() {
         // $('a[data-nav="previous"]').attr("disabled", "disabled");
-        $("#button-submit").addClass("is-loading");
-        $("#button-submit").prop('disabled', true);
+        $("#user button").addClass("is-loading");
+        $("#user button").prop('disabled', true);
     }
 
     enableButtons() {
         // $('a[data-nav="previous"]').removeAttr("disabled");
-        $("#button-submit").removeClass("is-loading");
-        $("#button-submit").prop('disabled', false);
+        $("#user button").removeClass("is-loading");
+        $("#user button").prop('disabled', false);
     }
 
     resetNotifications() {

@@ -206,7 +206,9 @@ class Mapper extends \Core\Mapper
      */
     public function setIsActive(Entity $user, $bl = true): void
     {
-        $sql = 'update user set is_active = :is_active, validated_on = now() where user_id = :user_id';
+        $sql = 'update user 
+                set is_active = :is_active, validated_on = now(), updated_on = now()
+                where user_id = :user_id';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(
@@ -241,7 +243,8 @@ class Mapper extends \Core\Mapper
         $sql = 'update user
             set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname,
                 plan = :plan, plan_expires = :plan_expires, 
-                is_email_validated = :is_email_validated
+                is_email_validated = :is_email_validated,
+                updated_on = now()
             where user_id = :user_id';
 
         $stmt = $this->db->prepare($sql);
