@@ -179,9 +179,15 @@ Edit a user
             <button id="button-cancel" class="button is-danger is-medium" type="button">
                 {% trans 'Cancel' %}
             </button>
-            <button id="button-activate" class="button is-link is-medium" type="button">
-                {% trans 'Active' %}
-            </button>
+            {% if user.getIsActive() %}
+                <button id="button-inactivate" class="button is-warning is-medium" type="button">
+                    {% trans 'Inactivate' %}
+                </button>
+            {% else %}
+                <button id="button-activate" class="button is-warning is-medium" type="button">
+                    {% trans 'Activate' %}
+                </button>
+            {% endif %}
             <button id="button-email" class="button is-link is-medium" type="button">
                 {% trans 'Send validation email' %}
             </button>
