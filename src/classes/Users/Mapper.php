@@ -157,8 +157,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $user;
 
         $sql = 'insert into user
-            (uuid, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
-            (:uuid, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
+            (uuid, api_key, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
+            (:uuid, :api_key, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));

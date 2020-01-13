@@ -38,12 +38,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /** @var string plan */
     protected $plan;
-    /** @var string plan_expires */
+    /** @var string|null plan_expires */
     protected $plan_expires;
 
-    /** @var bool is_email_validated */
+    /** @var int is_email_validated */
     protected $is_email_validated;
-    /** @var bool is_active */
+    /** @var int is_active */
     protected $is_active;
 
     /** @var string hash */
@@ -80,11 +80,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             }
         }
 
-        // no id if we're creating
+        //--- no id if we're creating
         if (isset($data['user_id'])) {
             $this->user_id = (int) $data['user_id'];
         }
 
+        //--- Create also a UUID if needed
         if (!array_key_exists('uuid', $data)) {
             try {
                 $this->uuid = bin2hex(random_bytes(18));
@@ -95,16 +96,27 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             $this->uuid = $data['uuid'];
         }
 
+        //--- Create also a api_key if needed
+        if (!array_key_exists('api_key', $data)) {
+            try {
+                $this->api_key = bin2hex(random_bytes(18));
+            } catch (\Exception $e) {
+                $this->api_key = uniqid('', true);
+            }
+        } else {
+            $this->api_key = $data['api_key'];
+        }
+
         $this->email      = $data['email'];
         $this->firstname  = $data['firstname'];
         $this->middlename = $data['middlename'] ?? '';
         $this->lastname   = $data['lastname'];
 
         $this->plan         = $data['plan'];
-        $this->plan_expires = $data['plan_expires'];
+        $this->plan_expires = $data['plan_expires'] ?? null;
 
-        $this->is_email_validated = (bool) ($data['is_email_validated'] ?? false);
-        $this->is_active =          (bool) ($data['is_active'] ?? false);
+        $this->setIsEmailValidated($data['is_email_validated'] ?? 0);
+        $this->setIsActive($data['is_active'] ?? 0);
 
         $this->hash  = $data['hash'] ?? '';
 
@@ -151,6 +163,14 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getUuid(): string
     {
         return $this->uuid;
+    }
+    /**
+     * Get api_key
+     * @return string
+     */
+    public function getApiKey(): string
+    {
+        return $this->api_key;
     }
 
     /**
@@ -261,7 +281,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getPlanExpires(): ?string
     {
-        return $this->plan_expires;
+        return $this->plan_expires ?? null;
     }
 
     /**
@@ -271,16 +291,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function setIsEmailValidated($is_email_validated): self
     {
-        $this->is_email_validated = (int) $is_email_validated;
+        $this->is_email_validated = (int) (bool) $is_email_validated;
         return $this;
     }
     /**
      * Get is_email_validated
-     * @return string
+     * @return int
      */
-    public function getIsEmailValidated(): string
+    public function getIsEmailValidated(): int
     {
-        return $this->is_email_validated;
+        return (int) (bool) $this->is_email_validated;
     }
     /**
      * Set is_active
@@ -289,16 +309,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function setIsActive($is_active): self
     {
-        $this->is_active = (int) $is_active;
+        $this->is_active = (int) (bool) $is_active;
         return $this;
     }
     /**
      * Get is_active
-     * @return string
+     * @return int
      */
-    public function getIsActive(): string
+    public function getIsActive(): int
     {
-        return $this->is_active;
+        return (int) (bool) $this->is_active;
     }
 
     /**
@@ -422,6 +442,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                 $includeKey ? ['user_id' => $this->getUserId()] : [],
                 [
                     'uuid'      => $this->getUuid(),
+                    'api_key'   => $this->getApiKey(),
 
                     'email'      => $this->getEmail(),
                     'firstname'  => $this->getFirstname(),
@@ -452,7 +473,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             ->setMiddlename($values['middlename'] ?? '')
             ->setLastname($values['lastname'])
             ->setPlan($values['plan'])
-            ->setPlanExpires($values['plan_expires'] ?? '')
+            ->setPlanExpires($values['plan_expires'] ?? null)
 //            ->setIsActive($values['is_active'])
 //            ->setIsEmailValidated($values['is_email_validated'])
         ;
