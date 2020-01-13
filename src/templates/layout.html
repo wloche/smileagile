@@ -70,6 +70,12 @@
                 {% trans 'My teams' %}
             </a>
 
+            {% if isGranted('users.canReadAny') %}
+            <a class="navbar-item" href="/views/users">
+                {% trans 'Users' %}
+            </a>
+            {% endif %}
+
             <div class="navbar-item has-dropdown is-hoverable">
                 <a class="navbar-link">
                     {% trans 'More' %}

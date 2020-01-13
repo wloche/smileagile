@@ -31,7 +31,7 @@ Create a survey for a team
 
     <div class="message-body">
         <p>{% trans "Click to see the survey:" %}</p>
-        <ul class="list">
+        <ul class="list is-clickable">
             {% for survey in surveys %}
             <li class="survey list-item" id="uuid-{{ survey.uuid }}">
                 <p class="control has-icons-right icon-stack">

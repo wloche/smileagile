@@ -1,0 +1,97 @@
+{#
+List the users
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/users.js" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+{% if updated_user %}
+<div id="update-200" class="notification is-success">
+    {% trans "The user has been updated." %}
+</div>
+{% endif %}
+
+{% if users|length %}
+<table class="table is-hoverable is-striped is-clickable" id="users">
+    <thead>
+    <tr>
+        <th>{% trans 'First Name' %}</th>
+        <th>{% trans 'Middle Name' %}</th>
+        <th>{% trans 'Last Name' %}</th>
+        <th>{% trans 'Email' %}</th>
+
+        <th>{% trans 'Plan' %}</th>
+
+        <th>{% trans 'Active' %}</th>
+
+        <th>{% trans 'created_on' %}</th>
+        <th>{% trans 'updated_on' %}</th>
+        <th>{% trans 'validated_on' %}</th>
+    </tr>
+    </thead>
+
+    <tfoot>
+    <tr>
+        <th>{% trans 'First Name' %}</th>
+        <th>{% trans 'Middle Name' %}</th>
+        <th>{% trans 'Last Name' %}</th>
+        <th>{% trans 'Email' %}</th>
+
+        <th>{% trans 'Plan' %}</th>
+
+        <th>{% trans 'Active' %}</th>
+
+        <th>{% trans 'created_on' %}</th>
+        <th>{% trans 'updated_on' %}</th>
+        <th>{% trans 'validated_on' %}</th>
+    </tr>
+    </tfoot>
+
+    <tbody>
+    {% for user in users %}
+        <tr {% if updated_user == user.getId() %} class="is-selected" {% endif %} id="user-{{ user.getId() }}">
+            <td>{{ user.getFirstName() }}</td>
+            <td>{{ user.getMiddleName() }}</td>
+            <td>{{ user.getLastName() }}</td>
+            <td>
+                {{ user.getEmail() }}
+                {% if user.getIsEmailValidated() %}
+                    <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
+                {% else %}
+                    <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span>
+                {% endif %}
+            </td>
+
+            <td>
+                {{ user.getPlan() }}
+                {% if user.getPlanExpires() %}
+                    {% trans 'expires on' %} {{ user.getPlanExpires() }}
+                {% endif %}
+            </td>
+
+            <td>
+                {% if user.getIsActive() %}
+                    <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
+                {% else %}
+                    <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span>
+                {% endif %}
+            </td>
+
+            <td>{{ user.getCreatedOn() }}</td>
+            <td>{{ user.getUpdatedOn() }}</td>
+            <td>{{ user.getValidatedOn() }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<div class="notification is-information">
+    {% trans "There is not user yet... strange, isn't-it?!" %}
+</div>
+{% endif %}
+
+{% endblock %}

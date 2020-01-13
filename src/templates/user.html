@@ -1,0 +1,210 @@
+{#
+Edit a user
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="/js/user.js" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+{% if updated_user %}
+<div id="update-200" class="notification is-success">
+    {% trans "The user has been updated." %}
+</div>
+{% endif %}
+
+{% if user %}
+
+<form name="user" id="user">
+    {#
+    Account
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Email" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control has-icons-left">
+                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
+                    <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
+                </p>
+                <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    {#
+    Profile
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "First Name" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'First Name' %}" autofocus data-validate="require" autocomplete="fname" value="{{ user.getFirstName() }}">
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The first name is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Middle Name" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control has-icons-right">
+                    <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middle Name' %}" autofocus autocomplete="mname" value="{{ user.getMiddleName() }}">
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Last Name" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Last Name' %}" autofocus data-validate="require" autocomplete="lname" value="{{ user.getLastName() }}">
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    {#
+    Plan
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Plan" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <div class="control">
+                    <div class="select is-primary">
+                        <select name="plan" id="plan" class="is-hovered" data-validate="require">
+                            <option value="" {% if user.getPlan() is empty %} selected {% endif %} disabled hidden>{% trans "Select a plan" %}</option>
+                            <option value="beta" {% if user.getPlan() == 'beta' %} selected {% endif %}>{% trans "Pilote (a.k.a. beta test)" %}</option>
+                            <option value="trial" {% if user.getPlan() == 'trial' %} selected {% endif %}>{% trans "Trial (time limited)" %}</option>
+                            <option value="monthly" {% if user.getPlan() == 'monthly' %} selected {% endif %}>{% trans "Monthly" %}</option>
+                            <option value="yearly" {% if user.getPlan() == 'yearly' %} selected {% endif %}>{% trans "Yearly" %}</option>
+                        </select>
+                    </div>
+                </div>
+                <p>
+                    {% if user.getPlanExpires() %}
+                    {% trans 'expires on' %} {{ user.getPlanExpires() }}
+                    {% endif %}
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The plan is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    {#
+    Roles
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Roles" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                {% for role, label in all_roles %}
+                <p class="control">
+                    <label class="checkbox"><input name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    {#
+    Flags
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Active" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <ul class="list is-hoverable">
+                        <li class="list-item">
+                            <span class="icon has-text-info"><i class="fas fa-calendar-plus"></i></span> {% trans "Added on:" %} {{ user.getCreatedOn() }}.
+                            {% if user.getCreatedOn() != user.getUpdatedOn() %}
+                            {% trans "Updated on:" %} {{ user.getUpdatedOn() }}.
+                            {% endif %}
+                        </li>
+                        {% if user.getValidatedOn() %}
+                        <li class="list-item">
+                            <span class="icon has-text-success"><i class="fas fa-calendar-check"></i></span> {% trans "Validated on:" %} {{ user.getValidatedOn() }}.
+                        </li>
+                        {% endif %}
+                        <li class="list-item">
+                            {% if user.getIsEmailValidated() %}
+                            <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span> {% trans "Email has been confirmed." %}
+                            {% else %}
+                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "Email has NOT been confirmed." %}
+                            {% endif %}
+                        </li>
+                        <li class="list-item">
+                            {% if user.getIsActive() %}
+                            <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
+                            {% trans "User is active." %}
+                            {% trans "Validated on:" %}{{ user.getValidatedOn() }}
+                            {% else %}
+                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "User is NOT active." %}
+                            {% endif %}
+                        </li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {#
+    Buttons
+    #}
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button id="button-cancel" class="button is-danger is-medium" type="button">
+                {% trans 'Cancel' %}
+            </button>
+            {% if user.getIsActive() %}
+                <button id="button-inactivate" class="button is-warning is-medium" type="button">
+                    {% trans 'Inactivate' %}
+                </button>
+            {% else %}
+                <button id="button-activate" class="button is-warning is-medium" type="button">
+                    {% trans 'Activate' %}
+                </button>
+            {% endif %}
+            {% if user.getIsEmailValidated() == 0 %}
+            <button id="button-email" class="button is-link is-medium" type="button">
+                {% trans 'Send validation email' %}
+            </button>
+            {% endif %}
+            <button id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans 'Submit' %}
+            </button>
+        </div>
+    </div>
+
+</form>
+
+{% else %}
+<div class="notification is-information">
+    {% trans "There is not user yet... strange, isn't-it?!" %}
+</div>
+{% endif %}
+
+{% endblock %}

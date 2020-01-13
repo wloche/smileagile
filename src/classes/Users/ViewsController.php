@@ -117,4 +117,54 @@ class ViewsController extends \Core\Controller\Views
         return $response;
     }
 
+    /**
+     * Admin
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function getAll(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        $this->getModule('view')->render($response, 'users.html', [
+            'page_title'   => _('Users administration'),
+            'users'        => $resource,
+            'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null)
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Update a user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+
+        $mapper = new \Roles\Mapper($this->getModule('db'));
+        $roles = $mapper->getByUserId($resource->getId());
+
+        $this->getModule('view')->render($response, 'user.html', [
+            'page_title' => _('Users administration'),
+            'user'       => $resource,
+            'all_roles'  => \Auth\Acl::getRoleLabels(),
+            'user_roles' => $roles
+        ]);
+
+        return $response;
+    }
+
 }
