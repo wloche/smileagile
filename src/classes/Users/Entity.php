@@ -7,6 +7,7 @@
 
 namespace Users;
 
+use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Zend\Permissions\Acl\ProprietaryInterface;
 use Zend\Permissions\Acl\Resource\ResourceInterface;
@@ -268,9 +269,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @param int $is_email_validated
      * @return self
      */
-    public function setIsEmailValidated(string $is_email_validated): self
+    public function setIsEmailValidated($is_email_validated): self
     {
-        $this->is_email_validated = $is_email_validated;
+        $this->is_email_validated = (int) $is_email_validated;
         return $this;
     }
     /**
@@ -283,12 +284,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
     /**
      * Set is_active
-     * @param int $is_email_validated
+     * @param int $is_active
      * @return self
      */
-    public function setIsActive(string $is_active): self
+    public function setIsActive($is_active): self
     {
-        $this->is_active = $is_active;
+        $this->is_active = (int) $is_active;
         return $this;
     }
     /**
@@ -386,6 +387,29 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         }
         //var_dump($password, $hash);
         $this->hash = $hash;
+    }
+
+    /**
+     * Kinda a generic setter... for 'is_closed' only!
+     *
+     * @param string $k
+     * @param $v
+     *
+     * @throws NotImplemented
+     */
+    public function set(string $k, $v): void
+    {
+        if (strpos($k, '/') === 0) {
+            $k = substr($k, 1);
+        }
+
+        switch ($k) {
+            case 'is_active':
+                $this->setIsActive($v);
+                break;
+            default:
+                throw new NotImplemented(__METHOD__ . "($k): column not supported");
+        }
     }
 
     /**

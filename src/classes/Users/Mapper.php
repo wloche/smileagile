@@ -197,11 +197,38 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Update is_active
+     *
+     * @param Entity $user
+     * @param bool $bl
+     *
+     * @throws Runtime
+     */
+    public function setIsActive(Entity $user, $bl = true): void
+    {
+        $sql = 'update user set is_active = :is_active, validated_on = now() where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'user_id'   => $user->getId(),
+                'is_active' => (int) $bl
+            ]
+        );
+
+        if (!$result) {
+            throw new Runtime('Could not update is_email_validated');
+        }
+    }
+
+    /**
      *  Update
      *
      * @param Entity $user
      * @return Entity
      *
+     * @throws NotFound
+     * @throws Range
      * @throws Runtime
      */
     public function update(Entity $user): Entity
@@ -214,7 +241,7 @@ class Mapper extends \Core\Mapper
         $sql = 'update user
             set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname,
                 plan = :plan, plan_expires = :plan_expires, 
-                is_email_validated = :is_email_validated, is_active = :is_active
+                is_email_validated = :is_email_validated
             where user_id = :user_id';
 
         $stmt = $this->db->prepare($sql);
@@ -224,7 +251,7 @@ class Mapper extends \Core\Mapper
                 [
                     'email', 'firstname', 'middlename', 'lastname',
                     'plan', 'plan_expires',
-                    'is_email_validated', 'is_active',
+                    'is_email_validated',
                     'user_id'
                 ]
             )
