@@ -36,6 +36,9 @@ class Guest extends Abstracts
         /* @uses GuestViewsController::contact() */
         $group->get('/guest/contact', GuestViewsController::class . ':contact')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::wip() */
+        $group->get('/guest/bugs', GuestViewsController::class . ':wip')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
     }
 
     /** @inheritDoc */
