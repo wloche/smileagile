@@ -25,6 +25,12 @@ class User {
             }
         );
 
+        $("#button-activate").click(
+            function () {
+                new User().activate();
+            }
+        );
+
         this.resetForm();
     }
 
@@ -61,7 +67,7 @@ class User {
         return count === 0;
     }
 
-    submit(url) {
+    submit() {
         if (!this.isFormValid()) {
             return;
         }
@@ -74,6 +80,33 @@ class User {
             url: "/api/users/" + this.getUserId(),
             type: "PUT",
             data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            window.location.href = "/views/users?updated_user=" + data.user_id;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 409) {
+                $("#submitted-error-409").show();
+            } else if (jqXHR.status == 404) {
+                $("#submitted-error-404").show();
+            } else {
+                $("#submitted-error").show();
+            }
+            new User().enableButtons();
+        });
+    }
+
+    activate() {
+        if (!this.isFormValid()) {
+            return;
+        }
+
+        this.resetNotifications();
+        this.disableButtons();
+
+        let jqxhr = $.ajax({
+            url: "/api/users/" + this.getUserId(),
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_active", "value": 1 } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
             window.location.href = "/views/users?updated_user=" + data.user_id;

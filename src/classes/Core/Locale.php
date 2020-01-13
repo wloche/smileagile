@@ -234,7 +234,7 @@ class Locale
             }
 
             $results = bindtextdomain($domain, $localesPath);
-            self::_logNotice('new text domain is set: ' . $results . ", path=$localesPath");
+            self::_logNotice('new text domain is set: ' . $results . ", path=$localesPath, locale=$locale");
 
             $results = textdomain($domain);
             self::_logNotice('current message domain is set: ' . $results);

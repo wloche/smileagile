@@ -119,7 +119,7 @@ Edit a user
             <div class="field">
                 {% for role, label in all_roles %}
                 <p class="control">
-                    <label class="checkbox"><input type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
+                    <label class="checkbox"><input name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
                 </p>
                 {% endfor %}
             </div>
