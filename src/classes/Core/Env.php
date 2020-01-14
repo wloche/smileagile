@@ -87,7 +87,7 @@ class Env
         if (!self::isDev() && !getenv('JWT_SECRET')) {
             throw new EnvException('JWT_SECRET env variable is not set');
         }
-        return getenv('JWT_SECRET') ?: 'JWT_SECRET';
+        return getenv('JWT_SECRET') ?: 'superSecretKey';
     }
 
     /**
@@ -119,7 +119,7 @@ class Env
         if (!self::isDev() && !getenv('PWD_PEPPER')) {
             throw new EnvException('PWD_PEPPER env variable is not set');
         }
-        return getenv('PWD_PEPPER') ?: 'PWD_PEPPER';
+        return getenv('PWD_PEPPER') ?: 'superSecretPepper';
     }
 
     /**
