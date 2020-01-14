@@ -27,7 +27,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
     /** @var string Role ('USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER') */
     protected $role;
     /** @var array Valid roles */
-    private const ROLES = ['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'];
+    private const ROLES = ['GUEST', 'USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'];
 
     /**
      * Accept an array of data matching properties of this class
@@ -152,6 +152,5 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
     {
         return $this->getRole();
     }
-
 
 }

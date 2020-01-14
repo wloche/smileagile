@@ -23,6 +23,9 @@ class HealthTest extends IntegrationTest
      *
      * @test
      *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     public function getRoot(): void
@@ -32,18 +35,18 @@ class HealthTest extends IntegrationTest
         $this->assertEquals(200, $response->getStatusCode());
 
         $contentType = $response->getHeaders()['Content-Type'][0];
-        $this->assertEquals('application/json', $contentType);
+        $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
-        $body = @json_decode($response->getBody());
-        $this->assertIsObject($body, 'Response should be a valid JSON');
-
-        $this->assertObjectHasAttribute('service_name', $body, 'The attribute "service_name" is expected');
+        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . '</title>', $response->getBody());
     }
 
     /**
      * Test GET /health
      *
      * @test
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
     public function getHealth(): void

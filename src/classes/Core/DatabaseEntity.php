@@ -7,6 +7,7 @@
 
 namespace Core;
 
+use Core\Exception\Range;
 use Core\Exception\Runtime;
 
 /**
@@ -66,6 +67,21 @@ abstract class DatabaseEntity extends Entity
             return $this->attributes[$name];
         }
         return $default;
+    }
+
+    /**
+     * Factory of empty resources
+     *
+     * @return DatabaseEntity
+     * @throws Range
+     */
+    public static function factory()
+    {
+        try {
+            return new static([], true);
+        } catch (\Exception $e) {
+            throw new Range(static::class . ' does not support Entity factory');
+        }
     }
 
 }

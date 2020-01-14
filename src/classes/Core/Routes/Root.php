@@ -1,0 +1,45 @@
+<?php
+/**
+ * Implements the routes for Root
+ *
+ * @package Core\Routes
+ */
+declare(strict_types=1);
+namespace Core\Routes;
+
+use Auth\Acl;
+use Guest\ViewsController as GuestViewsController;
+use Health\Controller     as HealthApiController;
+use Users\ApiController   as UsersApiController;
+
+use Slim\Routing\RouteCollectorProxy;
+
+/**
+ * Implements the routes for Root
+ *
+ * @package Core\Routes
+ */
+class Root extends Abstracts
+{
+
+    /** @inheritDoc */
+    public static function views(RouteCollectorProxy $group): void
+    {
+        /* @uses GuestViewsController::home() */
+        $group->get('/', GuestViewsController::class . ':home')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+    }
+
+    /** @inheritDoc */
+    public static function api(RouteCollectorProxy $group): void
+    {
+        /* @uses HealthApiController::health() */
+        $group->get('/health', HealthApiController::class . ':health');
+
+        //*** Backdoor ***//
+        /* @uses UsersApiController::password() */
+        $group->post('/backdoor/password', UsersApiController::class . ':password')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+    }
+
+}

@@ -22,9 +22,9 @@ class Env
     /** Major version */
     private const VERSION_MAJOR = 0;
     /** Minor version */
-    private const VERSION_MINOR = 15;
+    private const VERSION_MINOR = 16;
     /** Patch version */
-    private const VERSION_PATCH = 2;
+    private const VERSION_PATCH = 0;
 
     /** @var string Admin's email */
     private const ADMIN_EMAIL = 'admin@happiness.loche.info';
@@ -87,7 +87,7 @@ class Env
         if (!self::isDev() && !getenv('JWT_SECRET')) {
             throw new EnvException('JWT_SECRET env variable is not set');
         }
-        return getenv('JWT_SECRET') ?: 'JWT_SECRET';
+        return getenv('JWT_SECRET') ?: 'superSecretKey';
     }
 
     /**
@@ -119,7 +119,7 @@ class Env
         if (!self::isDev() && !getenv('PWD_PEPPER')) {
             throw new EnvException('PWD_PEPPER env variable is not set');
         }
-        return getenv('PWD_PEPPER') ?: 'PWD_PEPPER';
+        return getenv('PWD_PEPPER') ?: 'superSecretPepper';
     }
 
     /**
