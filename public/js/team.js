@@ -17,10 +17,22 @@ class Team {
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
 
+        const teamId = this.getTeamId();
+        let type = '';
+        let url = '';
+
+        if (teamId === "new") {
+            type = "POST";
+            url = "/api/teams";
+        } else {
+            type = "PUT";
+            url = "/api/teams/" + teamId;
+        }
+
         let jqxhr = $.ajax({
-            url: "/api/teams/" + this.getTeamId(),
-            type: "PUT",
-            data: JSON.stringify({"name": name, "survey-pattern": surveyPattern}),
+            url: url,
+            type: type,
+            data: JSON.stringify({"name": name, "survey_pattern": surveyPattern}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
             new Team().submitted(jqXHR);
