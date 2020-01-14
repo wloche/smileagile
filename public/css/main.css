@@ -145,3 +145,6 @@ ul.votes li.vote-5 {
     color: #fff;
 }
 
+img.is-vbottom {
+    vertical-align: bottom;
+}
