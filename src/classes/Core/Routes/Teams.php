@@ -34,6 +34,10 @@ class Teams extends Abstracts
         $group->get('/teams', TeamsViewsController::class . ':getAll')
             ->setArgument('permission', 'teams.canReadOwn');
         /* @uses \Teams\ViewsController::form() */
+        $group->get('/teams/new', TeamsViewsController::class . ':form')
+            ->setArgument('permission', 'teams.canCreateOwn')
+            ->setArgument('operation', 'new');
+        /* @uses \Teams\ViewsController::form() */
         $group->get('/teams/{team_id}', TeamsViewsController::class . ':form')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
@@ -64,7 +68,7 @@ class Teams extends Abstracts
             ->setArgument('permission', 'teams.canReadOwn');
         /* @uses TeamsApiController::create() */
         $group->post('/teams', TeamsApiController::class . ':create')
-            ->setArgument('permission', 'teams.canCreate');
+            ->setArgument('permission', 'teams.canCreateOwn');
         /* @uses TeamsApiController::delete() */
         $group->delete('/teams/{team_id}', TeamsApiController::class . ':delete')
             ->setArgument('permission', 'teams.canDeleteOwn');
