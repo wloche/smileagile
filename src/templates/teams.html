@@ -52,7 +52,7 @@ List the teams
                             <span class="tag is-dark">{% trans 'Opened' %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
                             <span class="tag is-dark">{% trans 'Votes #' %}</span>
-                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['votes-on-opened'] ?: 0 }}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     <div class="control">
