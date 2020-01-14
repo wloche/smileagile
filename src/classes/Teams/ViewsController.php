@@ -28,23 +28,26 @@ class ViewsController extends \Core\Controller\Views
      *
      * @return Response
      *
-     * @throws \Core\Exception\Range
+     * @throws Runtime
      */
     public function getAll(Request $request, Response $response): Response
     {
         $this->getModule('logger')->addInfo('GET teams');
 
         $resource = $request->getAttribute('resource');
+        if ($resource instanceof Entities) {
+            $mapper = new \Surveys\Mapper($this->getModule('db'));
 
-        $mapper = new \Surveys\Mapper($this->getModule('db'));
-
-        /** @var $team Entity */
-        foreach ($resource as $team) {
-            try {
-                $team->setAttribute('surveysInfo', $mapper->getStatisticsByTeamId($team->getId()));
-            } catch (NotFound $e) {
-                $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
+            /** @var $team Entity */
+            foreach ($resource as $team) {
+                try {
+                    $team->setAttribute('surveysInfo', $mapper->getStatisticsByTeamId($team->getId()));
+                } catch (NotFound $e) {
+                    $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
+                }
             }
+        } else {
+            $resource = null;
         }
 
         $this->getModule('view')->render($response, 'teams.html', [
@@ -66,23 +69,28 @@ class ViewsController extends \Core\Controller\Views
      * @return Response
      *
      * @throws NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws Runtime
      */
     public function form(Request $request, Response $response, array $args): Response
     {
-        $resource = $request->getAttribute('resource');
-        if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
-        }
+        if (isset($args['operation']) && $args['operation'] === 'new') {
+            $title = _('Create a team');
+            $resource = null;
+        } else {
+            $resource = $request->getAttribute('resource');
+            $title = $resource->getName();
+            if (!$resource instanceof Entity) {
+                throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            }
 
-        $team_id = (int) $args['team_id'];
-        if ($resource->getId() !== $team_id) {
-            throw new NotFound('Team does not exist');
+            $team_id = (int)$args['team_id'];
+            if ($resource->getId() !== $team_id) {
+                throw new NotFound('Team does not exist');
+            }
         }
 
         $this->getModule('view')->render($response, 'team.html', [
-            'page_title'   => $resource->getName(),
+            'page_title'   => $title,
             'team'         => $resource
         ]);
 

@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php">
+<phpunit bootstrap="vendor/autoload.php" colors="true">
     <testsuites>
-        <testsuite name="REST API Test Suite">
-            <directory suffix=".php">./tests/</directory>
+        <testsuite name="REST API Integration Tests Suite">
+            <directory suffix="Test.php">./tests/IntegrationTests/</directory>
         </testsuite>
     </testsuites>
+
+    <testsuites>
+        <testsuite name="REST API Unit Tests Suite">
+            <directory suffix="Test.php">./tests/UnitTests/</directory>
+        </testsuite>
+    </testsuites>
+
+    <filter>
+        <whitelist processUncoveredFilesFromWhitelist="true">
+            <directory suffix=".php">./src/</directory>
+        </whitelist>
+    </filter>
 </phpunit>

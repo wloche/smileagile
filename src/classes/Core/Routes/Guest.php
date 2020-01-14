@@ -1,0 +1,49 @@
+<?php
+/**
+ * Implements the routes for Guest
+ *
+ * @package Core\Routes
+ */
+declare(strict_types=1);
+namespace Core\Routes;
+
+use Auth\Acl;
+use Guest\ViewsController as GuestViewsController;
+
+use Slim\Routing\RouteCollectorProxy;
+
+/**
+ * Implements the routes for Guest
+ *
+ * @package Core\Routes
+ */
+class Guest extends Abstracts
+{
+
+    /** @inheritDoc */
+    public static function views(RouteCollectorProxy $group): void
+    {
+        //--- Guests
+        /* @uses GuestViewsController::pricing() */
+        $group->get('/guest/pricing', GuestViewsController::class . ':pricing')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::about() */
+        $group->get('/guest/about', GuestViewsController::class . ':about')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::documentation() */
+        $group->get('/guest/documentation', GuestViewsController::class . ':documentation')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::contact() */
+        $group->get('/guest/contact', GuestViewsController::class . ':contact')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::wip() */
+        $group->get('/guest/bugs', GuestViewsController::class . ':wip')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+    }
+
+    /** @inheritDoc */
+    public static function api(RouteCollectorProxy $group): void
+    {
+    }
+
+}

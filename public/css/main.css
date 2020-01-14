@@ -9,7 +9,7 @@
 }
 li.list-item {
     background-color: whitesmoke;
-    cursor: pointer;
+    /*cursor: pointer;*/
 }
 
 li.list-item.is-warning {
@@ -147,4 +147,8 @@ ul.votes li.vote-5 {
 
 img.is-vbottom {
     vertical-align: bottom;
+
+/* Users */
+table.is-clickable td, ul.is-clickable li {
+    cursor: pointer;
 }
