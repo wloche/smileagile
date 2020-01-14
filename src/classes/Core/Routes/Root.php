@@ -9,8 +9,8 @@ namespace Core\Routes;
 
 use Auth\Acl;
 use Guest\ViewsController as GuestViewsController;
-use health\Controller as healthViewsController;
-use Users\ApiController as UsersApiController;
+use Health\Controller     as HealthApiController;
+use Users\ApiController   as UsersApiController;
 
 use Slim\Routing\RouteCollectorProxy;
 
@@ -33,8 +33,8 @@ class Root extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
-        /* @uses healthViewsController::health() */
-        $group->get('/health', healthViewsController::class . ':health');
+        /* @uses HealthApiController::health() */
+        $group->get('/health', HealthApiController::class . ':health');
 
         //*** Backdoor ***//
         /* @uses UsersApiController::password() */
