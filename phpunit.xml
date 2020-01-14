@@ -6,6 +6,12 @@
         </testsuite>
     </testsuites>
 
+    <testsuites>
+        <testsuite name="REST API Unit Tests Suite">
+            <directory suffix="Test.php">./tests/UnitTests/</directory>
+        </testsuite>
+    </testsuites>
+
     <filter>
         <whitelist processUncoveredFilesFromWhitelist="true">
             <directory suffix=".php">./src/</directory>
