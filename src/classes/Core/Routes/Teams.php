@@ -68,7 +68,7 @@ class Teams extends Abstracts
             ->setArgument('permission', 'teams.canReadOwn');
         /* @uses TeamsApiController::create() */
         $group->post('/teams', TeamsApiController::class . ':create')
-            ->setArgument('permission', 'teams.canCreate');
+            ->setArgument('permission', 'teams.canCreateOwn');
         /* @uses TeamsApiController::delete() */
         $group->delete('/teams/{team_id}', TeamsApiController::class . ':delete')
             ->setArgument('permission', 'teams.canDeleteOwn');

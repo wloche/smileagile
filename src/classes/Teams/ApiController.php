@@ -96,13 +96,13 @@ class ApiController extends \Core\Controller\Api
     public function create(Request $request, Response $response, array $args): Response
     {
         $this->getModule('logger')->addInfo("POST team");
+        $resource = $request->getAttribute('resource');
 
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $team = new Entity($parsedBody);
-
         try {
+            $team = new Entity($parsedBody + [ 'user_id' => $resource->getUserId() ]);
             $mapper = new Mapper($this->getModule('db'));
             $newTeam = $mapper->save($team);
         } catch (\PDOException $e) {

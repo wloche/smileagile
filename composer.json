@@ -32,6 +32,7 @@
     },
     "scripts": {
         "test": "./vendor/bin/phpunit",
+        "coverage": "./vendor/bin/phpunit  -dxdebug.coverage_enable=1  --coverage-clover docs/coverage.xml --coverage-html docs/coverage",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
         "swagger": "./scripts/source/swagger.sh",
