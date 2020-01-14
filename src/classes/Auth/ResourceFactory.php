@@ -46,17 +46,29 @@ class ResourceFactory
      */
     public function factory($resource, $id = null, $userId = null): ResourceInterface
     {
-        if ('new' === $id) {
-            throw new Range("New resource '$resource'");
-        }
-
         switch ($resource) {
             case 'teams':
+                if ('new' === $id) {
+                    $entity = \Teams\Entity::factory();
+                    if ($userId !== null) {
+                        $entity->setUserId($userId);
+                    }
+                    return $entity;
+                }
+
                 $mapper = new \Teams\Mapper($this->_db);
                 if ($id !== null) {
                     return $mapper->getById($id);
                 } elseif ($userId !== null) {
-                    return $mapper->getByUserId($userId);
+                    $entities = $mapper->getByUserId($userId);
+                    if (count($entities)) {
+                        return $entities;
+                    }
+                    //### No teams created
+                    $entity = \Teams\Entity::factory();
+                    $entity->setUserId($userId);
+                    return $entity;
+
                 }
             case 'users':
                 $mapper = new \Users\Mapper($this->_db);

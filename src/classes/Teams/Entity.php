@@ -35,14 +35,19 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * and create the class
      *
      * @param array $data The data to use to create
+     * @param bool $empty
      *
      * @throws Range
-     *
      * @todo Sanity checks
      * @todo Populate $survey_pattern from the database
      */
-    public function __construct(array $data)
+    public function __construct(array $data, $empty = false)
     {
+        if ($empty) {
+            //--- For Resource check usage, on creation
+            return;
+        }
+
         $this->team_id = $data['team_id'] ?? null;
 
         if (!array_key_exists('user_id', $data)) {
@@ -101,6 +106,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->team_id;
     }
 
+    /**
+     * Set user_id
+     * @param int $user_id
+     * @return Entity
+     */
+    public function setUserId(int $user_id): self
+    {
+        $this->user_id = $user_id;
+        return $this;
+    }
     /**
      * Get user_id
      * @return int
@@ -166,7 +181,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity = clone $this;
 
         $newEntity->setName($values['name']);
-        $newEntity->setSurveyPattern($values['survey-pattern']);
+        $newEntity->setSurveyPattern($values['survey_pattern']);
 
         return $newEntity;
     }

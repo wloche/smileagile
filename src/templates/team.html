@@ -62,16 +62,16 @@ Edit a team
 
     <div id="missing-survey_pattern" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
-        {% trans "The pattern of the survey is required." %}
+        {% trans "The pattern of the surveys is required." %}
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="survey_pattern"><span class="icon has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Team name:' %}</label>
+            <label class="label" for="survey_pattern"><span class="icon has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Pattern of the surveys:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Team name here...' %}" value="{{ team.getSurveyPattern() }}" />
+                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
                 </p>
             </div>
         </div>
