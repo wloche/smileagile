@@ -38,7 +38,7 @@ Pricing template
                         {% set surveyMonkey %}
                         {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
                         {% endset %}
-                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
+                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
 
                         {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
                         {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
@@ -52,14 +52,14 @@ Pricing template
                         {% set surveyMonkey %}
                         {% trans "Why creating a product if %s and Excel work well, you might wonder..." %}
                         {% endset %}
-                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" target="_blank">SurveyMonkey</a>'))|raw }}
+                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
 
                         {% trans "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend." %}
 
                         {% set strava %}
                         {% trans "As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
                         {% endset %}
-                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" target="_blank">Strava</a>'))|raw }}
+                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank">Strava</a>'))|raw }}
 
                         {% trans "Eventually, I guess I missed coding!" %}
                     </p>
@@ -124,8 +124,8 @@ Pricing template
                     <h2 class="subtitle is-3">{% trans "More about me" %}</h2>
                     <p>{% trans "Feel free to contact me: " %}</p>
                     <ul>
-                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
-                        <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" target="_blank">wilfried.wl.loche@gmail.com</a></li>
+                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
+                        <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
                     </ul>
                 </div>
             </div>
