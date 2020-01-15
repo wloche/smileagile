@@ -73,6 +73,12 @@ class Surveys {
             });
         });
 
+        $("#button-cancel").click(
+            function () {
+                window.location.href = "/views/teams";
+            }
+        );
+
         $("#button-submit").click(
             function () {
                 new Surveys().submit();
