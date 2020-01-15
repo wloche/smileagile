@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /views/teams
+Disallow: /views/users
+Allow: /views/users/signup
+Disallow: /views/surveys
+Disallow: /api
+Disallow: /health
