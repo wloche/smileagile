@@ -54,7 +54,7 @@ label[for="survey_pattern"] span {
     margin-top: 1rem;
 }
 .message-body div:first-child {
-    margin-top: 0rem;
+    margin-top: 0;
 }
 
 .fa-linkedin {
