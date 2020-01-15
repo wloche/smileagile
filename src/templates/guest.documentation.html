@@ -169,7 +169,7 @@ Documentation
                         {% set gettext %}
                         {% trans "Not a big fan of re-inventing the wheel. I've been using %s for years and it helped me so greatly that I haven't tried to challenge it!" %}
                         {% endset %}
-                        {{ var|default(gettext|trans|format('<a href="https://www.gnu.org/software/gettext/" target="_blank">gettext</a>'))|raw }}
+                        {{ var|default(gettext|trans|format('<a href="https://www.gnu.org/software/gettext/" rel="noreferrer" target="_blank">gettext</a>'))|raw }}
                     </p>
                 </div>
                 <div class="content">
@@ -180,7 +180,7 @@ Documentation
                         {% set poEditTooling %}
                         {% trans "In this case, I'm using %s: so useful that I highly suggest it." %}
                         {% endset %}
-                        {{ var|default(poEditTooling|trans|format('<a href="https://poedit.net/" target="_blank">POEDIT</a>'))|raw }}
+                        {{ var|default(poEditTooling|trans|format('<a href="https://poedit.net/" rel="noreferrer" target="_blank">POEDIT</a>'))|raw }}
                     </p>
                 </div>
                 <div class="content">
@@ -195,7 +195,7 @@ Documentation
                         {% set poEditHowTo %}
                         {% trans "This how to is based on the previous suggested tool %s." %}
                         {% endset %}
-                        {{ var|default(poEditHowTo|trans|format('<a href="https://poedit.net/" target="_blank">POEDIT</a>'))|raw }}
+                        {{ var|default(poEditHowTo|trans|format('<a href="https://poedit.net/" rel="noreferrer" target="_blank">POEDIT</a>'))|raw }}
                     </p>
 
                     <h3 class="subtitle is-4">{% trans "Improving an existing translation" %}</h3>
