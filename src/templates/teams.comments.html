@@ -60,4 +60,21 @@ See votes and comments of a team
 </div>
 {% endif %}
 
+<div class="field is-grouped is-grouped-centered">
+    <div class="control">
+        <button id="button-cancel" class="button is-danger is-medium" type="button">
+            {% trans 'Cancel' %}
+        </button>
+    </div>
+</div>
+<script>
+    $(function() {
+        $("#button-cancel").click(
+            function () {
+                window.location.href = "/views/teams";
+            }
+        );
+    });
+</script>
+
 {% endblock %}
