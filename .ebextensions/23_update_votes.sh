@@ -1,7 +1,9 @@
 #!/bin/sh
 set -ex
 
-echo "++ 23_update_votes.sh: Update votes"
+echo "++ 23_update_votes.sh: Update already completed"
+exit
+
 echo "// 23_update_votes.sh in progress \\"
 
 /usr/bin/mysql \
