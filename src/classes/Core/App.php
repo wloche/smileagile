@@ -84,7 +84,8 @@ class App
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->add($twigMiddleware);
-        $twig->addExtension(new AppTwigExtension());
+        $twig->addExtension(new \Core\Twig\AppExtension());
+        $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
         $app->add(new \Core\Middleware\Redirect($container));
