@@ -15,14 +15,15 @@ require __DIR__ . '/classes/MinimizeFileObject.php';
 
 try {
     Scripts\YuiCompressor::check();
-} catch (\RuntimeException $e) {
+} catch (RuntimeException $e) {
     die($e->getMessage());
 }
 
 // iterate over all CSS
 
 $tplDir = realpath(__DIR__ . '/../../public/css');
-foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY) as $file)
+//foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY) as $file)
+foreach (new \RecursiveDirectoryIterator($tplDir) as $file)
 {
     // force compilation
     /* @var $file SplFileObject */
@@ -33,23 +34,27 @@ foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), 
     $miniFile = new \Scripts\MinimizeFileObject($file);
 
     if (!$miniFile->isExtension('css')) {
-        echo $file->getFilename() . ": not a CSS\n";
+//        echo $file->getFilename() . ": not a CSS\n";
         continue;
     }
 
     if ($miniFile->isMinified()) {
-        echo $file->getFilename() . ": already minified\n";
+        echo $file->getFilename() . ": already minified, copy\n";
         // --- Move to sub Dir
+        $miniFile->copy();
         continue;
     }
 
     if ($miniFile->isMinifiedExist()) {
-        echo $file->getFilename() . ": min exists\n";
+//        echo $file->getFilename() . ": min exists\n";
         // --- Move to sub Dir
+//        $miniFile->copy();
         continue;
     }
 
-    echo $file->getBasename() . ' | ' . $file->getBasename($file->getExtension()) . ' | ' . $file->getExtension() . ' | ' . "\n";
-    // --- Minify
+//    echo $file->getRealPath() . ' | ' . $file->getBasename($file->getExtension()) . ' | ' . $file->getExtension() . ' | ' . "\n";
+    echo $file->getFilename() . ": to be minified and copy\n";
+    $miniFile = Scripts\YuiCompressor::minify($file);
     // --- Move to sub Dir
+    $miniFile->copy();
 }
