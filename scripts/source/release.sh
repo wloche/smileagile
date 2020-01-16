@@ -22,6 +22,14 @@ then
     exit -1
 fi
 
+# Minify them all!
+./scripts/source/minify_js.php
+./scripts/source/minify_css.php
+
+# Clean-up non minified files
+rm public/js/*.js
+rm public/css/*.css
+
 # Zip it
 mkdir -p ${ZIP_FOLDER}
 
