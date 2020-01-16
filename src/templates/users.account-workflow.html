@@ -4,11 +4,11 @@ Create a survey for a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="{{ asset('/js/users.account-workflow.min.js' }}"></script>
+<script src="{{ asset('/js/users.account-workflow.min.js') }}"></script>
 {% endblock %}
 
 {% block stylesheets %}
-<link type="text/css" href="{{ asset('/css/bulma-steps.min.css' }}" rel="stylesheet"/>
+<link type="text/css" href="{{ asset('/css/bulma-steps.min.css') }}" rel="stylesheet"/>
 {% endblock %}
 
 {% set step_completed %}<div class="step-marker"><span class="icon"><i class="fa fa-check"></i></span></div>{% endset %}
