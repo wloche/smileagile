@@ -7,10 +7,6 @@
  * @package Tools
  */
 
-use \Core\Env;
-
-require_once __DIR__ . '/../../../vendor/autoload.php';
-//require __DIR__ . '/classes/YuiCompressor.php';
 require __DIR__ . '/classes/JsMinifier.php';
 require __DIR__ . '/classes/MinimizeFileObject.php';
 
