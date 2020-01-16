@@ -19,7 +19,7 @@ $logger->pushHandler(new StreamHandler('/tmp/release.log', Logger::INFO));
 
 
 $client = new Client();
-$client->authenticate('wloche', '***REMOVED***');
+$client->authenticate('wloche', '****');
 
 /* @var $repositories \Github\Api\Repo */
 ////$repositories = $client->api('user')->repositories('wloche');
