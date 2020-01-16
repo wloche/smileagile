@@ -22,11 +22,19 @@ then
     exit -1
 fi
 
+# Minify them all!
+./scripts/source/minify_js.php
+./scripts/source/minify_css.php
+
+# Clean-up non minified files
+rm public/js/*.js
+rm public/css/*.css
+
 # Zip it
 mkdir -p ${ZIP_FOLDER}
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
-zip -r ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/ src/ tests/ composer.json
+zip -r ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json
 echo "ZIP available here: " ${ZIP_FOLDER}/team_happiness-${version}.zip
 
 # Clean-up

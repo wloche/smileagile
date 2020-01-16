@@ -3,11 +3,7 @@ Error 401
 #}
 {% extends "layout.html" %}
 
-{% block javascript %}
-{% endblock %}
-
 {% block content %}
-
 <div id="error" class="notification is-danger">
     <i class="fas fa-ban"></i>
     {% trans "Hoping your happiness won't be much affected, it seems you are not authorized to go this path!" %}
@@ -19,5 +15,4 @@ Error 401
     {{ message }}
 </div>
 {% endif %}
-
 {% endblock %}
