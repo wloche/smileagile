@@ -23,8 +23,8 @@ then
 fi
 
 # Minify them all!
-./scripts/source/minify_js.php
-./scripts/source/minify_css.php
+php ./scripts/source/minify_js.php
+php ./scripts/source/minify_css.php
 
 # Clean-up non minified files
 rm public/js/*.js
