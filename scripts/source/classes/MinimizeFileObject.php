@@ -7,6 +7,8 @@
 
 namespace Scripts;
 
+require_once __DIR__ . '/../../../src/classes/Core/Env.php';
+
 use Core\Env;
 use RuntimeException;
 use SplFileInfo;
