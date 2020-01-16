@@ -5,18 +5,20 @@
  * @package Core
  */
 
-namespace Core;
+namespace Core\Twig;
 
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use Auth\AclMiddleware;
+use Core\Env;
+use Core\Locale;
 
 /**
  * Class AppTwigExtension
  *
  * @package Core
  */
-class AppTwigExtension extends AbstractExtension
+class AppExtension extends AbstractExtension
 {
 
     /**
@@ -132,11 +134,12 @@ class AppTwigExtension extends AbstractExtension
      * Return whether the the current user is granted
      *
      * @param string $permission Permission
-     * @return boolean
+     *
+     * @return bool
      *
      * @todo Implement Acl check
      */
-    public function isGranted($permission): string
+    public function isGranted($permission): bool
     {
         return true;
     }

@@ -3,7 +3,7 @@
  * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
  */
 
-use Core\AppTwigExtension;
+use Core\AppExtension;
 
 require __DIR__ . '/../../vendor/autoload.php';
 require __DIR__ . '/classes/FilesystemCache.php';
@@ -22,7 +22,7 @@ $twig = new \Twig\Environment($loader, array(
     'auto_reload' => true
 ));
 $twig->addExtension(new \Twig\Extensions\I18nExtension());
-$twig->addExtension(new AppTwigExtension());
+$twig->addExtension(new AppExtension());
 
 // configure Twig the way you want
 
