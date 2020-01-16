@@ -54,9 +54,23 @@ class AssetExtension extends AbstractExtension
      */
     public function asset($file): string
     {
-//        if (Env::isDev()) {
-//            return $file;
-//        }
+        if (strpos($file, 'http:') === 0) {
+            //--- Not a local file
+            return $file;
+        }
+
+        if (Env::isDev()) {
+            //### Check if the non .min exists
+
+            $fm = __DIR__ . '/../../../../public' . $file;
+            $ff = str_replace('.min.', '.', $fm);
+
+            if (file_exists($ff)) {
+                return str_replace('.min.', '.', $file);
+            }
+
+            return $file;
+        }
 
         $info = pathinfo($file);
 
