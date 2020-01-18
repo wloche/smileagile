@@ -7,7 +7,6 @@ class Main {
 
     logout() {
         Cookies.remove('token');
-        localStorage.removeItem('token');
         window.location.reload();
     }
 
