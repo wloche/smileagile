@@ -33,6 +33,9 @@ class AclMiddleware implements MiddlewareInterface
     /** @var string Permissions */
     private static $permission = '';
 
+    /** @var bool Is the user logged? */
+    private static $isLogged = false;
+
     /**
      * AclMiddleware constructor
      *
@@ -52,6 +55,8 @@ class AclMiddleware implements MiddlewareInterface
     {
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
+
+        self::$isLogged = (array_key_exists('token', $request->getCookieParams()));
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
@@ -110,6 +115,16 @@ class AclMiddleware implements MiddlewareInterface
             }
         }
         return false;
+    }
+
+    /**
+     * Return the whether the user is logged
+     *
+     * @return bool
+     */
+    public static function isLogged(): bool
+    {
+        return self::$isLogged;
     }
 
     /**

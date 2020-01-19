@@ -49,6 +49,8 @@ class Users extends Abstracts
         //--- Guest
         /* @uses \Users\ApiController::auth() */
         $group->post('/users/auth', UsersApiController::class . ':auth');
+        /* @uses \Users\ApiController::logout() */
+        $group->delete('/users/auth', UsersApiController::class . ':logout');
         /* @uses \Users\ApiController::create() */
         $group->post('/users', UsersApiController::class . ':create');
         /* @uses \Users\ApiController::emailValidation() */

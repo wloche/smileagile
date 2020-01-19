@@ -42,6 +42,7 @@ class AppExtension extends AbstractExtension
      * - @uses adminEmailSubject()
      * - @uses currentLocale()
      * - @uses aclPermission()
+     * - @uses isLogged()
      * - @uses isGranted()
      *
      * @return array
@@ -56,6 +57,7 @@ class AppExtension extends AbstractExtension
             new TwigFunction('adminEmailSubject', [$this, 'adminEmailSubject']),
             new TwigFunction('currentLocale',     [$this, 'currentLocale']),
             new TwigFunction('aclPermission',     [$this, 'aclPermission']),
+            new TwigFunction('isLogged',          [$this, 'isLogged']),
             new TwigFunction('isGranted',         [$this, 'isGranted']),
         ];
     }
@@ -128,6 +130,18 @@ class AppExtension extends AbstractExtension
     public function aclPermission(): string
     {
         return AclMiddleware::getPermission();
+    }
+
+    /**
+     * Return whether the the current user is logged
+     *
+     * @return bool
+     *
+     * @todo Implement Acl check
+     */
+    public function isLogged(): bool
+    {
+        return AclMiddleware::isLogged();
     }
 
     /**
