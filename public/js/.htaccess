@@ -1,0 +1,22 @@
+# http://httpd.apache.org/docs/2.0/mod/mod_deflate.html
+# Compress everything except images
+
+# Insert filter
+SetOutputFilter DEFLATE
+
+# NOTE: Due to a bug in mod_setenvif up to Apache 2.0.48
+# the above regex won't work. You can use the following
+# workaround to get the desired effect:
+BrowserMatch \bMSI[E] !no-gzip !gzip-only-text/html
+
+# Don't compress images
+SetEnvIfNoCase Request_URI \
+\.(?:gif|jpe?g|png|pdf)$ no-gzip dont-vary
+
+# Make sure proxies don't deliver the wrong content
+#Header append Vary User-Agent env=!dont-vary
+
+FileETag MTime Size
+
+ExpiresActive On
+ExpiresDefault "access plus 1 month"

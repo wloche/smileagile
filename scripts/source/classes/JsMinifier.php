@@ -1,0 +1,55 @@
+<?php
+/**
+ * Class JsMinifier
+ *
+ * @package Scripts
+ *
+ * @see https://javascript-minifier.com/
+ */
+
+namespace Scripts;
+
+/**
+ * Class JsMinifier
+ *
+ * @package Scripts
+ */
+class JsMinifier
+{
+
+    /** @var string URL */
+    private const URL = 'https://javascript-minifier.com/raw';
+
+    /**
+     * Minifiy the JS
+     *
+     * @param \SplFileInfo $file
+     *
+     * @return MinimizeFileObject
+     */
+    public static function minify(\SplFileInfo $file): MinimizeFileObject
+    {
+        $js = file_get_contents($file);
+
+        // init the request, set various options, and send it
+        $ch = curl_init();
+
+        curl_setopt_array($ch, [
+            CURLOPT_URL => self::URL,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => ["Content-Type: application/x-www-form-urlencoded"],
+            CURLOPT_POSTFIELDS => http_build_query(["input" => $js])
+        ]);
+
+        $minified = curl_exec($ch);
+
+        curl_close($ch);
+
+        $fm = $file->getPath() . DIRECTORY_SEPARATOR . (new MinimizeFileObject($file))->getMinified();
+        file_put_contents($fm, $minified);
+
+        return new MinimizeFileObject(new \SplFileInfo($fm));
+    }
+
+}

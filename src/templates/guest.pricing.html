@@ -3,11 +3,11 @@ Pricing template
 #}
 {% extends "layout.html" %}
 {% block stylesheets %}
-<link type="text/css" href="/css/bulma-pricingtable.min.css" rel="stylesheet"/>
+<link type="text/css" href="{{ asset('/css/bulma-pricingtable.min.css') }}" rel="stylesheet"/>
 {% endblock %}
 
 {% block javascript %}
-<script src="/js/guest.pricing.js" xmlns="http://www.w3.org/1999/html"></script>
+<script src="{{ asset('/js/guest.pricing.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
@@ -77,5 +77,4 @@ Pricing template
     </div>
 
 </div>
-
 {% endblock %}

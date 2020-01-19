@@ -19,12 +19,15 @@ use PDO;
 class Env
 {
 
-    /** Major version */
+    /** @var int Major version */
     private const VERSION_MAJOR = 0;
-    /** Minor version */
-    private const VERSION_MINOR = 16;
-    /** Patch version */
+    /** @var int Minor version */
+    private const VERSION_MINOR = 17;
+    /** @var int Patch version */
     private const VERSION_PATCH = 3;
+
+    /** @var string Bulma's version */
+    private const BULMA_VERSION = '0.8.0';
 
     /** @var string Admin's email */
     private const ADMIN_EMAIL = 'admin@happiness.loche.info';
@@ -62,6 +65,16 @@ class Env
     public static function getVersion(): string
     {
         return implode('.', [self::VERSION_MAJOR, self::VERSION_MINOR, self::VERSION_PATCH]);
+    }
+
+    /**
+     * Get the Bulma's version
+     *
+     * @return string
+     */
+    public static function getBulmaVersion(): string
+    {
+        return self::BULMA_VERSION;
     }
 
     /**

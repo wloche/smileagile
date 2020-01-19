@@ -4,11 +4,10 @@ Create a survey for a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="/js/users.auth.js"></script>
+<script src="{{ asset('/js/users.auth.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
-
 <div id="submitted-error" class="notification is-danger">
     {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>

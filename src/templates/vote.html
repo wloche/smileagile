@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="/js/vote.js"></script>
+<script src="{{ asset('/js/vote.min.js') }}"></script>
 <script>
     class Votes {
         getLabel(vote) {
