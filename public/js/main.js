@@ -6,7 +6,15 @@
 class Main {
 
     logout() {
-        window.location.reload();
+        let jqxhr = $.ajax({
+            url: "/api/users/auth",
+            type: "DELETE",
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            window.location.reload();
+        }).fail(function (jqXHR) {
+            window.location.reload();
+        });
     }
 
     login() {

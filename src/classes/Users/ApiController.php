@@ -20,6 +20,7 @@ use Core\Exception\Runtime;
 
 use Core\Patch;
 use Core\Settings;
+use HansOtt\PSR7Cookies\InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -48,6 +49,7 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequest
      * @throws NotFound
+     * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\Env
      */
@@ -82,18 +84,61 @@ class ApiController extends \Core\Controller\Api
             ->withUser($user)
             ->withDb($this->getModule('db'));
 
-        //--- Set the token cookie, server side
-        // Set a cookie with custom values.
-        $cookie = new SetCookie(
-            'token',
-            (string) $jwt,
-            time() + Settings::getInstance()->jwt->expiration,
-            '/',
-            '',
-            !Env::isDev(),
-            true,
-            'strict'
-        );
+        try {
+            //--- Set the token cookie, server side
+            // Set a cookie with custom values.
+            $cookie = new SetCookie(
+                'token',
+                (string) $jwt,
+                time() + Settings::getInstance()->jwt->expiration,
+                '/',
+                '',
+                !Env::isDev(),
+                true,
+                'strict'
+            );
+        } catch (InvalidArgumentException $e) {
+            $this->getModule('logger')->addError($e->getMessage());
+            throw new Runtime('Cannot set the cookie');
+        }
+
+        $response = $cookie->addToResponse($response);
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(201);
+    }
+
+    /**
+     * Log out a user
+     *
+     * Basically, discard the `token` cookie :)
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     * @throws Runtime
+     */
+    public function logout(Request $request, Response $response, array $args): Response
+    {
+        try {
+            // Set a cookie to delete a cookie.
+            $cookie = new SetCookie(
+                'token',
+                'deleted',
+                1,
+                '/',
+                '',
+                !Env::isDev(),
+                true,
+                'strict'
+            );
+        } catch (InvalidArgumentException $e) {
+            $this->getModule('logger')->addError($e->getMessage());
+            throw new Runtime('Cannot delete the cookie');
+        }
 
         $response = $cookie->addToResponse($response);
 
@@ -113,6 +158,7 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequest
      * @throws NotFound
+     * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\Env
      */
