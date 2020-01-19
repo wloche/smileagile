@@ -39,10 +39,6 @@ class Main {
             );
         }
 
-        // if (Cookies.get('token')) {
-        //    $("#navbar").removeClass('is-hidden');
-        // }
-
         // Check for click events on the navbar burger icon
         $(".navbar-burger").click(
             function() {
