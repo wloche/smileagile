@@ -6,9 +6,15 @@
 class Main {
 
     logout() {
-        Cookies.remove('token');
-        localStorage.removeItem('token');
-        window.location.reload();
+        let jqxhr = $.ajax({
+            url: "/api/users/auth",
+            type: "DELETE",
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            window.location.reload();
+        }).fail(function (jqXHR) {
+            window.location.reload();
+        });
     }
 
     login() {
@@ -17,19 +23,15 @@ class Main {
     }
 
     init() {
-        if (Cookies.get('token')) {
-            $("#navbar").removeClass('is-hidden');
-
-            $("#login").addClass('is-hidden');
-            $("#signup").addClass('is-hidden');
-
-            $("#logout").removeClass('is-hidden');
+        if ($("#logout")) {
             $("#logout").click(
                 function () {
                     new Main().logout();
                 }
             );
-        } else {
+        }
+
+        if ($("#login")) {
             $("#login").click(
                 function () {
                     new Main().login();

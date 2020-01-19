@@ -18,7 +18,8 @@
         "tuupola/slim-basic-auth": "^3.2",
         "lcobucci/jwt": "^3.3",
         "zendframework/zend-permissions-acl": "^2.7",
-        "erusev/parsedown": "^1.7"
+        "erusev/parsedown": "^1.7",
+        "hansott/psr7-cookies": "^3.0"
     },
     "autoload": {
         "psr-4": {
@@ -35,6 +36,7 @@
         "coverage": "./vendor/bin/phpunit  -dxdebug.coverage_enable=1  --coverage-clover docs/coverage.xml --coverage-html docs/coverage",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
+        "release": "./scripts/source/release.sh",
         "swagger": "./scripts/source/swagger.sh",
         "i18n": "./scripts/source/i18n.sh"
     }
