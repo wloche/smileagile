@@ -42,7 +42,7 @@
 </head>
 <body>
 
-<nav id="navbar" class="navbar{% if aclPermission() == 'none' %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
+<nav id="navbar" class="navbar{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         <a class="navbar-item" href="https://www.smileagile.io" title="SmileAgile.io">
             <img src="/images/smileagile_io.png" height="28" width="230" alt="SmileAgile.io" />
