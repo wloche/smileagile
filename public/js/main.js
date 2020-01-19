@@ -6,7 +6,6 @@
 class Main {
 
     logout() {
-        Cookies.remove('token');
         window.location.reload();
     }
 
@@ -16,25 +15,25 @@ class Main {
     }
 
     init() {
-        if (Cookies.get('token')) {
-            $("#navbar").removeClass('is-hidden');
-
-            $("#login").addClass('is-hidden');
-            $("#signup").addClass('is-hidden');
-
-            $("#logout").removeClass('is-hidden');
+        if ($("#logout")) {
             $("#logout").click(
                 function () {
                     new Main().logout();
                 }
             );
-        } else {
+        }
+
+        if ($("#login")) {
             $("#login").click(
                 function () {
                     new Main().login();
                 }
             );
         }
+
+        // if (Cookies.get('token')) {
+        //    $("#navbar").removeClass('is-hidden');
+        // }
 
         // Check for click events on the navbar burger icon
         $(".navbar-burger").click(

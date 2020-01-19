@@ -20,7 +20,6 @@ use Core\Exception\Runtime;
 
 use Core\Patch;
 use Core\Settings;
-//use Slim\Psr7\Response as Response;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -83,9 +82,6 @@ class ApiController extends \Core\Controller\Api
             ->withUser($user)
             ->withDb($this->getModule('db'));
 
-//        var_dump((string) $jwt);
-//        exit();
-
         //--- Set the token cookie, server side
         // Set a cookie with custom values.
         $cookie = new SetCookie(
@@ -94,7 +90,7 @@ class ApiController extends \Core\Controller\Api
             time() + Settings::getInstance()->jwt->expiration,
             '/',
             '',
-            true,
+            !Env::isDev(),
             true,
             'strict'
         );
@@ -103,7 +99,6 @@ class ApiController extends \Core\Controller\Api
 
         return $response
             ->withHeader('Content-Type', 'application/json')
-//            ->withHeader('Authorization', (string) $jwt)
             ->withStatus(201);
     }
 

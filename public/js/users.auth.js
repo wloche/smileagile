@@ -87,9 +87,6 @@ class UsersAuth {
 
     /** @see https://github.com/js-cookie/js-cookie */
     submitted(jqXHR) {
-        const token = jqXHR.getResponseHeader('Authorization');
-        const in1hour = 1/24;
-        Cookies.set('token', token, { expires: in1hour });
         $("#submitted-complete").show();
         $("form[name=survey]").hide();
 

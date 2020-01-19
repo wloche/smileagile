@@ -12,7 +12,6 @@
 
     <script src="{{ asset('/js/jquery-3.4.1.min.js') }}"></script>
     <script defer src="https://use.fontawesome.com/releases/v5.5.0/js/all.js"></script>
-    <script src="{{ asset('/js/js.cookie.min.js') }}"></script>
     <script src="{{ asset('/js/main.min.js') }}"></script>
     {% block javascript %}
     {% endblock %}
@@ -102,15 +101,18 @@
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
+                    {% if isLogged() %}
+                    <button class="button is-danger{% if not isLogged() %} is-hidden{% endif %}" id="logout">
+                        {% trans 'Log out' %}
+                    </button>
+                    {% else %}
                     <a class="button is-primary" href="/views/users/signup" id="signup">
                         <strong>{% trans 'Sign up' %}</strong>
                     </a>
                     <button class="button is-light" id="login">
                         {% trans 'Log in' %}
                     </button>
-                    <button class="button is-danger is-hidden" id="logout">
-                        {% trans 'Log out' %}
-                    </button>
+                    {% endif %}
                 </div>
             </div>
         </div>
