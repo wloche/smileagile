@@ -181,7 +181,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @param string $chart_filename
      * @return self
      */
-    public function setChartFilename(string $chart_filename): self
+    public function setChartFilename(?string $chart_filename): self
     {
         $this->chart_filename = $chart_filename;
         return $this;
@@ -191,7 +191,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * Get chart's filename
      * @return string
      */
-    public function getChartFilename(): string
+    public function getChartFilename(): ?string
     {
         return $this->chart_filename;
     }
