@@ -77,6 +77,19 @@ Edit a team
         </div>
     </div>
 
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="chart_filename"></span>{% trans 'Filename for the chart:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ team.getChartFilename() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
