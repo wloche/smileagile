@@ -13,6 +13,7 @@ class Team {
 
         let name = $("#name").val();
         let surveyPattern = $("#survey_pattern").val();
+        let chartFilename = $("#chart_filename").val();
 
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
@@ -32,7 +33,7 @@ class Team {
         let jqxhr = $.ajax({
             url: url,
             type: type,
-            data: JSON.stringify({"name": name, "survey_pattern": surveyPattern}),
+            data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
             new Team().submitted(jqXHR);

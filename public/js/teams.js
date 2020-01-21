@@ -33,7 +33,12 @@ class Teams {
     goTo(button, page) {
         let id = button.parents('tr').attr('id');
         let teamId = this.getTeamId(id);
-        window.location.href = "/views/teams/" + teamId + "/" + page;
+        if (page == 'chart') {
+            let filename = button.attr('data-filename');
+            window.location.href = "/views/teams/" + teamId + "/" + page + "?filename=" + filename;
+        } else {
+            window.location.href = "/views/teams/" + teamId + "/" + page;
+        }
     }
 
     /**

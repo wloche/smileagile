@@ -29,6 +29,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $name;
     /** @var string Survey pattern */
     protected $survey_pattern;
+    /** @var string Chart filename */
+    protected $chart_filename;
 
     /**
      * Accept an array of data matching properties of this class
@@ -71,6 +73,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->name = $data['name'];
 
         $this->survey_pattern = $data['survey_pattern'] ?? '';
+        $this->chart_filename = $data['chart_filename'] ?? '';
     }
 
     /**
@@ -174,6 +177,26 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Set chart's filename
+     * @param string $chart_filename
+     * @return self
+     */
+    public function setChartFilename(?string $chart_filename): self
+    {
+        $this->chart_filename = $chart_filename;
+        return $this;
+    }
+
+    /**
+     * Get chart's filename
+     * @return string
+     */
+    public function getChartFilename(): ?string
+    {
+        return $this->chart_filename;
+    }
+
+    /**
      * @inheritDoc
      */
     public function fromArray(array $values): \Core\Entity
@@ -182,6 +205,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
         $newEntity->setName($values['name']);
         $newEntity->setSurveyPattern($values['survey_pattern']);
+        $newEntity->setChartFilename($values['chart_filename']);
 
         return $newEntity;
     }
@@ -198,7 +222,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'user_id'        => $this->getUserId(),
                     'uuid'           => $this->getUuid(),
                     'name'           => $this->getName(),
-                    'survey_pattern' => $this->getSurveyPattern()
+                    'survey_pattern' => $this->getSurveyPattern(),
+                    'chart_filename' => $this->getChartFilename()
                 ]
             );
     }
