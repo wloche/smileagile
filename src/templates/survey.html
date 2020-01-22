@@ -31,23 +31,38 @@ Create a survey for a team
 
     <div class="message-body">
         <p>{% trans "Click to see the survey:" %}</p>
-        <ul class="list is-clickable">
+
+        <table class="table is-hoverable is-striped is-clickable" id="users">
+            <thead>
+            <tr>
+                <th>{% trans 'Survey' %}</th>
+                <th>{% trans 'Votes #' %}</th>
+                <th> </th>
+            </tr>
+            </thead>
+
+            <tfoot>
+            <tr>
+                <th>{% trans 'Survey' %}</th>
+                <th>{% trans 'Votes #' %}</th>
+                <th> </th>
+            </tr>
+            </tfoot>
+
+            <tbody>
             {% for survey in surveys %}
-            <li class="survey list-item" id="uuid-{{ survey.uuid }}">
-                <p class="control has-icons-right icon-stack">
-                    <span class="has-badge-rounded has-badge-success" data-badge="?" id="badge-{{ survey.uuid }}">
-                        {{ survey.name }}
-                    </span>
-                    <span class="icon has-text-info is-right survey-info is-action">
-                        <i class="fas fa-info-circle"></i>
-                    </span>
-                    <span class="icon has-text-danger is-right survey-close is-action is-hidden">
-                        <i class="fas fa-times-circle"></i>
-                    </span>
-                </p>
-            </li>
+                <tr id="uuid-{{ survey.uuid }}">
+                    <td>{{ survey.name }}</td>
+                    <td>{{ survey.nbVotes }}</td>
+                    <td>
+                        <span class="icon has-text-danger is-right survey-close is-action">
+                            <i class="fas fa-times-circle"></i>
+                        </span>
+                    </td>
+                </tr>
             {% endfor %}
-        </ul>
+            </tbody>
+        </table>
     </div>
 </article>
 {% endif %}

@@ -91,7 +91,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      */
-    public function getStatisticsByTeamId($team_id)
+    public function getStatisticsByTeamId($team_id): array
     {
         $sql = "select sc.count as 'closed', so.count as 'opened', nbVotes.count as 'votes_on_opened'
                     , statsVotes.minVotes as 'min_on_closed', statsVotes.maxVotes as 'max_on_closed', round(statsVotes.avgVotes, 1) as 'avg_on_closed'
@@ -129,6 +129,36 @@ class Mapper extends \Core\Mapper
 
         if ($result) {
             $res = $stmt->fetch();
+            if ($res !== false) {
+                return $res;
+            }
+        }
+
+        throw new NotFound("No surveys info for team #$team_id");
+    }
+
+    /**
+     * Get the closed surveys and how many votes per survey, for a given team
+     *
+     * @param int $team_id
+     * @return array
+     *
+     * @throws NotFound
+     */
+    public function getClosedByTeamWithNbVotes($team_id): array
+    {
+        $sql = 'select s.survey_id, s.uuid, s.name, s.created_on, count(v.vote_id) as nbVotes
+                from survey s left outer join vote v on s.survey_id = v.survey_id
+                where s.team_id = :team_id
+                and s.is_closed = :is_closed
+                group by v.survey_id
+                order by s.created_on, s.survey_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => 0]);
+
+        if ($result) {
+            $res = $stmt->fetchAll();
             if ($res !== false) {
                 return $res;
             }
