@@ -2,6 +2,23 @@
     padding: 1rem;
 }
 
+#languages {
+    font-size: 0.75rem;
+    list-style: none;
+}
+#languages li {
+    display: inline;
+}
+#languages li::before {
+    content: "|";
+    margin: 0 .5em 0 .5em;
+}
+#languages li:last-child:after {
+    content: "|";
+    margin: 0 .5em 0 .5em;
+}
+
+
 /* Surveys */
 .is-warning .list-item:hover {
     background-color: #ffdd57;
