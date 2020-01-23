@@ -58,12 +58,16 @@ class Surveys {
 
         $("#survey-link").click(
             function () {
-                window.location.href = "/views/surveys/" + uuid + "/votes";
+                (new Surveys()).gotoSurvey(uuid);
             }
         );
 
         $("#submitted-complete").show();
         $("form[name=survey]").hide();
+    }
+
+    gotoSurvey(uuid) {
+        window.location.href = "/views/surveys/" + uuid + "/votes?back_url=" + encodeURI(window.location.pathname);
     }
 
     init() {
@@ -88,7 +92,7 @@ class Surveys {
         $("#surveys tbody tr").each(function (index) {
             $(this).click(function () {
                 let uuid = $(this).attr('id').replace('uuid-', '');
-                window.location.href = "/views/surveys/" + uuid + "/votes";
+                (new Surveys()).gotoSurvey(uuid);
             });
         });
 
@@ -96,7 +100,6 @@ class Surveys {
             $(this).click(function (event) {
                 event.stopPropagation();
                 let uuid = $(this).parents('tr').attr('id').replace('uuid-', '');
-                // window.location.href = "/views/surveys/" + uuid + "/votes";
                 new Surveys().closeSurvey(uuid);
             });
         });
