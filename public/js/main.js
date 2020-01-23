@@ -47,6 +47,32 @@ class Main {
                 $(".navbar-menu").toggleClass("is-active");
             }
         );
+
+        if ($('#languages')) {
+            this.initLanguages();
+        }
+    }
+
+    initLanguages() {
+        const lang = $("html").attr("lang").split("-")[0];
+
+        console.log(lang);
+
+        $('#languages li').each(
+            function( index ) {
+                if ($(this).attr("value") == lang) {
+                    $(this).addClass("is-selected");
+                } else {
+                    $(this).addClass("is-link ");
+                    $(this).click(
+                        function () {
+                            window.location.href = window.location.pathname + "?lang=" + $(this).attr("value");
+                        }
+                    );
+                }
+            }
+        );
+
     }
 
     /**

@@ -1,7 +1,9 @@
+/** Footer **/
 .footer {
     padding: 1rem;
 }
 
+/** Footer:languages **/
 #languages {
     font-size: 0.75rem;
     list-style: none;
@@ -16,6 +18,16 @@
 #languages li:last-child:after {
     content: "|";
     margin: 0 .5em 0 .5em;
+}
+#languages li.is-active {
+    ;
+}
+#languages li.is-link {
+    cursor: pointer;
+    color: #3273dc;
+}
+#languages li.is-link:hover {
+    color: #363636;
 }
 
 
