@@ -51,7 +51,8 @@ class ViewsController extends Views
         }
 
         $mapper = new Mapper($this->getModule('db'));
-        $surveys = $mapper->getByTeamId($team_id, false, 20);
+        $surveys = $mapper->getClosedByTeamWithNbVotes($team_id);
+
         $lastSurveys = $mapper->getByTeamId($team_id, null, 1);
         $lastSurvey = (count($lastSurveys) > 0)
                     ? $lastSurveys[0]

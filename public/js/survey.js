@@ -58,12 +58,16 @@ class Surveys {
 
         $("#survey-link").click(
             function () {
-                window.location.href = "/views/surveys/" + uuid + "/votes";
+                (new Surveys()).gotoSurvey(uuid);
             }
         );
 
         $("#submitted-complete").show();
         $("form[name=survey]").hide();
+    }
+
+    gotoSurvey(uuid) {
+        window.location.href = "/views/surveys/" + uuid + "/votes?back_url=" + encodeURI(window.location.pathname);
     }
 
     init() {
@@ -85,19 +89,18 @@ class Surveys {
             }
         );
 
-        $(".survey-info").each(function (index) {
-            $(this).click(function (event) {
-                event.stopPropagation();
-
-                let uuid = $(this).parents(".survey").attr('id').replace('uuid-', '');
-                new Surveys().getCountVotes(uuid);
+        $("#surveys tbody tr").each(function (index) {
+            $(this).click(function () {
+                let uuid = $(this).attr('id').replace('uuid-', '');
+                (new Surveys()).gotoSurvey(uuid);
             });
         });
 
-        $("li.survey").each(function (index) {
-            $(this).click(function () {
-                let uuid = $(this).attr('id').replace('uuid-', '');
-                window.location.href = "/views/surveys/" + uuid + "/votes";
+        $("#surveys .survey-close").each(function (index) {
+            $(this).click(function (event) {
+                event.stopPropagation();
+                let uuid = $(this).parents('tr').attr('id').replace('uuid-', '');
+                new Surveys().closeSurvey(uuid);
             });
         });
 
@@ -130,31 +133,6 @@ class Surveys {
         }
 
         return path[3];
-    }
-
-    getCountVotes(uuid) {
-
-        let jqxhr = $.ajax({
-            url: "/surveys/" + uuid + "/votes/count",
-            type: "GET",
-            contentType: "application/json; charset=utf-8"
-        }).done(function (jqXHR) {
-            let count = jqXHR.count;
-            $('#badge-' + uuid).attr('data-badge', count);``
-            new Surveys().initClose(uuid);
-        })
-    }
-
-    initClose(uuid) {
-        $('#uuid-' + uuid).find('.survey-info').addClass('is-hidden');
-        $('#uuid-' + uuid).find('.survey-close').removeClass('is-hidden');
-
-        $('#uuid-' + uuid).find('.survey-close').click(
-            function (event) {
-                event.stopPropagation();
-                new Surveys().closeSurvey(uuid);
-            }
-        );
     }
 
     closeSurvey(uuid) {

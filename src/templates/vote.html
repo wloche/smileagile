@@ -93,6 +93,11 @@
 
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
+            {% if back_url %}
+            <a id="button-cancel" class="button is-danger is-medium" type="button" href="{{ back_url }}">
+                {% trans 'Back' %}
+            </a>
+            {% endif %}
             <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">
                 {% trans "Vote" %}
             </button>

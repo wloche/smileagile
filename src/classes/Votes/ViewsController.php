@@ -53,7 +53,8 @@ class ViewsController extends \Core\Controller\Views
             'votes_happy'   => Votes::getHappyVotes(),
             'votes_unhappy' => Votes::getUnhappyVotes(),
             'page_title'    => $survey->getName(),
-            'survey'        => $survey
+            'survey'        => $survey,
+            'back_url'      => \Core\Request::getQueryParam($request, 'back_url')
         ]);
 
         return $response;
