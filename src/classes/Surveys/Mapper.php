@@ -151,7 +151,7 @@ class Mapper extends \Core\Mapper
                 from survey s left outer join vote v on s.survey_id = v.survey_id
                 where s.team_id = :team_id
                 and s.is_closed = :is_closed
-                group by v.survey_id
+                group by s.survey_id
                 order by s.created_on, s.survey_id';
 
         $stmt = $this->db->prepare($sql);
