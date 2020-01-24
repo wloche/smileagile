@@ -792,7 +792,7 @@ msgstr "licence ISC"
 
 #: /tmp/cache/i18n/guest.home.html.php:203
 msgid "So, is is free?"
-msgstr "Don, est-ce gratuit ?"
+msgstr "Donc, est-ce gratuit ?"
 
 #: /tmp/cache/i18n/guest.home.html.php:208
 msgid "The code is open source. Nevertheless AWS is not free!"
