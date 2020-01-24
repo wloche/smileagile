@@ -70,31 +70,41 @@ msgid ""
 "Informally inquiring the mood of my teams, has always been one of my "
 "'management' pillars."
 msgstr ""
+"Recueillir de manière informelle la santé morale de mes équipes, a toujours "
+"été une de mes priorités."
 
 #: /tmp/cache/i18n/guest.about.html.php:83
 msgid ""
 "That started with some~ish beers at the pubs then I had some official budget "
 "for the teams lunch: a revolution for some companies!"
 msgstr ""
+"Cela a commencé par des bonnes soirées aux pubs et puis j’ai obtenu un "
+"budget pour des repas d’équipes : une révolution pour certaines boîtes !"
 
 #: /tmp/cache/i18n/guest.about.html.php:86
 msgid ""
 "Though I had a clear picture of the team and desiderata from each "
 "individuals, I had no data to back me up when debating with my managers."
 msgstr ""
+"J’avais certes une idée précise de chaque équipe et des desiderata "
+"individuels, je n’avais aucune données tangible pour les défendre auprès de "
+"ma hiérarchie."
 
 #: /tmp/cache/i18n/guest.about.html.php:93
 msgid "Data requested"
-msgstr ""
+msgstr "Données requises"
 
 #: /tmp/cache/i18n/guest.about.html.php:101
 #, php-format
 msgid "New country (the USA %s), new company (%s), I needed official data."
 msgstr ""
+"Nouveau pays (les États-Unus %s), nouvelle entreprise (%s), j’avais besoin "
+"de données."
 
 #: /tmp/cache/i18n/guest.about.html.php:112
 msgid "Beyond the data, I was missing the trend on my teams' mood."
 msgstr ""
+"Au delà des données, il me manquait la tendance du moral de mes équipes."
 
 #: /tmp/cache/i18n/guest.about.html.php:120
 #, php-format
@@ -102,24 +112,32 @@ msgid ""
 "I started officially asking my team via a biweekly survey via %s, then I was "
 "compiling the results on an Excel Sheet."
 msgstr ""
+"J’ai commencé officiellement à sonder mon équipe toutes les 2 semaines via "
+"%s, ensuite je compilais les résultats sur Excel."
 
 #: /tmp/cache/i18n/guest.about.html.php:131
 msgid ""
 "Patty helped me with the perfect wording! The happiness survey quickly "
 "became an happy routine."
 msgstr ""
+"Patty m’a aidé pour trouver les mots ! Le “happiness survey” est rapidement "
+"devenu une routine “happy”."
 
 #: /tmp/cache/i18n/guest.about.html.php:134
 msgid ""
 "Discussing with the team of the trend and how to counter any downhill "
 "shifting has been fruitful."
 msgstr ""
+"Parler avec l’équipe de la tendance et comment contrer des mauvaises pentes "
+"a été très fructueux."
 
 #: /tmp/cache/i18n/guest.about.html.php:137
 msgid ""
 "Furthermore, the chart pinpoint the team's frustration. It becomes a "
 "powerful tool to reach out the leadership management."
 msgstr ""
+"Par ailleurs, le graphique met en exergue la frustration de l’équipe. Cela "
+"devient un outil persuasif auprès de la hiérarchie."
 
 #: /tmp/cache/i18n/guest.about.html.php:145
 msgid "This product"
