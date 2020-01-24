@@ -1131,38 +1131,39 @@ msgstr "Tu n'es pas autorisé à modifier cette équipe !"
 #: /tmp/cache/i18n/team.html.php:77
 msgid "Sorry, an error occurred when updating this team."
 msgstr ""
+"Désolé, une erreur est survenue lors de la mise à jour de cette équipe."
 
 #: /tmp/cache/i18n/team.html.php:89
 msgid "The pattern can use one of the following:"
-msgstr ""
+msgstr "Le nommage des sondages peut utiliser les mots clés suivants :"
 
 #: /tmp/cache/i18n/team.html.php:94
 msgid ": will be replaced by the team name"
-msgstr ""
+msgstr " : sera remplacé par le nom de l’équipe"
 
 #: /tmp/cache/i18n/team.html.php:98
 msgid ": will be replaced by the current year"
-msgstr ""
+msgstr " : sera remplacé par l’année courante"
 
 #: /tmp/cache/i18n/team.html.php:102
 msgid ": will be replaced by the current week number"
-msgstr ""
+msgstr " : sera remplacé par le numéro de semaine courante"
 
 #: /tmp/cache/i18n/team.html.php:106
 msgid ": will be replaced by the previous week number"
-msgstr ""
+msgstr " : sera remplacé par le numéro de semaine précédente"
 
 #: /tmp/cache/i18n/team.html.php:110
 msgid ": will be replaced by the last found index, incremented"
-msgstr ""
+msgstr " : sera remplacé par le dernier index, incrémenté"
 
 #: /tmp/cache/i18n/team.html.php:114
 msgid ": will be replaced by the last found index, incremented twice"
-msgstr ""
+msgstr " : sera remplacé par le dernier index, incrémenté 2 fois"
 
 #: /tmp/cache/i18n/team.html.php:121
 msgid "Here are some examples:"
-msgstr ""
+msgstr "Quelques exemples :"
 
 #: /tmp/cache/i18n/team.html.php:136
 msgid "The name of the team is required."
