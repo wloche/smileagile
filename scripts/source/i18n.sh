@@ -1,12 +1,20 @@
 #!/bin/bash
 
-cd "$(dirname "$0")" || exit
+die() {
+  # https://unix.stackexchange.com/questions/8759/best-practice-to-use-in-bash
+  last_exit_status=$?
+  IFS=' '
+  printf '%s\n' "FATAL ERROR: $* (status $last_exit_status)" 1>&2
+  exit 1
+}
+
+cd "$(dirname "$0")" || die "Cannot change dir"
 
 echo "Erasing any previous cache"
 rm -rf '/tmp/cache/i18n/'
 
 echo "Generating PHP files based from TWIG templates"
-php "./i18n.php"
+php "./i18n.php" || die "i18n.php in error"
 cd ../..;
 
 echo "Generating .pot file based on TWIG templates files"
