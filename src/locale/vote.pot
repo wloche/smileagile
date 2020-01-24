@@ -1,85 +1,165 @@
-#: /tmp/cache/i18n/vote.html.php:58
+#: /tmp/cache/i18n/vote.html.php:60
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:62
+#: /tmp/cache/i18n/vote.html.php:64
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:66
+#: /tmp/cache/i18n/vote.html.php:68
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:70
+#: /tmp/cache/i18n/vote.html.php:72
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:74
+#: /tmp/cache/i18n/vote.html.php:76
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:78
+#: /tmp/cache/i18n/vote.html.php:80
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:85
+#: /tmp/cache/i18n/vote.html.php:87
 msgid "Out of boundary vote!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:93
+#: /tmp/cache/i18n/vote.html.php:95 /tmp/cache/i18n/layout.html.php:278
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:107
+#: /tmp/cache/i18n/vote.html.php:109
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:114
+#: /tmp/cache/i18n/vote.html.php:116
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:121
+#: /tmp/cache/i18n/vote.html.php:123
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:129
+#: /tmp/cache/i18n/vote.html.php:131
 msgid ""
 "If you are a ScrumMaster (officially or not!), I created this product for "
 "you."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:133
+#: /tmp/cache/i18n/vote.html.php:135
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
 "friends and ScrumMasters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:137
+#: /tmp/cache/i18n/vote.html.php:139
 msgid "Read more about this product"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:145
+#: /tmp/cache/i18n/vote.html.php:147
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:152
+#: /tmp/cache/i18n/vote.html.php:154
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:221
+#: /tmp/cache/i18n/vote.html.php:223
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:228
+#: /tmp/cache/i18n/vote.html.php:230
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:232
+#: /tmp/cache/i18n/vote.html.php:234
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:242
+#: /tmp/cache/i18n/vote.html.php:250
+msgid "Back"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:259
 msgid "Vote"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:124
+msgid "Home"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:131
+msgid "Documentation"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:138
+msgid "My teams"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:149
+msgid "Users"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:160
+msgid "More"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:168
+msgid "Pricing"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:174
+msgid "About"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:180
+msgid "Contact"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:187
+msgid "Report an issue"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:208
+msgid "Log out"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:217
+msgid "Sign up"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:223
+msgid "Log in"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:298
+msgid "German"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:304
+msgid "English"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:311
+msgid "Spanish"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:317
+msgid "French"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:324
+msgid "Hindi"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:328
+msgid "Russian"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:332
+msgid "Serbian"
 msgstr ""
