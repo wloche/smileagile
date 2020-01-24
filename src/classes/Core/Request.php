@@ -48,6 +48,27 @@ class Request
     }
 
     /**
+     * Get a specific cookie from @link ServerRequestInterface
+     *
+     * @param ServerRequestInterface $request
+     * @param string $param
+     * @param string $type
+     * @param mixed $default
+     *
+     * @return bool|string|int|null
+     *
+     * @throws \OutOfRangeException
+     */
+    public static function getCookieParam(ServerRequestInterface $request, string $param, $type = self::TYPE_STRING, $default = null)
+    {
+        $queryParams = $request->getCookieParams();
+        if (array_key_exists($param, $queryParams)) {
+            return self::_setType($queryParams[$param], $type);
+        }
+        return $default;
+    }
+
+    /**
      * Set a given type to a variable
      *
      * @param $value

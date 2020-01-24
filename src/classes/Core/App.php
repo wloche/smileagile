@@ -116,7 +116,7 @@ class App
         ]));
 
         //--- Set localization
-        $this->_setLocalization($app);
+        $app->add(new \Core\Middleware\Localization($container));
 
         $contentLengthMiddleware = new ContentLengthMiddleware();
         $app->add($contentLengthMiddleware);
@@ -147,28 +147,6 @@ class App
         $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
-    }
-
-    /**
-     * Set Localization
-     *
-     * @param \Slim\App $app
-     *
-     * @throws Exception\Runtime
-     *
-     * @todo Enable localization on Web Views only
-     */
-    private function _setLocalization(\Slim\App $app): void
-    {
-        if (!array_key_exists('HTTP_ACCEPT_LANGUAGE', $_SERVER)) {
-            //--- Most likely coming from POSTMAN of XHR: don't need any translations
-            return;
-        }
-
-        $locale = $_GET['language'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
-        $locales = Locale::parseHttpAcceptLanguage($locale);
-
-        Locale::setLocale($locales);
     }
 
     /**
