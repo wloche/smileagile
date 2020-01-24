@@ -279,7 +279,7 @@ msgid "'Regular' user"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:99
-msgid "The team member receive a URL from her/his ScrumMaster, f.e.: "
+msgid "The team member receive a URL from her/his ScrumMaster, <em>e.g.</em>: "
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:106
@@ -696,8 +696,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:140
 msgid ""
-"The user registration has been initiated but... emails and the user "
-"administration is the next big piece."
+"The user registration has been initiated, including the users "
+"administration... sending emails is the next big piece."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:147
@@ -706,7 +706,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:152
 msgid ""
-"Absolutely! It's actually a string requirement I don't want to debate on."
+"Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:155
@@ -718,88 +718,104 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:158
 msgid ""
-"The only storage is done locally to avoid voting twice. Only the survey UUID "
-"is stored, not even the actual vote."
+"The local storage is used to avoid voting twice. Only the survey UUID is "
+"stored, not even the actual vote neither the comment."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:163
+msgid "Completing the local storage topic: the cookies."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:166
 msgid ""
-"Completing the local storage topic, the cookie is used to store the token "
-"when you are logged in. Which applies to ScrumMasters only. Nevertheless, "
-"ScrumMasters can anonymously vote too!"
+"One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:169
-msgid "More about the storage usage"
+msgid "Which applies to ScrumMasters only."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:176
-msgid "What is the licence?"
+#: /tmp/cache/i18n/guest.home.html.php:172
+msgid "Nevertheless, ScrumMasters can anonymously vote too!"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:175
+msgid ""
+"Another cookie is used to store the language you select when clicking on the "
+"footer."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:181
+msgid "More about the storage usage"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:188
+msgid "What is the licence?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:193
 msgid "The code is under the"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:184
+#: /tmp/cache/i18n/guest.home.html.php:196
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:191
+#: /tmp/cache/i18n/guest.home.html.php:203
 msgid "So, is is free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:196
+#: /tmp/cache/i18n/guest.home.html.php:208
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:199
+#: /tmp/cache/i18n/guest.home.html.php:211
 msgid ""
 "I'm planning on proposing a cheap pricing, not to make tons or profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:202
+#: /tmp/cache/i18n/guest.home.html.php:214
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:215 /tmp/cache/i18n/layout.html.php:180
+#: /tmp/cache/i18n/guest.home.html.php:227 /tmp/cache/i18n/layout.html.php:180
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:222
+#: /tmp/cache/i18n/guest.home.html.php:234
 msgid "Who am I?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:227
+#: /tmp/cache/i18n/guest.home.html.php:239
 msgid "Interested in knowing more about me? Here it is: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:230
+#: /tmp/cache/i18n/guest.home.html.php:242
 msgid "Read more about the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:237
+#: /tmp/cache/i18n/guest.home.html.php:249
 #: /tmp/cache/i18n/guest.pricing.html.php:146
 #: /tmp/cache/i18n/guest.pricing.html.php:194
 #: /tmp/cache/i18n/guest.pricing.html.php:227
 msgid "Contact-me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:242
+#: /tmp/cache/i18n/guest.home.html.php:254
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:249 /tmp/cache/i18n/layout.html.php:168
+#: /tmp/cache/i18n/guest.home.html.php:261 /tmp/cache/i18n/layout.html.php:168
 #: /tmp/cache/i18n/users.signup.html.php:338
 #: /tmp/cache/i18n/users.signup.html.php:365
 #: src/classes/Guest/ViewsController.php:109
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:254
+#: /tmp/cache/i18n/guest.home.html.php:266
 msgid "Go to the pricing page"
 msgstr ""
 
@@ -897,11 +913,11 @@ msgid "Contact-me to tell your requirements"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.pricing.html.php:217
-msgid "f.e. Multi-team report?"
+msgid "<em>e.g.</em> Multi-team report?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.pricing.html.php:221
-msgid "f.e. Personalized style to fit your corporate UI?"
+msgid "<em>e.g.</em> Personalized style to fit your corporate UI?"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:124
@@ -1394,15 +1410,15 @@ msgid "Password"
 msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:110 /tmp/cache/i18n/users.html.php:154
-msgid "created_on"
+msgid "Created on"
 msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:114 /tmp/cache/i18n/users.html.php:158
-msgid "updated_on"
+msgid "Updated on"
 msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:118 /tmp/cache/i18n/users.html.php:162
-msgid "validated_on"
+msgid "Validated on"
 msgstr ""
 
 #: /tmp/cache/i18n/users.signup.html.php:85
@@ -1453,7 +1469,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.signup.html.php:380
 msgid ""
-"When you click on the Sign Up button, an email has been sent: follow the "
+"When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
 msgstr ""
 
@@ -1475,6 +1491,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.signup.html.php:411
 msgid "Sign Up"
+msgstr ""
+
+#: /tmp/cache/i18n/users.signup.html.php:424
+msgid "Previous"
+msgstr ""
+
+#: /tmp/cache/i18n/users.signup.html.php:430
+msgid "Next"
 msgstr ""
 
 #: /tmp/cache/i18n/users.sub-auth.html.php:40
