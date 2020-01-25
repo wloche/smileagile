@@ -3,8 +3,6 @@
  * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
  */
 
-use Core\AppExtension;
-
 require __DIR__ . '/../../vendor/autoload.php';
 require __DIR__ . '/classes/FilesystemCache.php';
 require __DIR__ . '/classes/SortedFileIterator.php';
@@ -22,7 +20,8 @@ $twig = new \Twig\Environment($loader, array(
     'auto_reload' => true
 ));
 $twig->addExtension(new \Twig\Extensions\I18nExtension());
-$twig->addExtension(new AppExtension());
+$twig->addExtension(new \Core\Twig\AppExtension());
+$twig->addExtension(new \Core\Twig\AssetExtension());
 
 // configure Twig the way you want
 

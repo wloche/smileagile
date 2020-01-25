@@ -2,11 +2,15 @@
 .footer {
     padding: 1rem;
 }
+.footer .content {
+    margin: 0;
+}
 
 /** Footer:languages **/
 #languages {
     font-size: 0.75rem;
     list-style: none;
+    margin: 0;
 }
 #languages li {
     display: inline;
@@ -29,7 +33,6 @@
 #languages li.is-link:hover {
     color: #363636;
 }
-
 
 /* Surveys */
 .is-warning .list-item:hover {
