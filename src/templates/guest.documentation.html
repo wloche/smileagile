@@ -65,14 +65,17 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Cookie" %}</h2>
                     <p>
-                        {% trans "Cookies are only used to store the token when a user is logged in." %}
-                        {% trans "That means that there is no cookies for a regular user. Only the Scrum Masters have to log in." %}
+                        {% trans "One cookie is used to store the authentication token when you are logged in." %}
+                        {% trans "Which applies to ScrumMasters only." %}
+                        {% trans "Another cookie is used to store the language you select when clicking on the footer." %}
+                        {% trans "In short, if you do not change the default language and are not a ScrumMaster, no cookies is set!" %}
+                        {% trans "Hence, cookies are absolutely not required to vote." %}
                     </p>
                 </div>
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Local Storage" %}</h2>
                     <p>
-                        {% trans "Locale Storage is used to gently prevent a user from voting twice." %}
+                        {% trans "Local Storage is used to gently prevent a user from voting twice." %}
                         {% trans "Only the UUID of the survey is put, no data entered by the user is set." %}
                     </p>
                 </div>
@@ -92,14 +95,20 @@ Documentation
                     <p>
                         {% trans "I chose PHP because it's by far the language I know the best." %}
                         {% trans "That being said, it's been a while since I coded for real!" %}
-                        {% trans "I wanted a very fast start with a REST implementation." %}
-                        {% trans "My MVP was a POST on /surveys/{survey_uuid}/votes and a GET on /teams/{team_id}/chart." %}
+                        {% trans "I wanted a quick win with a REST implementation." %}
+
+                        {% set mvp %} {% trans "My MVP was these 2 end points: %s and %s." %}{% endset %}
+                        {{ var|default(mvp|trans|format('<code>POST /surveys/{survey_uuid}/votes</code>', '<code>GET /teams/{team_id}/chart</code>'))|raw }}
+
                         {% trans "Slim was like an easy choice." %}
                     </p>
                     <p>
                         {% trans "Weeks in, weeks out, I asked my teams to use a cURL command to vote." %}
-                        {% trans "That was a success for the the developers, not really for my POs!" %}
-                        {% trans "Here I chose https://bulma.io/ for the CSS framework and https://twig.symfony.com/ for the templating." %}
+                        {% trans "That was a great success with my developers, not really for my POs!" %}
+                        {% trans "It was time to create a user friendly web page for them." %}
+
+                        {% set website %} {% trans "I chose %s for the CSS framework and %s for the templating." %}{% endset %}
+                        {{ var|default(website|trans|format('<a href="https://bulma.io/" rel="noreferrer" target="_blank">BULMA</a>', '<a href="https://twig.symfony.com/" rel="noreferrer" target="_blank">Twig</a>'))|raw }}
                     </p>
                     <p>
                         {% trans "PHP is still often taken has a second (or 3rd!) class language." %}
@@ -110,7 +119,7 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Swagger" %}</h2>
                     <p>
-                    {% trans "It's a issue in GitHub!" %}
+                    {% trans "It's an issue in GitHub!" %}
                     </p>
                 </div>
             </div>
@@ -174,7 +183,7 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Tooling" %}</h2>
                     <p>
-                        {% trans "Of course you can edit the .po files manually byt I personally like the help of tools." %}
+                        {% trans "Of course you can edit the .po files manually but I personally like the help of tools." %}
 
                         {% set poEditTooling %}
                         {% trans "In this case, I'm using %s: so useful that I highly suggest it." %}
