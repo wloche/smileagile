@@ -183,7 +183,10 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Tooling" %}</h2>
                     <p>
-                        {% trans "Of course you can edit the .po files manually but I personally like the help of tools." %}
+                        {% set dotPo %}
+                        {% trans "Of course you can edit the %s files manually but I personally like the help of tools." %}
+                        {% endset %}
+                        {{ var|default(dotPo|trans|format('<code>.PO</code>'))|raw }}
 
                         {% set poEditTooling %}
                         {% trans "In this case, I'm using %s: so useful that I highly suggest it." %}
@@ -194,7 +197,11 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "How To" %}</h2>
                     <blockquote class="is-danger">
-                        {% trans "Because the Git repository is not public yet, contact the author to get the updated PO file." %}
+                        {% set dotPo %}
+                        {% trans "Because the Git repository is not public yet, contact the author to get the updated %s file." %}
+                        {% endset %}
+                        {{ var|default(dotPo|trans|format('<code>.PO</code>'))|raw }}
+
                         {% trans "The process will be using the regular pull request." %}
                         {% trans "If you are not a developer, requesting and sending the update to the author can still be used." %}
                     </blockquote>
@@ -213,11 +220,17 @@ Documentation
                         <img src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt="{% trans '' %}"/>
                     </p>
                     <p>
-                        {% trans "Click the button 'Edit a Translation' and choose the 'PO' file of the language you'd like to improve:" %}
+                        {% set dotPo %}
+                        {% trans "Click the button 'Edit a Translation' and choose the %s file of the language you'd like to improve:" %}
+                        {% endset %}
+                        {{ var|default(dotPo|trans|format('<code>.PO</code>'))|raw }}
                         <img src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="{% trans '' %}"/>
                     </p>
                     <p>
-                        {% trans "Updating the translations using 'Catalog/Update from the POT file...':" %}
+                        {% set dotPot %}
+                        {% trans "Updating the translations using 'Catalog/Update from the %s file...':" %}
+                        {% endset %}
+                        {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
                         <img src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="{% trans '' %}"/>
                     </p>
                     <p>
@@ -231,7 +244,10 @@ Documentation
                         <img src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="{% trans '' %}"/>
                     </p>
                     <p>
-                        {% trans "The .PO file contains your updates. The tool automatically compile it to a .MO file." %}
+                        {% set dotPoMo %}
+                        {% trans "The $s file contains your updates. The tool automatically compile it to a %s file." %}
+                        {% endset %}
+                        {{ var|default(dotPoMo|trans|format('<code>.PO</code>', '<code>.MO</code>'))|raw }}
                         {% trans "If you can create a PR, create a translation issue, then a PR referencing it." %}
                         {% trans "In case you can not (let's say, the Git Repo is not public yet!), simply send the author the 2 files." %}
                         {% trans "I'll make sure your name is on the credits." %}
@@ -240,11 +256,18 @@ Documentation
                     <h3 class="subtitle is-4">{% trans "Translate to a new language" %}</h3>
 
                     <p>
-                        {% trans "Opening the tool, and choose the POT file." %}
+
+                        {% set dotPot %}
+                        {% trans "Opening the tool, and choose the %s file." %}
+                        {% endset %}
+                        {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
                         {% trans "Select the language you'd like to provide a translation:" %}
                         <img src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans 'Language selection' %}"/></p>
                     <p>
-                        {% trans "When saving the PO and MO files, the structure has to be followed:" %}
+                        {% set dotPoMo %}
+                        {% trans "When saving the %s and %s files, the structure has to be followed:" %}
+                        {% endset %}
+                        {{ var|default(dotPoMo|trans|format('<code>.PO</code>', '<code>.MO</code>'))|raw }}
                         <code>~/src/locale/{language}[-{optional region}]/LC_MESSAGES</code>
                         {% trans "And the filename has to be:" %}
                         <code>happiness.po</code>
@@ -258,7 +281,10 @@ Documentation
                         {% trans "So, why not translate this page to quickly gain some popularity?" %}
                     </p>
                     <p>
-                        {% trans "You got it! Instead of the full happiness.pot file, just use the vote.pot!" %}
+                        {% set happyVotePot %}
+                        {% trans "You got it! Instead of the full %s file, just use the %s!" %}
+                        {% endset %}
+                        {{ var|default(happyVotePot|trans|format('<code>happiness.pot</code>', '<code>vote.pot</code>'))|raw }}
                     </p>
                 </div>
             </div>

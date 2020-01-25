@@ -508,147 +508,154 @@ msgstr ""
 msgid "Tooling"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:417
+#: /tmp/cache/i18n/guest.documentation.html.php:420
+#, php-format
 msgid ""
-"Of course you can edit the .po files manually but I personally like the help "
+"Of course you can edit the %s files manually but I personally like the help "
 "of tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:425
+#: /tmp/cache/i18n/guest.documentation.html.php:434
 #, php-format
 msgid "In this case, I'm using %s: so useful that I highly suggest it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:438
+#: /tmp/cache/i18n/guest.documentation.html.php:447
 msgid "How To"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:443
+#: /tmp/cache/i18n/guest.documentation.html.php:455
+#, php-format
 msgid ""
 "Because the Git repository is not public yet, contact the author to get the "
-"updated PO file."
+"updated %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:446
+#: /tmp/cache/i18n/guest.documentation.html.php:466
 msgid "The process will be using the regular pull request."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:449
+#: /tmp/cache/i18n/guest.documentation.html.php:469
 msgid ""
 "If you are not a developer, requesting and sending the update to the author "
 "can still be used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:459
+#: /tmp/cache/i18n/guest.documentation.html.php:479
 #, php-format
 msgid "This how to is based on the previous suggested tool %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:471
+#: /tmp/cache/i18n/guest.documentation.html.php:491
 msgid "Improving an existing translation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:477
+#: /tmp/cache/i18n/guest.documentation.html.php:497
 msgid "Opening the tool:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:480
-#: /tmp/cache/i18n/guest.documentation.html.php:489
-#: /tmp/cache/i18n/guest.documentation.html.php:498
-#: /tmp/cache/i18n/guest.documentation.html.php:507
-#: /tmp/cache/i18n/guest.documentation.html.php:516
-#: /tmp/cache/i18n/guest.documentation.html.php:523
+#: /tmp/cache/i18n/guest.documentation.html.php:500
+#: /tmp/cache/i18n/guest.documentation.html.php:519
+#: /tmp/cache/i18n/guest.documentation.html.php:538
+#: /tmp/cache/i18n/guest.documentation.html.php:547
+#: /tmp/cache/i18n/guest.documentation.html.php:556
+#: /tmp/cache/i18n/guest.documentation.html.php:563
 msgid ""
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:486
+#: /tmp/cache/i18n/guest.documentation.html.php:509
+#, php-format
 msgid ""
-"Click the button 'Edit a Translation' and choose the 'PO' file of the "
-"language you'd like to improve:"
+"Click the button 'Edit a Translation' and choose the %s file of the language "
+"you'd like to improve:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:495
-msgid "Updating the translations using 'Catalog/Update from the POT file...':"
+#: /tmp/cache/i18n/guest.documentation.html.php:528
+#, php-format
+msgid "Updating the translations using 'Catalog/Update from the %s file...':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:504
+#: /tmp/cache/i18n/guest.documentation.html.php:544
 msgid "Correct/add a missing translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:513
+#: /tmp/cache/i18n/guest.documentation.html.php:553
 msgid "Once your translations are done, save your work via the 'Save' button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:520
+#: /tmp/cache/i18n/guest.documentation.html.php:560
 msgid ""
 "For a mysterious reason, you might have this error message, simply discard "
 "it:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:529
+#: /tmp/cache/i18n/guest.documentation.html.php:572
+#, php-format
 msgid ""
-"The .PO file contains your updates. The tool automatically compile it to a ."
-"MO file."
+"The $s file contains your updates. The tool automatically compile it to a %s "
+"file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:532
+#: /tmp/cache/i18n/guest.documentation.html.php:582
 msgid ""
 "If you can create a PR, create a translation issue, then a PR referencing it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:535
+#: /tmp/cache/i18n/guest.documentation.html.php:585
 msgid ""
 "In case you can not (let's say, the Git Repo is not public yet!), simply "
 "send the author the 2 files."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:538
+#: /tmp/cache/i18n/guest.documentation.html.php:588
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:544
+#: /tmp/cache/i18n/guest.documentation.html.php:594
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:550
-msgid "Opening the tool, and choose the POT file."
+#: /tmp/cache/i18n/guest.documentation.html.php:604
+#, php-format
+msgid "Opening the tool, and choose the %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:553
+#: /tmp/cache/i18n/guest.documentation.html.php:614
 msgid "Select the language you'd like to provide a translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:556
+#: /tmp/cache/i18n/guest.documentation.html.php:617
 msgid "Language selection"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:561
-msgid "When saving the PO and MO files, the structure has to be followed:"
+#: /tmp/cache/i18n/guest.documentation.html.php:625
+#, php-format
+msgid "When saving the %s and %s files, the structure has to be followed:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:566
+#: /tmp/cache/i18n/guest.documentation.html.php:636
 msgid "And the filename has to be:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:571
+#: /tmp/cache/i18n/guest.documentation.html.php:641
 msgid "Save as..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:577
+#: /tmp/cache/i18n/guest.documentation.html.php:647
 msgid "Eager for a quick win?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:583
+#: /tmp/cache/i18n/guest.documentation.html.php:653
 msgid "The most used page is by far the vote one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:586
+#: /tmp/cache/i18n/guest.documentation.html.php:656
 msgid "So, why not translate this page to quickly gain some popularity?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:592
-msgid ""
-"You got it! Instead of the full happiness.pot file, just use the vote.pot!"
+#: /tmp/cache/i18n/guest.documentation.html.php:665
+#, php-format
+msgid "You got it! Instead of the full %s file, just use the %s!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:54
