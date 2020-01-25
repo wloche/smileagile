@@ -94,6 +94,10 @@ label[for="survey_pattern"] span {
     /* #FFFFFF */
 }
 
+.strava {
+    color: #fc5200 !important;
+}
+
 article p.is-spaced {
     margin-bottom: .5rem;
 }
