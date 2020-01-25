@@ -59,7 +59,7 @@ About
                         {% set strava %}
                         {% trans "As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
                         {% endset %}
-                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank">Strava</a>'))|raw }}
+                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank" class="strava"><i class="fab fa-strava"></i> Strava</a>'))|raw }}
 
                         {% trans "Eventually, I guess I missed coding!" %}
                     </p>

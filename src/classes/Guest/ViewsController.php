@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Guest;
 
 use Core\Env;
+use Core\Settings;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -88,7 +89,8 @@ class ViewsController extends \Core\Controller\Views
     public function contact(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.contact.html', [
-            'page_title'     => sprintf(_('%s: Contact'), Env::getName())
+            'page_title'        => sprintf(_('%s: Contact'), Env::getName()),
+            'contact_webmaster' => Settings::getInstance()->contact_webmaster
         ]);
 
         return $response;

@@ -84,6 +84,11 @@ final class Settings implements \ArrayAccess
             'https_redirect'  => true,
             'domain_redirect' => true,
             'domain_name'     => 'www.smileagile.io'
+        ],
+        'contact_webmaster' => [
+            'email'   => 'webmaster@smileagile.com',
+            'name'    => 'Webmaster',
+            'subject' => 'SmileAgile'
         ]
     ];
 

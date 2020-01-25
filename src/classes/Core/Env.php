@@ -7,7 +7,6 @@
 
 namespace Core;
 
-use Core\Settings;
 use Core\Exception\Env as EnvException;
 use PDO;
 
@@ -142,7 +141,7 @@ class Env
      */
     public static function getAdminEmail(): string
     {
-        return self::ADMIN_EMAIL;
+        return Settings::getInstance()->contact_webmaster->email;
     }
 
     /**
@@ -152,7 +151,7 @@ class Env
      */
     public static function getAdminName(): string
     {
-        return self::ADMIN_NAME;
+        return Settings::getInstance()->contact_webmaster->name;
     }
 
     /**
@@ -162,7 +161,7 @@ class Env
      */
     public static function getAdminEmailSubject(): string
     {
-        return self::ADMIN_EMAIL_SUBJECT;
+        return Settings::getInstance()->contact_webmaster->subject;
     }
 
     /**
