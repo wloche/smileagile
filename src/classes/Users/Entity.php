@@ -19,9 +19,6 @@ use Zend\Permissions\Acl\Resource\ResourceInterface;
  */
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
-    /** @var string Obfuscated Hash */
-    private const OBFUSCATED_HASH = '######';
-
     /** @var int user_id */
     protected $user_id;
     /** @var string uuid */
@@ -327,10 +324,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getHash(): string
     {
-        if (\Core\Env::isDev()) {
-            return $this->hash;
-        }
-        return self::OBFUSCATED_HASH;
+        return $this->hash;
     }
 
     /**
@@ -426,9 +420,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         switch ($k) {
             case 'is_active':
                 $this->setIsActive($v);
-                break;
-            case 'is_email_validated':
-                $this->setIsEmailValidated($v);
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");

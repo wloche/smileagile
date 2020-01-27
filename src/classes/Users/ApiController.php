@@ -380,9 +380,6 @@ class ApiController extends \Core\Controller\Api
             if ($patch->getPath() === '/is_active') {
                 $mapper->setIsActive($user, (bool) $patch->getValue());
             }
-            if ($patch->getPath() === '/is_email_validated') {
-                $mapper->setIsEmailValidated($user, (bool) $patch->getValue());
-            }
         }
 
         $mapper->update($user);
