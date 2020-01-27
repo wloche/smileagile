@@ -100,15 +100,15 @@ class Main {
         const version = this.getScriptVersion();
         let path = '';
         if (version) {
-            path = '/js/' + version + '/';
+            path = '/js/' + version + '/' + url;
         } else {
-            path = '/js/';
+            path = '/js/' + url.replace('.min', '');
         }
 
         options = $.extend( options || {}, {
             dataType: "script",
             cache: true,
-            url: path + url
+            url: path
         });
         return jQuery.ajax( options );
     }
