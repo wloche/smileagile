@@ -23,7 +23,7 @@ class Env
     /** @var int Minor version */
     private const VERSION_MINOR = 19;
     /** @var int Patch version */
-    private const VERSION_PATCH = 3;
+    private const VERSION_PATCH = 4;
 
     /** @var string Bulma's version */
     private const BULMA_VERSION = '0.8.0';
