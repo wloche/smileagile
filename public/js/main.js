@@ -56,8 +56,6 @@ class Main {
     initLanguages() {
         const lang = $("html").attr("lang").split("-")[0];
 
-        console.log(lang);
-
         $('#languages li').each(
             function( index ) {
                 if ($(this).attr("value") == lang) {
@@ -76,6 +74,22 @@ class Main {
     }
 
     /**
+     * @link https://stackoverflow.com/questions/2255689/how-to-get-the-file-path-of-the-currently-executing-javascript-code
+     * @returns {string}
+     */
+    getScriptVersion() {
+        const scripts = $("script[src]");
+        const currentScript = scripts[ scripts.length - 1 ].src;
+        const regex = /js\/([0-9]+\.[0-9]+\.[0-9]+)\//gm;
+        const match = regex.exec(currentScript);
+
+        if (match) {
+            return match[1];
+        }
+        return '';
+    }
+
+    /**
      * Cached version of getScript()
      * @see https://api.jquery.com/jQuery.getScript/
      * @param url
@@ -83,10 +97,18 @@ class Main {
      * @returns jqXHR
      */
     getCachedScript(url, options) {
+        const version = this.getScriptVersion();
+        let path = '';
+        if (version) {
+            path = '/js/' + version + '/';
+        } else {
+            path = '/js/';
+        }
+
         options = $.extend( options || {}, {
             dataType: "script",
             cache: true,
-            url: url
+            url: path + url
         });
         return jQuery.ajax( options );
     }
