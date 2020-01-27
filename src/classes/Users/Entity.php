@@ -427,6 +427,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             case 'is_active':
                 $this->setIsActive($v);
                 break;
+            case 'is_email_validated':
+                $this->setIsEmailValidated($v);
+                break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");
         }
