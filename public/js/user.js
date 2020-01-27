@@ -37,6 +37,13 @@ class User {
             }
         );
 
+        $("#button-email-validate").click(
+            function () {
+                const uuid = $(this).attr("data-uuid");
+                window.location.href = "/views/users/account-workflow/" + uuid;
+            }
+        );
+
         this.resetForm();
     }
 

@@ -189,7 +189,7 @@ Edit a user
                 </button>
             {% endif %}
             {% if user.getIsEmailValidated() == 0 %}
-            <button id="button-email" class="button is-link is-medium" type="button">
+            <button id="button-email-validate" class="button is-link is-medium" type="button" data-uuid="{{ user.getUuid() }}">
                 {% trans 'Send validation email' %}
             </button>
             {% endif %}
