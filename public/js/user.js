@@ -119,7 +119,10 @@ class User {
         let jqxhr = $.ajax({
             url: "/api/users/" + this.getUserId(),
             type: "PATCH",
-            data: JSON.stringify([ { "op": "replace", "path": "/is_active", "value": (bl?1:0) } ]),
+            data: JSON.stringify([
+                    { "op": "replace", "path": "/is_active", "value": (bl?1:0) },
+                    { "op": "replace", "path": "/is_email_validated", "value": (bl?1:0) },
+            ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
             window.location.href = "/views/users?updated_user=" + data.user_id;
