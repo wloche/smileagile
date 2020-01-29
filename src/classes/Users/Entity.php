@@ -52,6 +52,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $updated_on;
     /** @var string validated_on */
     protected $validated_on;
+    /** @var string connected_on */
+    protected $connected_on;
 
     /** @var array Mandatory attributes */
     protected static $mandatoryAttributes = [
@@ -120,6 +122,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->created_on   = $data['created_on']   ?? '';
         $this->updated_on   = $data['updated_on']   ?? '';
         $this->validated_on = $data['validated_on'] ?? '';
+        $this->connected_on = $data['connected_on'] ?? '';
     }
 
     /**
@@ -352,6 +355,15 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getValidatedOn(): string
     {
         return $this->validated_on;
+    }
+
+    /**
+     * Get connected_on
+     * @return string
+     */
+    public function getConnectedOn(): string
+    {
+        return $this->connected_on;
     }
 
     /**
