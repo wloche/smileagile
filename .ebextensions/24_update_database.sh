@@ -1,8 +1,7 @@
 #!/bin/sh
 set -ex
 
-echo "++ 24_update_database.sh: Update already completed"
-exit
+#echo "++ 24x
 
 echo "// 24_update_database.sh in progress \\"
 
@@ -11,6 +10,6 @@ echo "// 24_update_database.sh in progress \\"
     -p$RDS_PASSWORD \
     -h $RDS_HOSTNAME \
     $RDS_DB_NAME \
-    < scripts/database/delete_users.sql
+    < scripts/database/update_user.sql
 
 echo "\\ 24_update_database.sh completed //"
