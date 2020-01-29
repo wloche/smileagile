@@ -79,6 +79,10 @@ class ApiController extends \Core\Controller\Api
                 ->withStatus(416);
         }
 
+        //--- Update connected_on
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->updateConnectedOn($user);
+
         //--- Generate the JWT
         $jwt = (new Jwt($request))
             ->withUser($user)
