@@ -224,6 +224,33 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Update connected_on
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function updateConnectedOn(Entity $user): Entity
+    {
+
+        $sql = 'update user
+            set connected_on = now()
+            where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['user_id' => $user->getUserId()]);
+
+        if (!$result) {
+            throw new Runtime("could not update record: {$stmt->errorInfo()}");
+        }
+
+        return $this->getById($user->getId());
+    }
+
+    /**
      *  Update
      *
      * @param Entity $user
