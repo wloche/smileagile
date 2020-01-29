@@ -30,6 +30,7 @@ List the users
         <th>{% trans 'Created on' %}</th>
         <th>{% trans 'Updated on' %}</th>
         <th>{% trans 'Validated on' %}</th>
+        <th>{% trans 'Connected on' %}</th>
     </tr>
     </thead>
 
@@ -47,6 +48,7 @@ List the users
         <th>{% trans 'Created on' %}</th>
         <th>{% trans 'Updated on' %}</th>
         <th>{% trans 'Validated on' %}</th>
+        <th>{% trans 'Connected on' %}</th>
     </tr>
     </tfoot>
 
@@ -83,6 +85,7 @@ List the users
             <td>{{ user.getCreatedOn() }}</td>
             <td>{{ user.getUpdatedOn() }}</td>
             <td>{{ user.getValidatedOn() }}</td>
+            <td>{{ user.getConnectedOn() }}</td>
         </tr>
     {% endfor %}
     </tbody>
