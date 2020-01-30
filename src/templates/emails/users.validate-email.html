@@ -1,0 +1,17 @@
+{#
+Users: validation of their email
+#}
+{% extends "emails/layout.html" %}
+{% block content %}
+<p>{% trans "You're almost there!" %}</p>
+<p>{% trans "Click below to validate your email." %}</p>
+
+<div class="field is-grouped is-grouped-centered">
+    <div class="control">
+        <a href="{{ email_validation_link }}" class="button is-primary is-medium" type="button">
+            {% trans 'Validate your email' %}
+        </a>
+    </div>
+</div>
+
+{% endblock %}

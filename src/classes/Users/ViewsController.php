@@ -164,6 +164,12 @@ class ViewsController extends \Core\Controller\Views
             'user_roles' => $roles
         ]);
 
+        $mail = new \Core\Mail();
+        $mail
+            ->setToUSer($resource)
+            ->setTemplate('emails/users.validate-email.html')
+            ->send();
+
         return $response;
     }
 

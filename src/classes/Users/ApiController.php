@@ -282,6 +282,10 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
+        //--- Send email here
+
+        //----/
+
         $response->getBody()->write($newTeam->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
