@@ -152,6 +152,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function update(Request $request, Response $response, array $args): Response
     {
+        /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
 
         $mapper = new \Roles\Mapper($this->getModule('db'));
@@ -167,7 +168,10 @@ class ViewsController extends \Core\Controller\Views
         $mail = new \Core\Mail();
         $mail
             ->setToUSer($resource)
-            ->setTemplate('emails/users.validate-email.html')
+            ->setTemplate(
+                'emails/users.validate-email.html',
+                [ 'email_validation_link' => 'https://www.smileagile.io/views/users/account-workflow/' . $resource->getUuid() ]
+            )
             ->send();
 
         return $response;

@@ -17,14 +17,17 @@ class Mail
     private $user;
     /** @var string */
     private $template;
+    /** @var array */
+    private $context;
 
 //    public function __construct()
 //    {
 //    }
 
-    public function setTemplate(string $template): self
+    public function setTemplate(string $template, array $context): self
     {
         $this->template = $template;
+        $this->context  = $context;
         return $this;
     }
 
@@ -34,7 +37,7 @@ class Mail
         return $this;
     }
 
-    public function send()
+    public function send(): void
     {
         $mail = new PHPMailer(true);
 
@@ -47,7 +50,7 @@ class Mail
             $mail->addAddress($this->user->getEmail(), $this->user->getFirstname() . ' ' . $this->user->getLastname());     // Add a recipient
 
             // Content
-            self::setBody($mail, $this->template);
+            self::setBody($mail, $this->template, $this->context);
             $mail->isHTML(true);                                  // Set email format to HTML
             $mail->Subject = 'Here is the subject';
 //            $mail->Body    = 'This is the HTML message body <b>in bold!</b>';
@@ -72,7 +75,7 @@ class Mail
         $mail->Port       = 587;                                    // TCP port to connect to
     }
 
-    private static function setBody(PHPMailer $mail, $tplName)
+    private static function setBody(PHPMailer $mail, $tplName, array $context)
     {
         $tplDir = realpath(__DIR__ . '/../../templates');
         $loader = new \Twig\Loader\FilesystemLoader($tplDir);
@@ -84,9 +87,9 @@ class Mail
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 
-        $mail->Body = $twig->render($tplName);
+        $mail->Body = $twig->render($tplName, $context);
 
-        var_dump($mail->Body);
+//        var_dump($mail->Body);
 //        $twig->loadTemplate($tplName);
     }
 
