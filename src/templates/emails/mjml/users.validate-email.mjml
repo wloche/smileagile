@@ -1,39 +1,39 @@
 <mjml lang="en">
-  <mj-head>
-    <mj-title>SmileAgile.io: Validate your email</mj-title>
-  </mj-head>
+    <mj-head>
+        <mj-title>SmileAgile.io: {% trans "Validate your email" %}</mj-title>
+    </mj-head>
 
-  <mj-body>
+    <mj-body>
 
-    <mj-section background-color="#ffffff">
-      <mj-column>
-        <mj-image width="230px" src="https://www.smileagile.io/images/smileagile_io.png" alt="Smile Agile.io" title="Smile Agile.io"></mj-image>
-      </mj-column>
-    </mj-section>
+        <mj-section background-color="#ffffff">
+            <mj-column>
+                <mj-image width="230px" src="https://www.smileagile.io/images/smileagile_io.png" alt="Smile Agile.io" title="Smile Agile.io"></mj-image>
+            </mj-column>
+        </mj-section>
 
-    <mj-section background-color="#fff">
-      <mj-column>
-        <mj-navbar base-url="https://www.smileagile.io" hamburger="hamburger" ico-color="#4a4a4a">
-          <mj-navbar-link href="/" color="#4a4a4a">Home</mj-navbar-link>
-          <mj-navbar-link href="/views/guest/documentation" color="#4a4a4a">Documentation</mj-navbar-link>
-          <mj-navbar-link href="/views/guest/about" color="#4a4a4a">About</mj-navbar-link>
-          <mj-navbar-link href="/views/guest/contact" color="#4a4a4a">Contact</mj-navbar-link>
-        </mj-navbar>
-      </mj-column>
-    </mj-section>
+        <mj-section background-color="#fff">
+            <mj-column>
+                <mj-navbar base-url="https://www.smileagile.io" hamburger="hamburger" ico-color="#4a4a4a">
+                    <mj-navbar-link href="/" color="#4a4a4a">{% trans "Home" %}</mj-navbar-link>
+                    <mj-navbar-link href="/views/guest/documentation" color="#4a4a4a">{% trans "Documentation" %}</mj-navbar-link>
+                    <mj-navbar-link href="/views/guest/about" color="#4a4a4a">{% trans "About" %}</mj-navbar-link>
+                    <mj-navbar-link href="/views/guest/contact" color="#4a4a4a">{% trans "Contact" %}</mj-navbar-link>
+                </mj-navbar>
+            </mj-column>
+        </mj-section>
 
-    <mj-section background-color="#eef6fc">
-      <mj-column>
-        <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">Validate your email</mj-text>
-        <mj-text color="#1d72aa">You're almost there! Click on the button bellow to validate your email. Then the administrator will be able to validate your account.</mj-text>
-        <mj-button background-color="#00d1b2" href="https://www.smileagile.io/views/guest/account-validation/ccc">Validate your email</mj-button>
-      </mj-column>
-    </mj-section>
+        <mj-section background-color="#eef6fc">
+            <mj-column>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Validate your email" %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "You're almost there!" %} {% trans "Click on the button bellow to validate your email." %} {% trans "Then the administrator will be able to validate your account." %}</mj-text>
+                <mj-button background-color="#00d1b2" href="{{ email_validation_link }}">{% trans "Validate your email" %}</mj-button>
+            </mj-column>
+        </mj-section>
 
-    <mj-section background-color="#fafafa">
-      <mj-column>
-        <mj-text font-style="italic" font-family="Helvetica Neue" color="#4a4a4a">“Smile Agile„ v0.20.4, by <a href="mailto:webmaster@smileagile.com?subject=SmileAgile">Webmaster</a></mj-text>
-      </mj-column>
-    </mj-section>
-  </mj-body>
+        <mj-section background-color="#fafafa">
+            <mj-column>
+                <mj-text font-style="italic" font-family="Helvetica Neue" color="#4a4a4a">&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }},&nbsp;, {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminName() }}</a></mj-text>
+            </mj-column>
+        </mj-section>
+    </mj-body>
 </mjml>
