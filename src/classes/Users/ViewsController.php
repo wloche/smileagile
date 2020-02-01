@@ -168,8 +168,9 @@ class ViewsController extends \Core\Controller\Views
         $mail = new \Core\Mail();
         $mail
             ->setToUSer($resource)
+            ->setSubject(sprintf(_('%s: Email validation'), \Core\Env::getName()))
             ->setTemplate(
-                'emails/users.validate-email.html',
+                'emails/users.validate-email',
                 [ 'email_validation_link' => 'https://www.smileagile.io/views/users/account-workflow/' . $resource->getUuid() ]
             )
             ->send();

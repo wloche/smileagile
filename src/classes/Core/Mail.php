@@ -17,12 +17,13 @@ class Mail
     private $user;
     /** @var string */
     private $template;
+    /** @var string */
+    private $subject;
     /** @var array */
     private $context;
 
-//    public function __construct()
-//    {
-//    }
+    private const HTML_BODY = '.html';
+    private const TXT_BODY = '.txt';
 
     public function setTemplate(string $template, array $context): self
     {
@@ -34,6 +35,12 @@ class Mail
     public function setToUSer(UsersEntity $user): self
     {
         $this->user = $user;
+        return $this;
+    }
+
+    public function setSubject(string $subject): self
+    {
+        $this->subject = $subject;
         return $this;
     }
 
@@ -50,11 +57,12 @@ class Mail
             $mail->addAddress($this->user->getEmail(), $this->user->getFirstname() . ' ' . $this->user->getLastname());     // Add a recipient
 
             // Content
-            self::setBody($mail, $this->template, $this->context);
+            self::setBody($mail, self::HTML_BODY, $this->template, $this->context);
             $mail->isHTML(true);                                  // Set email format to HTML
-            $mail->Subject = 'Here is the subject';
+            $mail->Subject = $this->subject;
 //            $mail->Body    = 'This is the HTML message body <b>in bold!</b>';
-            $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
+            self::setBody($mail, self::TXT_BODY, $this->template, $this->context);
+//            $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
 
             $mail->send();
             echo 'Message has been sent';
@@ -75,7 +83,7 @@ class Mail
         $mail->Port       = 587;                                    // TCP port to connect to
     }
 
-    private static function setBody(PHPMailer $mail, $tplName, array $context)
+    private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
     {
         $tplDir = realpath(__DIR__ . '/../../templates');
         $loader = new \Twig\Loader\FilesystemLoader($tplDir);
@@ -87,7 +95,13 @@ class Mail
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 
-        $mail->Body = $twig->render($tplName, $context);
+        $body = $twig->render($tplName . $mode, $context);
+
+        if ($mode === self::HTML_BODY) {
+            $mail->Body = $body;
+        } else {
+            $mail->AltBody = $body;
+        }
 
 //        var_dump($mail->Body);
 //        $twig->loadTemplate($tplName);
