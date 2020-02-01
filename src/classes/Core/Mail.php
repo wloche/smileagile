@@ -48,6 +48,9 @@ class Mail
     {
         $mail = new PHPMailer(true);
 
+        $mail->setLanguage(\Core\Locale::getLocale());
+        $mail->CharSet = 'utf-8';
+
         try {
             //Server settings
             self::setServerSettings($mail);
