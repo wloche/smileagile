@@ -11,6 +11,9 @@
 
 namespace Core;
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+
 /**
  * Class Settings
  *
@@ -89,6 +92,10 @@ final class Settings implements \ArrayAccess
             'email'   => 'webmaster@smileagile.com',
             'name'    => 'Webmaster',
             'subject' => 'SmileAgile'
+        ],
+        'mail' => [
+            'host' => 'smtp.gmail.com',
+            'port' => 587
         ]
     ];
 
@@ -225,6 +232,18 @@ final class Settings implements \ArrayAccess
     public function offsetUnset($offset)
     {
         $this->__unset($offset);
+    }
+
+    public static function setServerSettings(PHPMailer $mail): void
+    {
+        $mail->SMTPDebug = SMTP::DEBUG_OFF; //DEBUG_SERVER;
+        $mail->isSMTP();
+        $mail->Host       = (self::getInstance())->mail->host;
+        $mail->SMTPAuth   = true;
+        $mail->Username   = 'smileagile.wl@gmail.com';//$_SERVER['SMTP_USERNAME'];
+        $mail->Password   = $_SERVER['SMTP_PASSWORD'];
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = (self::getInstance())->mail->port;
     }
 
 }
