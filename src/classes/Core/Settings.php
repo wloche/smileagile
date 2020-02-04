@@ -234,14 +234,19 @@ final class Settings implements \ArrayAccess
         $this->__unset($offset);
     }
 
-    public static function setServerSettings(PHPMailer $mail): void
+    /**
+     * Set Mail settings
+     *
+     * @param PHPMailer $mail
+     */
+    public static function setMailServer(PHPMailer $mail): void
     {
         $mail->SMTPDebug = SMTP::DEBUG_OFF; //DEBUG_SERVER;
         $mail->isSMTP();
         $mail->Host       = (self::getInstance())->mail->host;
         $mail->SMTPAuth   = true;
         $mail->Username   = 'smileagile.wl@gmail.com';//$_SERVER['SMTP_USERNAME'];
-        $mail->Password   = $_SERVER['SMTP_PASSWORD'];
+        $mail->Password   = '***REMOVED***'; //$_SERVER['SMTP_PASSWORD'];
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (self::getInstance())->mail->port;
     }

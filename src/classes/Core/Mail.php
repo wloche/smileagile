@@ -1,15 +1,25 @@
 <?php
-
+/**
+ * Class Mail
+ *
+ * @package Core
+ */
 
 namespace Core;
 
-
+use Core\Exception\Runtime;
 use Users\Entity as UsersEntity;
 
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
+/**
+ * Class Mail
+ *
+ * @package Core
+ *
+ * @todo Abstract the Mail via a Message class
+ */
 class Mail
 {
 
@@ -22,9 +32,18 @@ class Mail
     /** @var array */
     private $context;
 
+    /** @var string HTML email */
     private const HTML_BODY = '.html';
+    /** @var string TXT email */
     private const TXT_BODY = '.txt';
 
+    /**
+     * Apply a Twig template
+     *
+     * @param string $template
+     * @param array $context
+     * @return $this
+     */
     public function setTemplate(string $template, array $context): self
     {
         $this->template = $template;
@@ -32,28 +51,44 @@ class Mail
         return $this;
     }
 
+    /**
+     * Set the 'To'
+     *
+     * @param UsersEntity $user
+     * @return $this
+     */
     public function setToUSer(UsersEntity $user): self
     {
         $this->user = $user;
         return $this;
     }
 
+    /**
+     * Set the 'Subject'
+     *
+     * @param string $subject
+     * @return $this
+     */
     public function setSubject(string $subject): self
     {
         $this->subject = $subject;
         return $this;
     }
 
+    /**
+     * Send the email
+     *
+     * @throws Runtime
+     */
     public function send(): void
     {
         $mail = new PHPMailer(true);
-
-        $mail->setLanguage(\Core\Locale::getLocale());
+        $mail->setLanguage(Locale::getLocale());
         $mail->CharSet = 'utf-8';
 
         try {
             //Server settings
-            Settings::setServerSettings($mail);
+            Settings::setMailServer($mail);
 
             //Recipients
             $mail->setFrom('wilfried.wl.loche@gmail.com', 'SmileAgile');
@@ -61,22 +96,36 @@ class Mail
 
             // Content
             self::setBody($mail, self::HTML_BODY, $this->template, $this->context);
-            $mail->isHTML(true);                                  // Set email format to HTML
+            $mail->isHTML(true);
             $mail->Subject = $this->subject;
-//            $mail->Body    = 'This is the HTML message body <b>in bold!</b>';
             self::setBody($mail, self::TXT_BODY, $this->template, $this->context);
-//            $mail->AltBody = 'This is the body in plain text for non-HTML mail clients';
 
             $mail->send();
-//            echo 'Message has been sent';
+        } catch (\Twig\Error\Error $e) {
+            trigger_error($mail->ErrorInfo, E_USER_WARNING);
+            throw new Runtime('Templating error');
         } catch (Exception $e) {
-            echo "Message could not be sent. Mailer Error: {$mail->ErrorInfo}";
+            trigger_error($mail->ErrorInfo, E_USER_WARNING);
+            throw new Runtime('Message could not be sent');
         }
     }
 
+    /**
+     * Set the 'Body'
+     *
+     * @param PHPMailer $mail
+     * @param $mode
+     * @param $tplName
+     * @param array $context
+     * @throws \Twig\Error\LoaderError
+     * @throws \Twig\Error\RuntimeError
+     * @throws \Twig\Error\SyntaxError
+     *
+     * @todo Refactor the Twig Environment to its instantiation once
+     */
     private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
     {
-        $tplDir = realpath(__DIR__ . '/../../templates');
+        $tplDir = dirname(__DIR__, 2) . '/templates';
         $loader = new \Twig\Loader\FilesystemLoader($tplDir);
 
         $twig = new \Twig\Environment($loader, array(
@@ -93,9 +142,6 @@ class Mail
         } else {
             $mail->AltBody = $body;
         }
-
-//        var_dump($mail->Body);
-//        $twig->loadTemplate($tplName);
     }
 
 }
