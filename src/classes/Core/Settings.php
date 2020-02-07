@@ -252,6 +252,9 @@ final class Settings implements \ArrayAccess
         $mail->SMTPAuth   = true;
         $mail->setFrom((self::getInstance())->mail->from, (self::getInstance())->service->name);
 
+        $mail->Username   = $_SERVER['SMTP_USERNAME'];
+        $mail->Password   = $_SERVER['SMTP_PASSWORD'];
+
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (self::getInstance())->mail->port;
     }
