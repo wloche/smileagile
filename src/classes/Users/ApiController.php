@@ -14,6 +14,7 @@ namespace Users;
 
 use Core\Exception\Conflict;
 use Core\Exception\BadRequest;
+use Core\Exception\Forbidden;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
@@ -282,9 +283,11 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        //--- Send email here
-
-        //----/
+        //--- Send validation email
+        $message = new \Core\Message\EmailValidation(\Core\Message\EmailValidation::TRANSPORT_EMAIL);
+        $message
+            ->setToUSer($user)
+            ->send();
 
         $response->getBody()->write($newTeam->toJson());
 

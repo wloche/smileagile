@@ -165,9 +165,6 @@ class ViewsController extends \Core\Controller\Views
             'user_roles' => $roles
         ]);
 
-        $message = new \Core\Message\EmailValidation(\Core\Message\EmailValidation::TRANSPORT_EMAIL);
-        $message->setToUSer($resource)->send();
-
         return $response;
     }
 
