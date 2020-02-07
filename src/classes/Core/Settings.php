@@ -246,7 +246,7 @@ final class Settings implements \ArrayAccess
      */
     public static function setMailServer(PHPMailer $mail): void
     {
-        $mail->SMTPDebug = SMTP::DEBUG_SERVER; //DEBUG_OFF; //
+        $mail->SMTPDebug = SMTP::DEBUG_OFF;
         $mail->isSMTP();
         $mail->Host       = (self::getInstance())->mail->host;
         $mail->SMTPAuth   = true;
