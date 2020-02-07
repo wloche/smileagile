@@ -2,11 +2,14 @@
 /**
  * Class Mail
  *
- * @package Core
+ * @package Core\Message\Transport
  */
+declare(strict_types=1);
 
-namespace Core;
+namespace Core\Message\Transport;
 
+use Core\Locale;
+use Core\Settings;
 use Core\Exception\Runtime;
 use Users\Entity as UsersEntity;
 
@@ -16,7 +19,7 @@ use PHPMailer\PHPMailer\Exception;
 /**
  * Class Mail
  *
- * @package Core
+ * @package Core\Message\Transport
  *
  * @todo Abstract the Mail via a Message class
  */
@@ -89,10 +92,10 @@ class Mail
         try {
             //Server settings
             Settings::setMailServer($mail);
-
-            //Recipients
-            $mail->setFrom('wilfried.wl.loche@gmail.com', 'SmileAgile');
-            $mail->addAddress($this->user->getEmail(), $this->user->getFirstname() . ' ' . $this->user->getLastname());     // Add a recipient
+            $mail->addAddress(
+                $this->user->getEmail(),
+                $this->user->getFirstname() . ' ' . $this->user->getLastname()
+            );
 
             // Content
             self::setBody($mail, self::HTML_BODY, $this->template, $this->context);
@@ -125,7 +128,7 @@ class Mail
      */
     private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
     {
-        $tplDir = dirname(__DIR__, 2) . '/templates';
+        $tplDir = dirname(__DIR__, 4) . '/templates';
         $loader = new \Twig\Loader\FilesystemLoader($tplDir);
 
         $twig = new \Twig\Environment($loader, array(
