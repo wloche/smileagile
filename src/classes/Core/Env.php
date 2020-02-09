@@ -9,6 +9,7 @@ namespace Core;
 
 use Core\Exception\Env as EnvException;
 use PDO;
+use Core\Settings;
 
 /**
  * Class Env
@@ -28,13 +29,6 @@ class Env
     /** @var string Bulma's version */
     private const BULMA_VERSION = '0.8.0';
 
-    /** @var string Admin's email */
-    private const ADMIN_EMAIL = 'admin@happiness.loche.info';
-    /** @var string Admin's name */
-    private const ADMIN_NAME = 'Admin';
-    /** @var string Subject used on the contact email */
-    private const ADMIN_EMAIL_SUBJECT = 'Team Happiness';
-
     /**
      * Is-it a dev instance?
      *
@@ -53,7 +47,7 @@ class Env
      */
     public static function getName(): string
     {
-        return 'Smile Agile';
+        return (Settings::getInstance())->service->name;
     }
 
     /**
@@ -74,17 +68,6 @@ class Env
     public static function getBulmaVersion(): string
     {
         return self::BULMA_VERSION;
-    }
-
-    /**
-     * Get the API key
-     *
-     * @return string
-     * @todo Code it thanks to AWS $_SERVER values
-     */
-    public static function getApiKey(): string
-    {
-        return '';
     }
 
     /**

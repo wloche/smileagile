@@ -152,6 +152,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function update(Request $request, Response $response, array $args): Response
     {
+        /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
 
         $mapper = new \Roles\Mapper($this->getModule('db'));

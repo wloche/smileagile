@@ -11,6 +11,9 @@
 
 namespace Core;
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+
 /**
  * Class Settings
  *
@@ -86,9 +89,17 @@ final class Settings implements \ArrayAccess
             'domain_name'     => 'www.smileagile.io'
         ],
         'contact_webmaster' => [
-            'email'   => 'webmaster@smileagile.com',
+            'email'   => 'webmaster@smileagile.io',
             'name'    => 'Webmaster',
             'subject' => 'SmileAgile'
+        ],
+        'mail' => [
+            'host' => 'email-smtp.us-east-1.amazonaws.com',
+            'port' => 587,
+            'from' => 'no-reply@smileagile.io'
+        ],
+        'service' => [
+            'name' => 'Smile Agile'
         ]
     ];
 
@@ -165,7 +176,7 @@ final class Settings implements \ArrayAccess
      * @return void
      * @throws \RuntimeException
      */
-    public function __set($name, $value)
+    public function __set($name, $value): void
     {
         throw new \RuntimeException('Config is read only');
     }
@@ -176,7 +187,7 @@ final class Settings implements \ArrayAccess
      * @param  string $name
      * @return bool
      */
-    public function __isset($name)
+    public function __isset($name): bool
     {
         return isset($this->_data[$name]);
     }
@@ -188,7 +199,7 @@ final class Settings implements \ArrayAccess
      * @param  mixed $offset
      * @return bool
      */
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return $this->__isset($offset);
     }
@@ -211,7 +222,7 @@ final class Settings implements \ArrayAccess
      * @param  mixed $value
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
         $this->__set($offset, $value);
     }
@@ -222,9 +233,30 @@ final class Settings implements \ArrayAccess
      * @param  mixed $offset
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
         $this->__unset($offset);
+    }
+
+    /**
+     * Set Mail settings
+     *
+     * @param PHPMailer $mail
+     * @throws \PHPMailer\PHPMailer\Exception
+     */
+    public static function setMailServer(PHPMailer $mail): void
+    {
+        $mail->SMTPDebug = SMTP::DEBUG_OFF;
+        $mail->isSMTP();
+        $mail->Host       = (self::getInstance())->mail->host;
+        $mail->SMTPAuth   = true;
+        $mail->setFrom((self::getInstance())->mail->from, (self::getInstance())->service->name);
+
+        $mail->Username   = $_SERVER['SMTP_USERNAME'];
+        $mail->Password   = $_SERVER['SMTP_PASSWORD'];
+
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = (self::getInstance())->mail->port;
     }
 
 }

@@ -19,7 +19,8 @@
         "lcobucci/jwt": "^3.3",
         "zendframework/zend-permissions-acl": "^2.7",
         "erusev/parsedown": "^1.7",
-        "hansott/psr7-cookies": "^3.0"
+        "hansott/psr7-cookies": "^3.0",
+        "phpmailer/phpmailer": "^6.1"
     },
     "autoload": {
         "psr-4": {
@@ -30,7 +31,8 @@
     "require-dev": {
         "phpunit/phpunit": "^7",
         "zircote/swagger-php": "^3.0",
-        "ext-curl": "^7.2"
+        "ext-curl": "^7.2",
+        "aws/aws-sdk-php": "^3.133"
     },
     "scripts": {
         "test": "./vendor/bin/phpunit",
