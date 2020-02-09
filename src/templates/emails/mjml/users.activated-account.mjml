@@ -1,6 +1,6 @@
-<mjml lang="en">
+<mjml lang="{{ currentLocale() }}">
     <mj-head>
-        <mj-title>SmileAgile.io: {% trans "Your account is active" %}</mj-title>
+        <mj-title>SmileAgile.io: {% trans "Your account has been activated" %}</mj-title>
     </mj-head>
 
     <mj-body>
@@ -9,7 +9,7 @@
 
         <mj-section background-color="#eef6fc">
             <mj-column>
-                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Account is active" %}</mj-text>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Your account has been activated" %}</mj-text>
                 <mj-text color="#1d72aa">{% trans "Great news!" %} {% trans "Your account has been activated by the administrator." %} {% trans "Click on the button bellow to login." %}</mj-text>
                 <mj-button background-color="#00d1b2" href="{{ login_link }}">{% trans "Login" %}</mj-button>
             </mj-column>
