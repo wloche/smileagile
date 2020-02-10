@@ -7,9 +7,11 @@ declare(strict_types=1);
 
 namespace Core\Message;
 
+use Core\Env;
 use Core\Exception\Dev;
 use Core\Exception\Runtime;
 use Core\Message\Transport\Mail;
+use Psr\Http\Message\ServerRequestInterface as Request;
 use Users\Entity as UsersEntity;
 
 /**
@@ -22,6 +24,8 @@ abstract class Message
     /** @var string TRANSPORT_EMAIL */
     public const TRANSPORT_EMAIL = 'Mail';
 
+    /** @var Request */
+    private $request;
     /** @var UsersEntity */
     private $user;
     /** @var string */
@@ -30,15 +34,17 @@ abstract class Message
     /**
      * Message constructor.
      *
-     * @param string $transport
+     * @param Request $request Slim’s PSR-7 Request object
+     * @param string $transport TRANSPORT_EMAIL
      * @throws Dev
      * @throws Runtime
      */
-    public function __construct(string $transport)
+    public function __construct(Request $request, string $transport)
     {
         if ($this->template === '') {
             throw new Dev(get_class($this) . ': $template must be overridden');
         }
+        $this->request = $request;
         if ($transport !== self::TRANSPORT_EMAIL) {
             throw new Runtime(get_class($this) . ': $transport must be TYPE_EMAIL');
         }
@@ -64,6 +70,35 @@ abstract class Message
     final protected function getToUser(): UsersEntity
     {
         return $this->user;
+    }
+
+    /**
+     * Get the Slim’s PSR-7 Request object
+     * @return Request
+     */
+    final protected function getRequest(): Request
+    {
+        return $this->request;
+    }
+
+    /**
+     * Get the domain name
+     * @return string
+     */
+    final protected function getDomainName(): string
+    {
+        $uri = $this->request->getUri();
+
+        $name = Env::isDev()
+            ? $uri->getScheme() . '://'
+            : 'https://';
+
+        $name .= $uri->getHost();
+        if (Env::isDev()) {
+            $name .= ':' . $uri->getPort();
+        }
+
+        return $name;
     }
 
     /**

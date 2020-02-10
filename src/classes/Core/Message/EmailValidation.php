@@ -26,8 +26,9 @@ class EmailValidation extends Message
     /** @inheritdoc  */
     protected function getContext(): array
     {
+        $domainName = $this->getDomainName();
         return [
-            'email_validation_link' => 'https://www.smileagile.io/views/users/account-workflow/' . $this->getToUser()->getUuid()
+            'email_validation_link' => $domainName . '/views/users/account-workflow/' . $this->getToUser()->getUuid()
         ];
     }
 

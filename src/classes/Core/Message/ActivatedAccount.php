@@ -26,8 +26,9 @@ class ActivatedAccount extends Message
     /** @inheritdoc  */
     protected function getContext(): array
     {
+        $domainName = $this->getDomainName();
         return [
-            'login_link' => 'https://www.smileagile.io/views/users/auth'
+            'login_link' => $domainName . '/views/users/auth'
         ];
     }
 
