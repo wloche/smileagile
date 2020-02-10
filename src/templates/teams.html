@@ -43,6 +43,7 @@ List the teams
     {% for team in teams %}
         {% set too_many_opened = (team.getAttribute('surveysInfo')['opened'] > 1) %}
         {% set at_least_one_opened = (team.getAttribute('surveysInfo')['opened'] >= 1) %}
+        {% set one_is_opened = (team.getAttribute('surveysInfo')['opened'] == 1) %}
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
             <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
             <td>
@@ -50,9 +51,9 @@ List the teams
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Opened' %}</span>
-                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-success {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
                             <span class="tag is-dark">{% trans 'Votes #' %}</span>
-                            <span class="tag {% if too_many_opened %} is-danger {% else %} is-success {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-success {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     <div class="control">
@@ -69,7 +70,15 @@ List the teams
                     </div>
                 </div>
             </td>
-            <td><button class="button is-small {% if at_least_one_opened %} is-danger {% else %} is-link {% endif %} add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button></td>
+            <td>
+                {% if too_many_opened %}
+                <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
+                {% elseif one_is_opened %}
+                <button class="button is-small is-warning close-survey" title="{% trans 'Close the survey' %}"><i class="fas fa-times"></i></button>
+                {% else %}
+                <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
+                {% endif %}
+            </td>
             <td><button class="button is-small is-info chart" data-filename="{{ team.getChartFilename() }}" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></button></td>
             <td><button class="button is-small is-info comments" title="{% trans 'View the comments' %}"><i class="fas fa-comment"></i></button></td>
         </tr>
