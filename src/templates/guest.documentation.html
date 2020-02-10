@@ -245,7 +245,7 @@ Documentation
                     </p>
                     <p>
                         {% set dotPoMo %}
-                        {% trans "The $s file contains your updates. The tool automatically compile it to a %s file." %}
+                        {% trans "The %s file contains your updates. The tool automatically compile it to a %s file." %}
                         {% endset %}
                         {{ var|default(dotPoMo|trans|format('<code>.PO</code>', '<code>.MO</code>'))|raw }}
                         {% trans "If you can create a PR, create a translation issue, then a PR referencing it." %}

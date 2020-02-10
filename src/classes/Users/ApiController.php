@@ -19,6 +19,9 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
+use Core\Message\EmailValidation;
+use Core\Message\ActivatedAccount;
+
 use Core\Patch;
 use Core\Settings;
 use HansOtt\PSR7Cookies\InvalidArgumentException;
@@ -284,7 +287,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Send validation email
-        $message = new \Core\Message\EmailValidation(\Core\Message\EmailValidation::TRANSPORT_EMAIL);
+        $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
         $message
             ->setToUSer($user)
             ->send();
@@ -390,6 +393,14 @@ class ApiController extends \Core\Controller\Api
 
             if ($patch->getPath() === '/is_active') {
                 $mapper->setIsActive($user, (bool) $patch->getValue());
+
+                if ((bool) $patch->getValue()) {
+                    //--- Send activated email
+                    $message = new ActivatedAccount($request, ActivatedAccount::TRANSPORT_EMAIL);
+                    $message
+                        ->setToUSer($user)
+                        ->send();
+                }
             }
         }
 
