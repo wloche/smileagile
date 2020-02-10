@@ -41,7 +41,13 @@ class ViewsController extends \Core\Controller\Views
             /** @var $team Entity */
             foreach ($resource as $team) {
                 try {
-                    $team->setAttribute('surveysInfo', $mapper->getStatisticsByTeamId($team->getId()));
+                    $stats = $mapper->getStatisticsByTeamId($team->getId());
+                    $team->setAttribute('surveysInfo', $stats);
+
+                    if ((int) $stats['opened'] === 1) {
+                        $surveys = $mapper->getByTeamId($team->getId(), false);
+                        $team->setAttribute('openedSurveyUuid', $surveys[0]->getUuid());
+                    }
                 } catch (NotFound $e) {
                     $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
                 }

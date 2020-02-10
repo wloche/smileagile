@@ -74,7 +74,7 @@ List the teams
                 {% if too_many_opened %}
                 <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% elseif one_is_opened %}
-                <button class="button is-small is-warning close-survey" title="{% trans 'Close the survey' %}"><i class="fas fa-times"></i></button>
+                <button class="button is-small is-warning close-survey" title="{% trans 'Close the survey' %}" data-uuid="{{ team.getAttribute('openedSurveyUuid') }}"><i class="fas fa-times"></i></button>
                 {% else %}
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% endif %}
