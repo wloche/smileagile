@@ -41,6 +41,7 @@
         "zip": "./scripts/source/backup.sh",
         "release": "./scripts/source/release.sh",
         "swagger": "./scripts/source/swagger.sh",
-        "i18n": "./scripts/source/i18n.sh"
+        "i18n": "./scripts/source/i18n.sh",
+        "emails": "./src/templates/emails/mjml/mjml.sh"
     }
 }
