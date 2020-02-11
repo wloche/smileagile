@@ -26,7 +26,7 @@ List the teams
         <th>{% trans 'Team' %}</th>
         <th>{% trans 'Opened Surveys' %}</th>
         <th>{% trans 'Closed Surveys' %}</th>
-        <th><abbr title="{% trans 'Operation' %}">{% trans 'Op.' %}</abbr></th>
+        <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
         <th>{% trans 'Chart' %}</th>
         <th>{% trans 'Comments' %}</th>
     </tr>
@@ -37,7 +37,7 @@ List the teams
         <th>{% trans 'Team' %}</th>
         <th>{% trans 'Opened Surveys' %}</th>
         <th>{% trans 'Closed Surveys' %}</th>
-        <th><abbr title="{% trans 'Operation' %}">{% trans 'Op.' %}</abbr></th>
+        <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
         <th>{% trans 'Chart' %}</th>
         <th>{% trans 'Comments' %}</th>
     </tr>
@@ -83,6 +83,7 @@ List the teams
                 <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% elseif one_is_opened %}
                 <button class="button is-small is-primary close-survey" title="{% trans 'Close the survey' %}" data-uuid="{{ team.getAttribute('openedSurveyUuid') }}"><i class="fas fa-stop"></i></button>
+                <a href="/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="is-link is-info" title="{% trans 'Open the current survey' %}" target="_blank"><i class="fas fa-external-link-alt"></i></a>
                 {% else %}
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% endif %}
