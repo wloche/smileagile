@@ -14,6 +14,31 @@ List the teams
 </div>
 {% endif %}
 
+<div id="survey-update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this survey!" %}
+</div>
+<div id="survey-update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this survey." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<div class="modal" id="modal-close-survey">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">{% trans "Close the survey" %}</p>
+            <button class="delete" aria-label="{% trans 'close' %}"></button>
+        </header>
+        <section class="modal-card-body">
+            <p>{% trans "Are you sure to close the current survey for the following team?" %}</p>
+            <ul class="list"><li class="list-item" id="team-close-survey"></li></ul>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button close is-success">{% trans "Close the survey" %}</button>
+            <button class="button cancel">{% trans "Cancel" %}</button>
+        </footer>
+    </div>
+</div>
 
 <p class="has-text-right">
     <a href="/views/teams/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans "Add a new team." %}</a>
