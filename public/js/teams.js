@@ -3,6 +3,47 @@
  *
  * @namespace Teams
  */
+class Surveys {
+
+    confirm(button) {
+        const uuid = button.attr("data-uuid");
+        const id = button.parents('tr').attr('id');
+        const teamId = new Teams().getTeamId(id);
+
+        const team = button.parents('tr').find(".team").text();
+        $("#team-close-survey").text(team);
+        $("#modal-close-survey").addClass('is-active');
+
+        $(".modal .close").each(function (index) {
+            $(this).click(function () {
+                new Surveys().close(teamId, uuid);
+            });
+        });
+    }
+
+    close(teamId, uuid) {
+        let jqxhr = $.ajax({
+            url: "/api/teams/" + teamId + "/surveys/" + uuid,
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            window.location.href = "/views/teams?survey_op=closed&updated_team=" + teamId;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 403) {
+                $("#survey-update-403").removeClass('is-hidden');
+            } else {
+                $("#survey-update-error").removeClass('is-hidden');
+            }
+        });
+    }
+}
+
+/**
+ * Create a team logic
+ *
+ * @namespace Teams
+ */
 class Teams {
 
     init() {
@@ -12,15 +53,27 @@ class Teams {
             });
         });
 
-        $("button.chart").each(function () {
+        $("button.close-survey").each(function () {
             $(this).click(function () {
-                new Teams().goTo($(this), 'chart');
+                new Surveys().confirm($(this));
             });
         });
 
         $("button.comments").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'comments');
+            });
+        });
+
+        //--- Close the survey confirmation Modal
+        $(".modal .delete").each(function (index) {
+            $(this).click(function () {
+                $(this).parents(".modal").removeClass('is-active');
+            });
+        });
+        $(".modal .cancel").each(function (index) {
+            $(this).click(function () {
+                $(this).parents(".modal").removeClass('is-active');
             });
         });
     }
@@ -33,12 +86,7 @@ class Teams {
     goTo(button, page) {
         let id = button.parents('tr').attr('id');
         let teamId = this.getTeamId(id);
-        if (page == 'chart') {
-            let filename = button.attr('data-filename');
-            window.location.href = "/views/teams/" + teamId + "/" + page + "?filename=" + filename;
-        } else {
-            window.location.href = "/views/teams/" + teamId + "/" + page;
-        }
+        window.location.href = "/views/teams/" + teamId + "/" + page;
     }
 
     /**

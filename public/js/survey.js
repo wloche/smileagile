@@ -13,17 +13,18 @@ class Surveys {
         }
 
         let name = $("#name").val();
+        const teamId = this.getTeamId();
 
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
 
         let jqxhr = $.ajax({
-            url: "/api/teams/" + this.getTeamId() + "/surveys",
+            url: "/api/teams/" + teamId + "/surveys",
             type: "POST",
             data: JSON.stringify({name: name}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            new Surveys().submitted(jqXHR);
+            window.location.href = "/views/teams?survey_op=created&updated_team=" + teamId;
         })
         .fail(function (jqXHR) {
             if (jqXHR.status == 409) {
@@ -50,20 +51,6 @@ class Surveys {
             $( "#missing-name" ).fadeOut("fast");
             return true;
         }
-    }
-
-    submitted(jqXHR) {
-        let uuid = jqXHR.uuid;
-
-
-        $("#survey-link").click(
-            function () {
-                (new Surveys()).gotoSurvey(uuid);
-            }
-        );
-
-        $("#submitted-complete").show();
-        $("form[name=survey]").hide();
     }
 
     gotoSurvey(uuid) {
@@ -116,7 +103,6 @@ class Surveys {
 
     resetForm() {
         $("#missing-name").hide();
-        $("#submitted-complete").hide();
         $("#submitted-error").hide();
         $("#submitted-conflict").hide();
     }

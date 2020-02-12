@@ -7,6 +7,7 @@
 
 namespace Teams;
 
+use Core\Request as CoreRequest;
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -41,7 +42,13 @@ class ViewsController extends \Core\Controller\Views
             /** @var $team Entity */
             foreach ($resource as $team) {
                 try {
-                    $team->setAttribute('surveysInfo', $mapper->getStatisticsByTeamId($team->getId()));
+                    $stats = $mapper->getStatisticsByTeamId($team->getId());
+                    $team->setAttribute('surveysInfo', $stats);
+
+                    if ((int) $stats['opened'] === 1) {
+                        $surveys = $mapper->getByTeamId($team->getId(), false);
+                        $team->setAttribute('openedSurveyUuid', $surveys[0]->getUuid());
+                    }
                 } catch (NotFound $e) {
                     $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
                 }
@@ -53,7 +60,8 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
             'teams'        => $resource,
-            'updated_team' => $request->getQueryParams()['updated_team'] ?? null
+            'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
+            'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING)
         ]);
 
         return $response;
