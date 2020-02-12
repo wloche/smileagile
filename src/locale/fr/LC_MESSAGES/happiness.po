@@ -1209,16 +1209,16 @@ msgstr "Russe"
 msgid "Serbian"
 msgstr "Serbe"
 
-#: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:103
+#: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:129
 msgid "You are not allowed to update this survey!"
 msgstr "Tu n'es pas autorisé à modifier ce sondage !"
 
-#: /tmp/cache/i18n/survey.html.php:88 /tmp/cache/i18n/teams.html.php:109
+#: /tmp/cache/i18n/survey.html.php:88 /tmp/cache/i18n/teams.html.php:135
 msgid "Sorry, an error occurred when updating this survey."
 msgstr "Désolé, une erreur est survenue lors de la modification de ce sondage."
 
 #: /tmp/cache/i18n/survey.html.php:91 /tmp/cache/i18n/team.html.php:80
-#: /tmp/cache/i18n/teams.html.php:112
+#: /tmp/cache/i18n/teams.html.php:138
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
 "minutes!"
@@ -1242,7 +1242,7 @@ msgid "Survey"
 msgstr "Sondage"
 
 #: /tmp/cache/i18n/survey.html.php:119 /tmp/cache/i18n/survey.html.php:133
-#: /tmp/cache/i18n/teams.html.php:278
+#: /tmp/cache/i18n/teams.html.php:304
 msgid "Votes #"
 msgstr "Nb votes"
 
@@ -1268,8 +1268,8 @@ msgstr "Créer un sondage pour cette équipe."
 msgid "The survey name is is required."
 msgstr "Le nom du sondage est requis."
 
-#: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams.html.php:165
-#: /tmp/cache/i18n/teams.html.php:196
+#: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams.html.php:191
+#: /tmp/cache/i18n/teams.html.php:222
 msgid "Team"
 msgstr "Équipe"
 
@@ -1279,7 +1279,7 @@ msgstr "Nom du sondage"
 
 #: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:214
 #: /tmp/cache/i18n/teams.comments.html.php:184
-#: /tmp/cache/i18n/teams.html.php:143 /tmp/cache/i18n/user.html.php:405
+#: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:405
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1387,84 +1387,93 @@ msgstr "Le sondage a été crée."
 msgid "Click on the %s icon to see and share its link."
 msgstr "Clic sur l’icône %s pour voir et partager le lien."
 
-#: /tmp/cache/i18n/teams.html.php:122 /tmp/cache/i18n/teams.html.php:139
-#: /tmp/cache/i18n/teams.html.php:349
+#: /tmp/cache/i18n/teams.html.php:107
+msgid "The survey has been closed."
+msgstr "Le sondage a été fermé."
+
+#: /tmp/cache/i18n/teams.html.php:113
+#, php-format
+msgid "Click on the %s icon to see the chart."
+msgstr "Clic sur l’icône %s pour voir le graphique."
+
+#: /tmp/cache/i18n/teams.html.php:148 /tmp/cache/i18n/teams.html.php:165
+#: /tmp/cache/i18n/teams.html.php:375
 msgid "Close the survey"
 msgstr "Ferme le sondage"
 
-#: /tmp/cache/i18n/teams.html.php:126
+#: /tmp/cache/i18n/teams.html.php:152
 msgid "close"
 msgstr "fermer"
 
-#: /tmp/cache/i18n/teams.html.php:132
+#: /tmp/cache/i18n/teams.html.php:158
 msgid "Are you sure to close the current survey for the following team?"
 msgstr "Es-tu sûr de vouloir fermer le sondage en cours pour cette équipe ?"
 
-#: /tmp/cache/i18n/teams.html.php:152
+#: /tmp/cache/i18n/teams.html.php:178
 msgid "Add a new team."
 msgstr "Ajouter une équipe."
 
-#: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/teams.html.php:200
+#: /tmp/cache/i18n/teams.html.php:195 /tmp/cache/i18n/teams.html.php:226
 msgid "Opened Surveys"
 msgstr "Sondages ouverts"
 
-#: /tmp/cache/i18n/teams.html.php:173 /tmp/cache/i18n/teams.html.php:204
+#: /tmp/cache/i18n/teams.html.php:199 /tmp/cache/i18n/teams.html.php:230
 msgid "Closed Surveys"
 msgstr "Sondages fermés"
 
-#: /tmp/cache/i18n/teams.html.php:177 /tmp/cache/i18n/teams.html.php:208
+#: /tmp/cache/i18n/teams.html.php:203 /tmp/cache/i18n/teams.html.php:234
 msgid "Operation/action on surveys"
 msgstr "Opération/action sur les sondages"
 
-#: /tmp/cache/i18n/teams.html.php:179 /tmp/cache/i18n/teams.html.php:210
+#: /tmp/cache/i18n/teams.html.php:205 /tmp/cache/i18n/teams.html.php:236
 msgid "Op."
 msgstr "Op."
 
-#: /tmp/cache/i18n/teams.html.php:183 /tmp/cache/i18n/teams.html.php:214
+#: /tmp/cache/i18n/teams.html.php:209 /tmp/cache/i18n/teams.html.php:240
 msgid "Chart"
 msgstr "Graphique"
 
-#: /tmp/cache/i18n/teams.html.php:187 /tmp/cache/i18n/teams.html.php:218
+#: /tmp/cache/i18n/teams.html.php:213 /tmp/cache/i18n/teams.html.php:244
 msgid "Comments"
 msgstr "Commentaires"
 
-#: /tmp/cache/i18n/teams.html.php:262
+#: /tmp/cache/i18n/teams.html.php:288
 msgid "Opened"
 msgstr "Ouverts"
 
-#: /tmp/cache/i18n/teams.html.php:302
+#: /tmp/cache/i18n/teams.html.php:328
 msgid "Closed"
 msgstr "Fermés"
 
-#: /tmp/cache/i18n/teams.html.php:310
+#: /tmp/cache/i18n/teams.html.php:336
 msgid "Min votes #"
 msgstr "Nb min. de votes"
 
-#: /tmp/cache/i18n/teams.html.php:318
+#: /tmp/cache/i18n/teams.html.php:344
 msgid "Max votes #"
 msgstr "Nb max. de votes"
 
-#: /tmp/cache/i18n/teams.html.php:326
+#: /tmp/cache/i18n/teams.html.php:352
 msgid "Avg votes #"
 msgstr "Nb moy. de votes"
 
-#: /tmp/cache/i18n/teams.html.php:342 /tmp/cache/i18n/teams.html.php:363
+#: /tmp/cache/i18n/teams.html.php:368 /tmp/cache/i18n/teams.html.php:389
 msgid "Create a survey"
 msgstr "Créer un sondage"
 
-#: /tmp/cache/i18n/teams.html.php:357
+#: /tmp/cache/i18n/teams.html.php:383
 msgid "Open the current survey"
 msgstr "Ouvre le sondage en cours"
 
-#: /tmp/cache/i18n/teams.html.php:373
+#: /tmp/cache/i18n/teams.html.php:401
 msgid "View the chart"
 msgstr "Voir le graphique"
 
-#: /tmp/cache/i18n/teams.html.php:377
+#: /tmp/cache/i18n/teams.html.php:405
 msgid "View the comments"
 msgstr "Voir les commentaires"
 
-#: /tmp/cache/i18n/teams.html.php:395
+#: /tmp/cache/i18n/teams.html.php:423
 msgid "You have no teams yet."
 msgstr "Tu n'as pas d'équipe."
 
