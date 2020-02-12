@@ -13,17 +13,18 @@ class Surveys {
         }
 
         let name = $("#name").val();
+        const teamId = this.getTeamId();
 
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
 
         let jqxhr = $.ajax({
-            url: "/api/teams/" + this.getTeamId() + "/surveys",
+            url: "/api/teams/" + teamId + "/surveys",
             type: "POST",
             data: JSON.stringify({name: name}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            window.location.href = "/views/teams?survey_created=true";
+            window.location.href = "/views/teams?survey_op=created&updated_team=" + teamId;
         })
         .fail(function (jqXHR) {
             if (jqXHR.status == 409) {

@@ -28,7 +28,7 @@ class Surveys {
             data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            window.location.href = "/views/teams";
+            window.location.href = "/views/teams?survey_op=closed&updated_team=" + teamId;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 403) {
                 $("#survey-update-403").removeClass('is-hidden');

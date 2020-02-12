@@ -58,10 +58,10 @@ class ViewsController extends \Core\Controller\Views
         }
 
         $this->getModule('view')->render($response, 'teams.html', [
-            'page_title'     => _('My teams'),
-            'teams'          => $resource,
-            'updated_team'   => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
-            'survey_created' => CoreRequest::getQueryParam($request, 'survey_created', CoreRequest::TYPE_BOOL, false)
+            'page_title'   => _('My teams'),
+            'teams'        => $resource,
+            'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
+            'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING)
         ]);
 
         return $response;

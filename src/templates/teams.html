@@ -8,19 +8,29 @@ List the teams
 {% endblock %}
 
 {% block content %}
-{% if updated_team %}
+{% if updated_team and survey_op is empty %}
 <div id="update-200" class="notification is-success">
     {% trans "The team has been updated." %}
 </div>
 {% endif %}
 
-{% if survey_created %}
+{% if survey_op == 'created' %}
 <div id="survey-created" class="notification is-success">
     {% trans "The survey has been created." %}
     {% set surveyInfo %}
     {% trans "Click on the %s icon to see and share its link." %}
     {% endset %}
     {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-external-link-alt"></i>&nbsp;'))|raw }}
+</div>
+{% endif %}
+
+{% if survey_op == 'closed' %}
+<div id="survey-closed" class="notification is-success">
+    {% trans "The survey has been closed." %}
+    {% set surveyInfo %}
+    {% trans "Click on the %s icon to see the chart." %}
+    {% endset %}
+    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-chart-line"></i>&nbsp;'))|raw }}
 </div>
 {% endif %}
 
