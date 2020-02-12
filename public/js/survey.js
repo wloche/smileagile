@@ -103,7 +103,6 @@ class Surveys {
 
     resetForm() {
         $("#missing-name").hide();
-        // $("#submitted-complete").hide();
         $("#submitted-error").hide();
         $("#submitted-conflict").hide();
     }
