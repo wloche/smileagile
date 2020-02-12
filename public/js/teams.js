@@ -59,12 +59,6 @@ class Teams {
             });
         });
 
-        $("button.chart").each(function () {
-            $(this).click(function () {
-                new Teams().goTo($(this), 'chart');
-            });
-        });
-
         $("button.comments").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'comments');
@@ -92,12 +86,7 @@ class Teams {
     goTo(button, page) {
         let id = button.parents('tr').attr('id');
         let teamId = this.getTeamId(id);
-        if (page == 'chart') {
-            let filename = button.attr('data-filename');
-            window.location.href = "/views/teams/" + teamId + "/" + page + "?filename=" + filename;
-        } else {
-            window.location.href = "/views/teams/" + teamId + "/" + page;
-        }
+        window.location.href = "/views/teams/" + teamId + "/" + page;
     }
 
     /**

@@ -133,7 +133,7 @@ List the teams
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% endif %}
             </td>
-            <td><button class="button is-small is-info chart" data-filename="{{ team.getChartFilename() }}" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></button></td>
+            <td><a class="button is-small is-info" href="/views/teams/{{ team.getId() }}/chart?filename={{ team.getChartFilename()|escape('html_attr') }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
             <td><button class="button is-small is-info comments" title="{% trans 'View the comments' %}"><i class="fas fa-comment"></i></button></td>
         </tr>
     {% endfor %}
