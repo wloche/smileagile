@@ -14,6 +14,16 @@ List the teams
 </div>
 {% endif %}
 
+{% if survey_created %}
+<div id="survey-created" class="notification is-success">
+    {% trans "The survey has been created." %}
+    {% set surveyInfo %}
+    {% trans "Click on the %s icon to see and share its link." %}
+    {% endset %}
+    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-external-link-alt"></i>&nbsp;'))|raw }}
+</div>
+{% endif %}
+
 <div id="survey-update-403" class="notification is-danger is-hidden">
     {% trans "You are not allowed to update this survey!" %}
 </div>

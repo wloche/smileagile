@@ -28,8 +28,7 @@ class Surveys {
             data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            //--- Reload the page to get rid of counting and empty list :)
-            window.location.reload();
+            window.location.href = "/views/teams";
         }).fail(function (jqXHR) {
             if (jqXHR.status == 403) {
                 $("#survey-update-403").removeClass('is-hidden');

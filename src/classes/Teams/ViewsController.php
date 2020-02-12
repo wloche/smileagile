@@ -7,6 +7,7 @@
 
 namespace Teams;
 
+use Core\Request as CoreRequest;
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -57,9 +58,10 @@ class ViewsController extends \Core\Controller\Views
         }
 
         $this->getModule('view')->render($response, 'teams.html', [
-            'page_title'   => _('My teams'),
-            'teams'        => $resource,
-            'updated_team' => $request->getQueryParams()['updated_team'] ?? null
+            'page_title'     => _('My teams'),
+            'teams'          => $resource,
+            'updated_team'   => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
+            'survey_created' => CoreRequest::getQueryParam($request, 'survey_created', CoreRequest::TYPE_BOOL, false)
         ]);
 
         return $response;
