@@ -8,7 +8,7 @@
 namespace Auth;
 
 use Core\Exception\Range;
-use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class ResourceFactory

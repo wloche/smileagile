@@ -1,15 +1,15 @@
 <?php
 namespace Auth;
 
-use Zend\Permissions\Acl\Acl as ZendAcl;
-use Zend\Permissions\Acl\Assertion\OwnershipAssertion;
+use Laminas\Permissions\Acl\Acl as LaminasAcl;
+use Laminas\Permissions\Acl\Assertion\OwnershipAssertion;
 
 /**
  * Class Acl
  *
  * @package Auth
  */
-class Acl extends ZendAcl
+class Acl extends LaminasAcl
 {
     /** @var string No privileges set: Should be a 500 */
     public const PRIVILEGE_NONE = 'none';

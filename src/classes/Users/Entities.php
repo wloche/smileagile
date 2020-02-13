@@ -7,8 +7,8 @@
 
 namespace Users;
 
-use Zend\Permissions\Acl\ProprietaryInterface;
-use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Laminas\Permissions\Acl\ProprietaryInterface;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Entities
