@@ -32,6 +32,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $middlename;
     /** @var string lastname */
     protected $lastname;
+    /** @var string language */
+    protected $language;
 
     /** @var string plan */
     protected $plan;
@@ -110,6 +112,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->firstname  = $data['firstname'];
         $this->middlename = $data['middlename'] ?? '';
         $this->lastname   = $data['lastname'];
+        $this->language   = $data['language'];
 
         $this->plan         = $data['plan'];
         $this->plan_expires = $data['plan_expires'] ?? null;
@@ -245,6 +248,25 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getLastname(): string
     {
         return $this->lastname;
+    }
+
+    /**
+     * Set language
+     * @param string $language
+     * @return self
+     */
+    public function setLanguage(string $language): self
+    {
+        $this->language = $lastname;
+        return $this;
+    }
+    /**
+     * Get language
+     * @return string
+     */
+    public function getLanguage(): ?string
+    {
+        return $this->language;
     }
 
     /**
@@ -454,6 +476,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'firstname'  => $this->getFirstname(),
                     'middlename' => $this->getMiddlename(),
                     'lastname'   => $this->getLastname(),
+                    'language'   => $this->getLanguage(),
 
                     'plan'         => $this->getPlan(),
                     'plan_expires' => $this->getPlanExpires(),
@@ -478,6 +501,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             ->setFirstname($values['firstname'])
             ->setMiddlename($values['middlename'] ?? '')
             ->setLastname($values['lastname'])
+            ->setLanguage($values['language'])
             ->setPlan($values['plan'])
             ->setPlanExpires($values['plan_expires'] ?? null)
 //            ->setIsActive($values['is_active'])
