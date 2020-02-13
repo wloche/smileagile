@@ -165,6 +165,9 @@ class AclMiddleware implements MiddlewareInterface
      */
     public function hasRole($role): bool
     {
+        if ($this->roles === null) {
+            return false;
+        }
         return $this->roles->has($role);
     }
 
