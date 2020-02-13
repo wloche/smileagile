@@ -1,112 +1,149 @@
-function check_happiness() {
-    let happiness = $( "input[type=radio][name=happiness]:checked" ).val();
+/**
+ * Create a Vote logic
+ *
+ * @namespace Votes
+ */
+class Votes {
 
-    if (isNaN(happiness)) {
-        $( "#missing-happiness" ).fadeIn( "slow");
+    init() {
+        this.resetNotifications();
 
-        $([document.documentElement, document.body]).animate({
-            scrollTop: $("#missing-happiness").offset().top
-        }, 1000);
-        return false;
-    } else {
-        $( "#missing-happiness" ).fadeOut("fast");
-    }
-}
+        if (this.alreadyVoted()) {
+            $("#already-voted").show();
+            $("#self-promotion").show();
+            $("form[name=vote]").hide();
+        } else {
+            $(".notification .delete").each(function( index ) {
+                $( this ).click(function() {
+                    $( this ).parent().fadeOut();
+                });
+            });
+            this.resetForm();
 
-function votes_submit() {
-    let happiness = $( "input[type=radio][name=happiness]:checked" ).val();
-    let comment = $( "#comment" ).val();
+            $(".votes input[name='happiness']").each(function() {
+                let v = $(this).val();
+                $(this).next().text(new VotesTranslations().getLabel(v));
+            });
 
-    if (isNaN(happiness)) {
-        $( "#missing-happiness" ).fadeIn( "slow");
+            $(".votes input[name='happiness']").change(function() {
+                new Votes().isValidHappiness();
+            });
+            $("#comment").change(function() {
+                new Votes().isValidComment();
+            });
 
-        $([document.documentElement, document.body]).animate({
-            scrollTop: $("#missing-happiness").offset().top
-        }, 1000);
-
-        return false;
-    } else {
-        $( "#missing-happiness" ).fadeOut("fast");
-    }
-
-    $("#button-vote").addClass("is-loading");
-    $("#button-vote").prop('disabled', true);
-
-    let jqxhr = $.ajax({
-        url: "/surveys/" + get_survey_uuid() + "/votes",
-        type: "POST",
-        data: JSON.stringify({ happiness: happiness, comment: comment }),
-        contentType: "application/json; charset=utf-8"
-    }).done(function() {
-        voted();
-    })
-    .fail(function() {
-        $( "#voting-error" ).show();
-        $("#button-vote").removeClass("is-loading");
-        $("#button-vote").prop('disabled', false);
-    });
-}
-
-function get_survey_uuid() {
-    const pathname = window.location.pathname;
-
-    const path = pathname.split("/");
-    if (path[2] !== "surveys") {
-        return null;
-    }
-    if (path[4] !== "votes") {
-        return null;
-    }
-
-    return path[3];
-}
-
-function voted() {
-    localStorage.setItem(get_survey_uuid(), '1');
-    $( "#voting-complete" ).show();
-    $( "#self-promotion" ).show();
-    $( "form[name=vote]" ).hide();
-}
-
-function has_voted() {
-    return localStorage.getItem(get_survey_uuid()) != null;
-}
-
-function init() {
-    $( ".notification .delete" ).each(function( index ) {
-        $( this ).click(function() {
-            $( this ).parent().fadeOut();
-        });
-    });
-
-    $(".votes input[name='happiness']").each(function() {
-        let v = $(this).val();
-        $(this).next().text(new Votes().getLabel(v));
-    });
-
-    $(".votes input[name='happiness']").change(function() {
-        check_happiness();
-    });
-
-    $( "#button-vote" ).click(
-        function () {
-            votes_submit();
+            $("#button-vote").click(
+                function () {
+                    new Votes().submit();
+                }
+            );
         }
-    );
+    }
 
-    $( "#already-voted" ).hide().removeClass("is-hidden");
-    $( "#voting-error" ).hide().removeClass("is-hidden");
-    $( "#missing-happiness" ).hide().removeClass("is-hidden");
-    $( "#voting-complete" ).hide().removeClass("is-hidden");
-    $( "#self-promotion" ).hide().removeClass("is-hidden");
+    isValid() {
+        let bl = this.isValidHappiness();
+        bl = this.isValidComment() && bl;
 
-    if (has_voted()) {
-        $( "#already-voted" ).show();
-        $( "#self-promotion" ).show();
-        $( "form[name=vote]" ).hide();
+        return bl;
+    }
+
+    isValidHappiness() {
+        let happiness = $("input[type=radio][name=happiness]:checked").val();
+
+        if (isNaN(happiness)) {
+            $("#missing-happiness").fadeIn( "slow");
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $("#missing-happiness").offset().top
+            }, 1000);
+            return false;
+        } else {
+            $("#missing-happiness").fadeOut("fast");
+            return true;
+        }
+    }
+
+    isValidComment() {
+        const elt = $("#comment");
+        const eltHelp = elt.parents(".field").find(".help.invalid");
+
+        if (elt.val().length > 500) {
+            eltHelp.show();
+            elt.addClass("is-danger").removeClass("is-hidden");
+
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $(eltHelp).offset().top
+            }, 1000);
+            return false;
+        } else {
+            eltHelp.hide();
+            elt.removeClass("is-danger");
+            return true;
+        }
+    }
+
+    submit() {
+        if (!this.isValid()) {
+            return;
+        }
+
+        $("#button-vote").addClass("is-loading");
+        $("#button-vote").prop('disabled', true);
+
+        let happiness = $("input[type=radio][name=happiness]:checked").val();
+        let comment = $("#comment").val();
+
+        let jqxhr = $.ajax({
+            url: "/surveys/" + this.getUuid() + "/votes",
+            type: "POST",
+            data: JSON.stringify({ happiness: happiness, comment: comment }),
+            contentType: "application/json; charset=utf-8"
+        }).done(function() {
+            new Votes().voted();
+        }).fail(function() {
+            $( "#voting-error" ).show();
+            $("#button-vote").removeClass("is-loading");
+            $("#button-vote").prop('disabled', false);
+        });
+    }
+
+    alreadyVoted() {
+        return localStorage.getItem(this.getUuid()) != null;
+    }
+
+    voted() {
+        localStorage.setItem(this.getUuid(), '1');
+        $("#voting-complete").show();
+        $("#self-promotion").show();
+        $("form[name=vote]").hide();
+    }
+
+    getUuid() {
+        const pathname = window.location.pathname;
+
+        const path = pathname.split("/");
+        if (path[2] !== "surveys") {
+            return null;
+        }
+        if (path[4] !== "votes") {
+            return null;
+        }
+
+        return path[3];
+    }
+
+    resetNotifications() {
+        $(".notification.is-hidden").hide().removeClass("is-hidden");
+        $("#self-promotion").hide().removeClass("is-hidden");
+    }
+
+    resetForm() {
+        $(".help").each(function (index) {
+            $(this).hide().removeClass("is-hidden");
+        });
     }
 }
 
-$( document ).ready(function() {
-    init();
+$(document).ready(function() {
+    new Votes().init();
 });
