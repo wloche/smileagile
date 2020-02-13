@@ -79,7 +79,7 @@
                 {% trans 'My teams' %}
             </a>
 
-            {% if isGranted('users.canReadAny') %}
+            {% if hasRole('users.canReadAny') %}
             <a class="navbar-item" href="/views/users">
                 {% trans 'Users' %}
             </a>

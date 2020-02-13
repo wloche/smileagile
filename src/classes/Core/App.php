@@ -77,20 +77,22 @@ class App
 //            return new MyController($c->get(‘db’));
 //        };
 
+        $authAclMiddleware = new \Auth\AclMiddleware($container);
+
         // Add Twig-View Middleware
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
         $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
-        $app->add($twigMiddleware);
-        $twig->addExtension(new \Core\Twig\AppExtension());
+        $app->addMiddleware($twigMiddleware);
+        $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
-        $app->add(new \Core\Middleware\Redirect($container));
-        $app->add(new \Auth\AclMiddleware($container));
-        $app->add(new \Core\ResourcesMiddleware($container));
+        $app->addMiddleware(new \Core\Middleware\Redirect($container));
+        $app->addMiddleware($authAclMiddleware);
+        $app->addMiddleware(new \Core\ResourcesMiddleware($container));
 
         $this->_setRoutes($app);
 
@@ -98,7 +100,7 @@ class App
         $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
         $logger->pushHandler($rotating);
 
-        $app->add(new JwtAuthentication([
+        $app->addMiddleware(new JwtAuthentication([
             'secure' => true,
             'secret' => Env::getJwtSecret(),
             'relaxed' => Env::getRelaxedHosts(),
@@ -116,10 +118,10 @@ class App
         ]));
 
         //--- Set localization
-        $app->add(new \Core\Middleware\Localization($container));
+        $app->addMiddleware(new \Core\Middleware\Localization($container));
 
         $contentLengthMiddleware = new ContentLengthMiddleware();
-        $app->add($contentLengthMiddleware);
+        $app->addMiddleware($contentLengthMiddleware);
 
         // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
         $app->addRoutingMiddleware();
@@ -143,8 +145,8 @@ class App
         $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
         $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 
-        $app->add($errorMiddleware);
-        $app->add(new \Tuupola\Middleware\ServerTimingMiddleware);
+        $app->addMiddleware($errorMiddleware);
+        $app->addMiddleware(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
     }

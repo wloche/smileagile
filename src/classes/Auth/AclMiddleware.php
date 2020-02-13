@@ -31,10 +31,13 @@ class AclMiddleware implements MiddlewareInterface
     private $_container;
 
     /** @var string Permissions */
-    private static $permission = '';
+    private $permission = '';
 
     /** @var bool Is the user logged? */
-    private static $isLogged = false;
+    private $isLogged = false;
+
+    /** @var \Roles\Entities */
+    private $roles;
 
     /**
      * AclMiddleware constructor
@@ -56,11 +59,25 @@ class AclMiddleware implements MiddlewareInterface
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        self::$isLogged = (array_key_exists('token', $request->getCookieParams()));
+        $this->isLogged = (array_key_exists('token', $request->getCookieParams()));
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
-        self::$permission = $permission;
+        $this->permission = $permission;
+
+        $token = $request->getAttribute('token');
+        var_dump($token);
+
+        if (!$token && $this->isLogged) {
+            $token = $request->getCookieParams()['token'];
+            var_dump($token);
+        }
+        if (is_array($token) && array_key_exists('user-id', $token)) {
+//            $this->isLogged = true;
+
+            $mapper = new \Roles\Mapper($this->_container->get('db'));
+            $this->roles = $mapper->getByUserId($token['user-id']);
+        }
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
             $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
@@ -69,16 +86,12 @@ class AclMiddleware implements MiddlewareInterface
 
         $resource = $request->getAttribute('resource');
         if ($resource !== null && $permission !== Acl::PRIVILEGE_GUEST) {
-            $token = $request->getAttribute('token');
-            if (!is_array($token) || !array_key_exists('user-id', $token)) {
+            if (!$this->isLogged) {
                 $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
                 throw new Unauthorized('Resource is protected and not logged in');
             }
 
-            $mapper = new \Roles\Mapper($this->_container->get('db'));
-            $roles = $mapper->getByUserId($token['user-id']);
-
-            $bl = $this->_check($roles, $resource, $permission);
+            $bl = $this->_check($resource, $permission);
             if (!$bl) {
                 $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
                 throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
@@ -98,17 +111,16 @@ class AclMiddleware implements MiddlewareInterface
     /**
      * Check for all the roles the user have, if at least one works
      *
-     * @param \Roles\Entities $roles
      * @param ResourceInterface $resource
      * @param string $privilege
      *
      * @return bool
      */
-    private function _check($roles, $resource, $privilege): bool
+    private function _check($resource, $privilege): bool
     {
         $acl = new \Auth\Acl();
 
-        foreach ($roles as $role) {
+        foreach ($this->roles as $role) {
             /** @var $role RoleInterface */
             if ($acl->isAllowed($role, $resource, $privilege)) {
                 return true;
@@ -122,9 +134,9 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return bool
      */
-    public static function isLogged(): bool
+    public function isLogged(): bool
     {
-        return self::$isLogged;
+        return $this->isLogged;
     }
 
     /**
@@ -132,9 +144,20 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return string
      */
-    public static function getPermission(): string
+    public function getPermission(): string
     {
-        return self::$permission;
+        return $this->permission;
+    }
+
+    /**
+     * Return the current permission
+     * @param string $role
+     * @return bool
+     */
+    public function hasRole($role): bool
+    {
+        var_dump($this->roles);
+        return true;
     }
 
 }
