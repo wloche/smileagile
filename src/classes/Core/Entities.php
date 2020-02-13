@@ -8,7 +8,7 @@
 namespace Core;
 
 use Core\Exception\Runtime;
-use Zend\Permissions\Acl\ProprietaryInterface;
+use Laminas\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entities

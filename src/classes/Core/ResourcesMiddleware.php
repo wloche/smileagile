@@ -10,7 +10,7 @@ namespace Core;
 use Core\Exception\Range;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
-use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;

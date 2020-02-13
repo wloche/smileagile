@@ -11,8 +11,8 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
-use Zend\Permissions\Acl\ProprietaryInterface;
-use Zend\Permissions\Acl\Role\RoleInterface;
+use Laminas\Permissions\Acl\ProprietaryInterface;
+use Laminas\Permissions\Acl\Role\RoleInterface;
 
 
 /**

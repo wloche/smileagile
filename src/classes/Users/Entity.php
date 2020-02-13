@@ -9,8 +9,8 @@ namespace Users;
 
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
-use Zend\Permissions\Acl\ProprietaryInterface;
-use Zend\Permissions\Acl\Resource\ResourceInterface;
+use Laminas\Permissions\Acl\ProprietaryInterface;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Entity

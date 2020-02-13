@@ -9,8 +9,8 @@ namespace Teams;
 
 use \Core\Exception\Range;
 use Core\Exception\Runtime;
-use Zend\Permissions\Acl\Resource\ResourceInterface;
-use Zend\Permissions\Acl\ProprietaryInterface;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use Laminas\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entity
