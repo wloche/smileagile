@@ -7,6 +7,7 @@
 
 namespace Auth;
 
+use Lcobucci\JWT\Parser;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
@@ -29,6 +30,9 @@ class AclMiddleware implements MiddlewareInterface
 
     /** @var Container */
     private $_container;
+
+    /** @var int */
+    private $userId = 0;
 
     /** @var string Permissions */
     private $permission = '';
@@ -59,24 +63,29 @@ class AclMiddleware implements MiddlewareInterface
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        $this->isLogged = (array_key_exists('token', $request->getCookieParams()));
-
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
         $this->permission = $permission;
 
         $token = $request->getAttribute('token');
-        var_dump($token);
-
-        if (!$token && $this->isLogged) {
-            $token = $request->getCookieParams()['token'];
-            var_dump($token);
-        }
         if (is_array($token) && array_key_exists('user-id', $token)) {
-//            $this->isLogged = true;
+            $this->userId = $token['user-id'];
+            $this->isLogged = true;
+        } else {
+            $this->isLogged = (array_key_exists('token', $request->getCookieParams()));
 
+            if ($this->isLogged) {
+                $token = $request->getCookieParams()['token'];
+
+                $token = (new Parser())->parse($token); // Parses from a string
+                $token->getClaims(); // Retrieves the token claims
+                $this->userId = $token->getClaim('user-id');
+            }
+        }
+
+        if ($this->userId) {
             $mapper = new \Roles\Mapper($this->_container->get('db'));
-            $this->roles = $mapper->getByUserId($token['user-id']);
+            $this->roles = $mapper->getByUserId($this->userId);
         }
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
@@ -156,8 +165,7 @@ class AclMiddleware implements MiddlewareInterface
      */
     public function hasRole($role): bool
     {
-        var_dump($this->roles);
-        return true;
+        return $this->roles->has($role);
     }
 
 }
