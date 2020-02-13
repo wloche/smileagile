@@ -22,6 +22,7 @@ List the users
         <th>{% trans 'Middle Name' %}</th>
         <th>{% trans 'Last Name' %}</th>
         <th>{% trans 'Email' %}</th>
+        <th>{% trans 'Language' %}</th>
 
         <th>{% trans 'Plan' %}</th>
 
@@ -40,6 +41,7 @@ List the users
         <th>{% trans 'Middle Name' %}</th>
         <th>{% trans 'Last Name' %}</th>
         <th>{% trans 'Email' %}</th>
+        <th>{% trans 'Language' %}</th>
 
         <th>{% trans 'Plan' %}</th>
 
@@ -66,6 +68,8 @@ List the users
                     <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span>
                 {% endif %}
             </td>
+
+            <td>{{ user.getLanguage() }}</td>
 
             <td>
                 {{ user.getPlan() }}
