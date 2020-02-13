@@ -75,11 +75,13 @@
                 {% trans 'Documentation' %}
             </a>
 
+            {% if hasRole('TEAMS.OWNER') %}
             <a class="navbar-item" href="/views/teams">
                 {% trans 'My teams' %}
             </a>
+            {% endif %}
 
-            {% if isGranted('users.canReadAny') %}
+            {% if hasRole('USERS.ADMIN') %}
             <a class="navbar-item" href="/views/users">
                 {% trans 'Users' %}
             </a>

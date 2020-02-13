@@ -20,6 +20,17 @@ use Core\Locale;
  */
 class AppExtension extends AbstractExtension
 {
+    /** @var AclMiddleware */
+    private $aclMiddleware;
+
+    /**
+     * AppExtension constructor.
+     * @param AclMiddleware $aclMiddleware
+     */
+    public function __construct(AclMiddleware $aclMiddleware)
+    {
+        $this->aclMiddleware = $aclMiddleware;
+    }
 
     /**
      * Return the filters to make visible withing the Twig templates
@@ -43,7 +54,7 @@ class AppExtension extends AbstractExtension
      * - @uses currentLocale()
      * - @uses aclPermission()
      * - @uses isLogged()
-     * - @uses isGranted()
+     * - @uses hasRole()
      *
      * @return array
      */
@@ -58,7 +69,7 @@ class AppExtension extends AbstractExtension
             new TwigFunction('currentLocale',     [$this, 'currentLocale']),
             new TwigFunction('aclPermission',     [$this, 'aclPermission']),
             new TwigFunction('isLogged',          [$this, 'isLogged']),
-            new TwigFunction('isGranted',         [$this, 'isGranted']),
+            new TwigFunction('hasRole',           [$this, 'hasRole']),
         ];
     }
 
@@ -129,7 +140,7 @@ class AppExtension extends AbstractExtension
      */
     public function aclPermission(): string
     {
-        return AclMiddleware::getPermission();
+        return $this->aclMiddleware->getPermission();
     }
 
     /**
@@ -141,21 +152,21 @@ class AppExtension extends AbstractExtension
      */
     public function isLogged(): bool
     {
-        return AclMiddleware::isLogged();
+        return $this->aclMiddleware->isLogged();
     }
 
     /**
-     * Return whether the the current user is granted
+     * Return whether the the current user has a given role
      *
-     * @param string $permission Permission
+     * @param string $role Role
      *
      * @return bool
      *
      * @todo Implement Acl check
      */
-    public function isGranted($permission): bool
+    public function hasRole($role): bool
     {
-        return true;
+        return $this->aclMiddleware->hasRole($role);
     }
 
 }
