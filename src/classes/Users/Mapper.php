@@ -244,7 +244,39 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['user_id' => $user->getUserId()]);
 
         if (!$result) {
-            throw new Runtime("could not update record: {$stmt->errorInfo()}");
+            throw new Runtime("could not update connected_on: {$stmt->errorInfo()}");
+        }
+
+        return $this->getById($user->getId());
+    }
+
+    /**
+     * Update language
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function updateLanguage(Entity $user): Entity
+    {
+
+        $sql = 'update user
+            set language = :language, updated_on = now()
+            where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'user_id'  => $user->getUserId(),
+                'language' => $user->getLanguage()
+            ]
+        );
+
+        if (!$result) {
+            throw new Runtime("could not update language: {$stmt->errorInfo()}");
         }
 
         return $this->getById($user->getId());

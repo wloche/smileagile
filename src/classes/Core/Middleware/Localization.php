@@ -12,6 +12,9 @@ namespace Core\Middleware;
 use Core\Exception\Runtime;
 use Core\Locale;
 use Core\Env;
+
+use Core\Settings;
+
 use HansOtt\PSR7Cookies\InvalidArgumentException;
 use HansOtt\PSR7Cookies\SetCookie;
 use Psr\Http\Server\MiddlewareInterface;
@@ -27,6 +30,9 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 class Localization implements MiddlewareInterface
 {
+
+    /** @var string */
+    private const PARAM_NAME = 'lang';
 
     /** @var Container */
     private $_container;
@@ -51,45 +57,89 @@ class Localization implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $lang = \Core\Request::getCookieParam($request, 'lang');
-        $queryLang = \Core\Request::getQueryParam($request, 'lang');
+        $lang = \Core\Request::getCookieParam($request, self::PARAM_NAME);
+        $queryLang = \Core\Request::getQueryParam($request, self::PARAM_NAME);
 
         $cookie = null;
-
-        if ($queryLang && $queryLang !== $lang) {
-            //--- Set the lang cookie, server side
-            try {
-                $cookie = new SetCookie(
-                    'lang',
-                    $queryLang,
-                    time() + 3600*24*500,
-                    '/',
-                    '',
-                    !Env::isDev(),
-                    true,
-                    'strict'
-                );
-                $lang = $queryLang;
-            } catch (InvalidArgumentException $e) {
-                $this->getModule('logger')->addError($e->getMessage());
-                throw new Runtime('Cannot set the lang cookie');
-            }
-        }
-
-        if (!$lang && array_key_exists('HTTP_ACCEPT_LANGUAGE', $_SERVER)) {
+        $setLanguage = ($queryLang && $queryLang !== $lang);
+        if ($setLanguage) {
+            $lang = $queryLang;
+        } elseif (!$lang && array_key_exists('HTTP_ACCEPT_LANGUAGE', $_SERVER)) {
             //--- Most likely coming from POSTMAN of XHR: don't need any translations
             $lang = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         }
 
         $locales = Locale::parseHttpAcceptLanguage($lang);
+        $locale = Locale::setLocale($locales);
 
-        Locale::setLocale($locales);
+        if ($setLanguage) {
+            $this->_container->get('logger')->addInfo('Set to ' . $locale);
 
-        if ($cookie) {
+            //--- Set the lang cookie, server side
+            $request = $request->withAttribute('userLanguage', $locale);
+            $cookie = $this->setCookie($locale);
+
             return $cookie->addToResponse($handler->handle($request));
         } else {
             return $handler->handle($request);
         }
     }
 
+    /**
+     * Unset the 'lang' cookie
+     *
+     * Somehow, SetCookie::thatDeletesCookie() Doesn't work
+     *
+     * @return SetCookie
+     * @throws Runtime
+     */
+    public static function unsetCookie(): SetCookie
+    {
+        try {
+            $cookie = new SetCookie(
+                self::PARAM_NAME,
+                'deleted',
+                1,
+                '/',
+                '',
+                !Env::isDev(),
+                true,
+                'strict'
+            );
+        } catch (InvalidArgumentException $e) {
+            //$this->_container->get('logger')->addError($e->getMessage());
+            throw new Runtime('Cannot unset the lang cookie');
+        }
+
+        return $cookie;
+    }
+
+    /**
+     * Set the 'lang' cookie
+     *
+     * @param $locale
+     * @return SetCookie
+     * @throws Runtime
+     * @throws \DI\DependencyException
+     * @throws \DI\NotFoundException
+     */
+    private function setCookie($locale): SetCookie
+    {
+        try {
+            $cookie = new SetCookie(
+                self::PARAM_NAME,
+                $locale,
+                time() + Settings::getInstance()->jwt->expiration + 10,
+                '/',
+                '',
+                !Env::isDev(),
+                true,
+                'strict'
+            );
+        } catch (InvalidArgumentException $e) {
+            $this->_container->get('logger')->addError($e->getMessage());
+            throw new Runtime('Cannot set the lang cookie');
+        }
+        return $cookie;
+    }
 }

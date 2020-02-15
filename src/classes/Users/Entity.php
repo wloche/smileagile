@@ -257,7 +257,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function setLanguage(string $language): self
     {
-        $this->language = $lastname;
+        $this->language = $language;
         return $this;
     }
     /**

@@ -78,6 +78,7 @@ class App
 //        };
 
         $authAclMiddleware = new \Auth\AclMiddleware($container);
+        $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Twig-View Middleware
         $basePath = '/';
