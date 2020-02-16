@@ -77,7 +77,7 @@ class Localization implements MiddlewareInterface
 
             //--- Set the lang cookie, server side
             $request = $request->withAttribute('userLanguage', $locale);
-            $cookie = $this->setCookie($locale);
+            $cookie = self::setCookie($locale);
 
             return $cookie->addToResponse($handler->handle($request));
         } else {
@@ -107,7 +107,7 @@ class Localization implements MiddlewareInterface
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-            //$this->_container->get('logger')->addError($e->getMessage());
+            trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Cannot unset the lang cookie');
         }
 
@@ -123,7 +123,7 @@ class Localization implements MiddlewareInterface
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
      */
-    private function setCookie($locale): SetCookie
+    public static function setCookie($locale): SetCookie
     {
         try {
             $cookie = new SetCookie(
@@ -137,7 +137,8 @@ class Localization implements MiddlewareInterface
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-            $this->_container->get('logger')->addError($e->getMessage());
+//            $this->_container->get('logger')->addError($e->getMessage());
+            trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Cannot set the lang cookie');
         }
         return $cookie;
