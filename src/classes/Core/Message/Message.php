@@ -10,6 +10,7 @@ namespace Core\Message;
 use Core\Env;
 use Core\Exception\Dev;
 use Core\Exception\Runtime;
+use Core\Locale;
 use Core\Message\Transport\Mail;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Users\Entity as UsersEntity;
@@ -119,6 +120,11 @@ abstract class Message
      */
     public function send(): void
     {
+        //--- Switch the locale to the recipient's
+        $currentLocale = Locale::getLocale();
+        $locales = Locale::parseHttpAcceptLanguage($this->getToUser()->getLanguage());
+        Locale::setLocale($locales);
+
         $mail = new Mail();
         $mail
             ->setToUSer($this->getToUser())
@@ -128,6 +134,10 @@ abstract class Message
                 $this->getContext()
             )
             ->send();
+
+        //--- Revert to current user's locale
+        $locales = Locale::parseHttpAcceptLanguage($currentLocale);
+        Locale::setLocale($locales);
     }
 
 }
