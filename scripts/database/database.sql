@@ -26,6 +26,7 @@ CREATE TABLE `team_happiness`.`user` (
                                            `firstname` VARCHAR(255) NOT NULL,
                                            `middlename` VARCHAR(255),
                                            `lastname` VARCHAR(255) NOT NULL,
+                                           `language` VARCHAR(5),
                                            `plan` VARCHAR(20) NOT NULL DEFAULT 'trial',
                                            `plan_expires` date,
                                            `is_email_validated` tinyint NOT NULL default 0,

@@ -19,6 +19,9 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
+use Core\Locale;
+use Core\Middleware\Localization;
+
 use Core\Message\EmailValidation;
 use Core\Message\ActivatedAccount;
 
@@ -105,12 +108,19 @@ class ApiController extends \Core\Controller\Api
                 true,
                 'strict'
             );
+            $response = $cookie->addToResponse($response);
+
+            //--- Set the user's language
+            $locales = Locale::parseHttpAcceptLanguage($user->getLanguage());
+            Locale::setLocale($locales);
+
+            //--- Set the lang cookie, server side
+            $cookie = \Core\Middleware\Localization::setCookie($user->getLanguage());
+            $response = $cookie->addToResponse($response);
         } catch (InvalidArgumentException $e) {
             $this->getModule('logger')->addError($e->getMessage());
             throw new Runtime('Cannot set the cookie');
         }
-
-        $response = $cookie->addToResponse($response);
 
         return $response
             ->withHeader('Content-Type', 'application/json')
@@ -133,7 +143,7 @@ class ApiController extends \Core\Controller\Api
     {
         try {
             // Set a cookie to delete a cookie.
-            $cookie = new SetCookie(
+            $tokenCookie = new SetCookie(
                 'token',
                 'deleted',
                 1,
@@ -143,12 +153,13 @@ class ApiController extends \Core\Controller\Api
                 true,
                 'strict'
             );
+            $response = $tokenCookie->addToResponse($response);
+            $response = Localization::unsetCookie()->addToResponse($response);
+
         } catch (InvalidArgumentException $e) {
             $this->getModule('logger')->addError($e->getMessage());
-            throw new Runtime('Cannot delete the cookie');
+            throw new Runtime('Cannot delete the lang cookie');
         }
-
-        $response = $cookie->addToResponse($response);
 
         return $response
             ->withHeader('Content-Type', 'application/json')

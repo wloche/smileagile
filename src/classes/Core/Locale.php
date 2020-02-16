@@ -244,7 +244,8 @@ class Locale
                 self::_logError("Original English was returned. Something wrong");
             } else {
                 self::_logNotice("Translated content was returned. ALL GOOD with $locale");
-                return self::$_locale = $locale;
+                self::$_locale = $locale;
+                return self::getHtmlLocale();
             }
         }
 
