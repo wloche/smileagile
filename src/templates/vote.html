@@ -3,24 +3,23 @@
 {% block javascript %}
 <script src="{{ asset('/js/vote.min.js') }}"></script>
 <script>
-    class Votes {
-        getLabel(vote) {
-            const votes = [
-                '{% trans "Extremely Unhappy" %}',
-                '{% trans "Very Unhappy" %}',
-                '{% trans "Unhappy" %}',
-                '{% trans "Happy" %}',
-                '{% trans "Very Happy" %}',
-                '{% trans "Extremely Happy" %}'
-            ];
+class VotesTranslations {
+    getLabel(vote) {
+        const votes = [
+            '{% trans "Extremely Unhappy" %}',
+            '{% trans "Very Unhappy" %}',
+            '{% trans "Unhappy" %}',
+            '{% trans "Happy" %}',
+            '{% trans "Very Happy" %}',
+            '{% trans "Extremely Happy" %}'
+        ];
 
-            if (typeof votes[vote] === 'undefined') {
-                return '{% trans "Out of boundary vote!" %}';
-            }
-            return votes[vote];
+        if (typeof votes[vote] === 'undefined') {
+            return '{% trans "Out of boundary vote!" %}';
         }
+        return votes[vote];
     }
-    /* {% trans "by" %} */
+}
 </script>
 {% endblock %}
 
@@ -88,6 +87,7 @@
         <div class="control">
             <label for="comment">{% trans "Comment:" %}</label>
             <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
+            <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
         </div>
     </div>
 
