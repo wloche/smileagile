@@ -7,6 +7,7 @@
 
 namespace Core\Twig;
 
+use Core\Exception\Runtime;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use Auth\AclMiddleware;
@@ -27,7 +28,7 @@ class AppExtension extends AbstractExtension
      * AppExtension constructor.
      * @param AclMiddleware $aclMiddleware
      */
-    public function __construct(AclMiddleware $aclMiddleware)
+    public function __construct(AclMiddleware $aclMiddleware = null)
     {
         $this->aclMiddleware = $aclMiddleware;
     }
@@ -137,9 +138,13 @@ class AppExtension extends AbstractExtension
      * Return the current permission
      *
      * @return string
+     * @throws Runtime
      */
     public function aclPermission(): string
     {
+        if ($this->aclMiddleware === null) {
+            throw new Runtime(__METHOD__ . '(): Cannot be called when aclMiddleware is not set');
+        }
         return $this->aclMiddleware->getPermission();
     }
 
@@ -147,11 +152,15 @@ class AppExtension extends AbstractExtension
      * Return whether the the current user is logged
      *
      * @return bool
+     * @throws Runtime
      *
      * @todo Implement Acl check
      */
     public function isLogged(): bool
     {
+        if ($this->aclMiddleware === null) {
+            throw new Runtime(__METHOD__ . '(): Cannot be called when aclMiddleware is not set');
+        }
         return $this->aclMiddleware->isLogged();
     }
 
@@ -159,13 +168,16 @@ class AppExtension extends AbstractExtension
      * Return whether the the current user has a given role
      *
      * @param string $role Role
-     *
      * @return bool
+     * @throws Runtime
      *
      * @todo Implement Acl check
      */
     public function hasRole($role): bool
     {
+        if ($this->aclMiddleware === null) {
+            throw new Runtime(__METHOD__ . '(): Cannot be called when aclMiddleware is not set');
+        }
         return $this->aclMiddleware->hasRole($role);
     }
 
