@@ -77,6 +77,22 @@ Edit a user
             </div>
         </div>
     </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Language" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <select class="input is-primary" name="language" id="language" type="se" autofocus autocomplete="language">
+                        <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
+                        <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
+                    </select>
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
 
     {#
     Plan
@@ -195,6 +211,9 @@ Edit a user
             {% endif %}
             <button id="button-submit" class="button is-primary is-medium" type="button">
                 {% trans 'Submit' %}
+            </button>
+            <button id="button-delete" class="button is-danger is-medium is-outlined" type="button">
+                {% trans 'Delete' %}
             </button>
         </div>
     </div>
