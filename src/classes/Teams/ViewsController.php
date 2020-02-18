@@ -83,7 +83,9 @@ class ViewsController extends \Core\Controller\Views
     {
         if (isset($args['operation']) && $args['operation'] === 'new') {
             $title = _('Create a team');
-            $resource = null;
+            $resource = (new Entity([], true))
+            ->setSurveyPattern('%%TEAM%% Sprint %%LAST+1%%')
+            ->setChartFilename('%%TEAM%% Happiness.png');
         } else {
             $resource = $request->getAttribute('resource');
             $title = $resource->getName();

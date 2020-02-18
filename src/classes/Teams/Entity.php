@@ -26,7 +26,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var string uuid */
     protected $uuid;
     /** @var string name */
-    protected $name;
+    protected $name = '';
     /** @var string Survey pattern */
     protected $survey_pattern;
     /** @var string Chart filename */
