@@ -189,11 +189,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Get chart's filename
+     * @param bool $raw If true, return the parameter value, if false, interpret the value (evaluate %%TEAM%%)
      * @return string
      */
-    public function getChartFilename(): ?string
+    public function getChartFilename($raw = true): ?string
     {
-        return $this->chart_filename;
+        if ($raw) {
+            return $this->chart_filename;
+        }
+        //--- Replace the %%TEAM%% token
+        return str_replace('%%TEAM%%', $this->getName(), $this->chart_filename);
     }
 
     /**
