@@ -157,8 +157,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $user;
 
         $sql = 'insert into user
-            (uuid, api_key, email, firstname, middlename, lastname, plan, plan_expires, is_email_validated, is_active, hash) values
-            (:uuid, :api_key, :email, :firstname, :middlename, :lastname, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
+            (uuid, api_key, email, firstname, middlename, lastname, language, plan, plan_expires, is_email_validated, is_active, hash) values
+            (:uuid, :api_key, :email, :firstname, :middlename, :lastname, :language, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
@@ -300,7 +300,7 @@ class Mapper extends \Core\Mapper
 //        }
 
         $sql = 'update user
-            set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname,
+            set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname, language = :language,
                 plan = :plan, plan_expires = :plan_expires, 
                 is_email_validated = :is_email_validated,
                 updated_on = now()
@@ -311,7 +311,7 @@ class Mapper extends \Core\Mapper
             $user->toArray(
                 true,
                 [
-                    'email', 'firstname', 'middlename', 'lastname',
+                    'email', 'firstname', 'middlename', 'lastname', 'language',
                     'plan', 'plan_expires',
                     'is_email_validated',
                     'user_id'
