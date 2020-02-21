@@ -308,6 +308,21 @@ class ApiController extends \Core\Controller\Api
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
+    /**
+     * Update a user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws BadRequest
+     * @throws Conflict
+     * @throws NotFound
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     */
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
