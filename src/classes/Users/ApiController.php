@@ -257,7 +257,16 @@ class ApiController extends \Core\Controller\Api
         //---- Check the user credentials
         $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
-        (new Entity(['email' => 'will@loche.info', 'hash' => '***']))->computeHash($parsedBody['password']);
+
+        (new Entity(
+            [
+                'firstname' => 'Wil',
+                'lastname'  => 'Loche',
+                'email'     => 'will@loche.info',
+                'plan'      => 'beta'
+            ]
+        ))->computeHash($parsedBody['password']);
+
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(200);
