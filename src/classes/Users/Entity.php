@@ -12,6 +12,7 @@ use Core\Exception\Range;
 use Core\Exception\Runtime as RuntimeException;
 use Core\Exception\Env     as EnvException;
 
+use Core\Locale;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
@@ -273,7 +274,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getLanguage(): ?string
     {
-        return $this->language;
+        return $this->language ?? Locale::DEFAULT_LOCALE;
     }
 
     /**
