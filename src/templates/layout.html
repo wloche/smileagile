@@ -8,15 +8,33 @@
     <meta name="keywords" content="Agile, Smile, Smile Agile, Employee Retention, Employee Engagement, Charts, Team, Engagement, Team Engagement, Happiness, Mood" />
     <meta name="author" content="Wilfried Loche" />
 
-    <meta property="og:url"          content="https://www.smileagile.io/" />
-    <meta property="og:type"         content="website" />
-    <meta property="og:title"        content="Smile Agile" />
-    <meta property="og:description"  content="Employee Retention and Engagement by assessing trends in team satisfaction" />
-    <meta property="og:image:url"    content="https://www.smileagile.io/images/og-SmileAgile-en-v3.jpg" />
-    <meta property="og:image:width"  content="1080" />
-    <meta property="og:image:height" content="810" />
+    <meta property="og:url" content="https://www.smileagile.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Smile Agile" />
+    <meta property="og:description" content="Employee Retention and Engagement by assessing trends in team satisfaction" />
+    <meta property="og:image" content="https://www.smileagile.io/images/og-SmileAgile-en-v4.png" />
+    <meta property="og:image:url" content="https://www.smileagile.io/images/og-SmileAgile-en-v4.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    {% if currentLocale() == 'fr-FR' %}
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    {% else %}
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    {% endif %}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@SmileAgile" />
+    <meta name="twitter:creator" content="@wloche" />
 
     <title>{{ page_title | escape }}</title>
+
+    {% if currentLocale() == 'fr-FR' %}
+    <link rel="alternate" hreflang="en" href="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+    {% else %}
+    <link rel="alternate" hreflang="fr" href="https://www.smileagile.io/{{ current_url()|trim('/') }}?lang=fr" />
+    {% endif %}
+
     <script
             src="https://code.jquery.com/jquery-3.4.1.min.js"
             integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
