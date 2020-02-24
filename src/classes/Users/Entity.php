@@ -9,6 +9,10 @@ namespace Users;
 
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
+use Core\Exception\Runtime as RuntimeException;
+use Core\Exception\Env     as EnvException;
+
+use Core\Locale;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
@@ -19,6 +23,10 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
+
+    /** @var string Hashing algorithm */
+    private const HASHING_ALGORITHM = 'sha256';
+
     /** @var int user_id */
     protected $user_id;
     /** @var string uuid */
@@ -266,7 +274,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getLanguage(): ?string
     {
-        return $this->language;
+        return $this->language ?? Locale::DEFAULT_LOCALE;
     }
 
     /**
@@ -397,15 +405,15 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @return bool
      *
-     * @throws \Core\Exception\Env
-     * @throws \Core\Exception\Runtime
+     * @throws EnvException
+     * @throws RuntimeException
      */
     public function checkPassword($password): bool
     {
         $pepper = \Core\Env::getPwdPepper();
-        $pwdPeppered = hash_hmac('sha256', $password, $pepper);
+        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, $pepper);
         if ($pwdPeppered === false) {
-            throw new \Core\Exception\Runtime('Cannot pepper the password');
+            throw new RuntimeException('Cannot pepper the password');
         }
 
         return password_verify($pwdPeppered, $this->hash);
@@ -418,22 +426,21 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @param $password
      *
-     * @throws \Core\Exception\Runtime
-     * @throws \Core\Exception\Env
+     * @throws RuntimeException
+     * @throws EnvException
      */
     public function computeHash($password): void
     {
         $pepper = \Core\Env::getPwdPepper();
-        $pwdPeppered = hash_hmac('sha256', $password, $pepper);
+        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, $pepper);
         if ($pwdPeppered === false) {
-            throw new \Core\Exception\Runtime('Cannot pepper the password');
+            throw new RuntimeException('Cannot pepper the password');
         }
 
         $hash = password_hash($pwdPeppered, PASSWORD_DEFAULT);
         if ($hash === false) {
-            throw new \Core\Exception\Runtime('Cannot compute the hash');
+            throw new RuntimeException('Cannot compute the hash');
         }
-        //var_dump($password, $hash);
         $this->hash = $hash;
     }
 

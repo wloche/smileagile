@@ -12,12 +12,14 @@ declare(strict_types=1);
 
 namespace Users;
 
-use Core\Exception\Conflict;
-use Core\Exception\BadRequest;
-use Core\Exception\Forbidden;
-use Core\Exception\NotImplemented;
-use Core\Exception\Range;
-use Core\Exception\Runtime;
+use Core\Exception\Conflict       as ConflictException;
+use Core\Exception\BadRequest     as BadRequestException;
+use Core\Exception\NotImplemented as NotImplementedException;
+use Core\Exception\Range          as RangeException;
+use Core\Exception\Runtime        as RuntimeException;
+use Core\Exception\NotFound       as NotFoundException;
+use Core\Exception\Env            as EnvException;
+use Core\Exception\Dev            as DevException;
 
 use Core\Locale;
 use Core\Middleware\Localization;
@@ -35,7 +37,6 @@ use HansOtt\PSR7Cookies\SetCookie;
 
 use Core\Env;
 use Auth\Jwt;
-use Core\Exception\NotFound;
 
 /**
  * Class ApiController
@@ -54,11 +55,13 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws BadRequest
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws RangeException
+     * @throws RuntimeException
      * @throws \Core\Exception\Env
+     * @throws \DI\DependencyException
+     * @throws \DI\NotFoundException
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -115,11 +118,11 @@ class ApiController extends \Core\Controller\Api
             Locale::setLocale($locales);
 
             //--- Set the lang cookie, server side
-            $cookie = \Core\Middleware\Localization::setCookie($user->getLanguage());
+            $cookie = Localization::setCookie($user->getLanguage());
             $response = $cookie->addToResponse($response);
         } catch (InvalidArgumentException $e) {
             $this->getModule('logger')->addError($e->getMessage());
-            throw new Runtime('Cannot set the cookie');
+            throw new RuntimeException('Cannot set the cookie');
         }
 
         return $response
@@ -137,7 +140,7 @@ class ApiController extends \Core\Controller\Api
      * @param array $args
      *
      * @return Response
-     * @throws Runtime
+     * @throws RuntimeException
      */
     public function logout(Request $request, Response $response, array $args): Response
     {
@@ -158,7 +161,7 @@ class ApiController extends \Core\Controller\Api
 
         } catch (InvalidArgumentException $e) {
             $this->getModule('logger')->addError($e->getMessage());
-            throw new Runtime('Cannot delete the lang cookie');
+            throw new RuntimeException('Cannot delete the lang cookie');
         }
 
         return $response
@@ -175,11 +178,11 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws BadRequest
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
-     * @throws \Core\Exception\Env
+     * @throws BadRequestException
+     * @throws EnvException
+     * @throws NotFoundException
+     * @throws RangeException
+     * @throws RuntimeException
      */
     public function emailValidation(Request $request, Response $response, array $args): Response
     {
@@ -193,7 +196,7 @@ class ApiController extends \Core\Controller\Api
         //-- Passed: check uuid/token
         if ($user->getUuid() !== $parsedBody['uuid']) {
             $this->getModule('logger')->addError('Uuid not matching');
-            throw new NotFound('Credentials error' . (Env::isDev() ? ' #UUID' : ''));
+            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #UUID' : ''));
         }
 
         $mapper = new Mapper($this->getModule('db'));
@@ -209,24 +212,24 @@ class ApiController extends \Core\Controller\Api
      *
      * @param $parsedBody
      * @return Entity
-     * @throws NotFound
-     * @throws \Core\Exception\Env
-     * @throws Runtime
-     * @throws Range
+     * @throws NotFoundException
+     * @throws EnvException
+     * @throws RuntimeException
+     * @throws RangeException
      */
     private function getCheckUserEmailPassword($parsedBody): Entity
     {
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByEmail($parsedBody['email']);
-        } catch (NotFound $e) {
+        } catch (NotFoundException $e) {
             $this->getModule('logger')->addError('Could not fetch user by email');
-            throw new NotFound('Credentials error' . (Env::isDev() ? ' #email' : ''));
+            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #email' : ''));
         }
 
         if (!$user->checkPassword($parsedBody['password'])) {
             $this->getModule('logger')->addError('Password not matching');
-            throw new NotFound('Credentials error' . (Env::isDev() ? ' #password' : ''));
+            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #password' : ''));
         }
 
         return $user;
@@ -243,18 +246,27 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws BadRequest
-     * @throws Env
-     * @throws Runtime
-     * @throws Range
-     * @throws \Core\Exception\Env
+     * @throws BadRequestException
+     * @throws EnvException
+     * @throws RuntimeException
+     * @throws RangeException
+     * @throws EnvException
      */
     public function password(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
         $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
-        (new Entity(['email' => 'will@loche.info', 'hash' => '***']))->computeHash($parsedBody['password']);
+
+        (new Entity(
+            [
+                'firstname' => 'Wil',
+                'lastname'  => 'Loche',
+                'email'     => 'will@loche.info',
+                'plan'      => 'beta'
+            ]
+        ))->computeHash($parsedBody['password']);
+
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(200);
@@ -269,15 +281,16 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws BadRequest
-     * @throws Conflict
-     * @throws Range
-     * @throws Runtime
-     * @throws \Core\Exception\Env
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws EnvException
+     * @throws DevException
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $this->getModule('logger')->addInfo("POST user");
+        $this->getModule('logger')->addInfo('POST user');
 
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
@@ -291,7 +304,7 @@ class ApiController extends \Core\Controller\Api
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
-                throw new Conflict('User already exist');
+                throw new ConflictException('User already exist');
             }
 
             throw $e;
@@ -308,16 +321,31 @@ class ApiController extends \Core\Controller\Api
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
+    /**
+     * Update a user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     */
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\User expected, got ' . get_class($resource));
+            throw new RuntimeException('\Teams\User expected, got ' . get_class($resource));
         }
 
         $user_id = (int) $args['user_id'];
         if ($resource->getId() !== $user_id) {
-            throw new NotFound('User does not exist');
+            throw new NotFoundException('User does not exist');
         }
 
         /* @var $resource Entity */
@@ -329,7 +357,7 @@ class ApiController extends \Core\Controller\Api
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
-                throw new Conflict('User already exist');
+                throw new ConflictException('User already exist');
             }
 
             throw $e;
@@ -345,7 +373,7 @@ class ApiController extends \Core\Controller\Api
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
-                throw new Conflict('Error updating the roles');
+                throw new ConflictException('Error updating the roles');
             }
 
             throw $e;
@@ -365,11 +393,12 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws BadRequest
-     * @throws NotFound
-     * @throws NotImplemented
-     * @throws Range
-     * @throws Runtime
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws DevException
      */
     public function patch(Request $request, Response $response, array $args): Response
     {
@@ -383,9 +412,9 @@ class ApiController extends \Core\Controller\Api
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getById($user_id);
-        } catch (NotFound $e) {
+        } catch (NotFoundException $e) {
             $this->getModule('logger')->addError("PATCH user #$user_id does not exist");
-            throw new NotFound('User does not exist');
+            throw new NotFoundException('User does not exist');
         }
 
         $this->getModule('logger')->addInfo("PATCH user #{$user->getUserId()}");
@@ -393,13 +422,13 @@ class ApiController extends \Core\Controller\Api
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
-                throw new NotImplemented('Operation ' . $patch->getOp() . ' is not supported');
+                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
             }
 
             try {
                 $user->set($patch->getPath(), $patch->getValue());
-            } catch (NotImplemented $e) {
-                throw new NotImplemented('Path ' . $patch->getPath() . ' is not supported');
+            } catch (NotImplementedException $e) {
+                throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
             }
 
             if ($patch->getPath() === '/is_active') {
