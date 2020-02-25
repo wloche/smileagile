@@ -81,14 +81,7 @@ label[for="survey_pattern"] span {
     color: #fff;
 }
 
-/* About (but generic) */
-.message-body div {
-    margin-top: 1rem;
-}
-.message-body div:first-child {
-    margin-top: 0;
-}
-
+/* About */
 .fa-linkedin {
     color: #0077b5;
     /* #FFFFFF */
