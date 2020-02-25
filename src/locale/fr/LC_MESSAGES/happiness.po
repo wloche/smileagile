@@ -942,7 +942,7 @@ msgid ""
 "The team dashboard for the Scum Master is complete, including the comments "
 "visualization along with the votes."
 msgstr ""
-"Le tableau de bord des équipes du Scrum Master est complète, y compris la "
+"Le tableau de bord des équipes du Scrum Master est complet, y compris la "
 "visualisation des commentaires par votes."
 
 #: /tmp/cache/i18n/guest.home.html.php:140
@@ -1391,7 +1391,7 @@ msgstr "Le nommage des sondages est requis"
 
 #: /tmp/cache/i18n/team.html.php:198
 msgid "..."
-msgstr ""
+msgstr "…"
 
 #: /tmp/cache/i18n/team.html.php:208
 msgid "Filename for the chart:"
