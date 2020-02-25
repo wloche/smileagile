@@ -5,6 +5,7 @@
 
 require __DIR__ . '/../../vendor/autoload.php';
 require __DIR__ . '/classes/FilesystemCache.php';
+require __DIR__ . '/classes/FilesystemLoader.php';
 require __DIR__ . '/classes/SortedFileIterator.php';
 
 $tplDir = realpath(__DIR__ . '/../../src/templates');
@@ -12,7 +13,7 @@ $tmpDir = '/tmp/cache/i18n/';
 
 $cache = new Scripts\FilesystemCache($tmpDir);
 
-$loader = new \Twig\Loader\FilesystemLoader($tplDir);
+$loader = new Scripts\FilesystemLoader($tplDir);
 
 // force auto-reload to always have the latest version of the template
 $twig = new \Twig\Environment($loader, array(
