@@ -73,14 +73,19 @@ class SurveyPattern
             $p = str_replace('%%TEAM%%', $this->_team->getName(), $p);
         }
 
-        if ($this->_lastSurvey !== null && preg_match('/%%LAST\+(\d)%%/', $p, $matches) === 1) {
+        if (preg_match('/%%LAST\+(\d)%%/', $p, $matches) === 1) {
             $match = $matches[0];      // f.e. %%LAST+2%%
             $incr = (int) $matches[1]; // increment = LAST + incr
 
-            $lastName = $this->_lastSurvey->getName();
-            $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
-            $newIncr = $lastIncr + $incr;
-            $p = str_replace($match, $newIncr, $p);
+            if ($this->_lastSurvey !== null) {
+                $lastName = $this->_lastSurvey->getName();
+                $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
+                $newIncr = $lastIncr + $incr;
+                $p = str_replace($match, $newIncr, $p);
+            } else {
+                //--- Set the sequence
+                $p = str_replace($match, '1', $p);
+            }
         }
 
         if (strpos($p, '%%') !== false) {
