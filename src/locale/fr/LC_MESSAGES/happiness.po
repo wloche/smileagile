@@ -1022,7 +1022,7 @@ msgstr "Si le code est open source, AWS n’est pas gratuit pour autant !"
 
 #: /tmp/cache/i18n/guest.home.html.php:217
 msgid ""
-"I'm planning on proposing a cheap pricing, not to make tons or profit "
+"I'm planning on proposing a cheap pricing, not to make tons of profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
 "Je réfléchis à une grille tarifaire avantageuse, non pas pour devenir "

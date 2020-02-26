@@ -906,7 +906,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:217
 msgid ""
-"I'm planning on proposing a cheap pricing, not to make tons or profit "
+"I'm planning on proposing a cheap pricing, not to make tons of profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
 
