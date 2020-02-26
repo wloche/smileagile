@@ -83,12 +83,14 @@ Edit a user
         </div>
         <div class="field-body">
             <div class="field">
-                <p class="control">
-                    <select class="input is-primary" name="language" id="language" type="se" autofocus autocomplete="language">
-                        <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
-                        <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
-                    </select>
-                </p>
+                <div class="control">
+                    <div class="select">
+                        <select name="language" id="language" type="se" autofocus autocomplete="language">
+                            <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
+                            <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
+                        </select>
+                    </div>
+                </div>
                 <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
             </div>
         </div>
