@@ -22,7 +22,7 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 22;
+    private const VERSION_MINOR = 23;
     /** @var int Patch version */
     private const VERSION_PATCH = 0;
 

@@ -32,7 +32,12 @@ class Guest extends Abstracts
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::documentation() */
         $group->get('/guest/documentation', GuestViewsController::class . ':documentation')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.documentation');
+        /* @uses GuestViewsController::smStepByStep() */
+        $group->get('/guest/documentation/ScrumMaster-StepByStep', GuestViewsController::class . ':smStepByStep')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.smStepByStep');
         /* @uses GuestViewsController::contact() */
         $group->get('/guest/contact', GuestViewsController::class . ':contact')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
