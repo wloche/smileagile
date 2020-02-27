@@ -29,7 +29,7 @@ class FilesystemLoader extends \Twig\Loader\FilesystemLoader
     }
 
     /**
-     * Get all Slim/Twig functions declared in @link Slim\Views\TwigExtension
+     * Get all Slim/Twig functions declared in @link \Slim\Views\TwigExtension
      * @return array
      */
     private static function getAllTwigExtensionFunctions(): array
