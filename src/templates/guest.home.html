@@ -88,6 +88,22 @@ Home template
     </div>
 
     <div class="column">
+        <article class="message is-info" id="tldr">
+            <div class="message-header">
+                {% trans "TL;DR" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <p>
+                        {% trans "You are a scrum master willing to start using this awesone product?" %}
+                    </p>
+                    <p>
+                        {% trans "Here you go: " %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>.
+                    </p>
+                </div>
+            </div>
+        </article>
+
         <article class="message is-info" id="contact">
             <div class="message-header">
                 {% trans "Contact" %}

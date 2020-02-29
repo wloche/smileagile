@@ -182,3 +182,8 @@ img.is-vbottom {
 table.is-clickable td, ul.is-clickable li {
     cursor: pointer;
 }
+
+/* Documentation */
+img.screenshot {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(50, 152, 220, 0.5);
+}

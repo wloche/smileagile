@@ -78,6 +78,24 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the SM step by step doc
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function smStepByStep(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.sm-step-by-step.html', [
+            'page_title' => sprintf(_('%s: SM step by step'), Env::getName())
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the contact
      *
      * @param Request  $request

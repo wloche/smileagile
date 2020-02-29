@@ -5,6 +5,7 @@ Documentation
 
 {% block content %}
 <div class="list is-hoverable">
+    <a class="list-item" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>
     <a class="list-item" href="#product">{% trans "Product" %}</a>
     <a class="list-item" href="#storage">{% trans "Storage" %}</a>
     <a class="list-item" href="#coding">{% trans "Coding" %}</a>
@@ -32,7 +33,7 @@ Documentation
                     </p>
                     <p>
                         {% trans "This basic web page invites the member to vote: "%}
-                        <img src="/images/documentation/product-vote.gif" height="544" width="873" alt="{% trans 'Vote form' %}"/>
+                        <img class="screenshot" src="/images/documentation/product-vote.gif" height="544" width="873" alt="{% trans 'Vote form' %}"/>
                     </p>
                 </div>
 
@@ -40,15 +41,15 @@ Documentation
                     <h2 class="subtitle is-3">{% trans "Scrum Master" %}</h2>
                     <p>
                         {% trans "As a ScrumMaster, you have a dashboard of your teams to manage them and their surveys:" %}
-                        <img src="/images/documentation/product-myTeams-EN_v0.21.png" height="524" width="1226" alt="{% trans 'My teams dashboard' %}"/>
+                        <img class="screenshot" src="/images/documentation/product-myTeams-EN_v0.21.png" height="524" width="1226" alt="{% trans 'My teams dashboard' %}"/>
                     </p>
                     <p>
                         {% trans "You can have an overview of the votes and comments:" %}
-                        <img src="/images/documentation/product-carousel_votes.png" height="634" width="829" alt="{% trans 'Carousel on all votes and comments' %}"/>
+                        <img class="screenshot" src="/images/documentation/product-carousel_votes.png" height="634" width="829" alt="{% trans 'Carousel on all votes and comments' %}"/>
                     </p>
                     <p>
                         {% trans "And of course you can follow the trend of your team's happiness:" %}
-                        <img src="/images/documentation/chart-grumpy.png" height="450" width="900" alt="{% trans 'Happiness chart' %}"/>
+                        <img class="screenshot" src="/images/documentation/chart-grumpy.png" height="450" width="900" alt="{% trans 'Happiness chart' %}"/>
                     </p>
                 </div>
             </div>
@@ -217,31 +218,31 @@ Documentation
 
                     <p>
                         {% trans "Opening the tool:" %}
-                        <img src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt="{% trans '' %}"/>
                     </p>
                     <p>
                         {% set dotPo %}
                         {% trans "Click the button 'Edit a Translation' and choose the %s file of the language you'd like to improve:" %}
                         {% endset %}
                         {{ var|default(dotPo|trans|format('<code>.PO</code>'))|raw }}
-                        <img src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="{% trans '' %}"/>
                     </p>
                     <p>
                         {% set dotPot %}
                         {% trans "Updating the translations using 'Catalog/Update from the %s file...':" %}
                         {% endset %}
                         {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
-                        <img src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="{% trans '' %}"/>
                     </p>
                     <p>
                         {% trans "Correct/add a missing translation:" %}
-                        <img src="/images/documentation/i18n-03_poedit-edit.png" height="696" width="625" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-edit.png" height="696" width="625" alt="{% trans '' %}"/>
                     </p>
                     <p>
                         {% trans "Once your translations are done, save your work via the 'Save' button:" %}
-                        <img src="/images/documentation/i18n-04_poedit-save.png" height="100" width="625" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-04_poedit-save.png" height="100" width="625" alt="{% trans '' %}"/>
                         {% trans "For a mysterious reason, you might have this error message, simply discard it:" %}
-                        <img src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="{% trans '' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="{% trans '' %}"/>
                     </p>
                     <p>
                         {% set dotPoMo %}
@@ -262,7 +263,7 @@ Documentation
                         {% endset %}
                         {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
                         {% trans "Select the language you'd like to provide a translation:" %}
-                        <img src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans 'Language selection' %}"/></p>
+                        <img class="screenshot" src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans 'Language selection' %}"/></p>
                     <p>
                         {% set dotPoMo %}
                         {% trans "When saving the %s and %s files, the structure has to be followed:" %}
@@ -271,7 +272,7 @@ Documentation
                         <code>~/src/locale/{language}[-{optional region}]/LC_MESSAGES</code>
                         {% trans "And the filename has to be:" %}
                         <code>happiness.po</code>
-                        <img src="/images/documentation/i18n-10_poedit-new_language-save.png" height="367" width="642" alt="{% trans 'Save as...' %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-10_poedit-new_language-save.png" height="367" width="642" alt="{% trans 'Save as...' %}"/>
                     </p>
 
                     <h3 class="subtitle is-4">{% trans "Eager for a quick win?" %}</h3>
