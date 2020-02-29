@@ -75,7 +75,7 @@ msgstr "Ton compte a été activé par l’administrateur."
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:63
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:143
 msgid "Click on the button bellow to log in."
-msgstr "Clic sur le bouton ci-dessous pour t’identifier."
+msgstr "Clique sur le bouton ci-dessous pour t’identifier."
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
@@ -109,7 +109,7 @@ msgstr "Tu y es presque !"
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:141
 msgid "Click on the button bellow to validate your email."
-msgstr "Clic sur le bouton ci-dessous pour valider ton mal."
+msgstr "Clique sur le bouton ci-dessous pour valider ton mal."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:63
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
@@ -783,7 +783,7 @@ msgid ""
 "Click the button 'Edit a Translation' and choose the %s file of the language "
 "you'd like to improve:"
 msgstr ""
-"Clic le bouton ‘Editer une traduction’ et choisis le fichier %s "
+"Clique le bouton ‘Editer une traduction’ et choisis le fichier %s "
 "correspondant à la langue que tu veux améliorer :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:534
@@ -1260,7 +1260,7 @@ msgstr "Un seul clic pour lancer le processus"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:171
 msgid "First thing first: Click on the top right button: %signUpButton%"
 msgstr ""
-"Avant toute chose : Clic sur le bouton en haut à droite : %signUpButton%"
+"Avant toute chose : clique sur le bouton en haut à droite : %signUpButton%"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:179
 msgid "Registration"
@@ -1292,7 +1292,7 @@ msgstr "Inscription : ton plan"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:214
 msgid "Almost there, click on the Sign up button:"
-msgstr "Tu y es presque, clic sur le bouton d’enregistrement :"
+msgstr "Tu y es presque, clique sur le bouton d’enregistrement :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:219
 msgid "Sign up: Sign up button"
@@ -1324,7 +1324,7 @@ msgstr "Tu devrais recevoir un mél comme ci-dessous,"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:276
 msgid "click on the button '%validateEmailText%':"
-msgstr "Clic sur le bouton ‘%validateEmailText%’:"
+msgstr "Clique sur le bouton ‘%validateEmailText%’:"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:281
 msgid "Sign up: Email received"
@@ -1333,7 +1333,8 @@ msgstr "Inscription : Mél reçu"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:293
 msgid "Type again your credentials and click on '%SubmitText%':"
 msgstr ""
-"Remplis à nouveau tes identifiants de connexion et clic sur ‘%SubmitText%’ :"
+"Remplis à nouveau tes identifiants de connexion et clique sur ‘%SubmitText"
+"%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:298
 msgid "Sign up: Email validation submit"
@@ -1372,7 +1373,7 @@ msgstr "Inscription : mél confirmant l’activation du compte"
 msgid ""
 "Finally, you can start enjoying the product, just click on '%LogInText%'!"
 msgstr ""
-"Enfin, tu peux de donner aux joies du produit, clic sur ‘%LogInText%’ !"
+"Enfin, tu peux de donner aux joies du produit, clique sur ‘%LogInText%’ !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:362
 msgid "Assumption: you are logged in."
@@ -1391,7 +1392,7 @@ msgid ""
 "First thing first: click on the '%MyTeamsText%' from the menu to get the "
 "following form."
 msgstr ""
-"Premier pas : clic sur le menu ‘%MyTeamsText%’ pour voir le formulaire "
+"Premier pas : clique sur le menu ‘%MyTeamsText%’ pour voir le formulaire "
 "suivant."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:377
@@ -1401,7 +1402,7 @@ msgstr "Ajouter une équipe"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:381
 msgid "Then click on the link '%plusButton%%AddTeamText%'."
-msgstr "Ensuite clic sur le lien ‘%plusButton%%AddTeamText%’."
+msgstr "Ensuite clique sur le lien ‘%plusButton%%AddTeamText%’."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:386
 msgid "Create a team: Form"
@@ -1413,7 +1414,7 @@ msgid ""
 "surveys, then click on '%SubmitText%':"
 msgstr ""
 "Indique le nom de ton équipe, tu peux changer les valeurs par défaut pour le "
-"dommage des sondages, ensuite clic sur ‘%SubmitText%’ :"
+"dommage des sondages, ensuite clique sur ‘%SubmitText%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:396
 msgid "Create a team: Fill in your team name"
@@ -1444,7 +1445,7 @@ msgstr "Depuis la liste ‘%MyTeamsText%’, clique sur le bouton %plusButton% :
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443
 msgid "Create a survey: Click on +"
-msgstr "Créer un sondage : Clic sur +"
+msgstr "Créer un sondage : clique sur +"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:448
 msgid "Thanks to the naming pattern, the survey name is filled in by default:"
@@ -1833,7 +1834,7 @@ msgstr "Le sondage a été crée."
 #: /tmp/cache/i18n/teams.html.php:87
 #, php-format
 msgid "Click on the %s icon to see and share its link."
-msgstr "Clic sur l’icône %s pour voir et partager le lien."
+msgstr "Clique sur l’icône %s pour voir et partager le lien."
 
 #: /tmp/cache/i18n/teams.html.php:107
 msgid "The survey has been closed."
@@ -1842,7 +1843,7 @@ msgstr "Le sondage a été fermé."
 #: /tmp/cache/i18n/teams.html.php:113
 #, php-format
 msgid "Click on the %s icon to see the chart."
-msgstr "Clic sur l’icône %s pour voir le graphique."
+msgstr "Clique sur l’icône %s pour voir le graphique."
 
 #: /tmp/cache/i18n/teams.html.php:152
 msgid "close"
