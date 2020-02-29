@@ -15,6 +15,8 @@ Documentation
     <a class="list-item" href="#charts-comments">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Enjoy the results" %}</a>
 </div>
 
+{% set MyTeamsText %}{% trans "My teams" %}{% endset %}
+{% set SubmitText %}{% trans "Submit" %}{% endset %}
 {% set counter = 0 %}
 <div class="columns is-multiline is-desktop">
 
@@ -92,7 +94,6 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-3">{% trans "Validate your email" %}</h2>
                     <p>
-                        {% set SubmitText %}{% trans "Submit" %}{% endset %}
                         {% trans %}Type again your credentials and click on '{{ SubmitText }}':{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-11-email_validation.png"
                              height="788" width="1538" alt="{% trans 'Sign up: Email validation submit' %}"/></p>
@@ -111,8 +112,39 @@ Documentation
                              height="849" width="563" alt="{% trans 'Sign up: Activated account mail' %}"/></p>
                     <p>
                         {% set LogInText %}{% trans "Log in" %}{% endset %}
-                        {% trans %}Finally, you can start enyoing the product, just click on '{{ LogInText }}'!{% endtrans %}
+                        {% trans %}Finally, you can start enjoying the product, just click on '{{ LogInText }}'!{% endtrans %}
                     </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="column is-half">
+        <article class="message is-info" id="add-team">
+            <div class="message-header">
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a team" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <blockquote class="is-warning">
+                        {% trans "Assumption: you are logged in." %}
+                        {% trans %}If you are logged in and still cannot see '{{ MyTeamsText }}' in the menu, contact the administrator: you are missing the ScrumMaster role!{% endtrans %}
+                    </blockquote>
+                    <p>
+                        {% trans %}First thing first: click on the '{{ MyTeamsText }}' from the menu to get the following form.{% endtrans %}
+
+                        {% set AddTeamText %}{% trans "Add a new team" %}{% endset %}
+                        {% trans %}Then click on the link '{{ AddTeamText }}'.{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-01-create_link.png"
+                             height="306" width="1536" alt="{% trans 'Create a team: Form' %}"/></p>
+                    <p>
+                        {% trans %}Put in the your team name, you can adjust the pattern naming for the surveys, then click on '{{ SubmitText }}':{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form.png"
+                             height="602" width="1544" alt="{% trans 'Create a team: Fill in your team name' %}"/></p>
+                    <p>
+                        {% trans "Here is your team added to the list:" %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-03-list.png" height="632"
+                             width="2222" alt="{% trans 'Create a team: Your team added' %}"/></p>
                 </div>
             </div>
         </article>
@@ -125,18 +157,11 @@ Documentation
             </div>
             <div class="message-body">
                 <div class="content">
+                    <blockquote class="is-warning">
+                        {% trans "Assumption: you have created your team." %}
+                        {% trans "If not, refer the previous chapter." %}
+                    </blockquote>
                     <p>
-                        {% trans "Welcome Dear ScrumMaster! It's time for you to sign up!" %}
-                    </p>
-                </div>
-
-                <div class="content">
-                    <h2 class="subtitle is-3">{% trans "One click to initiate the process" %}</h2>
-                    <p>
-                        {% set signUpButton %}
-                        <a class="button is-primary"><strong>{% trans 'Sign up' %}</strong></a>
-                        {% endset %}
-                        {% trans %}First thing first: Click on the top right button: {{ signUpButton }}{% endtrans %}
                     </p>
                 </div>
             </div>
