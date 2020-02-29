@@ -65,7 +65,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:331
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
 #: /tmp/cache/i18n/layout.html.php:274
 #: /tmp/cache/i18n/users.account-workflow.html.php:197
 #: /tmp/cache/i18n/users.account-workflow.html.php:253
@@ -80,9 +80,9 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:38
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:71
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:244
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:266
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:285
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:247
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:269
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:288
 msgid "Validate your email"
 msgstr ""
 
@@ -406,7 +406,8 @@ msgid "'Regular' user"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:105
-msgid "The team member receive a URL from her/his ScrumMaster, <em>e.g.</em>: "
+msgid ""
+"The team member receive a URL from her/his Scrum Master, <em>e.g.</em>: "
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:112
@@ -423,7 +424,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:128
 msgid ""
-"As a ScrumMaster, you have a dashboard of your teams to manage them and "
+"As a Scrum Master, you have a dashboard of your teams to manage them and "
 "their surveys:"
 msgstr ""
 
@@ -464,7 +465,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:181
 #: /tmp/cache/i18n/guest.home.html.php:175
-msgid "Which applies to ScrumMasters only."
+msgid "Which applies to Scrum Masters only."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:184
@@ -476,8 +477,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:187
 msgid ""
-"In short, if you do not change the default language and are not a "
-"ScrumMaster, no cookies is set!"
+"In short, if you do not change the default language and are not a Scrum "
+"Master, no cookies is set!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:190
@@ -581,7 +582,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:335
 msgid ""
 "Guests can see the information (including this page!), but above all: can "
-"vote via the link created by the ScrumMaster."
+"vote via the link created by the Scrum Master."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:342
@@ -590,7 +591,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid ""
-"Basically the ScrumMaster. This role allows the ScrumMaster to manage her/"
+"Basically the Scrum Master. This role allows the Scrum Master to manage her/"
 "his teams, manage the surveys and get the charts."
 msgstr ""
 
@@ -809,7 +810,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:88
 msgid ""
-"If you are a ScrumMaster (officially or not!), I created this product for "
+"If you are a Scrum Master (officially or not!), I created this product for "
 "you: "
 msgstr ""
 
@@ -871,7 +872,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:161
 msgid ""
-"As a ScrumMaster, you should guess who voted what anyway. The goal of this "
+"As a Scrum Master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
@@ -887,7 +888,7 @@ msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:178
-msgid "Nevertheless, ScrumMasters can anonymously vote too!"
+msgid "Nevertheless, Scrum Masters can anonymously vote too!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:187
@@ -1081,31 +1082,31 @@ msgid "Back to the main documentation"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:78
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:351
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:354
 #: src/classes/Teams/ViewsController.php:85
 msgid "Create a team"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:85
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:418
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:421
 msgid "Create the 1st Survey"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:92
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:475
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:478
 msgid "Share the survey"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:99
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:555
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:583
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:558
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:586
 #: /tmp/cache/i18n/teams.html.php:148 /tmp/cache/i18n/teams.html.php:165
 #: /tmp/cache/i18n/teams.html.php:375
 msgid "Close the survey"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:106
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:617
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:620
 msgid "Enjoy the results"
 msgstr ""
 
@@ -1124,7 +1125,7 @@ msgid "Submit"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:149
-msgid "Welcome Dear ScrumMaster! It's time for you to sign up!"
+msgid "Welcome Dear Scrum Master! It's time for you to sign up!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:157
@@ -1156,8 +1157,7 @@ msgid "Sign up: your profile"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:204
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:224
-msgid "Choose the plan only plan you can apply right now... the free one!:"
+msgid "Choose the only plan you can apply right now... the free one!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:209
@@ -1165,283 +1165,291 @@ msgid "Sign up: your plan"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:214
-msgid "Almost there, click on the Sign 'up button'!:"
+msgid "Almost there, click on the Sign up button:"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:219
 msgid "Sign up: Sign up button"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:229
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:224
+msgid "Almost Done!"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:227
+msgid "You'll receive an email shortly to validate your email."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:232
 msgid "Sign up: Email Sent"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:252
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:255
 msgid "Let's make sure there is no typo in your email!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:260
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:263
 msgid "Check your mailbox"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:270
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:273
 msgid "You should have received this kind of email,"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:273
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:276
 msgid "click on the button '%validateEmailText%':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:278
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:281
 msgid "Sign up: Email received"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:290
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:293
 msgid "Type again your credentials and click on '%SubmitText%':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:295
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:298
 msgid "Sign up: Email validation submit"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:300
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:303
 msgid "Your email has been confirmed!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:305
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:308
 msgid "Sign up: Email validated"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:312
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:315
 msgid "Wait for the administrator..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:317
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:320
 msgid "A bit of patience so the administrator review your registration."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:320
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:323
 msgid ""
 "Once approved, your account is validated, you'll receive this kind of email:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:325
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:328
 msgid "Sign up: Activated account mail"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:335
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:338
 msgid ""
 "Finally, you can start enjoying the product, just click on '%LogInText%'!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:359
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:362
 msgid "Assumption: you are logged in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:362
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
 msgid ""
 "If you are logged in and still cannot see '%MyTeamsText%' in the menu, "
-"contact the administrator: you are missing the ScrumMaster role!"
+"contact the administrator: you are missing the Scrum Master role!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:368
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:371
 msgid ""
 "First thing first: click on the '%MyTeamsText%' from the menu to get the "
 "following form."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:374
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:377
 #: /tmp/cache/i18n/teams.html.php:178
 msgid "Add a new team"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:378
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:381
 msgid "Then click on the link '%plusButton%%AddTeamText%'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:383
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:386
 msgid "Create a team: Form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:388
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:391
 msgid ""
 "Put in the your team name, you can adjust the pattern naming for the "
 "surveys, then click on '%SubmitText%':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:393
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:396
 msgid "Create a team: Fill in your team name"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:398
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:401
 msgid "Here is your team added to the list:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:403
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:406
 msgid "Create a team: Your team added"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:426
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:429
 msgid "Assumption: you have created your team."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:429
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:486
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:566
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:628
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:432
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:489
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:569
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:631
 msgid "If not, refer the previous chapter."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:435
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:438
 msgid "From the '%MyTeamsText%' list, click on the %plusButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:440
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443
 msgid "Create a survey: Click on +"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:445
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:448
 msgid "Thanks to the naming pattern, the survey name is filled in by default:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:450
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:453
 msgid "Create a survey: Form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:455
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:458
 msgid "The survey is created and you are invited to share its link:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:460
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:463
 msgid "Create a survey: Created"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:483
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:486
 msgid "Assumption: you have created a survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:491
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:494
 msgid "Sending the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:496
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:499
 msgid "Click on %linkButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:501
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:504
 msgid "Share a survey: Link out"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:509
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:512
 msgid ""
 "That is opening a new window of the survey you just created with this kind "
 "of URL: %surveyURL%. Share it with your teammates:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:514
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:517
 msgid "Share a survey: The survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:520
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:523
 msgid "Your teammates turn..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:525
-msgid "Once one vote, :"
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:528
+msgid "Once one vote, a thank you message is shown:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:530
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:533
 msgid "Survey: Voted"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:535
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:538
 msgid "In the meantime, you can follow the number of votes:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:540
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:543
 msgid "Survey: Statistics"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:563
-msgid "Assumption: you have share the survey with your teammates."
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:566
+msgid "Assumption: you have shared the survey with your teammates."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:572
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:575
 #, php-format
 msgid ""
 "Once you reached the number of expected votes, click on the %stopButton"
 "% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:577
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:592
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:580
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:595
 msgid "Close a Survey: Button"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:587
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:590
 msgid "A confirmation modal appears, click on '%closeSurveyText%' to confirm:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:597
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:600
 msgid "The 'Operations' are back to the %plusButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:602
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:605
 msgid "Close a Survey: Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:625
-msgid "Assumption: you have closed at lease on survey."
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:628
+msgid "Assumption: you have closed one or more surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:635
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:638
 msgid "Chart time!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:640
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:643
 #, php-format
 msgid "Click on the %chartButton% button, it opens a new tab:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:645
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:648
 msgid "Survey Chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:653
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:656
 msgid ""
 "You can save it, the file name is the one you put in your team's settings, e."
 "g. %chartFileName%:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:658
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:661
 msgid "Save As the chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:663
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:666
 msgid ""
 "From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 "
 "vote 4 out of 5."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:666
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:669
 msgid "The average and trend will come as soon as you have more surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:675
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:678
 #: /tmp/cache/i18n/teams.html.php:213 /tmp/cache/i18n/teams.html.php:244
 msgid "Comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:680
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:683
 #, php-format
 msgid "Click on the %commentButton% button, it opens a new tab:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:685
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:688
 msgid "Survey comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:690
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:693
 msgid ""
 "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr ""
@@ -2112,14 +2120,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:127
 msgid ""
-"If you are a ScrumMaster (officially or not!), I created this product for "
+"If you are a Scrum Master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:131
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
-"friends and ScrumMasters!"
+"friends and Scrum Masters!"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:143

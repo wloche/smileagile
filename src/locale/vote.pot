@@ -42,14 +42,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:127
 msgid ""
-"If you are a ScrumMaster (officially or not!), I created this product for "
+"If you are a Scrum Master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:131
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
-"friends and ScrumMasters!"
+"friends and Scrum Masters!"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:135
