@@ -232,7 +232,7 @@ class ApiController extends \Core\Controller\Api
 
         if ($uploadedFile->getError() === UPLOAD_ERR_OK) {
             $filename = $this->moveUploadedFile($dir, $uploadedFile, $resource);
-            $response = $response->getBody()->write(json_encode([ 'picture_name' => $resource->getPictureName() ]));
+            $response->getBody()->write(json_encode([ 'picture_name' => $resource->getPictureName() ]));
 
             $mapper = new Mapper($this->getModule('db'));
             $mapper->updatePicture($resource->setPictureName($filename));
