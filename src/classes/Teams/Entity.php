@@ -239,7 +239,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity->setName($values['name']);
         $newEntity->setSurveyPattern($values['survey_pattern']);
         $newEntity->setChartFilename($values['chart_filename']);
-        $newEntity->setPictureName($values['picture_name']);
+        $newEntity->setPictureName($values['picture_name'] ?? null);
 
         return $newEntity;
     }
