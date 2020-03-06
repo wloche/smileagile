@@ -60,7 +60,7 @@ class ViewsController extends \Core\Controller\Views
             'votes_unhappy'      => Votes::getUnhappyVotes(),
             'page_title'         => $survey->getName(),
             'survey'             => $survey,
-            'image'               => Image::factory($team),
+            'og_image'           => Image::factory($team),
             'back_url'           => \Core\Request::getQueryParam($request, 'back_url'),
             'show_all_languages' => true
         ]);
