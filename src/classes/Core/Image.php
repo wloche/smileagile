@@ -10,6 +10,8 @@ namespace Core;
 use Core\Exception\NotFound;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
+use Psr\Http\Message\UploadedFileInterface;
+use Slim\Psr7\Stream;
 
 /**
  * Class Image
@@ -24,17 +26,20 @@ class Image
 
     /**
      * Image constructor.
-     * @param $url
+     * @param string $url
      * @throws NotFound
      * @throws Range
      */
     private function __construct($url)
     {
         $this->url = $url;
-
-        $path = realpath(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $url);
-        if (!$path) {
-            throw new NotFound("'$url' is not a valid URL");
+        if (file_exists($url)) {
+            $path = $url;
+        } else {
+            $path = realpath(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $url);
+            if (!$path) {
+                throw new NotFound("'$url' is not a valid URL");
+            }
         }
         $this->exif = exif_read_data($path);
         if (!$this->exif) {
@@ -45,7 +50,7 @@ class Image
     /**
      * Factory
      *
-     * @param object $obj Can be \Teams\Entity
+     * @param object|string $obj Can be {@see \Teams\Entity}
      * @return static
      * @throws NotFound
      * @throws NotImplemented
@@ -56,6 +61,11 @@ class Image
         switch (true) {
             case $obj instanceOf \Teams\Entity:
                 return new self($obj->getPictureName(true));
+            case is_string($obj):
+                return new self($obj);
+//            case $obj instanceof UploadedFileInterface:
+//                var_dump($obj->getStream(), $obj->getClientMediaType());
+//                return new self($obj->getStream());
             default:
                 throw new NotImplemented(__METHOD__ . '(): ' . get_class($obj) . ' is not implemented');
         }
