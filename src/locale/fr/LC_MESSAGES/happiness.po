@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2.4\n"
+"X-Generator: Poedit 2.3\n"
 "Plural-Forms: nplurals=2; plural=(n >= 2);\n"
 
 #: /tmp/cache/i18n/emails/layout.html.php:111
@@ -1414,7 +1414,7 @@ msgid ""
 "surveys, then click on '%SubmitText%':"
 msgstr ""
 "Indique le nom de ton équipe, tu peux changer les valeurs par défaut pour le "
-"dommage des sondages, ensuite clique sur ‘%SubmitText%’ :"
+"nommage des sondages, ensuite clique sur ‘%SubmitText%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:396
 msgid "Create a team: Fill in your team name"
@@ -1793,7 +1793,7 @@ msgstr "Le nom de l'équipe est requis"
 
 #: /tmp/cache/i18n/team.html.php:172
 msgid "The pattern of the surveys is required."
-msgstr "Le dommage des sondages est requis."
+msgstr "Le nommage des sondages est requis."
 
 #: /tmp/cache/i18n/team.html.php:179
 msgid "Pattern of the surveys:"
@@ -2416,7 +2416,6 @@ msgstr "Administration des utilisateurs"
 #~ msgid "validated_on"
 #~ msgstr "validated_on"
 
-#, php-format
 #~ msgid "%s: Home"
 #~ msgstr "%s : Accueil"
 
