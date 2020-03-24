@@ -207,6 +207,7 @@ class ApiController extends \Core\Controller\Api
      * @param array $args
      * @return Response
      * @throws NotFound
+     * @throws Range
      * @throws Runtime
      */
     public function uploadPicture(Request $request, Response $response, array $args): Response
@@ -221,8 +222,7 @@ class ApiController extends \Core\Controller\Api
             throw new NotFound('Team does not exist');
         }
 
-        // @todo Remove this hardcoded path
-        $dir = '/Users/qxr9211/git-clone/team_happiness_service/public/images/teams';
+        $dir = dirname(dirname(dirname(__DIR__))) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'images', 'teams']); // '/Users/qxr9211/git-clone/team_happiness_service/public/images/teams';
 
         if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) {
             throw new Runtime("'$dir' cannot be created");
