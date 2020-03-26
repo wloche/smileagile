@@ -51,7 +51,8 @@ class Controller extends \Core\Controller
     {
         $message = [
             'user' =>  get_current_user(),
-            'path' => __DIR__
+            'path' => __DIR__,
+            'root' => glob('/*')
         ];
 
         $response->getBody()->write(json_encode($message));
