@@ -10,8 +10,8 @@ namespace Core;
 use Core\Exception\NotFound;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
-use Psr\Http\Message\UploadedFileInterface;
-use Slim\Psr7\Stream;
+//use Psr\Http\Message\UploadedFileInterface;
+//use Slim\Psr7\Stream;
 
 /**
  * Class Image
@@ -41,7 +41,7 @@ class Image
                 throw new NotFound("'$url' is not a valid URL");
             }
         }
-        $this->exif = exif_read_data($path);
+        $this->exif = exif_read_data($path, 'COMPUTED');
         if (!$this->exif) {
             throw new Range("'$url' is not a valid Image");
         }
@@ -97,21 +97,21 @@ class Image
     }
 
     /**
-     * Get ExifImageWidth
+     * Get COMPUTED.Width
      * @return int|null
      */
     public function getWidth(): ?int
     {
-        return $this->exif['ExifImageWidth'];
+        return $this->exif['COMPUTED']['Width'];
     }
 
     /**
-     * Get ExifImageLength
+     * Get COMPUTED.Height
      * @return int|null
      */
     public function getHeight(): ?int
     {
-        return $this->exif['ExifImageLength'];
+        return $this->exif['COMPUTED']['Height'];
     }
 
 }
