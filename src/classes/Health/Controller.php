@@ -39,6 +39,27 @@ class Controller extends \Core\Controller
     }
 
     /**
+     * Info
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function info(Request $request, Response $response, array $args)
+    {
+        $message = [
+            'user' =>  get_current_user(),
+            'path' => __DIR__,
+            'root' => glob('/*')
+        ];
+
+        $response->getBody()->write(json_encode($message));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
      * Return service health status
      *
      * - app
