@@ -114,4 +114,13 @@ class Image
         return $this->exif['COMPUTED']['Height'];
     }
 
+    /**
+     * Get MimeType
+     * @return string|null
+     */
+    public function getMimeType(): ?string
+    {
+        return $this->exif['MimeType'];
+    }
+
 }
