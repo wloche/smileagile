@@ -36,6 +36,35 @@ class Team {
             data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
+            new Team().submitPicture(teamId);
+            // new Team().submitted(jqXHR);
+        }).fail(function (jqXHR) {
+            if ($("#update-" + jqXHR.status)) {
+                $("#update-" + jqXHR.status).show();
+            } else {
+                $("#update-error").show();
+            }
+            $("#button-submit").removeClass("is-loading");
+            $("#button-submit").prop('disabled', false);
+        });
+    }
+
+    submitPicture(teamId) {
+        // Create an FormData object
+        const data = new FormData($('#form-entity')[0]);
+
+        let jqxhr = $.ajax({
+            type: "POST",
+            enctype: 'multipart/form-data',
+            // url: "/api/upload/multi",
+            url: "/api/teams/" + teamId + "/picture",
+            data: data,
+            processData: false,
+            contentType: false,
+            cache: false,
+            timeout: 600000,
+        }).done(function (jqXHR) {
+            console.log(jqXHR);
             new Team().submitted(jqXHR);
         }).fail(function (jqXHR) {
             if ($("#update-" + jqXHR.status)) {
@@ -105,6 +134,16 @@ class Team {
             if (event.which == 13) {
                 event.preventDefault();
                 new Team().submit();
+            }
+        });
+
+        const fileInput = $('#file-picture input[type=file]');
+        fileInput.change(function (event) {
+            event.preventDefault();
+            if (this.files.length > 0) {
+                const fileName = $('#file-picture .file-name');
+                // console.log(this.files[0]);
+                $(fileName[0]).text(this.files[0].name);
             }
         });
 

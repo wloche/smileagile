@@ -31,6 +31,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $survey_pattern;
     /** @var string Chart filename */
     protected $chart_filename;
+    /** @var string Picture name */
+    protected $picture_name;
 
     /**
      * Accept an array of data matching properties of this class
@@ -74,6 +76,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
         $this->survey_pattern = $data['survey_pattern'] ?? '';
         $this->chart_filename = $data['chart_filename'] ?? '';
+        $this->picture_name   = $data['picture_name']   ?? '';
     }
 
     /**
@@ -201,6 +204,31 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return str_replace('%%TEAM%%', $this->getName(), $this->chart_filename);
     }
 
+
+    /**
+     * Set picture_name
+     * @param string $picture_name
+     * @return self
+     */
+    public function setPictureName(?string $picture_name): self
+    {
+        $this->picture_name = $picture_name;
+        return $this;
+    }
+
+    /**
+     * Get picture_name
+     * @param bool $webPath If true, return the web path (from /public)
+     * @return string
+     */
+    public function getPictureName($webPath = false): ?string
+    {
+        if (!$webPath) {
+            return $this->picture_name;
+        }
+        return '/images/teams/' . $this->picture_name;
+    }
+
     /**
      * @inheritDoc
      */
@@ -211,6 +239,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity->setName($values['name']);
         $newEntity->setSurveyPattern($values['survey_pattern']);
         $newEntity->setChartFilename($values['chart_filename']);
+        $newEntity->setPictureName($values['picture_name'] ?? null);
 
         return $newEntity;
     }
@@ -228,7 +257,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'uuid'           => $this->getUuid(),
                     'name'           => $this->getName(),
                     'survey_pattern' => $this->getSurveyPattern(),
-                    'chart_filename' => $this->getChartFilename()
+                    'chart_filename' => $this->getChartFilename(),
+                    'picture_name'   => $this->getPictureName()
                 ]
             );
     }

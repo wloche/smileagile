@@ -8,6 +8,7 @@
 namespace Teams;
 
 use Core\Env;
+use Core\Image;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -18,6 +19,9 @@ use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
 use Core\Exception\Runtime;
 use Core\Exception\Range;
+
+use Psr\Http\Message\UploadedFileInterface;
+use Fig\Http\Message\StatusCodeInterface;
 
 /**
  * Class Controller
@@ -194,4 +198,87 @@ class ApiController extends \Core\Controller\Api
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
+
+    /**
+     * Update the team's picture
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function uploadPicture(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        $dir = dirname(dirname(dirname(__DIR__))) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'images', 'teams']); // '/Users/qxr9211/git-clone/team_happiness_service/public/images/teams';
+
+        if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) {
+            throw new Runtime("'$dir' cannot be created");
+        }
+
+        $uploadedFiles = $request->getUploadedFiles();
+        $uploadedFile = $uploadedFiles['picture'];
+
+        if ($uploadedFile->getError() === UPLOAD_ERR_OK) {
+            $filename = $this->moveUploadedFile($dir, $uploadedFile, $resource);
+            $response->getBody()->write(json_encode([ 'picture_name' => $resource->getPictureName() ]));
+
+            $mapper = new Mapper($this->getModule('db'));
+            $mapper->updatePicture($resource->setPictureName($filename));
+        }
+
+        return $response->withHeader('Content-Type', 'application/json')
+            ->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * Moves the uploaded file to the upload directory and assigns it a name
+     * based on the team ID + UUID
+     *
+     * @param string $directory directory to which the file is moved
+     * @param UploadedFileInterface $uploadedFile file uploaded file to move
+     * @param Entity $resource
+     * @return string filename of moved file
+     * @throws Range
+     *
+     * @todo Try to validate the image via the {@see UploadedFileInterface}, before having to move it locally
+     */
+    private function moveUploadedFile($directory, UploadedFileInterface $uploadedFile, Entity $resource): string
+    {
+        $extension = pathinfo($uploadedFile->getClientFilename(), PATHINFO_EXTENSION);
+        $filename = $resource->getId() . '_' . $resource->getUuid() . '.' . $extension;
+        $filenameTemp = $resource->getId() . '_' . $resource->getUuid() . '-temp.' . $extension;
+
+        $pathTemp = $directory . DIRECTORY_SEPARATOR . $filenameTemp;
+        $uploadedFile->moveTo($pathTemp);
+
+        try {
+//            $image = Image::factory($uploadedFile);
+            $image = Image::factory($pathTemp);
+        } catch (\Exception $e) {
+            unlink($pathTemp);
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            throw new Range($e->getMessage());
+        }
+
+        if (!rename($pathTemp, $directory . DIRECTORY_SEPARATOR . $filename)) {
+            trigger_error("Cannot move '$pathTemp'", E_USER_WARNING);
+            throw new Range("Cannot move '$pathTemp'");
+        }
+
+        return $filename;
+    }
+
 }

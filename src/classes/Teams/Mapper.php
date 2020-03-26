@@ -29,7 +29,7 @@ class Mapper extends \Core\Mapper
      */
     public function get(): array
     {
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
             from team t';
         $stmt = $this->db->query($sql);
 
@@ -60,7 +60,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
             from team t
             where t.user_id = :user_id';
 
@@ -96,7 +96,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"team_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
             from team t
             where t.team_id = :team_id';
         $stmt = $this->db->prepare($sql);
@@ -164,6 +164,33 @@ class Mapper extends \Core\Mapper
 
         if (!$result) {
             throw new Runtime('Could not update the team');
+        }
+
+        return $entity;
+    }
+
+    /**
+     * Update a Team's picture
+     *
+     * @param Entity $team
+     *
+     * @return Entity
+     *
+     * @throws Runtime
+     */
+    public function updatePicture(Entity $team): Entity
+    {
+        $entity = clone $team;
+
+        $sql = 'update team
+                set picture_name = :picture_name
+                where team_id = :team_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(true, ['team_id', 'picture_name']));
+
+        if (!$result) {
+            throw new Runtime('Could not update the picture_name on the team');
         }
 
         return $entity;

@@ -75,6 +75,9 @@ class Teams extends Abstracts
         /* @uses TeamsApiController::update() */
         $group->put('/teams/{team_id}', TeamsApiController::class . ':update')
             ->setArgument('permission', 'teams.canUpdateOwn');
+        /* @uses TeamsApiController::uploadPicture() */
+        $group->post('/teams/{team_id}/picture', TeamsApiController::class . ':uploadPicture')
+            ->setArgument('permission', 'teams.canUpdateOwn');
 
         //- Surveys management (hence based on the team resource to fetch the ownership)
         /* @uses SurveysApiController::getAll() */

@@ -1,0 +1,9 @@
+<meta property="og:url" content="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="{{ page_title | escape }}" />
+<meta property="og:description" content="{% trans 'Voting page' %}" />
+<meta property="og:image" content="{{ og_image.getUrl() }}" />
+<meta property="og:image:url" content="{{ og_image.getUrl() }}" />
+<meta property="og:image:type" content="{{ og_image.getMimeType() }}" />
+<meta property="og:image:width" content="{{ og_image.getWidth() }}" />
+<meta property="og:image:height" content="{{ og_image.getHeight() }}" />

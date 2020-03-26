@@ -8,14 +8,11 @@
     <meta name="keywords" content="Agile, Smile, Smile Agile, Employee Retention, Employee Engagement, Charts, Team, Engagement, Team Engagement, Happiness, Mood" />
     <meta name="author" content="Wilfried Loche" />
 
-    <meta property="og:url" content="https://www.smileagile.io/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Smile Agile" />
-    <meta property="og:description" content="Employee Retention and Engagement by assessing trends in team satisfaction" />
-    <meta property="og:image" content="https://www.smileagile.io/images/og-SmileAgile-en-v4.png" />
-    <meta property="og:image:url" content="https://www.smileagile.io/images/og-SmileAgile-en-v4.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="1200" />
+    {% if og_include and og_image %}
+        {% include og_include %}
+    {% else %}
+        {% include 'layout-og.html' %}
+    {% endif %}
     {% if currentLocale() == 'fr-FR' %}
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />

@@ -42,7 +42,7 @@ Edit a team
     </p>
 </div>
 
-<form name="team">
+<form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
     <div id="missing-name" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
         {% trans "The name of the team is required." %}
@@ -86,6 +86,32 @@ Edit a team
                 <p class="control">
                     <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ team.getChartFilename() }}" />
                 </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="picture"></span>{% trans "Picture for the team:" %}</label>
+        </div>
+
+        <div class="field-body">
+            {% if team.getPictureName() %}
+            <div class="field">
+                <figure class="image is-128x128">
+                    <img src="{{ team.getPictureName(true) }}"/>
+                </figure>
+            </div>
+            {% endif %}
+            <div id="file-picture" class="file has-name">
+                <label class="file-label">
+                    <input class="file-input" type="file" id="picture" name="picture" accept="image/jpeg" />
+                    <span class="file-cta">
+                        <span class="file-icon"><i class="fas fa-upload"></i></span>
+                        <span class="file-label">{% trans "Choose a file..." %}</span>
+                    </span>
+                    <span class="file-name">{% trans "No file uploaded" %}</span>
+                </label>
             </div>
         </div>
     </div>

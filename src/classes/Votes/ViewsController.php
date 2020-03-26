@@ -12,7 +12,8 @@ use Core\Exception\NotFound;
 use Core\Exception\Runtime;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use Teams\Entity;
+use Teams\Mapper as TeamsMapper;
+use Core\Image;
 
 /**
  * Class ViewsController
@@ -25,10 +26,6 @@ class ViewsController extends \Core\Controller\Views
     /**
      * Show the webview to Vote on a given survey_uuid
      *
-     * @uses Votes::getHappyVotes()
-     * @uses Votes::getUnhappyVotes()
-     * @uses Votes::getSurveyByUuid()
-     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -37,7 +34,13 @@ class ViewsController extends \Core\Controller\Views
      *
      * @throws Conflict Survey is closed
      * @throws NotFound Survey does not exist
-     * @throws Runtime  Missing {survey_id} in the path
+     * @throws Runtime Missing {survey_id} in the path
+     * @throws \Core\Exception\NotImplemented
+     * @throws \Core\Exception\Range
+     *
+     * @uses Votes::getHappyVotes()
+     * @uses Votes::getUnhappyVotes()
+     * @uses Votes::getSurveyByUuid()
      */
     public function form(Request $request, Response $response, array $args): Response
     {
@@ -45,15 +48,19 @@ class ViewsController extends \Core\Controller\Views
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
+            $this->getModule('logger')->addError("GET form for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }
+
+        $mapper = new TeamsMapper($this->getModule('db'));
+        $team = $mapper->getById($survey->getTeamId());
 
         $this->getModule('view')->render($response, 'vote.html', [
             'votes_happy'        => Votes::getHappyVotes(),
             'votes_unhappy'      => Votes::getUnhappyVotes(),
             'page_title'         => $survey->getName(),
             'survey'             => $survey,
+            'og_image'           => Image::factory($team),
             'back_url'           => \Core\Request::getQueryParam($request, 'back_url'),
             'show_all_languages' => true
         ]);
