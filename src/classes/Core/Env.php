@@ -21,9 +21,9 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 24;
+    private const VERSION_MINOR = 25;
     /** @var int Patch version */
-    private const VERSION_PATCH = 5;
+    private const VERSION_PATCH = 0;
 
     /** @var string Bulma's version */
     private const BULMA_VERSION = '0.8.0';
