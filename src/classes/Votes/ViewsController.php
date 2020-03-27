@@ -90,7 +90,7 @@ class ViewsController extends \Core\Controller\Views
     public function comments(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
-        if (!$resource instanceof Entity) {
+        if (!$resource instanceof \Teams\Entity) {
             throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
         }
 
