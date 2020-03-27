@@ -112,6 +112,7 @@ class ApiController extends \Core\Controller\Api
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
+                trigger_error('Cannot create team: ' . $e->getMessage());
                 throw new Conflict('Team already exist');
             }
 
