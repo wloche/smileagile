@@ -55,12 +55,19 @@ class ViewsController extends \Core\Controller\Views
         $mapper = new TeamsMapper($this->getModule('db'));
         $team = $mapper->getById($survey->getTeamId());
 
+        try {
+            $ogImage = Image::factory($team);
+        } catch (\Core\Exception $e) {
+            //--- No image or corrupted
+            $ogImage = null;
+        }
+
         $this->getModule('view')->render($response, 'vote.html', [
             'votes_happy'        => Votes::getHappyVotes(),
             'votes_unhappy'      => Votes::getUnhappyVotes(),
             'page_title'         => $survey->getName(),
             'survey'             => $survey,
-            'og_image'           => Image::factory($team),
+            'og_image'           => $ogImage,
             'back_url'           => \Core\Request::getQueryParam($request, 'back_url'),
             'show_all_languages' => true
         ]);
