@@ -30,6 +30,7 @@ class ViewsController extends \Core\Controller\Views
      * @return Response
      *
      * @throws Runtime
+     * @throws \Core\Exception\Range
      */
     public function getAll(Request $request, Response $response): Response
     {
@@ -78,6 +79,7 @@ class ViewsController extends \Core\Controller\Views
      *
      * @throws NotFound
      * @throws Runtime
+     * @throws \Core\Exception\Range
      */
     public function form(Request $request, Response $response, array $args): Response
     {
