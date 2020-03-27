@@ -95,7 +95,7 @@ class ViewsController extends \Core\Controller\Views
                 throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
             }
 
-            $team_id = (int)$args['team_id'];
+            $team_id = (int) $args['team_id'];
             if ($resource->getId() !== $team_id) {
                 throw new NotFound('Team does not exist');
             }
@@ -104,6 +104,40 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'team.html', [
             'page_title'   => $title,
             'team'         => $resource
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Export/import one team and dependencies
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Range
+     */
+    public function exportImport(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        $title = $resource->getName();
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        $this->getModule('view')->render($response, 'team.export-import.html', [
+            'page_title' => $title,
+            'team'       => $resource
         ]);
 
         return $response;
