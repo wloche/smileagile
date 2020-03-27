@@ -126,8 +126,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $team;
 
         $sql = 'insert into team
-            (user_id, uuid, name, survey_pattern, chart_filename) values
-            (:user_id, :uuid, :name, :survey_pattern, :chart_filename)';
+            (user_id, uuid, name, picture_name, survey_pattern, chart_filename) values
+            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));

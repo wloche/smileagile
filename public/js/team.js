@@ -36,8 +36,7 @@ class Team {
             data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename}),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            new Team().submitPicture(teamId);
-            // new Team().submitted(jqXHR);
+            new Team().submitPicture(jqXHR.team_id);
         }).fail(function (jqXHR) {
             if ($("#update-" + jqXHR.status)) {
                 $("#update-" + jqXHR.status).show();
@@ -64,8 +63,7 @@ class Team {
             cache: false,
             timeout: 600000,
         }).done(function (jqXHR) {
-            console.log(jqXHR);
-            new Team().submitted(jqXHR);
+            new Team().submitted(teamId);
         }).fail(function (jqXHR) {
             if ($("#update-" + jqXHR.status)) {
                 $("#update-" + jqXHR.status).show();
@@ -99,8 +97,8 @@ class Team {
         }
     }
 
-    submitted(jqXHR) {
-        window.location.href = "/views/teams?updated_team=" + jqXHR.team_id;
+    submitted(teamId) {
+        window.location.href = "/views/teams?updated_team=" + teamId;
     }
 
     init() {
@@ -142,7 +140,6 @@ class Team {
             event.preventDefault();
             if (this.files.length > 0) {
                 const fileName = $('#file-picture .file-name');
-                // console.log(this.files[0]);
                 $(fileName[0]).text(this.files[0].name);
             }
         });
