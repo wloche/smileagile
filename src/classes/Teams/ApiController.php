@@ -200,6 +200,64 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Export a team and its relatives
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function export(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        //--- Extracting Surveys
+        $surveysMapper = new \Surveys\Mapper($this->getModule('db'));
+        $surveys = $surveysMapper->getByTeamId($team_id, null, 52);
+        $surveysExport = [];
+        /* @var $survey \Surveys\Entity */
+        foreach ($surveys as $survey) {
+            $surveysExport[] = $survey->toArray(true, [ 'survey_id', 'name', 'is_anonymous', 'is_closed', 'team_id', 'valid_from', 'valid_to' ]);
+        }
+
+        //--- Extracting Votes
+        $votesMapper = new \Votes\Mapper($this->getModule('db'));
+        $votes = $votesMapper->getByTeamId($team_id);
+        $votesExport = [];
+        foreach ($votes as $vote) {
+            $votesExport[] = [
+                'survey_id' => $vote['survey_id'],
+                'happiness' => $vote['happiness'],
+                'comment'   => $vote['comment']
+            ];
+        }
+
+        //--- Actual data
+        $export = [
+            'team'    => $resource->toArray(true, [ 'team_id', 'name', 'survey_pattern', 'chart_filename' ]),
+            'surveys' => $surveysExport,
+            'votes'   => $votes,
+            'votes2'   => $votesExport,
+        ];
+
+        $response->getBody()->write(json_encode($export));
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
      * Update the team's picture
      *
      * @param Request $request

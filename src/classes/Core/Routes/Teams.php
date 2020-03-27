@@ -40,6 +40,9 @@ class Teams extends Abstracts
         /* @uses \Teams\ViewsController::form() */
         $group->get('/teams/{team_id}', TeamsViewsController::class . ':form')
             ->setArgument('permission', 'teams.canUpdateOwn');
+        /* @uses \Teams\ViewsController::exportImport() */
+        $group->get('/teams/{team_id}/exportImport', TeamsViewsController::class . ':exportImport')
+            ->setArgument('permission', 'teams.canUpdateOwn');
 
         //- Surveys management (hence based on the team resource to fetch the ownership)
         /* @uses \Surveys\ViewsController::form() */
@@ -77,6 +80,9 @@ class Teams extends Abstracts
             ->setArgument('permission', 'teams.canUpdateOwn');
         /* @uses TeamsApiController::uploadPicture() */
         $group->post('/teams/{team_id}/picture', TeamsApiController::class . ':uploadPicture')
+            ->setArgument('permission', 'teams.canUpdateOwn');
+        /* @uses TeamsApiController::exportImport() */
+        $group->get('/teams/{team_id}/export', TeamsApiController::class . ':export')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
         //- Surveys management (hence based on the team resource to fetch the ownership)

@@ -1,0 +1,85 @@
+{#
+Export/Import a team
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="{{ asset('/js/team.export-import.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+<div id="update-409" class="notification is-danger is-hidden">
+    {% trans "A team with this name already exist. Please, choose another name and submit again." %}
+</div>
+<div id="update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this team!" %}
+</div>
+<div id="update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="org-name">{% trans "Original team name:" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="org-name" id="org-name" class="input is-static" value="{{ team.getName() }}" readonly />
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="missing-name" class="notification is-warning is-hidden">
+        <button class="delete" type="button"></button>
+        {% trans "The name of the team is required." %}
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="name">{% trans "Cloned team name:" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="missing-json" class="notification is-warning is-hidden">
+        <button class="delete" type="button"></button>
+        {% trans "The JSON file." %}
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="json">{% trans 'JSON content:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <textarea id="json" name="json" class="textarea is-info is-family-code is-small" placeholder="{% trans 'Click on Export to get the JSON content' %}" rows="10"></textarea>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button id="button-cancel" class="button is-dark is-medium" type="button">
+                {% trans 'Cancel' %}
+            </button>
+            <button id="button-export" class="button is-primary is-medium" type="button">
+                {% trans 'Export' %}
+            </button>
+            <button id="button-submit" class="button is-danger is-medium" type="button">
+                {% trans 'Import' %}
+            </button>
+        </div>
+    </div>
+
+</form>
+{% endblock %}
