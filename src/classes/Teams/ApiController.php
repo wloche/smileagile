@@ -248,8 +248,7 @@ class ApiController extends \Core\Controller\Api
         $export = [
             'team'    => $resource->toArray(true, [ 'team_id', 'name', 'survey_pattern', 'chart_filename' ]),
             'surveys' => $surveysExport,
-            'votes'   => $votes,
-            'votes2'   => $votesExport,
+            'votes'   => $votesExport,
         ];
 
         $response->getBody()->write(json_encode($export));
