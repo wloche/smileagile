@@ -6,6 +6,7 @@ See votes and comments of a team
 {% block javascript %}
 <script src="{{ asset('/js/comments.min.js') }}"></script>
 <script src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
+<script src="{{ asset('/js/clipboard.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
 <link href="{{ asset('/css/bulma-carousel.min.css') }}" rel="stylesheet">
@@ -14,8 +15,6 @@ See votes and comments of a team
 {% block content %}
 
 {% if votes|length %}
-
-
 <div class="container">
 
     <div class="field">
@@ -33,6 +32,11 @@ See votes and comments of a team
             <header class="card-header">
                 <p class="card-header-title">
                     {{ survey['name'] }}
+                    <button class="copy-survey-comments button is-small" title="{% trans 'Copy the votes' %}" data-clipboard-text="">
+                        <span class="icon is-small">
+                          <i class="fas fa-clipboard"></i>
+                        </span>
+                    </button>
                 </p>
             </header>
             <div class="card-content">
