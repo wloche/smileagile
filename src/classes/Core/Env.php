@@ -14,6 +14,7 @@ use PDO;
  * Class Env
  *
  * @package Core
+ * @todo BULMA_VERSION to be pushed in Assets, Add BULMA prefix
  */
 class Env
 {
@@ -21,9 +22,9 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 25;
+    private const VERSION_MINOR = 26;
     /** @var int Patch version */
-    private const VERSION_PATCH = 2;
+    private const VERSION_PATCH = 0;
 
     /** @var string Bulma's version */
     private const BULMA_VERSION = '0.8.0';
