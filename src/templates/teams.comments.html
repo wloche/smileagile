@@ -4,6 +4,7 @@ See votes and comments of a team
 {% extends "layout.html" %}
 
 {% block javascript %}
+<script src="{{ asset('/js/comments.min.js') }}"></script>
 <script src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
@@ -14,7 +15,18 @@ See votes and comments of a team
 
 {% if votes|length %}
 
+
 <div class="container">
+
+    <div class="field">
+        <div class="control">
+            <label class="checkbox">
+                <input type="checkbox" id="check-comments">
+                {% trans 'Show the votes with no comments' %}
+            </label>
+        </div>
+    </div>
+
     <div id="carousel-votes" class="carousel">
         {% for survey in surveys %}
         <div class="card" id="survey-{{ survey['survey_id'] }}">
@@ -67,14 +79,5 @@ See votes and comments of a team
         </button>
     </div>
 </div>
-<script>
-    $(function() {
-        $("#button-cancel").click(
-            function () {
-                window.location.href = "/views/teams";
-            }
-        );
-    });
-</script>
 
 {% endblock %}
