@@ -5,6 +5,8 @@ See votes and comments of a team
 
 {% block javascript %}
 <script src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
+<script src="{{ asset('/js/comments.min.js') }}"></script>
+<script src="{{ asset('/js/clipboard.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
 <link href="{{ asset('/css/bulma-carousel.min.css') }}" rel="stylesheet">
@@ -13,14 +15,28 @@ See votes and comments of a team
 {% block content %}
 
 {% if votes|length %}
-
 <div class="container">
+
+    <div class="field">
+        <div class="control">
+            <label class="checkbox">
+                <input type="checkbox" id="check-comments">
+                {% trans 'Show the votes with no comments' %}
+            </label>
+        </div>
+    </div>
+
     <div id="carousel-votes" class="carousel">
         {% for survey in surveys %}
         <div class="card" id="survey-{{ survey['survey_id'] }}">
             <header class="card-header">
                 <p class="card-header-title">
                     {{ survey['name'] }}
+                    <button class="copy-survey-comments button is-small" title="{% trans 'Copy the votes' %}" data-clipboard-text="">
+                        <span class="icon is-small">
+                          <i class="fas fa-clipboard"></i>
+                        </span>
+                    </button>
                 </p>
             </header>
             <div class="card-content">
@@ -45,15 +61,6 @@ See votes and comments of a team
     </div>
 </div>
 
-<script>
-    $(function() {
-        bulmaCarousel.attach('#carousel-votes', {
-            slidesToScroll: 1,
-            slidesToShow: 3
-        });
-    });
-</script>
-
 {% else %}
 <div class="notification is-information">
     {% trans "You have no votes on this team." %}
@@ -67,14 +74,5 @@ See votes and comments of a team
         </button>
     </div>
 </div>
-<script>
-    $(function() {
-        $("#button-cancel").click(
-            function () {
-                window.location.href = "/views/teams";
-            }
-        );
-    });
-</script>
 
 {% endblock %}
