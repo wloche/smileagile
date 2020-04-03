@@ -4,10 +4,8 @@ See votes and comments of a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-{% if votes|length %}
 <script src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
 <script src="{{ asset('/js/comments.min.js') }}"></script>
-{% endif %}
 <script src="{{ asset('/js/clipboard.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
