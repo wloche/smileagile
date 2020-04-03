@@ -4,8 +4,10 @@ See votes and comments of a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="{{ asset('/js/comments.min.js') }}"></script>
+{% if votes|length %}
 <script src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
+<script src="{{ asset('/js/comments.min.js') }}"></script>
+{% endif %}
 <script src="{{ asset('/js/clipboard.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
@@ -60,15 +62,6 @@ See votes and comments of a team
         {% endfor %}
     </div>
 </div>
-
-<script>
-    $(function() {
-        bulmaCarousel.attach('#carousel-votes', {
-            slidesToScroll: 1,
-            slidesToShow: 3
-        });
-    });
-</script>
 
 {% else %}
 <div class="notification is-information">

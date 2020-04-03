@@ -71,5 +71,9 @@ class Comments {
 }
 
 $(document).ready(function() {
+    bulmaCarousel.attach('#carousel-votes', {
+        slidesToScroll: 1,
+        slidesToShow: 3
+    });
     new Comments().init();
 });
