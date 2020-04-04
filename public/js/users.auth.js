@@ -33,8 +33,6 @@ class UsersAuth {
         let email = $("#email").val();
         let password = $("#password").val();
 
-
-
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
 
@@ -91,7 +89,7 @@ class UsersAuth {
         $("form[name=survey]").hide();
 
         //--- Back to the requested URI
-        window.location.href = this.getUrlParam('back_uri', '/');
+        window.location.href = this.getUrlParam('back_uri', '/views/teams');
     }
 
     init() {
