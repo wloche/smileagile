@@ -117,7 +117,7 @@ class Mapper extends \Core\Mapper
                              select count(vote_id) as nbVotes, s.team_id
                              from vote v,
                                   survey s
-                             where v.survey_id = s.survey_id and team_id = :team_id
+                             where is_closed = 1 and v.survey_id = s.survey_id and team_id = :team_id
                              group by s.survey_id, s.team_id
                          ) statsVotes
                     group by statsVotes.team_id
