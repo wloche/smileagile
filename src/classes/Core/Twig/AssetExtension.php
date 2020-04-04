@@ -18,10 +18,17 @@ use Core\Env;
  */
 class AssetExtension extends AbstractExtension
 {
-    /** @var string Bulma's version */
-    private const BULMA_VERSION = '0.8.0';
-    /** @var string Bulma's prefix */
-    private const BULMA_PREFIX = 'bulma';
+    /** @var array Vendors (CSS and JS) with their version */
+    private const VENDORS = [
+        [
+            'prefix' => 'bulma',
+            'version' => '0.8.0'
+        ],
+        [
+            'prefix' => 'clipboard.min.js',
+            'version' => '2.0.6'
+        ]
+    ];
 
     /**
      * Return the filters to make visible withing the Twig templates
@@ -85,16 +92,18 @@ class AssetExtension extends AbstractExtension
     /**
      * Return the asset to be used for the asset
      *
-     * @param $basename Basename of the asset to be tested
+     * @param string $basename Basename of the asset to be tested
      * @return string Version for the asset
      */
     public static function getVersion($basename): string
     {
-        if (strpos($basename, self::BULMA_PREFIX) === 0) {
-            $version = self::BULMA_VERSION;
-        } else {
-            $version = Env::getVersion();
+        foreach (self::VENDORS as $vendor) {
+            if (strpos($basename, $vendor['prefix']) === 0) {
+                return $vendor['version'];
+            }
         }
+
+        return Env::getVersion();
     }
 
 }
