@@ -33,8 +33,6 @@ class UsersAuth {
         let email = $("#email").val();
         let password = $("#password").val();
 
-
-
         $("#button-submit").addClass("is-loading");
         $("#button-submit").prop('disabled', true);
 
