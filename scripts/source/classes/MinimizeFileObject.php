@@ -81,11 +81,7 @@ class MinimizeFileObject
      */
     public function copy()
     {
-        if (strpos($this->file->getBasename(), 'bulma') === 0) {
-            $version = Env::getBulmaVersion();
-        } else {
-            $version = Env::getVersion();
-        }
+        $version = self::getVersion($this->file->getBasename());
 
         $dir = $this->file->getPath() . DIRECTORY_SEPARATOR . $version;
         if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) {
