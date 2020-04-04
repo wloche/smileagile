@@ -8,8 +8,9 @@
 namespace Scripts;
 
 require_once __DIR__ . '/../../../src/classes/Core/Env.php';
+require_once __DIR__ . '/../../../src/classes/Core/Twig/AssetExtension.php';
 
-use Core\Env;
+use Core\Twig\AssetExtension;
 use RuntimeException;
 use SplFileInfo;
 
@@ -81,7 +82,7 @@ class MinimizeFileObject
      */
     public function copy()
     {
-        $version = self::getVersion($this->file->getBasename());
+        $version = AssetExtension::getVersion($this->file->getBasename());
 
         $dir = $this->file->getPath() . DIRECTORY_SEPARATOR . $version;
         if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) {
