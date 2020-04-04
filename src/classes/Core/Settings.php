@@ -89,7 +89,7 @@ final class Settings implements \ArrayAccess
             'domain_name'     => 'www.smileagile.io'
         ],
         'contact_webmaster' => [
-            'email'   => 'webmaster@smileagile.io',
+            'email'   => 'webmaster@smileagile.com',
             'name'    => 'Webmaster',
             'subject' => 'SmileAgile'
         ],
