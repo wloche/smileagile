@@ -17,34 +17,42 @@ ZIP_FOLDER=~/happy_zips
 rm -rf ${TMP_FOLDER}; mkdir ${TMP_FOLDER}
 cd ${TMP_FOLDER} || die "Cannot change dir to ${TMP_FOLDER}"
 
-git clone https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
+tput bold; echo "Cloning the reopo"; tput sgr0
+git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
 
 # Check the Env::isDev() returns false
 
 cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
 
+tput bold; echo "Check isDev is false"; tput sgr0
 isDev=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isDev();'`
 if [ ! -z "${isDev}" ]
 then
     die "ERROR: '\Core\Env::isDev()' must return false"
 fi
 
+tput bold; echo "Composer install"; tput sgr0
 composer -q install --no-dev || die "composer install failed"
 
 # Minify them all!
+tput bold; echo "Minify JS files"; tput sgr0
 php ./scripts/source/minify_js.php  || die "minify_js failed"
+tput bold; echo "Minify CSS files"; tput sgr0
 php ./scripts/source/minify_css.php || die "minify_css failed"
 
 # Clean-up non minified files
+tput bold; echo "Clean-up non minified files"; tput sgr0
 rm public/js/*.js
 rm public/css/*.css
 
 # Zip it
+tput bold; echo "ZIP"; tput sgr0
 mkdir -p ${ZIP_FOLDER}
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json
-echo "ZIP available here: " ${ZIP_FOLDER}/team_happiness-${version}.zip
+echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${version}.zip; tput sgr0
 
 # Clean-up
+echo "ZIP";
 rm -rf ${TMP_FOLDER}
