@@ -34,7 +34,7 @@ foreach (new RecursiveDirectoryIterator($tplDir) as $file)
     }
 
     if ($miniFile->isMinified()) {
-        echo $file->getFilename() . ": already minified, copy\n";
+        echo '-' . $file->getFilename() . ": already minified, copy\n";
         // --- Move to sub Dir
         $miniFile->copy();
         continue;
