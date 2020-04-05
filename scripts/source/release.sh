@@ -17,7 +17,7 @@ ZIP_FOLDER=~/happy_zips
 rm -rf ${TMP_FOLDER}; mkdir ${TMP_FOLDER}
 cd ${TMP_FOLDER} || die "Cannot change dir to ${TMP_FOLDER}"
 
-tput bold; echo "Cloning the reopo"; tput sgr0
+tput bold; echo "Cloning the repo"; tput sgr0
 git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
 
 # Check the Env::isDev() returns false
@@ -54,5 +54,5 @@ zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scrip
 echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${version}.zip; tput sgr0
 
 # Clean-up
-echo "ZIP";
+echo "Clean-up and end";
 rm -rf ${TMP_FOLDER}
