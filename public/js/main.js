@@ -19,7 +19,11 @@ class Main {
 
     login() {
         const uri = window.location.pathname;
-        window.location.href = "/views/users/auth?back_uri=" + encodeURIComponent(uri);
+        if (uri == '/' || uri == '?' || uri == '/?' || uri == '') {
+            window.location.href = "/views/users/auth";
+        } else {
+            window.location.href = "/views/users/auth?back_uri=" + encodeURIComponent(uri);
+        }
     }
 
     init() {
