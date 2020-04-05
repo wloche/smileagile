@@ -31,6 +31,8 @@ then
     exit 1
 fi
 
+composer install --no-dev || die "composer install failed"
+
 # Minify them all!
 php ./scripts/source/minify_js.php  || die "minify_js failed"
 php ./scripts/source/minify_css.php || die "minify_css failed"

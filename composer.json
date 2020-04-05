@@ -26,7 +26,8 @@
     "autoload": {
         "psr-4": {
             "": "src/classes/",
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Scripts\\": "scripts/source/classes"
         }
     },
     "require-dev": {
