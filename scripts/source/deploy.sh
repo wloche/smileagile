@@ -14,4 +14,4 @@ cd ../..
 die "@todo: Update config.yml with updated zip file path"
 
 #eb deploy --label team_happiness_service-v0.26.1 --message "" --timeout 60 --process || die "Mocked deployment not concluded"
-eb deploy --label team_happiness_service-v0.26.1 --message "" --timeout 60 || die "Actual deployment not concluded"
+eb deploy --label team_happiness_service-v0.26.1 --staged --message "" --timeout 60 || die "Actual deployment not concluded"
