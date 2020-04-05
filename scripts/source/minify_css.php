@@ -7,8 +7,7 @@
  * @package Tools
  */
 
-require __DIR__ . '/classes/YuiCompressor.php';
-require __DIR__ . '/classes/MinimizeFileObject.php';
+require __DIR__ . '/../../vendor/autoload.php';
 
 try {
     Scripts\YuiCompressor::check();
