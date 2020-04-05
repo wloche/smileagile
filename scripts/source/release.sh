@@ -22,16 +22,14 @@ git clone https://github.com/wloche/team_happiness_service.git  || die "git clon
 # Check the Env::isDev() returns false
 
 cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
-#mkdir zips
 
 isDev=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isDev();'`
 if [ ! -z "${isDev}" ]
 then
-    echo "ERROR: '\Core\Env::isDev()' must return false"
-    exit 1
+    die "ERROR: '\Core\Env::isDev()' must return false"
 fi
 
-composer install --no-dev || die "composer install failed"
+composer -q install --no-dev || die "composer install failed"
 
 # Minify them all!
 php ./scripts/source/minify_js.php  || die "minify_js failed"
@@ -45,7 +43,7 @@ rm public/css/*.css
 mkdir -p ${ZIP_FOLDER}
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
-zip -r ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json
+zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json
 echo "ZIP available here: " ${ZIP_FOLDER}/team_happiness-${version}.zip
 
 # Clean-up
