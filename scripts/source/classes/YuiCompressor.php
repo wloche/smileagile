@@ -27,7 +27,7 @@ class YuiCompressor
      */
     public static function check(): void
     {
-        exec('java -version', $output, $res);
+        exec('java -version > /dev/null 2>&1', $output, $res);
         if (0 !== $res) {
             throw new RuntimeException('java is missing');
         }
