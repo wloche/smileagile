@@ -44,6 +44,7 @@
         "release": "./scripts/source/release.sh",
         "swagger": "./scripts/source/swagger.sh",
         "i18n": "./scripts/source/i18n.sh",
-        "emails": "./src/templates/emails/mjml/mjml.sh"
+        "emails": "./src/templates/emails/mjml/mjml.sh",
+        "deploy": "./scripts/source/deploy.sh"
     }
 }

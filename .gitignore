@@ -13,3 +13,8 @@ logs/
 /public/css/bulma.min.css
 # Ignore non .min JS
 /public/js/bulma-steps.js
+
+# Elastic Beanstalk Files
+.elasticbeanstalk/*
+!.elasticbeanstalk/*.cfg.yml
+!.elasticbeanstalk/*.global.yml
