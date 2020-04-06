@@ -9,7 +9,8 @@ namespace Core;
 
 use Slim\App;
 use PDOException;
-use \Slim\Exception\HttpException;
+use Slim\Exception\HttpException;
+use Slim\Exception\HttpNotFoundException;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
 
@@ -65,7 +66,17 @@ class Error
                 . ': ' . $exception->getMessage();
             $app->getContainer()->get('logger')->error($message);
             trigger_error($message, E_USER_WARNING);
-            trigger_error((string) $exception, E_USER_WARNING);
+
+            if (is_a($exception, HttpNotFoundException::class)) {
+                trigger_error(
+                    '[HttpNotFoundException]'
+                    . ' Path: ' . $request->getUri()->getPath()
+                    . ', Referer: ' . implode('|', $request->getHeader('Referer'))
+                    . ', User-Agent: ' . implode('|', $request->getHeader('User-Agent'))
+                    . ', Accept-Language: ' . implode('|', $request->getHeader('Accept-Language')),
+                    E_USER_WARNING
+                );
+            }
         }
 
         if ($displayErrorDetails && Env::isDev()) {
