@@ -16,6 +16,7 @@ DROP TABLE IF EXISTS `team_happiness`.`teammate`;
 DROP TABLE IF EXISTS `team_happiness`.`survey`;
 DROP TABLE IF EXISTS `team_happiness`.`organization_team`;
 DROP TABLE IF EXISTS `team_happiness`.`team`;
+DROP TABLE IF EXISTS `team_happiness`.`organization`;
 DROP TABLE IF EXISTS `team_happiness`.`role`;
 DROP TABLE IF EXISTS `team_happiness`.`user`;
 
@@ -55,19 +56,18 @@ CREATE TABLE `team_happiness`.`role` (
                                          FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
                                     );
 
---CREATE TABLE `team_happiness`.`organization` (
---                                           `organization_id` INT NOT NULL AUTO_INCREMENT,
---                                           `user_id` INT NOT NULL,
---                                           `uuid` VARCHAR(36) NOT NULL,
---                                           `name` VARCHAR(45) NOT NULL,
---                                           `picture_name` varchar(48),
---                                           `chart_filename` VARCHAR(255),
---                                           `created_on` DATETIME NOT NULL  DEFAULT NOW(),
---                                           `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
---                                           PRIMARY KEY (`team_id`),
---                                           UNIQUE INDEX `team_name_UNIQUE` (`name` ASC),
---                                           UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
---                                           FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
+CREATE TABLE `team_happiness`.`organization` (
+                                                 `organization_id` INT NOT NULL AUTO_INCREMENT,
+                                                 `user_id` INT NOT NULL,
+                                                 `uuid` VARCHAR(36) NOT NULL,
+                                                 `name` VARCHAR(45) NOT NULL,
+                                                 `chart_filename` VARCHAR(255),
+                                                 `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                                 `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                                 PRIMARY KEY (`organization_id`),
+                                                 UNIQUE INDEX `organization_name_UNIQUE` (`name` ASC, `user_id`),
+                                                 UNIQUE INDEX `organization_uuid_UNIQUE` (`uuid` ASC),
+                                                 FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
 
 CREATE TABLE `team_happiness`.`team` (
                                            `team_id` INT NOT NULL AUTO_INCREMENT,
@@ -84,24 +84,13 @@ CREATE TABLE `team_happiness`.`team` (
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
                                            FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
 
---CREATE TABLE `team_happiness`.`organization_team` (
---                                           `organization_id` INT NOT NULL,
---                                           `team_id` INT NOT NULL,
---                                           `created_on` DATETIME NOT NULL  DEFAULT NOW(),
---                                           PRIMARY KEY (`organization_id`, `team_id`),
---                                           FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
---                                           FOREIGN KEY (team_id) REFERENCES `team`(`team_id`));
-
-
 CREATE TABLE `team_happiness`.`organization_team` (
-                                           `parent_team_id` INT NOT NULL,
-                                           `team_id` INT NOT NULL,
-                                           `user_id` INT NOT NULL,
-                                           `created_on` DATETIME NOT NULL  DEFAULT NOW(),
-                                           PRIMARY KEY (`parent_team_id`, `team_id`),
-                                           FOREIGN KEY (parent_team_id) REFERENCES `team`(`team_id`),
-                                           FOREIGN KEY (team_id)        REFERENCES `team`(`team_id`),
-                                           FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
+                                                      `organization_id` INT NOT NULL,
+                                                      `team_id` INT NOT NULL,
+                                                      `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                                      PRIMARY KEY (`organization_id`, `team_id`),
+                                                      FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
+                                                      FOREIGN KEY (team_id) REFERENCES `team`(`team_id`));
 
 CREATE TABLE `team_happiness`.`survey` (
                                            `survey_id` INT NOT NULL AUTO_INCREMENT,
@@ -143,6 +132,6 @@ CREATE TABLE `team_happiness`.`vote` (
                                            FOREIGN KEY (teammate_id) REFERENCES `teammate`(`teammate_id`));
 
 /* INSERT Initial User*/
-INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`) VALUES ('wloche@hotmail.com', uuid(), uuid());
+INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('webmaster@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
 /* Note:  */
 COMMIT;
