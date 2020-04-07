@@ -164,6 +164,7 @@ class App
         $app->group('/views', Routes\Teams::class . ':views');
         $app->group('/views', Routes\Users::class . ':views');
         $app->group('/views', Routes\Surveys::class . ':views');
+        $app->group('/views', Routes\Organizations::class . ':views');
 
         $app->group('', Routes\Root::class . ':api');
         $app->group('/api', Routes\Teams::class . ':api');
