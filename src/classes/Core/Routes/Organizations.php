@@ -25,7 +25,7 @@ class Organizations extends Abstracts
     public static function views(RouteCollectorProxy $group): void
     {
         //- Chart
-        /* @uses ChartsViewsController::draw() */
+        /* @uses OrganizationsChartController::draw() */
         $group->get('/Organizations/{id}/chart', OrganizationsChartController::class . ':draw');
 //            ->setArgument('permission', 'organizations.canReadOwn');
     }
