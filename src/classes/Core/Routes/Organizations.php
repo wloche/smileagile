@@ -26,8 +26,8 @@ class Organizations extends Abstracts
     {
         //- Chart
         /* @uses OrganizationsChartController::draw() */
-        $group->get('/organizations/{id}/chart', OrganizationsChartController::class . ':draw');
-//            ->setArgument('permission', 'organizations.canReadOwn');
+        $group->get('/organizations/{id}/chart', OrganizationsChartController::class . ':draw')
+            ->setArgument('permission', 'organizations.canReadOwn');
     }
 
     /** @inheritDoc */
