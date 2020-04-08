@@ -44,8 +44,10 @@ class Mapper extends \Core\Mapper
             throw new Range('"last" must be an INT');
         }
 
-        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
-                svy.valid_from, svy.is_anonymous, svy.is_closed
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id,
+                COALESCE(svy.valid_from, svy.created_on) as valid_from,
+                COALESCE(svy.valid_to, svy.updated_on) as valid_to,
+                svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.team_id = :team_id'
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
