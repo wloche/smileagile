@@ -3,6 +3,13 @@ USE `team_happiness` ;
 DROP TABLE IF EXISTS `team_happiness`.`organization_team`;
 DROP TABLE IF EXISTS `team_happiness`.`organization`;
 
+CREATE INDEX `IDX_org_team_id` ON `team_happiness`.`survey` (`team_id` ASC, `is_closed`);
+
+alter table survey drop key uuid_UNIQUE;
+alter table survey add constraint IDU_org_uuid unique (uuid);
+drop index name_UNIQUE on survey;
+create unique index IDU_org_name on survey (team_id, name);
+
 CREATE TABLE `team_happiness`.`organization` (
                                            `organization_id` INT NOT NULL AUTO_INCREMENT,
                                            `user_id` INT NOT NULL,

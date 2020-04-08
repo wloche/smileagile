@@ -104,9 +104,10 @@ CREATE TABLE `team_happiness`.`survey` (
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`survey_id`),
-                                           UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
-                                           UNIQUE INDEX `name_UNIQUE` (`team_id`, `name`),
-                                           FOREIGN KEY (team_id) REFERENCES `team`(`team_id`));
+                                           UNIQUE INDEX `IDU_org_uuid` (`uuid` ASC),
+                                           UNIQUE INDEX `IDU_org_name` (`team_id`, `name`),
+                                           FOREIGN KEY (team_id) REFERENCES `team`(`team_id`),
+                                           INDEX `IDX_org_team_id` (`team_id` ASC, `is_closed`));
 
 CREATE TABLE `team_happiness`.`teammate` (
                                            `teammate_id` INT NOT NULL AUTO_INCREMENT,
