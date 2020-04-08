@@ -12,6 +12,7 @@ use \Core\Settings;
 
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
+use Core\Exception\Range;
 
 /**
  * Class Controller
@@ -29,9 +30,10 @@ class ChartController extends \Core\Controller\Views
      * @param array $args
      *
      * @return Response
-     * 
-     * @throws \Core\Exception\NotFound
      *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Range
      * @todo Implement limit parameter
      */
     public function draw(Request $request, Response $response, array $args)
@@ -46,17 +48,21 @@ class ChartController extends \Core\Controller\Views
             throw new NotFound('Organization does not exist');
         }
 
-        $mapper = new Mapper($this->getModule('db'));
-        $teams = $mapper->getTeams($resource);
+        $surveysMapper = new \Surveys\Mapper($this->getModule('db'));
 
-        $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
         $voteMapper = new \Votes\Mapper($this->getModule('db'));
         $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
-        /* @var $team \Teams\Entity */
-        foreach ($teams as $team) {
+        $ranks = [];
+        $rank = 0;
+        foreach ($surveysMapper->getByOrganizationId($resource, true, 10) as $yearWeek => $surveys) {
+
+            if (!array_key_exists($yearWeek, $ranks)) {
+                $ranks[$yearWeek] = ++$rank;
+            }
+
             /* @var $survey \Surveys\Entity */
-            foreach ($surveys->getByTeamId($team->getTeamId(), true, 10) as $rank => $survey) {
+            foreach ($surveys as $survey) {
                 /* @var $vote \Votes\Entity */
                 foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
                     $votes->add($rank, $vote->getHappiness());
@@ -69,7 +75,7 @@ class ChartController extends \Core\Controller\Views
         $grid->drawVotes();
         $grid->drawDeviation();
         $grid->drawAverage();
-        $grid->drawLabels($surveys->getNames());
+        $grid->drawLabels(array_flip($ranks));
 
         $response->getBody()->write($grid->getImage());
 
@@ -79,36 +85,6 @@ class ChartController extends \Core\Controller\Views
         return $response
             ->withHeader('Content-Type', 'image/png')
             ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
-
-//        //--- Team exists
-//        $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
-//
-//        $voteMapper = new \Votes\Mapper($this->getModule('db'));
-//        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
-//
-//        /* @var $survey \Surveys\Entity */
-//        foreach ($surveys->getByTeamId($team->getTeamId(), true, 10) as $rank => $survey) {
-//            /* @var $vote \Votes\Entity */
-//            foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
-//                $votes->add($rank, $vote->getHappiness());
-//            }
-//        }
-//
-//        $grid = new Grid(Settings::getInstance(), $votes);
-//
-//        $grid->drawVotes();
-//        $grid->drawDeviation();
-//        $grid->drawAverage();
-//        $grid->drawLabels($surveys->getNames());
-//
-//        $response->getBody()->write($grid->getImage());
-//
-//        $filename = \Core\Request::getQueryParam($request, 'filename')
-//            ?: Settings::getInstance()->chart->filename;
-//
-//        return $response
-//            ->withHeader('Content-Type', 'image/png')
-//            ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
     }
 
 }
