@@ -44,8 +44,10 @@ class Mapper extends \Core\Mapper
             throw new Range('"last" must be an INT');
         }
 
-        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
-                svy.valid_from, svy.is_anonymous, svy.is_closed
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id,
+                COALESCE(svy.valid_from, svy.created_on) as valid_from,
+                COALESCE(svy.valid_to, svy.updated_on) as valid_to,
+                svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.team_id = :team_id'
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
@@ -82,26 +84,30 @@ class Mapper extends \Core\Mapper
      * @param \Organizations\Entity $organization
      * @param bool|null $is_closed
      * @param int $limit
-     *
+     * @param int $daysBefore
      * @return array of Entity
      *
      * @throws Range
      */
-    public function getByOrganizationId(\Organizations\Entity $organization, $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
+    public function getByOrganizationId(\Organizations\Entity $organization, $is_closed = null, int $limit = self::DEFAULT_LIMIT, int $daysBefore = 2): array
     {
         if (!filter_var($organization->getId(), FILTER_SANITIZE_NUMBER_INT)) {
             throw new Range('"id" must be an INT');
         }
         if (!$limit = filter_var($limit, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"last" must be an INT');
+            throw new Range('"limit" must be an INT');
+        }
+        $daysBefore = (int) $daysBefore;
+        if ($daysBefore < 0) {
+            throw new Range('"daysBefore" must be an INT >= 0');
         }
 
-        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
+        $sql = "SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                        svy.valid_from, svy.is_anonymous, svy.is_closed,
-                       DATE_FORMAT(COALESCE(svy.valid_from, svy.created_on), \'%Y.%v\') as survey_year_week
+                       DATE_FORMAT(DATE_SUB(COALESCE(svy.valid_from, svy.created_on),INTERVAL $daysBefore DAY), '%Y.%v') as survey_year_week
                 from survey svy, organization_team orgteam
                 where orgteam.organization_id = :organization_id
-                  and svy.team_id = orgteam.team_id'
+                  and svy.team_id = orgteam.team_id"
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
             . " order by svy.valid_from desc, survey_id desc
                 limit $limit";
