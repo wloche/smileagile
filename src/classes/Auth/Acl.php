@@ -30,9 +30,9 @@ class Acl extends LaminasAcl
         $this->addRole('USERS.ADMIN', 'GUEST');
 
         //--- Resources
+        $this->addResource('organizations');
         $this->addResource('teams');
         $this->addResource('users');
-
 
         //--- Permissions
         //- Guest
@@ -60,6 +60,15 @@ class Acl extends LaminasAcl
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canDeleteOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+            ]
+        );
+
+        //- TEAMS.ADMIN
+        $this->allow(
+            'TEAMS.ADMIN', // ORGANIZATIONS.ADMIN
+            'organizations',
+            [
+                'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
             ]
         );
 

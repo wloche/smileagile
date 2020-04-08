@@ -77,6 +77,53 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get last n closed surveys of an organization (aggregation of teams)
+     *
+     * @param \Organizations\Entity $organization
+     * @param bool|null $is_closed
+     * @param int $limit
+     *
+     * @return array of Entity
+     *
+     * @throws Range
+     */
+    public function getByOrganizationId(\Organizations\Entity $organization, $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
+    {
+        if (!filter_var($organization->getId(), FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"id" must be an INT');
+        }
+        if (!$limit = filter_var($limit, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"last" must be an INT');
+        }
+
+        $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
+                       svy.valid_from, svy.is_anonymous, svy.is_closed,
+                       DATE_FORMAT(COALESCE(svy.valid_from, svy.created_on), \'%Y.%v\') as survey_year_week
+                from survey svy, organization_team orgteam
+                where orgteam.organization_id = :organization_id
+                  and svy.team_id = orgteam.team_id'
+            . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
+            . " order by svy.valid_from desc, survey_id desc
+                limit $limit";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            array_merge(
+                ($is_closed !== null)?['is_closed' => $is_closed]:[],
+                ['organization_id' => $organization->getId()]
+            )
+        );
+
+        $results = [];
+        if ($result) {
+            while ($row = $stmt->fetch()) {
+                $results[$row['survey_year_week']][] = new Entity($row);
+            }
+        }
+        return array_reverse($results);
+    }
+
+    /**
      * Get various statistics on the surveys for a given team
      *
      * - closed: Count of closed surveys

@@ -68,8 +68,33 @@ class ResourceFactory
                     $entity = \Teams\Entity::factory();
                     $entity->setUserId($userId);
                     return $entity;
-
                 }
+                break;
+
+            case 'organizations':
+                if ('new' === $id) {
+                    $entity = \Organizations\Entity::factory();
+                    if ($userId !== null) {
+                        $entity->setUserId($userId);
+                    }
+                    return $entity;
+                }
+
+                $mapper = new \Organizations\Mapper($this->_db);
+                if ($id !== null) {
+                    return $mapper->getById($id);
+                } elseif ($userId !== null) {
+                    $entities = $mapper->getByUserId($userId);
+                    if (count($entities)) {
+                        return $entities;
+                    }
+                    //### No organizations created
+                    $entity = \Organizations\Entity::factory();
+                    $entity->setUserId($userId);
+                    return $entity;
+                }
+                break;
+
             case 'users':
                 $mapper = new \Users\Mapper($this->_db);
                 if ($id !== null) {
@@ -77,6 +102,8 @@ class ResourceFactory
                 } elseif ($userId !== null) {
                     return $mapper->getAll($userId);
                 }
+                break;
+
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
