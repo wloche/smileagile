@@ -48,6 +48,8 @@ class ChartController extends \Core\Controller\Views
             throw new NotFound('Organization does not exist');
         }
 
+        $dayshit = \Core\Request::getQueryParam($request, 'dayshit', \Core\Request::TYPE_INT, 0);
+
         $surveysMapper = new \Surveys\Mapper($this->getModule('db'));
 
         $voteMapper = new \Votes\Mapper($this->getModule('db'));
@@ -55,7 +57,7 @@ class ChartController extends \Core\Controller\Views
 
         $ranks = [];
         $rank = 0;
-        foreach ($surveysMapper->getByOrganizationId($resource, true, 10) as $yearWeek => $surveys) {
+        foreach ($surveysMapper->getByOrganizationId($resource, true, 10, $dayshit) as $yearWeek => $surveys) {
 
             if (!array_key_exists($yearWeek, $ranks)) {
                 $ranks[$yearWeek] = ++$rank;
