@@ -93,6 +93,15 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
+     * Set name
+     * @param string $name
+     */
+    public function setName($name): void
+    {
+        $this->name = trim($name);
+    }
+
+    /**
      * Set valid_from
      * @param string $valid_from Must be 'YYYY-MM-DD'
      * @throws Range
@@ -190,7 +199,12 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
-     * Kinda a generic setter... for 'is_closed' and 'valid_from' only!
+     * Kinda a generic setter...
+     *
+     * Can handle:
+     * - 'name':       @uses setName()
+     * - 'is_closed':  @uses setIsClosed()
+     * - 'valid_from': @uses setValidFrom()
      *
      * @param string $k
      * @param $v
@@ -207,6 +221,9 @@ class Entity extends \Core\DatabaseEntity
         switch ($k) {
             case 'is_closed':
                 $this->setIsClosed($v);
+                break;
+            case 'name':
+                $this->setName($v);
                 break;
             case 'valid_from':
                 $this->setValidFrom($v);
