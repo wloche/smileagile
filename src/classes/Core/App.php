@@ -107,6 +107,12 @@ class App
             'relaxed' => Env::getRelaxedHosts(),
             'rules' => [ new \Auth\RequestAclRule() ],
             'error' => function ($response, $arguments) use ($app) {
+                if (array_key_exists('uri', $arguments) && strpos($arguments['uri'], '/api/') !== false) {
+                    //--- API request => JSON
+                    /* @var $response \Slim\Psr7\Response */
+                    return $response->withHeader('Content-Type', 'application/json');
+                }
+
                 $routeParser = $app->getRouteCollector()->getRouteParser();
 
                 $uri = (new UriFactory())->createUri($arguments['uri']);
