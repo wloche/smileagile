@@ -8,6 +8,7 @@
 namespace Surveys;
 
 use Core\Exception\NotImplemented;
+use Core\Exception\Range;
 
 /**
  * Class Entity
@@ -91,6 +92,24 @@ class Entity extends \Core\DatabaseEntity
         $this->is_closed = (bool) $is_closed;
     }
 
+    /**
+     * Set valid_from
+     * @param string $valid_from Must be 'YYYY-MM-DD'
+     * @throws Range
+     */
+    public function setValidFrom($valid_from): void
+    {
+        $date = '';
+        try {
+            $dt = new \DateTime($valid_from);
+            $date = $dt->format('Y-m-d');
+        } catch (\Exception $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            throw new Range(__METHOD__ . "($valid_from): invalid date format, must be YYYY-MM-DD");
+        }
+
+        $this->valid_from = $date;
+    }
 
     /** @inheritDoc */
     public function getId(): int
@@ -171,12 +190,13 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
-     * Kinda a generic setter... for 'is_closed' only!
+     * Kinda a generic setter... for 'is_closed' and 'valid_from' only!
      *
      * @param string $k
      * @param $v
      *
      * @throws NotImplemented
+     * @throws Range
      */
     public function set(string $k, $v): void
     {
@@ -187,6 +207,9 @@ class Entity extends \Core\DatabaseEntity
         switch ($k) {
             case 'is_closed':
                 $this->setIsClosed($v);
+                break;
+            case 'valid_from':
+                $this->setValidFrom($v);
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");

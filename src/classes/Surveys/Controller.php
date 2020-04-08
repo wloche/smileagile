@@ -121,7 +121,10 @@ class Controller extends \Core\Controller
      * Update a Survey
      *
      * Body must be as:
-     * [{ "op": "replace", "path": "/is_closed", "value": 1 }]
+     * [
+     *   { "op": "replace", "path": "/is_closed", "value": 1 },
+     *   { "op": "replace", "path": "/valid_from", "value": "2020-04-06" }
+     * ]
      *
      * @see https://williamdurand.fr/2014/02/14/please-do-not-patch-like-an-idiot/
      *
@@ -133,7 +136,9 @@ class Controller extends \Core\Controller
      *
      * @throws NotFound
      * @throws NotImplemented
-     * @throws \Slim\Exception\HttpBadRequestException
+     * @throws Runtime
+     * @throws \Core\Exception\BadRequest
+     * @throws \Core\Exception\Range
      */
     public function update(Request $request, Response $response, array $args)
     {
