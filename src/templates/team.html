@@ -43,6 +43,9 @@ Edit a team
 </div>
 
 <form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
+
+    <h1 class="subtitle">{% trans "Team's settings" %}</h1>
+
     <div id="missing-name" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
         {% trans "The name of the team is required." %}
@@ -55,23 +58,6 @@ Edit a team
             <div class="field">
                 <p class="control">
                     <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div id="missing-survey_pattern" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "The pattern of the surveys is required." %}
-    </div>
-    <div class="field is-horizontal">
-        <div class="field-label is-normal">
-            <label class="label" for="survey_pattern"><span class="icon has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Pattern of the surveys:' %}</label>
-        </div>
-        <div class="field-body">
-            <div class="field">
-                <p class="control">
-                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
                 </p>
             </div>
         </div>
@@ -112,6 +98,52 @@ Edit a team
                     </span>
                     <span class="file-name">{% trans "No file uploaded" %}</span>
                 </label>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="subtitle">{% trans "Surveys' settings" %}</h1>
+
+    <div id="missing-survey_pattern" class="notification is-warning is-hidden">
+        <button class="delete" type="button"></button>
+        {% trans "The pattern of the surveys is required." %}
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="survey_pattern"><span class="icon has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Pattern of the surveys:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Wording" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field ">
+                <div class="control">
+                    <label class="radio is-fullwidth">
+                        <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 0 %}checked{% endif %} value="0">
+                        "{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"
+                    </label>
+                    <label class="radio is-fullwidth">
+                        <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 1 %}checked{% endif %} value="1">
+                        "{% trans "1. On a scale of 0 to 5, how happy were you over the previous week?" %}"
+                    </label>
+                    <label class="radio is-fullwidth">
+                        <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 2 %}checked{% endif %} value="2">
+                        "{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"
+                    </label>
+                    <label class="radio is-fullwidth">
+                        <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 3 %}checked{% endif %} value="3">
+                        "{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"
+                    </label>
+                </div>
             </div>
         </div>
     </div>
