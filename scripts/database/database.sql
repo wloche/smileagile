@@ -99,6 +99,7 @@ CREATE TABLE `team_happiness`.`survey` (
                                            `is_anonymous` BOOLEAN NOT NULL,
                                            `is_closed` BOOLEAN NOT NULL DEFAULT false,
                                            `team_id` INT NOT NULL,
+                                           `survey_wording` INT NOT NULL DEFAULT 0,
                                            `valid_from` DATE,
                                            `valid_to` DATE,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
