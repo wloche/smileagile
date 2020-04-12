@@ -77,6 +77,7 @@ CREATE TABLE `team_happiness`.`team` (
                                            `picture_name` varchar(48),
                                            `survey_pattern` VARCHAR(255),
                                            `chart_filename` VARCHAR(255),
+                                           `survey_wording` INT NOT NULL DEFAULT 0,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`team_id`),

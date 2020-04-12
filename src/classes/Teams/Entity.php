@@ -33,6 +33,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $chart_filename;
     /** @var string Picture name */
     protected $picture_name;
+    /** @var int Survey wording */
+    protected $survey_wording;
 
     /**
      * Accept an array of data matching properties of this class
@@ -77,6 +79,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->survey_pattern = $data['survey_pattern'] ?? '';
         $this->chart_filename = $data['chart_filename'] ?? '';
         $this->picture_name   = $data['picture_name']   ?? '';
+        $this->survey_wording = $data['survey_wording'] ?? 0;
     }
 
     /**
@@ -230,6 +233,26 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Get survey_wording
+     * @return int
+     */
+    public function getSurveyWording(): int
+    {
+        return $this->survey_wording;
+    }
+
+    /**
+     * Set survey_wording
+     * @param int $survey_wording
+     * @return self
+     */
+    public function setSurveyWording(int $survey_wording): self
+    {
+        $this->survey_wording = $survey_wording;
+        return $this;
+    }
+
+    /**
      * @inheritDoc
      */
     public function fromArray(array $values): \Core\Entity
@@ -240,6 +263,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity->setSurveyPattern($values['survey_pattern']);
         $newEntity->setChartFilename($values['chart_filename']);
         $newEntity->setPictureName($values['picture_name'] ?? null);
+        $newEntity->setSurveyWording($values['survey_wording'] ?? 0);
 
         return $newEntity;
     }
@@ -258,7 +282,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'name'           => $this->getName(),
                     'survey_pattern' => $this->getSurveyPattern(),
                     'chart_filename' => $this->getChartFilename(),
-                    'picture_name'   => $this->getPictureName()
+                    'picture_name'   => $this->getPictureName(),
+                    'survey_wording' => $this->getSurveyWording()
                 ]
             );
     }

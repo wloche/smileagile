@@ -1083,7 +1083,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:78
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:354
-#: src/classes/Teams/ViewsController.php:85
+#: src/classes/Teams/ViewsController.php:87
 msgid "Create a team"
 msgstr ""
 
@@ -1111,12 +1111,12 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:122
-#: /tmp/cache/i18n/layout.html.php:193 src/classes/Teams/ViewsController.php:61
+#: /tmp/cache/i18n/layout.html.php:193 src/classes/Teams/ViewsController.php:62
 msgid "My teams"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:126
-#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:263
+#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:336
 #: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:150
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
 msgid "Submit"
@@ -1506,8 +1506,9 @@ msgstr ""
 msgid "Sorry, an error occurred when updating this survey."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:91 /tmp/cache/i18n/team.html.php:80
-#: /tmp/cache/i18n/teams.html.php:138
+#: /tmp/cache/i18n/survey.html.php:91
+#: /tmp/cache/i18n/team.export-import.html.php:80
+#: /tmp/cache/i18n/team.html.php:80 /tmp/cache/i18n/teams.html.php:138
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
 "minutes!"
@@ -1562,24 +1563,67 @@ msgstr ""
 msgid "Survey's name"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:257
-#: /tmp/cache/i18n/teams.comments.html.php:184
+#: /tmp/cache/i18n/survey.html.php:250
+#: /tmp/cache/i18n/team.export-import.html.php:163
+#: /tmp/cache/i18n/team.html.php:330
+#: /tmp/cache/i18n/teams.comments.html.php:203
 #: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:443
 msgid "Cancel"
 msgstr ""
 
+#: /tmp/cache/i18n/team.export-import.html.php:65
 #: /tmp/cache/i18n/team.html.php:65
 msgid ""
 "A team with this name already exist. Please, choose another name and submit "
 "again."
 msgstr ""
 
+#: /tmp/cache/i18n/team.export-import.html.php:71
 #: /tmp/cache/i18n/team.html.php:71
 msgid "You are not allowed to update this team!"
 msgstr ""
 
+#: /tmp/cache/i18n/team.export-import.html.php:77
 #: /tmp/cache/i18n/team.html.php:77
 msgid "Sorry, an error occurred when updating this team."
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:89
+msgid "Original team name:"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:108
+#: /tmp/cache/i18n/team.html.php:142
+msgid "The name of the team is required."
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:115
+msgid "Cloned team name:"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:123
+#: /tmp/cache/i18n/team.html.php:157
+msgid "Team name here..."
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:136
+msgid "The JSON file."
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:143
+msgid "JSON content:"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:151
+msgid "Click on Export to get the JSON content"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:169
+msgid "Export"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:175
+msgid "Import"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:89
@@ -1614,51 +1658,79 @@ msgstr ""
 msgid "Here are some examples:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:136
-msgid "The name of the team is required."
+#: /tmp/cache/i18n/team.html.php:135
+msgid "Team's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:143
+#: /tmp/cache/i18n/team.html.php:149
 msgid "Team name:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:151
-msgid "Team name here..."
-msgstr ""
-
-#: /tmp/cache/i18n/team.html.php:164
-msgid "The pattern of the surveys is required."
-msgstr ""
-
-#: /tmp/cache/i18n/team.html.php:171
-msgid "Pattern of the surveys:"
-msgstr ""
-
-#: /tmp/cache/i18n/team.html.php:179
-msgid "Pattern here..."
-msgstr ""
-
-#: /tmp/cache/i18n/team.html.php:192
+#: /tmp/cache/i18n/team.html.php:170
 msgid "Filename for the chart:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:200
+#: /tmp/cache/i18n/team.html.php:178
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:213
+#: /tmp/cache/i18n/team.html.php:191
 msgid "Picture for the team:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:240
+#: /tmp/cache/i18n/team.html.php:218
 msgid "Choose a file..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:245
+#: /tmp/cache/i18n/team.html.php:223
 msgid "No file uploaded"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:172
+#: /tmp/cache/i18n/team.html.php:232
+msgid "Surveys' settings"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:239
+msgid "The pattern of the surveys is required."
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:246
+msgid "Pattern of the surveys:"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:254
+msgid "Pattern here..."
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:266
+msgid "Wording"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:281 /tmp/cache/i18n/vote.html.php:150
+msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:293 /tmp/cache/i18n/vote.html.php:156
+msgid "1. On a scale of 0 to 5, how happy were you over the previous week?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:162
+msgid "1. On a scale of 0 to 5, how happy are you with this week?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:317 /tmp/cache/i18n/vote.html.php:168
+msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:95
+msgid "Show the votes with no comments"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:119
+msgid "Copy the votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:191
 msgid "You have no votes on this team."
 msgstr ""
 
@@ -2104,35 +2176,31 @@ msgid ""
 "friends and Scrum Masters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:146
-msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:153
+#: /tmp/cache/i18n/vote.html.php:179
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:222
+#: /tmp/cache/i18n/vote.html.php:248
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:229
+#: /tmp/cache/i18n/vote.html.php:255
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:233
+#: /tmp/cache/i18n/vote.html.php:259
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:237
+#: /tmp/cache/i18n/vote.html.php:263
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:253
+#: /tmp/cache/i18n/vote.html.php:279
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:262
+#: /tmp/cache/i18n/vote.html.php:288
 msgid "Vote"
 msgstr ""
 
@@ -2140,19 +2208,19 @@ msgstr ""
 msgid "Time to go voting!"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:85
+#: src/classes/Auth/Acl.php:94
 msgid "Guest"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:86
+#: src/classes/Auth/Acl.php:95
 msgid "ScrumMaster"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:87
+#: src/classes/Auth/Acl.php:96
 msgid "Teams Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:88
+#: src/classes/Auth/Acl.php:97
 msgid "Users Administrator"
 msgstr ""
 

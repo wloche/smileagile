@@ -29,7 +29,7 @@ class Mapper extends \Core\Mapper
      */
     public function get(): array
     {
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t';
         $stmt = $this->db->query($sql);
 
@@ -60,7 +60,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t
             where t.user_id = :user_id';
 
@@ -96,7 +96,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"team_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name
+        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t
             where t.team_id = :team_id';
         $stmt = $this->db->prepare($sql);
@@ -126,8 +126,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $team;
 
         $sql = 'insert into team
-            (user_id, uuid, name, picture_name, survey_pattern, chart_filename) values
-            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename)';
+            (user_id, uuid, name, picture_name, survey_pattern, chart_filename, survey_wording) values
+            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename, :survey_wording)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
@@ -156,11 +156,12 @@ class Mapper extends \Core\Mapper
         $sql = 'update team
                 set name = :name,
                     survey_pattern = :survey_pattern,
-                    chart_filename = :chart_filename
+                    chart_filename = :chart_filename,
+                    survey_wording = :survey_wording
                 where team_id = :team_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute($entity->toArray(true, ['name', 'survey_pattern', 'team_id', 'chart_filename']));
+        $result = $stmt->execute($entity->toArray(true, ['name', 'survey_pattern', 'team_id', 'chart_filename', 'survey_wording']));
 
         if (!$result) {
             throw new Runtime('Could not update the team');
