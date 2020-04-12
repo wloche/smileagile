@@ -1872,8 +1872,8 @@ msgstr ""
 #: /tmp/cache/i18n/team.html.php:293 /tmp/cache/i18n/vote.html.php:156
 msgid "1. On a scale of 0 to 5, how happy were you over the previous week?"
 msgstr ""
-"1. Sur une échelle de 0 à 5, quel été ton niveau de satisfaction la semaine "
-"dernière ?"
+"1. Sur une échelle de 0 à 5, quel était ton niveau de satisfaction la "
+"semaine dernière ?"
 
 #: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:162
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
