@@ -145,7 +145,7 @@ class Mapper extends \Core\Mapper
         $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment, svy.updated_on
             from vote vte, survey svy
             where vte.survey_id = svy.survey_id and svy.team_id = :team_id and svy.is_closed = 1
-            order by svy.valid_from desc, svy.survey_id desc, vte.happiness';
+            order by COALESCE(svy.valid_from, svy.created_on) desc, svy.survey_id desc, vte.happiness';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['team_id' => $team_id]);

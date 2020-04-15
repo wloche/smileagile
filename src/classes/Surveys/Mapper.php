@@ -51,7 +51,7 @@ class Mapper extends \Core\Mapper
             from survey svy
             where svy.team_id = :team_id'
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
-            . " order by svy.valid_from desc, survey_id desc
+            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
             limit $limit";
 
 //        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to, svy.valid_from, svy.is_anonymous, svy.is_closed
@@ -109,7 +109,7 @@ class Mapper extends \Core\Mapper
                 where orgteam.organization_id = :organization_id
                   and svy.team_id = orgteam.team_id"
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
-            . " order by svy.valid_from desc, survey_id desc
+            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
                 limit $limit";
 
         $stmt = $this->db->prepare($sql);
