@@ -23,7 +23,7 @@ class Env
     /** @var int Minor version */
     private const VERSION_MINOR = 29;
     /** @var int Patch version */
-    private const VERSION_PATCH = 0;
+    private const VERSION_PATCH = 1;
 
     /**
      * Is-it a dev instance?
