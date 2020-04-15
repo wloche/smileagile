@@ -109,7 +109,7 @@ class Mapper extends \Core\Mapper
                 where orgteam.organization_id = :organization_id
                   and svy.team_id = orgteam.team_id"
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
-            . " order by svy.valid_from desc, survey_id desc
+            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
                 limit $limit";
 
         $stmt = $this->db->prepare($sql);
