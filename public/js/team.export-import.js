@@ -16,8 +16,8 @@ class TeamExportImport {
             type: "GET",
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            console.log(jqXHR);
-            console.log(JSON.stringify(jqXHR, null, 2));
+            // console.log(jqXHR);
+            // console.log(JSON.stringify(jqXHR, null, 2));
             $('#json').val(JSON.stringify(jqXHR, null, 2));
         }).fail(function (jqXHR) {
             if ($("#export-" + jqXHR.status)) {
@@ -31,106 +31,93 @@ class TeamExportImport {
         $("#button-export").prop('disabled', false);
     }
 
+    import() {
+        $("#button-export").addClass("is-loading");
+        $("#button-export").prop('disabled', true);
 
-    submit() {
-        alert('not implemented');
-        return false;
+        const teamName = $("#name").val();
+        const json = JSON.parse($("#json").val());
 
-        // this.resetForm();
-        //
-        // if (!this.check()) {
-        //     return false;
-        // }
-        //
-        // let name = $("#name").val();
-        // let surveyPattern = $("#survey_pattern").val();
-        // let chartFilename = $("#chart_filename").val();
-        //
-        // $("#button-submit").addClass("is-loading");
-        // $("#button-submit").prop('disabled', true);
-        //
-        // const teamId = this.getTeamId();
-        // let type = '';
-        // let url = '';
-        //
-        // if (teamId === "new") {
-        //     type = "POST";
-        //     url = "/api/teams";
-        // } else {
-        //     type = "PUT";
-        //     url = "/api/teams/" + teamId;
-        // }
-        //
-        // let jqxhr = $.ajax({
-        //     url: url,
-        //     type: type,
-        //     data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename}),
-        //     contentType: "application/json; charset=utf-8"
-        // }).done(function (jqXHR) {
-        //     new Team().submitPicture(jqXHR.team_id);
-        // }).fail(function (jqXHR) {
-        //     if ($("#update-" + jqXHR.status)) {
-        //         $("#update-" + jqXHR.status).show();
-        //     } else {
-        //         $("#update-error").show();
-        //     }
-        //     $("#button-submit").removeClass("is-loading");
-        //     $("#button-submit").prop('disabled', false);
+        let progress = 1;
+        progress += json.surveys.length;
+        progress += json.votes.length;
+
+        $("#progress").prop("max", progress);
+        $("#progress").removeClass("is-hidden");
+        // $("#progress").val(2);
+
+        // $.when(getData()).done(function(value) {
+        //     alert(value);
         // });
+        //
+        // getData().then(function(value) {
+        //     alert(value);
+        // });
+
+        let jsonTeam = json.team;
+        jsonTeam.name = teamName;
+
+        let jsonSurveys = json.surveys;
+
+
+
+
+        let team_id;
+        $.when(this.importTeam(jsonTeam)).then(function (jsonNewTeam) {
+            if (!jsonNewTeam) {
+                console.error("No data on team insert");
+                throw "No data on team insert";
+            }
+            return jsonNewTeam.team_id;
+        }).then(function (team_id) {
+            console.log("team_id: " + team_id);
+
+            for (let i = 0; i < json.surveys.length; i++) {
+                console.log(json.surveys[i].name);
+
+                $.when((new Surveys()).importSurvey(team_id, json.surveys[i])).then(function (jsonNewSurvey) {
+                    if (!jsonNewSurvey) {
+                        console.error("No data on survey insert");
+                        throw "No data on survey insert";
+                    }
+                    return jsonNewSurvey.survey_id;
+                }).then(function (survey_id) {
+                    console.log("survey_id: " + survey_id);
+                });
+
+            }
+            // $.when((new Surveys(team_id)).importSurvey())
+
+
+        // .apply($, (new Surveys(team_id)).importSurvey())
+        //         .then(r = >);
+
+
+        })
+
+
+        // this.importTeam(json.team);
+
+        $("#button-export").removeClass("is-loading");
+        $("#button-export").prop('disabled', false);
     }
 
-    // submitPicture(teamId) {
-    //     // Create an FormData object
-    //     const data = new FormData($('#form-entity')[0]);
-    //
-    //     let jqxhr = $.ajax({
-    //         type: "POST",
-    //         enctype: 'multipart/form-data',
-    //         // url: "/api/upload/multi",
-    //         url: "/api/teams/" + teamId + "/picture",
-    //         data: data,
-    //         processData: false,
-    //         contentType: false,
-    //         cache: false,
-    //         timeout: 600000,
-    //     }).done(function (jqXHR) {
-    //         new Team().submitted(teamId);
-    //     }).fail(function (jqXHR) {
-    //         if ($("#update-" + jqXHR.status)) {
-    //             $("#update-" + jqXHR.status).show();
-    //         } else {
-    //             $("#update-error").show();
-    //         }
-    //         $("#button-submit").removeClass("is-loading");
-    //         $("#button-submit").prop('disabled', false);
-    //     });
-    // }
-    //
-    // check() {
-    //     let bl = this.checkFieldNotEmpty("name");
-    //     bl = this.checkFieldNotEmpty("survey_pattern") && bl;
-    //     return bl;
-    // }
-    //
-    // checkFieldNotEmpty(fieldName) {
-    //     let v = $("#" + fieldName).val();
-    //
-    //     if (v === '') {
-    //         $("#missing-" + fieldName).fadeIn( "slow");
-    //
-    //         $([document.documentElement, document.body]).animate({
-    //             scrollTop: $("#missing-" + fieldName).offset().top
-    //         }, 1000);
-    //         return false;
-    //     } else {
-    //         $( "#missing-" + fieldName).fadeOut("fast");
-    //         return true;
-    //     }
-    // }
-    //
-    // submitted(teamId) {
-    //     window.location.href = "/views/teams?updated_team=" + teamId;
-    // }
+    importTeam(json) {
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams",
+            type: "POST",
+            // data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename, "survey_wording": surveyWording}),
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
 
     init() {
         $(".notification .delete").each(function (index) {
@@ -149,9 +136,9 @@ class TeamExportImport {
                 new TeamExportImport().export();
             }
         );
-        $("#button-submit").click(
+        $("#button-import").click(
             function () {
-                new TeamExportImport().submit();
+                new TeamExportImport().import();
             }
         );
 
@@ -172,6 +159,48 @@ class TeamExportImport {
             return null;
         }
         return path[3];
+    }
+}
+
+class Surveys {
+
+    // importSurveys(teamId, surveys) {
+    //     for (let i = 0; i < surveys.length; i++) {
+    //         this.addSurvey(teamId, surveys[i]);
+    //     }
+    // }
+
+    importSurvey(teamId, json) {
+        json.team_id = teamId;
+
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams/" + teamId + "/surveys",
+            type: "POST",
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
+
+}
+
+class SurveysMapping {
+    ids = [];
+
+    add(oldId, newId) {
+        this.ids.push({oldId: oldId, newId: newId});
+    }
+
+    printOut() {
+        for (let i = 0; i < this.ids.length; i++) {
+            console.log(this.ids[i].oldId + " => " + this.ids[i].newId)
+        }
     }
 }
 
