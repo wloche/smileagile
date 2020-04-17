@@ -94,19 +94,8 @@ class TeamExportImport {
                         });
                     });
                 });
-
             }
-            // $.when((new Surveys(team_id)).importSurvey())
-
-
-        // .apply($, (new Surveys(team_id)).importSurvey())
-        //         .then(r = >);
-
-
         })
-
-
-        // this.importTeam(json.team);
 
         $("#button-export").removeClass("is-loading");
         $("#button-export").prop('disabled', false);
@@ -182,6 +171,7 @@ class Surveys {
         return $.ajax({
             url: "/api/teams/" + teamId + "/surveys",
             type: "POST",
+            async: false,
             data: JSON.stringify(json),
             contentType: "application/json; charset=utf-8",
             'success': function(data) {
@@ -223,12 +213,6 @@ class Votes {
     }
 
     add(uuid, json) {
-
-        // console.log(uuid);
-        // console.log(json);
-        //
-        // return;
-
         let deferred = $.Deferred();
         return $.ajax({
             url: "/surveys/" + uuid + "/votes",
@@ -236,6 +220,7 @@ class Votes {
             data: JSON.stringify(json),
             contentType: "application/json; charset=utf-8",
             'success': function(data) {
+                console.log("Voted on: " + uuid);
                 (new ProgressBar()).incr();
                 deferred.resolve(data);
             },
