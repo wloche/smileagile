@@ -55,6 +55,14 @@ class Controller extends \Core\Controller
             'root' => glob('/*')
         ];
 
+        $commonFolder = Env::getCommonFolder();
+
+        if (is_dir('/smileagilefiles')) {
+            $message[$commonFolder] = glob($commonFolder . '*');
+        } else {
+            $message[$commonFolder] = '! not existent !';
+        }
+
         $response->getBody()->write(json_encode($message));
         return $response->withHeader('Content-Type', 'application/json');
     }
