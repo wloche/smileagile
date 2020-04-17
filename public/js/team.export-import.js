@@ -75,24 +75,24 @@ class TeamExportImport {
                     (new ProgressBar()).incr();
                     console.log("survey_id: " + clonedSurvey.survey_id);
 
-
                     const votes = (new Votes()).extract(json.surveys[i].survey_id, json.votes);
+                    let ajaxVotes = [];
                     for (let i = 0; i < votes.length; i++) {
-                        $.when((new Votes()).add(clonedSurvey.uuid, votes[i])).then(function (jsonNewVote) {
-                            if (!jsonNewVote) {
-                                console.error("No data on vote insert");
-                                throw "No data on vote insert";
-                            }
-                            return jsonNewVote.vote_id;
-                        }).then(function (vote_id) {
-                            (new ProgressBar()).incr();
-                            console.log("vote_id: " + vote_id);
-                        });
+                        ajaxVotes.push((new Votes()).add(clonedSurvey.uuid, votes[i]));
                     }
 
-                    return clonedSurvey;
-                }).then(function (clonedSurvey) {
-                    console.log("PATCH on survey_id: " + clonedSurvey.survey_id);
+                    $.when.apply($, ajaxVotes).then(function () {
+                        $.when((new Surveys()).patch(clonedSurvey)).then(function (jsonNewSurvey) {
+                            if (!jsonNewSurvey) {
+                                console.error("No data on survey patch");
+                                throw "No data on survey patch";
+                            }
+                            return jsonNewSurvey;
+                        }).then(function (clonedSurvey) {
+                            (new ProgressBar()).incr();
+                            console.log("REAL PATCH on survey_id: " + clonedSurvey.survey_id);
+                        });
+                    });
                 });
 
             }
@@ -193,6 +193,21 @@ class Surveys {
         });
     }
 
+    patch(survey) {
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams/" + survey.team_id + "/surveys/" + survey.uuid,
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
 }
 
 class Votes {
@@ -221,6 +236,7 @@ class Votes {
             data: JSON.stringify(json),
             contentType: "application/json; charset=utf-8",
             'success': function(data) {
+                (new ProgressBar()).incr();
                 deferred.resolve(data);
             },
             'error': function(error) {
