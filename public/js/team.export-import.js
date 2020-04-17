@@ -43,7 +43,7 @@ class TeamExportImport {
         const json = JSON.parse($("#json").val());
 
         let progress = 1;
-        progress += json.surveys.length;
+        progress += json.surveys.length * 2; // force the is_closed = false then PATCH the survey => 2 AJAX per survey
         progress += json.votes.length;
 
         (new ProgressBar()).init(progress);
@@ -65,16 +65,34 @@ class TeamExportImport {
             for (let i = 0; i < json.surveys.length; i++) {
                 console.log(json.surveys[i].name);
 
-                $.when((new Surveys()).importSurvey(team_id, json.surveys[i])).then(function (jsonNewSurvey) {
+                $.when((new Surveys()).add(team_id, json.surveys[i])).then(function (jsonNewSurvey) {
                     if (!jsonNewSurvey) {
                         console.error("No data on survey insert");
                         throw "No data on survey insert";
                     }
-                    return jsonNewSurvey.survey_id;
-                }).then(function (survey_id) {
+                    return jsonNewSurvey;
+                }).then(function (clonedSurvey) {
                     (new ProgressBar()).incr();
+                    console.log("survey_id: " + clonedSurvey.survey_id);
 
-                    console.log("survey_id: " + survey_id);
+
+                    const votes = (new Votes()).extract(json.surveys[i].survey_id, json.votes);
+                    for (let i = 0; i < votes.length; i++) {
+                        $.when((new Votes()).add(clonedSurvey.uuid, votes[i])).then(function (jsonNewVote) {
+                            if (!jsonNewVote) {
+                                console.error("No data on vote insert");
+                                throw "No data on vote insert";
+                            }
+                            return jsonNewVote.vote_id;
+                        }).then(function (vote_id) {
+                            (new ProgressBar()).incr();
+                            console.log("vote_id: " + vote_id);
+                        });
+                    }
+
+                    return clonedSurvey;
+                }).then(function (clonedSurvey) {
+                    console.log("PATCH on survey_id: " + clonedSurvey.survey_id);
                 });
 
             }
@@ -156,18 +174,49 @@ class TeamExportImport {
 
 class Surveys {
 
-    // importSurveys(teamId, surveys) {
-    //     for (let i = 0; i < surveys.length; i++) {
-    //         this.addSurvey(teamId, surveys[i]);
-    //     }
-    // }
-
-    importSurvey(teamId, json) {
+    add(teamId, json) {
         json.team_id = teamId;
+        json.is_closed = false;
 
         let deferred = $.Deferred();
         return $.ajax({
             url: "/api/teams/" + teamId + "/surveys",
+            type: "POST",
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
+
+}
+
+class Votes {
+
+    extract(orgSurveyId, votes) {
+        let res = [];
+        for (let i = 0; i < votes.length; i++) {
+            if (votes[i].survey_id == orgSurveyId) {
+                res.push(votes[i]);
+            }
+        }
+        return res;
+    }
+
+    add(uuid, json) {
+
+        // console.log(uuid);
+        // console.log(json);
+        //
+        // return;
+
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/surveys/" + uuid + "/votes",
             type: "POST",
             data: JSON.stringify(json),
             contentType: "application/json; charset=utf-8",
@@ -194,21 +243,6 @@ class ProgressBar {
         const pg = $("#progress");
         const v = Number(pg.val()) + 1;
         pg.val(v);
-    }
-
-}
-
-class SurveysMapping {
-    ids = [];
-
-    add(oldId, newId) {
-        this.ids.push({oldId: oldId, newId: newId});
-    }
-
-    printOut() {
-        for (let i = 0; i < this.ids.length; i++) {
-            console.log(this.ids[i].oldId + " => " + this.ids[i].newId)
-        }
     }
 }
 
