@@ -32,6 +32,10 @@ class TeamExportImport {
     }
 
     import() {
+        if (!$("#json").val()) {
+            return;
+        }
+
         $("#button-export").addClass("is-loading");
         $("#button-export").prop('disabled', true);
 
@@ -42,27 +46,11 @@ class TeamExportImport {
         progress += json.surveys.length;
         progress += json.votes.length;
 
-        $("#progress").prop("max", progress);
-        $("#progress").removeClass("is-hidden");
-        // $("#progress").val(2);
-
-        // $.when(getData()).done(function(value) {
-        //     alert(value);
-        // });
-        //
-        // getData().then(function(value) {
-        //     alert(value);
-        // });
+        (new ProgressBar()).init(progress);
 
         let jsonTeam = json.team;
         jsonTeam.name = teamName;
 
-        let jsonSurveys = json.surveys;
-
-
-
-
-        let team_id;
         $.when(this.importTeam(jsonTeam)).then(function (jsonNewTeam) {
             if (!jsonNewTeam) {
                 console.error("No data on team insert");
@@ -71,6 +59,8 @@ class TeamExportImport {
             return jsonNewTeam.team_id;
         }).then(function (team_id) {
             console.log("team_id: " + team_id);
+
+            (new ProgressBar()).incr();
 
             for (let i = 0; i < json.surveys.length; i++) {
                 console.log(json.surveys[i].name);
@@ -82,6 +72,8 @@ class TeamExportImport {
                     }
                     return jsonNewSurvey.survey_id;
                 }).then(function (survey_id) {
+                    (new ProgressBar()).incr();
+
                     console.log("survey_id: " + survey_id);
                 });
 
@@ -186,6 +178,22 @@ class Surveys {
                 deferred.reject(error);
             }
         });
+    }
+
+}
+
+class ProgressBar {
+    init(max) {
+        $("#progress")
+            .prop("max", max)
+            .val(0)
+            .removeClass("is-hidden");
+    }
+
+    incr() {
+        const pg = $("#progress");
+        const v = Number(pg.val()) + 1;
+        pg.val(v);
     }
 
 }
