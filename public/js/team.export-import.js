@@ -16,8 +16,8 @@ class TeamExportImport {
             type: "GET",
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            console.log(jqXHR);
-            console.log(JSON.stringify(jqXHR, null, 2));
+            // console.log(jqXHR);
+            // console.log(JSON.stringify(jqXHR, null, 2));
             $('#json').val(JSON.stringify(jqXHR, null, 2));
         }).fail(function (jqXHR) {
             if ($("#export-" + jqXHR.status)) {
@@ -31,106 +31,92 @@ class TeamExportImport {
         $("#button-export").prop('disabled', false);
     }
 
+    import() {
+        if (!$("#json").val()) {
+            return;
+        }
 
-    submit() {
-        alert('not implemented');
-        return false;
+        $("#button-export").addClass("is-loading");
+        $("#button-export").prop('disabled', true);
 
-        // this.resetForm();
-        //
-        // if (!this.check()) {
-        //     return false;
-        // }
-        //
-        // let name = $("#name").val();
-        // let surveyPattern = $("#survey_pattern").val();
-        // let chartFilename = $("#chart_filename").val();
-        //
-        // $("#button-submit").addClass("is-loading");
-        // $("#button-submit").prop('disabled', true);
-        //
-        // const teamId = this.getTeamId();
-        // let type = '';
-        // let url = '';
-        //
-        // if (teamId === "new") {
-        //     type = "POST";
-        //     url = "/api/teams";
-        // } else {
-        //     type = "PUT";
-        //     url = "/api/teams/" + teamId;
-        // }
-        //
-        // let jqxhr = $.ajax({
-        //     url: url,
-        //     type: type,
-        //     data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename}),
-        //     contentType: "application/json; charset=utf-8"
-        // }).done(function (jqXHR) {
-        //     new Team().submitPicture(jqXHR.team_id);
-        // }).fail(function (jqXHR) {
-        //     if ($("#update-" + jqXHR.status)) {
-        //         $("#update-" + jqXHR.status).show();
-        //     } else {
-        //         $("#update-error").show();
-        //     }
-        //     $("#button-submit").removeClass("is-loading");
-        //     $("#button-submit").prop('disabled', false);
-        // });
+        const teamName = $("#name").val();
+        const json = JSON.parse($("#json").val());
+
+        let progress = 1;
+        progress += json.surveys.length * 2; // force the is_closed = false then PATCH the survey => 2 AJAX per survey
+        progress += json.votes.length;
+
+        (new ProgressBar()).init(progress);
+
+        let jsonTeam = json.team;
+        jsonTeam.name = teamName;
+
+        $.when(this.importTeam(jsonTeam)).then(function (jsonNewTeam) {
+            if (!jsonNewTeam) {
+                console.error("No data on team insert");
+                throw "No data on team insert";
+            }
+            return jsonNewTeam.team_id;
+        }).then(function (team_id) {
+            console.log("team_id: " + team_id);
+
+            (new ProgressBar()).incr();
+
+            for (let i = 0; i < json.surveys.length; i++) {
+                console.log(json.surveys[i].name);
+
+                $.when((new Surveys()).add(team_id, json.surveys[i])).then(function (jsonNewSurvey) {
+                    if (!jsonNewSurvey) {
+                        console.error("No data on survey insert");
+                        throw "No data on survey insert";
+                    }
+                    return jsonNewSurvey;
+                }).then(function (clonedSurvey) {
+                    (new ProgressBar()).incr();
+                    console.log("survey_id: " + clonedSurvey.survey_id);
+
+                    const votes = (new Votes()).extract(json.surveys[i].survey_id, json.votes);
+                    let ajaxVotes = [];
+                    for (let i = 0; i < votes.length; i++) {
+                        ajaxVotes.push((new Votes()).add(clonedSurvey.uuid, votes[i]));
+                    }
+
+                    $.when.apply($, ajaxVotes).then(function () {
+                        $.when((new Surveys()).patch(clonedSurvey)).then(function (jsonNewSurvey) {
+                            if (!jsonNewSurvey) {
+                                console.error("No data on survey patch");
+                                throw "No data on survey patch";
+                            }
+                            return jsonNewSurvey;
+                        }).then(function (clonedSurvey) {
+                            (new ProgressBar()).incr();
+                            console.log("REAL PATCH on survey_id: " + clonedSurvey.survey_id);
+                        });
+                    });
+                });
+            }
+        })
+
+        $("#button-export").removeClass("is-loading");
+        $("#button-export").prop('disabled', false);
     }
 
-    // submitPicture(teamId) {
-    //     // Create an FormData object
-    //     const data = new FormData($('#form-entity')[0]);
-    //
-    //     let jqxhr = $.ajax({
-    //         type: "POST",
-    //         enctype: 'multipart/form-data',
-    //         // url: "/api/upload/multi",
-    //         url: "/api/teams/" + teamId + "/picture",
-    //         data: data,
-    //         processData: false,
-    //         contentType: false,
-    //         cache: false,
-    //         timeout: 600000,
-    //     }).done(function (jqXHR) {
-    //         new Team().submitted(teamId);
-    //     }).fail(function (jqXHR) {
-    //         if ($("#update-" + jqXHR.status)) {
-    //             $("#update-" + jqXHR.status).show();
-    //         } else {
-    //             $("#update-error").show();
-    //         }
-    //         $("#button-submit").removeClass("is-loading");
-    //         $("#button-submit").prop('disabled', false);
-    //     });
-    // }
-    //
-    // check() {
-    //     let bl = this.checkFieldNotEmpty("name");
-    //     bl = this.checkFieldNotEmpty("survey_pattern") && bl;
-    //     return bl;
-    // }
-    //
-    // checkFieldNotEmpty(fieldName) {
-    //     let v = $("#" + fieldName).val();
-    //
-    //     if (v === '') {
-    //         $("#missing-" + fieldName).fadeIn( "slow");
-    //
-    //         $([document.documentElement, document.body]).animate({
-    //             scrollTop: $("#missing-" + fieldName).offset().top
-    //         }, 1000);
-    //         return false;
-    //     } else {
-    //         $( "#missing-" + fieldName).fadeOut("fast");
-    //         return true;
-    //     }
-    // }
-    //
-    // submitted(teamId) {
-    //     window.location.href = "/views/teams?updated_team=" + teamId;
-    // }
+    importTeam(json) {
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams",
+            type: "POST",
+            // data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename, "survey_wording": surveyWording}),
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
 
     init() {
         $(".notification .delete").each(function (index) {
@@ -149,9 +135,9 @@ class TeamExportImport {
                 new TeamExportImport().export();
             }
         );
-        $("#button-submit").click(
+        $("#button-import").click(
             function () {
-                new TeamExportImport().submit();
+                new TeamExportImport().import();
             }
         );
 
@@ -172,6 +158,92 @@ class TeamExportImport {
             return null;
         }
         return path[3];
+    }
+}
+
+class Surveys {
+
+    add(teamId, json) {
+        json.team_id = teamId;
+        json.is_closed = false;
+
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams/" + teamId + "/surveys",
+            type: "POST",
+            async: false,
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
+
+    patch(survey) {
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/api/teams/" + survey.team_id + "/surveys/" + survey.uuid,
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
+}
+
+class Votes {
+
+    extract(orgSurveyId, votes) {
+        let res = [];
+        for (let i = 0; i < votes.length; i++) {
+            if (votes[i].survey_id == orgSurveyId) {
+                res.push(votes[i]);
+            }
+        }
+        return res;
+    }
+
+    add(uuid, json) {
+        let deferred = $.Deferred();
+        return $.ajax({
+            url: "/surveys/" + uuid + "/votes",
+            type: "POST",
+            data: JSON.stringify(json),
+            contentType: "application/json; charset=utf-8",
+            'success': function(data) {
+                console.log("Voted on: " + uuid);
+                (new ProgressBar()).incr();
+                deferred.resolve(data);
+            },
+            'error': function(error) {
+                deferred.reject(error);
+            }
+        });
+    }
+
+}
+
+class ProgressBar {
+    init(max) {
+        $("#progress")
+            .prop("max", max)
+            .val(0)
+            .removeClass("is-hidden");
+    }
+
+    incr() {
+        const pg = $("#progress");
+        const v = Number(pg.val()) + 1;
+        pg.val(v);
     }
 }
 
