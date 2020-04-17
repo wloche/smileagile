@@ -44,7 +44,7 @@ Export/Import a team
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
+                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}{% trans '-clone' %}" />
                 </p>
             </div>
         </div>
