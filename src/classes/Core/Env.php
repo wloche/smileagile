@@ -24,6 +24,8 @@ class Env
     private const VERSION_MINOR = 30;
     /** @var int Patch version */
     private const VERSION_PATCH = 1;
+    /** @var string EFS Mount: Folder to put common files between instances */
+    private const COMMON_FOLDER = '/smileagilefiles/';
 
     /**
      * Is-it a dev instance?
@@ -131,6 +133,15 @@ class Env
     public static function getAdminEmailSubject(): string
     {
         return Settings::getInstance()->contact_webmaster->subject;
+    }
+
+    /**
+     * Get the folder to put common files between instances
+     * @return string
+     */
+    public static function getCommonFolder(): string
+    {
+        return self::COMMON_FOLDER;
     }
 
     /**
