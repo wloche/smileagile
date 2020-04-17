@@ -109,8 +109,7 @@ class Mapper extends \Core\Mapper
                 where orgteam.organization_id = :organization_id
                   and svy.team_id = orgteam.team_id"
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
-            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
-                limit $limit";
+            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc";
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(
@@ -126,6 +125,12 @@ class Mapper extends \Core\Mapper
                 $results[$row['survey_year_week']][] = new Entity($row);
             }
         }
+
+        //--- Apply the limit on the aggregated surveys per sprint
+        while (count($results) > $limit) {
+            array_pop($results);
+        }
+
         return array_reverse($results);
     }
 
