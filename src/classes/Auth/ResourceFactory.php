@@ -107,5 +107,8 @@ class ResourceFactory
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
+
+        //--- Default to null entity
+        return \Core\NullEntity::factory();
     }
 }
