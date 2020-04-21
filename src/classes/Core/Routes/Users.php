@@ -53,7 +53,8 @@ class Users extends Abstracts
         /* @uses \Users\ApiController::logout() */
         $group->delete('/users/auth', UsersApiController::class . ':logout');
         /* @uses \Users\ApiController::create() */
-        $group->post('/users', UsersApiController::class . ':create');
+        $group->post('/users', UsersApiController::class . ':create')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::emailValidation() */
         $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
 
