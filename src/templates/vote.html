@@ -92,12 +92,22 @@ class VotesTranslations {
         </div>
     </div>
 
-    <h2 class="subtitle">{% trans "2. What happened during this sprint that made you feel that way?" %}</h2>
+    <h2 class="subtitle">
+        {% if team.getSurveyWording() == 0 %}
+            {% trans "2. What happened during this sprint that made you feel that way?" %}
+        {% elseif team.getSurveyWording() == 1 %}
+            {% trans "2. What happened over the previous week that made you feel that way?" %}
+        {% elseif team.getSurveyWording() == 2 %}
+            {% trans "2. What happened this week that made you feel that way?" %}
+        {% elseif team.getSurveyWording() == 3 %}
+            {% trans "2. What happened since the last survey that made you feel that way?" %}
+        {% endif %}
+    </h2>
 
     <div class="field">
         <div class="control">
             <label for="comment">{% trans "Comment:" %}</label>
-            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans "Add a comment..." %}"></textarea>
+            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans 'Add a comment...' %}"></textarea>
             <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
         </div>
     </div>

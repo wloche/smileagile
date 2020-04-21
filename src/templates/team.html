@@ -120,6 +120,7 @@ Edit a team
             </div>
         </div>
     </div>
+
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label">{% trans "Wording" %}</label>
@@ -129,19 +130,31 @@ Edit a team
                 <div class="control">
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 0 %}checked{% endif %} value="0">
-                        "{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"
+                        <ul class="list">
+                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</li>
+                            <li class="list-item">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</li>
+                        </ul>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 1 %}checked{% endif %} value="1">
-                        "{% trans "1. On a scale of 0 to 5, how happy were you over the previous week?" %}"
+                        <ul class="list">
+                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy were you over the previous week?" %}"</li>
+                            <li class="list-item">"{% trans "2. What happened over the previous week that made you feel that way?" %}"</li>
+                        </ul>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 2 %}checked{% endif %} value="2">
-                        "{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"
+                        <ul class="list">
+                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</li>
+                            <li class="list-item">"{% trans "2. What happened this week that made you feel that way?" %}"</li>
+                        </ul>
                     </label>
-                    <label class="radio is-fullwidth">
+                    <label class="radio is-fullwidth is-selected">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 3 %}checked{% endif %} value="3">
-                        "{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"
+                        <ul class="list">
+                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</li>
+                            <li class="list-item">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</li>
+                        </ul>
                     </label>
                 </div>
             </div>

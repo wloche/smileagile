@@ -1116,7 +1116,7 @@ msgid "My teams"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:126
-#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:336
+#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:361
 #: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:150
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
 msgid "Submit"
@@ -1564,8 +1564,8 @@ msgid "Survey's name"
 msgstr ""
 
 #: /tmp/cache/i18n/survey.html.php:250
-#: /tmp/cache/i18n/team.export-import.html.php:163
-#: /tmp/cache/i18n/team.html.php:330
+#: /tmp/cache/i18n/team.export-import.html.php:166
+#: /tmp/cache/i18n/team.html.php:355
 #: /tmp/cache/i18n/teams.comments.html.php:203
 #: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:443
 msgid "Cancel"
@@ -1606,23 +1606,27 @@ msgstr ""
 msgid "Team name here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:136
+#: /tmp/cache/i18n/team.export-import.html.php:126
+msgid "-clone"
+msgstr ""
+
+#: /tmp/cache/i18n/team.export-import.html.php:137
 msgid "The JSON file."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:143
+#: /tmp/cache/i18n/team.export-import.html.php:144
 msgid "JSON content:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:151
+#: /tmp/cache/i18n/team.export-import.html.php:152
 msgid "Click on Export to get the JSON content"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:169
+#: /tmp/cache/i18n/team.export-import.html.php:172
 msgid "Export"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:175
+#: /tmp/cache/i18n/team.export-import.html.php:178
 msgid "Import"
 msgstr ""
 
@@ -1702,24 +1706,40 @@ msgstr ""
 msgid "Pattern here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:266
+#: /tmp/cache/i18n/team.html.php:267
 msgid "Wording"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:281 /tmp/cache/i18n/vote.html.php:150
+#: /tmp/cache/i18n/team.html.php:283 /tmp/cache/i18n/vote.html.php:150
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:293 /tmp/cache/i18n/vote.html.php:156
+#: /tmp/cache/i18n/team.html.php:287 /tmp/cache/i18n/vote.html.php:252
+msgid "2. What happened during this sprint that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:301 /tmp/cache/i18n/vote.html.php:156
 msgid "1. On a scale of 0 to 5, how happy were you over the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:162
+#: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:258
+msgid "2. What happened over the previous week that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:319 /tmp/cache/i18n/vote.html.php:162
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:317 /tmp/cache/i18n/vote.html.php:168
+#: /tmp/cache/i18n/team.html.php:323 /tmp/cache/i18n/vote.html.php:264
+msgid "2. What happened this week that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:337 /tmp/cache/i18n/vote.html.php:168
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:341 /tmp/cache/i18n/vote.html.php:270
+msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:95
@@ -2180,27 +2200,23 @@ msgstr ""
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:248
-msgid "2. What happened during this sprint that made you feel that way?"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:255
+#: /tmp/cache/i18n/vote.html.php:281
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:259
+#: /tmp/cache/i18n/vote.html.php:285
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:263
+#: /tmp/cache/i18n/vote.html.php:289
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:279
+#: /tmp/cache/i18n/vote.html.php:305
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:288
+#: /tmp/cache/i18n/vote.html.php:314
 msgid "Vote"
 msgstr ""
 
