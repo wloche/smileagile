@@ -57,6 +57,15 @@ class AclMiddleware implements MiddlewareInterface
      * Process a request in PSR-15 style and return a response
      *
      * @inheritDoc
+     * @param ServerRequestInterface $request
+     * @param RequestHandlerInterface $handler
+     * @return ResponseInterface
+     * @throws Forbidden
+     * @throws Unauthorized
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     * @throws \DI\DependencyException
+     * @throws \DI\NotFoundException
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
