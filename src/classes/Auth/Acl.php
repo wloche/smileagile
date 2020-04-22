@@ -108,9 +108,14 @@ class Acl extends LaminasAcl
     {
         return [
             'GUEST'       => _('Guest'),
+
+            'USERS.ADMIN' => _('Users Administrator'),
+
             'TEAMS.OWNER' => _('ScrumMaster'),
             'TEAMS.ADMIN' => _('Teams Administrator'),
-            'USERS.ADMIN' => _('Users Administrator')
+
+            'ORGANIZATIONS.OWNER' => _('Organization Owner'),
+            'ORGANIZATIONS.ADMIN' => _('Organizations Administrator')
         ];
     }
 
