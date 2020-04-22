@@ -34,7 +34,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var string Picture name */
     protected $picture_name;
     /** @var int Survey wording */
-    protected $survey_wording;
+    protected $survey_wording = 0;
 
     /**
      * Accept an array of data matching properties of this class
