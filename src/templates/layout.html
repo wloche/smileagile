@@ -26,10 +26,8 @@
 
     <title>{{ page_title | escape }}</title>
 
-    {% if currentLocale() == 'fr-FR' %}
-    <link rel="alternate" hreflang="en" href="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
-    {% else %}
-    <link rel="alternate" hreflang="fr" href="https://www.smileagile.io/{{ current_url()|trim('/') }}?lang=fr" />
+    {% if page_title != 'Error' %}
+        {% include 'layout-alternate.html' %}
     {% endif %}
 
     <script
