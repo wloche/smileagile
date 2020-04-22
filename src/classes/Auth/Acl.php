@@ -21,12 +21,18 @@ class Acl extends LaminasAcl
      */
     public function __construct()
     {
-        //--- Roles: USERS.ADMIN|TEAMS.ADMIN|TEAMS.OWNER
+        //--- Roles: GUEST
         $this->addRole('GUEST');
 
+        //--- Roles: TEAMS.OWNER|TEAMS.ADMIN
         $this->addRole('TEAMS.OWNER', 'GUEST');
         $this->addRole('TEAMS.ADMIN', 'TEAMS.OWNER');
 
+        //--- Roles: ORGANIZATIONS.OWNER|ORGANIZATIONS.ADMIN
+        $this->addRole('ORGANIZATIONS.OWNER', 'GUEST');
+        $this->addRole('ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER');
+
+        //--- Roles: USERS.ADMIN
         $this->addRole('USERS.ADMIN', 'GUEST');
 
         //--- Resources
@@ -63,9 +69,19 @@ class Acl extends LaminasAcl
             ]
         );
 
-        //- TEAMS.ADMIN
+        //- ORGANIZATIONS.OWNER
         $this->allow(
-            'TEAMS.ADMIN', // ORGANIZATIONS.ADMIN
+            'ORGANIZATIONS.OWNER',
+            'organizations',
+            [
+                'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
+            ],
+            new OwnershipAssertion()
+        );
+
+        //- ORGANIZATIONS.ADMIN
+        $this->allow(
+            'ORGANIZATIONS.ADMIN',
             'organizations',
             [
                 'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
