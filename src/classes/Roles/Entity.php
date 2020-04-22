@@ -24,10 +24,15 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
 {
     /** @var int user_id */
     protected $user_id;
-    /** @var string Role ('USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER') */
+    /** @var string Role, one of @see ROLES */
     protected $role;
     /** @var array Valid roles */
-    private const ROLES = ['GUEST', 'USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'];
+    private const ROLES = [
+        'GUEST',
+        'USERS.ADMIN',
+        'TEAMS.ADMIN', 'TEAMS.OWNER',
+        'ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER'
+    ];
 
     /**
      * Accept an array of data matching properties of this class
