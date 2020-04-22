@@ -1,0 +1,5 @@
+{% if currentLocale() == 'fr-FR' %}
+<link rel="alternate" hreflang="en" href="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+{% else %}
+<link rel="alternate" hreflang="fr" href="https://www.smileagile.io/{{ current_url()|trim('/') }}?lang=fr" />
+{% endif %}
