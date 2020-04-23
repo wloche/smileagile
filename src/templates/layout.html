@@ -94,6 +94,12 @@
             </a>
             {% endif %}
 
+            {% if hasRole('ORGANIZATIONS.OWNER') %}
+            <a class="navbar-item" href="/views/organizations">
+                {% trans 'My organizations' %}
+            </a>
+            {% endif %}
+
             {% if hasRole('USERS.ADMIN') %}
             <a class="navbar-item" href="/views/users">
                 {% trans 'Users' %}

@@ -26,6 +26,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $uuid;
     /** @var string name */
     protected $name = '';
+    /** @var int Day shift when generating the chart */
+    protected $day_shift = 0;
     /** @var string Chart filename */
     protected $chart_filename;
 
@@ -69,6 +71,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         }
         $this->name = $data['name'];
 
+        $this->day_shift      = $data['day_shift'] ?? 0;
         $this->chart_filename = $data['chart_filename'] ?? '';
     }
 
@@ -153,6 +156,28 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Set day shift when generating the chart
+     * @param int $day_shift
+     * @return self
+     */
+    public function setDayShift(int $day_shift): self
+    {
+        $this->day_shift = $day_shift;
+        return $this;
+    }
+
+    /**
+     * Set day shift when generating the chart
+     * @return int
+     * @todo Remove the hardcoded value when the DB is updated
+     */
+    public function getDayShift(): int
+    {
+        return 3;
+//        return $this->day_shift;
+    }
+
+    /**
      * Set chart's filename
      * @param string $chart_filename
      * @return self
@@ -174,7 +199,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             return $this->chart_filename;
         }
         //--- Replace the %%TEAM%% token
-        return str_replace('%%TEAM%%', $this->getName(), $this->chart_filename);
+        return str_replace('%%NAME%%', $this->getName(), $this->chart_filename);
     }
 
     /**
@@ -185,6 +210,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity = clone $this;
 
         $newEntity->setName($values['name']);
+        $newEntity->setDayShift($values['day_shift']);
         $newEntity->setChartFilename($values['chart_filename']);
 
         return $newEntity;
@@ -202,6 +228,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'user_id'        => $this->getUserId(),
                     'uuid'           => $this->getUuid(),
                     'name'           => $this->getName(),
+                    'day_shift'      => $this->getDayShift(),
                     'chart_filename' => $this->getChartFilename()
                 ]
             );

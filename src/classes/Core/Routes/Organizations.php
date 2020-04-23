@@ -8,7 +8,7 @@ declare(strict_types=1);
 namespace Core\Routes;
 
 use Organizations\ChartController as OrganizationsChartController;
-//use Organizations\ViewsController as OrganizationsViewsController;
+use Organizations\ViewsController as OrganizationsViewsController;
 //use Organizations\ApiController as OrganizationsApiController;
 
 use Slim\Routing\RouteCollectorProxy;
@@ -24,6 +24,11 @@ class Organizations extends Abstracts
     /** @inheritDoc */
     public static function views(RouteCollectorProxy $group): void
     {
+        //- List
+        /* @uses OrganizationsViewsController::getAll() */
+        $group->get('/organizations', OrganizationsViewsController::class . ':getAll')
+            ->setArgument('permission', 'organizations.canReadOwn');
+
         //- Chart
         /* @uses OrganizationsChartController::draw() */
         $group->get('/organizations/{id}/chart', OrganizationsChartController::class . ':draw')
