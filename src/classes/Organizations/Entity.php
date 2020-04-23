@@ -169,12 +169,10 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * Set day shift when generating the chart
      * @return int
-     * @todo Remove the hardcoded value when the DB is updated
      */
     public function getDayShift(): int
     {
-        return 3;
-//        return $this->day_shift;
+        return $this->day_shift;
     }
 
     /**
