@@ -29,7 +29,7 @@ class Mapper extends \Core\Mapper
      */
     public function get(): array
     {
-        $sql = 'SELECT organization_id, user_id, uuid, name, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
             from organization';
         $stmt = $this->db->query($sql);
 
@@ -60,7 +60,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT organization_id, user_id, uuid, name, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
             from organization
             where user_id = :user_id';
 
@@ -96,7 +96,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"organization_id" must be an INT');
         }
 
-        $sql = 'SELECT organization_id, user_id, uuid, name, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
             from organization
             where organization_id = :organization_id';
         $stmt = $this->db->prepare($sql);
