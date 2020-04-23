@@ -174,7 +174,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             return $this->chart_filename;
         }
         //--- Replace the %%TEAM%% token
-        return str_replace('%%TEAM%%', $this->getName(), $this->chart_filename);
+        return str_replace('%%NAME%%', $this->getName(), $this->chart_filename);
     }
 
     /**
