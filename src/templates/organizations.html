@@ -3,6 +3,10 @@ List the organizations
 #}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script src="{{ asset('/js/organizations.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
 {% block content %}
 {% if updated_organization %}
 <div id="update-200" class="notification is-success">
@@ -33,11 +37,7 @@ List the organizations
     <tbody>
     {% for organization in organizations %}
         <tr {% if updated_organization == organization.getId() %} class="is-selected" {% endif %} id="organization-{{ organization.getId() }}">
-            {#
-            Todo: Implement the organization's form
             <td><a class="team list-item {% if updated_organization == organization.getId() %} is-success{% endif %}" href="/views/organizations/{{ organization.getId() }}">{{ organization.getName() }}</a></td>
-            #}
-            <td>{{ organization.getName() }}</td>
             <td><a class="button is-small is-info" href="/views/organizations/{{ organization.getId() }}/chart?filename={{ organization.getChartFilename(false)|escape('html_attr') }}&day_shift={{ organization.getDayShift() }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
         </tr>
     {% endfor %}
