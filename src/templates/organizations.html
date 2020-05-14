@@ -3,10 +3,6 @@ List the organizations
 #}
 {% extends "layout.html" %}
 
-{% block javascript %}
-<script src="{{ asset('/js/organizations.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
-{% endblock %}
-
 {% block content %}
 {% if updated_organization %}
 <div id="update-200" class="notification is-success">
