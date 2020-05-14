@@ -46,7 +46,7 @@ Edit a organization
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="survey_pattern" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
+                    <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
                 </p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
             </div>
