@@ -1,5 +1,5 @@
 /** Generic **/
-label.has-icons-right span {
+label.has-icons-right span.info {
     float: right;
     cursor: help !important;
     display: block;
