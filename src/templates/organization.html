@@ -19,14 +19,10 @@ Edit a organization
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
-<form name="organization" id="form-entity" method="POST">
+<form name="organization" id="organization" method="POST">
 
     <h1 class="subtitle">{% trans "Organization's settings" %}</h1>
 
-    <div id="missing-name" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "The name of the organization is required." %}
-    </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label" for="name">{% trans "Organization name:" %}</label>
@@ -34,18 +30,15 @@ Edit a organization
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" placeholder="{% trans 'Organization name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Organization name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The name is mandatory" %}</p>
             </div>
         </div>
     </div>
 
     <h1 class="subtitle">{% trans "Chart's settings" %}</h1>
 
-    <div id="missing-day_shift" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "The day shift for the chart is required." %}
-    </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info"><i class="fas fa-info-circle"></i></span>{% trans 'Number of days shifting:' %}</label>
@@ -53,8 +46,9 @@ Edit a organization
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="survey_pattern" id="day_shift" class="input is-info" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
+                    <input type="text" name="survey_pattern" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
             </div>
         </div>
     </div>

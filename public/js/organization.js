@@ -1,137 +1,175 @@
 /**
- * Create a team logic
+ * Create an organization logic
  *
  * @namespace Organizations
  */
 class Organization {
-    submit() {
-        this.resetForm();
-
-        if (!this.check()) {
-            return false;
-        }
-
-        let name = $("#name").val();
-        let surveyPattern = $("#survey_pattern").val();
-        let chartFilename = $("#chart_filename").val();
-        let surveyWording = $('input[name=survey_wording]:checked').val();
-
-        $("#button-submit").addClass("is-loading");
-        $("#button-submit").prop('disabled', true);
-
-        const organizationId = this.getId("organizations");
-        let type = '';
-        let url = '';
-
-        if (organizationId === "new") {
-            type = "POST";
-            url = "/api/teams";
-        } else {
-            type = "PUT";
-            url = "/api/teams/" + organizationId;
-        }
-
-        let jqxhr = $.ajax({
-            url: url,
-            type: type,
-            data: JSON.stringify({"name": name, "survey_pattern": surveyPattern, "chart_filename": chartFilename, "survey_wording": surveyWording}),
-            contentType: "application/json; charset=utf-8"
-        }).done(function (jqXHR) {
-            new Team().submitPicture(jqXHR.team_id);
-        }).fail(function (jqXHR) {
-            if ($("#update-" + jqXHR.status)) {
-                $("#update-" + jqXHR.status).show();
-            } else {
-                $("#update-error").show();
-            }
-            $("#button-submit").removeClass("is-loading");
-            $("#button-submit").prop('disabled', false);
-        });
-    }
-
-    check() {
-        let bl = this.checkFieldNotEmpty("name");
-        bl = this.checkFieldNotEmpty("survey_pattern") && bl;
-        return bl;
-    }
-
-    checkFieldNotEmpty(fieldName) {
-        let v = $("#" + fieldName).val();
-
-        if (v === '') {
-            $("#missing-" + fieldName).fadeIn( "slow");
-
-            $([document.documentElement, document.body]).animate({
-                scrollTop: $("#missing-" + fieldName).offset().top
-            }, 1000);
-            return false;
-        } else {
-            $( "#missing-" + fieldName).fadeOut("fast");
-            return true;
-        }
-    }
-
-    submitted(organizationId) {
-        window.location.href = "/views/organizations?updated_organization=" + organizationId;
-    }
-
     init() {
-        $(".notification .delete").each(function (index) {
-            $(this).click(function () {
-                $(this).parent().fadeOut();
-            });
-        });
-
         $("#button-cancel").click(
             function () {
                 window.location.href = "/views/organizations";
             }
         );
+
+        $('.input[data-validate="require"]').keyup(function (event) {
+            const notEmpty = new Organization().toggleMandatoryElement($(this));
+            const handler = $(this).attr("data-handler");
+            if (handler) {
+                new Organization().toggleValidateElement($(this), handler);
+            }
+        });
+
         $("#button-submit").click(
             function () {
                 new Organization().submit();
             }
         );
 
-        $("#survey_pattern-info").click(function (event) {
-            event.stopPropagation();
-
-            $("#pattern-information").fadeIn( "slow");
-            $([document.documentElement, document.body]).animate({
-                scrollTop: $("#pattern-information").offset().top
-            }, 1000);
-        });
-
-        $("form div.field input").keydown(function( event ) {
-            if (event.which == 13) {
-                event.preventDefault();
-                new Team().submit();
-            }
-        });
-
-        const fileInput = $('#file-picture input[type=file]');
-        fileInput.change(function (event) {
-            event.preventDefault();
-            if (this.files.length > 0) {
-                const fileName = $('#file-picture .file-name');
-                $(fileName[0]).text(this.files[0].name);
-            }
-        });
-
         this.resetForm();
     }
 
-    resetForm() {
-        $(".notification").each(function (index) {
-            $(this).hide().removeClass('is-hidden');
+    serializedArrayToObject(a) {
+        let o = {};
+        $(a).each(function(index, elt){
+            if (elt.name.endsWith('[]')) {
+                if (!o[elt.name.replace('[]', '')]) {
+                    o[elt.name.replace('[]', '')] = [];
+                }
+                o[elt.name.replace('[]', '')].push(elt.value);
+            } else {
+                o[elt.name] = elt.value;
+            }
+        });
+        return o;
+    }
+
+    isFormValid() {
+        //--- Removing any previously error marked
+        $('#organization .label.has-text-danger').removeClass("has-text-danger")
+
+        const count = $('#organization .input.is-danger').length;
+        if (count) {
+            //--- Add red mark on labels
+            $('#organization .input.is-danger').each(
+                function( index ) {
+                    $(this).parents(".field").find(".label").addClass("has-text-danger");
+                    $(this).focus();
+                }
+            );
+        }
+
+        return count === 0;
+    }
+
+    submit() {
+        if (!this.isFormValid()) {
+            return;
+        }
+
+        this.resetNotifications();
+        this.disableButtons();
+        const data = this.serializedArrayToObject($("#organization").serializeArray());
+
+        let jqxhr = $.ajax({
+            url: "/api/organizations/" + this.getId(),
+            type: "PUT",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            window.location.href = "/views/organizations?updated_organization=" + data.organization_id;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 409) {
+                $("#submitted-error-409").show();
+            } else if (jqXHR.status == 404) {
+                $("#submitted-error-404").show();
+            } else {
+                $("#submitted-error").show();
+            }
+            new Organization().enableButtons();
         });
     }
 
-    getId(prefix) {
+    disableButtons() {
+        // $('a[data-nav="previous"]').attr("disabled", "disabled");
+        $("#organization button").addClass("is-loading");
+        $("#organization button").prop('disabled', true);
+    }
+
+    enableButtons() {
+        // $('a[data-nav="previous"]').removeAttr("disabled");
+        $("#organization button").removeClass("is-loading");
+        $("#organization button").prop('disabled', false);
+    }
+
+    resetNotifications() {
+        $(".notification").hide().removeClass("is-hidden");
+    }
+
+    resetForm() {
+        $(".help.mandatory").hide().removeClass("is-hidden");
+        $(".help.invalid").hide().removeClass("is-hidden");
+
+        $('.input[data-validate="require"]').each(function (index) {
+            new Organization().toggleMandatoryElement($(this), false);
+        });
+        $(".notification.is-hidden").hide().removeClass("is-hidden");
+    }
+
+    // https://www.w3resource.com/javascript/form/email-validation.php
+    isValidEmail(email) {
+        return (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
+    }
+
+    toggleValidateElement(elt, handler) {
+        let bl = true;
+        switch (handler) {
+            case 'email':
+                bl = this.isValidEmail(elt.val());
+                break;
+            case 'passwordConfirm':
+                bl = elt.val() === $("#password").val();
+                break;
+            default:
+                console.debug(elt.attr("id") + ": " + handler + " is not implemented");
+                return;
+        }
+        this.toggleValidElement(elt, bl);
+    }
+
+    toggleMandatoryElement(elt, showHelper = true) {
+        const val = elt.val();
+        const eltHelp = elt.parents(".field").find(".help.mandatory");
+        if (val !== "") {
+            eltHelp.hide();
+            elt.removeClass("is-danger");
+        } else {
+            if (showHelper) {
+                eltHelp.show();
+            }
+            elt.addClass("is-danger");
+        }
+        return val !== "";
+    }
+
+    toggleValidElement(elt, isValid) {
+        const eltHelp = elt.parents(".field").find(".help.invalid");
+        if (!elt.val()) {
+            //--- Empty value
+            eltHelp.hide();
+        } else if (isValid) {
+            eltHelp.hide();
+            elt.removeClass("is-danger");
+        } else {
+            eltHelp.show();
+            elt.addClass("is-danger");
+        }
+    }
+
+    getId() {
         const pathname = window.location.pathname;
 
         const path = pathname.split("/");
-        if (path[2] !== prefix) {
+        if (path[2] !== "organizations") {
             return null;
         }
         return path[3];
