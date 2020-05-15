@@ -136,15 +136,15 @@ class Mapper extends \Core\Mapper
     /**
      * Save an organizations
      *
-     * @param Entity $team
+     * @param Entity $organization
      *
      * @return Entity
      *
      * @throws Runtime
      */
-//    public function save(Entity $team): Entity
+//    public function save(Entity $organization): Entity
 //    {
-//        $entity = clone $team;
+//        $entity = clone $organization;
 //
 //        $sql = 'insert into team
 //            (user_id, uuid, name, picture_name, survey_pattern, chart_filename) values
@@ -164,46 +164,46 @@ class Mapper extends \Core\Mapper
     /**
      * Update an organization
      *
-     * @param Entity $team
+     * @param Entity $organization
      *
      * @return Entity
      *
      * @throws Runtime
      */
-//    public function update(Entity $team): Entity
-//    {
-//        $entity = clone $team;
-//
-//        $sql = 'update team
-//                set name = :name,
-//                    survey_pattern = :survey_pattern,
-//                    chart_filename = :chart_filename
-//                where team_id = :team_id';
-//
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute($entity->toArray(true, ['name', 'survey_pattern', 'team_id', 'chart_filename']));
-//
-//        if (!$result) {
-//            throw new Runtime('Could not update the team');
-//        }
-//
-//        return $entity;
-//    }
+    public function update(Entity $organization): Entity
+    {
+        $entity = clone $organization;
+
+        $sql = 'update organization
+                set name = :name,
+                    day_shift = :day_shift,
+                    chart_filename = :chart_filename
+                where organization_id = :organization_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(true, ['name', 'day_shift', 'organization_id', 'chart_filename']));
+
+        if (!$result) {
+            throw new Runtime('Could not update the organization');
+        }
+
+        return $entity;
+    }
 
     /**
      * Delete an organizations
      *
-     * @param $team_id
+     * @param $organization_id
      *
      * @throws NotFound
      * @throws Runtime
      * @throws Forbidden
      * @throws Range
      */
-//    public function delete($team_id): void
+//    public function delete($organization_id): void
 //    {
 //        //--- Sanity + check it exists => NotFound
-//        $team = $this->getById($team_id);
+//        $organization = $this->getById($organization_id);
 //
 //        if (!Env::isDev()) {
 //            throw new Forbidden('Teams cannot only be deleted in DEV');
@@ -213,10 +213,10 @@ class Mapper extends \Core\Mapper
 //        $sql = 'DELETE from team
 //            where team_id = :team_id';
 //        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute(['team_id' => $team->getId()]);
+//        $result = $stmt->execute(['team_id' => $organization->getId()]);
 //
 //        if (!$result) {
-//            throw new Runtime("Cannot delete Team #{$team->getId()}");
+//            throw new Runtime("Cannot delete Team #{$organization->getId()}");
 //        }
 //    }
 

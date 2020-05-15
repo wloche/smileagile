@@ -1,0 +1,81 @@
+{#
+Edit a organization
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="{{ asset('/js/organization.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+<div id="update-409" class="notification is-danger is-hidden">
+    {% trans "An organization this name already exist. Please, choose another name and submit again." %}
+</div>
+<div id="update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this organization!" %}
+</div>
+<div id="update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this organization." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+<form name="organization" id="organization" method="POST">
+
+    <h1 class="subtitle">{% trans "Organization's settings" %}</h1>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="name">{% trans "Organization name:" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Organization name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The name is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    <h1 class="subtitle">{% trans "Chart's settings" %}</h1>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info"><i class="fas fa-info-circle"></i></span>{% trans 'Number of days shifting:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label" for="chart_filename">{% trans 'Filename for the chart:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ organization.getChartFilename() }}" />
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button id="button-cancel" class="button is-danger is-medium" type="button">
+                {% trans 'Cancel' %}
+            </button>
+            <button id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans 'Submit' %}
+            </button>
+        </div>
+    </div>
+
+</form>
+{% endblock %}

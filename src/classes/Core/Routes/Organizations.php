@@ -9,7 +9,7 @@ namespace Core\Routes;
 
 use Organizations\ChartController as OrganizationsChartController;
 use Organizations\ViewsController as OrganizationsViewsController;
-//use Organizations\ApiController as OrganizationsApiController;
+use Organizations\ApiController as OrganizationsApiController;
 
 use Slim\Routing\RouteCollectorProxy;
 
@@ -28,6 +28,13 @@ class Organizations extends Abstracts
         /* @uses OrganizationsViewsController::getAll() */
         $group->get('/organizations', OrganizationsViewsController::class . ':getAll')
             ->setArgument('permission', 'organizations.canReadOwn');
+//        /* @uses OrganizationsViewsController::form() */
+//        $group->get('/teams/new', OrganizationsViewsController::class . ':form')
+//            ->setArgument('permission', 'organizations.canCreateOwn')
+//            ->setArgument('operation', 'new');
+        /* @uses OrganizationsViewsController::form() */
+        $group->get('/organizations/{id}', OrganizationsViewsController::class . ':form')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
 
         //- Chart
         /* @uses OrganizationsChartController::draw() */
@@ -38,6 +45,9 @@ class Organizations extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
+        /* @uses OrganizationsApiController::update() */
+        $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
     }
 
 }

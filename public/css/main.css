@@ -1,3 +1,10 @@
+/** Generic **/
+label.has-icons-right span.info {
+    float: right;
+    cursor: help !important;
+    display: block;
+}
+
 /** Footer **/
 .footer {
     padding: 1rem;
@@ -68,12 +75,6 @@ li.list-item.is-warning {
 /* Teams */
 #pattern-information li span {
     font-family: monospace !important;
-}
-
-label[for="survey_pattern"] span {
-    float: right;
-    cursor: help !important;
-    display: block;
 }
 
 .list-item.is-success {
