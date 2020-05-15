@@ -23,7 +23,7 @@ class Env
     /** @var int Minor version */
     private const VERSION_MINOR = 33;
     /** @var int Patch version */
-    private const VERSION_PATCH = 0;
+    private const VERSION_PATCH = 1;
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
@@ -35,7 +35,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return false;
+        return true;
     }
 
     /**
