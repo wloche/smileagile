@@ -7,8 +7,6 @@
 
 namespace Organizations;
 
-use Core\Env;
-use Core\Image;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -16,12 +14,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Exception\BadRequest;
 use Core\Exception\NotImplemented;
 use Core\Exception\Conflict;
-use Core\Exception\Forbidden;
 use Core\Exception\Runtime;
-use Core\Exception\Range;
-
-use Psr\Http\Message\UploadedFileInterface;
-use Fig\Http\Message\StatusCodeInterface;
 
 /**
  * Class Controller
@@ -32,7 +25,7 @@ class ApiController extends \Core\Controller\Api
 {
 
     /**
-     * Update a team
+     * Update an organization
      *
      * @param Request $request
      * @param Response $response
