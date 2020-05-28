@@ -112,6 +112,9 @@
                 </a>
 
                 <div class="navbar-dropdown">
+                    <a class="navbar-item" href="/views/guest/changelog">
+                        {% trans 'Changelog' %}
+                    </a>
                     <a class="navbar-item" href="/views/guest/pricing">
                         {% trans 'Pricing' %}
                     </a>
@@ -128,7 +131,7 @@
                 </div>
             </div>
         </div>
-
+ya
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
@@ -150,7 +153,7 @@
     </div>
 </nav>
 
-<section class="section">
+<section class="section content">
 {% if page_title and not no_page_header %}
 <h1 class="title">{{ page_title | escape }}</h1>
 {% endif %}
