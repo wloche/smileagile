@@ -1,0 +1,253 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+
+## [Unreleased]
+- [#169](https://github.com/wloche/team_happiness_service/issues/169): Allow multiple team owners
+- [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
+- [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
+- [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
+
+
+## [0.33.x] - 2020-05-29
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/34)
+> Edit an organization
+
+### Added
+- [#449](https://github.com/wloche/team_happiness_service/issues/449): Edit an organization by [@wloche] | organization
+- [#458](https://github.com/wloche/team_happiness_service/issues/458): Change log by [@wloche] | documentation
+
+### Fixed
+- [#451](https://github.com/wloche/team_happiness_service/issues/451): Fail-over on team picture by [@wloche] | bug, teams
+
+
+## [0.32.x] - 2020-04-25
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/33)
+> List the organizations
+
+### Added
+- [#446](https://github.com/wloche/team_happiness_service/issues/446): [Organization] List by [@wloche] | organization
+
+### Fixed
+- [#410](https://github.com/wloche/team_happiness_service/issues/410): 404 errors no longer handled properly by [@wloche] | bug
+
+
+## [0.31.x] - 2020-04-21
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/32)
+> Debug user registration and team creation
+
+### Added
+- [#421](https://github.com/wloche/team_happiness_service/issues/421): [Organization] ACLs enhancement organization by [@wloche] | enhancement, organization
+
+### Fixed
+- [#439](https://github.com/wloche/team_happiness_service/issues/439): User's registration is failing by [@wloche] | bug
+- [#442](https://github.com/wloche/team_happiness_service/issues/442): Cannot create a team by [@wloche] | bug, teams
+
+
+## [0.30.x] - 2020-04-17 [YANKED]
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/31)
+> Hardcoded wording based on sprints
+> Mount an EFS as a shared container
+
+### Fixed
+- [#436](https://github.com/wloche/team_happiness_service/issues/436): Hardcoded wording based on sprints (bis) by [@wloche] | Surveys, UI, bug
+
+
+## [0.29.x] - 2020-04-17
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/30)
+> Hardcoded wording based on sprints
+> Import Data to replicate a team
+> Mount an EFS as a shared container
+
+### Added
+- [#428](https://github.com/wloche/team_happiness_service/issues/428): Import Data by [@wloche] | DevOps, enhancement
+
+### Fixed
+- [#425](https://github.com/wloche/team_happiness_service/issues/425): When updating the valid_from on surveys, discrepancies appear by [@wloche] | Surveys, bug
+- [#405](https://github.com/wloche/team_happiness_service/issues/405): Hardcoded wording based on sprints by [@wloche] | Surveys, UX, enhancement
+
+
+## [0.28.x] - 2020-04-08
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/29)
+> Update name and valid_from of a survey
+
+### Added
+- [#419](https://github.com/wloche/team_happiness_service/issues/419): Can update/patch the name of a survey by [@wloche] | Surveys, enhancement
+- [#415](https://github.com/wloche/team_happiness_service/issues/415): Can update/patch the valid_from of a survey by [@wloche] | Surveys, enhancement
+
+
+## [0.27.x] - 2020-04-08
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/28)
+> Organizations: implement the charts
+
+### Added
+- [#416](https://github.com/wloche/team_happiness_service/issues/416): On 401 error on /apis, do not show the login page by [@wloche] | refactoring
+- [#408](https://github.com/wloche/team_happiness_service/issues/408): [Organization] Implement chart by [@wloche] | organization
+- [#384](https://github.com/wloche/team_happiness_service/issues/384): [Organization] Create the tables by [@wloche] | enhancement, organization, teams
+
+### Changed
+- [#416](https://github.com/wloche/team_happiness_service/issues/416): On 401 error on /apis, do not show the login page by [@wloche] | refactoring
+
+### Fixed
+- [#348](https://github.com/wloche/team_happiness_service/issues/348): PHP Warning logs in prod by [@wloche] | DevOps, bug
+- [#142](https://github.com/wloche/team_happiness_service/issues/142): 401 should not redirect to the view on API calls by [@wloche] | bug
+
+## [0.26.x] - 2020-04-05
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/27)
+> Ease comments export
+> Debug the vote stats
+> Use webmaster@smileagile.com which works
+
+### Added
+- [#398](https://github.com/wloche/team_happiness_service/issues/398): Use eb deploy command by [@wloche] | DevOps
+
+### Changed
+- [#389](https://github.com/wloche/team_happiness_service/issues/389): Refactoring of Assets by [@wloche] | refactoring
+- [#387](https://github.com/wloche/team_happiness_service/issues/387): Enhance the comments experience by [@wloche] | enhancement
+
+### Fixed
+- [#354](https://github.com/wloche/team_happiness_service/issues/354): Stats on surveys by [@wloche] | bug
+- [#386](https://github.com/wloche/team_happiness_service/issues/386): Put back personal email on the footer! by [@wloche] | SEO, bug, documentation
+
+
+## [0.25.x] - 2020-04-05
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/26)
+> Export data
+
+## [0.24.x] - 2020-04-05
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/25)
+> Add an image to the teams
+
+## [0.23.x] - 2020-02-29
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/24)
+> Doc "step by step" for SM
+
+## [0.22.x] - 2020-02-26
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/23)
+> Twitter contact + Debug initial survey
+
+## [0.21.x] - 2020-02-23
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/22)
+> Send emails to the user to validate the email and confirm the account validation
+
+## [0.20.x] - 2020-02-19
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/21)
+> Unblock just registered users
+
+## [0.19.x] - 2020-02-19 [YANKED]
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/20)
+> Propose a simple way to change language
+> UI refactoring on the Survey creation
+> Use OG metas
+
+## [0.18.x] - 2020-01-22
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/19)
+> Token session is secured and HTTP only, use CDN again
+
+## [0.17.x] - 2020-01-16
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/18)
+> Minimize the JS+CSS. Add ETag and Expires and static files
+
+## [0.16.x] - 2020-01-16
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/17)
+> SEO optimizations
+
+## [0.15.x] - 2020-01-09
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/16)
+> Translations focus and auto-promotion
+
+## [0.14.x] - 2020-01-08
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/15)
+> See the comments on votes, Dashboard with all my teams, Documentation to prepare a launch
+
+## [0.13.x] - 2019-12-14
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/14)
+> Make the site back again!
+
+## [0.12.x] - 2019-12-13 [YANKED]
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/13)
+> Implement HTTPS
+
+## [0.11.x] - 2019-12-11
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/12)
+> ??Permissions??
+
+## [0.10.x] - 2019-12-11
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/11)
+> ??Permissions??
+
+## [0.9.x] - 2019-11-06
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/10)
+> Web View to create a survey
+
+## [0.8.x] - 2019-11-02
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/9)
+> Implement the translations on the Vote view (the only one so far!)
+
+## [0.7.x] - 2019-10-29
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/8)
+> Enhance the charts with few surveys UI Refactoring
+
+## [0.6.x] - 2019-10-02
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/7)
+> Provide a web page to vote!
+
+## [0.5.x] - 2019-10-02
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/5)
+> Refactoring the Voting endpoint (no longer use the query parameters)
+
+## [0.4.x] - 2019-09-23
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/1)
+> Can create a new team (w/o SQL file!!). Enforce sanitizing the data on voting
+
+## [0.3.x] - 2019-09-23
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/4)
+> First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
+
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/3)
+> Implement the Counts on Votes
+
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/2)
+> Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
+
+
+[Unreleased]: https://github.com/wloche/team_happiness_service/projects/1
+
+[0.33.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.33
+[0.32.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.32
+[0.31.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.31
+[0.30.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.30
+[0.29.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.29
+[0.28.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.28
+[0.27.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.27
+[0.26.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.26
+[0.25.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.25
+[0.24.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.24
+[0.23.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.23
+[0.22.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.22
+[0.21.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.21
+[0.20.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.20
+[0.19.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.19
+[0.18.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.18
+[0.17.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.17
+[0.16.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.16
+[0.15.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.15
+[0.14.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.14
+[0.13.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.13
+[0.12.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.12
+[0.11.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.11
+[0.10.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.10
+[0.9.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.9
+[0.8.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.8
+[0.8.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.8
+[0.7.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.7.0
+[0.6.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.6.0
+[0.5.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.5.0
+[0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
+[0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
+[0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+
+[@wloche]: https://github.com/wloche

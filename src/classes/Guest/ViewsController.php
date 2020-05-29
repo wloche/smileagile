@@ -13,6 +13,8 @@ use Core\Env;
 use Core\Settings;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use SplFileInfo;
+use Core\Exception\Env as EnvException;
 
 /**
  * Class ViewsController
@@ -151,22 +153,32 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the documentation (from the parsing)
+     * Show the Changelog (from the parsing)
      *
      * @param Request  $request
      * @param Response $response
      * @param array    $args
      *
      * @return Response
+     *
+     * @throws EnvException
      */
-    public function parsingDocumentation(Request $request, Response $response, array $args): Response
+    public function changelog(Request $request, Response $response, array $args): Response
     {
+        $file = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'CHANGELOG.md';
+        $f = new SplFileInfo($file);
+        if (!$f->isFile() || !$f->isReadable()) {
+            $error = sprintf(_('The file "%s" is missing, hence cannot be parsed.'), $f->getFilename());
+            throw new EnvException($error);
+        }
 
-        $Parsedown = new \Parsedown();
-        echo $Parsedown->text('Hello _Parsedown_!'); # prints: <p>Hello <em>Parsedown</em>!</p>
+        $parsedown = new \Parsedown();
+        $changelog = $parsedown->text(file_get_contents($file));
 
-        $this->getModule('view')->render($response, 'guest.pricing.html', [
-            'page_title'    => _('Documentation')
+        $this->getModule('view')->render($response, 'changelog.html', [
+            'page_title' => _('Changelog'),
+            'no_page_header' => true,
+            'changelog'  => $changelog
         ]);
 
         return $response;

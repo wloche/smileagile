@@ -1,0 +1,24 @@
+{#
+Error template
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script src="{{ asset('/js/guest.changelog.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+{% endblock %}
+
+{% block content %}
+<article class="message is-info changelog">
+
+    <div class="message-header">
+        <p>
+            <span class="icon">
+                <i class="fas fa-book-open" title="{% trans 'Changelog' %}"></i>
+            </span>
+            CHANGELOG.md
+        </p>
+    </div>
+    <div class="message-body">{{ changelog|raw }}</div>
+</article>
+
+{% endblock %}
