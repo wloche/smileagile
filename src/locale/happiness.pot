@@ -1839,11 +1839,11 @@ msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:301 /tmp/cache/i18n/vote.html.php:156
-msgid "1. On a scale of 0 to 5, how happy were you over the previous week?"
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:258
-msgid "2. What happened over the previous week that made you feel that way?"
+msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:319 /tmp/cache/i18n/vote.html.php:162
