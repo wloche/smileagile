@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#451](https://github.com/wloche/team_happiness_service/issues/451): Fail-over on team picture by [@wloche] | bug, teams
+- [#463](https://github.com/wloche/team_happiness_service/issues/463): Typo: Contact-me by [@wloche] | bug, documentation
+- [#464](https://github.com/wloche/team_happiness_service/issues/464): Wording: remove "over" in "how happy were you over the previous week?" by [@wloche] | bug, Surveys, documentation
 
 
 ## [0.32.x] - 2020-04-25
