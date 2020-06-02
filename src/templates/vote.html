@@ -50,7 +50,7 @@ class VotesTranslations {
         {% if team.getSurveyWording() == 0 %}
             {% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}
         {% elseif team.getSurveyWording() == 1 %}
-            {% trans "1. On a scale of 0 to 5, how happy were you over the previous week?" %}
+            {% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}
         {% elseif team.getSurveyWording() == 2 %}
             {% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}
         {% elseif team.getSurveyWording() == 3 %}
@@ -96,7 +96,7 @@ class VotesTranslations {
         {% if team.getSurveyWording() == 0 %}
             {% trans "2. What happened during this sprint that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 1 %}
-            {% trans "2. What happened over the previous week that made you feel that way?" %}
+            {% trans "2. What happened the previous week that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 2 %}
             {% trans "2. What happened this week that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 3 %}
