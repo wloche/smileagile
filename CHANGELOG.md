@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#449](https://github.com/wloche/team_happiness_service/issues/449): Edit an organization by [@wloche] | organization
 - [#458](https://github.com/wloche/team_happiness_service/issues/458): Change log by [@wloche] | documentation
 - [#460](https://github.com/wloche/team_happiness_service/issues/460): Discard any price information by [@wloche] | documentation, SEO
+- [#468](https://github.com/wloche/team_happiness_service/issues/468): Add og metas to changelog by [@wloche] | SEO
 
 ### Fixed
 - [#451](https://github.com/wloche/team_happiness_service/issues/451): Fail-over on team picture by [@wloche] | bug, teams
