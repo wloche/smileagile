@@ -167,23 +167,15 @@ class ViewsController extends \Core\Controller\Views
     {
         $file = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'CHANGELOG.md';
         $f = new SplFileInfo($file);
-        if (!$f->isFile() || !$f->isReadable()) {
-            $error = sprintf(_('The file "%s" is missing, hence cannot be parsed.'), $f->getFilename());
-            throw new EnvException($error);
-        }
-
-        $parsedown = new \Parsedown();
-        $changelog = $parsedown->text(file_get_contents($file));
+        $changelog = new Changelog($f);
 
         $this->getModule('view')->render($response, 'changelog.html', [
             'page_title' => _('Changelog'),
             'no_page_header' => true,
-            'changelog'  => $changelog
+            'changelog'  => $changelog->getHtml()
         ]);
 
         return $response;
     }
-
-
 
 }
