@@ -4,13 +4,18 @@ Changelog template
 {% set og_include = "changelog-og.html" %}
 {% extends "layout.html" %}
 
+{% block stylesheets %}
+<link type="text/css" href="{{ asset('/css/bulma-accordion.min.css') }}" rel="stylesheet"/>
+{% endblock %}
+
 {% block javascript %}
+<script type="text/javascript" src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
 <script src="{{ asset('/js/guest.changelog.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
-<article class="message is-info changelog">
 
+<article class="message is-info changelog">
     <div class="message-header">
         <p>
             <span class="icon">
@@ -19,7 +24,94 @@ Changelog template
             CHANGELOG.md
         </p>
     </div>
-    <div class="message-body">{{ changelog|raw }}</div>
+    <div class="message-body">{{ changelog.getDescription() |raw }}</div>
 </article>
+
+<article class="message is-info changelog">
+    <div class="message-header">
+        <p>
+            <span class="icon">
+                <i class="fas fa-lightbulb" title="{% trans 'Brain' %}"></i>
+            </span>
+            {% trans "Unreleased" %}
+        </p>
+    </div>
+    <div class="message-body">{{ changelog.getUnreleased() |raw }}</div>
+</article>
+
+{# for release in changelog.getReleases() %}
+<article class="message is-info changelog">
+    <div class="message-header">
+        <p>
+            <span class="icon">
+                <i class="fas fa-book" title="{% trans 'Book' %}"></i>
+            </span>
+            {{ release.getTitle()|raw }}
+        </p>
+    </div>
+    <div class="message-body">{{ release.getDescription() |raw }}</div>
+</article>
+{% endfor #}
+
+<section class="accordions">
+    {% for release in changelog.getReleases() %}
+    <article class="accordion{% if release.isLast() %} is-active{% endif %}">
+        <div class="accordion-header toggle">
+            <p>
+                <span class="icon">
+                {% if release.getIsYanked() %}
+                    <i class="fas fa-book-dead" title="{% trans 'Book dead' %}"></i>
+                {% else %}
+                    <i class="fas fa-book" title="{% trans 'Book' %}"></i>
+                {% endif %}
+
+                </span>
+                {{ release.getTitle()|raw }}
+            </p>
+        </div>
+        <div class="accordion-body">
+            <div class="accordion-content">
+                {% if release.hasDescription() %}
+                {{ release.getDescription()|raw }}
+                {% endif %}
+
+                {% if release.hasAdded() %}
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "Added" %}</h3>
+                    <p>
+                        {{ release.getAdded()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if release.hasFixed() %}
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "Fixed" %}</h3>
+                    <p>
+                        {{ release.getFixed()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if release.hasChanged() %}
+                <div class="content">
+                    <h3 class="subtitle is-4">{% trans "Changed" %}</h3>
+                    <p>
+                        {{ release.getChanged()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+<script>
+    $(document).ready(function() {
+        bulmaAccordion.attach();
+    });
+</script>
 
 {% endblock %}

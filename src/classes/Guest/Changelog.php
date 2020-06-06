@@ -8,8 +8,11 @@ declare(strict_types=1);
 namespace Guest;
 
 use Core\Exception\Env as EnvException;
+use SimpleXMLElement;
+use SimpleXMLIterator;
 use SplFileInfo;
 use Parsedown;
+use function GuzzleHttp\default_ca_bundle;
 
 /**
  * Class Changelog
@@ -20,6 +23,19 @@ class Changelog
 
     /** @var SplFileInfo */
     private $file;
+
+    /** @var string Description */
+    private $description = '';
+
+    /**
+     * @var string
+     */
+    private $unreleased = '';
+
+    /**
+     * @var array
+     */
+    private $releases = [];
 
     /**
      * Changelog constructor.
@@ -33,6 +49,165 @@ class Changelog
             throw new EnvException($error);
         }
         $this->file = $file;
+    }
+
+    /**
+     * Parse the CHANGELOG.xml
+     */
+    public function parse(): self
+    {
+        $xml = new SimpleXMLIterator($this->getXml(), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+
+        $this->setDescription($xml);
+        $this->setUnreleased($xml);
+        $this->setReleases($xml);
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    /**
+     * @param SimpleXMLIterator $xml
+     * @return $this
+     */
+    private function setDescription(SimpleXMLIterator $xml): self
+    {
+        /* @var $item SimpleXMLElement */
+        foreach ($xml as $tag => $item) {
+            if ($tag === 'h2') {
+                return $this;
+            }
+            if ($tag === 'h1') {
+                continue;
+            }
+            $this->description .= $item->asXml();
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getUnreleased(): string
+    {
+        return $this->unreleased;
+    }
+
+    /**
+     * @param SimpleXMLIterator $xml
+     * @return $this
+     */
+    private function setUnreleased(SimpleXMLIterator $xml): self
+    {
+        $unreleasedContent = false;
+
+        /* @var $item SimpleXMLElement */
+        foreach ($xml as $tag => $item) {
+            if ($tag === 'h2' && (string) $item === 'Unreleased') {
+                $unreleasedContent = true;
+                continue;
+            }
+
+            if (!$unreleasedContent) {
+                continue;
+            }
+
+            if ($tag === 'h2') {
+                return $this;
+            }
+
+            if ($tag === 'ul') {
+                $this->unreleased = $item->asXml();
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return array
+     */
+    public function getReleases(): array
+    {
+        return $this->releases;
+    }
+
+    /**
+     * Parse the releases
+     *
+     * @param SimpleXMLIterator $xml
+     * @return $this
+     */
+    private function setReleases(SimpleXMLIterator $xml): self
+    {
+        $releasedContent = false;
+        $currentContent = '';
+        $release = null;
+
+        $firstRelease = true;
+        /* @var $item SimpleXMLElement */
+        foreach ($xml as $tag => $item) {
+            if ($tag === 'h2') {
+                if ($releasedContent) {
+                    $this->releases[] = $release;
+                } elseif ((string) $item === 'Unreleased') {
+                    continue;
+                } else {
+                    $releasedContent = true;
+                }
+
+                $release = new ChangelogSection();
+                if ($firstRelease) {
+                    $firstRelease = false;
+                    $release->setIsLast(true);
+                }
+                $currentContent = '';
+                $release->setTitle($item->asXml());
+                continue;
+            }
+            if (!$releasedContent) {
+                continue;
+            }
+
+            if ($tag === 'h3') {
+                $currentContent = (string) $item;
+                continue;
+            }
+
+            switch ($currentContent) {
+                case 'Added':   $release->setAdded($item->asXml());   break;
+                case 'Fixed':   $release->setFixed($item->asXml());   break;
+                case 'Changed': $release->setChanged($item->asXml()); break;
+                default:
+                    $release->addDescription($item->asXml());
+            }
+        }
+
+        $this->releases[] = $release;
+
+        return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getXml(): string
+    {
+        $html = $this->getHtml();
+        return <<< XML
+<?xml version='1.0'?> 
+<changelog>
+$html
+</changelog>
+XML;
     }
 
     /**

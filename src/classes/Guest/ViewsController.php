@@ -168,11 +168,12 @@ class ViewsController extends \Core\Controller\Views
         $file = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'CHANGELOG.md';
         $f = new SplFileInfo($file);
         $changelog = new Changelog($f);
+        $changelog->parse();
 
         $this->getModule('view')->render($response, 'changelog.html', [
-            'page_title' => _('Changelog'),
+            'page_title'     => _('Changelog'),
             'no_page_header' => true,
-            'changelog'  => $changelog->getHtml()
+            'changelog'      => $changelog
         ]);
 
         return $response;
