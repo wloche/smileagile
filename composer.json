@@ -21,7 +21,9 @@
         "hansott/psr7-cookies": "^3.0",
         "phpmailer/phpmailer": "^6.1",
         "laminas/laminas-permissions-acl": "^2.7",
-        "ext-exif": "*"
+        "ext-exif": "*",
+      "ext-libxml": "*",
+        "ext-simplexml": "*"
     },
     "autoload": {
         "psr-4": {
