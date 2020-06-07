@@ -215,9 +215,9 @@ class ChangelogSection
     private function gheReplace($s): string
     {
         //--- #nnn pattern => issue
-        $s = preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\">#\\1</a>", $s);
+        $s = preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">#\\1</a>", $s);
         //--- @xxx pattern => username
-        $s = preg_replace('/@([a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38})/i', "<a href=\"{$this->accountLink}\\1\">@\\1</a>", $s);
+        $s = preg_replace('/@([a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38})/i', "<a href=\"{$this->accountLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">@\\1</a>", $s);
 
         //--- | xxx[, xxx]* => tags
         $s = preg_replace_callback(
