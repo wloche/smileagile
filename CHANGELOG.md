@@ -6,10 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## Unreleased
-- [#169](https://github.com/wloche/team_happiness_service/issues/169): Allow multiple team owners
-- [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
-- [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
-- [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
+- [#169] : Allow multiple team owners
+- [#383] : EFS is not working
+- [#437] : Provide 2FA
+- [#385] : Show the # of votes trend
 
 
 ## [0.34.x] - 2020-06-07
@@ -24,15 +24,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Edit an organization
 
 ### Added
-- [#449](https://github.com/wloche/team_happiness_service/issues/449): Edit an organization by [@wloche] | organization
-- [#458](https://github.com/wloche/team_happiness_service/issues/458): Change log by [@wloche] | documentation
-- [#460](https://github.com/wloche/team_happiness_service/issues/460): Discard any price information by [@wloche] | documentation, SEO
-- [#468](https://github.com/wloche/team_happiness_service/issues/468): Add og metas to changelog by [@wloche] | SEO
+- [#449] : Edit an organization by @wloche | organization
+- [#458] : Change log by @wloche | documentation
+- [#460] : Discard any price information by @wloche | documentation, SEO
+- [#468] : Add og metas to changelog by @wloche | SEO
 
 ### Fixed
-- [#451](https://github.com/wloche/team_happiness_service/issues/451): Fail-over on team picture by [@wloche] | bug, teams
-- [#463](https://github.com/wloche/team_happiness_service/issues/463): Typo: Contact-me by [@wloche] | bug, documentation
-- [#464](https://github.com/wloche/team_happiness_service/issues/464): Wording: remove "over" in "how happy were you over the previous week?" by [@wloche] | bug, Surveys, documentation
+- [#451] : Fail-over on team picture by @wloche | bug, teams
+- [#463] : Typo: Contact-me by @wloche | bug, documentation
+- [#464] : Wording: remove "over" in "how happy were you over the previous week?" by @wloche | bug, Surveys, documentation
 
 
 ## [0.32.x] - 2020-04-25
@@ -40,10 +40,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > List the organizations
 
 ### Added
-- [#446](https://github.com/wloche/team_happiness_service/issues/446): [Organization] List by [@wloche] | organization
+- [#446] : [Organization] List by @wloche | organization
 
 ### Fixed
-- [#410](https://github.com/wloche/team_happiness_service/issues/410): 404 errors no longer handled properly by [@wloche] | bug
+- [#410] : 404 errors no longer handled properly by @wloche | bug
 
 
 ## [0.31.x] - 2020-04-21
@@ -51,11 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Debug user registration and team creation
 
 ### Added
-- [#421](https://github.com/wloche/team_happiness_service/issues/421): [Organization] ACLs enhancement organization by [@wloche] | enhancement, organization
+- [#421] : [Organization] ACLs enhancement organization by @wloche | enhancement, organization
 
 ### Fixed
-- [#439](https://github.com/wloche/team_happiness_service/issues/439): User's registration is failing by [@wloche] | bug
-- [#442](https://github.com/wloche/team_happiness_service/issues/442): Cannot create a team by [@wloche] | bug, teams
+- [#439] : User's registration is failing by @wloche | bug
+- [#442] : Cannot create a team by @wloche | bug, teams
 
 
 ## [0.30.x] - 2020-04-17 [YANKED]
@@ -64,7 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Mount an EFS as a shared container
 
 ### Fixed
-- [#436](https://github.com/wloche/team_happiness_service/issues/436): Hardcoded wording based on sprints (bis) by [@wloche] | Surveys, UI, bug
+- [#436] : Hardcoded wording based on sprints (bis) by @wloche | Surveys, UI, bug
 
 
 ## [0.29.x] - 2020-04-17
@@ -74,11 +74,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Mount an EFS as a shared container
 
 ### Added
-- [#428](https://github.com/wloche/team_happiness_service/issues/428): Import Data by [@wloche] | DevOps, enhancement
+- [#428] : Import Data by @wloche | DevOps, enhancement
 
 ### Fixed
-- [#425](https://github.com/wloche/team_happiness_service/issues/425): When updating the valid_from on surveys, discrepancies appear by [@wloche] | Surveys, bug
-- [#405](https://github.com/wloche/team_happiness_service/issues/405): Hardcoded wording based on sprints by [@wloche] | Surveys, UX, enhancement
+- [#425] : When updating the valid_from on surveys, discrepancies appear by @wloche | Surveys, bug
+- [#405] : Hardcoded wording based on sprints by @wloche | Surveys, UX, enhancement
 
 
 ## [0.28.x] - 2020-04-08
@@ -86,8 +86,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Update name and valid_from of a survey
 
 ### Added
-- [#419](https://github.com/wloche/team_happiness_service/issues/419): Can update/patch the name of a survey by [@wloche] | Surveys, enhancement
-- [#415](https://github.com/wloche/team_happiness_service/issues/415): Can update/patch the valid_from of a survey by [@wloche] | Surveys, enhancement
+- [#419] : Can update/patch the name of a survey by @wloche | Surveys, enhancement
+- [#415] : Can update/patch the valid_from of a survey by @wloche | Surveys, enhancement
 
 
 ## [0.27.x] - 2020-04-08
@@ -95,16 +95,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Organizations: implement the charts
 
 ### Added
-- [#416](https://github.com/wloche/team_happiness_service/issues/416): On 401 error on /apis, do not show the login page by [@wloche] | refactoring
-- [#408](https://github.com/wloche/team_happiness_service/issues/408): [Organization] Implement chart by [@wloche] | organization
-- [#384](https://github.com/wloche/team_happiness_service/issues/384): [Organization] Create the tables by [@wloche] | enhancement, organization, teams
+- [#416] : On 401 error on /apis, do not show the login page by @wloche | refactoring
+- [#408] : [Organization] Implement chart by @wloche | organization
+- [#384] : [Organization] Create the tables by @wloche | enhancement, organization, teams
 
 ### Changed
-- [#416](https://github.com/wloche/team_happiness_service/issues/416): On 401 error on /apis, do not show the login page by [@wloche] | refactoring
+- [#416] : On 401 error on /apis, do not show the login page by @wloche | refactoring
 
 ### Fixed
-- [#348](https://github.com/wloche/team_happiness_service/issues/348): PHP Warning logs in prod by [@wloche] | DevOps, bug
-- [#142](https://github.com/wloche/team_happiness_service/issues/142): 401 should not redirect to the view on API calls by [@wloche] | bug
+- [#348] : PHP Warning logs in prod by @wloche | DevOps, bug
+- [#142] : 401 should not redirect to the view on API calls by @wloche | bug
 
 ## [0.26.x] - 2020-04-05
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/27)
@@ -113,15 +113,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Use webmaster@smileagile.com which works
 
 ### Added
-- [#398](https://github.com/wloche/team_happiness_service/issues/398): Use eb deploy command by [@wloche] | DevOps
+- [#398] : Use eb deploy command by @wloche | DevOps
 
 ### Changed
-- [#389](https://github.com/wloche/team_happiness_service/issues/389): Refactoring of Assets by [@wloche] | refactoring
-- [#387](https://github.com/wloche/team_happiness_service/issues/387): Enhance the comments experience by [@wloche] | enhancement
+- [#389] : Refactoring of Assets by @wloche | refactoring
+- [#387] : Enhance the comments experience by @wloche | enhancement
 
 ### Fixed
-- [#354](https://github.com/wloche/team_happiness_service/issues/354): Stats on surveys by [@wloche] | bug
-- [#386](https://github.com/wloche/team_happiness_service/issues/386): Put back personal email on the footer! by [@wloche] | SEO, bug, documentation
+- [#354] : Stats on surveys by @wloche | bug
+- [#386] : Put back personal email on the footer! by @wloche | SEO, bug, documentation
 
 
 ## [0.25.x] - 2020-04-05
@@ -258,5 +258,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
 [0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
-
-[@wloche]: https://github.com/wloche
