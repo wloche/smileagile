@@ -210,6 +210,7 @@ class ChangelogSection
      * @param string $s
      * @return string
      * @see https://github.com/shinnn/github-username-regex
+     * @todo How to discard the dupes in the tags pattern
      */
     private function gheReplace($s): string
     {
@@ -220,7 +221,7 @@ class ChangelogSection
 
         //--- | xxx[, xxx]* => tags
         $s = preg_replace_callback(
-            '/\| ([a-z]+)(, [a-z]+)*/i',
+            '/\| ([a-z]+)(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?/i',
             function ($matches) {
                 //- Discard the initial subject
                 array_shift($matches);
