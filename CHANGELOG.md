@@ -5,12 +5,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## Unreleased
 - [#169](https://github.com/wloche/team_happiness_service/issues/169): Allow multiple team owners
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
+
+## [0.34.x] - 2020-06-07
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
+> Changelog: nicer layout
+
+### Added
+- [#461] : Changelog: nicer layout by @wloche | organization
 
 ## [0.33.x] - 2020-05-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/34)
@@ -217,8 +224,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/2)
 > Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
 
-
-[Unreleased]: https://github.com/wloche/team_happiness_service/projects/1
 
 [0.33.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.33
 [0.32.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.32
