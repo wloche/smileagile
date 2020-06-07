@@ -10,6 +10,7 @@ namespace Guest;
 /**
  * Class ChangelogSection
  * @package Guest
+ * @todo Remove hardcoded {@link $issuesLink} and {@link $accountLink}
  */
 class ChangelogSection
 {
