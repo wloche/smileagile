@@ -6,10 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## Unreleased
-- [#169] : Allow multiple team owners
-- [#383] : EFS is not working
-- [#437] : Provide 2FA
-- [#385] : Show the # of votes trend
+- [#169](https://github.com/wloche/team_happiness_service/issues/169): Allow multiple team owners
+- [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
+- [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
+- [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
 
 ## [0.34.x] - 2020-06-07
