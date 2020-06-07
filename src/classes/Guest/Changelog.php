@@ -17,6 +17,8 @@ use function GuzzleHttp\default_ca_bundle;
 /**
  * Class Changelog
  * @package Guest
+ *
+ * @todo Known issue on Unreleased: patterns are not parsed
  */
 class Changelog
 {

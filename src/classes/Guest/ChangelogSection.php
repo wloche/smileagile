@@ -10,6 +10,7 @@ namespace Guest;
 /**
  * Class ChangelogSection
  * @package Guest
+ * @todo Remove hardcoded {@link $issuesLink} and {@link $accountLink}
  */
 class ChangelogSection
 {
@@ -31,6 +32,11 @@ class ChangelogSection
     private $fixed = '';
     /** @var string Changed */
     private $changed = '';
+
+    /** @var string GitHub link to issue */
+    private $issuesLink = 'https://github.com/wloche/team_happiness_service/issues/';
+    /** @var string GitHub link to account */
+    private $accountLink = 'https://github.com/';
 
     /**
      * @return bool
@@ -133,12 +139,12 @@ class ChangelogSection
     }
 
     /**
-     * @param $added
+     * @param string $added
      * @return $this
      */
     public function setAdded($added): self
     {
-        $this->added = $added;
+        $this->added = $this->gheReplace($added);
         return $this;
     }
 
@@ -165,7 +171,7 @@ class ChangelogSection
      */
     public function setFixed($fixed): self
     {
-        $this->fixed = $fixed;
+        $this->fixed = $this->gheReplace($fixed);
         return $this;
     }
 
@@ -192,8 +198,49 @@ class ChangelogSection
      */
     public function setChanged($changed): self
     {
-        $this->changed = $changed;
+        $this->changed = $this->gheReplace($changed);
         return $this;
     }
 
+    /**
+     * Replaces using GigHub patterns
+     *
+     * - #nnn => https://github.com/wloche/team_happiness_service/issues/nnn
+     *
+     * @param string $s
+     * @return string
+     * @see https://github.com/shinnn/github-username-regex
+     * @todo How to discard the dupes in the tags pattern
+     */
+    private function gheReplace($s): string
+    {
+        //--- #nnn pattern => issue
+        $s = preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\">#\\1</a>", $s);
+        //--- @xxx pattern => username
+        $s = preg_replace('/@([a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38})/i', "<a href=\"{$this->accountLink}\\1\">@\\1</a>", $s);
+
+        //--- | xxx[, xxx]* => tags
+        $s = preg_replace_callback(
+            '/\| ([a-z]+)(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?/i',
+            function ($matches) {
+                //- Discard the initial subject
+                array_shift($matches);
+
+                $r = '';
+                foreach ($matches as $match) {
+                    $m = trim($match, ', ');
+                    if ($m === 'bug') {
+                        $r .= " <span class=\"tag is-danger\">$m</span>";
+                    } else {
+                        $r .= " <span class=\"tag is-dark\">$m</span>";
+                    }
+                }
+
+                return $r;
+            },
+            $s
+        );
+
+        return $s;
+    }
 }
