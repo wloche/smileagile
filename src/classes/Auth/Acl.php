@@ -2,7 +2,6 @@
 namespace Auth;
 
 use Laminas\Permissions\Acl\Acl as LaminasAcl;
-use Laminas\Permissions\Acl\Assertion\OwnershipAssertion;
 
 /**
  * Class Acl
@@ -15,6 +14,20 @@ class Acl extends LaminasAcl
     public const PRIVILEGE_NONE = 'none';
     /** @var string No privileges required: guests are welcome */
     public const PRIVILEGE_GUEST = 'guest';
+
+    /** @var string Resource: organizations */
+    public const RESOURCE_ORGANIZATIONS = 'organizations';
+    /** @var string Resource: teams */
+    public const RESOURCE_TEAMS = 'teams';
+    /** @var string Resource: users */
+    public const RESOURCE_USERS = 'users';
+
+    /** @var string[] Resources */
+    public const RESOURCES = [
+        self::RESOURCE_ORGANIZATIONS,
+        self::RESOURCE_TEAMS,
+        self::RESOURCE_USERS
+    ];
 
     /**
      * Acl constructor
@@ -36,9 +49,9 @@ class Acl extends LaminasAcl
         $this->addRole('USERS.ADMIN', 'GUEST');
 
         //--- Resources
-        $this->addResource('organizations');
-        $this->addResource('teams');
-        $this->addResource('users');
+        $this->addResource(self::RESOURCE_ORGANIZATIONS);
+        $this->addResource(self::RESOURCE_TEAMS);
+        $this->addResource(self::RESOURCE_USERS);
 
         //--- Permissions
         //- Guest
@@ -51,18 +64,18 @@ class Acl extends LaminasAcl
         //- TEAMS.OWNER
         $this->allow(
             'TEAMS.OWNER',
-            'teams',
+            self::RESOURCE_TEAMS,
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canCreateOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
             ],
-            new OwnershipAssertion()
+            new MultiOwnershipAssertion()
         );
 
         //- TEAMS.ADMIN
         $this->allow(
             'TEAMS.ADMIN',
-            'teams',
+            self::RESOURCE_TEAMS,
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canDeleteOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
@@ -72,17 +85,17 @@ class Acl extends LaminasAcl
         //- ORGANIZATIONS.OWNER
         $this->allow(
             'ORGANIZATIONS.OWNER',
-            'organizations',
+            self::RESOURCE_ORGANIZATIONS,
             [
                 'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
             ],
-            new OwnershipAssertion()
+            new MultiOwnershipAssertion()
         );
 
         //- ORGANIZATIONS.ADMIN
         $this->allow(
             'ORGANIZATIONS.ADMIN',
-            'organizations',
+            self::RESOURCE_ORGANIZATIONS,
             [
                 'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
             ]
@@ -91,7 +104,7 @@ class Acl extends LaminasAcl
         //- USERS.ADMIN
         $this->allow(
             'USERS.ADMIN',
-            'users',
+            self::RESOURCE_USERS,
             [
                 'users.canReadAny', 'users.canUpdateAny', 'users.canDeleteAny',
             ]
