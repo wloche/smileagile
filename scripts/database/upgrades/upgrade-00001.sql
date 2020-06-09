@@ -5,7 +5,7 @@ DROP TABLE IF EXISTS `team_happiness`.`ownership`;
 CREATE TABLE `team_happiness`.`ownership` (
                                               `ownership_id` INT NOT NULL AUTO_INCREMENT,
                                               `user_id` INT NOT NULL,
-                                              `resource` ENUM('team', 'organization')  NOT NULL,
+                                              `resource` ENUM('teams', 'organizations')  NOT NULL,
                                               `team_id` INT,
                                               `organization_id` INT,
                                               `created_on` DATETIME NOT NULL  DEFAULT NOW(),
@@ -18,7 +18,7 @@ CREATE TABLE `team_happiness`.`ownership` (
 
 truncate table ownership;
 insert into ownership (user_id, resource, team_id, created_on, updated_on)
-select user_id, 'team', team_id, created_on, updated_on from team;
+select user_id, 'teams', team_id, created_on, updated_on from team;
 insert into ownership (user_id, resource, organization_id, created_on, updated_on)
-select user_id, 'organization', organization_id, created_on, updated_on from organization;
+select user_id, 'organizations', organization_id, created_on, updated_on from organization;
 commit;
