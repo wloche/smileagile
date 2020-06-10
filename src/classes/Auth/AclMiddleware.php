@@ -123,7 +123,7 @@ class AclMiddleware implements MiddlewareInterface
             $this->_container->get('logger')->error($error);
         }
 
-        return $handler->handle($request);
+        return $handler->handle($request->withAttribute('loggedUserId', $this->userId));
     }
 
     /**
