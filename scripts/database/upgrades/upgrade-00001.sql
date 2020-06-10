@@ -16,6 +16,8 @@ CREATE TABLE `team_happiness`.`ownership` (
                                               FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`)
 );
 
+alter table team modify user_id int null;
+
 truncate table ownership;
 insert into ownership (user_id, resource, team_id, created_on, updated_on)
 select user_id, 'teams', team_id, created_on, updated_on from team;
