@@ -12,6 +12,7 @@ use \Core\Exception\Forbidden;
 use \Core\Exception\NotFound;
 use \Core\Exception\Runtime;
 use \Core\Exception\Range;
+use \Core\Exception as CoreException;
 
 /**
  * Class Mapper
@@ -21,7 +22,7 @@ use \Core\Exception\Range;
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get surveys
+     * Get teams
      *
      * @return array of Entity
      *
@@ -29,7 +30,7 @@ class Mapper extends \Core\Mapper
      */
     public function get(): array
     {
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
+        $sql = 'SELECT t.team_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t';
         $stmt = $this->db->query($sql);
 
@@ -44,7 +45,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get surveys
+     * Get teams
      *
      * @param int $user_id
      *
@@ -53,6 +54,7 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      * @throws Runtime
+     * @throws CoreException
      */
     public function getByUserId($user_id): Entities
     {
@@ -60,20 +62,36 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
-            from team t
-            where t.user_id = :user_id';
+        $sql = 'SELECT t.team_id, o.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
+            from team t, ownership o
+            where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => (int) $user_id]);
+        $result = $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
         if (!$result) {
             throw new NotFound("Team w/ user_id='$user_id' does not exist");
         }
 
         $entities = new Entities();
+
         if ($result !== false) {
+            try {
+                $mapperOwners = new \Ownership\Mapper($this->db);
+            } catch (CoreException $e) {
+                trigger_error($e->getMessage(), E_USER_WARNING);
+                throw $e;
+            }
+
             while ($row = $stmt->fetch()) {
-                $entities->addEntity(new Entity($row));
+                $entity = new Entity($row);
+                try {
+                    $owners = $mapperOwners->getByTeamId($entity->getId());
+                    $entity->setOwners($owners);
+                } catch (CoreException $e) {
+                    trigger_error($e->getMessage(), E_USER_WARNING);
+                    throw $e;
+                }
+                $entities->addEntity($entity);
             }
         }
 
@@ -89,6 +107,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      * @throws Range
+     * @throws Runtime
+     * @throws CoreException
      */
     public function getById($team_id): Entity
     {
@@ -96,16 +116,26 @@ class Mapper extends \Core\Mapper
             throw new Range('"team_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, t.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
+        $sql = 'SELECT t.team_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t
             where t.team_id = :team_id';
+
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['team_id' => (int) $team_id]);
 
         if ($result) {
             $res = $stmt->fetch();
             if ($res !== false) {
-                return new Entity($res);
+                $entity = new Entity($res);
+                try {
+                    $mapperOwners = new \Ownership\Mapper($this->db);
+                    $owners = $mapperOwners->getByTeamId($entity->getId()); //->addTo($entity);
+                    $entity->setOwners($owners);
+                } catch (CoreException $e) {
+                    trigger_error($e->getMessage(), E_USER_WARNING);
+                    throw $e;
+                }
+                return $entity;
             }
         }
 
@@ -126,8 +156,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $team;
 
         $sql = 'insert into team
-            (user_id, uuid, name, picture_name, survey_pattern, chart_filename, survey_wording) values
-            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename, :survey_wording)';
+            (uuid, name, picture_name, survey_pattern, chart_filename, survey_wording) values
+            (:uuid, :name, :picture_name, :survey_pattern, :chart_filename, :survey_wording)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
