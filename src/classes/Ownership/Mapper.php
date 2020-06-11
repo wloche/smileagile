@@ -77,48 +77,55 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Delete roles for a given user
+     * Delete an ownership
      *
-     * @param $user_id
+     * @param Entity $owner
      * @throws Runtime
      */
-//    public function deleteByUserId($user_id): void
-//    {
-//        $sql = 'DELETE from role
-//            where user_id = :user_id';
-//
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute(['user_id' => $user_id]);
-//
-//        if (!$result) {
-//            throw new Runtime("Cannot delete Team #{$survey->getId()}");
-//        }
-//    }
+    public function delete(Entity $owner): void
+    {
+        $sql = 'DELETE from ownership
+            where user_id = :user_id 
+              and resource = :resource 
+              and team_id = :team_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($owner->toArray(false, ['user_id', 'resource', 'team_id']));
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Ownership #{$owner->toJson()}");
+        }
+    }
 
     /**
-     * Save roles
+     * Save ownership for a team
      *
-     * @param Entities $roles
-     * @return Entities
+     * @param \Teams\Entity $team
+     * @param int $userId
+     * @return int
      * @throws Runtime
      */
-//    public function save(Entities $roles): Entities
-//    {
-//        $sql = 'insert into role
-//            (user_id, role) values
-//            (:user_id, :role)';
-//        $stmt = $this->db->prepare($sql);
-//
-//        /* @var $role Entity */
-//        foreach ($roles as $role) {
-//            $result = $stmt->execute($role->toArray(true));
-//            if (!$result) {
-//                throw new Runtime("Cannot delete Team #{$survey->getId()}");
-//            }
-//        }
-//
-//        return $roles;
-//    }
+    public function saveTeam(\Teams\Entity $team, $userId): int
+    {
+        $sql = 'insert into ownership
+            (user_id, resource, team_id) values
+            (:user_id, :resource, :team_id)';
+        $stmt = $this->db->prepare($sql);
+
+        $result = $stmt->execute(
+            [
+                'user_id' => $userId,
+                'resource' => \Auth\Acl::RESOURCE_TEAMS,
+                'team_id' => $team->getTeamId()
+            ]
+        );
+
+        if (!$result) {
+            throw new Runtime('Could not save record');
+        }
+
+        return $this->db->lastInsertId();
+    }
 
     /**
      * Update roles
