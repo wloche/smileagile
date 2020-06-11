@@ -35,15 +35,17 @@ class Entity extends DatabaseEntity
      * and create the class
      *
      * @param array $data The data to use to create
-     *
+     * @param bool $empty
      * @throws Range
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data)
+    public function __construct(array $data, $empty = false)
     {
-        if (!array_key_exists('ownership_id', $data)) {
-            throw new Runtime('ownership_id attribute is mandatory');
+        if ($empty) {
+            //--- For Resource check usage, on creation
+            return;
         }
+
         if (!array_key_exists('user_id', $data)) {
             throw new Runtime('user_id attribute is mandatory');
         }
@@ -51,7 +53,7 @@ class Entity extends DatabaseEntity
             throw new Runtime('resource attribute is mandatory');
         }
 
-        $this->setOwnershipId($data['ownership_id']);
+        $this->setOwnershipId($data['ownership_id'] ?? 0);
         $this->setUserId($data['user_id']);
         $this->setResource($data['resource']);
 
