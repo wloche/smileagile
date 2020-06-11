@@ -2,6 +2,7 @@
 namespace Auth;
 
 use Laminas\Permissions\Acl\Acl as LaminasAcl;
+use Laminas\Permissions\Acl\Assertion\OwnershipAssertion;
 
 /**
  * Class Acl
@@ -89,7 +90,7 @@ class Acl extends LaminasAcl
             [
                 'organizations.canReadOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
             ],
-            new MultiOwnershipAssertion()
+            new OwnershipAssertion()
         );
 
         //- ORGANIZATIONS.ADMIN

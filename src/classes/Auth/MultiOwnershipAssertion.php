@@ -33,11 +33,10 @@ class MultiOwnershipAssertion implements AssertionInterface
             return true;
         }
 
-        var_dump($role->getOwnerId(), $resource->getOwners());
         //Assert passes if resources does not have an owner
-//        if (/*$resource->getOwnerIds() === null ||*/ count($resource->getOwnerIds()) === 0) {
-//            return true;
-//        }
+        if ($resource->getOwners() === null) {
+            return true;
+        }
 
         return in_array(
             $role->getOwnerId(),

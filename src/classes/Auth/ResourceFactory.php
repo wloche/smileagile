@@ -48,11 +48,12 @@ class ResourceFactory
     {
         switch ($resource) {
             case 'teams':
+                /** @var $entity \Teams\Entity */
                 if ('new' === $id) {
                     $entity = \Teams\Entity::factory();
-                    if ($userId !== null) {
-                        $entity->setUserId($userId);
-                    }
+//                    if ($userId !== null) {
+//                        $entity->addOwnerId($userId);
+//                    }
                     return $entity;
                 }
 
@@ -66,7 +67,7 @@ class ResourceFactory
                     }
                     //### No teams created
                     $entity = \Teams\Entity::factory();
-                    $entity->setUserId($userId);
+//                    $entity->setUserId($userId);
                     return $entity;
                 }
                 break;
