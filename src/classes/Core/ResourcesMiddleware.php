@@ -8,6 +8,7 @@
 namespace Core;
 
 use Core\Exception\Range;
+use Fig\Http\Message\RequestMethodInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -81,6 +82,9 @@ class ResourcesMiddleware implements MiddlewareInterface
         if (count($splitUri) >= 3) {
             //# 'new' or an id
             $id = $splitUri[2];
+        } elseif ($request->getMethod() === RequestMethodInterface::METHOD_POST) {
+            //# Force 'new' as POST => ADD/CREATE
+            $id = 'new';
         } else {
             $id = null;
         }
