@@ -17,6 +17,7 @@ CREATE TABLE `team_happiness`.`ownership` (
 );
 
 alter table team modify user_id int null;
+drop index team_name_UNIQUE on team;
 
 truncate table ownership;
 insert into ownership (user_id, resource, team_id, created_on, updated_on)
