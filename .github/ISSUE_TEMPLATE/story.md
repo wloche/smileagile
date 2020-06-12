@@ -1,3 +1,12 @@
+---
+name: Story
+about: Suggest an idea for this project
+title: ''
+labels: enhancement
+assignees: ''
+
+---
+
 # Story
 > As a ScrumMaster, willing to use this awesome service,
 > I'd need the pricing information
