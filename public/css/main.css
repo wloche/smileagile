@@ -9,6 +9,10 @@ label.checkbox input[type=checkbox] {
     margin-right: .5em;
 }
 
+div.field p.control {
+    margin: 0;
+}
+
 /** Footer **/
 .footer {
     padding: 1rem;
