@@ -30,6 +30,8 @@ class Entity extends \Core\DatabaseEntity
      * and create the class
      *
      * @param array $data The data to use to create
+     * 
+     * @todo Replace OutOfBoundsException
      */
     public function __construct(array $data)
     {
