@@ -24,7 +24,7 @@ class Entity extends DatabaseEntity
     /** @var int user_id */
     protected $user_id;
     /** @var string resource, one of @see RESOURCES */
-    protected $resource;
+    protected $resource = Acl::RESOURCE_NULL;
     /** @var int team_id */
     protected $team_id;
     /** @var int organization_id */
@@ -107,7 +107,7 @@ class Entity extends DatabaseEntity
      * Get ownership_id
      * @return int
      */
-    public function getOwnershipId(): int
+    public function getOwnershipId(): ?int
     {
         return $this->ownership_id;
     }
@@ -124,7 +124,7 @@ class Entity extends DatabaseEntity
      * Get user_id
      * @return int
      */
-    public function getUserId(): int
+    public function getUserId(): ?int
     {
         return $this->user_id;
     }
@@ -216,7 +216,7 @@ class Entity extends DatabaseEntity
                     'user_id'         => $this->getUserId(),
                     'resource'        => $this->getResource(),
                     'team_id'         => $this->getTeamId(),
-                    'organisation_id' => $this->getOrganizationId()
+                    'organization_id' => $this->getOrganizationId()
                 ]
             );
     }
