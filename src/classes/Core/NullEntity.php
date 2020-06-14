@@ -7,6 +7,7 @@
 
 namespace Core;
 
+use Auth\Acl;
 use Core\Exception\Range;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -79,6 +80,6 @@ class NullEntity extends DatabaseEntity implements ResourceInterface, Proprietar
      */
     public function getResourceId()
     {
-        return 'null';
+        return Acl::RESOURCE_NULL;
     }
 }
