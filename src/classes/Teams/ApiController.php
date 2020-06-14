@@ -106,16 +106,19 @@ class ApiController extends \Core\Controller\Api
         $parsedBody = \Core\Request::getParsedBody($request);
 
         try {
-            $team = new Entity($parsedBody + [ 'user_id' => $resource->getUserId() ]);
+            $team = new Entity($parsedBody);
             $mapper = new Mapper($this->getModule('db'));
             $newTeam = $mapper->save($team);
+
+            $mapperOwner = new \Ownership\Mapper($this->getModule('db'));
+            $mapperOwner->saveTeam($newTeam, $request->getAttribute('loggedUserId'));
         } catch (\PDOException $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
                 trigger_error('Cannot create team: ' . $e->getMessage());
                 throw new Conflict('Team already exist');
             }
-
             throw $e;
         }
 
@@ -147,6 +150,16 @@ class ApiController extends \Core\Controller\Api
         if (!Env::isDev()) {
             throw new Forbidden('Teams cannot only be deleted in DEV');
         }
+
+        $ownerMapper = new \Ownership\Mapper($this->getModule('db'));
+        $owner = new \Ownership\Entity(
+            [
+                'user_id'  => $request->getAttribute('loggedUserId'),
+                'resource' => \Auth\Acl::RESOURCE_TEAMS,
+                'team_id'  => $team_id
+            ]
+        );
+        $ownerMapper->delete($owner);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($team_id);

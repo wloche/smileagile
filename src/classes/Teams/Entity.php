@@ -7,22 +7,22 @@
 
 namespace Teams;
 
+use Ownership\Entities as Owners;
+use Auth\MultiProprietaryInterface;
 use \Core\Exception\Range;
-use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
-use Laminas\Permissions\Acl\ProprietaryInterface;
 
 /**
  * Class Entity
  *
  * @package Teams
  */
-class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
+class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiProprietaryInterface
 {
     /** @var int team_id */
     protected $team_id;
-    /** @var int user_id */
-    protected $user_id;
+    /** @var Owners owners */
+    protected $owners;
     /** @var string uuid */
     protected $uuid;
     /** @var string name */
@@ -55,11 +55,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         }
 
         $this->team_id = $data['team_id'] ?? null;
-
-        if (!array_key_exists('user_id', $data)) {
-            throw new Range('"user_id" is mandatory');
-        }
-        $this->user_id = (int) $data['user_id'];
 
         if (!array_key_exists('uuid', $data)) {
             $this->uuid = bin2hex(random_bytes(18));
@@ -113,25 +108,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getTeamId(): int
     {
         return $this->team_id;
-    }
-
-    /**
-     * Set user_id
-     * @param int $user_id
-     * @return Entity
-     */
-    public function setUserId(int $user_id): self
-    {
-        $this->user_id = $user_id;
-        return $this;
-    }
-    /**
-     * Get user_id
-     * @return int
-     */
-    public function getUserId(): int
-    {
-        return $this->user_id;
     }
 
     /**
@@ -277,7 +253,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             array_merge(
                 $includeKey ? ['team_id' => $this->getTeamId()] : [],
                 [
-                    'user_id'        => $this->getUserId(),
                     'uuid'           => $this->getUuid(),
                     'name'           => $this->getName(),
                     'survey_pattern' => $this->getSurveyPattern(),
@@ -291,9 +266,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwners(): ?Owners
     {
-        return $this->getUserId();
+        return $this->owners;
+    }
+
+    /**
+     * Set owners
+     * @param Owners $owners
+     * @return self
+     */
+    public function setOwners(Owners $owners): self
+    {
+        $this->owners = $owners;
+        return $this;
     }
 
     /**
@@ -301,7 +287,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getResourceId()
     {
-        return 'teams';
+        return \Auth\Acl::RESOURCE_TEAMS;
     }
 
 }

@@ -101,9 +101,13 @@ class ViewsController extends \Core\Controller\Views
             }
         }
 
+        $usersMapper = new \Users\Mapper($this->getModule('db'));
+        $userIds = $resource->getOwners()->getUserIds($resource);
+
         $this->getModule('view')->render($response, 'team.html', [
-            'page_title'   => $title,
-            'team'         => $resource
+            'page_title' => $title,
+            'team'       => $resource,
+            'users'      => $usersMapper->getByIds($userIds)
         ]);
 
         return $response;

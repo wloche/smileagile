@@ -68,7 +68,7 @@ class Mapper extends \Core\Mapper
     public function getById($user_id): Entity
     {
         if (!filter_var($user_id, FILTER_VALIDATE_INT)) {
-            throw new Range('"team_id" must be an INT');
+            throw new Range('"user_id" must be an INT');
         }
 
         $sql = 'SELECT *
@@ -85,6 +85,45 @@ class Mapper extends \Core\Mapper
         }
 
         throw new NotFound("User id='$user_id' does not exist");
+    }
+
+    /**
+     * Get users by their IDs
+     *
+     * @param array $user_ids
+     *
+     * @return Entities
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getByIds(array $user_ids): Entities
+    {
+        $entities = new Entities();
+
+        if (!count($user_ids)) {
+            return $entities;
+        }
+
+        $in  = str_repeat('?,', count($user_ids) - 1) . '?';
+        $sql = "SELECT *
+            from user
+            where user_id IN ($in)";
+
+
+        $stmt = $this->db->prepare($sql);
+        $types = str_repeat('s', count($user_ids));
+        $result = $stmt->execute($user_ids);
+
+        if ($result === false) {
+            throw new Runtime("Cannot fetch users by IDs");
+        }
+
+        while ($row = $stmt->fetch()) {
+            $entities->addEntity(new Entity($row));
+        }
+
+        return $entities;
     }
 
     /**

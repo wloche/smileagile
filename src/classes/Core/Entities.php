@@ -164,6 +164,18 @@ abstract class Entities implements \Iterator, \Countable
     }
 
     /**
+     * Add multiple entities
+     *
+     * @param Entities $entities
+     */
+    final public function addEntities(Entities $entities): void
+    {
+        foreach ($entities as $entity) {
+            $this->addEntity($entity);
+        }
+    }
+
+    /**
      * @inheritDoc
      */
     final public function current()
@@ -216,13 +228,14 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function toArray(string $col = null): array
     {
-        if ($col === null) {
-            return $this->_entities;
-        }
          $res = [];
         /** @var $entity \Roles\Entity */
         foreach ($this as $entity) {
-            $res[] = $entity->get($col);
+            if ($col === null) {
+                $res[] = $entity->toArray();
+            } else {
+                $res[] = $entity->get($col);
+            }
         }
         return $res;
     }

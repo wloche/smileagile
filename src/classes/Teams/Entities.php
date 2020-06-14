@@ -7,7 +7,8 @@
 
 namespace Teams;
 
-use Laminas\Permissions\Acl\ProprietaryInterface;
+use Auth\MultiProprietaryInterface;
+use Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
@@ -15,7 +16,7 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  *
  * @package Teams
  */
-class Entities extends \Core\Entities implements ResourceInterface, ProprietaryInterface
+class Entities extends \Core\Entities implements ResourceInterface, MultiProprietaryInterface
 {
 
     /**
@@ -23,7 +24,7 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
      *
      * @return self
      *
-     * @throws \Core\Exception\Range
+     * @throws Range
      */
     public function get(): self
     {
@@ -36,9 +37,16 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwners()
     {
-        return $this->getUserId();
+        $owners = new \Ownership\Entities();
+
+        /** @var $team Entity */
+        foreach ($this as $team) {
+            $owners->addEntities($team->getOwners());
+        }
+
+        return $owners;
     }
 
     /**

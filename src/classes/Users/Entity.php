@@ -396,6 +396,17 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->connected_on;
     }
 
+
+    /**
+     * Get name (shortcut for first + middle + last)
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->getFirstname() . ' ' . $this->getMiddlename() . ' ' . $this->getLastname();
+    }
+
+
     /**
      * Check the password against the hash
      *

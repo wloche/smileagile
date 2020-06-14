@@ -161,6 +161,26 @@ Edit a team
         </div>
     </div>
 
+    <h1 class="subtitle">{% trans "Ownership" %}</h1>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label has-icons-right">{% trans 'Owners:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                {% if team.getOwners() is empty %}
+                <p class="is-danger">{% trans "No owners? How's that even possible?!" %}</p>
+                {% endif %}
+                {% for user in users %}
+                <p class="control">
+                    <label class="checkbox"><input name="users[]" type="checkbox" value="{{user.getId()}}" checked disabled/>{{user.getName()}} [{{user.getEmail()}}]</label>
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
