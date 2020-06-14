@@ -5,6 +5,10 @@ label.has-icons-right span.info {
     display: block;
 }
 
+label.checkbox input[type=checkbox] {
+    margin-right: .5em;
+}
+
 /** Footer **/
 .footer {
     padding: 1rem;
