@@ -155,6 +155,22 @@ class Entity extends DatabaseEntity
     }
 
     /**
+     * Get attached resource's ID
+     * @return int
+     * @throws Runtime
+     */
+    public function getResourceId(): int
+    {
+        switch ($this->getResource()) {
+            case Acl::RESOURCE_TEAMS:
+                return $this->getTeamId();
+            case Acl::RESOURCE_ORGANIZATIONS:
+                return $this->getOrganizationId();
+        }
+        throw new Runtime("Resource must be either teams or organizations");
+    }
+
+    /**
      * Set team_id
      * @param int $team_id
      */
