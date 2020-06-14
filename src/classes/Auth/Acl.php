@@ -22,6 +22,8 @@ class Acl extends LaminasAcl
     public const RESOURCE_TEAMS = 'teams';
     /** @var string Resource: users */
     public const RESOURCE_USERS = 'users';
+    /** @var string Resource: null */
+    public const RESOURCE_NULL = 'null';
 
     /** @var string[] Resources */
     public const RESOURCES = [
