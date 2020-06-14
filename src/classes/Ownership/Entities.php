@@ -55,9 +55,6 @@ class Entities extends \Core\Entities
             }
             $userIds[] = $entity->getUserId();
         }
-
-        var_dump($userIds);
-
         return $userIds;
     }
 
