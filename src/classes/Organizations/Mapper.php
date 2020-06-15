@@ -7,7 +7,6 @@
 
 namespace Organizations;
 
-use \Core\Env;
 use \Core\Exception\Forbidden;
 use \Core\Exception\NotFound;
 use \Core\Exception\Runtime;
@@ -52,7 +51,6 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      * @throws Range
-     * @throws Runtime
      */
     public function getByUserId($user_id): Entities
     {
@@ -62,7 +60,8 @@ class Mapper extends \Core\Mapper
 
         $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
             from organization
-            where user_id = :user_id';
+            where user_id = :user_id
+            order by name, organization_id';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['user_id' => (int) $user_id]);
@@ -112,7 +111,16 @@ class Mapper extends \Core\Mapper
         throw new NotFound("organization_id='$organization_id' does not exist");
     }
 
-
+    /**
+     * Get the teams from an organization
+     *
+     * @param Entity $organization
+     * @return \Teams\Entities
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception
+     */
     public function getTeams(Entity $organization): \Teams\Entities
     {
         $sql = 'SELECT team_id
