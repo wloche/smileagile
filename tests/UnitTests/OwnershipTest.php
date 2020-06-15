@@ -12,6 +12,7 @@ use Core\Exception;
 use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
 use Ownership\Entity;
+use Ownership\Entities;
 
 /**
  * Class OwnershipTest
@@ -154,14 +155,6 @@ class OwnershipTest extends UnitTest
         ];
     }
 
-
-//if (!array_key_exists('user_id', $data)) {
-//throw new Runtime('user_id attribute is mandatory');
-//}
-//if (!array_key_exists('resource', $data)) {
-//    throw new Runtime('resource attribute is mandatory');
-//}
-
     /**
      * Test Invalid ownerships
      *
@@ -181,6 +174,107 @@ class OwnershipTest extends UnitTest
             $this->assertEquals($exceptionClass, get_class($e));
             $this->assertEquals($exceptionMessage, $e->getMessage());
         }
+    }
+
+    /**
+     * Test an empty Entities
+     *
+     * @test
+     * @throws Exception\NotImplemented
+     * @throws Runtime
+     * @throws \ReflectionException
+     */
+    public function emptyEntities(): void
+    {
+        $entities = new Entities();
+        $this->assertCount(0, $entities, "An created entities should be empty");
+        $this->assertCount(0, $entities->toArray(), "An created entities should result in an empty array");
+
+        $this->assertCount(0, $entities->getUserIds(Acl::RESOURCE_TEAMS), "An created entities should result in an empty array of user_id (teams)");
+        $this->assertCount(0, $entities->getUserIds(Acl::RESOURCE_ORGANIZATIONS), "An created entities should result in an empty array of user_id (organizations)");
+        $this->assertCount(0, $entities->getUserIds(Acl::RESOURCE_USERS), "An created entities should result in an empty array of user_id (users)");
+        $this->assertCount(0, $entities->getUserIds(Acl::RESOURCE_NULL), "An created entities should result in an empty array of user_id (null)");
+
+        foreach ($entities as $entity) {
+            $this->fail("Not supposed to iterate over an empty entities");
+        }
+    }
+
+
+    /**
+     * Get entities
+     *
+     * @throws Runtime
+     * @throws Exception\Range
+     */
+    private function getEntities(): Entities
+    {
+        $entities = new Entities();
+
+        $ownerships = [
+            //- Single-owned team by user #10
+            ['ownership_id' => 1, 'user_id' => 10, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 200, 'organization_id' => null],
+            //- Co-owned team by user #10 & #11
+            ['ownership_id' => 2, 'user_id' => 10, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 201, 'organization_id' => null],
+            ['ownership_id' => 3, 'user_id' => 11, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 201, 'organization_id' => null],
+            //- Single-owned organizations
+            ['ownership_id' => 4, 'user_id' => 10, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => 300],
+            ['ownership_id' => 5, 'user_id' => 11, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => 301],
+        ];
+
+        foreach ($ownerships as $ownership) {
+            $entity = new Entity($ownership);
+            $this->assertEquals($ownership['ownership_id'], $entity->getOwnershipId());
+            $entities->addEntity($entity);
+        }
+
+        return $entities;
+    }
+
+    /**
+     * Test teams owners
+     *
+     * @test
+     * @throws Runtime
+     * @throws Exception\Range
+     */
+    public function checkTeamsOwners()
+    {
+        $entities = $this->getEntities();
+
+        //- Check team #200 (single-owned)
+        $team200 = new \Teams\Entity(['team_id' => 200, 'name' => 'Team 200']);
+        $this->assertEquals([10], $entities->getUserIds($team200));
+
+        //- Check team #201 (co-owned)
+        $team201 = new \Teams\Entity(['team_id' => 201, 'name' => 'Team 201']);
+        $this->assertEquals([10, 11], $entities->getUserIds($team201));
+    }
+
+    /**
+     * Test organizations owners
+     *
+     * @test
+     * @throws Runtime
+     * @throws Exception\Range
+     */
+    public function checkOrganizationsOwners()
+    {
+        $entities = $this->getEntities();
+
+        //- Check any organizations
+        $this->assertEquals([10, 11], $entities->getUserIds(Acl::RESOURCE_ORGANIZATIONS));
+
+        //- Check any teams
+        $this->assertEquals([10, 10, 11], $entities->getUserIds(Acl::RESOURCE_TEAMS));
+
+        //- Check organization #300 (single-owned)
+        $organization300 = new \Organizations\Entity(['organization_id' => 300, 'name' => 'Organization 300', 'user_id' => 10]);
+        $this->assertEquals([10], $entities->getUserIds($organization300));
+
+        //- Check organization #300 (single-owned)
+        $organization301 = new \Organizations\Entity(['organization_id' => 301, 'name' => 'Organization 301', 'user_id' => 11]);
+        $this->assertEquals([11], $entities->getUserIds($organization301));
     }
 
 }
