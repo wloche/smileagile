@@ -53,7 +53,6 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      * @throws Range
-     * @throws Runtime
      * @throws CoreException
      */
     public function getByUserId($user_id): Entities
@@ -64,7 +63,8 @@ class Mapper extends \Core\Mapper
 
         $sql = 'SELECT t.team_id, o.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t, ownership o
-            where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource';
+            where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource
+               order by t.name, t.team_id';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
@@ -75,12 +75,7 @@ class Mapper extends \Core\Mapper
         $entities = new Entities();
 
         if ($result !== false) {
-            try {
-                $mapperOwners = new \Ownership\Mapper($this->db);
-            } catch (CoreException $e) {
-                trigger_error($e->getMessage(), E_USER_WARNING);
-                throw $e;
-            }
+            $mapperOwners = new \Ownership\Mapper($this->db);
 
             while ($row = $stmt->fetch()) {
                 $entity = new Entity($row);
