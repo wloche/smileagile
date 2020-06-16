@@ -7,6 +7,7 @@
 
 namespace Teams;
 
+use Auth\Acl;
 use Auth\MultiProprietaryInterface;
 use Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -54,7 +55,7 @@ class Entities extends \Core\Entities implements ResourceInterface, MultiProprie
      */
     public function getResourceId()
     {
-        return 'teams';
+        return Acl::RESOURCE_TEAMS;
     }
 
 }
