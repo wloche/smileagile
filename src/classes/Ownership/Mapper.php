@@ -7,8 +7,13 @@
 
 namespace Ownership;
 
+use Auth\Acl;
+use Auth\MultiProprietaryInterface;
+use Core\DatabaseEntity;
+use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
 use \Core\Exception\Range;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Mapper
@@ -74,6 +79,34 @@ class Mapper extends \Core\Mapper
         }
 
         return $entities;
+    }
+
+    /**
+     * Strategy around the resources
+     *
+     * @uses getByTeamId()
+     *
+     * @param ResourceInterface $resource
+     * @return Entities
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getByResource(ResourceInterface $resource): Entities
+    {
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime("Resource must be also a MultiProprietaryInterface");
+        }
+        if (!$resource instanceof DatabaseEntity) {
+            throw new Runtime("Resource must be also a DatabaseEntity");
+        }
+
+        switch ($resource->getResourceId()) {
+            case Acl::RESOURCE_TEAMS:
+                return $this->getByTeamId($resource->getId());
+        }
+
+        throw new NotImplemented(__METHOD__ . "(): cannot process the resource '" . get_class($resource) . "'");
     }
 
     /**
