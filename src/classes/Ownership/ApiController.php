@@ -122,6 +122,41 @@ class ApiController extends Api
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
+    /**
+     * Delete a Team
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Range
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
+        }
+
+        $id = (int) $args['resource_id'];
+        if ($resource->getId() !== $id) {
+            throw new NotFound('Resource does not exist');
+        }
+
+        $ownership_id = (int) $args['ownership_id'];
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->deleteById($ownership_id);
+
+        return $response->withStatus(204);
+    }
+
 //    /**
 //     * Update an organization
 //     *

@@ -37,9 +37,9 @@ class Ownership extends Abstracts
         /* @uses OwnershipApiController::create() */
         $group->post('/teams/{resource_id}/ownership', OwnershipApiController::class . ':create')
             ->setArgument('permission', 'teams.ownership.canCreateOwn');
-//        /* @uses OwnershipApiController::delete() */
-//        $group->delete('/teams/{resource_id}/ownership/{ownership_id}', OwnershipApiController::class . ':delete')
-//            ->setArgument('permission', 'teams.ownership.canDeleteOwn');
+        /* @uses OwnershipApiController::delete() */
+        $group->delete('/teams/{resource_id}/ownership/{ownership_id}', OwnershipApiController::class . ':delete')
+            ->setArgument('permission', 'teams.ownership.canDeleteOwn');
 //        /* @uses TeamsApiController::update() */
 //        $group->put('/teams/{resource_id}/ownership', OwnershipApiController::class . ':update')
 //            ->setArgument('permission', 'teams.ownership.canUpdateOwn');

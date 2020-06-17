@@ -10,6 +10,7 @@ namespace Ownership;
 use Auth\Acl;
 use Auth\MultiProprietaryInterface;
 use Core\DatabaseEntity;
+use Core\Exception\NotFound;
 use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
 use \Core\Exception\Range;
@@ -51,6 +52,38 @@ class Mapper extends \Core\Mapper
 //
 //        return $entities;
 //    }
+
+    /**
+     * Get one Ownership by its ID
+     *
+     * @param int $id ownership_id
+     * @return Entity
+     *
+     * @throws Range
+     * @throws Runtime
+     * @throws NotFound
+     */
+    public function getById($id): Entity
+    {
+        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"ownership_id" must be an INT');
+        }
+
+        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id
+            from ownership
+            where ownership_id = :ownership_id';
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['ownership_id' => (int) $id]);
+
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return new Entity($res);
+            }
+        }
+
+        throw new NotFound("Ownership #$id does not exist");
+    }
 
     /**
      * Get ownerships for a team
@@ -131,6 +164,32 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Delete an ownership by the PK
+     *
+     * @param int $id
+     * @throws Runtime
+     * @throws Range
+     */
+    public function deleteById($id): void
+    {
+        $this->getById($id);
+
+        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"ownership_id" must be an INT');
+        }
+
+        $sql = 'DELETE from ownership
+            where ownership_id = :ownership_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['ownership_id' => $id]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Ownership #{$id}");
+        }
+    }
+
+    /**
      * Save ownership
      *
      * @param Entity $ownership
@@ -173,9 +232,9 @@ class Mapper extends \Core\Mapper
 
         $result = $stmt->execute(
             [
-                'user_id' => $userId,
-                'resource' => \Auth\Acl::RESOURCE_TEAMS,
-                'team_id' => $team->getTeamId()
+                'user_id'  => $userId,
+                'resource' => Acl::RESOURCE_TEAMS,
+                'team_id'  => $team->getTeamId()
             ]
         );
 
