@@ -143,6 +143,39 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Strategy around the resources to delete all ownership
+     *
+     * @uses getByTeamId()
+     *
+     * @param ResourceInterface $resource
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     */
+    public function deleteByResource(ResourceInterface $resource): void
+    {
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime("Resource must be also a MultiProprietaryInterface");
+        }
+        if (!$resource instanceof DatabaseEntity) {
+            throw new Runtime("Resource must be also a DatabaseEntity");
+        }
+
+        $resource_col = rtrim($resource->getResourceId(), 's') . '_id';
+
+        $sql = "DELETE from ownership
+            where resource = :resource 
+              and {$resource_col} = :{$resource_col}";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['resource' => $resource->getResourceId(), $resource_col => $resource->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Ownership for resource {$resource->getResourceId()} #{$resource->getId()}");
+        }
+    }
+
+    /**
      * Delete an ownership
      *
      * @param Entity $owner
@@ -244,32 +277,5 @@ class Mapper extends \Core\Mapper
 
         return $this->db->lastInsertId();
     }
-
-    /**
-     * Update roles
-     *
-     * @uses deleteByUserId()
-     * @uses save()
-     *
-     * @param Entities $roles
-     * @return Entities
-     * @throws Range
-     * @throws Runtime
-     */
-//    public function update(Entities $roles): Entities
-//    {
-//        $userId = null;
-//        /* @var $role Entity */
-//        foreach ($roles as $role) {
-//            if ($userId === null) {
-//                $userId = $role->getUserId();
-//            } elseif ($userId !== $role->getUserId()) {
-//                throw new Range('userId must be constant');
-//            }
-//        }
-//
-//        $this->deleteByUserId($userId);
-//        return $this->save($roles);
-//    }
 
 }

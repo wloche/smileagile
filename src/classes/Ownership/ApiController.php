@@ -157,6 +157,63 @@ class ApiController extends Api
         return $response->withStatus(204);
     }
 
+    /**
+     * Update ALL ownership the the given resource
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws BadRequest
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws NotImplemented
+     * @throws \ReflectionException
+     */
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
+        }
+
+        $id = (int) $args['resource_id'];
+        if ($resource->getId() !== $id) {
+            throw new NotFound('Resource does not exist');
+        }
+
+        /* @var $parsedBody array */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        if (!is_array($parsedBody)) {
+            throw new Range("List of ownership is expected");
+        }
+
+        //--- Sanity checks on ownership entity
+        $entities = new Entities();
+        foreach ($parsedBody as $entity) {
+            $entities->addEntity(new Entity($entity));
+        }
+
+        //--- Update the Database
+        $mapper = new Mapper($this->getModule('db'));
+        //- Delete all ownership
+        $mapper->deleteByResource($resource);
+        //- Add all ownership
+        foreach ($entities as $entity) {
+            $mapper->save($entity);
+        }
+
+        //--- Return the new list of ownership
+        $ownership = $mapper->getByResource($resource);
+        $response->getBody()->write(json_encode($ownership->toArray()));
+
+        return $response->withStatus(200);
+    }
+
 //    /**
 //     * Update an organization
 //     *
