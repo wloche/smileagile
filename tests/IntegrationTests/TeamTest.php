@@ -21,6 +21,8 @@ use Tests\Core\IntegrationTest;
  */
 class TeamTest extends IntegrationTest
 {
+    /** Generic methods for Teams */
+    use TeamTrait;
 
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
@@ -221,56 +223,6 @@ class TeamTest extends IntegrationTest
     public static function getTeamName(): string
     {
         return self::TEAM_NAME;
-    }
-
-    /**
-     * @return Entity
-     * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
-     */
-    private function postOneTeam($name)
-    {
-        try {
-            $response = $this->getHttp()->post(
-                '/api/teams',
-                [
-                    'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['name' => $name]
-                ]
-            );
-        } catch (ClientException $e) {
-            $this->fail('Cannot create a team: ' . $e->getMessage());
-        }
-
-        //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
-        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
-
-        //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->fail('Expected a valid JSON');
-        }
-
-        try {
-            $team = new Entity($json);
-        } catch (Range $e) {
-            $this->fail('Not a valid JSON: ' . $e->getMessage());
-        }
-
-        $this->assertObjectHasAttribute('team_id', $team);
-        $this->assertIsInt($team->getId(), 'team_id is supposed to be an INT');
-
-        $this->assertObjectNotHasAttribute('user_id', $team);
-
-        $this->assertObjectHasAttribute('uuid', $team);
-        $this->assertNotEmpty($team->getUuid());
-
-        $this->assertObjectHasAttribute('name', $team);
-        $this->assertEquals(self::getTeamName(), $team->getName());
-
-        return $team;
     }
 
 }
