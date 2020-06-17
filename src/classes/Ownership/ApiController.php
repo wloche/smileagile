@@ -7,28 +7,32 @@
 
 namespace Ownership;
 
+use Core\Controller\Api;
+
+use PDOException;
+use Core\Exception\BadRequest;
+use Core\Exception\Conflict;
 use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\NotImplemented;
+use Core\Exception\Runtime;
+
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 use Auth\MultiProprietaryInterface;
 
-use Core\Exception\NotImplemented;
-use Core\Exception\Runtime;
-
 /**
  * Class Controller
  *
  * @package Ownership
  */
-class ApiController extends \Core\Controller\Api
+class ApiController extends Api
 {
 
     /**
-     * Get all Ownership of a
-     *
-     * @param Request $request
+     * Get all Ownership of a @param Request $request
      * @param Response $response
      * @param array $args
      * @return Response
@@ -36,6 +40,9 @@ class ApiController extends \Core\Controller\Api
      * @throws NotImplemented
      * @throws Runtime
      * @throws \ReflectionException
+     * @throws Range
+     * @link ResourceInterface
+     *
      */
     public function getAll(Request $request, Response $response, array $args): Response
     {
@@ -48,7 +55,7 @@ class ApiController extends \Core\Controller\Api
 
         $id = (int) $args['resource_id'];
         if ($resource->getId() !== $id) {
-            throw new NotFound('Organization does not exist');
+            throw new NotFound('Resource does not exist');
         }
 
         $mapper = new Mapper($this->getModule('db'));
@@ -58,6 +65,62 @@ class ApiController extends \Core\Controller\Api
         return $response->withHeader('Content-Type', 'application/json');
     }
 
+
+    /**
+     * Create an Ownership on a @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range|NotFound
+     * @link ResourceInterface
+     *
+     */
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
+        }
+
+        $id = (int) $args['resource_id'];
+        if ($resource->getId() !== $id) {
+            throw new NotFound('Resource does not exist');
+        }
+
+        /* @var $parsedBody array */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $ownership = new Entity($parsedBody);
+        if ($ownership->getResource() != $resource->getResourceId()) {
+            throw new Conflict("Inconsistent resource between the resource and the payload");
+        }
+        if ($ownership->getResourceId() != $id) {
+            throw new Conflict("Inconsistent id between the resource and the payload");
+        }
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newOwnership = $mapper->save($ownership);
+        } catch (PDOException $e) {
+            trigger_error('Cannot create ownership: ' . $e->getMessage(), E_USER_WARNING);
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Ownership already exist or the user does not exist');
+            }
+            throw $e;
+        }
+
+        $response->getBody()->write($newOwnership->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
 
 //    /**
 //     * Update an organization

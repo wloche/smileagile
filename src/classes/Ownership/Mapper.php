@@ -131,6 +131,32 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Save ownership
+     *
+     * @param Entity $ownership
+     * @return Entity
+     * @throws Runtime
+     */
+    public function save(Entity $ownership): Entity
+    {
+        $entity = clone $ownership;
+
+        $sql = 'insert into ownership
+            (user_id, resource, team_id, organization_id) values
+            (:user_id, :resource, :team_id, :organization_id)';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($entity->toArray(false));
+
+        if (!$result) {
+            throw new Runtime('Could not save record');
+        }
+
+        $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
+
+    /**
      * Save ownership for a team
      *
      * @param \Teams\Entity $team
