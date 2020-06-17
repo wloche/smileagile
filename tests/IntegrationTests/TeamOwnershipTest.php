@@ -37,6 +37,9 @@ class TeamOwnershipTest extends IntegrationTest
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
 
+    /** @var int User #2 for the tests */
+    private const USER_2 = 2;
+
     /**
      * Test POST /teams
      *
@@ -88,15 +91,13 @@ class TeamOwnershipTest extends IntegrationTest
      */
     public function addOwnership(TeamsEntity $team): OwnershipEntity
     {
-        $user_id = 2;
-
         try {
             $response = $this->getHttp()->post(
                 "/api/teams/{$team->getTeamId()}/ownership",
                 [
                     'headers' => ['Content-Type' => 'application/json'],
                     'json' => [
-                        'user_id'         => $user_id,
+                        'user_id'         => self::USER_2,
                         'resource'        => self::RESOURCE,
                         'team_id'         => $team->getId(),
                         'organization_id' => null
@@ -127,7 +128,7 @@ class TeamOwnershipTest extends IntegrationTest
             $ownership = null;
         }
 
-        $this->checkOwnership($ownership, $team, $user_id);
+        $this->checkOwnership($ownership, $team, self::USER_2);
         return $ownership;
     }
 
@@ -148,7 +149,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertCount(2, $ownershipEntities, "Expected only 1 ownership");
 
         $this->checkOwnership($ownershipEntities->current(), $team, $this->_userId);
-        $this->checkOwnership($ownershipEntities->next(), $team, 2);
+        $this->checkOwnership($ownershipEntities->next(), $team, self::USER_2);
     }
 
     /**
