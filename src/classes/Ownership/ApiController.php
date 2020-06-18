@@ -32,10 +32,13 @@ class ApiController extends Api
 {
 
     /**
-     * Get all Ownership of a @param Request $request
+     * Get all Ownership of a @link ResourceInterface
+     *
+     * @param Request $request
      * @param Response $response
      * @param array $args
      * @return Response
+     *
      * @throws NotFound
      * @throws NotImplemented
      * @throws Runtime
@@ -65,6 +68,41 @@ class ApiController extends Api
         return $response->withHeader('Content-Type', 'application/json');
     }
 
+
+    /**
+     * Get one Ownership of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getOne(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof MultiProprietaryInterface) {
+            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
+        }
+
+        $id = (int) $args['resource_id'];
+        if ($resource->getId() !== $id) {
+            throw new NotFound('Resource does not exist');
+        }
+
+        $ownershipId = (int) $args['ownership_id'];
+        $mapper = new Mapper($this->getModule('db'));
+        $ownership = $mapper->getById($ownershipId);
+
+        $response->getBody()->write(json_encode($ownership->toArray()));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
 
     /**
      * Create an Ownership on a @param Request $request

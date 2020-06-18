@@ -65,8 +65,8 @@ class Mapper extends \Core\Mapper
      */
     public function getById($id): Entity
     {
-        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"ownership_id" must be an INT');
+        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT) || $id <= 0) {
+            throw new Range('"ownership_id" must be an INT > 0');
         }
 
         $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id
