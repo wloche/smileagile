@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#479] Tests on co-owners by @wloche | enhancement
 - [#482] Teams in the list are unsorted by @wloche | enhancement, organization, teams
 - [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
+- [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
+
+### Fixed
+- [#488] Typo on the homepage! by @wloche | bug, documentation
 
 ## [0.34.x] - 2020-06-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
