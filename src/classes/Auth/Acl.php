@@ -81,7 +81,8 @@ class Acl extends LaminasAcl
             self::RESOURCE_TEAMS,
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canDeleteOwn',
-                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn'
+                'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn',
+                'teams.ownership.canReadOwn', 'teams.ownership.canCreateOwn', 'teams.ownership.canUpdateOwn', 'teams.ownership.canDeleteOwn'
             ]
         );
 
