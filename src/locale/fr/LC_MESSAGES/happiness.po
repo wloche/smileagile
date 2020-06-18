@@ -39,11 +39,11 @@ msgstr "Livre"
 
 #: /tmp/cache/i18n/changelog.html.php:185
 msgid "Added"
-msgstr "Ajouté le :"
+msgstr "Ajoutés"
 
 #: /tmp/cache/i18n/changelog.html.php:205
 msgid "Fixed"
-msgstr "Corrigé"
+msgstr "Corrigés"
 
 #: /tmp/cache/i18n/changelog.html.php:225
 msgid "Changed"
