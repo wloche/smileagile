@@ -1,7 +1,7 @@
 # Purpose of Smile Agile
 
 ## Some background
-As a Scrum Master, I'm very aware of the teams' satisfaction. A team that is unhappy directly impact its velocity but more 
+As a scrum master, I'm very aware of the teams' satisfaction. A team that is unhappy directly impact its velocity but more 
 importantly the team members are more likely to quit.
 
 I identified this trend, I alerted my management. I received an escape question in return:
