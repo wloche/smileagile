@@ -137,6 +137,7 @@ class TeamOwnershipTest extends IntegrationTest
      *
      * @test
      * @depends postTeam
+     * @depends addOwnership
      *
      * @param TeamsEntity $team
      * @throws Range
@@ -153,7 +154,77 @@ class TeamOwnershipTest extends IntegrationTest
     }
 
     /**
-     * Test POST /api/teams/{team_id}/ownership
+     * Test GET /api/teams/{$team->getTeamId()}/ownership/{ownership_id}
+     *
+     * @test
+     * @depends postTeam
+     * @depends addOwnership
+     * @param TeamsEntity $team
+     * @param OwnershipEntity $ownership
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\NotFound
+     */
+    public function checkOneOwnership(TeamsEntity $team, OwnershipEntity $ownership)
+    {
+        try {
+            $response = $this->getHttp()->get(
+                "/api/teams/{$team->getTeamId()}/ownership/{$ownership->getOwnershipId()}"
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot get an ownership: ' . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'A response body is expected');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $ownership = new OwnershipEntity($json);
+        } catch (Range $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+            $ownership = null;
+        } catch (Runtime $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+            $ownership = null;
+        }
+
+        $this->checkOwnership($ownership, $team, self::USER_2);
+    }
+
+
+    /**
+     * Test GET /api/teams/{$team->getTeamId()}/ownership/{ownership_id}, negative ownership_id
+     *
+     * @test
+     * @depends postTeam
+     * @depends addOwnership
+     * @param TeamsEntity $team
+     * @param OwnershipEntity $ownership
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\NotFound
+     */
+    public function checkInvalidOwnership(TeamsEntity $team, OwnershipEntity $ownership)
+    {
+        try {
+            $response = $this->getHttp()->get(
+                "/api/teams/{$team->getTeamId()}/ownership/-50"
+            );
+            $this->fail('416 exception expected');
+        } catch (ClientException $e) {
+            $this->assertEquals(416, $e->getCode(), '416 exception expected');
+        }
+    }
+
+    /**
+     * Test DELETE /api/teams/{team_id}/ownership
      *
      * @test
      * @depends postTeam
@@ -236,6 +307,8 @@ class TeamOwnershipTest extends IntegrationTest
     }
 
     /**
+     * Test GET /api/teams/{$team->getTeamId()}/ownership
+     *
      * @param TeamsEntity $team
      * @return OwnershipEntities
      * @throws Range
@@ -269,7 +342,6 @@ class TeamOwnershipTest extends IntegrationTest
         foreach ($json as $entity) {
             try {
                 $ownership = new OwnershipEntity($entity);
-                var_dump($ownership->toArray());
                 $entities->addEntity($ownership);
             } catch (\Exception $e) {
                 $this->fail("Cannot add an ownership: " . $e->getMessage());
