@@ -33,15 +33,15 @@ Home template
             <div class="message-body">
                 <div class="content">
                     <p>
-                        {% trans "An easy and straightforward tool to gather the happiness level for your team(s) and the comments." %}
+                        {% trans "An easy and straightforward tool to gather the happiness level of your team(s) and the comments." %}
                     </p>
                     <p>
                         {% trans "The votes are aggregated into a chart, the comments are easy to copy/paste into your favorite wiki or the tool of your choice." %}
                         {% trans "You choose the wording which matches your team's habits for the survey: '<em>last sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last survey</em>'." %}
                         {% trans "Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, let's say of a department or an office." %}
                     </p>
-                    <p>
-                        {% trans "Quick links:" %}
+                    <p class="has-text-right">
+                        {% trans "See more:" %}
                         <a href="#faq" class="button is-link is-small">{% trans "FAQ" %}</a>
                         <a href="{{ url_for('guest.documentation') }}" class="button is-link is-small">{% trans "Documentation" %}</a>
                         <a href="{{ url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans "Scrum Master: Step by step" %}</a>
