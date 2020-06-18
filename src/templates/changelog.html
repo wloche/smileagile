@@ -31,7 +31,7 @@ Changelog template
     <div class="message-header">
         <p>
             <span class="icon">
-                <i class="fas fa-lightbulb" title="{% trans 'Brain' %}"></i>
+                <i class="fas fa-lightbulb" title="{% trans 'Ideas' %}" alt="{% trans 'Light bulb' %}"></i>
             </span>
             {% trans "Unreleased" %}
         </p>
@@ -60,7 +60,7 @@ Changelog template
             <p>
                 <span class="icon">
                 {% if release.getIsYanked() %}
-                    <i class="fas fa-book-dead" title="{% trans 'Book dead' %}"></i>
+                    <i class="fas fa-book-dead" title="{% trans 'Book out of order' %}"></i>
                 {% else %}
                     <i class="fas fa-book" title="{% trans 'Book' %}"></i>
                 {% endif %}

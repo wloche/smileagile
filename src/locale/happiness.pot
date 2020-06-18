@@ -1,6 +1,42 @@
-#: /tmp/cache/i18n/changelog.html.php:69 /tmp/cache/i18n/layout.html.php:234
-#: src/classes/Guest/ViewsController.php:179
+#: /tmp/cache/i18n/changelog.html.php:88 /tmp/cache/i18n/layout.html.php:234
+#: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:106
+msgid "Ideas"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:108
+msgid "Light bulb"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:113
+msgid "Unreleased"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:146
+msgid "Book out of order"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:152
+msgid "Book"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:185
+msgid "Added"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:205
+msgid "Fixed"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:225
+msgid "Changed"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog-og.html.php:48
+msgid "The SmileAgile.io Changelog"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/layout.html.php:111
@@ -402,7 +438,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:93
 msgid ""
 "Motto: must provide the confidence to the users their input is anonymous and "
-"useful for their ScumMaster."
+"useful for their scrum master."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:100
@@ -411,7 +447,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:105
 msgid ""
-"The team member receive a URL from her/his Scrum Master, <em>e.g.</em>: "
+"The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:112
@@ -423,12 +459,13 @@ msgid "Vote form"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:123
+#: src/classes/Auth/Acl.php:131
 msgid "Scrum Master"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:128
 msgid ""
-"As a Scrum Master, you have a dashboard of your teams to manage them and "
+"As a scrum master, you have a dashboard of your teams to manage them and "
 "their surveys:"
 msgstr ""
 
@@ -469,7 +506,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:181
 #: /tmp/cache/i18n/guest.home.html.php:175
-msgid "Which applies to Scrum Masters only."
+msgid "Which applies to scrum masters only."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:184
@@ -481,8 +518,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:187
 msgid ""
-"In short, if you do not change the default language and are not a Scrum "
-"Master, no cookies is set!"
+"In short, if you do not change the default language and are not a scrum "
+"master, no cookies is set!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:190
@@ -586,7 +623,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:335
 msgid ""
 "Guests can see the information (including this page!), but above all: can "
-"vote via the link created by the Scrum Master."
+"vote via the link created by the scrum master."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:342
@@ -595,7 +632,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid ""
-"Basically the Scrum Master. This role allows the Scrum Master to manage her/"
+"Basically the Scrum Master. This role allows the scrum master to manage her/"
 "his teams, manage the surveys and get the charts."
 msgstr ""
 
@@ -814,7 +851,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:88
 msgid ""
-"If you are a Scrum Master (officially or not!), I created this product for "
+"If you are a scrum master (officially or not!), I created this product for "
 "you: "
 msgstr ""
 
@@ -849,7 +886,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:134
 msgid ""
-"The team dashboard for the Scum Master is complete, including the comments "
+"The team dashboard for the scrum master is complete, including the comments "
 "visualization along with the votes."
 msgstr ""
 
@@ -876,7 +913,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:161
 msgid ""
-"As a Scrum Master, you should guess who voted what anyway. The goal of this "
+"As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
@@ -892,7 +929,7 @@ msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:178
-msgid "Nevertheless, Scrum Masters can anonymously vote too!"
+msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:187
@@ -1160,7 +1197,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:126
 #: /tmp/cache/i18n/organization.html.php:178
-#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:361
+#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:410
 #: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:150
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
 msgid "Submit"
@@ -1291,7 +1328,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
 msgid ""
 "If you are logged in and still cannot see '%MyTeamsText%' in the menu, "
-"contact the administrator: you are missing the Scrum Master role!"
+"contact the administrator: you are missing the scrum master role!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:371
@@ -1612,7 +1649,7 @@ msgstr ""
 #: /tmp/cache/i18n/organization.html.php:172
 #: /tmp/cache/i18n/survey.html.php:250
 #: /tmp/cache/i18n/team.export-import.html.php:166
-#: /tmp/cache/i18n/team.html.php:355
+#: /tmp/cache/i18n/team.html.php:404
 #: /tmp/cache/i18n/teams.comments.html.php:203
 #: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:443
 msgid "Cancel"
@@ -1860,6 +1897,18 @@ msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:341 /tmp/cache/i18n/vote.html.php:270
 msgid "2. What happened since the last survey that made you feel that way?"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:352
+msgid "Ownership"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:359
+msgid "Owners:"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:369
+msgid "No owners? How's that even possible?!"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:95
@@ -2298,14 +2347,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:130
 msgid ""
-"If you are a Scrum Master (officially or not!), I created this product for "
+"If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:134
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
-"friends and Scrum Masters!"
+"friends and scrum masters!"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:179
@@ -2336,27 +2385,23 @@ msgstr ""
 msgid "Time to go voting!"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:110
+#: src/classes/Auth/Acl.php:127
 msgid "Guest"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:112
+#: src/classes/Auth/Acl.php:129
 msgid "Users Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:114
-msgid "ScrumMaster"
-msgstr ""
-
-#: src/classes/Auth/Acl.php:115
+#: src/classes/Auth/Acl.php:132
 msgid "Teams Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:117
+#: src/classes/Auth/Acl.php:134
 msgid "Organization Owner"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:118
+#: src/classes/Auth/Acl.php:135
 msgid "Organizations Administrator"
 msgstr ""
 
@@ -2368,6 +2413,11 @@ msgstr ""
 #: src/classes/Core/Message/EmailValidation.php:23
 #, php-format
 msgid "%s: Email validation"
+msgstr ""
+
+#: src/classes/Guest/Changelog.php:50
+#, php-format
+msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr ""
 
 #: src/classes/Guest/ViewsController.php:58
@@ -2388,11 +2438,6 @@ msgstr ""
 #: src/classes/Guest/ViewsController.php:112
 #, php-format
 msgid "%s: Contact"
-msgstr ""
-
-#: src/classes/Guest/ViewsController.php:171
-#, php-format
-msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr ""
 
 #: src/classes/Organizations/ViewsController.php:67

@@ -59,14 +59,14 @@ msgstr "Danke für Ihre Stimme!"
 
 #: /tmp/cache/i18n/vote.html.php:130
 msgid ""
-"If you are a Scrum Master (officially or not!), I created this product for "
+"If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:134
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
-"friends and Scrum Masters!"
+"friends and scrum masters!"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:138
