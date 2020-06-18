@@ -12,10 +12,46 @@ msgstr ""
 "X-Generator: Poedit 2.3.1\n"
 "Plural-Forms: nplurals=2; plural=(n >= 2);\n"
 
-#: /tmp/cache/i18n/changelog.html.php:69 /tmp/cache/i18n/layout.html.php:234
-#: src/classes/Guest/ViewsController.php:179
+#: /tmp/cache/i18n/changelog.html.php:88 /tmp/cache/i18n/layout.html.php:234
+#: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr "Changelog"
+
+#: /tmp/cache/i18n/changelog.html.php:106
+msgid "Ideas"
+msgstr "Idées"
+
+#: /tmp/cache/i18n/changelog.html.php:108
+msgid "Light bulb"
+msgstr "Ampoule"
+
+#: /tmp/cache/i18n/changelog.html.php:113
+msgid "Unreleased"
+msgstr "Non publié"
+
+#: /tmp/cache/i18n/changelog.html.php:146
+msgid "Book out of order"
+msgstr "Livre hors service"
+
+#: /tmp/cache/i18n/changelog.html.php:152
+msgid "Book"
+msgstr "Livre"
+
+#: /tmp/cache/i18n/changelog.html.php:185
+msgid "Added"
+msgstr "Ajouté le :"
+
+#: /tmp/cache/i18n/changelog.html.php:205
+msgid "Fixed"
+msgstr "Corrigé"
+
+#: /tmp/cache/i18n/changelog.html.php:225
+msgid "Changed"
+msgstr "Modifié"
+
+#: /tmp/cache/i18n/changelog-og.html.php:48
+msgid "The SmileAgile.io Changelog"
+msgstr "Les changements sur SmileAgile.io"
 
 #: /tmp/cache/i18n/emails/layout.html.php:111
 #: /tmp/cache/i18n/emails/mjml/footer.mjml.php:45
@@ -448,10 +484,10 @@ msgstr "Traductions"
 #: /tmp/cache/i18n/guest.documentation.html.php:93
 msgid ""
 "Motto: must provide the confidence to the users their input is anonymous and "
-"useful for their ScumMaster."
+"useful for their scrum master."
 msgstr ""
-"Devise : convaincre les membres de l’équipe que leurs données sont anonymes "
-"et utiles pour leur ScrumMaster."
+"Devise : convaincre les membres de l'équipe que leurs données sont anonymes "
+"et utiles pour leur scrum master."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:100
 msgid "'Regular' user"
@@ -459,9 +495,9 @@ msgstr "Utilisateur “standard”"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:105
 msgid ""
-"The team member receive a URL from her/his Scrum Master, <em>e.g.</em>: "
+"The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
 msgstr ""
-"Chaque membre de l’équipe reçoit une URL partagée par sont Scrum Master, par "
+"Chaque membre de l’équipe reçoit une URL partagée par sont scrum master, par "
 "ex. : "
 
 #: /tmp/cache/i18n/guest.documentation.html.php:112
@@ -473,15 +509,16 @@ msgid "Vote form"
 msgstr "Formulaire de vote"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:123
+#: src/classes/Auth/Acl.php:131
 msgid "Scrum Master"
 msgstr "Scrum Master"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:128
 msgid ""
-"As a Scrum Master, you have a dashboard of your teams to manage them and "
+"As a scrum master, you have a dashboard of your teams to manage them and "
 "their surveys:"
 msgstr ""
-"En tant que Scrum Master, un tableau de bord récapitule tes équipes avec les "
+"En tant que scrum master, un tableau de bord récapitule tes équipes avec les "
 "statistiques des sondages passés en en cours :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:131
@@ -525,8 +562,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:181
 #: /tmp/cache/i18n/guest.home.html.php:175
-msgid "Which applies to Scrum Masters only."
-msgstr "Ceci ne s’applique qu’aux Scrum Masters."
+msgid "Which applies to scrum masters only."
+msgstr "Ceci ne s’applique qu’aux scrum masters."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:184
 #: /tmp/cache/i18n/guest.home.html.php:181
@@ -539,11 +576,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:187
 msgid ""
-"In short, if you do not change the default language and are not a Scrum "
-"Master, no cookies is set!"
+"In short, if you do not change the default language and are not a scrum "
+"master, no cookies is set!"
 msgstr ""
 "En somme, si tu ne changes pas ta langue par défaut et que tu n’es pas un "
-"Scrum Master, aucun cookie ne sera placé !"
+"scrum master, aucun cookie ne sera placé !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:190
 msgid "Hence, cookies are absolutely not required to vote."
@@ -662,10 +699,10 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:335
 msgid ""
 "Guests can see the information (including this page!), but above all: can "
-"vote via the link created by the Scrum Master."
+"vote via the link created by the scrum master."
 msgstr ""
 "Les invités peuvent voir les informations (dont cette page !), mais par "
-"dessus tout : peuvent voter grâce au lien Internet créé par le Scrum Master."
+"dessus tout : peuvent voter grâce au lien Internet créé par le scrum master."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:342
 msgid "TEAMS.OWNER"
@@ -673,10 +710,10 @@ msgstr "TEAMS.OWNER"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid ""
-"Basically the Scrum Master. This role allows the Scrum Master to manage her/"
+"Basically the Scrum Master. This role allows the scrum master to manage her/"
 "his teams, manage the surveys and get the charts."
 msgstr ""
-"Autrement nommé le Scrum Master. Ce rôle permet au Scrum Master de gérer ses "
+"Autrement nommé le scrum master. Ce rôle permet au scrum master de gérer ses "
 "équipes, les sondages et de visualiser les graphiques."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:354
@@ -915,10 +952,10 @@ msgstr "Ce produit vous aidera à mesurer l'humeur/le bonheur de vos équipes !"
 
 #: /tmp/cache/i18n/guest.home.html.php:88
 msgid ""
-"If you are a Scrum Master (officially or not!), I created this product for "
+"If you are a scrum master (officially or not!), I created this product for "
 "you: "
 msgstr ""
-"Si tu es (officiellement ou non !) un Scrum Master, ce produit a été conçu "
+"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu "
 "pour toi : "
 
 #: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:138
@@ -954,10 +991,10 @@ msgstr "L’authentification et HTTPS sont implémentés, un pas de géant !"
 
 #: /tmp/cache/i18n/guest.home.html.php:134
 msgid ""
-"The team dashboard for the Scum Master is complete, including the comments "
+"The team dashboard for the scrum master is complete, including the comments "
 "visualization along with the votes."
 msgstr ""
-"Le tableau de bord des équipes du Scrum Master est complet, y compris la "
+"Le tableau de bord des équipes du scrum master est complet, y compris la "
 "visualisation des commentaires par votes."
 
 #: /tmp/cache/i18n/guest.home.html.php:140
@@ -988,11 +1025,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:161
 msgid ""
-"As a Scrum Master, you should guess who voted what anyway. The goal of this "
+"As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
-"En tant que Scrum Master, tu as sans doute une bonne idée de qui a voté "
+"En tant que scrum master, tu as sans doute une bonne idée de qui a voté "
 "quoi. L’objectif de cet outil est de tirer parti des votes via à un "
 "graphique pertinent pour défendre ton équipe auprès de ton management."
 
@@ -1009,9 +1046,9 @@ msgid "Completing the local storage topic: the cookies."
 msgstr "Pour clôre le chapitre sur le stockage local : les cookies."
 
 #: /tmp/cache/i18n/guest.home.html.php:178
-msgid "Nevertheless, Scrum Masters can anonymously vote too!"
+msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
-"Cela dit, les Scrum Masters peuvent voter de manière anonyme également !"
+"Cela dit, les scrum masters peuvent voter de manière anonyme également !"
 
 #: /tmp/cache/i18n/guest.home.html.php:187
 msgid "More about the storage usage"
@@ -1291,7 +1328,7 @@ msgstr "Mes équipes"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:126
 #: /tmp/cache/i18n/organization.html.php:178
-#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:361
+#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:410
 #: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:150
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
 msgid "Submit"
@@ -1430,10 +1467,10 @@ msgstr "Pré-requis : tu es logué."
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
 msgid ""
 "If you are logged in and still cannot see '%MyTeamsText%' in the menu, "
-"contact the administrator: you are missing the Scrum Master role!"
+"contact the administrator: you are missing the scrum master role!"
 msgstr ""
 "Si tu es logué mais tu ne vois pas le menu ‘%MyTeamsText%’, contacte "
-"l’administrateur : il te manque le rôle Scrum Master !"
+"l’administrateur : il te manque le rôle scrum master !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:371
 msgid ""
@@ -1773,7 +1810,7 @@ msgstr "Nom du fichier..."
 #: /tmp/cache/i18n/organization.html.php:172
 #: /tmp/cache/i18n/survey.html.php:250
 #: /tmp/cache/i18n/team.export-import.html.php:166
-#: /tmp/cache/i18n/team.html.php:355
+#: /tmp/cache/i18n/team.html.php:404
 #: /tmp/cache/i18n/teams.comments.html.php:203
 #: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:443
 msgid "Cancel"
@@ -2039,6 +2076,18 @@ msgstr ""
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 "2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
+
+#: /tmp/cache/i18n/team.html.php:352
+msgid "Ownership"
+msgstr "Propriétaires"
+
+#: /tmp/cache/i18n/team.html.php:359
+msgid "Owners:"
+msgstr "Propriétaires :"
+
+#: /tmp/cache/i18n/team.html.php:369
+msgid "No owners? How's that even possible?!"
+msgstr "Aucun propriétaire ? Comment est-ce possible ?!"
 
 #: /tmp/cache/i18n/teams.comments.html.php:95
 msgid "Show the votes with no comments"
@@ -2490,19 +2539,19 @@ msgstr "Merci d'avoir voter !"
 
 #: /tmp/cache/i18n/vote.html.php:130
 msgid ""
-"If you are a Scrum Master (officially or not!), I created this product for "
+"If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
-"Si tu es (officiellement ou non !) un Scrum Master, ce produit a été conçu "
+"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu "
 "pour toi."
 
 #: /tmp/cache/i18n/vote.html.php:134
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
-"friends and Scrum Masters!"
+"friends and scrum masters!"
 msgstr ""
 "Quoiqu’il en soit, n’hésite pas à promouvoir ce produit exceptionnel auprès "
-"de tes collègues, amis et Scrum Masters !"
+"de tes collègues, amis et scrum masters !"
 
 #: /tmp/cache/i18n/vote.html.php:179
 msgid "Your happiness level is required :)."
@@ -2532,27 +2581,23 @@ msgstr "Voter"
 msgid "Time to go voting!"
 msgstr "Il est temps de voter !"
 
-#: src/classes/Auth/Acl.php:110
+#: src/classes/Auth/Acl.php:127
 msgid "Guest"
 msgstr "Invité"
 
-#: src/classes/Auth/Acl.php:112
+#: src/classes/Auth/Acl.php:129
 msgid "Users Administrator"
 msgstr "Administrateur des utilisateurs"
 
-#: src/classes/Auth/Acl.php:114
-msgid "ScrumMaster"
-msgstr "ScrumMaster"
-
-#: src/classes/Auth/Acl.php:115
+#: src/classes/Auth/Acl.php:132
 msgid "Teams Administrator"
 msgstr "Administrateur des équipes"
 
-#: src/classes/Auth/Acl.php:117
+#: src/classes/Auth/Acl.php:134
 msgid "Organization Owner"
 msgstr "Propriétaire du département"
 
-#: src/classes/Auth/Acl.php:118
+#: src/classes/Auth/Acl.php:135
 msgid "Organizations Administrator"
 msgstr "Administrateur des départements"
 
@@ -2565,6 +2610,11 @@ msgstr "%s : Ton compte a été activaté"
 #, php-format
 msgid "%s: Email validation"
 msgstr "%s : Vérification du mél"
+
+#: src/classes/Guest/Changelog.php:50
+#, php-format
+msgid "The file \"%s\" is missing, hence cannot be parsed."
+msgstr "Le fichier \"%s\" est manquant et par conséquent ne peut être lu."
 
 #: src/classes/Guest/ViewsController.php:58
 #, php-format
@@ -2586,11 +2636,6 @@ msgstr "%s : SM pas à pas"
 msgid "%s: Contact"
 msgstr "%s : Contact"
 
-#: src/classes/Guest/ViewsController.php:171
-#, php-format
-msgid "The file \"%s\" is missing, hence cannot be parsed."
-msgstr "Le fichier \"%s\" est manquant et par conséquent ne peut être lu."
-
 #: src/classes/Organizations/ViewsController.php:67
 msgid "Create an organization"
 msgstr "Créer un département"
@@ -2607,6 +2652,15 @@ msgstr "Vérification du mél"
 #: src/classes/Users/ViewsController.php:162
 msgid "Users administration"
 msgstr "Administration des utilisateurs"
+
+#~ msgid "Book dead"
+#~ msgstr "Livre mort"
+
+#~ msgid "Brain"
+#~ msgstr "Cerveau"
+
+#~ msgid "ScrumMaster"
+#~ msgstr "ScrumMaster"
 
 #~ msgid "The pattern of the surveys is mandatory"
 #~ msgstr "Le nommage des sondages est requis"

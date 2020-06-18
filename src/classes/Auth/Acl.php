@@ -128,7 +128,7 @@ class Acl extends LaminasAcl
 
             'USERS.ADMIN' => _('Users Administrator'),
 
-            'TEAMS.OWNER' => _('ScrumMaster'),
+            'TEAMS.OWNER' => _('Scrum Master'),
             'TEAMS.ADMIN' => _('Teams Administrator'),
 
             'ORGANIZATIONS.OWNER' => _('Organization Owner'),
