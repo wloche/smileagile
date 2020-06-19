@@ -47,6 +47,7 @@
         "swagger": "./scripts/source/swagger.sh",
         "i18n": "./scripts/source/i18n.sh",
         "emails": "./src/templates/emails/mjml/mjml.sh",
-        "deploy": "./scripts/source/deploy.sh"
+        "deploy": "./scripts/source/deploy.sh",
+        "cloc": "cloc --json public/ scripts/ src/ tests/ composer.json CHANGELOG.md README.md > docs/cloc.json"
     }
 }
