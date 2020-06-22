@@ -46,7 +46,8 @@ class Guest extends Abstracts
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::changelog() */
         $group->get('/guest/changelog', GuestViewsController::class . ':changelog')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.changelog');
     }
 
     /** @inheritDoc */
