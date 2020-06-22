@@ -992,7 +992,7 @@ msgid ""
 "'<em>last sprint</em>', a generic '<em>previous/this week</em>', or an "
 "agnostic '<em>last survey</em>'."
 msgstr ""
-"Tu choisis la formulation appropriée à l'habitude de ton équipe pour le "
+"Tu choisis la formulation appropriée selon l'habitude de ton équipe pour le "
 "sondage : '<em>dernier sprint</em>', un générique '<em>semaine dernière/"
 "cette semaine</em>', ou l'agnostique '<em>dernier sondage</em>'."
 
