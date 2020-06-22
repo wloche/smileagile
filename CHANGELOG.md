@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#482] Teams in the list are unsorted by @wloche | enhancement, organization, teams
 - [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
 - [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
+- [#473] What's in it for me (thx a lot [Joel Bancroft-Connors](https://www.linkedin.com/in/joelbc) for the tip) by @wloche | enhancement, teams
 
 ### Fixed
 - [#488] Typo on the homepage! by @wloche | bug, documentation

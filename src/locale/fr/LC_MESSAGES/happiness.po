@@ -12,16 +12,19 @@ msgstr ""
 "X-Generator: Poedit 2.3.1\n"
 "Plural-Forms: nplurals=2; plural=(n >= 2);\n"
 
-#: /tmp/cache/i18n/changelog.html.php:88 /tmp/cache/i18n/layout.html.php:234
+#: /tmp/cache/i18n/changelog.html.php:88
+#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:234
 #: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr "Changelog"
 
 #: /tmp/cache/i18n/changelog.html.php:106
+#: /tmp/cache/i18n/guest.home.html.php:106
 msgid "Ideas"
 msgstr "Idées"
 
 #: /tmp/cache/i18n/changelog.html.php:108
+#: /tmp/cache/i18n/guest.home.html.php:108
 msgid "Light bulb"
 msgstr "Ampoule"
 
@@ -73,7 +76,7 @@ msgstr "Accueil"
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:52
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:131
-#: /tmp/cache/i18n/layout.html.php:176
+#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:176
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -88,7 +91,7 @@ msgstr "À propos"
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:60
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:135
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:135
-#: /tmp/cache/i18n/guest.home.html.php:262 /tmp/cache/i18n/layout.html.php:252
+#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:252
 msgid "Contact"
 msgstr "Contact"
 
@@ -452,7 +455,8 @@ msgid "Follow %twitterSmileAgile%"
 msgstr "Suivre %twitterSmileAgile%"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:55
-#: /tmp/cache/i18n/guest.home.html.php:251
+#: /tmp/cache/i18n/guest.home.html.php:149
+#: /tmp/cache/i18n/guest.home.html.php:186
 msgid "Scrum Master: Step by step"
 msgstr "Scrum Master : pas à pas"
 
@@ -553,7 +557,7 @@ msgid "Cookie"
 msgstr "Cookie"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:178
-#: /tmp/cache/i18n/guest.home.html.php:172
+#: /tmp/cache/i18n/guest.home.html.php:322
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
@@ -561,12 +565,12 @@ msgstr ""
 "identifié."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:181
-#: /tmp/cache/i18n/guest.home.html.php:175
+#: /tmp/cache/i18n/guest.home.html.php:325
 msgid "Which applies to scrum masters only."
 msgstr "Ceci ne s’applique qu’aux scrum masters."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:184
-#: /tmp/cache/i18n/guest.home.html.php:181
+#: /tmp/cache/i18n/guest.home.html.php:331
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
@@ -963,33 +967,136 @@ msgid "Read more about this product"
 msgstr "En savoir d'avantage sur ce produit"
 
 #: /tmp/cache/i18n/guest.home.html.php:104
+msgid "What's in it for me?"
+msgstr "En quoi cela m'est utile ?"
+
+#: /tmp/cache/i18n/guest.home.html.php:116
+msgid ""
+"An easy and straightforward tool to gather the happiness level of your "
+"team(s) and their comments."
+msgstr ""
+"Un outil simple et efficace pour mesurer l'humeur/le bonheur de tes équipes "
+"et leurs commentaires."
+
+#: /tmp/cache/i18n/guest.home.html.php:122
+msgid ""
+"The votes are reflected by a bubble chart and the comments are easy to copy/"
+"paste into your favorite wiki or the tool of your choice."
+msgstr ""
+"Les votes sont posés sur un graphique à bulles et les commentaires sont "
+"faciles à copier/coller dans ton wiki, tableur ou outil de ton choix."
+
+#: /tmp/cache/i18n/guest.home.html.php:125
+msgid ""
+"You choose the wording which matches your team's habits for the survey: "
+"'<em>last sprint</em>', a generic '<em>previous/this week</em>', or an "
+"agnostic '<em>last survey</em>'."
+msgstr ""
+"Tu choisis la formulation appropriée à l'habitude de ton équipe pour le "
+"sondage : '<em>dernier sprint</em>', un générique '<em>semaine dernière/"
+"cette semaine</em>', ou l'agnostique '<em>dernier sondage</em>'."
+
+#: /tmp/cache/i18n/guest.home.html.php:128
+msgid ""
+"Finally, the product provides an 'organization' view to aggregate your "
+"teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an "
+"office."
+msgstr ""
+"Enfin, le produit fournit une vue \"organisation\" qui agrège les équipes : "
+"cela donne une vue <em>d'ensemble</em>, par ex. un département ou "
+"l'entreprise."
+
+#: /tmp/cache/i18n/guest.home.html.php:134
+msgid "See more:"
+msgstr "Pour aller plus loin :"
+
+#: /tmp/cache/i18n/guest.home.html.php:137
+#: /tmp/cache/i18n/guest.home.html.php:252
 msgid "FAQ"
 msgstr "FAQ"
 
-#: /tmp/cache/i18n/guest.home.html.php:111
+#: /tmp/cache/i18n/guest.home.html.php:166
+msgid "TL;DR"
+msgstr "En 2 mots"
+
+#: /tmp/cache/i18n/guest.home.html.php:168
+msgid "Fast forward"
+msgstr "Avance rapide"
+
+#: /tmp/cache/i18n/guest.home.html.php:176
+msgid "You are a scrum master willing to start using this awesome product?"
+msgstr "Tu es un scrum master prêt à utiliser ce fabuleux produit ?"
+
+#: /tmp/cache/i18n/guest.home.html.php:182
+msgid "Here you go: "
+msgstr "C’est ici : "
+
+#: /tmp/cache/i18n/guest.home.html.php:199
+msgid "ID Card"
+msgstr "Pièce d'identité"
+
+#: /tmp/cache/i18n/guest.home.html.php:206
+msgid "Who am I?"
+msgstr "Qui suis-je ?"
+
+#: /tmp/cache/i18n/guest.home.html.php:211
+msgid "Interested in knowing more about me? Here it is: "
+msgstr "Intéressé à en savoir plus sur moi ? C'est ici : "
+
+#: /tmp/cache/i18n/guest.home.html.php:214
+msgid "Read more about the author"
+msgstr "En savoir plus à propos de l'auteur"
+
+#: /tmp/cache/i18n/guest.home.html.php:221
+#: /tmp/cache/i18n/guest.pricing.html.php:175
+#: /tmp/cache/i18n/guest.pricing.html.php:227
+#: /tmp/cache/i18n/guest.pricing.html.php:260
+msgid "Contact me"
+msgstr "Me contacter"
+
+#: /tmp/cache/i18n/guest.home.html.php:226
+msgid "Go to the contact page"
+msgstr "Aller aux contacts"
+
+#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:240
+#: /tmp/cache/i18n/users.signup.html.php:376
+#: /tmp/cache/i18n/users.signup.html.php:403
+#: src/classes/Guest/ViewsController.php:131
+msgid "Pricing"
+msgstr "Tarification"
+
+#: /tmp/cache/i18n/guest.home.html.php:238
+msgid "Go to the pricing page"
+msgstr "Aller à la tarification"
+
+#: /tmp/cache/i18n/guest.home.html.php:254
+msgid "?"
+msgstr "?"
+
+#: /tmp/cache/i18n/guest.home.html.php:261
 msgid "Is-it a finalized product?"
 msgstr "Est-ce un produit finalisé ?"
 
-#: /tmp/cache/i18n/guest.home.html.php:116
+#: /tmp/cache/i18n/guest.home.html.php:266
 msgid "Nope, as finalized might mean... its end of life!"
 msgstr "Si finalisé signifie sa fin de vie… et bien non !"
 
-#: /tmp/cache/i18n/guest.home.html.php:119
+#: /tmp/cache/i18n/guest.home.html.php:269
 msgid ""
 "That being said, though fully operational for my teams, it's still in beta."
 msgstr ""
 "Cela dit, bien que complètement opérationnel pour mes équipes, c’est encore "
 "une bêta."
 
-#: /tmp/cache/i18n/guest.home.html.php:126
+#: /tmp/cache/i18n/guest.home.html.php:276
 msgid "What is missing to make it production ready?"
 msgstr "Que manque t’il pour qu’il soit pleinement utilisable ?"
 
-#: /tmp/cache/i18n/guest.home.html.php:131
+#: /tmp/cache/i18n/guest.home.html.php:281
 msgid "Authentication and HTTPS are implemented, huge step achieved!"
 msgstr "L’authentification et HTTPS sont implémentés, un pas de géant !"
 
-#: /tmp/cache/i18n/guest.home.html.php:134
+#: /tmp/cache/i18n/guest.home.html.php:284
 msgid ""
 "The team dashboard for the scrum master is complete, including the comments "
 "visualization along with the votes."
@@ -997,7 +1104,7 @@ msgstr ""
 "Le tableau de bord des équipes du scrum master est complet, y compris la "
 "visualisation des commentaires par votes."
 
-#: /tmp/cache/i18n/guest.home.html.php:140
+#: /tmp/cache/i18n/guest.home.html.php:290
 msgid ""
 "The user registration has been initiated, including the users "
 "administration... sending emails is still in sandbox mode."
@@ -1005,25 +1112,25 @@ msgstr ""
 "L’inscription des utilisateurs est en bon chemin, y compris "
 "l’administration… l’envoi des méls est encore en mode d’essais."
 
-#: /tmp/cache/i18n/guest.home.html.php:146
+#: /tmp/cache/i18n/guest.home.html.php:296
 msgid ""
-"A cool feature will be to have a dedicated image per team to share it via "
-"the OG tags... coming soon!"
+"Dedicated image per team to share it via the OG tags... is there but crushed "
+"after each release, booh!"
 msgstr ""
-"Une fonctionnalité sympa sera d’avoir une image par équipe, qui sera "
-"utilisée lors du partage du lien… patience !"
+"Une image par équipe utilisée lors du partage du lien… est présente mais "
+"sera supprimée après chaque release, booh !"
 
-#: /tmp/cache/i18n/guest.home.html.php:153
+#: /tmp/cache/i18n/guest.home.html.php:303
 msgid "Are the votes really anonymous?"
 msgstr "Les votes sont-ils vraiment anonymes ?"
 
-#: /tmp/cache/i18n/guest.home.html.php:158
+#: /tmp/cache/i18n/guest.home.html.php:308
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 "Absolument ! C’est d’ailleurs un pré-requis sur lequel je ne transigerai pas."
 
-#: /tmp/cache/i18n/guest.home.html.php:161
+#: /tmp/cache/i18n/guest.home.html.php:311
 msgid ""
 "As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
@@ -1033,7 +1140,7 @@ msgstr ""
 "quoi. L’objectif de cet outil est de tirer parti des votes via à un "
 "graphique pertinent pour défendre ton équipe auprès de ton management."
 
-#: /tmp/cache/i18n/guest.home.html.php:164
+#: /tmp/cache/i18n/guest.home.html.php:314
 msgid ""
 "The local storage is used to avoid voting twice. Only the survey UUID is "
 "stored, not even the actual vote neither the comment."
@@ -1041,40 +1148,40 @@ msgstr ""
 "Le stockage local est utilisé pour éviter de voter 2 fois. Seul le UUID du "
 "sondage est enregistré, ni le vote ni le commentaire le sont."
 
-#: /tmp/cache/i18n/guest.home.html.php:169
+#: /tmp/cache/i18n/guest.home.html.php:319
 msgid "Completing the local storage topic: the cookies."
 msgstr "Pour clôre le chapitre sur le stockage local : les cookies."
 
-#: /tmp/cache/i18n/guest.home.html.php:178
+#: /tmp/cache/i18n/guest.home.html.php:328
 msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 "Cela dit, les scrum masters peuvent voter de manière anonyme également !"
 
-#: /tmp/cache/i18n/guest.home.html.php:187
+#: /tmp/cache/i18n/guest.home.html.php:337
 msgid "More about the storage usage"
 msgstr "Plus à propos de l’utilisation du stockage"
 
-#: /tmp/cache/i18n/guest.home.html.php:194
+#: /tmp/cache/i18n/guest.home.html.php:344
 msgid "What is the licence?"
 msgstr "Quelle est la licence ?"
 
-#: /tmp/cache/i18n/guest.home.html.php:199
+#: /tmp/cache/i18n/guest.home.html.php:349
 msgid "The code is under the"
 msgstr "Le code source est sous"
 
-#: /tmp/cache/i18n/guest.home.html.php:202
+#: /tmp/cache/i18n/guest.home.html.php:352
 msgid "ISC license"
 msgstr "Licence ISC"
 
-#: /tmp/cache/i18n/guest.home.html.php:209
+#: /tmp/cache/i18n/guest.home.html.php:359
 msgid "So, is is free?"
 msgstr "Donc, est-ce gratuit ?"
 
-#: /tmp/cache/i18n/guest.home.html.php:214
+#: /tmp/cache/i18n/guest.home.html.php:364
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr "Si le code est open source, AWS n’est pas gratuit pour autant !"
 
-#: /tmp/cache/i18n/guest.home.html.php:217
+#: /tmp/cache/i18n/guest.home.html.php:367
 msgid ""
 "I'm planning on proposing a cheap pricing, not to make tons of profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
@@ -1083,59 +1190,13 @@ msgstr ""
 "millionnaire (même si je n’aurai rien contre !), mais juste pour équilibrer "
 "ma facture AWS."
 
-#: /tmp/cache/i18n/guest.home.html.php:220
+#: /tmp/cache/i18n/guest.home.html.php:370
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
 msgstr ""
 "Mon repository Git n’est pas public, je dois d’abord des bouts de code dont "
 "j’ai honte !"
-
-#: /tmp/cache/i18n/guest.home.html.php:233
-msgid "TL;DR"
-msgstr "En 2 mots"
-
-#: /tmp/cache/i18n/guest.home.html.php:241
-msgid "You are a scrum master willing to start using this awesone product?"
-msgstr "Tu es un scrum master prêt à utiliser ce fabuleux produit ?"
-
-#: /tmp/cache/i18n/guest.home.html.php:247
-msgid "Here you go: "
-msgstr "C’est ici : "
-
-#: /tmp/cache/i18n/guest.home.html.php:269
-msgid "Who am I?"
-msgstr "Qui suis-je ?"
-
-#: /tmp/cache/i18n/guest.home.html.php:274
-msgid "Interested in knowing more about me? Here it is: "
-msgstr "Intéressé à en savoir plus sur moi ? C'est ici : "
-
-#: /tmp/cache/i18n/guest.home.html.php:277
-msgid "Read more about the author"
-msgstr "En savoir plus à propos de l'auteur"
-
-#: /tmp/cache/i18n/guest.home.html.php:284
-#: /tmp/cache/i18n/guest.pricing.html.php:175
-#: /tmp/cache/i18n/guest.pricing.html.php:227
-#: /tmp/cache/i18n/guest.pricing.html.php:260
-msgid "Contact me"
-msgstr "Me contacter"
-
-#: /tmp/cache/i18n/guest.home.html.php:289
-msgid "Go to the contact page"
-msgstr "Aller aux contacts"
-
-#: /tmp/cache/i18n/guest.home.html.php:296 /tmp/cache/i18n/layout.html.php:240
-#: /tmp/cache/i18n/users.signup.html.php:376
-#: /tmp/cache/i18n/users.signup.html.php:403
-#: src/classes/Guest/ViewsController.php:131
-msgid "Pricing"
-msgstr "Tarification"
-
-#: /tmp/cache/i18n/guest.home.html.php:301
-msgid "Go to the pricing page"
-msgstr "Aller à la tarification"
 
 #: /tmp/cache/i18n/guest.pricing.html.php:77
 msgid "Pricing information has been removed."

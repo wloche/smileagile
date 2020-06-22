@@ -24,11 +24,82 @@ Home template
 </article>
 
 <div class="columns is-desktop">
+
+    <div class="column">
+        <article class="message is-info" id="for-me">
+            <div class="message-header">
+                {% trans "What's in it for me?" %} <i class="fas fa-lightbulb" title="{% trans 'Ideas' %}" alt="{% trans 'Light bulb' %}"></i>
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <p>
+                        {% trans "An easy and straightforward tool to gather the happiness level of your team(s) and their comments." %}
+                    </p>
+                    <p>
+                        {% trans "The votes are reflected by a bubble chart and the comments are easy to copy/paste into your favorite wiki or the tool of your choice." %}
+                        {% trans "You choose the wording which matches your team's habits for the survey: '<em>last sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last survey</em>'." %}
+                        {% trans "Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an office." %}
+                    </p>
+                    <p class="has-text-right">
+                        {% trans "See more:" %}
+                        <a href="#faq" class="button is-link is-small">{% trans "FAQ" %}</a>
+                        <a href="{{ url_for('guest.documentation') }}" class="button is-link is-small">{% trans "Documentation" %}</a>
+                        <a href="{{ url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans "Scrum Master: Step by step" %}</a>
+                        <a href="{{ url_for('guest.changelog') }}" class="button is-link is-small">{% trans "Changelog" %}</a>
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="message is-info" id="tldr">
+            <div class="message-header">
+                {% trans "TL;DR" %} <i class="fas fa-fast-forward" alt="{% trans 'Fast forward' %}"></i>
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <p>
+                        {% trans "You are a scrum master willing to start using this awesome product?" %}
+                    </p>
+                    <p>
+                        {% trans "Here you go: " %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="message" id="contact">
+            <div class="message-header">
+                {% trans "Contact" %} <i class="fas fa-id-card" alt="{% trans 'ID Card' %}"></i>
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-id-card"></i> {% trans "Who am I?" %}</h3>
+                    <p>
+                        {% trans "Interested in knowing more about me? Here it is: " %}
+                        <a class="is-link" href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-at"></i> {% trans "Contact me" %}</h3>
+                    <p>
+                        <a class="is-link" href="/views/guest/contact">{% trans "Go to the contact page" %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <h3 class="subtitle is-4"><i class="fas fa-tag"></i> {% trans "Pricing" %}</h3>
+                    <p>
+                        <a class="is-link" href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.
+                    </p>
+                </div>
+            </div>
+        </article>
+    </div>
+
     <div class="column">
 
-        <article class="message is-info" id="faq">
+        <article class="message" id="faq">
             <div class="message-header">
-                {% trans "FAQ" %}
+                {% trans "FAQ" %} <i class="fas fa-question" alt="{% trans '?' %}"></i>
             </div>
             <div class="message-body">
                 <div class="content">
@@ -48,7 +119,7 @@ Home template
                         {% trans "The user registration has been initiated, including the users administration... sending emails is still in sandbox mode." %}
                     </p>
                     <p>
-                        {% trans "A cool feature will be to have a dedicated image per team to share it via the OG tags... coming soon!" %}
+                        {% trans "Dedicated image per team to share it via the OG tags... is there but crushed after each release, booh!" %}
                     </p>
                 </div>
                 <div class="content">
@@ -81,51 +152,6 @@ Home template
                         {% trans "The code is open source. Nevertheless AWS is not free!" %}
                         {% trans "I'm planning on proposing a cheap pricing, not to make tons of profit (well... I wouldn't be against it!), at least to balance my AWS bill." %}
                         {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
-                    </p>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <div class="column">
-        <article class="message is-info" id="tldr">
-            <div class="message-header">
-                {% trans "TL;DR" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>
-                        {% trans "You are a scrum master willing to start using this awesone product?" %}
-                    </p>
-                    <p>
-                        {% trans "Here you go: " %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>.
-                    </p>
-                </div>
-            </div>
-        </article>
-
-        <article class="message is-info" id="contact">
-            <div class="message-header">
-                {% trans "Contact" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <h3 class="subtitle is-4"><i class="fas fa-id-card"></i> {% trans "Who am I?" %}</h3>
-                    <p>
-                        {% trans "Interested in knowing more about me? Here it is: " %}
-                        <a class="is-link" href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
-                    </p>
-                </div>
-                <div class="content">
-                    <h3 class="subtitle is-4"><i class="fas fa-at"></i> {% trans "Contact me" %}</h3>
-                    <p>
-                        <a class="is-link" href="/views/guest/contact">{% trans "Go to the contact page" %}</a>.
-                    </p>
-                </div>
-                <div class="content">
-                    <h3 class="subtitle is-4"><i class="fas fa-tag"></i> {% trans "Pricing" %}</h3>
-                    <p>
-                        <a class="is-link" href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.
                     </p>
                 </div>
             </div>
