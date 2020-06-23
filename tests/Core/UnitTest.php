@@ -16,4 +16,38 @@ use \PHPUnit\Framework\TestCase;
  */
 abstract class UnitTest extends TestCase
 {
+    /** @var string Name */
+    private $_testName;
+
+    /**
+     * This method is called before each test.
+     */
+    final protected function setUp()/* The :void return type declaration that should be here would cause a BC issue */
+    {
+        $this->_testName = str_replace('\\', '_', get_class($this)) . '_' . $this->getName();
+
+        \xdebug_set_filter(
+            \XDEBUG_FILTER_CODE_COVERAGE,
+            \XDEBUG_PATH_BLACKLIST,
+            [ dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR ]
+        );
+        \xdebug_start_code_coverage(\XDEBUG_CC_UNUSED | \XDEBUG_CC_DEAD_CODE);
+    }
+
+    /**
+     * This method is called after each test
+     */
+    final protected function tearDown()
+    {
+        $coverageName = dirname(__DIR__, 2) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
+
+        try {
+            \xdebug_stop_code_coverage(0);
+            $codeCoverage = json_encode(\xdebug_get_code_coverage());
+            file_put_contents($coverageName . '.json', $codeCoverage);
+        } catch (\Exception $e) {
+            file_put_contents($coverageName . '.error', $e->getMessage());
+        }
+    }
+
 }
