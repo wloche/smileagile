@@ -6,3 +6,5 @@ RewriteRule ^ index.php [QSA,L]
 
 #SetEnv JWT_SECRET superSecretKey
 #SetEnv PWD_PEPPER superSecretPepper
+
+#php_value auto_prepend_file ../scripts/source/xdebug_code_coverage.php
