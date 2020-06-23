@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
 - [#473] What's in it for me (thx a lot [Joel Bancroft-Connors](https://www.linkedin.com/in/joelbc) for the tip) by @wloche | enhancement, teams
 - [#497] Get the code coverage from Functional Tests by @wloche | enhancement, testing
+- [#499] Aggregate code coverage from Functional Tests and Unit Tests by @wloche | enhancement, testing
 
 ### Fixed
 - [#488] Typo on the homepage! by @wloche | bug, documentation
