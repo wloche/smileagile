@@ -123,6 +123,14 @@ class AclMiddleware implements MiddlewareInterface
             $this->_container->get('logger')->error($error);
         }
 
+        if (is_array($token) && array_key_exists('exp', $token)) {
+            //--- Add an expires header, 10s prior to the token, forcing the page refresh
+            $expDate = date(DATE_RFC2822, $token['exp'] - 10);
+            return $handler
+                ->handle($request->withAttribute('loggedUserId', $this->userId))
+                ->withHeader('Expires', $expDate);
+        }
+
         return $handler->handle($request->withAttribute('loggedUserId', $this->userId));
     }
 

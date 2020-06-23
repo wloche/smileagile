@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#488] Typo on the homepage! by @wloche | bug, documentation
+- [#476] Can access a protected page even after the JWT is expired by @wloche | bug, security
 
 ## [0.34.x] - 2020-06-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
