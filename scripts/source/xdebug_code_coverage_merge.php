@@ -19,7 +19,7 @@ foreach ($coverages as $coverage_file)
     echo "Processing coverage ($i/$count) from $coverage_file". PHP_EOL;
     $codecoverageData = json_decode(file_get_contents($coverage_file), JSON_OBJECT_AS_ARRAY);
     $test_name = str_ireplace("coverage-Tests_", "", basename($coverage_file,".json"));
-    echo "Processing coverage ($i/$count) from $coverage_file: $test_name". PHP_EOL;
+    echo "Processing coverage ($i/$count) from $test_name". PHP_EOL;
     $coverage->append($codecoverageData, $test_name);
 }
 
