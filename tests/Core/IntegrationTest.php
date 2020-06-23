@@ -91,7 +91,8 @@ abstract class IntegrationTest extends TestCase
     {
         if ($this->_http === null) {
             $this->_http = (new HttpClient(['base_uri' => self::DEFAULT_URI]))
-                ->withDomainName(self::DEFAULT_URI);
+                ->withDomainName(self::DEFAULT_URI)
+                ->withTest($this);
 
             if ($this->_user === null && $this->_userId !== null) {
                 $this
@@ -101,7 +102,6 @@ abstract class IntegrationTest extends TestCase
                 return $this->_http
                     ->withUser($this->_user)
                     ->withDb($this->_db);
-
             }
         }
 

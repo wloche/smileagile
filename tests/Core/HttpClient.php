@@ -14,6 +14,7 @@ use Auth\Jwt;
 use GuzzleHttp\Cookie\CookieJar;
 use GuzzleHttp\Psr7;
 use \GuzzleHttp\Promise\PromiseInterface;
+use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 
 /**
@@ -32,6 +33,8 @@ class HttpClient extends \GuzzleHttp\Client
     private $_db;
     /** @var string */
     private $_domainName = 'localhost';
+    /** @var string */
+    private $_testName = '';
 
     /**
      * Override the parent to add the JWT in the cookies
@@ -52,6 +55,11 @@ class HttpClient extends \GuzzleHttp\Client
         //+++ Just to get the request!
 
         $options['cookies'] = $this->getJwtCookieJar($request);
+
+        if ($this->_testName !== '') {
+            $options['headers']['testName'] = $this->_testName;
+        }
+
         return parent::requestAsync($method, $uri, $options);
     }
 
@@ -95,6 +103,18 @@ class HttpClient extends \GuzzleHttp\Client
     public function withDomainName(string $domainName): self
     {
         $this->_domainName = parse_url($domainName, PHP_URL_HOST);
+        return $this;
+    }
+
+    /**
+     * Set the current Test
+     *
+     * @param TestCase $testCase
+     * @return HttpClient
+     */
+    public function withTest(TestCase $testCase): self
+    {
+        $this->_testName = str_replace('\\', '_', get_class($testCase)) . '_' . $testCase->getName();
         return $this;
     }
 

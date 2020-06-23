@@ -91,6 +91,10 @@ class App
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
+        if (Env::isDev()) {
+            $app->addMiddleware(new \Core\Middleware\XdebugCoverage($container));
+        }
+
         $app->addMiddleware(new \Core\Middleware\Redirect($container));
         $app->addMiddleware($authAclMiddleware);
         $app->addMiddleware(new \Core\ResourcesMiddleware($container));
