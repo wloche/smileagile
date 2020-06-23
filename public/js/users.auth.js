@@ -112,6 +112,7 @@ class UsersAuth {
             }
         });
 
+        $('#email').focus();
         this.resetForm();
     }
 
