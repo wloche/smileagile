@@ -11,6 +11,7 @@ GRANT ALL ON team_happiness.* TO 'thUser'@'*';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`ownership`;
 DROP TABLE IF EXISTS `team_happiness`.`vote`;
 DROP TABLE IF EXISTS `team_happiness`.`teammate`;
 DROP TABLE IF EXISTS `team_happiness`.`survey`;
@@ -72,7 +73,7 @@ CREATE TABLE `team_happiness`.`organization` (
 
 CREATE TABLE `team_happiness`.`team` (
                                            `team_id` INT NOT NULL AUTO_INCREMENT,
-                                           `user_id` INT NOT NULL,
+                                           `user_id` INT,
                                            `uuid` VARCHAR(36) NOT NULL,
                                            `name` VARCHAR(45) NOT NULL,
                                            `picture_name` varchar(48),
@@ -133,6 +134,30 @@ CREATE TABLE `team_happiness`.`vote` (
                                            PRIMARY KEY (`vote_id`),
                                            FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`),
                                            FOREIGN KEY (teammate_id) REFERENCES `teammate`(`teammate_id`));
+
+CREATE TABLE `team_happiness`.`ownership` (
+                                              `ownership_id` INT NOT NULL AUTO_INCREMENT,
+                                              `user_id` INT NOT NULL,
+                                              `resource` ENUM('teams', 'organizations')  NOT NULL,
+                                              `team_id` INT,
+                                              `organization_id` INT,
+                                              `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                              `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+
+                                              PRIMARY KEY (`ownership_id`),
+                                              constraint ownership_user_FK
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`),
+                                              constraint ownership_team_FK
+                                                  FOREIGN KEY (team_id) REFERENCES `team`(`team_id`),
+                                              constraint ownership_organization_FK
+                                                  FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
+
+                                              constraint ownership_team_UNIQUE
+                                                  unique (resource, team_id, user_id),
+                                              constraint ownership_organization_UNIQUE
+                                                  unique (resource, organization_id, user_id)
+
+);
 
 /* INSERT Initial User*/
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('webmaster@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
