@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
-## [0.35.x] - 2020-06-20
+## [0.35.x] - 2020-06-24
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/36)
 > Allow multiple owners on a team
 
@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - [#488] Typo on the homepage! by @wloche | bug, documentation
 - [#476] Can access a protected page even after the JWT is expired by @wloche | bug, security
+- [#504] Cannot deploy 0.35.0 by @wloche | bug, DevOps
 
 ## [0.34.x] - 2020-06-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
