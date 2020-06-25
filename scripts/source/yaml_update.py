@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/home/will/.pyenv/versions/3.7.2/bin/python
 
 import sys, getopt
 import yaml
@@ -6,18 +6,15 @@ import yaml
 def usage():
     print('Usage: yaml_update --composer_file=<composer.json> --eb_config_file=<config.yml> --deploy_version=<0.36.0>')
 
-def update_composer(eb_config_file, deploy_version):
+def update_eb_config(eb_config_file, deploy_version):
    if eb_config_file == '' and deploy_version == '':
       return
    elif eb_config_file != '' and deploy_version != '':
-      print('Updating ' + eb_config_file)
+      print('Updating ' + eb_config_file + ' to version ' + deploy_version)
    else:
       print("Options eb_config_file and deploy_version are going together")
       usage()
       sys.exit(2)
-
-   print('eb_config_file is ', eb_config_file)
-   print('deploy_version file is ', deploy_version)
 
    with open(eb_config_file) as f:
        eb_config = yaml.load(f, Loader=yaml.FullLoader)
@@ -27,6 +24,28 @@ def update_composer(eb_config_file, deploy_version):
    with open(eb_config_file, "w") as f:
        yaml.dump(eb_config, f)
 
+def update_composer(composer_file):
+   if composer_file == '':
+      return
+
+   print('Updating ' + composer_file)
+
+   try:
+      with open(composer_file) as f:
+         composer = yaml.load(f, Loader=yaml.FullLoader)
+
+      try:
+         del composer["require-dev"]
+      except:
+         print("require-dev key is already removed")
+         return
+
+      with open(composer_file, "w") as f:
+         yaml.dump(composer, f, default_flow_style=False, default_style='""')
+   except FileNotFoundError:
+      msg = "Can't find file {0}.".format(composer_file)
+      print(msg)
+      sys.exit(2)
 
 def main(argv):
    composer_file = ''
@@ -58,7 +77,8 @@ def main(argv):
 #     print('deploy_version file is ', deploy_version)
 
 
-   update_composer(eb_config_file, deploy_version)
+   update_eb_config(eb_config_file, deploy_version)
+   update_composer(composer_file)
 
 if __name__ == "__main__":
    main(sys.argv[1:])
