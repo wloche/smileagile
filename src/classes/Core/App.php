@@ -67,7 +67,11 @@ class App
             return $logger;
         });
 
-        $container->set('db', Env::getDb());
+        try {
+            $container->set('db', Env::getDb());
+        } catch (\PDOException $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+        }
 
         $container->set('resourceFactory', function($container) {
             return new \Auth\ResouceFactory($container->get(‘db’));
