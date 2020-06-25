@@ -23,7 +23,7 @@ class Env
     /** @var int Minor version */
     private const VERSION_MINOR = 36;
     /** @var int Patch version */
-    private const VERSION_PATCH = 5;
+    private const VERSION_PATCH = 0;
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
@@ -35,7 +35,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -160,7 +160,7 @@ class Env
 
         $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
             ? $_SERVER['RDS_USERNAME']
-            : 'th_user';
+            : 'thUser';
         $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
             ? $_SERVER['RDS_PASSWORD']
             : 'MySDB4TH';
