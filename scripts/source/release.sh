@@ -64,7 +64,7 @@ rm -rf ${TMP_FOLDER}
 # Back to original working directory
 cd "$current_path" || die "Cannot go to $current_path"
 
-./scripts/source/yaml_update.py  --eb_config_file=config.yml --deploy_version=$version
+./scripts/source/yaml_update.py  --eb_config_file="./.elasticbeanstalk/config.yml" --deploy_version=$version
 
 echo
 echo "### Almost there! One last command to deploy ###"
