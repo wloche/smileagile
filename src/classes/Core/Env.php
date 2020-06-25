@@ -35,7 +35,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return true;
+        return false;
     }
 
     /**
@@ -160,7 +160,7 @@ class Env
 
         $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
             ? $_SERVER['RDS_USERNAME']
-            : 'thUser';
+            : 'th_user';
         $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
             ? $_SERVER['RDS_PASSWORD']
             : 'MySDB4TH';
