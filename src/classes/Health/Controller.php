@@ -108,7 +108,7 @@ class Controller extends \Core\Controller
                 $this->getModule('logger')->error(__METHOD__ . '():' . $mapper->getError()->getMessage());
             }
 
-        } catch (PDOException $e) {
+        } catch (\Exception $e) {
             $dbHealth = [
                 'status' => false,
                 'message' => $e->getCode() . ': Cannot connect to DataBase'

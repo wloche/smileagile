@@ -29,7 +29,7 @@ class Mapper extends \Core\Mapper
         try {
             $this->db->beginTransaction();
             $this->db->commit();
-        } catch (PDOException $e) {
+        } catch (\PDOException $e) {
             $this->_error = $e;
             return false;
         }
