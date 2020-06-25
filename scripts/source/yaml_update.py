@@ -1,7 +1,15 @@
 #!/home/will/.pyenv/versions/3.7.2/bin/python
+#
+# Update:
+# - composer.json: Discard the 'require-dev' key (causing troubles in AWS deployments)
+# - config.yml: Update the artifact to be deployed
+#
+# Interestingly, I haven't found the PHP library symfony/yaml...
+# Well, I guess I wanted to give it a try with Python :D
 
 import sys, getopt
 import yaml
+import json
 
 def usage():
     print('Usage: yaml_update --composer_file=<composer.json> --eb_config_file=<config.yml> --deploy_version=<0.36.0>')
@@ -32,7 +40,7 @@ def update_composer(composer_file):
 
    try:
       with open(composer_file) as f:
-         composer = yaml.load(f, Loader=yaml.FullLoader)
+         composer = json.load(f)
 
       try:
          del composer["require-dev"]
@@ -41,7 +49,7 @@ def update_composer(composer_file):
          return
 
       with open(composer_file, "w") as f:
-         yaml.dump(composer, f, default_flow_style=False, default_style='""')
+         json.dump(composer, f, sort_keys=True, indent=4)
    except FileNotFoundError:
       msg = "Can't find file {0}.".format(composer_file)
       print(msg)
