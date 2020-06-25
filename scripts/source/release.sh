@@ -8,6 +8,8 @@ die() {
   exit 1
 }
 
+current_path=$PWD
+
 cd "$(dirname "$0")" || die "Cannot change dir"
 
 TMP_FOLDER=/tmp/happy
@@ -49,6 +51,8 @@ rm public/css/*.css
 tput bold; echo "ZIP"; tput sgr0
 mkdir -p ${ZIP_FOLDER}
 
+./scripts/source/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
+
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md
 echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${version}.zip; tput sgr0
@@ -56,3 +60,12 @@ echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${vers
 # Clean-up
 echo "Clean-up and end";
 rm -rf ${TMP_FOLDER}
+
+# Back to original working directory
+cd "$current_path" || die "Cannot go to $current_path"
+
+./scripts/source/yaml_update.py  --eb_config_file=config.yml --deploy_version=$version
+
+echo
+echo "### Almost there! One last command to deploy ###"
+tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
