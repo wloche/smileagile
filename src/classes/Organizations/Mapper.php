@@ -142,7 +142,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Save an organizations
+     * Save an organization
      *
      * @param Entity $organization
      *
@@ -150,24 +150,25 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-//    public function save(Entity $organization): Entity
-//    {
-//        $entity = clone $organization;
-//
-//        $sql = 'insert into team
-//            (user_id, uuid, name, picture_name, survey_pattern, chart_filename) values
-//            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename)';
-//
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute($entity->toArray(false));
-//
-//        if (!$result) {
-//            throw new Runtime('Could not save record');
-//        }
-//
-//        $entity->setId($this->db->lastInsertId());
-//        return $entity;
-//    }
+    public function save(Entity $organization): Entity
+    {
+        $entity = clone $organization;
+
+        $sql = 'insert into organization
+            (user_id, uuid, name, day_shift, chart_filename) values
+            (:user_id, :uuid, :name, :day_shift, :chart_filename)';
+
+        $stmt = $this->db->prepare($sql);
+
+        $result = $stmt->execute($entity->toArray(false));
+
+        if (!$result) {
+            throw new Runtime('Could not save record');
+        }
+
+        $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
 
     /**
      * Update an organization
