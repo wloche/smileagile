@@ -151,6 +151,21 @@ class ApiController extends \Core\Controller\Api
         }
 
         try {
+            $team = (new \Teams\Mapper($this->getModule('db')))
+                ->getById($organizationTeam->getTeamId());
+        } catch (\Exception $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            throw new Range("Team {$organizationTeam->getTeamId()} does not exist");
+        }
+
+        $ownership = (new \Ownership\Mapper($this->getModule('db')))
+            ->getByTeamId($team->getTeamId());
+
+        if (!in_array($resource->getUserId(), $ownership->getUserIds(\Auth\Acl::RESOURCE_TEAMS))) {
+            throw new Forbidden("Team #{$team->getTeamId()} does not belong to current user #{$resource->getUserId()}");
+        }
+
+        try {
             $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
             $newTeam = $mapper->save($organizationTeam);
         } catch (\PDOException $e) {
