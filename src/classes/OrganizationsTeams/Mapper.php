@@ -20,35 +20,35 @@ use \Core\Exception\Range;
 class Mapper extends \Core\Mapper
 {
 
-//    /**
-//     * Get the teams from an organization
-//     *
-//     * @param Entity $organization
-//     * @return \Teams\Entities
-//     * @throws NotFound
-//     * @throws Range
-//     * @throws Runtime
-//     * @throws \Core\Exception
-//     */
-//    public function getTeamsByOrganizations(\Aws\Organizations\Entity $organization): \Teams\Entities
-//    {
-//        $sql = 'SELECT team_id
-//            from organization_team
-//            where organization_id = :organization_id';
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute(['organization_id' => (int) $organization->getId()]);
-//
-//        $teamsMapper = new \Teams\Mapper($this->db);
-//
-//        $entities = new \Teams\Entities();
-//        if ($result !== false) {
-//            while ($row = $stmt->fetch()) {
-//                $entities->addEntity($teamsMapper->getById($row['team_id']));
-//            }
-//        }
-//
-//        return $entities;
-//    }
+    /**
+     * Get the teams from an organization
+     *
+     * @param Entity $organization
+     * @return \Teams\Entities
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception
+     */
+    public function getTeamsByOrganization(\Organizations\Entity $organization): \Teams\Entities
+    {
+        $sql = 'SELECT team_id
+            from organization_team
+            where organization_id = :organization_id';
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['organization_id' => (int) $organization->getId()]);
+
+        $teamsMapper = new \Teams\Mapper($this->db);
+
+        $entities = new \Teams\Entities();
+        if ($result !== false) {
+            while ($row = $stmt->fetch()) {
+                $entities->addEntity($teamsMapper->getById($row['team_id']));
+            }
+        }
+
+        return $entities;
+    }
 
     /**
      * Save an organization/team
