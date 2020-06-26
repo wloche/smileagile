@@ -11,8 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
+## [0.37.x] - 2020-06-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/38)
+> xxx
+
+### Fixed
+- [#518] HTML error on MSIE Edge by @wloche | bug
+
 ## [0.36.x] - 2020-06-25
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/36)
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/37)
 > API to add an organization
 
 ### Added
