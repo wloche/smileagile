@@ -46,6 +46,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     {
         if ($empty) {
             //--- For Resource check usage, on creation
+            $this->uuid = bin2hex(random_bytes(18));
             return;
         }
 
@@ -56,7 +57,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         }
         $this->user_id = (int) $data['user_id'];
 
-        if (!array_key_exists('uuid', $data)) {
+        if (!array_key_exists('uuid', $data) || !$data['uuid']) {
             $this->uuid = bin2hex(random_bytes(18));
         } else {
             $this->uuid = $data['uuid'];

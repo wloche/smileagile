@@ -45,8 +45,15 @@ class Organizations extends Abstracts
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
+        /* @uses OrganizationsApiController::create() */
+        $group->post('/organizations', OrganizationsApiController::class . ':create')
+            ->setArgument('permission', 'organizations.canCreateOwn');
         /* @uses OrganizationsApiController::update() */
         $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
+
+        /* @uses OrganizationsTeamsApiController::addTeam() */
+        $group->post('/organizations/{id}/teams', OrganizationsApiController::class . ':addTeam')
             ->setArgument('permission', 'organizations.canUpdateOwn');
     }
 

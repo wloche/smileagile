@@ -7,7 +7,9 @@
 
 namespace Organizations;
 
+use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
+use Core\Exception\Range;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -23,6 +25,54 @@ use Core\Exception\Runtime;
  */
 class ApiController extends \Core\Controller\Api
 {
+
+    /**
+     * Create an Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range
+     * @throws Forbidden
+     */
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+        }
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $organization = new Entity($parsedBody);
+        if ($organization->getUserId() !== $resource->getUserId()) {
+            throw new Forbidden('Mismatched user_id');
+        }
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newTeam = $mapper->save($organization);
+        } catch (\PDOException $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                trigger_error('Cannot create organization: ' . $e->getMessage());
+                throw new Conflict('Organization already exist');
+            }
+            throw $e;
+        }
+
+        $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
 
     /**
      * Update an organization
@@ -68,6 +118,54 @@ class ApiController extends \Core\Controller\Api
         $response->getBody()->write($newTeam->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * Add a Team to an Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range
+     * @throws Forbidden
+     */
+    public function addTeam(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+        }
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $organizationTeam = new \OrganizationsTeams\Entity($parsedBody);
+        if ($organizationTeam->getOrganizationId() !== $resource->getOrganizationId()) {
+            throw new Forbidden('Mismatched organization_id');
+        }
+
+        try {
+            $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+            $newTeam = $mapper->save($organizationTeam);
+        } catch (\PDOException $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                trigger_error('Cannot create organization/team: ' . $e->getMessage());
+                throw new Conflict('Organization/team already exist');
+            }
+            throw $e;
+        }
+
+        $response->getBody()->write($newTeam->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
 }

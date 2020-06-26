@@ -112,37 +112,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get the teams from an organization
-     *
-     * @param Entity $organization
-     * @return \Teams\Entities
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
-     * @throws \Core\Exception
-     */
-    public function getTeams(Entity $organization): \Teams\Entities
-    {
-        $sql = 'SELECT team_id
-            from organization_team
-            where organization_id = :organization_id';
-        $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['organization_id' => (int) $organization->getId()]);
-
-        $teamsMapper = new \Teams\Mapper($this->db);
-
-        $entities = new \Teams\Entities();
-        if ($result !== false) {
-            while ($row = $stmt->fetch()) {
-                $entities->addEntity($teamsMapper->getById($row['team_id']));
-            }
-        }
-
-        return $entities;
-    }
-
-    /**
-     * Save an organizations
+     * Save an organization
      *
      * @param Entity $organization
      *
@@ -150,24 +120,25 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-//    public function save(Entity $organization): Entity
-//    {
-//        $entity = clone $organization;
-//
-//        $sql = 'insert into team
-//            (user_id, uuid, name, picture_name, survey_pattern, chart_filename) values
-//            (:user_id, :uuid, :name, :picture_name, :survey_pattern, :chart_filename)';
-//
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute($entity->toArray(false));
-//
-//        if (!$result) {
-//            throw new Runtime('Could not save record');
-//        }
-//
-//        $entity->setId($this->db->lastInsertId());
-//        return $entity;
-//    }
+    public function save(Entity $organization): Entity
+    {
+        $entity = clone $organization;
+
+        $sql = 'insert into organization
+            (user_id, uuid, name, day_shift, chart_filename) values
+            (:user_id, :uuid, :name, :day_shift, :chart_filename)';
+
+        $stmt = $this->db->prepare($sql);
+
+        $result = $stmt->execute($entity->toArray(false));
+
+        if (!$result) {
+            throw new Runtime('Could not save record');
+        }
+
+        $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
 
     /**
      * Update an organization
