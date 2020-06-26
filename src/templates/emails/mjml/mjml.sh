@@ -10,6 +10,7 @@ die() {
 }
 
 cd "$(dirname "$0")" || die "Cannot change dir"
+export PATH=$PATH:../../../../node_modules/.bin
 
 mjml --version > /dev/null || die "mjml must be setup, use 'npm install mjml'"
 
