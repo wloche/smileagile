@@ -39,17 +39,29 @@ class ViewsController extends \Core\Controller\Views
      * @param Request $request
      * @param Response $response
      * @param array $args
-     *
      * @return Response
-     *
-     * @throws Conflict Survey is closed
-     * @throws NotFound Survey does not exist
-     * @throws Runtime  Missing {survey_id} in the path
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.auth.html', [
             'page_title'    => _('Authentication'),
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Forgotten password
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
+    public function forgottenPassword(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'users.forgotten-password.html', [
+            'page_title' => _('Forgotten Password'),
         ]);
 
         return $response;

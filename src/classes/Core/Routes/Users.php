@@ -26,7 +26,12 @@ class Users extends Abstracts
     {
         //--- Guest
         /* @uses \Users\ViewsController::auth() */
-        $group->get('/users/auth', UsersViewsController::class . ':auth')->setName('users.login')
+        $group->get('/users/auth', UsersViewsController::class . ':auth')
+            ->setName('users.login')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses \Users\ViewsController::forgottenPassword() */
+        $group->get('/users/forgotten-password', UsersViewsController::class . ':forgottenPassword')
+            ->setName('users.forgotten-password')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ViewsController::signup() */
         $group->get('/users/signup', UsersViewsController::class . ':signup')
