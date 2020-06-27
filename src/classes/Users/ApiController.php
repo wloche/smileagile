@@ -14,6 +14,7 @@ namespace Users;
 
 use Core\Exception\Conflict       as ConflictException;
 use Core\Exception\BadRequest     as BadRequestException;
+use Core\Exception\NotFound;
 use Core\Exception\NotImplemented as NotImplementedException;
 use Core\Exception\Range          as RangeException;
 use Core\Exception\Runtime        as RuntimeException;
@@ -22,6 +23,7 @@ use Core\Exception\Env            as EnvException;
 use Core\Exception\Dev            as DevException;
 
 use Core\Locale;
+use Core\Message\ForgottenPassword;
 use Core\Middleware\Localization;
 
 use Core\Message\EmailValidation;
@@ -29,6 +31,7 @@ use Core\Message\ActivatedAccount;
 
 use Core\Patch;
 use Core\Settings;
+use Fig\Http\Message\StatusCodeInterface;
 use HansOtt\PSR7Cookies\InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -233,6 +236,51 @@ class ApiController extends \Core\Controller\Api
         }
 
         return $user;
+    }
+
+    /**
+     * If the email is valid, generate a new uuid and send out an email
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws EnvException
+     * @throws NotFoundException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws DevException
+     */
+    public function forgottenPassword(Request $request, Response $response, array $args): Response
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByEmail($parsedBody['email']);
+        } catch (NotFound $e) {
+            trigger_error(__METHOD__ . "({$parsedBody['email']}): " . $e->getMessage(), E_USER_WARNING);
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+        }
+
+        $newUser = $user->resetUuid();
+        $response->getBody()->write($newUser->toJson());
+        $user = $mapper->update($newUser);
+
+        //--- Send validation email
+        $message = new ForgottenPassword($request, EmailValidation::TRANSPORT_EMAIL);
+        $message
+            ->setToUSer($user)
+            ->send();
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(200); //StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**

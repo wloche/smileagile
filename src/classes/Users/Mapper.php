@@ -342,6 +342,7 @@ class Mapper extends \Core\Mapper
             set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname, language = :language,
                 plan = :plan, plan_expires = :plan_expires, 
                 is_email_validated = :is_email_validated,
+                uuid = :uuid,
                 updated_on = now()
             where user_id = :user_id';
 
@@ -353,6 +354,7 @@ class Mapper extends \Core\Mapper
                     'email', 'firstname', 'middlename', 'lastname', 'language',
                     'plan', 'plan_expires',
                     'is_email_validated',
+                    'uuid',
                     'user_id'
                 ]
             )
