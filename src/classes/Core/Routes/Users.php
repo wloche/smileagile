@@ -63,7 +63,7 @@ class Users extends Abstracts
         /* @uses \Users\ApiController::emailValidation() */
         $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
 
-        /* @uses \Users\ViewsController::forgottenPassword() */
+        /* @uses \Users\ApiController::forgottenPassword() */
         $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
