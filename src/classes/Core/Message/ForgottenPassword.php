@@ -28,7 +28,7 @@ class ForgottenPassword extends Message
     {
         $domainName = $this->getDomainName();
         return [
-            'reset_password_link' => $domainName . '/views/users/forgotten-password/' . $this->getToUser()->getUuid()
+            'reset_password_link' => $domainName . '/views/users/reset-password/' . $this->getToUser()->getUuid()
         ];
     }
 

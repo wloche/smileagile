@@ -33,6 +33,10 @@ class Users extends Abstracts
         $group->get('/users/forgotten-password', UsersViewsController::class . ':forgottenPassword')
             ->setName('users.forgotten-password')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses \Users\ViewsController::resetPassword() */
+        $group->get('/users/reset-password/{user_uuid}', UsersViewsController::class . ':resetPassword')
+            ->setName('users.reset-password')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ViewsController::signup() */
         $group->get('/users/signup', UsersViewsController::class . ':signup')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
