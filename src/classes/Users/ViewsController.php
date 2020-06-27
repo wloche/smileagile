@@ -68,6 +68,23 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Reset password
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
+    public function resetPassword(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'users.reset-password.html', [
+            'page_title' => _('Reset Password'),
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Signing up
      *
      * @param Request $request
