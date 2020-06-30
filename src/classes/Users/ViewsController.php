@@ -74,11 +74,23 @@ class ViewsController extends \Core\Controller\Views
      * @param Response $response
      * @param array $args
      * @return Response
+     * @throws \Exception
      */
     public function resetPassword(Request $request, Response $response, array $args): Response
     {
+        $uuid = $args['user_uuid'];
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByUuid($uuid);
+            $tokenExpired = $user->isUpdatedOnExpired();
+        } catch (NotFound $e) {
+            $tokenExpired = true;
+        }
+
         $this->getModule('view')->render($response, 'users.reset-password.html', [
             'page_title' => _('Reset Password'),
+            'token_expired' => $tokenExpired
         ]);
 
         return $response;

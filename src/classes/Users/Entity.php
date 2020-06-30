@@ -13,6 +13,9 @@ use Core\Exception\Runtime as RuntimeException;
 use Core\Exception\Env     as EnvException;
 
 use Core\Locale;
+use Core\Settings;
+use DateInterval;
+use DateTime;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
@@ -370,6 +373,19 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getUpdatedOn(): string
     {
         return $this->updated_on;
+    }
+
+    /**
+     * Is updated_on expired?
+     * i.e. The user passed the `token->expiration`
+     * @return bool
+     * @throws \Exception
+     */
+    public function isUpdatedOnExpired(): bool
+    {
+        $updatedOn = new DateTime($this->getUpdatedOn());
+        $now = new DateTime();
+        return $updatedOn < $now->sub(new DateInterval(Settings::getInstance()->token->expiration));
     }
 
     /**
