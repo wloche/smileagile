@@ -84,7 +84,11 @@ class ViewsController extends \Core\Controller\Views
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByUuid($uuid);
             $tokenExpired = $user->isUpdatedOnExpired();
+            if ($tokenExpired) {
+                trigger_error(__METHOD__ . "($uuid): token expired", E_USER_WARNING);
+            }
         } catch (NotFound $e) {
+            trigger_error(__METHOD__ . "($uuid): " . $e->getMessage(), E_USER_WARNING);
             $tokenExpired = true;
         }
 
