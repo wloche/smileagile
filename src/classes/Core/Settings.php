@@ -83,6 +83,9 @@ final class Settings implements \ArrayAccess
         'jwt' => [
             'expiration' => 6000 // seconds before the token expires
         ],
+        'token' => [
+            'expiration' => 'PT15M' // 15 min, @see https://www.php.net/manual/en/dateinterval.construct.php
+        ],
         'host' => [
             'https_redirect'  => true,
             'domain_redirect' => true,

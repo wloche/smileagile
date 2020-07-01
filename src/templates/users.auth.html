@@ -1,5 +1,5 @@
 {#
-Create a survey for a team
+Authentication page
 #}
 {% extends "layout.html" %}
 
@@ -20,7 +20,8 @@ Create a survey for a team
 
 <form name="auth">
     <div id="page-information" class="notification is-information">
-        {% trans "Authentication." %}
+        {% trans "Don't remember your password?" %}
+        <a accesskey="f" class="is-link" href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
     </div>
 
     <div id="missing-email" class="notification is-warning">

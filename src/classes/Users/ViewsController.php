@@ -39,17 +39,62 @@ class ViewsController extends \Core\Controller\Views
      * @param Request $request
      * @param Response $response
      * @param array $args
-     *
      * @return Response
-     *
-     * @throws Conflict Survey is closed
-     * @throws NotFound Survey does not exist
-     * @throws Runtime  Missing {survey_id} in the path
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.auth.html', [
             'page_title'    => _('Authentication'),
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Forgotten password
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     */
+    public function forgottenPassword(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'users.forgotten-password.html', [
+            'page_title' => _('Forgotten Password'),
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Reset password
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws \Exception
+     */
+    public function resetPassword(Request $request, Response $response, array $args): Response
+    {
+        $uuid = $args['user_uuid'];
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByUuid($uuid);
+            $tokenExpired = $user->isUpdatedOnExpired();
+            if ($tokenExpired) {
+                trigger_error(__METHOD__ . "($uuid): token expired", E_USER_WARNING);
+            }
+        } catch (NotFound $e) {
+            trigger_error(__METHOD__ . "($uuid): " . $e->getMessage(), E_USER_WARNING);
+            $tokenExpired = true;
+        }
+
+        $this->getModule('view')->render($response, 'users.reset-password.html', [
+            'page_title' => _('Reset Password'),
+            'token_expired' => $tokenExpired
         ]);
 
         return $response;

@@ -13,6 +13,9 @@ use Core\Exception\Runtime as RuntimeException;
 use Core\Exception\Env     as EnvException;
 
 use Core\Locale;
+use Core\Settings;
+use DateInterval;
+use DateTime;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
@@ -55,6 +58,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /** @var string hash */
     protected $hash;
+    /** @var string api_key */
+    protected $api_key;
 
     /** @var string created_on */
     protected $created_on;
@@ -96,22 +101,14 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
         //--- Create also a UUID if needed
         if (!array_key_exists('uuid', $data)) {
-            try {
-                $this->uuid = bin2hex(random_bytes(18));
-            } catch (\Exception $e) {
-                $this->uuid = uniqid('', true);
-            }
+            $this->uuid = $this->generateUuid();
         } else {
             $this->uuid = $data['uuid'];
         }
 
         //--- Create also a api_key if needed
         if (!array_key_exists('api_key', $data)) {
-            try {
-                $this->api_key = bin2hex(random_bytes(18));
-            } catch (\Exception $e) {
-                $this->api_key = uniqid('', true);
-            }
+            $this->api_key = $this->generateUuid();
         } else {
             $this->api_key = $data['api_key'];
         }
@@ -379,6 +376,19 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Is updated_on expired?
+     * i.e. The user passed the `token->expiration`
+     * @return bool
+     * @throws \Exception
+     */
+    public function isUpdatedOnExpired(): bool
+    {
+        $updatedOn = new DateTime($this->getUpdatedOn());
+        $now = new DateTime();
+        return $updatedOn < $now->sub(new DateInterval(Settings::getInstance()->token->expiration));
+    }
+
+    /**
      * Get validated_on
      * @return string
      */
@@ -453,6 +463,31 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             throw new RuntimeException('Cannot compute the hash');
         }
         $this->hash = $hash;
+    }
+
+    /**
+     * UUID generation
+     * @return string
+     */
+    private function generateUuid(): string
+    {
+        try {
+            $uuid = bin2hex(random_bytes(18));
+        } catch (\Exception $e) {
+            $uuid = uniqid('', true);
+        }
+        return $uuid;
+    }
+
+    /**
+     * Reset the UUID
+     * @return self
+     */
+    public function resetUuid(): self
+    {
+        $user = clone $this;
+        $user->uuid = $this->generateUuid();
+        return $user;
     }
 
     /**

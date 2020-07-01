@@ -4,7 +4,7 @@
  * @namespace Users
  */
 class UsersSubAuth {
-    init(url) {
+    init(url, callbackDone) {
         $('.input[data-validate="require"]').keyup(function (event) {
             const notEmpty = new UsersSubAuth().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
@@ -15,7 +15,7 @@ class UsersSubAuth {
 
         $("#button-submit").click(
             function () {
-                new UsersSubAuth().submit(url);
+                new UsersSubAuth().submit(url, callbackDone);
             }
         );
 
@@ -48,7 +48,7 @@ class UsersSubAuth {
         return count === 0;
     }
 
-    submit(url) {
+    submit(url, callbackDone) {
         if (!this.isFormValid()) {
             return;
         }
@@ -64,7 +64,11 @@ class UsersSubAuth {
             data: JSON.stringify(data),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
-            window.location.href = window.location.href + "?auth-passed=1";
+            if (callbackDone) {
+                callbackDone();
+            } else {
+                window.location.href = window.location.href + "?auth-passed=1";
+            }
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
                 $("#submitted-error-409").show();

@@ -26,7 +26,16 @@ class Users extends Abstracts
     {
         //--- Guest
         /* @uses \Users\ViewsController::auth() */
-        $group->get('/users/auth', UsersViewsController::class . ':auth')->setName('users.login')
+        $group->get('/users/auth', UsersViewsController::class . ':auth')
+            ->setName('users.login')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses \Users\ViewsController::forgottenPassword() */
+        $group->get('/users/forgotten-password', UsersViewsController::class . ':forgottenPassword')
+            ->setName('users.forgotten-password')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses \Users\ViewsController::resetPassword() */
+        $group->get('/users/reset-password/{user_uuid}', UsersViewsController::class . ':resetPassword')
+            ->setName('users.reset-password')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ViewsController::signup() */
         $group->get('/users/signup', UsersViewsController::class . ':signup')
@@ -57,6 +66,14 @@ class Users extends Abstracts
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::emailValidation() */
         $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
+
+        /* @uses \Users\ApiController::resetPassword() */
+        $group->post('/users/reset-password/{user_uuid}', UsersApiController::class . ':resetPassword')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+        /* @uses \Users\ApiController::forgottenPassword() */
+        $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         //--- Users Admin
         /* @uses \Users\ApiController::update() */

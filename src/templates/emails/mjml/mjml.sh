@@ -10,8 +10,10 @@ die() {
 }
 
 cd "$(dirname "$0")" || die "Cannot change dir"
+export PATH=$PATH:../../../../node_modules/.bin
 
 mjml --version > /dev/null || die "mjml must be setup, use 'npm install mjml'"
 
 mjml users.validate-email.mjml --config.minify true -o ../users.validate-email.html
 mjml users.activated-account.mjml --config.minify true -o ../users.activated-account.html
+mjml users.forgotten-password.mjml --config.minify true -o ../users.forgotten-password.html
