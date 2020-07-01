@@ -116,6 +116,36 @@ class Main {
         });
         return jQuery.ajax( options );
     }
+
+    /**
+     * Get the next URI part
+     *
+     * e.g. "/views/users/reset-password"
+     * on the path "/views/users/reset-password/aad37993daf4f5625cc2a752a47c86008173"
+     * will return aad37993daf4f5625cc2a752a47c86008173
+     *
+     * @param uri
+     * @returns {string|null}
+     */
+    getNextUriPart(uri) {
+        const pathname = window.location.pathname;
+        const path = pathname.split("/");
+        const uriParts = uri.split("/");
+
+        let i;
+
+        if (uriParts.length >= path.length) {
+            return null;
+        }
+
+        for (i = 0; i < uriParts.length; i++) {
+            if (uriParts[i] !== path[i]) {
+                return null;
+            }
+        }
+
+        return path[i];
+    }
 }
 
 $(document).ready(function() {
