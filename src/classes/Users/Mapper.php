@@ -203,6 +203,7 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
             throw new Runtime('Could not save record');
         }
 
@@ -231,6 +232,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
             throw new Runtime('Could not update is_email_validated');
         }
     }
@@ -258,6 +260,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
             throw new Runtime('Could not update is_email_validated');
         }
     }
@@ -283,7 +286,8 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['user_id' => $user->getUserId()]);
 
         if (!$result) {
-            throw new Runtime("could not update connected_on: {$stmt->errorInfo()}");
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            throw new Runtime("Could not update connected_on");
         }
 
         return $this->getById($user->getId());
@@ -315,7 +319,42 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            throw new Runtime("could not update language: {$stmt->errorInfo()}");
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            throw new Runtime("Could not update language");
+        }
+
+        return $this->getById($user->getId());
+    }
+
+    /**
+     * Update the password (hash) + the UUID
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function updatePassword(Entity $user): Entity
+    {
+
+        $sql = 'update user
+            set hash = :hash, uuid = :uuid, updated_on = now()
+            where user_id = :user_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'user_id' => $user->getUserId(),
+                'uuid'    => $user->getUuid(),
+                'hash'    => $user->getHash()
+            ]
+        );
+
+        if (!$result) {
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            throw new Runtime("Could not update the password");
         }
 
         return $this->getById($user->getId());
@@ -361,7 +400,8 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            throw new Runtime("could not save record: {$stmt->errorInfo()}");
+            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            throw new Runtime("Could not save record");
         }
 
         return $this->getById($user->getId());

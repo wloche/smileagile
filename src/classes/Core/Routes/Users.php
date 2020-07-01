@@ -67,6 +67,10 @@ class Users extends Abstracts
         /* @uses \Users\ApiController::emailValidation() */
         $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
 
+        /* @uses \Users\ApiController::resetPassword() */
+        $group->post('/users/reset-password/{user_uuid}', UsersApiController::class . ':resetPassword')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
         /* @uses \Users\ApiController::forgottenPassword() */
         $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);

@@ -14,7 +14,6 @@ namespace Users;
 
 use Core\Exception\Conflict       as ConflictException;
 use Core\Exception\BadRequest     as BadRequestException;
-use Core\Exception\NotFound;
 use Core\Exception\NotImplemented as NotImplementedException;
 use Core\Exception\Range          as RangeException;
 use Core\Exception\Runtime        as RuntimeException;
@@ -261,7 +260,7 @@ class ApiController extends \Core\Controller\Api
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByEmail($parsedBody['email']);
-        } catch (NotFound $e) {
+        } catch (NotFoundException $e) {
             trigger_error(__METHOD__ . "({$parsedBody['email']}): " . $e->getMessage(), E_USER_WARNING);
             return $response
                 ->withHeader('Content-Type', 'application/json')
@@ -281,6 +280,67 @@ class ApiController extends \Core\Controller\Api
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(200); //StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * Reset password
+     *
+     * Return StatusCodeInterface::STATUS_UNAUTHORIZED if not found or token is expired
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws \Exception
+     */
+    public function resetPassword(Request $request, Response $response, array $args): Response
+    {
+        $uuid = $args['user_uuid'];
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $user = $mapper->getByUuid($uuid);
+            $tokenExpired = $user->isUpdatedOnExpired();
+            if ($tokenExpired) {
+                trigger_error(__METHOD__ . "($uuid): token expired", E_USER_WARNING);
+            }
+        } catch (NotFoundException $e) {
+            trigger_error(__METHOD__ . "($uuid): " . $e->getMessage(), E_USER_WARNING);
+            $tokenExpired = true;
+        }
+
+        if ($tokenExpired) {
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(StatusCodeInterface::STATUS_UNAUTHORIZED);
+        }
+
+        //--- Check the email is consistent
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if ($parsedBody['email'] !== $user->getEmail()) {
+            trigger_error(__METHOD__ . "($uuid): Wrong email", E_USER_WARNING);
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(StatusCodeInterface::STATUS_UNAUTHORIZED);
+        }
+
+        //--- Check the passwords are consistent
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if ($parsedBody['password'] !== $parsedBody['password_confirm']) {
+            trigger_error(__METHOD__ . "($uuid): Not same passwords", E_USER_WARNING);
+            return $response
+                ->withHeader('Content-Type', 'application/json')
+                ->withStatus(StatusCodeInterface::STATUS_UNAUTHORIZED);
+        }
+
+        //--- Actually update the password (hash)
+        $newUser = $user->resetUuid();
+        $newUser->computeHash($parsedBody['password']);
+        $mapper->updatePassword($newUser);
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
