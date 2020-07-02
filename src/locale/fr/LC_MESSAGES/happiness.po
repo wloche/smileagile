@@ -50,7 +50,7 @@ msgstr "Corrigés"
 
 #: /tmp/cache/i18n/changelog.html.php:225
 msgid "Changed"
-msgstr "Modifié"
+msgstr "Modifiés"
 
 #: /tmp/cache/i18n/changelog-og.html.php:48
 msgid "The SmileAgile.io Changelog"
@@ -60,6 +60,8 @@ msgstr "Les changements sur SmileAgile.io"
 #: /tmp/cache/i18n/emails/mjml/footer.mjml.php:45
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:153
 #: /tmp/cache/i18n/emails/users.activated-account.txt.php:59
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:151
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:58
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:153
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:59
 #: /tmp/cache/i18n/layout.html.php:350 src/classes/Core/Locale.php:242
@@ -68,6 +70,7 @@ msgstr "par"
 
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:48
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:129
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:129
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:129
 #: /tmp/cache/i18n/layout.html.php:169
 msgid "Home"
@@ -75,6 +78,7 @@ msgstr "Accueil"
 
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:52
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:131
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:131
 #: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:176
 msgid "Documentation"
@@ -82,6 +86,7 @@ msgstr "Documentation"
 
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:56
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:133
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:133
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:133
 #: /tmp/cache/i18n/layout.html.php:246
 #: src/classes/Guest/ViewsController.php:149
@@ -90,6 +95,7 @@ msgstr "À propos"
 
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:60
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:135
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:135
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:135
 #: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:252
 msgid "Contact"
@@ -117,7 +123,7 @@ msgstr "Ton compte a été activé par l’administrateur."
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:63
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:143
-msgid "Click on the button bellow to log in."
+msgid "Click on the button below to log in."
 msgstr "Clique sur le bouton ci-dessous pour t’identifier."
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
@@ -126,8 +132,37 @@ msgstr "Clique sur le bouton ci-dessous pour t’identifier."
 #: /tmp/cache/i18n/layout.html.php:295
 #: /tmp/cache/i18n/users.account-workflow.html.php:197
 #: /tmp/cache/i18n/users.account-workflow.html.php:253
+#: /tmp/cache/i18n/users.reset-password.html.php:98
 msgid "Log in"
 msgstr "S'identifier"
+
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:43
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:40
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:38
+#: src/classes/Users/ViewsController.php:64
+msgid "Forgotten Password"
+msgstr "Mot de passe oublié"
+
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:55
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:67
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:137
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
+msgid "Reset your password"
+msgstr "Ré-initialiser ton mot de passe"
+
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:59
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:139
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:43
+msgid "You have requested a new password for your account."
+msgstr "Tu as demandé un nouveau mot de passe pour ton compte."
+
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:61
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:141
+msgid ""
+"Click on the button below to confirm your request and choose a new password."
+msgstr ""
+"Clique sur le bouton ci-dessous pour confirmer ta demande et choisir un mot "
+"de passe."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:43
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:55
@@ -151,8 +186,8 @@ msgstr "Tu y es presque !"
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:141
-msgid "Click on the button bellow to validate your email."
-msgstr "Clique sur le bouton ci-dessous pour valider ton mal."
+msgid "Click on the button below to validate your email."
+msgstr "Clique sur le bouton ci-dessous pour valider ton mél."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:63
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
@@ -164,6 +199,14 @@ msgstr "Une fois ton mél confirmé, l’administrateur pourra valider ton compt
 msgid "Copy the following URL into your favorite web browser to log in."
 msgstr ""
 "Copie cette URL dans le navigateur Internet de ton choix pour t’identifier."
+
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:45
+msgid ""
+"Copy the following URL into your favorite web browser to confirm your reset "
+"and choose a new password."
+msgstr ""
+"Copie cette URL dans le navigateur Internet de ton choix pour confirmer ta "
+"demande et choisir un mot de passe."
 
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:45
 msgid ""
@@ -1261,7 +1304,8 @@ msgstr "Essaie le gratuitement : tu vas adorer !"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:64
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:141
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
-#: /tmp/cache/i18n/layout.html.php:289 src/classes/Users/ViewsController.php:70
+#: /tmp/cache/i18n/layout.html.php:289
+#: src/classes/Users/ViewsController.php:115
 msgid "Sign up"
 msgstr "S'inscrire"
 
@@ -1390,7 +1434,9 @@ msgstr "Mes équipes"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:126
 #: /tmp/cache/i18n/organization.html.php:178
 #: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:410
-#: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:150
+#: /tmp/cache/i18n/user.html.php:485 /tmp/cache/i18n/users.auth.html.php:155
+#: /tmp/cache/i18n/users.forgotten-password.html.php:112
+#: /tmp/cache/i18n/users.reset-password.html.php:221
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
 msgid "Submit"
 msgstr "Soumettre"
@@ -1841,6 +1887,7 @@ msgid "Organization name here..."
 msgstr "Nom du département..."
 
 #: /tmp/cache/i18n/organization.html.php:110
+#: /tmp/cache/i18n/users.forgotten-password.html.php:95
 msgid "The name is mandatory"
 msgstr "Le nom est requis"
 
@@ -1874,6 +1921,7 @@ msgstr "Nom du fichier..."
 #: /tmp/cache/i18n/team.html.php:404
 #: /tmp/cache/i18n/teams.comments.html.php:203
 #: /tmp/cache/i18n/teams.html.php:169 /tmp/cache/i18n/user.html.php:443
+#: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1930,6 +1978,8 @@ msgid "Votes #"
 msgstr "Nb votes"
 
 #: /tmp/cache/i18n/survey.html.php:180 /tmp/cache/i18n/users.auth.html.php:65
+#: /tmp/cache/i18n/users.forgotten-password.html.php:65
+#: /tmp/cache/i18n/users.reset-password.html.php:115
 #: /tmp/cache/i18n/users.signup.html.php:424
 #: /tmp/cache/i18n/users.sub-auth.html.php:62
 msgid ""
@@ -2249,21 +2299,29 @@ msgid "The user has been updated."
 msgstr "L’utilisateur a été modifé."
 
 #: /tmp/cache/i18n/user.html.php:86 /tmp/cache/i18n/user.html.php:94
-#: /tmp/cache/i18n/users.auth.html.php:109
-#: /tmp/cache/i18n/users.auth.html.php:117 /tmp/cache/i18n/users.html.php:95
-#: /tmp/cache/i18n/users.html.php:147 /tmp/cache/i18n/users.signup.html.php:126
+#: /tmp/cache/i18n/users.auth.html.php:114
+#: /tmp/cache/i18n/users.auth.html.php:122
+#: /tmp/cache/i18n/users.forgotten-password.html.php:81
+#: /tmp/cache/i18n/users.html.php:95 /tmp/cache/i18n/users.html.php:147
+#: /tmp/cache/i18n/users.reset-password.html.php:140
+#: /tmp/cache/i18n/users.reset-password.html.php:148
+#: /tmp/cache/i18n/users.signup.html.php:126
 #: /tmp/cache/i18n/users.signup.html.php:134
 #: /tmp/cache/i18n/users.sub-auth.html.php:82
 #: /tmp/cache/i18n/users.sub-auth.html.php:90
 msgid "Email"
 msgstr "Mél"
 
-#: /tmp/cache/i18n/user.html.php:102 /tmp/cache/i18n/users.signup.html.php:140
+#: /tmp/cache/i18n/user.html.php:102
+#: /tmp/cache/i18n/users.reset-password.html.php:154
+#: /tmp/cache/i18n/users.signup.html.php:140
 #: /tmp/cache/i18n/users.sub-auth.html.php:96
 msgid "This email is invalid"
 msgstr "Le mal est invalide"
 
-#: /tmp/cache/i18n/user.html.php:106 /tmp/cache/i18n/users.signup.html.php:144
+#: /tmp/cache/i18n/user.html.php:106
+#: /tmp/cache/i18n/users.reset-password.html.php:158
+#: /tmp/cache/i18n/users.signup.html.php:144
 #: /tmp/cache/i18n/users.sub-auth.html.php:100
 msgid "The email is mandatory"
 msgstr "Le mal est requis"
@@ -2424,6 +2482,7 @@ msgid "Your account is already active. You can proceed and Log in: %s."
 msgstr "Ton compte est déjà actif. Tu peux te loguer : %s."
 
 #: /tmp/cache/i18n/users.auth.html.php:71
+#: /tmp/cache/i18n/users.reset-password.html.php:121
 #: /tmp/cache/i18n/users.sub-auth.html.php:68
 msgid ""
 "Your credentials have failed: either your email or your password are "
@@ -2433,25 +2492,45 @@ msgstr ""
 "incorrects. Merci de réessayer."
 
 #: /tmp/cache/i18n/users.auth.html.php:85
-msgid "Authentication."
-msgstr "Authentification."
+msgid "Don't remember your password?"
+msgstr "Mot de passe oublié ?"
 
-#: /tmp/cache/i18n/users.auth.html.php:93
+#: /tmp/cache/i18n/users.auth.html.php:90
+#: /tmp/cache/i18n/users.reset-password.html.php:73
+#: /tmp/cache/i18n/users.reset-password.html.php:132
+msgid "Forgotten password"
+msgstr "Mot de passe oublié"
+
+#: /tmp/cache/i18n/users.auth.html.php:98
 msgid "Your email is required."
 msgstr "Ton mél est requis."
 
-#: /tmp/cache/i18n/users.auth.html.php:101
+#: /tmp/cache/i18n/users.auth.html.php:106
 msgid "Your password is required."
 msgstr "Ton mot de passe est requis."
 
-#: /tmp/cache/i18n/users.auth.html.php:129
-#: /tmp/cache/i18n/users.auth.html.php:137
+#: /tmp/cache/i18n/users.auth.html.php:134
+#: /tmp/cache/i18n/users.auth.html.php:142
+#: /tmp/cache/i18n/users.reset-password.html.php:168
+#: /tmp/cache/i18n/users.reset-password.html.php:176
 #: /tmp/cache/i18n/users.signup.html.php:154
 #: /tmp/cache/i18n/users.signup.html.php:162
 #: /tmp/cache/i18n/users.sub-auth.html.php:110
 #: /tmp/cache/i18n/users.sub-auth.html.php:118
 msgid "Password"
 msgstr "Mot de passe"
+
+#: /tmp/cache/i18n/users.forgotten-password.html.php:71
+msgid ""
+"If your email is registered, you'll receive soon an email to reset your "
+"password."
+msgstr ""
+"Si une adresse mél correspond, tu recevras un mél pour changer ton mot de "
+"passe."
+
+#: /tmp/cache/i18n/users.forgotten-password.html.php:89
+msgid "Your email..."
+msgstr "Ton mél...."
 
 #: /tmp/cache/i18n/users.html.php:114 /tmp/cache/i18n/users.html.php:166
 msgid "Created on"
@@ -2469,6 +2548,43 @@ msgstr "Validé le"
 msgid "Connected on"
 msgstr "Connecté le"
 
+#: /tmp/cache/i18n/users.reset-password.html.php:68
+#: /tmp/cache/i18n/users.reset-password.html.php:127
+msgid ""
+"Your token has expired. Please request a new one via the forgotten password "
+"link."
+msgstr ""
+"Ton jeton est expiré. Merci de reiterer ta demande via le lien de mot de "
+"passe oublié"
+
+#: /tmp/cache/i18n/users.reset-password.html.php:87
+#, php-format
+msgid "Your password is reset! You can proceed and Log in: %s."
+msgstr "Ton mot de passe a été ré-initialisé. Tu peux te loguer : %s."
+
+#: /tmp/cache/i18n/users.reset-password.html.php:182
+#: /tmp/cache/i18n/users.signup.html.php:168
+#: /tmp/cache/i18n/users.sub-auth.html.php:124
+msgid "The password is mandatory"
+msgstr "Le mot de passe est requis"
+
+#: /tmp/cache/i18n/users.reset-password.html.php:192
+#: /tmp/cache/i18n/users.reset-password.html.php:200
+#: /tmp/cache/i18n/users.signup.html.php:178
+#: /tmp/cache/i18n/users.signup.html.php:186
+msgid "Confirm password"
+msgstr "Saisie le mot de passe à nouveau"
+
+#: /tmp/cache/i18n/users.reset-password.html.php:206
+#: /tmp/cache/i18n/users.signup.html.php:192
+msgid "The confirmed password is mandatory"
+msgstr "La vérification du mot de passe est requise"
+
+#: /tmp/cache/i18n/users.reset-password.html.php:210
+#: /tmp/cache/i18n/users.signup.html.php:196
+msgid "The confirmed password is not identical to the password"
+msgstr "Les mots de passe ne sont pas identiques"
+
 #: /tmp/cache/i18n/users.signup.html.php:85
 msgid "Account"
 msgstr "Compte"
@@ -2476,24 +2592,6 @@ msgstr "Compte"
 #: /tmp/cache/i18n/users.signup.html.php:94
 msgid "Profile"
 msgstr "Profil"
-
-#: /tmp/cache/i18n/users.signup.html.php:168
-#: /tmp/cache/i18n/users.sub-auth.html.php:124
-msgid "The password is mandatory"
-msgstr "Le mot de passe est requis"
-
-#: /tmp/cache/i18n/users.signup.html.php:178
-#: /tmp/cache/i18n/users.signup.html.php:186
-msgid "Confirm password"
-msgstr "Saisie le mot de passe à nouveau"
-
-#: /tmp/cache/i18n/users.signup.html.php:192
-msgid "The confirmed password is mandatory"
-msgstr "La vérification du mot de passe est requise"
-
-#: /tmp/cache/i18n/users.signup.html.php:196
-msgid "The confirmed password is not identical to the password"
-msgstr "Les mots de passe ne sont pas identiques"
 
 #: /tmp/cache/i18n/users.signup.html.php:328
 #, php-format
@@ -2672,6 +2770,11 @@ msgstr "%s : Ton compte a été activaté"
 msgid "%s: Email validation"
 msgstr "%s : Vérification du mél"
 
+#: src/classes/Core/Message/ForgottenPassword.php:23
+#, php-format
+msgid "%s: Forgotten Password"
+msgstr "%s : Mot de passe oublié"
+
 #: src/classes/Guest/Changelog.php:50
 #, php-format
 msgid "The file \"%s\" is missing, hence cannot be parsed."
@@ -2701,18 +2804,25 @@ msgstr "%s : Contact"
 msgid "Create an organization"
 msgstr "Créer un département"
 
-#: src/classes/Users/ViewsController.php:52
+#: src/classes/Users/ViewsController.php:47
 msgid "Authentication"
 msgstr "Authentification"
 
-#: src/classes/Users/ViewsController.php:111
+#: src/classes/Users/ViewsController.php:96
+msgid "Reset Password"
+msgstr "Ré-initialiser le mot de passe"
+
+#: src/classes/Users/ViewsController.php:156
 msgid "Email validation"
 msgstr "Vérification du mél"
 
-#: src/classes/Users/ViewsController.php:133
-#: src/classes/Users/ViewsController.php:162
+#: src/classes/Users/ViewsController.php:178
+#: src/classes/Users/ViewsController.php:207
 msgid "Users administration"
 msgstr "Administration des utilisateurs"
+
+#~ msgid "Authentication."
+#~ msgstr "Authentification."
 
 #~ msgid "Book dead"
 #~ msgstr "Livre mort"
@@ -2731,16 +2841,6 @@ msgstr "Administration des utilisateurs"
 
 #~ msgid "Thank you."
 #~ msgstr "Merci."
-
-#~ msgid ""
-#~ "If an email matches our records, you'll receive an email to reset your "
-#~ "password."
-#~ msgstr ""
-#~ "Si une adresse mél correspond, tu recevras un mél pour changer ton mot de "
-#~ "passe."
-
-#~ msgid "Forgot your password?"
-#~ msgstr "Mot de passe oublié ?"
 
 #~ msgid "Go to the survey"
 #~ msgstr "Aller au sondage"
