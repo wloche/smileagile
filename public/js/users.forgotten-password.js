@@ -149,16 +149,6 @@ class ForgottenPassword {
             elt.addClass("is-danger");
         }
     }
-
-    getId() {
-        const pathname = window.location.pathname;
-
-        const path = pathname.split("/");
-        if (path[2] !== "organizations") {
-            return null;
-        }
-        return path[3];
-    }
 }
 
 $(document).ready(function() {

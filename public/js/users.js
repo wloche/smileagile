@@ -27,7 +27,7 @@ class Users {
 
     /**
      * Extract the user ID
-     * @param id string f.e. team-2
+     * @param id string f.e. user-2
      * @returns {null|string}
      */
     getUserId(id) {

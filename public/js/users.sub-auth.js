@@ -66,8 +66,6 @@ class UsersSubAuth {
         }).done(function (data, textStatus, jqXHR) {
             if (callbackDone) {
                 callbackDone();
-            } else {
-                window.location.href = window.location.href + "?auth-passed=1";
             }
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
