@@ -7,6 +7,7 @@
 
 namespace Auth;
 
+use Core\Settings;
 use Lcobucci\JWT\Parser;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
@@ -99,7 +100,9 @@ class AclMiddleware implements MiddlewareInterface
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
             $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
-            return $handler->handle($request);
+            return $handler->handle($request)
+                ->withHeader('Cache-Control', 'public')
+                ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
         }
 
         $resource = $request->getAttribute('resource');
@@ -124,14 +127,16 @@ class AclMiddleware implements MiddlewareInterface
         }
 
         if (is_array($token) && array_key_exists('exp', $token)) {
-            //--- Add an expires header, 10s prior to the token, forcing the page refresh
-            $expDate = date(DATE_RFC2822, $token['exp'] - 10);
+            //--- Add a Cache-Control header, to make sure the page is not locally stored/cached
             return $handler
                 ->handle($request->withAttribute('loggedUserId', $this->userId))
-                ->withHeader('Expires', $expDate);
+                ->withHeader('Cache-Control', 'no-store');
         }
 
-        return $handler->handle($request->withAttribute('loggedUserId', $this->userId));
+        return $handler
+            ->handle($request->withAttribute('loggedUserId', $this->userId))
+            ->withHeader('Cache-Control', 'public')
+            ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
     }
 
     /**

@@ -80,8 +80,11 @@ final class Settings implements \ArrayAccess
             'thickness' => 3,
             'pin_thickness' => 5
         ],
+        'http_cache' => [
+            'max_age' => 60*60*24 // (11) seconds before the page expires
+        ],
         'jwt' => [
-            'expiration' => 6000 // seconds before the token expires
+            'expiration' => 60*60 // (1h) seconds before the token expires
         ],
         'token' => [
             'expiration' => 'PT15M' // 15 min, @see https://www.php.net/manual/en/dateinterval.construct.php
