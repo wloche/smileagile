@@ -12,7 +12,7 @@ Well... I showed my Excel charts and I had a victory feeling :).
 ## Examples
 Being French, my scale starts at 0. For 2 reasons:
 * 1 star at the Michelin Guide is already something!!
-* Starting at 0, my team mates have to choose between 2 which is bellow the average and 3, above it.
+* Starting at 0, my teammates have to choose between 2 which is below the average and 3, above it.
 
 ### The Happy team
 ![alt test](public/images/documentation/chart-happy.png)
