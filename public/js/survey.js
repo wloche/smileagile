@@ -108,17 +108,7 @@ class Surveys {
     }
 
     getTeamId() {
-        const pathname = window.location.pathname;
-
-        const path = pathname.split("/");
-        if (path[2] !== "teams") {
-            return null;
-        }
-        if (path[4] !== "surveys") {
-            return null;
-        }
-
-        return path[3];
+        return new Main().getNextUriPart('/views/teams');
     }
 
     closeSurvey(uuid) {
