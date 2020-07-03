@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#512] health endpoint by @wloche | DevOps, bug
-- [#518] HTML error on MSIE Edge by @wloche | bug
+- [#518] HTML error on MSIE 11 by @wloche | bug
 
 ## [0.35.x] - 2020-06-24
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/36)
