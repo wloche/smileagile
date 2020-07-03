@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
+## [0.37.x] - 2020-06-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/38)
+> "Forgot your password?" flow
+
+### Added
+- [#338] Add a link "Forgot your password?" by @wloche | UI, security
+
+### Changed
+- [#526]Tech Debt: refactoring by @wloche | refactoring
+
+### Fixed
+- [#524] French translation by @wloche | bug, documentation, translations
+
 ## [0.36.x] - 2020-06-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/37)
 > API to add an organization
