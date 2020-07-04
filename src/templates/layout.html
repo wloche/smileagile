@@ -65,6 +65,25 @@
 </head>
 <body>
 
+{% if isMSIE() %}
+<script src="{{ asset('/js/modernizr-es6object.min.js') }}"></script>
+<script>
+$(document).ready(function() {
+    if (Modernizr.es6object) {
+        //# My bad :)
+        $('#es6-required').addClass('is-hidden');
+    } else {
+        //# That was for real :p
+        $("html, body").animate(
+            { scrollTop: "0" }, 500);
+    }
+});
+</script>
+<div id="es6-required" class="notification is-danger">
+    {% trans "This website requires a browser ES6 compatible, it's about time for an upgrade :)." %}
+</div>
+{% endif %}
+
 <nav id="navbar" class="navbar{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         <a class="navbar-item" href="https://www.smileagile.io" title="SmileAgile.io">
