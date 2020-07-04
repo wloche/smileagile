@@ -1,5 +1,5 @@
 #: /tmp/cache/i18n/changelog.html.php:88
-#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:234
+#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:263
 #: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr ""
@@ -50,7 +50,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:58
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:153
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:59
-#: /tmp/cache/i18n/layout.html.php:350 src/classes/Core/Locale.php:242
+#: /tmp/cache/i18n/layout.html.php:379 src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
 
@@ -58,7 +58,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:129
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:129
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:129
-#: /tmp/cache/i18n/layout.html.php:169
+#: /tmp/cache/i18n/layout.html.php:198
 msgid "Home"
 msgstr ""
 
@@ -66,7 +66,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:131
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:131
-#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:176
+#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:205
 msgid "Documentation"
 msgstr ""
 
@@ -74,7 +74,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:133
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:133
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:133
-#: /tmp/cache/i18n/layout.html.php:246
+#: /tmp/cache/i18n/layout.html.php:275
 #: src/classes/Guest/ViewsController.php:149
 msgid "About"
 msgstr ""
@@ -83,7 +83,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:135
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:135
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:135
-#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:252
+#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:281
 msgid "Contact"
 msgstr ""
 
@@ -115,7 +115,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
-#: /tmp/cache/i18n/layout.html.php:295
+#: /tmp/cache/i18n/layout.html.php:324
 #: /tmp/cache/i18n/users.account-workflow.html.php:197
 #: /tmp/cache/i18n/users.account-workflow.html.php:253
 #: /tmp/cache/i18n/users.reset-password.html.php:98
@@ -984,7 +984,7 @@ msgstr ""
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:240
+#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:269
 #: /tmp/cache/i18n/users.signup.html.php:376
 #: /tmp/cache/i18n/users.signup.html.php:403
 #: src/classes/Guest/ViewsController.php:131
@@ -1161,7 +1161,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:64
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:141
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
-#: /tmp/cache/i18n/layout.html.php:289
+#: /tmp/cache/i18n/layout.html.php:318
 #: src/classes/Users/ViewsController.php:115
 msgid "Sign up"
 msgstr ""
@@ -1282,7 +1282,7 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:122
-#: /tmp/cache/i18n/layout.html.php:187 src/classes/Teams/ViewsController.php:62
+#: /tmp/cache/i18n/layout.html.php:216 src/classes/Teams/ViewsController.php:62
 msgid "My teams"
 msgstr ""
 
@@ -1626,54 +1626,60 @@ msgid ""
 "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:201
+#: /tmp/cache/i18n/layout.html.php:168
+msgid ""
+"This website requires a browser ES6 compatible, it's about time for an "
+"upgrade!"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:230
 #: src/classes/Organizations/ViewsController.php:43
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:215
+#: /tmp/cache/i18n/layout.html.php:244
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:226
+#: /tmp/cache/i18n/layout.html.php:255
 msgid "More"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:259
+#: /tmp/cache/i18n/layout.html.php:288
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:280
+#: /tmp/cache/i18n/layout.html.php:309
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:370
+#: /tmp/cache/i18n/layout.html.php:399
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:376 /tmp/cache/i18n/user.html.php:200
+#: /tmp/cache/i18n/layout.html.php:405 /tmp/cache/i18n/user.html.php:200
 #: /tmp/cache/i18n/users.signup.html.php:286
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:383
+#: /tmp/cache/i18n/layout.html.php:412
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:389 /tmp/cache/i18n/user.html.php:208
+#: /tmp/cache/i18n/layout.html.php:418 /tmp/cache/i18n/user.html.php:208
 #: /tmp/cache/i18n/users.signup.html.php:294
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:396
+#: /tmp/cache/i18n/layout.html.php:425
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:400
+#: /tmp/cache/i18n/layout.html.php:429
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:404
+#: /tmp/cache/i18n/layout.html.php:433
 msgid "Serbian"
 msgstr ""
 
