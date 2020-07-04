@@ -112,91 +112,97 @@ msgstr ""
 msgid "Vote"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:169
+#: /tmp/cache/i18n/layout.html.php:168
+msgid ""
+"This website requires a browser ES6 compatible, it's about time for an "
+"upgrade!"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:198
 msgid "Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:176
+#: /tmp/cache/i18n/layout.html.php:205
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:187
+#: /tmp/cache/i18n/layout.html.php:216
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:201
+#: /tmp/cache/i18n/layout.html.php:230
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:215
+#: /tmp/cache/i18n/layout.html.php:244
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:226
+#: /tmp/cache/i18n/layout.html.php:255
 msgid "More"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:234
+#: /tmp/cache/i18n/layout.html.php:263
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:240
+#: /tmp/cache/i18n/layout.html.php:269
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:246
+#: /tmp/cache/i18n/layout.html.php:275
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:252
+#: /tmp/cache/i18n/layout.html.php:281
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:259
+#: /tmp/cache/i18n/layout.html.php:288
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:280
+#: /tmp/cache/i18n/layout.html.php:309
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:289
+#: /tmp/cache/i18n/layout.html.php:318
 msgid "Sign up"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:295
+#: /tmp/cache/i18n/layout.html.php:324
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:350
+#: /tmp/cache/i18n/layout.html.php:379
 #: /tmp/cache/i18n/emails/layout.html.php:111
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:370
+#: /tmp/cache/i18n/layout.html.php:399
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:376
+#: /tmp/cache/i18n/layout.html.php:405
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:383
+#: /tmp/cache/i18n/layout.html.php:412
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:389
+#: /tmp/cache/i18n/layout.html.php:418
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:396
+#: /tmp/cache/i18n/layout.html.php:425
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:400
+#: /tmp/cache/i18n/layout.html.php:429
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:404
+#: /tmp/cache/i18n/layout.html.php:433
 msgid "Serbian"
 msgstr ""

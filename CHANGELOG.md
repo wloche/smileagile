@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#524] French translation by @wloche | bug, documentation, translations
+- [#522] JS error on MSIE 11 by @wloche | bug
 
 ## [0.36.x] - 2020-06-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/37)
