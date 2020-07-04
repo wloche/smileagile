@@ -71,6 +71,7 @@ class AppExtension extends AbstractExtension
             new TwigFunction('aclPermission',     [$this, 'aclPermission']),
             new TwigFunction('isLogged',          [$this, 'isLogged']),
             new TwigFunction('hasRole',           [$this, 'hasRole']),
+            new TwigFunction('isMSIE',   [$this, 'isMSIE']),
         ];
     }
 
@@ -179,6 +180,24 @@ class AppExtension extends AbstractExtension
             throw new Runtime(__METHOD__ . '(): Cannot be called when aclMiddleware is not set');
         }
         return $this->aclMiddleware->hasRole($role);
+    }
+
+    /**
+     * Check MSIE <= 11
+     * Which basically means the browser is not ES6 compliant :p
+     *
+     * @see https://wp-mix.com/php-detect-all-versions-ie/
+     * @see https://gist.github.com/douglascabral/6ee44fc02218936d32741f7c7f7f157e
+     *
+     * @return bool
+     */
+    public function isMSIE(): bool
+    {
+        $ua = htmlentities($_SERVER['HTTP_USER_AGENT'], ENT_QUOTES, 'UTF-8');
+        return (
+            preg_match('~MSIE|Internet Explorer~i', $ua)
+            || (strpos($ua, 'Trident/7.0') !== false && strpos($ua, 'rv:11.0') !== false)
+        );
     }
 
 }
