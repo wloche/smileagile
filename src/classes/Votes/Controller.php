@@ -63,9 +63,19 @@ class Controller extends \Core\Controller
             throw new Range('Vote cannot be inserted');
         }
 
+        $nbVotes = 0;
+        try {
+            $nbVotes = $mapper->getCountBySurveyId($survey->getSurveyId());
+        } catch (\Exception $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+        }
+
         $response->getBody()->write($newVote->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withHeader('X-Total-Count', $nbVotes)
+            ->withStatus(201);
     }
 
     /**

@@ -898,7 +898,7 @@ msgid ""
 "you: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:138
+#: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:184
 msgid "Read more about this product"
 msgstr ""
 
@@ -1970,35 +1970,35 @@ msgstr ""
 msgid "Wording"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:283 /tmp/cache/i18n/vote.html.php:150
+#: /tmp/cache/i18n/team.html.php:283 /tmp/cache/i18n/vote.html.php:196
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:287 /tmp/cache/i18n/vote.html.php:252
+#: /tmp/cache/i18n/team.html.php:287 /tmp/cache/i18n/vote.html.php:298
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:301 /tmp/cache/i18n/vote.html.php:156
+#: /tmp/cache/i18n/team.html.php:301 /tmp/cache/i18n/vote.html.php:202
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:258
+#: /tmp/cache/i18n/team.html.php:305 /tmp/cache/i18n/vote.html.php:304
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:319 /tmp/cache/i18n/vote.html.php:162
+#: /tmp/cache/i18n/team.html.php:319 /tmp/cache/i18n/vote.html.php:208
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:323 /tmp/cache/i18n/vote.html.php:264
+#: /tmp/cache/i18n/team.html.php:323 /tmp/cache/i18n/vote.html.php:310
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:337 /tmp/cache/i18n/vote.html.php:168
+#: /tmp/cache/i18n/team.html.php:337 /tmp/cache/i18n/vote.html.php:214
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:341 /tmp/cache/i18n/vote.html.php:270
+#: /tmp/cache/i18n/team.html.php:341 /tmp/cache/i18n/vote.html.php:316
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
@@ -2492,39 +2492,81 @@ msgstr ""
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:130
+#: /tmp/cache/i18n/vote.html.php:128 /tmp/cache/i18n/vote.html.php:130
+msgid "Trophy"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:132
+msgid ""
+"Congrats! You are the first one to vote. Spread the word about your well "
+"deserved trophy!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:138 /tmp/cache/i18n/vote.html.php:140
+msgid "Medal"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:142
+msgid ""
+"Yahoo, you got the second place today, spread the word about your well "
+"deserved second place!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:148 /tmp/cache/i18n/vote.html.php:150
+msgid "Award"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:152
+msgid ""
+"That was close, you complete the podium today, congrats! Spread the word on "
+"how you were so close!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:160
+msgid ";)"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:162
+msgid "Wink face"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:167
+msgid "You missed the podium, try to vote a bit earlier next time %winkIcon%!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:176
 msgid ""
 "If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:134
+#: /tmp/cache/i18n/vote.html.php:180
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
 "friends and scrum masters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:179
+#: /tmp/cache/i18n/vote.html.php:225
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:281
+#: /tmp/cache/i18n/vote.html.php:327
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:285
+#: /tmp/cache/i18n/vote.html.php:331
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:289
+#: /tmp/cache/i18n/vote.html.php:335
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:305
+#: /tmp/cache/i18n/vote.html.php:351
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:314
+#: /tmp/cache/i18n/vote.html.php:360
 msgid "Vote"
 msgstr ""
 
