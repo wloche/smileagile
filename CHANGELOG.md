@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
+## [0.38.x] - 2020-07-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/39)
+> Rewarding the first 3 voters
+
+### Added
+- [#523] Rewarding the first 3 voters by @wloche | UX, enhancement, votes
+
 ## [0.37.x] - 2020-07-05
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/38)
 > "Forgot your password?" flow
