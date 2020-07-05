@@ -35,6 +35,20 @@ class VotesTranslations {
 
 <div id="voting-complete" class="notification is-success is-hidden">
     {% trans "Thank you for voting!" %}
+
+    <div id="voted-nb_1" class="has-text-centered is-hidden">
+        <i class="fas fa-trophy" alt="{% trans 'Trophy' %}" title="{% trans 'Trophy' %}"></i> {% trans "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!" %}
+    </div>
+    <div id="voted-nb_2" class="has-text-centered is-hidden">
+        <i class="fas fa-medal" alt="{% trans 'Medal' %}" title="{% trans 'Medal' %}"></i> {% trans "Yahoo, you got the second place today, spread the word about your well deserved second place!" %}
+    </div>
+    <div id="voted-nb_3" class="has-text-centered is-hidden">
+        <i class="fas fa-award" alt="{% trans 'Award' %}" title="{% trans 'Award' %}"></i> {% trans "That was close, you complete the podium today, congrats! Spread the word on how you were so close!" %}
+    </div>
+    <div id="voted-nb_x" class="has-text-centered is-hidden">
+        {% set winkIcon %}<i class="far fa-smile-wink" alt="{% trans ';)' %}" title="{% trans 'Wink face' %}"></i>{% endset %}
+        {% trans %}You missed the podium, try to vote a bit earlier next time {{ winkIcon }}!{% endtrans %}
+    </div>
 </div>
 
 <article class="message is-info is-hidden" id="self-promotion">

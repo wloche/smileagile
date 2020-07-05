@@ -98,8 +98,9 @@ class Votes {
             type: "POST",
             data: JSON.stringify({ happiness: happiness, comment: comment }),
             contentType: "application/json; charset=utf-8"
-        }).done(function() {
-            new Votes().voted();
+        }).done(function(data, status, jqXHR) {
+            let nbVotes = jqXHR.getResponseHeader('X-Total-Count');
+            new Votes().voted(nbVotes);
         }).fail(function() {
             $( "#voting-error" ).show();
             $("#button-vote").removeClass("is-loading");
@@ -111,25 +112,21 @@ class Votes {
         return localStorage.getItem(this.getUuid()) != null;
     }
 
-    voted() {
+    voted(nbVotes) {
         localStorage.setItem(this.getUuid(), '1');
+
+        if (nbVotes < 1 || nbVotes > 3) {
+            nbVotes = 'x';
+        }
+        $("#voted-nb_" + nbVotes).removeClass('is-hidden');
+
         $("#voting-complete").show();
         $("#self-promotion").show();
         $("form[name=vote]").hide();
     }
 
     getUuid() {
-        const pathname = window.location.pathname;
-
-        const path = pathname.split("/");
-        if (path[2] !== "surveys") {
-            return null;
-        }
-        if (path[4] !== "votes") {
-            return null;
-        }
-
-        return path[3];
+        return new Main().getNextUriPart('/views/surveys');
     }
 
     resetNotifications() {
