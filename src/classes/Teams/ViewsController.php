@@ -88,6 +88,8 @@ class ViewsController extends \Core\Controller\Views
             $resource = (new Entity([], true))
             ->setSurveyPattern('%%TEAM%% Sprint %%LAST+1%%')
             ->setChartFilename('%%TEAM%% Happiness.png');
+
+            $userIds = [$request->getAttribute('loggedUserId')];
         } else {
             $resource = $request->getAttribute('resource');
             $title = $resource->getName();
@@ -99,11 +101,11 @@ class ViewsController extends \Core\Controller\Views
             if ($resource->getId() !== $team_id) {
                 throw new NotFound('Team does not exist');
             }
+
+            $userIds = $resource->getOwners()->getUserIds($resource);
         }
 
         $usersMapper = new \Users\Mapper($this->getModule('db'));
-        $userIds = $resource->getOwners()->getUserIds($resource);
-
         $this->getModule('view')->render($response, 'team.html', [
             'page_title' => $title,
             'team'       => $resource,
