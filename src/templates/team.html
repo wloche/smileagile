@@ -169,7 +169,7 @@ Edit a team
         </div>
         <div class="field-body">
             <div class="field">
-                {% if team.getOwners() is empty %}
+                {% if users is empty %}
                 <p class="is-danger">{% trans "No owners? How's that even possible?!" %}</p>
                 {% endif %}
                 {% for user in users %}
