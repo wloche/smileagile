@@ -2014,6 +2014,10 @@ msgstr ""
 msgid "No owners? How's that even possible?!"
 msgstr ""
 
+#: /tmp/cache/i18n/team.html.php:417
+msgid "Export/Import"
+msgstr ""
+
 #: /tmp/cache/i18n/teams.comments.html.php:95
 msgid "Show the votes with no comments"
 msgstr ""
