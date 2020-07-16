@@ -11,6 +11,7 @@ use Core\Env;
 
 use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
+use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
 use Core\Exception\NotImplemented;
@@ -188,21 +189,38 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws Forbidden
+     * @throws Range Non empty Surveys can only be deleted in DEV
      * @throws NotFound
      * @throws Runtime
+     * @throws Forbidden
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
         $survey_uuid = $args['survey_uuid'];
         $this->getModule('logger')->addInfo("DELETE survey#$survey_uuid");
 
-        if (!Env::isDev()) {
-            throw new Forbidden('Votes cannot only be deleted in DEV');
+        $mapperSurveys = new Mapper($this->getModule('db'));
+        $survey = $mapperSurveys->getByUuid($survey_uuid);
+
+        /** @var $team \Teams\Entity */
+        $team = $request->getAttribute('resource');
+
+        if ($survey->getTeamId() !== $team->getTeamId()) {
+            trigger_error(
+                __METHOD__ . "(): teamId={$team->getTeamId()}, SurveyUUID={$survey_uuid}. Team mismatched",
+                E_USER_WARNING
+            );
+            throw new NotFound("Survey uuid='{$survey_uuid}' does not exist");
         }
 
-        $mapper = new Mapper($this->getModule('db'));
-        $mapper->deleteByUuid($survey_uuid);
+        $mapperVotes = new \Votes\Mapper($this->getModule('db'));
+        $nbVotes = $mapperVotes->getCountBySurveyId($survey->getSurveyId());
+
+        if ($nbVotes) {
+            throw new Range('Non empty Surveys cannot be deleted');
+        }
+
+        $mapperSurveys->deleteByUuid($survey_uuid);
 
         return $response->withStatus(204);
     }
