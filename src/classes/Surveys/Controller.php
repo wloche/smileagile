@@ -220,7 +220,7 @@ class Controller extends \Core\Controller
             throw new Range('Non empty Surveys cannot be deleted');
         }
 
-        $mapperSurveys->deleteByUuid($survey_uuid);
+        $mapperSurveys->delete($survey);
 
         return $response->withStatus(204);
     }

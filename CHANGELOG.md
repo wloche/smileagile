@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
-## [0.40.x] - 2020-07-15
+## [0.40.x] - 2020-07-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > Allow deletion of a survey with no votes
 
