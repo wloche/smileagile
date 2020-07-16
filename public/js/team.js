@@ -119,6 +119,11 @@ class Team {
                 new Team().submit();
             }
         );
+        $("#button-export-import").click(
+            function () {
+                window.location.href = "/views/teams/" + new Team().getTeamId() + "/exportImport";
+            }
+        );
 
         $("#survey_pattern-info").click(function (event) {
             event.stopPropagation();
