@@ -302,7 +302,11 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            throw new Runtime("could not save record: {$stmt->errorInfo()}");
+            trigger_error(
+                "Cannot save the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                E_USER_WARNING
+            );
+            throw new Runtime("Cannot save the Survey");
         }
 
         $entity->setId($this->db->lastInsertId());
@@ -327,28 +331,23 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute($survey->toArray());
 
         if (!$result) {
-            throw new Runtime("could not save record: {$stmt->errorInfo()}");
+            trigger_error(
+                "Cannot update the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                E_USER_WARNING
+            );
+            throw new Runtime("Cannot update the Survey");
         }
     }
 
     /**
      * Delete a Survey
      *
-     * @param string $uuid
+     * @param Entity $survey
      *
-     * @throws NotFound
      * @throws Runtime
-     * @throws Forbidden
      */
-    public function deleteByUuid($uuid):void
+    public function delete(Entity $survey):void
     {
-        //--- Sanity + check it exists => NotFound
-        $survey = $this->getByUuid($uuid);
-
-        if (!Env::isDev()) {
-            throw new Forbidden('Surveys cannot only be deleted in DEV');
-        }
-
         //--- Delete the team
         $sql = "DELETE from survey
             where survey_id = :survey_id";
@@ -356,7 +355,11 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['survey_id' => $survey->getId()]);
 
         if (!$result) {
-            throw new Runtime("Cannot delete Team #{$survey->getId()}");
+            trigger_error(
+                "Cannot delete the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                E_USER_WARNING
+            );
+            throw new Runtime("Cannot delete the Survey");
         }
     }
 
