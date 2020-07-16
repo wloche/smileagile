@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > Allow deletion of a survey with no votes
 
+### Added
+- [#539] Button to export/import surveys and votes by @wloche | enhancement, teams
+
 ### Changed
 - [#536] Allow deletion of a survey with no votes by @wloche | enhancement, Surveys
 
