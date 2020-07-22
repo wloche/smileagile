@@ -164,6 +164,6 @@ class Team {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Team().init();
-});
+}
