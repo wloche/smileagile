@@ -146,8 +146,38 @@ class Main {
 
         return path[i];
     }
+
+    displayNotification() {
+        if (Notification.permission == 'granted') {
+            navigator.serviceWorker.getRegistration().then(function(reg) {
+                const title = 'New Survey 2!!';
+                const options = {
+                    "body": "There is a new survey. Willing to vote now?",
+                    // "icon": "/images/favicon-192.png",
+                    icon: "/images/teams/99lb.jpg",
+                    "vibrate": [200, 100, 200, 100, 200, 100, 400],
+                    "tag": "request",
+                    "actions": [
+                        { "action": "yes", "title": "Yes", "icon": "/images/check.png" },
+                        { "action": "no", "title": "No", "icon": "/images/times.png" }
+                    ],
+                    data: {
+                        dateOfArrival: Date.now(),
+                        primaryKey: 1
+                    }
+                }
+
+                reg.showNotification(title, options);
+            });
+        }
+    }
 }
 
 $(document).ready(function() {
+    // Notification.requestPermission(function(status) {
+    //     console.log('Notification permission status:', status);
+    // });
+
     new Main().init();
+    // new Main().displayNotification();
 });
