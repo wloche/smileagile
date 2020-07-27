@@ -66,7 +66,7 @@ class PublicPagesTest extends IntegrationTest
 
 
     /**
-     * Test GET /
+     * Check the Page/URI is accessible
      *
      * @test
      * @dataProvider publicPagesProvider
@@ -77,7 +77,7 @@ class PublicPagesTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
-    public function checkPublicPage($url): void
+    public function checkPageIsAccessible($url): void
     {
         $response = $this->getHttp()->request('GET', $url);
 
