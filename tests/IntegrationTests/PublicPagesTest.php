@@ -86,7 +86,10 @@ class PublicPagesTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
+        //--- Checks the service name is in the title
         $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+        //--- Checks the service name is NOT TWICE in the title
+        $this->assertNotRegExp('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
     }
 
 }
