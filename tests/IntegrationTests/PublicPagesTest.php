@@ -36,8 +36,9 @@ class PublicPagesTest extends IntegrationTest
             ['/views/guest/about'],
             ['/views/guest/contact'],
             ['/views/guest/bugs'],
-            ['/views/guest/signup'],
-            ['/views/guest/auth'],
+
+            ['/views/users/signup'],
+            ['/views/users/auth'],
             ['/views/users/forgotten-password'],
         ];
     }
@@ -85,7 +86,7 @@ class PublicPagesTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
-        $this->assertStringContainsStringIgnoringCase('<title>' . Env::getName(), $response->getBody());
+        $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
     }
 
 }
