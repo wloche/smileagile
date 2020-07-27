@@ -7,7 +7,10 @@
 
 namespace Tests\IntegrationTests;
 
-use GuzzleHttp\Client as HttpClient;
+use Core\Env;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\Runtime;
 use Tests\Core\IntegrationTest;
 
 /**
@@ -44,10 +47,9 @@ class PublicPagesTest extends IntegrationTest
      *
      * @test
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
-     * @throws \GuzzleHttp\Exception\GuzzleException
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function checkRoot(): void
     {
@@ -58,7 +60,7 @@ class PublicPagesTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
-        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . '</title>', $response->getBody());
+        $this->assertStringContainsStringIgnoringCase('<title>' . Env::getName() . '</title>', $response->getBody());
     }
 
 
@@ -69,6 +71,10 @@ class PublicPagesTest extends IntegrationTest
      * @dataProvider publicPagesProvider
      *
      * @param string $url URL to be tested from @see publicPagesProvider()
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function checkPublicPage($url): void
     {
@@ -79,7 +85,7 @@ class PublicPagesTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
-        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName(), $response->getBody());
+        $this->assertStringContainsStringIgnoringCase('<title>' . Env::getName(), $response->getBody());
     }
 
 }
