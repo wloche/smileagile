@@ -36,7 +36,7 @@ class ViewsController extends \Core\Controller\Views
     public function home(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.home.html', [
-            'page_title'     => Env::getName(),
+            'page_title'     => '',
             'no_page_header' => true
         ]);
 
@@ -55,7 +55,7 @@ class ViewsController extends \Core\Controller\Views
     public function wip(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'errors.wip.html', [
-            'page_title'     => sprintf(_('%s: Work In Progress'), Env::getName())
+            'page_title' => _('Work In Progress')
         ]);
 
         return $response;
@@ -73,7 +73,7 @@ class ViewsController extends \Core\Controller\Views
     public function documentation(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.documentation.html', [
-            'page_title'     => sprintf(_('%s: Documentation'), Env::getName())
+            'page_title' => _('Documentation')
         ]);
 
         return $response;
@@ -91,7 +91,7 @@ class ViewsController extends \Core\Controller\Views
     public function smStepByStep(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.sm-step-by-step.html', [
-            'page_title' => sprintf(_('%s: SM step by step'), Env::getName())
+            'page_title' => _('SM step by step')
         ]);
 
         return $response;
@@ -109,7 +109,7 @@ class ViewsController extends \Core\Controller\Views
     public function contact(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.contact.html', [
-            'page_title'        => sprintf(_('%s: Contact'), Env::getName()),
+            'page_title'        =>_('Contact'),
             'contact_webmaster' => Settings::getInstance()->contact_webmaster
         ]);
 
@@ -128,7 +128,7 @@ class ViewsController extends \Core\Controller\Views
     public function pricing(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.pricing.html', [
-            'page_title' => sprintf(_('%s: Pricing'), Env::getName())
+            'page_title' => _('Pricing')
         ]);
 
         return $response;
@@ -146,7 +146,7 @@ class ViewsController extends \Core\Controller\Views
     public function about(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.about.html', [
-            'page_title' => sprintf(_('About %s'), Env::getName())
+            'page_title' => _('About')
         ]);
 
         return $response;
@@ -171,7 +171,7 @@ class ViewsController extends \Core\Controller\Views
         $changelog->parse();
 
         $this->getModule('view')->render($response, 'changelog.html', [
-            'page_title'     => sprintf(_('%s: Changelog'), Env::getName()),
+            'page_title'     => _('Changelog'),
             'no_page_header' => true,
             'changelog'      => $changelog
         ]);

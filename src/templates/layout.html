@@ -24,7 +24,14 @@
     <meta name="twitter:site" content="@SmileAgile" />
     <meta name="twitter:creator" content="@wloche" />
 
-    <title>{{ page_title | escape }}</title>
+    {% if page_title %}
+        {% set titleTranslation %}
+        {% trans "%s: %s" %}
+        {% endset %}
+        <title>{{ var|default(titleTranslation|trans|format(serviceName(), page_title)) | escape }}</title>
+    {% else %}
+        <title>{{ serviceName() | escape }}</title>
+    {% endif %}
 
     {% if page_title != 'Error' %}
         {% include 'layout-alternate.html' %}
