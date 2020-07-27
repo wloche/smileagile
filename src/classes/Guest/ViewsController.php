@@ -128,7 +128,7 @@ class ViewsController extends \Core\Controller\Views
     public function pricing(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.pricing.html', [
-            'page_title'    => _('Pricing')
+            'page_title' => sprintf(_('%s: Pricing'), Env::getName())
         ]);
 
         return $response;
@@ -146,7 +146,7 @@ class ViewsController extends \Core\Controller\Views
     public function about(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.about.html', [
-            'page_title'    => _('About')
+            'page_title' => sprintf(_('About %s'), Env::getName())
         ]);
 
         return $response;
@@ -171,7 +171,7 @@ class ViewsController extends \Core\Controller\Views
         $changelog->parse();
 
         $this->getModule('view')->render($response, 'changelog.html', [
-            'page_title'     => _('Changelog'),
+            'page_title'     => sprintf(_('%s: Changelog'), Env::getName()),
             'no_page_header' => true,
             'changelog'      => $changelog
         ]);
