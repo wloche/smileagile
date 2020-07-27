@@ -7,6 +7,8 @@
 
 namespace Tests\IntegrationTests;
 
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\ClientException;
 use Teams\Entity;
@@ -29,6 +31,47 @@ class TeamTest extends IntegrationTest
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
+
+
+    /**
+     * Private Pages Provider
+     *
+     * @return array
+     */
+    public function privatePagesProvider(): array
+    {
+        return [
+            ['/views/teams'],
+            ['/views/teams/new'],
+        ];
+    }
+
+    /**
+     * Check the Page/URI is NOT accessible
+     *
+     * @test
+     * @dataProvider privatePagesProvider
+     *
+     * @param string $url URL to be tested from @see privatePagesProvider()
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkPageIsAccessible($url): void
+    {
+        $response = $this->getHttp()->request('GET', $url);
+
+        $this->assertEquals(200, $response->getStatusCode());
+
+        $contentType = $response->getHeaders()['Content-Type'][0];
+        $this->assertEquals('text/html; charset=UTF-8', $contentType);
+
+        //--- Checks the service name is in the title
+        $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+        //--- Checks the authentication is not required
+        $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+    }
 
     /**
      * Test POST /teams
