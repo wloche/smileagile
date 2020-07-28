@@ -7,7 +7,8 @@
 
 namespace Tests\IntegrationTests;
 
-use GuzzleHttp\Client as HttpClient;
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
 use GuzzleHttp\Exception\ClientException;
 use Teams\Entity;
 use \Core\Exception\Range;
@@ -17,18 +18,28 @@ use Tests\Core\IntegrationTest;
 /**
  * Class TeamTest
  *
+ * @uses CheckPagesAreAccessibleTrait::checkPageIsAccessible()
+ *
  * @package Tests\IntegrationTests
  */
 class TeamTest extends IntegrationTest
 {
     /** Generic methods for Teams */
     use TeamTrait;
+    /** Generic Check Pages Are Accessible test */
+    use CheckPagesAreAccessibleTrait;
 
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
+
+    /** @var \string[][] Accessible Pages */
+    private const ACCESSIBLE_PAGES_PROVIDER = [
+        ['/views/teams'],
+        ['/views/teams/new'],
+    ];
 
     /**
      * Test POST /teams
@@ -38,8 +49,8 @@ class TeamTest extends IntegrationTest
      * @return Entity
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function postTeam(): Entity
     {
@@ -55,8 +66,8 @@ class TeamTest extends IntegrationTest
      * @return Entity
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function postDupedTeam($team): Entity
     {
@@ -74,8 +85,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function deleteDupedTeam($team): void
@@ -96,8 +107,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function getTeams($team): void
     {
@@ -138,8 +149,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function getOneTeam($team): void
     {
@@ -174,8 +185,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function deleteTeam($team): void
@@ -198,8 +209,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function reDeleteTeam($team): void

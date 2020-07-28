@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Users;
 
-use Core\Exception\Conflict;
 use Core\Exception\NotFound;
 use Core\Exception\Runtime;
 use Core\Exception\Range;
@@ -44,7 +43,7 @@ class ViewsController extends \Core\Controller\Views
     public function auth(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.auth.html', [
-            'page_title'    => _('Authentication'),
+            'page_title' => _('Authentication')
         ]);
 
         return $response;
@@ -61,7 +60,7 @@ class ViewsController extends \Core\Controller\Views
     public function forgottenPassword(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.forgotten-password.html', [
-            'page_title' => _('Forgotten Password'),
+            'page_title' => _('Forgotten Password')
         ]);
 
         return $response;
@@ -112,7 +111,7 @@ class ViewsController extends \Core\Controller\Views
     public function signup(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.signup.html', [
-            'page_title'    => _('Sign up'),
+            'page_title' => _('Signing up')
         ]);
 
         return $response;
