@@ -77,7 +77,7 @@ Changelog template
 
                 {% if release.hasAdded() %}
                 <div class="content">
-                    <h3 class="subtitle is-4">{% trans "Added" %}</h3>
+                    <p class="subtitle is-5">{% trans "Added" %}</p>
                     <p>
                         {{ release.getAdded()|raw }}
                     </p>
@@ -86,7 +86,7 @@ Changelog template
 
                 {% if release.hasFixed() %}
                 <div class="content">
-                    <h3 class="subtitle is-4">{% trans "Fixed" %}</h3>
+                    <p class="subtitle is-5">{% trans "Fixed" %}</p>
                     <p>
                         {{ release.getFixed()|raw }}
                     </p>
@@ -95,7 +95,7 @@ Changelog template
 
                 {% if release.hasChanged() %}
                 <div class="content">
-                    <h3 class="subtitle is-4">{% trans "Changed" %}</h3>
+                    <p class="subtitle is-5">{% trans "Changed" %}</p>
                     <p>
                         {{ release.getChanged()|raw }}
                     </p>
