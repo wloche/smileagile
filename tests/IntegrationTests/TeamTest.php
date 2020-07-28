@@ -9,7 +9,6 @@ namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
 use Core\Exception\Runtime;
-use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\ClientException;
 use Teams\Entity;
 use \Core\Exception\Range;
@@ -19,12 +18,16 @@ use Tests\Core\IntegrationTest;
 /**
  * Class TeamTest
  *
+ * @uses CheckPagesAreAccessibleTrait::checkPageIsAccessible()
+ *
  * @package Tests\IntegrationTests
  */
 class TeamTest extends IntegrationTest
 {
     /** Generic methods for Teams */
     use TeamTrait;
+    /** Generic Check Pages Are Accessible test */
+    use CheckPagesAreAccessibleTrait;
 
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
@@ -32,46 +35,11 @@ class TeamTest extends IntegrationTest
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
 
-
-    /**
-     * Private Pages Provider
-     *
-     * @return array
-     */
-    public function privatePagesProvider(): array
-    {
-        return [
-            ['/views/teams'],
-            ['/views/teams/new'],
-        ];
-    }
-
-    /**
-     * Check the Page/URI is NOT accessible
-     *
-     * @test
-     * @dataProvider privatePagesProvider
-     *
-     * @param string $url URL to be tested from @see privatePagesProvider()
-     *
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
-     */
-    public function checkPageIsAccessible($url): void
-    {
-        $response = $this->getHttp()->request('GET', $url);
-
-        $this->assertEquals(200, $response->getStatusCode());
-
-        $contentType = $response->getHeaders()['Content-Type'][0];
-        $this->assertEquals('text/html; charset=UTF-8', $contentType);
-
-        //--- Checks the service name is in the title
-        $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
-        //--- Checks the authentication is not required
-        $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
-    }
+    /** @var \string[][] Accessible Pages */
+    private const ACCESSIBLE_PAGES_PROVIDER = [
+        ['/views/teams'],
+        ['/views/teams/new'],
+    ];
 
     /**
      * Test POST /teams
@@ -81,8 +49,8 @@ class TeamTest extends IntegrationTest
      * @return Entity
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function postTeam(): Entity
     {
@@ -98,8 +66,8 @@ class TeamTest extends IntegrationTest
      * @return Entity
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function postDupedTeam($team): Entity
     {
@@ -117,8 +85,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function deleteDupedTeam($team): void
@@ -139,8 +107,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function getTeams($team): void
     {
@@ -181,8 +149,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      */
     public function getOneTeam($team): void
     {
@@ -217,8 +185,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function deleteTeam($team): void
@@ -241,8 +209,8 @@ class TeamTest extends IntegrationTest
      * @param Entity $team
      *
      * @throws Range
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Runtime
      *
      */
     public function reDeleteTeam($team): void

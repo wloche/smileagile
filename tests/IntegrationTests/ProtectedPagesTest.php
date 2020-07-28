@@ -7,10 +7,6 @@
 
 namespace Tests\IntegrationTests;
 
-use Core\Env;
-use Core\Exception\NotFound;
-use Core\Exception\Range;
-use Core\Exception\Runtime;
 use Tests\Core\IntegrationTest;
 
 /**
@@ -21,46 +17,17 @@ use Tests\Core\IntegrationTest;
 class ProtectedPagesTest extends IntegrationTest
 {
 
-    /**
-     * Private Pages Provider
-     *
-     * @return array
-     */
-    public function privatePagesProvider(): array
-    {
-        return [
-            ['/views/teams'],
-            ['/views/teams/add'],
+    /** Generic Check Pages Are Accessible test */
+    use CheckPagesAreAccessibleTrait;
 
-            ['/views/organizations'],
+    /** @var \string[][] Accessible Pages */
+    private const ACCESSIBLE_PAGES_PROVIDER = [
+        ['/views/teams', true],
+        ['/views/teams/add', true],
 
-            ['/views/users'],
-        ];
-    }
+        ['/views/organizations', true],
 
-    /**
-     * Check the Page/URI is NOT accessible
-     *
-     * @test
-     * @dataProvider privatePagesProvider
-     *
-     * @param string $url URL to be tested from @see privatePagesProvider()
-     *
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
-     */
-    public function checkPageIsNotAccessible($url): void
-    {
-        $response = $this->getHttp()->request('GET', $url);
-
-        $this->assertEquals(200, $response->getStatusCode());
-
-        $contentType = $response->getHeaders()['Content-Type'][0];
-        $this->assertEquals('text/html; charset=UTF-8', $contentType);
-
-        //--- Checks 'Authentication' is requested
-        $this->assertRegExp('/<title>.*' . Env::getName() . '.+' . 'Authentication.*<\/title>/i', $response->getBody());
-    }
+        ['/views/users', true],
+    ];
 
 }
