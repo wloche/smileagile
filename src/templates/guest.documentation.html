@@ -4,14 +4,16 @@ Documentation
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="list is-hoverable">
-    <a class="list-item" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>
-    <a class="list-item" href="#product">{% trans "Product" %}</a>
-    <a class="list-item" href="#storage">{% trans "Storage" %}</a>
-    <a class="list-item" href="#coding">{% trans "Coding" %}</a>
-    <a class="list-item" href="#roles">{% trans "Roles" %}</a>
-    <a class="list-item" href="#translations">{% trans "Translations" %}</a>
-</div>
+<article class="panel is-link">
+    <a class="panel-block" href="{{ url_for('guest.smStepByStep') }}">
+        <span class="panel-icon"><i class="fas fa-arrow-circle-right" aria-hidden="true"></i></span>
+        {% trans "Scrum Master: Step by step" %}</a>
+    <a class="panel-block" href="#product">{% trans "Product" %}</a>
+    <a class="panel-block" href="#storage">{% trans "Storage" %}</a>
+    <a class="panel-block" href="#coding">{% trans "Coding" %}</a>
+    <a class="panel-block" href="#roles">{% trans "Roles" %}</a>
+    <a class="panel-block" href="#translations">{% trans "Translations" %}</a>
+</article>
 
 <div class="columns is-desktop">
 

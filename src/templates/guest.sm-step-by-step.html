@@ -5,16 +5,21 @@ Documentation
 
 {% block content %}
 {% set counter = 0 %}
-<div class="list is-hoverable">
-    <a class="list-item" href="{{ url_for('guest.documentation') }}">{% trans "Back to the main documentation" %}</a>
-    <a class="list-item" href="#sign-up">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Sign up" %}</a>
-    <a class="list-item" href="#email-validation">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Validate your email" %}</a>
-    <a class="list-item" href="#add-team">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a team" %}</a>
-    <a class="list-item" href="#add-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create the 1st Survey" %}</a>
-    <a class="list-item" href="#share-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Share the survey" %}</a>
-    <a class="list-item" href="#close-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Close the survey" %}</a>
-    <a class="list-item" href="#charts-comments">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Enjoy the results" %}</a>
-</div>
+
+<article class="panel is-link">
+    <a class="panel-block" href="{{ url_for('guest.documentation') }}">
+        <span class="panel-icon"><i class="fas fa-arrow-circle-left" aria-hidden="true"></i></span>
+        {% trans "Back to the main documentation" %}
+    </a>
+    <a class="panel-block" href="#sign-up">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Sign up" %}</a>
+    <a class="panel-block" href="#email-validation">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Validate your email" %}</a>
+    <a class="panel-block" href="#add-team">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a team" %}</a>
+    <a class="panel-block" href="#add-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create the 1st Survey" %}</a>
+    <a class="panel-block" href="#share-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Share the survey" %}</a>
+    <a class="panel-block" href="#close-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Close the survey" %}</a>
+    <a class="panel-block" href="#charts-comments">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Enjoy the results" %}</a>
+</article>
+
 {#
     Buttons
 #}
