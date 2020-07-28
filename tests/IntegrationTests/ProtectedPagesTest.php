@@ -20,7 +20,7 @@ class ProtectedPagesTest extends IntegrationTest
     /** Generic Check Pages Are Accessible test */
     use CheckPagesAreAccessibleTrait;
 
-    /** @var \string[][] Accessible Pages */
+    /** @var string[] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/teams', true],
         ['/views/teams/add', true],

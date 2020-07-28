@@ -7,10 +7,6 @@
 
 namespace Tests\IntegrationTests;
 
-use Core\Env;
-use Core\Exception\NotFound;
-use Core\Exception\Range;
-use Core\Exception\Runtime;
 use Tests\Core\IntegrationTest;
 
 /**
@@ -24,7 +20,7 @@ class PublicPagesTest extends IntegrationTest
     /** Generic Check Pages Are Accessible test */
     use CheckPagesAreAccessibleTrait;
 
-    /** @var \string[][] Accessible Pages */
+    /** @var string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/guest/documentation'],
         ['/views/guest/documentation/ScrumMaster-StepByStep'],

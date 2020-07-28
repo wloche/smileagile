@@ -10,8 +10,6 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
-use GuzzleHttp\Exception\ClientException;
-use Teams\Entity as TeamsEntity;
 
 /**
  * Trait CheckPagesAreAccessibleTrait
@@ -49,10 +47,6 @@ trait CheckPagesAreAccessibleTrait
      *
      * @param string $url    URL to be tested from @see accessiblePagesProvider()
      * @param bool   $isAuth Is this URL the authentication page from @see accessiblePagesProvider()
-     *
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
      */
     public function checkPageIsAccessible($url, $isAuth = false): void
     {
