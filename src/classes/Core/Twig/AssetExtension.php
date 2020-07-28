@@ -22,7 +22,7 @@ class AssetExtension extends AbstractExtension
     private const VENDORS = [
         [
             'prefix' => 'bulma',
-            'version' => '0.8.0'
+            'version' => '0.9.0'
         ],
         [
             'prefix' => 'clipboard.min.js',
