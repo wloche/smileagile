@@ -26,7 +26,7 @@ Documentation
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "'Regular' user" %}</h2>
+                    <p class="subtitle is-3">{% trans "'Regular' user" %}</p>
                     <p>
                         {% trans "The team member receive a URL from her/his scrum master, <em>e.g.</em>: "%}
                         <code>https://smileagile.io/views/surveys/38df06b0c39b5e13eb136383cf5167226261/votes</code>
@@ -38,7 +38,7 @@ Documentation
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Scrum Master" %}</h2>
+                    <p class="subtitle is-3">{% trans "Scrum Master" %}</p>
                     <p>
                         {% trans "As a scrum master, you have a dashboard of your teams to manage them and their surveys:" %}
                         <img class="screenshot" src="/images/documentation/product-myTeams-EN_v0.21.png" height="524" width="1226" alt="{% trans 'My teams dashboard' %}"/>
@@ -64,7 +64,7 @@ Documentation
                     <blockquote class="is-success">{% trans "Data Privacy and anonymous votes are the key of getting actual feedback." %}</blockquote>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Cookie" %}</h2>
+                    <p class="subtitle is-3">{% trans "Cookie" %}</p>
                     <p>
                         {% trans "One cookie is used to store the authentication token when you are logged in." %}
                         {% trans "Which applies to scrum masters only." %}
@@ -74,7 +74,7 @@ Documentation
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Local Storage" %}</h2>
+                    <p class="subtitle is-3">{% trans "Local Storage" %}</p>
                     <p>
                         {% trans "Local Storage is used to gently prevent a user from voting twice." %}
                         {% trans "Only the UUID of the survey is put, no data entered by the user is set." %}
@@ -92,7 +92,7 @@ Documentation
                     <blockquote class="is-success">{% trans "PHP is a controversial language... even better!" %}</blockquote>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "PHP" %}</h2>
+                    <p class="subtitle is-3">{% trans "PHP" %}</p>
                     <p>
                         {% trans "I chose PHP because it's by far the language I know the best." %}
                         {% trans "That being said, it's been a while since I coded for real!" %}
@@ -118,7 +118,7 @@ Documentation
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Swagger" %}</h2>
+                    <p class="subtitle is-3">{% trans "Swagger" %}</p>
                     <p>
                     {% trans "It's an issue in GitHub!" %}
                     </p>
@@ -135,26 +135,26 @@ Documentation
                     <blockquote class="is-success">{% trans "In short: keep it simple!" %}</blockquote>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "GUEST" %}</h2>
+                    <p class="subtitle is-3">{% trans "GUEST" %}</p>
                     <p>
                         {% trans "That's the default role, obviously with no need to log in." %}
                         {% trans "Guests can see the information (including this page!), but above all: can vote via the link created by the scrum master." %}
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "TEAMS.OWNER" %}</h2>
+                    <p class="subtitle is-3">{% trans "TEAMS.OWNER" %}</p>
                     <p>
                         {% trans "Basically the Scrum Master. This role allows the scrum master to manage her/his teams, manage the surveys and get the charts." %}
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "TEAMS.ADMIN" %}</h2>
+                    <p class="subtitle is-3">{% trans "TEAMS.ADMIN" %}</p>
                     <p>
                         {% trans "This role allows the logged user to edit any teams, even if this user is not the owner." %}
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "USERS.ADMIN" %}</h2>
+                    <p class="subtitle is-3">{% trans "USERS.ADMIN" %}</p>
                     <p>
                         {% trans "This role allows the logged user to approve the self-registered users." %}
                     </p>
@@ -173,7 +173,7 @@ Documentation
                     <blockquote class="is-success">{% trans "Willing to help and support a new language? You are more than welcome!" %}</blockquote>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Format" %}</h2>
+                    <p class="subtitle is-3">{% trans "Format" %}</p>
                     <p>
                         {% set gettext %}
                         {% trans "Not a big fan of re-inventing the wheel. I've been using %s for years and it helped me so greatly that I haven't tried to challenge it!" %}
@@ -182,7 +182,7 @@ Documentation
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "Tooling" %}</h2>
+                    <p class="subtitle is-3">{% trans "Tooling" %}</p>
                     <p>
                         {% set dotPo %}
                         {% trans "Of course you can edit the %s files manually but I personally like the help of tools." %}
@@ -196,7 +196,7 @@ Documentation
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-3">{% trans "How To" %}</h2>
+                    <p class="subtitle is-3">{% trans "How To" %}</p>
                     <blockquote class="is-danger">
                         {% set dotPo %}
                         {% trans "Because the Git repository is not public yet, contact the author to get the updated %s file." %}
@@ -214,7 +214,7 @@ Documentation
                         {{ var|default(poEditHowTo|trans|format('<a href="https://poedit.net/" rel="noreferrer" target="_blank">POEDIT</a>'))|raw }}
                     </p>
 
-                    <h3 class="subtitle is-4">{% trans "Improving an existing translation" %}</h3>
+                    <p class="subtitle is-5">{% trans "Improving an existing translation" %}</p>
 
                     <p>
                         {% trans "Opening the tool:" %}
@@ -254,7 +254,7 @@ Documentation
                         {% trans "I'll make sure your name is on the credits." %}
                     </p>
 
-                    <h3 class="subtitle is-4">{% trans "Translate to a new language" %}</h3>
+                    <p class="subtitle is-5">{% trans "Translate to a new language" %}</p>
 
                     <p>
 
@@ -275,7 +275,7 @@ Documentation
                         <img class="screenshot" src="/images/documentation/i18n-10_poedit-new_language-save.png" height="367" width="642" alt="{% trans 'Save as...' %}"/>
                     </p>
 
-                    <h3 class="subtitle is-4">{% trans "Eager for a quick win?" %}</h3>
+                    <p class="subtitle is-5">{% trans "Eager for a quick win?" %}</p>
                     
                     <p>
                         {% trans "The most used page is by far the vote one." %}
