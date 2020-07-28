@@ -9,11 +9,11 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3.1\n"
+"X-Generator: Poedit 2.4\n"
 "Plural-Forms: nplurals=2; plural=(n >= 2);\n"
 
 #: /tmp/cache/i18n/changelog.html.php:88
-#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:263
+#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:283
 #: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr "Changelog"
@@ -64,7 +64,7 @@ msgstr "Les changements sur SmileAgile.io"
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:58
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:153
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:59
-#: /tmp/cache/i18n/layout.html.php:379 src/classes/Core/Locale.php:242
+#: /tmp/cache/i18n/layout.html.php:399 src/classes/Core/Locale.php:242
 msgid "by"
 msgstr "par"
 
@@ -72,7 +72,7 @@ msgstr "par"
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:129
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:129
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:129
-#: /tmp/cache/i18n/layout.html.php:198
+#: /tmp/cache/i18n/layout.html.php:218
 msgid "Home"
 msgstr "Accueil"
 
@@ -80,7 +80,8 @@ msgstr "Accueil"
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:131
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:131
-#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:205
+#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:225
+#: src/classes/Guest/ViewsController.php:76
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -88,7 +89,7 @@ msgstr "Documentation"
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:133
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:133
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:133
-#: /tmp/cache/i18n/layout.html.php:275
+#: /tmp/cache/i18n/layout.html.php:295
 #: src/classes/Guest/ViewsController.php:149
 msgid "About"
 msgstr "À propos"
@@ -97,7 +98,8 @@ msgstr "À propos"
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:135
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:135
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:135
-#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:281
+#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:301
+#: src/classes/Guest/ViewsController.php:112
 msgid "Contact"
 msgstr "Contact"
 
@@ -129,7 +131,7 @@ msgstr "Clique sur le bouton ci-dessous pour t’identifier."
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
-#: /tmp/cache/i18n/layout.html.php:324
+#: /tmp/cache/i18n/layout.html.php:344
 #: /tmp/cache/i18n/users.account-workflow.html.php:197
 #: /tmp/cache/i18n/users.account-workflow.html.php:253
 #: /tmp/cache/i18n/users.reset-password.html.php:98
@@ -139,7 +141,7 @@ msgstr "S'identifier"
 #: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:43
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:40
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:38
-#: src/classes/Users/ViewsController.php:64
+#: src/classes/Users/ViewsController.php:63
 msgid "Forgotten Password"
 msgstr "Mot de passe oublié"
 
@@ -251,6 +253,7 @@ msgid "And maybe to help you keeping the good mood..."
 msgstr "Et pour t’aider à conserver ta bonne humeur..."
 
 #: /tmp/cache/i18n/errors.wip.html.php:65
+#: src/classes/Guest/ViewsController.php:58
 msgid "Work In Progress"
 msgstr "En construction"
 
@@ -1101,7 +1104,7 @@ msgstr "Me contacter"
 msgid "Go to the contact page"
 msgstr "Aller aux contacts"
 
-#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:269
+#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:289
 #: /tmp/cache/i18n/users.signup.html.php:376
 #: /tmp/cache/i18n/users.signup.html.php:403
 #: src/classes/Guest/ViewsController.php:131
@@ -1304,8 +1307,7 @@ msgstr "Essaie le gratuitement : tu vas adorer !"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:64
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:141
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
-#: /tmp/cache/i18n/layout.html.php:318
-#: src/classes/Users/ViewsController.php:115
+#: /tmp/cache/i18n/layout.html.php:338
 msgid "Sign up"
 msgstr "S'inscrire"
 
@@ -1427,7 +1429,7 @@ msgid "Enjoy the results"
 msgstr "Mets en plein la vue"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:122
-#: /tmp/cache/i18n/layout.html.php:216 src/classes/Teams/ViewsController.php:62
+#: /tmp/cache/i18n/layout.html.php:236 src/classes/Teams/ViewsController.php:62
 msgid "My teams"
 msgstr "Mes équipes"
 
@@ -1796,7 +1798,12 @@ msgid ""
 "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr "Entre crochets, les votes sur 5, suivi du commentaire."
 
-#: /tmp/cache/i18n/layout.html.php:168
+#: /tmp/cache/i18n/layout.html.php:94
+#, php-format
+msgid "%s: %s"
+msgstr "%s : %s"
+
+#: /tmp/cache/i18n/layout.html.php:188
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
@@ -1804,54 +1811,54 @@ msgstr ""
 "Ce site nécessite un navigateur compatible avec ES6, il est grand temps de "
 "mettre à jour le tien !"
 
-#: /tmp/cache/i18n/layout.html.php:230
+#: /tmp/cache/i18n/layout.html.php:250
 #: src/classes/Organizations/ViewsController.php:43
 msgid "My organizations"
 msgstr "Mes départements"
 
-#: /tmp/cache/i18n/layout.html.php:244
+#: /tmp/cache/i18n/layout.html.php:264
 msgid "Users"
 msgstr "Utilisateurs"
 
-#: /tmp/cache/i18n/layout.html.php:255
+#: /tmp/cache/i18n/layout.html.php:275
 msgid "More"
 msgstr "Plus"
 
-#: /tmp/cache/i18n/layout.html.php:288
+#: /tmp/cache/i18n/layout.html.php:308
 msgid "Report an issue"
 msgstr "Signaler une anomalie"
 
-#: /tmp/cache/i18n/layout.html.php:309
+#: /tmp/cache/i18n/layout.html.php:329
 msgid "Log out"
 msgstr "Se déconnecter"
 
-#: /tmp/cache/i18n/layout.html.php:399
+#: /tmp/cache/i18n/layout.html.php:419
 msgid "German"
 msgstr "Allemand"
 
-#: /tmp/cache/i18n/layout.html.php:405 /tmp/cache/i18n/user.html.php:200
+#: /tmp/cache/i18n/layout.html.php:425 /tmp/cache/i18n/user.html.php:200
 #: /tmp/cache/i18n/users.signup.html.php:286
 msgid "English"
 msgstr "Anglais"
 
-#: /tmp/cache/i18n/layout.html.php:412
+#: /tmp/cache/i18n/layout.html.php:432
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: /tmp/cache/i18n/layout.html.php:418 /tmp/cache/i18n/user.html.php:208
+#: /tmp/cache/i18n/layout.html.php:438 /tmp/cache/i18n/user.html.php:208
 #: /tmp/cache/i18n/users.signup.html.php:294
 msgid "French"
 msgstr "Français"
 
-#: /tmp/cache/i18n/layout.html.php:425
+#: /tmp/cache/i18n/layout.html.php:445
 msgid "Hindi"
 msgstr "Hindi"
 
-#: /tmp/cache/i18n/layout.html.php:429
+#: /tmp/cache/i18n/layout.html.php:449
 msgid "Russian"
 msgstr "Russe"
 
-#: /tmp/cache/i18n/layout.html.php:433
+#: /tmp/cache/i18n/layout.html.php:453
 msgid "Serbian"
 msgstr "Serbe"
 
@@ -2841,46 +2848,43 @@ msgstr "%s : Mot de passe oublié"
 msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr "Le fichier \"%s\" est manquant et par conséquent ne peut être lu."
 
-#: src/classes/Guest/ViewsController.php:58
-#, php-format
-msgid "%s: Work In Progress"
-msgstr "%s : En construction"
-
-#: src/classes/Guest/ViewsController.php:76
-#, php-format
-msgid "%s: Documentation"
-msgstr "%s : Documentation"
-
 #: src/classes/Guest/ViewsController.php:94
-#, php-format
-msgid "%s: SM step by step"
-msgstr "%s : SM pas à pas"
-
-#: src/classes/Guest/ViewsController.php:112
-#, php-format
-msgid "%s: Contact"
-msgstr "%s : Contact"
+msgid "SM step by step"
+msgstr "SM pas à pas"
 
 #: src/classes/Organizations/ViewsController.php:67
 msgid "Create an organization"
 msgstr "Créer un département"
 
-#: src/classes/Users/ViewsController.php:47
+#: src/classes/Users/ViewsController.php:46
 msgid "Authentication"
 msgstr "Authentification"
 
-#: src/classes/Users/ViewsController.php:96
+#: src/classes/Users/ViewsController.php:95
 msgid "Reset Password"
 msgstr "Ré-initialiser le mot de passe"
 
-#: src/classes/Users/ViewsController.php:156
+#: src/classes/Users/ViewsController.php:114
+msgid "Signing up"
+msgstr "Inscription"
+
+#: src/classes/Users/ViewsController.php:155
 msgid "Email validation"
 msgstr "Vérification du mél"
 
-#: src/classes/Users/ViewsController.php:178
-#: src/classes/Users/ViewsController.php:207
+#: src/classes/Users/ViewsController.php:177
+#: src/classes/Users/ViewsController.php:206
 msgid "Users administration"
 msgstr "Administration des utilisateurs"
+
+#~ msgid "%s: Work In Progress"
+#~ msgstr "%s : En construction"
+
+#~ msgid "%s: Documentation"
+#~ msgstr "%s : Documentation"
+
+#~ msgid "%s: Contact"
+#~ msgstr "%s : Contact"
 
 #~ msgid "Authentication."
 #~ msgstr "Authentification."

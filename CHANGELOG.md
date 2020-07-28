@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > Optimizations based on Lighthouse's report
 
+### Added
+- [#546] Adding E2E tests on HTML pages by @wloche | enhancement testing
+
 ### Changed
 - [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
 
