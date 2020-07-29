@@ -129,8 +129,11 @@ class VotesTranslations {
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             {% if back_url %}
-            <a id="button-cancel" class="button is-dark is-medium is-outlined" type="button" href="{{ back_url }}">
-                {% trans 'Back' %}
+            <a class="button is-dark is-medium is-outlined" type="button" href="{{ back_url }}">
+                <span class="icon is-small">
+                    <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
+                </span>
+                <span>{% trans 'Back' %}</span>
             </a>
             {% endif %}
             <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">

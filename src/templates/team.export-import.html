@@ -72,7 +72,10 @@ Export/Import a team
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-back" class="button is-dark is-medium is-outlined" type="button">
-                {% trans 'Back' %}
+                <span class="icon is-small">
+                    <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
+                </span>
+                <span>{% trans 'Back' %}</span>
             </button>
             <button id="button-export" class="button is-primary is-medium" type="button">
                 {% trans 'Export' %}
