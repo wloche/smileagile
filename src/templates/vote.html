@@ -60,7 +60,7 @@ class VotesTranslations {
 </article>
 
 <form name="vote">
-    <h2 class="subtitle">
+    <p class="subtitle is-4">
         {% if team.getSurveyWording() == 0 %}
             {% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}
         {% elseif team.getSurveyWording() == 1 %}
@@ -70,7 +70,7 @@ class VotesTranslations {
         {% elseif team.getSurveyWording() == 3 %}
             {% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}
         {% endif %}
-    </h2>
+    </p>
 
     <div id="missing-happiness" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
@@ -106,7 +106,7 @@ class VotesTranslations {
         </div>
     </div>
 
-    <h2 class="subtitle">
+    <p class="subtitle is-4">
         {% if team.getSurveyWording() == 0 %}
             {% trans "2. What happened during this sprint that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 1 %}
@@ -116,7 +116,7 @@ class VotesTranslations {
         {% elseif team.getSurveyWording() == 3 %}
             {% trans "2. What happened since the last survey that made you feel that way?" %}
         {% endif %}
-    </h2>
+    </p>
 
     <div class="field">
         <div class="control">
