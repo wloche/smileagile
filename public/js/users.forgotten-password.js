@@ -151,6 +151,6 @@ class ForgottenPassword {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new ForgottenPassword().init();
-});
+}

@@ -241,6 +241,6 @@ class ProgressBar {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new TeamExportImport().init();
-});
+}

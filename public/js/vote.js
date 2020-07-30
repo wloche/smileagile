@@ -141,6 +141,6 @@ class Votes {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Votes().init();
-});
+}

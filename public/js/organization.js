@@ -170,6 +170,6 @@ class Organization {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Organization().init();
-});
+}

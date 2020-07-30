@@ -42,6 +42,6 @@ class Users {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Users().init();
-});
+}

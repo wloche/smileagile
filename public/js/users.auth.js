@@ -123,9 +123,8 @@ class UsersAuth {
         $("#submitted-error").hide();
         $("#submitted-error-404").hide();
     }
-
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new UsersAuth().init();
-});
+}

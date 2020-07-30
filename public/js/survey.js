@@ -131,6 +131,6 @@ class Surveys {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Surveys().init();
-});
+}

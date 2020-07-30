@@ -108,6 +108,6 @@ class Teams {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Teams().init();
-});
+}
