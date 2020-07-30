@@ -44,6 +44,7 @@ class App
     /**
      * App constructor
      *
+     * @throws \Twig\Error\LoaderError
      * @todo Refactor the lambda functions
      */
     public function __construct()
@@ -84,10 +85,25 @@ class App
         $authAclMiddleware = new \Auth\AclMiddleware($container);
         $app->addMiddleware(new Middleware\UserProfile($container));
 
-        // Add Twig-View Middleware
+        // Add Routes Cache
+        //--- Setup the routes cache
+        $cacheRoutes = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'routes.php';
+
         $basePath = '/';
-        $routeParser = $app->getRouteCollector()->getRouteParser();
-        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $routeParser = $app
+        ->getRouteCollector()
+        ->setCacheFile($cacheRoutes)
+        ->getRouteParser();
+
+        // Add Twig-View Middleware
+        $cacheTwig = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'twig';
+        if (!(file_exists($cacheTwig))) {
+            mkdir($cacheTwig);
+        }
+        $twig = new Twig(
+            dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'templates',
+            [ 'cache' => $cacheTwig ]
+        );
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->addMiddleware($twigMiddleware);
