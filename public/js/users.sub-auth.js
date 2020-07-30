@@ -155,7 +155,3 @@ class UsersSubAuth {
         }
     }
 }
-
-// $(document).ready(function() {
-//     new UsersSubAuth().init();
-// });

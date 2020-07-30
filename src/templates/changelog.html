@@ -9,8 +9,8 @@ Changelog template
 {% endblock %}
 
 {% block javascript %}
-<script type="text/javascript" src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
-<script src="{{ asset('/js/guest.changelog.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer type="text/javascript" src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
+<script defer src="{{ asset('/js/guest.changelog.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
@@ -107,11 +107,4 @@ Changelog template
     </article>
     {% endfor %}
 </section>
-
-<script>
-    $(document).ready(function() {
-        bulmaAccordion.attach();
-    });
-</script>
-
 {% endblock %}

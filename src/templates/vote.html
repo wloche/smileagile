@@ -2,7 +2,7 @@
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="{{ asset('/js/vote.min.js') }}"></script>
+<script defer src="{{ asset('/js/vote.min.js') }}"></script>
 <script>
 class VotesTranslations {
     getLabel(vote) {

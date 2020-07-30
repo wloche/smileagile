@@ -67,13 +67,12 @@ class Comments {
 
         this.hideNonCommented();
     }
-
 }
 
-$(document).ready(function() {
+window.onload = function () {
     bulmaCarousel.attach('#carousel-votes', {
         slidesToScroll: 1,
         slidesToShow: 3
     });
     new Comments().init();
-});
+}

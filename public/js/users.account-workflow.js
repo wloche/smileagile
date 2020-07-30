@@ -3,7 +3,7 @@
  *
  * @namespace Users
  */
-$(document).ready(function() {
+window.onload = function () {
     new Main().getCachedScript("users.sub-auth.min.js").done(function( script, textStatus ) {
         new UsersSubAuth().init(
             "/api/users/email-validation",
@@ -12,4 +12,4 @@ $(document).ready(function() {
             }
         );
     });
-});
+}

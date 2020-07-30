@@ -25,9 +25,8 @@ class Pricing {
         $('#contact-' + plan).removeClass('is-hidden');
         $(button).toggle(false);
     }
-
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Pricing().init();
-});
+}

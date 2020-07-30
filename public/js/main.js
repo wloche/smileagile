@@ -148,6 +148,6 @@ class Main {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new Main().init();
-});
+}

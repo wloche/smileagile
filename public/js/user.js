@@ -216,6 +216,6 @@ class User {
     }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new User().init();
-});
+}

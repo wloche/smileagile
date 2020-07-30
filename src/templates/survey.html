@@ -4,7 +4,7 @@ Create a survey for a team
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script src="{{ asset('/js/survey.min.js') }}"></script>
+<script defer src="{{ asset('/js/survey.min.js') }}"></script>
 {% endblock %}
 {% block stylesheets %}
 <link type="text/css" href="{{ asset('/css/bulma-badge.min.css') }}" rel="stylesheet"/>

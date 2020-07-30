@@ -184,7 +184,7 @@ class UsersSignupSteps {
     // }
 }
 
-$(document).ready(function() {
+window.onload = function () {
     new UsersSignup().init();
 
     bulmaSteps.attach(
@@ -196,4 +196,4 @@ $(document).ready(function() {
             // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }
     );
-});
+}
