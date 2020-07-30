@@ -23,7 +23,7 @@ Edit a team
     <button class="delete" type="button"></button>
     <p>
         {% trans "The pattern can use one of the following:" %}
-        <ul class="list-item">
+        <ul>
             <li><span>%%TEAM%%</span>{% trans ": will be replaced by the team name" %}</li>
             <li><span>%%YEAR%%</span>{% trans ": will be replaced by the current year" %}</li>
             <li><span>%%WEEK%%</span>{% trans ": will be replaced by the current week number" %}</li>
@@ -34,7 +34,7 @@ Edit a team
     </p>
     <p>
         {% trans "Here are some examples:" %}
-        <ul class="list-item">
+        <ul>
             <li><span>Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%</span></li>
             <li><span>Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%</span></li>
             <li><span>%%TEAM%% Sprint %%LAST+1%%</span></li>
@@ -44,7 +44,7 @@ Edit a team
 
 <form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
 
-    <p class="subtitle is-3">{% trans "Team's settings" %}</p>
+    <p class="subtitle is-4">{% trans "Team's settings" %}</p>
 
     <div id="missing-name" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
@@ -102,7 +102,7 @@ Edit a team
         </div>
     </div>
 
-    <p class="subtitle is-3">{% trans "Surveys' settings" %}</p>
+    <p class="subtitle is-4">{% trans "Surveys' settings" %}</p>
 
     <div id="missing-survey_pattern" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
@@ -130,38 +130,38 @@ Edit a team
                 <div class="control">
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 0 %}checked{% endif %} value="0">
-                        <ul class="list">
-                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</li>
-                            <li class="list-item">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</li>
-                        </ul>
+                        <article class="panel">
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</p>
+                        </article>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 1 %}checked{% endif %} value="1">
-                        <ul class="list">
-                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}"</li>
-                            <li class="list-item">"{% trans "2. What happened the previous week that made you feel that way?" %}"</li>
-                        </ul>
+                        <article class="panel">
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened the previous week that made you feel that way?" %}"</p>
+                        </article>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 2 %}checked{% endif %} value="2">
-                        <ul class="list">
-                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</li>
-                            <li class="list-item">"{% trans "2. What happened this week that made you feel that way?" %}"</li>
-                        </ul>
+                        <article class="panel">
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened this week that made you feel that way?" %}"</p>
+                        </article>
                     </label>
                     <label class="radio is-fullwidth is-selected">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 3 %}checked{% endif %} value="3">
-                        <ul class="list">
-                            <li class="list-item">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</li>
-                            <li class="list-item">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</li>
-                        </ul>
+                        <article class="panel">
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</p>
+                        </article>
                     </label>
                 </div>
             </div>
         </div>
     </div>
 
-    <p class="subtitle is-3">{% trans "Ownership" %}</p>
+    <p class="subtitle is-4">{% trans "Ownership" %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">

@@ -150,31 +150,31 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Active" %}</label>
+            <label class="label">{% trans "Status" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <ul class="list is-hoverable">
-                        <li class="list-item">
+                    <article class="panel">
+                        <div class="panel-block">
                             <span class="icon has-text-info"><i class="fas fa-calendar-plus"></i></span> {% trans "Added on:" %} {{ user.getCreatedOn() }}.
                             {% if user.getCreatedOn() != user.getUpdatedOn() %}
                             {% trans "Updated on:" %} {{ user.getUpdatedOn() }}.
                             {% endif %}
-                        </li>
+                        </div>
                         {% if user.getValidatedOn() %}
-                        <li class="list-item">
+                        <div class="panel-block">
                             <span class="icon has-text-success"><i class="fas fa-calendar-check"></i></span> {% trans "Validated on:" %} {{ user.getValidatedOn() }}.
-                        </li>
+                        </div>
                         {% endif %}
-                        <li class="list-item">
+                        <div class="panel-block">
                             {% if user.getIsEmailValidated() %}
                             <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span> {% trans "Email has been confirmed." %}
                             {% else %}
                             <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "Email has NOT been confirmed." %}
                             {% endif %}
-                        </li>
-                        <li class="list-item">
+                        </div>
+                        <div class="panel-block">
                             {% if user.getIsActive() %}
                             <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
                             {% trans "User is active." %}
@@ -182,8 +182,8 @@ Edit a user
                             {% else %}
                             <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "User is NOT active." %}
                             {% endif %}
-                        </li>
-                    </ul>
+                        </div>
+                    </article>
                 </p>
             </div>
         </div>

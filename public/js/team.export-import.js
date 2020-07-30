@@ -16,8 +16,6 @@ class TeamExportImport {
             type: "GET",
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            // console.log(jqXHR);
-            // console.log(JSON.stringify(jqXHR, null, 2));
             $('#json').val(JSON.stringify(jqXHR, null, 2));
         }).fail(function (jqXHR) {
             if ($("#export-" + jqXHR.status)) {
@@ -119,15 +117,17 @@ class TeamExportImport {
     }
 
     init() {
+        const teamId = this.getTeamId();
+
         $(".notification .delete").each(function (index) {
             $(this).click(function () {
                 $(this).parent().fadeOut();
             });
         });
 
-        $("#button-cancel").click(
+        $("#button-back").click(
             function () {
-                window.location.href = "/views/teams";
+                window.location.href = "/views/teams/" + teamId;
             }
         );
         $("#button-export").click(

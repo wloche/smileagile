@@ -52,7 +52,7 @@ class Comments {
             }
         );
 
-        $("#button-cancel").click(
+        $("#button-back").click(
             function () {
                 window.location.href = "/views/teams";
             }
