@@ -76,6 +76,11 @@ class Teams {
                 $(this).parents(".modal").removeClass('is-active');
             });
         });
+        $("body").keydown(function(e) {
+            if (e.which == 27) {
+                $("#modal-close-survey").removeClass('is-active');
+            }
+        });
     }
 
     /**
