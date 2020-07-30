@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Optimizations based on Lighthouse's report
 
 ### Added
-- [#546] Adding E2E tests on HTML pages by @wloche | enhancement testing
+- [#546] Adding E2E tests on HTML pages by @wloche | enhancement, testing
+- [#552] Provide the "escape" shortcut on modals by @wloche | UX, enhancement, teams
 
 ### Changed
 - [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
