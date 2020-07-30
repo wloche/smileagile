@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /views/teams
 Disallow: /views/users
+Disallow: /views/organizations
 Allow: /views/users/signup
 Disallow: /views/surveys
 Disallow: /api
