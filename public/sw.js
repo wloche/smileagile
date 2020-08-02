@@ -6,14 +6,14 @@
 const CACHE_NAME = 'SmileAgile-v%%VERSION%%';
 const urlsToCache = [
     '/',
-    '/css/v%%VERSION%%/main.min.css',
-    '/js/v%%VERSION%%/main.min.js',
+    // '/css/v%%VERSION%%/main.min.css',
+    // '/js/v%%VERSION%%/main.min.js',
     '/images/favicon-32.png',
     '/images/favicon-192.png',
-    '/guest/documentation',
-    '/guest/about',
-    '/guest/contact',
-    '/guest/changelog'
+    '/views/guest/documentation',
+    '/views/guest/about',
+    '/views/guest/contact',
+    '/views/guest/changelog'
 ];
 
 self.addEventListener('install', function(event) {
