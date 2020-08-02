@@ -79,6 +79,10 @@ class XdebugCoverage implements MiddlewareInterface
      */
     public function __destruct()
     {
+        if (!$this->_testName) {
+            return;
+        }
+
         try {
             $this->write();
         } catch (\Exception $e) {
