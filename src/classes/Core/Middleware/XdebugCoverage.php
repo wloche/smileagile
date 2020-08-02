@@ -27,6 +27,8 @@ class XdebugCoverage implements MiddlewareInterface
     private $_container;
     /** @var string Name */
     private $_testName;
+    /** @var bool Extention */
+    private $_extension;
 
     /**
      * Constructor
@@ -36,6 +38,7 @@ class XdebugCoverage implements MiddlewareInterface
     public function __construct(Container $container)
     {
         $this->_container = $container;
+        $this->_extension = extension_loaded('xdebug');
     }
 
     /**
@@ -44,7 +47,7 @@ class XdebugCoverage implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        if ($request->getHeader('testName')) {
+        if ($this->_extension && $request->getHeader('testName')) {
             $this->_testName = $request->getHeader('testName')[0];
 
             \xdebug_set_filter(
@@ -59,9 +62,9 @@ class XdebugCoverage implements MiddlewareInterface
     }
 
     /**
-     *
+     * Write the coverage logs
      */
-    private function write()
+    private function write(): void
     {
         $coverageName = dirname(__DIR__, 4) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
 
