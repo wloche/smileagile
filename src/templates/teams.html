@@ -71,8 +71,9 @@ List the teams
     <thead>
     <tr>
         <th>{% trans 'Team' %}</th>
-        <th>{% trans 'Opened Surveys' %}</th>
-        <th>{% trans 'Closed Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'Opened Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'Closed Surveys' %}</th>
+        <th class="info is-mobile">{% trans 'Votes' %}</th>
         <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
         <th>{% trans 'Chart' %}</th>
         <th>{% trans 'Comments' %}</th>
@@ -82,8 +83,9 @@ List the teams
     <tfoot>
     <tr>
         <th>{% trans 'Team' %}</th>
-        <th>{% trans 'Opened Surveys' %}</th>
-        <th>{% trans 'Closed Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'Opened Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'Closed Surveys' %}</th>
+        <th class="info is-mobile">{% trans 'Votes' %}</th>
         <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
         <th>{% trans 'Chart' %}</th>
         <th>{% trans 'Comments' %}</th>
@@ -97,7 +99,7 @@ List the teams
         {% set one_is_opened = (team.getAttribute('surveysInfo')['opened'] == 1) %}
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
             <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
-            <td>
+            <td class="info is-desktop">
                 <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
@@ -109,7 +111,7 @@ List the teams
                     </div>
                 </div>
             </td>
-            <td>
+            <td class="info is-desktop">
                 <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
@@ -125,6 +127,32 @@ List the teams
                     </div>
                 </div>
             </td>
+
+            <td class="info is-mobile">
+                <div class="field is-grouped is-grouped-multiline">
+                    <div class="control">
+                        <div class="tags has-addons">
+                            {% if one_is_opened %}
+                            <span class="tag is-dark">{% trans 'Current' %}</span>
+                            <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
+                            {% endif %}
+
+                            <span class="tag is-dark">{% trans 'Stats' %}</span>
+                            <span class="tag is-danger">
+                                {{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}
+                            </span>
+                            <span class="tag is-info">
+                                x&#x0304; {{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}
+                            </span>
+                            <span class="tag is-success">
+                                {{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </td>
+
             <td>
                 {% if too_many_opened %}
                 <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>

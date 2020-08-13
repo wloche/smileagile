@@ -212,3 +212,20 @@ img.screenshot {
     position: absolute;
     right: 1em;
 }
+
+
+@media screen and (min-width: 1024px) {
+    .toc {
+        display: none !important;
+    }
+
+    .info.is-mobile {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    .info.is-desktop {
+        display: none !important;
+    }
+}
