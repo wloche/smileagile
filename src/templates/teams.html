@@ -71,7 +71,7 @@ List the teams
     <thead>
     <tr>
         <th>{% trans 'Team' %}</th>
-        <th class="info is-desktop">{% trans 'Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
         <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
         <th class="info is-mobile">
             {% trans 'No. of Votes' %}
@@ -95,7 +95,7 @@ List the teams
     <tfoot>
     <tr>
         <th>{% trans 'Team' %}</th>
-        <th class="info is-desktop">{% trans 'Surveys' %}</th>
+        <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
         <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
         <th class="info is-mobile">{% trans 'No. of Votes' %}</th>
         <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
@@ -125,27 +125,23 @@ List the teams
             </td>
             <td class="info is-desktop">
 
-                {% if one_is_opened %}
                 <div class="field is-grouped is-grouped-multiline">
+                    {% if one_is_opened %}
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Current' %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
-                </div>
-                {% elseif team.getAttribute('surveysInfo')['votes_on_last'] is not empty %}
-                <div class="field is-grouped is-grouped-multiline">
+                    {% elseif team.getAttribute('surveysInfo')['votes_on_last'] is not empty %}
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Last' %}</span>
                             <span class="tag is-info">{{ team.getAttribute('surveysInfo')['votes_on_last'] ?: 0 }}</span>
                         </div>
                     </div>
-                </div>
-                {% endif %}
+                    {% endif %}
 
-                <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Min' %}</span>
@@ -161,27 +157,23 @@ List the teams
 
             <td class="info is-mobile">
 
-                {% if one_is_opened %}
                 <div class="field is-grouped is-grouped-multiline">
+                    {% if one_is_opened %}
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Current' %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
-                </div>
-                {% elseif team.getAttribute('surveysInfo')['votes_on_last'] %}
-                <div class="field is-grouped is-grouped-multiline">
+                    {% elseif team.getAttribute('surveysInfo')['votes_on_last'] %}
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Last' %}</span>
                             <span class="tag is-info">{{ team.getAttribute('surveysInfo')['votes_on_last'] ?: 0 }}</span>
                         </div>
                     </div>
-                </div>
-                {% endif %}
+                    {% endif %}
 
-                <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Stats' %}</span>
@@ -196,6 +188,7 @@ List the teams
                             </span>
                         </div>
                     </div>
+
                 </div>
             </td>
 
