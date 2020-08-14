@@ -75,11 +75,15 @@ List the teams
         <th class="info is-desktop">{% trans 'Closed Surveys' %}</th>
         <th class="info is-mobile">
             {% trans 'Votes' %}
-            <div class="tags has-addons">
-                <span class="tag is-dark">{% trans 'Stats' %}</span>
-                <span class="tag is-danger">{% trans 'Min' %}</span>
-                <span class="tag is-info">{% trans 'Avg' %}</span>
-                <span class="tag is-success">{% trans 'Max' %}</span>
+            <div class="field is-grouped is-grouped-multiline">
+                <div class="control">
+                    <div class="tags has-addons">
+                        <span class="tag is-dark">{% trans 'Stats' %}</span>
+                        <span class="tag is-danger">{% trans 'Min' %}</span>
+                        <span class="tag is-info">{% trans 'Avg' %}</span>
+                        <span class="tag is-success">{% trans 'Max' %}</span>
+                    </div>
+                </div>
             </div>
         </th>
         <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
@@ -137,14 +141,21 @@ List the teams
             </td>
 
             <td class="info is-mobile">
+
+                {% if one_is_opened %}
                 <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
-                            {% if one_is_opened %}
                             <span class="tag is-dark">{% trans 'Current' %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
-                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
 
+                <div class="field is-grouped is-grouped-multiline">
+                    <div class="control">
+                        <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Stats' %}</span>
                             <span class="tag is-danger">
                                 {{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}
