@@ -165,7 +165,7 @@ List the teams
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
-                    {% elseif team.getAttribute('surveysInfo')['votes_on_last'] %}
+                    {% elseif team.getAttribute('surveysInfo')['votes_on_last'] is not empty %}
                     <div class="control">
                         <div class="tags has-addons">
                             <span class="tag is-dark">{% trans 'Last' %}</span>
