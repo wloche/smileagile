@@ -44,12 +44,19 @@ class ViewsController extends \Core\Controller\Views
             foreach ($resource as $team) {
                 try {
                     $stats = $mapper->getStatisticsByTeamId($team->getId());
-                    $team->setAttribute('surveysInfo', $stats);
 
                     if ((int) $stats['opened'] === 1) {
+                        //--- One opened survey
                         $surveys = $mapper->getByTeamId($team->getId(), false);
                         $team->setAttribute('openedSurveyUuid', $surveys[0]->getUuid());
+                    } else {
+                        //--- No opened survey
+                        $lastClosedSurvey = $mapper->getLast($team->getId(), true);
+
+                        $votesMapper = new \Votes\Mapper($this->getModule('db'));
+                        $stats['votes_on_last'] = $votesMapper->getCountBySurveyId($lastClosedSurvey->getSurveyId());
                     }
+                    $team->setAttribute('surveysInfo', $stats);
                 } catch (NotFound $e) {
                     $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
                 }
