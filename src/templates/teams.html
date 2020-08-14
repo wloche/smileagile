@@ -73,7 +73,15 @@ List the teams
         <th>{% trans 'Team' %}</th>
         <th class="info is-desktop">{% trans 'Opened Surveys' %}</th>
         <th class="info is-desktop">{% trans 'Closed Surveys' %}</th>
-        <th class="info is-mobile">{% trans 'Votes' %}</th>
+        <th class="info is-mobile">
+            {% trans 'Votes' %}
+            <div class="tags has-addons">
+                <span class="tag is-dark">{% trans 'Stats' %}</span>
+                <span class="tag is-danger">{% trans 'Min' %}</span>
+                <span class="tag is-info">{% trans 'Avg' %}</span>
+                <span class="tag is-success">{% trans 'Max' %}</span>
+            </div>
+        </th>
         <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
         <th>{% trans 'Chart' %}</th>
         <th>{% trans 'Comments' %}</th>
@@ -142,13 +150,12 @@ List the teams
                                 {{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}
                             </span>
                             <span class="tag is-info">
-                                x&#x0304; {{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}
+                                {{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}
                             </span>
                             <span class="tag is-success">
                                 {{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}
                             </span>
                         </div>
-
                     </div>
                 </div>
             </td>
