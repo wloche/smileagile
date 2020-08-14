@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#546] Adding E2E tests on HTML pages by @wloche | enhancement, testing
 - [#552] Provide the "escape" shortcut on modals by @wloche | UX, enhancement, teams
 - [#403] Make the Team screen better on small screens by @wloche | UI, enhancement, teams
+- [#562] Show the # of votes on the last survey by @wloche | enhancement, teams
 
 ### Changed
 - [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
