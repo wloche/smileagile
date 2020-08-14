@@ -212,3 +212,21 @@ img.screenshot {
     position: absolute;
     right: 1em;
 }
+
+@media screen and (min-width: 1024px) {
+    /* Table of Contents */
+    .toc {
+        display: none !important;
+    }
+    /* Teams */
+    .info.is-mobile {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    /* Teams */
+    .info.is-desktop {
+        display: none !important;
+    }
+}
