@@ -135,6 +135,45 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get the last (opened or closed) survey for a given team
+     *
+     * @param int $team_id
+     * @param bool $is_closed
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     */
+    public function getLast($team_id, $is_closed = true): Entity
+    {
+        if (!filter_var($team_id, FILTER_VALIDATE_INT) || $team_id <= 0) {
+            throw new Range('"team_id" must be an INT >0');
+        }
+        $is_closed = filter_var($is_closed, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($is_closed === null) {
+            throw new Range('"is_closed" must be a BOOL');
+        }
+
+        $sql = 'select *
+                from survey
+                where is_closed = :is_closed and team_id = :team_id
+                order by updated_on desc, team_id desc
+                limit 1';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => (int) $is_closed]);
+
+        if ($result) {
+            $res = $stmt->fetch();
+            if ($res !== false) {
+                return (new Entity($res));
+            }
+        }
+
+        throw new NotFound("No surveys info for team #$team_id");
+    }
+
+    /**
      * Get various statistics on the surveys for a given team
      *
      * - closed: Count of closed surveys
