@@ -147,9 +147,9 @@ List the teams
                             <span class="tag is-dark">{% trans 'Min' %}</span>
                             <span class="tag is-danger">{{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}</span>
                             <span class="tag is-dark">{% trans 'Avg' %}</span>
-                            <span class="tag is-success">{{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}</span>
                             <span class="tag is-dark">{% trans 'Max' %}</span>
-                            <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}</span>
+                            <span class="tag is-success">{{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}</span>
                         </div>
                     </div>
                 </div>
