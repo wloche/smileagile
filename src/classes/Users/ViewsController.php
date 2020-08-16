@@ -202,11 +202,15 @@ class ViewsController extends \Core\Controller\Views
         $mapper = new \Roles\Mapper($this->getModule('db'));
         $roles = $mapper->getByUserId($resource->getId());
 
+        $teamsMapper = new \Teams\Mapper($this->getModule('db'));
+        $teams = $teamsMapper->getByUserId($resource->getUserId());
+
         $this->getModule('view')->render($response, 'user.html', [
             'page_title' => _('Users administration'),
             'user'       => $resource,
             'all_roles'  => \Auth\Acl::getRoleLabels(),
-            'user_roles' => $roles
+            'user_roles' => $roles,
+            'teams'      => $teams
         ]);
 
         return $response;

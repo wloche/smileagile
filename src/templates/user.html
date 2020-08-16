@@ -189,6 +189,43 @@ Edit a user
         </div>
     </div>
 
+
+    {#
+    Teams
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Teams" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <article class="panel">
+                        {% for team in teams %}
+                        <div class="panel-block">
+                            <span class="icon has-text-info"><i class="fas fa-users" alt="{% trans 'Users' %}"></i></span>
+                            {{ team.getName() }}&nbsp;<em>(#{{ team.getId() }})</em>:
+
+                            {% set owners_count = team.getOwners()|length %}
+                            {% trans %}
+                                Single owner.
+                            {% plural owners_count %}
+                                {{ owners_count }} co-owners.
+                            {% endtrans %}
+                        </div>
+                        {% else %}
+                        <div class="panel-block">
+                            <span class="icon has-text-danger"><i class="fas fa-users"></i></span>
+                            {% trans "No teams for this user." %}
+                        </div>
+                        {% endfor %}
+                    </article>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
     {#
     Buttons
     #}
