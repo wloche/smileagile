@@ -6,15 +6,16 @@
 
 USE `team_happiness` ;
 
-delete from vote where survey_id >= 900 and survey_id <= 909;
+delete from vote where survey_id in (select survey_id from survey where team_id = 9);
 delete from survey where team_id = 9;
+delete from ownership where team_id = 9;
 delete from team where team_id = 9;
 commit;
 
-INSERT INTO team (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (9, 'Happy''s',  uuid(), 1, '%%TEAM%% Sprint %%LAST+1%%');
+INSERT INTO team (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (9, 'Happy''s',  uuid(), 8, '%%TEAM%% Sprint %%LAST+1%%');
 commit;
 
-insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 9, 1);
+insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 9, 8);
 commit;
 
 INSERT INTO survey (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`)
