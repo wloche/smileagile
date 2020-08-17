@@ -3,7 +3,7 @@
  *
  * @namespace Guests
  */
-window.onload = function () {
+window.addEventListener('load', function () {
     $('.changelog h1').addClass('subtitle').addClass('is-3');
     $('.changelog h2').addClass('subtitle').addClass('is-4');
     $('.changelog h3').addClass('subtitle').addClass('is-5');
@@ -12,4 +12,4 @@ window.onload = function () {
     $('.changelog li').addClass('list-item');
 
     bulmaAccordion.attach();
-}
+})

@@ -151,6 +151,6 @@ class ForgottenPassword {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new ForgottenPassword().init();
-}
+})

@@ -141,6 +141,6 @@ class Votes {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Votes().init();
-}
+})

@@ -184,7 +184,7 @@ class UsersSignupSteps {
     // }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new UsersSignup().init();
 
     bulmaSteps.attach(
@@ -196,4 +196,4 @@ window.onload = function () {
             // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }
     );
-}
+})

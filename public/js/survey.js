@@ -131,6 +131,6 @@ class Surveys {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Surveys().init();
-}
+})

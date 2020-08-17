@@ -216,6 +216,6 @@ class User {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new User().init();
-}
+})

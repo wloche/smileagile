@@ -27,6 +27,6 @@ class Pricing {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Pricing().init();
-}
+})
