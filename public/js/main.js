@@ -148,6 +148,6 @@ class Main {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Main().init();
-}
+})

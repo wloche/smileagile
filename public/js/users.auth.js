@@ -125,6 +125,6 @@ class UsersAuth {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new UsersAuth().init();
-}
+})

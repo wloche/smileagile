@@ -164,6 +164,6 @@ class Team {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Team().init();
-}
+})

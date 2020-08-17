@@ -170,6 +170,6 @@ class Organization {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Organization().init();
-}
+})

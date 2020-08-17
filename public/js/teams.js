@@ -108,6 +108,6 @@ class Teams {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Teams().init();
-}
+})

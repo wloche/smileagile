@@ -74,7 +74,7 @@
 {% if isMSIE() %}
 <script defer src="{{ asset('/js/modernizr-es6object.min.js') }}"></script>
 <script>
-window.onload = function () {
+function checkES6() {
     if (Modernizr.es6object) {
         //# My bad :)
         $('#es6-required').addClass('is-hidden');
@@ -82,6 +82,12 @@ window.onload = function () {
         //# That was for real :p
         $("html, body").animate({ scrollTop: "0" }, 500);
     }
+}
+if (window.addEventListener) {
+    window.addEventListener('load', checkES6)
+} else {
+    // IE<9
+    window.attachEvent('onload', checkES6)
 }
 </script>
 <div id="es6-required" class="notification is-danger">

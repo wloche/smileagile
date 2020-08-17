@@ -241,6 +241,6 @@ class ProgressBar {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new TeamExportImport().init();
-}
+})

@@ -69,10 +69,10 @@ class Comments {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     bulmaCarousel.attach('#carousel-votes', {
         slidesToScroll: 1,
         slidesToShow: 3
     });
     new Comments().init();
-}
+})

@@ -42,6 +42,6 @@ class Users {
     }
 }
 
-window.onload = function () {
+window.addEventListener('load', function () {
     new Users().init();
-}
+})
