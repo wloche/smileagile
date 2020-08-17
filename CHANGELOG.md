@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#552] Provide the "escape" shortcut on modals by @wloche | UX, enhancement, teams
 - [#403] Make the Team screen better on small screens by @wloche | UI, enhancement, teams
 - [#562] Show the # of votes on the last survey by @wloche | enhancement, teams
+- [#568] Show the teams and organizations a user owns by @wloche | enhancement, organization, teams, users
 
 ### Changed
 - [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
