@@ -203,7 +203,7 @@ Edit a user
                     <article class="panel">
                         {% for team in teams %}
                         <div class="panel-block">
-                            <span class="icon has-text-info"><i class="fas fa-users" alt="{% trans 'Users' %}"></i></span>
+                            <span class="icon has-text-info"><i class="fas fa-users" alt="{% trans 'Team' %}"></i></span>
                             {{ team.getName() }}&nbsp;<em>(#{{ team.getId() }})</em>:
 
                             {% set owners_count = team.getOwners()|length %}
@@ -215,8 +215,44 @@ Edit a user
                         </div>
                         {% else %}
                         <div class="panel-block">
-                            <span class="icon has-text-danger"><i class="fas fa-users"></i></span>
+                            <span class="icon has-text-danger"><i class="fas fa-users" alt="{% trans 'Team' %}"></i></span>
                             {% trans "No teams for this user." %}
+                        </div>
+                        {% endfor %}
+                    </article>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    {#
+    Organizations
+    #}
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Organizations" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <article class="panel">
+                        {% for organization in organizations %}
+                        <div class="panel-block">
+                            <span class="icon has-text-info"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
+                            {{ organization.getName() }}&nbsp;<em>(#{{ organization.getId() }})</em>:
+
+                            {% set owners_count = 1 %}
+                            {% trans %}
+                                Single owner.
+                            {% plural owners_count %}
+                                {{ owners_count }} co-owners.
+                            {% endtrans %}
+                        </div>
+                        {% else %}
+                        <div class="panel-block">
+                            <span class="icon has-text-danger"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
+                            {% trans "No organizations for this user." %}
                         </div>
                         {% endfor %}
                     </article>
