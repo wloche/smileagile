@@ -6,16 +6,16 @@
 
 USE `team_happiness` ;
 
-delete from vote where survey_id >= 800 and survey_id <= 809;
+delete from vote where survey_id in (select survey_id from survey where team_id = 8);
 delete from survey where team_id = 8;
 delete from ownership where team_id = 8;
 delete from team where team_id = 8;
 commit;
 
-INSERT INTO team (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (8, 'Grumpy''s',  uuid(), 1, 'Sprint %%LAST+1%% %%TEAM%%');
+INSERT INTO team (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (8, 'Grumpy''s',  uuid(), 8, 'Sprint %%LAST+1%% %%TEAM%%');
 commit;
 
-insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 8, 1);
+insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 8, 8);
 commit;
 
 INSERT INTO survey (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`)
@@ -54,35 +54,36 @@ VALUES # SP 2 (hearing about team reshuffle)
     (801, 3),
     (801, 3),
     (801, 2);
-INSERT INTO vote (`survey_id`, `happiness`)
+INSERT INTO vote (`survey_id`, `happiness`, `comment`)
 VALUES # SP 3
-    (802, 4),
-    (802, 4),
-    (802, 4),
-    (802, 3),
-    (802, 3),
-    (802, 3),
-    (802, 3),
-    (802, 2),
-    (802, 2);
-INSERT INTO vote (`survey_id`, `happiness`)
+    (802, 4, ''),
+    (802, 4, ''),
+    (802, 4, ''),
+    (802, 3, ''),
+    (802, 3, ''),
+    (802, 3, ''),
+    (802, 3, ''),
+    (802, 2, 'Not the expected progress due to infrastructure impediments  :('),
+    (802, 2, '');
+INSERT INTO vote (`survey_id`, `happiness`, `comment`)
 VALUES # SP 4 (-2 devs)
-    (803, 3),
-    (803, 3),
-    (803, 3),
-    (803, 2),
-    (803, 2),
-    (803, 2),
-    (803, 1);
-INSERT INTO vote (`survey_id`, `happiness`)
+    (803, 4, 'I feel safer and happier WFH'),
+    (803, 3, 'Met our sprint commitments!'),
+    (803, 3, ''),
+    (803, 3, ''),
+    (803, 2, ''),
+    (803, 2, ''),
+    (803, 2, ''),
+    (803, 1, '');
+INSERT INTO vote (`survey_id`, `happiness`, `comment`)
 VALUES # SP 5 (still shocked of team re-assignment)
-    (804, 3),
-    (804, 3),
-    (804, 3),
-    (804, 2),
-    (804, 2),
-    (804, 2),
-    (804, 2);
+    (804, 3, ''),
+    (804, 3, '- Making great progress in completing the platform migration, \n- Not blocked by any UI components'),
+    (804, 3, ''),
+    (804, 2, ''),
+    (804, 2, ''),
+    (804, 2, ''),
+    (804, 2, '');
 INSERT INTO vote (`survey_id`, `happiness`)
 VALUES # SP 6
     (805, 3),

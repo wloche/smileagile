@@ -155,13 +155,41 @@ Documentation
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-01-create_link.png"
                              height="306" width="1536" alt="{% trans 'Create a team: Form' %}"/></p>
                     <p>
-                        {% trans %}Put in the your team name, you can adjust the pattern naming for the surveys, then click on '{{ SubmitText }}':{% endtrans %}
-                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form.png"
-                             height="602" width="1544" alt="{% trans 'Create a team: Fill in your team name' %}"/></p>
+                        {% trans %}Put in the team name, you can adjust the pattern naming for the surveys:{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form-main.png"
+                             height="413" width="1305" alt="{% trans 'Create a team: Fill in your team name' %}"/>
+                        <i class="fas fa-sticky-note" alt="{% trans 'Note' %}" title="{% trans 'Note' %}"></i>
+                        {% trans "As of the version 0.41.x, the 'Picture for the team' feature is (still) iffy... better not using it yet!" %}</p>
+                    <p>
+                        {% trans %}You can customize the wording to better suit your habits:{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form-survey-settings.png"
+                             height="508" width="1039" alt="{% trans 'Create a team: Fill in your team name' %}"/>
+
+                        {% trans "As of the version 0.41.x, you can choose between 4 options:" %}</p>
+                        <article class="message is-small">
+                            <ul>
+                                <li class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</li>
+                                <li class="panel-block mb-1">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</li>
+                            </ul>
+                            <ul>
+                                <li class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}"</li>
+                                <li class="panel-block mb-1">"{% trans "2. What happened the previous week that made you feel that way?" %}"</li>
+                            </ul>
+                            <ul>
+                                <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</p>
+                                <p class="panel-block mb-1">"{% trans "2. What happened this week that made you feel that way?" %}"</p>
+                            </ul>
+                            <ul>
+                                <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</p>
+                                <p class="panel-block mb-1">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</p>
+                            </ul>
+                        </article>
+                        {% trans %}Finally click on '{{ SubmitText }}'.{% endtrans %}
+                    </p>
                     <p>
                         {% trans "Here is your team added to the list:" %}
-                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-03-list.png" height="632"
-                             width="2222" alt="{% trans 'Create a team: Your team added' %}"/></p>
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-03-list.png"
+                             height="474" width="1356" alt="{% trans 'Create a team: Your team added' %}"/></p>
                 </div>
             </div>
         </article>
@@ -221,12 +249,16 @@ Documentation
                     <h2 class="subtitle is-4">{% trans "Your teammates turn..." %}</h2>
                     <p>
                         {% trans "Once one vote, a thank you message is shown:" %}
-                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-11-voted.png" height="254"
-                             width="1494" alt="{% trans 'Survey: Voted' %}"/></p>
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-11-voted.png" height="596"
+                             width="851" alt="{% trans 'Survey: Voted' %}"/></p>
                     <p>
                         {% trans "In the meantime, you can follow the number of votes:" %}
-                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-12-stats.png" height="162"
-                             width="808" alt="{% trans 'Survey: Statistics' %}"/></p>
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-12-stats.png" height="84"
+                             width="730" alt="{% trans 'Survey: Statistics' %}"/></p>
+                    <p>
+                        {% trans "Same view on mobile:" %}
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-12-stats-mobile.png"
+                             height="108" width="427" alt="{% trans 'Survey: Statistics' %}"/></p>
                 </div>
             </div>
         </article>
@@ -254,8 +286,8 @@ Documentation
                              width="1308" alt="{% trans 'Close a Survey: Button' %}"/></p>
                     <p>
                         {% trans %}The 'Operations' are back to the {{ plusButton }} button:{% endtrans %}
-                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-14-closed.png" height="554"
-                             width="2244" alt="{% trans 'Close a Survey: Closed' %}"/></p>
+                        <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-14-closed.png" height="297"
+                             width="990" alt="{% trans 'Close a Survey: Closed' %}"/></p>
                 </div>
             </div>
         </article>

@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
 - [#549] Update Bulma by @wloche | UI, enhancement, refactoring
 - [#555] Eliminate render-blocking resources by @wloche | UI, enhancement, refactoring
+- [#556] Update documentation by @wloche | documentation
 
 ### Fixed
 - [#548] UI / HTML consistency by @wloche | UI, bug, enhancement, refactoring
