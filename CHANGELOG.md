@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
-## [0.41.x] - 2020-07-xx
+## [0.41.x] - 2020-09-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > Optimizations based on Lighthouse's report
 
