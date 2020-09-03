@@ -13,9 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.41.x] - 2020-09-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
-> Large rework of the teams' list.
-> Optimizations based on Lighthouse's report
-> UX and UI tweaks
+> - Large rework of the teams' list.
+> - Optimizations based on Lighthouse's report
+> - UX and UI tweaks
 
 ### Added
 - [#546] Adding E2E tests on HTML pages by @wloche | enhancement, testing

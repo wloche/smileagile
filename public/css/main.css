@@ -206,6 +206,9 @@ table.is-clickable td, ul.is-clickable li {
 img.screenshot {
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(50, 152, 220, 0.5);
 }
+.content blockquote ul {
+    margin-top: 0;
+}
 
 /* Comments */
 .copy-survey-comments {
