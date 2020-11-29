@@ -59,10 +59,14 @@ class XdebugCoverage implements MiddlewareInterface
     }
 
     /**
-     *
+     * Write the JSON coverage file
      */
     private function write()
     {
+        if ($this->_testName === null) {
+            return;
+        }
+
         $coverageName = dirname(__DIR__, 4) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
 
         try {
