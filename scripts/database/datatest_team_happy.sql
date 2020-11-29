@@ -12,10 +12,10 @@ delete from ownership where team_id = 9;
 delete from team where team_id = 9;
 commit;
 
-INSERT INTO team (`team_id`, `name`, `uuid`, `user_id`, `survey_pattern`) VALUES (9, 'Happy''s',  uuid(), 8, '%%TEAM%% Sprint %%LAST+1%%');
+INSERT INTO team (`team_id`, `name`, `uuid`, `survey_pattern`) VALUES (9, 'Happy''s',  uuid(), '%%TEAM%% Sprint %%LAST+1%%');
 commit;
 
-insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 9, 8);
+insert into ownership (`resource`, `team_id`, `user_id`) values ('teams', 9, 1);
 commit;
 
 INSERT INTO survey (`survey_id`, `name`, `team_id`, `uuid`, `is_anonymous`, `is_closed`)
