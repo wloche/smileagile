@@ -1,0 +1,25 @@
+# Installation (dev)
+:smiling_imp: Dev only!! :smiling_imp:
+
+# Docker
+```shell script
+cd scripts/docker
+```
+
+## Creating the apache-php image
+```shell script
+docker build -t smileagile-webphp -f images/Dockerfile-php-apache .
+```
+
+## Starting the containers
+```shell script
+docker swarm leave --force
+docker swarm init
+docker stack deploy -c docker-compose.yml smileagile-dev
+```
+
+## Shell to apache-php
+```shell script
+web_container_id=$(docker container ps | grep webphp | awk '{print $1}')
+docker exec -it "$web_container_id" /bin/bash
+```
