@@ -6,8 +6,10 @@
 # - datatest_team_undecided.sql
 ################################################
 
+CREATE USER IF NOT EXISTS 'thUser' IDENTIFIED BY 'MySDB4TH';
+
 CREATE DATABASE IF NOT EXISTS team_happiness;
-GRANT ALL ON team_happiness.* TO 'thUser'@'*';
+GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
@@ -57,12 +59,25 @@ CREATE TABLE `team_happiness`.`role` (
                                          FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
                                     );
 
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'USERS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'TEAMS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'ORGANIZATIONS.ADMIN');
+
 CREATE TABLE `team_happiness`.`organization` (
                                                  `organization_id` INT NOT NULL AUTO_INCREMENT,
                                                  `user_id` INT NOT NULL,
                                                  `uuid` VARCHAR(36) NOT NULL,
                                                  `name` VARCHAR(45) NOT NULL,
-                                                 'day_shift' INT NOT NULL DEFAULT 0,
+                                                 `day_shift` INT NOT NULL DEFAULT 0,
                                                  `chart_filename` VARCHAR(255),
                                                  `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                                  `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
