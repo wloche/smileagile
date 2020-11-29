@@ -66,7 +66,7 @@ class XdebugCoverage implements MiddlewareInterface
         $coverageName = dirname(__DIR__, 4) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
 
         try {
-            \xdebug_stop_code_coverage(0);
+            \xdebug_stop_code_coverage(false);
             $codeCoverage = json_encode(\xdebug_get_code_coverage());
             file_put_contents($coverageName . '.json', $codeCoverage);
         } catch (\Exception $e) {
