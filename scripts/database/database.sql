@@ -6,8 +6,10 @@
 # - datatest_team_undecided.sql
 ################################################
 
+CREATE USER IF NOT EXISTS 'thUser' IDENTIFIED BY 'MySDB4TH';
+
 CREATE DATABASE IF NOT EXISTS team_happiness;
-GRANT ALL ON team_happiness.* TO 'thUser'@'*';
+GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
