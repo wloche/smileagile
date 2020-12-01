@@ -13,16 +13,19 @@ Poker: vote
     </div>
 </article>
 
-<h2 class="subtitle is-4">{% trans "Your estimate" %}</h2>
+<h2 class="subtitle is-4">{% trans "Pick your estimate" %}</h2>
 
 <div class="columns is-multiline info is-dsktop estimates" style="display: flex;">
     {% for size in sequence %}
     <div class="column is-narrow-mobile">
-        <div class="box has-text-centered {% if (size.isSpecial()) %} has-background-warning {% else %} has-background-info {% endif %}" style="width: 150px;">
+
+<!--        style="width: 150px;"-->
+
+        <div class="box is-clickable has-text-centered {% if (size.isSpecial()) %} has-background-warning {% else %} has-background-info {% endif %}">
             <p class="title mb-0">{{ size.getValue() | raw }}</p>
-            <footer class="info is-desktop">
-                <button class="button is-fullwidth is-light {% if (size.isSpecial()) %} is-warning {% else %} is-info {% endif %}">{% trans 'Submit' %}</button>
-            </footer>
+<!--            <footer class="info is-desktop">-->
+<!--                <button class="button is-fullwidth is-light {% if (size.isSpecial()) %} is-warning {% else %} is-info {% endif %}">{% trans 'Submit' %}</button>-->
+<!--            </footer>-->
         </div>
     </div>
     {% endfor %}

@@ -241,3 +241,14 @@ img.screenshot {
 .estimates .box {
     padding: .5rem;
 }
+/* Bulma 0.9.1 */
+.is-clickable {
+    cursor: pointer !important
+}
+.is-dimmed {
+    opacity: 0.5;
+}
+.estimates .column
+{
+    padding: .25rem;
+}
