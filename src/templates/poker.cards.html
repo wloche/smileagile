@@ -4,8 +4,6 @@ Poker: vote
 {% extends "layout.html" %}
 
 {% block content %}
-<h2 class="subtitle is-4">{% trans "Your estimate" %}</h2>
-
 <article class="message is-success">
     <div class="message-header">
         <p>SPA-123</p>
@@ -15,20 +13,55 @@ Poker: vote
     </div>
 </article>
 
-<div class="columns is-multiline">
+<h2 class="subtitle is-4">{% trans "Your estimate" %}</h2>
+
+<div class="columns is-multiline info is-dsktop estimates" style="display: flex;">
     {% for size in sequence %}
-    <div class="column is-narrow">
+    <div class="column is-narrow-mobile">
         <div class="box has-text-centered {% if (size.isSpecial()) %} has-background-warning {% else %} has-background-info {% endif %}" style="width: 150px;">
-            <p class="title">{{ size.getValue() | raw }}</p>
-            <footer>
-                <button class="button is-fullwidth">{% trans 'Submit' %}</button>
+            <p class="title mb-0">{{ size.getValue() | raw }}</p>
+            <footer class="info is-desktop">
+                <button class="button is-fullwidth is-light {% if (size.isSpecial()) %} is-warning {% else %} is-info {% endif %}">{% trans 'Submit' %}</button>
             </footer>
         </div>
     </div>
     {% endfor %}
 </div>
 
-<h2 class="subtitle is-4">{% trans "Your team's estimates" %}</h2>
-<ul id="estimates"></ul>
+<!-- article class="panel is-primary info is-mobile">
+    {% for size in sequence %}
+    <a class="panel-block {% if (size.isSpecial()) %} has-background-warning {% else %} has-background-info {% endif %}">
+        <p class="title">{{ size.getValue() | raw }}</p>
+    </a>
+    {% endfor %}
+</article -->
 
+<h2 class="subtitle is-4">{% trans "Your team's estimates" %}</h2>
+
+<table class="table is-hoverable is-striped">
+    <thead>
+    <tr>
+        <th>{% trans 'Teammate' %}</th>
+        <th>{% trans 'Estimate' %}</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>Dominik</td>
+        <td><strong>5</strong></td>
+    </tr>
+    <tr>
+        <td>Paul</td>
+        <td><strong>3</strong></td>
+    </tr>
+    <tr>
+        <td>Jim</td>
+        <td><strong>2</strong></td>
+    </tr>
+    <tr>
+        <td>Julian</td>
+        <td><strong>5</strong></td>
+    </tr>
+    </tbody>
+</table>
 {% endblock %}

@@ -233,3 +233,11 @@ img.screenshot {
         display: none !important;
     }
 }
+
+/* Poker */
+.is-fullwidth {
+    width: 100%;
+}
+.estimates .box {
+    padding: .5rem;
+}
