@@ -7,8 +7,6 @@
 
 namespace Surveys;
 
-use Core\Env;
-
 use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
 use Core\Exception\Range;
@@ -80,8 +78,12 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws NotFound
      * @throws Conflict
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\BadRequest
      */
     public function create(Request $request, Response $response, array $args)
     {
@@ -140,9 +142,15 @@ class Controller extends \Core\Controller
      * @throws Runtime
      * @throws \Core\Exception\BadRequest
      * @throws \Core\Exception\Range
+     * @throws Conflict
      */
     public function update(Request $request, Response $response, array $args)
     {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof \Teams\Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+        }
+
         $survey_uuid = $args['survey_uuid'];
 
         /* @var $parsedBody \Core\Patches */
@@ -156,6 +164,10 @@ class Controller extends \Core\Controller
         } catch (NotFound $e) {
             $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
             throw new NotFound("Survey does not exist");
+        }
+
+        if ($survey->getTeamId() !== $resource->getId()) {
+            throw new Conflict("Survey's team_id <> team_id");
         }
 
         $this->getModule('logger')->addInfo("UPDATE survey #{$survey->getId()}");
