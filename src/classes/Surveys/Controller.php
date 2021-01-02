@@ -7,8 +7,6 @@
 
 namespace Surveys;
 
-use Core\Env;
-
 use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
 use Core\Exception\Range;
@@ -80,8 +78,12 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws NotFound
      * @throws Conflict
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\BadRequest
      */
     public function create(Request $request, Response $response, array $args)
     {
