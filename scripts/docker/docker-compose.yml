@@ -31,7 +31,7 @@ services:
     depends_on:
       - db
     volumes:
-      - /Users/wilfriedloche/PhpstormProjects/team_happiness_service:/var/www
+      - /Users/wilfriedloche/PhpstormProjects/team_happiness_service:/var/www/src
     stdin_open: true
     tty: true
     configs:
