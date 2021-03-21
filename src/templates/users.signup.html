@@ -14,10 +14,10 @@ Create a survey for a team
 {% block content %}
 <article class="message is-warning">
     <div class="message-header">
-        <p>Watch Out!</p>
+        <p>{% trans "Watch Out!" %}</p>
     </div>
     <div class="message-body">
-        If you haven't already registered your email to AWS, please contact the <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>.
+        {% trans "If you haven't already registered your email to AWS, please contact the" %}<a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>.
     </div>
 </article>
 <form name="user" id="user">
