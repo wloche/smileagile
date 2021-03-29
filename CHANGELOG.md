@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
 
+## [0.42.x] - 2021-03-27
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/43)
+> - Note on registration to make sure the newcomer already is known from AWS
+> - Add a (missing!) check on team_id <> survey
+
+### Added
+- [#602] Note on registration to make sure the newcomer already is known from AWS by @3ythan | documentation, users
+- [#594] Create a docker setup by @wloche | DevOps, enhancement
+
+### Fixed
+- [#597] No team_id <> survey check by @wloche | bug, security
+- [#605] Fixing screenshots on the documentation by @3ythan | bug, documentation
+- [#607] Docker image doesn't allow fr_FR by @wloche | locale, bug, localization
+- [#592] Example teams fail by @wloche | bug, data-set
+- [#590] The initial User has not enough rights by @wloche | bug, data-set
+- [#588] PHP Error reported on writing coverage file by @wloche | bug
+- [#586] Support XCode 3.x by @wloche | bug
+
 ## [0.41.x] - 2020-09-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > - Large rework of the teams' list.
