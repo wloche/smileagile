@@ -28,10 +28,10 @@ class Organizations extends Abstracts
         /* @uses OrganizationsViewsController::getAll() */
         $group->get('/organizations', OrganizationsViewsController::class . ':getAll')
             ->setArgument('permission', 'organizations.canReadOwn');
-//        /* @uses OrganizationsViewsController::form() */
-//        $group->get('/teams/new', OrganizationsViewsController::class . ':form')
-//            ->setArgument('permission', 'organizations.canCreateOwn')
-//            ->setArgument('operation', 'new');
+        /* @uses OrganizationsViewsController::form() */
+        $group->get('/organizations/new', OrganizationsViewsController::class . ':form')
+            ->setArgument('permission', 'organizations.canCreateOwn')
+            ->setArgument('operation', 'new');
         /* @uses OrganizationsViewsController::form() */
         $group->get('/organizations/{id}', OrganizationsViewsController::class . ':form')
             ->setArgument('permission', 'organizations.canUpdateOwn');
@@ -51,7 +51,9 @@ class Organizations extends Abstracts
         /* @uses OrganizationsApiController::update() */
         $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
             ->setArgument('permission', 'organizations.canUpdateOwn');
-
+//        /* @uses OrganizationsApiController::() */
+//        $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
+//            ->setArgument('permission', 'organizations.canUpdateOwn');
         /* @uses OrganizationsTeamsApiController::addTeam() */
         $group->post('/organizations/{id}/teams', OrganizationsApiController::class . ':addTeam')
             ->setArgument('permission', 'organizations.canUpdateOwn');
