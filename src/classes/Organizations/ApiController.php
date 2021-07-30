@@ -40,6 +40,7 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequest
      * @throws Range
      * @throws Forbidden
+     * @throws NotImplemented
      */
     public function create(Request $request, Response $response, array $args): Response
     {
@@ -51,10 +52,9 @@ class ApiController extends \Core\Controller\Api
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $organization = new Entity($parsedBody);
-        if ($organization->getUserId() !== $resource->getUserId()) {
-            throw new Forbidden('Mismatched user_id');
-        }
+        $organization = new Entity([], true);
+        $organization->setUserId($resource->getUserId());
+        $organization = $organization->fromArray($parsedBody);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
