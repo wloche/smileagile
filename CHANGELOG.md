@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
-- [#407](https://github.com/wloche/team_happiness_service/issues/407): Can create an organization via the web site
+- [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
+
+## [0.43.x] - 2021-07-31
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/44)
+> - Adding the UI to create an organization
+
+### Added
+- [#619] Organization creation via the UI by @wloche | enhancement, organization
 
 ## [0.42.x] - 2021-03-27
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/43)
