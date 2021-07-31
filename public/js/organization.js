@@ -70,9 +70,21 @@ class Organization {
         this.disableButtons();
         const data = this.serializedArrayToObject($("#organization").serializeArray());
 
+        const orgId = this.getId();
+        let type = '';
+        let url = '';
+
+        if (orgId === "new") {
+            type = "POST";
+            url = "/api/organizations";
+        } else {
+            type = "PUT";
+            url = "/api/organizations/" + orgId;
+        }
+
         let jqxhr = $.ajax({
-            url: "/api/organizations/" + this.getId(),
-            type: "PUT",
+            url: url,
+            type: type,
             data: JSON.stringify(data),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
