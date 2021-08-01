@@ -91,11 +91,13 @@ class Organization {
             window.location.href = "/views/organizations?updated_organization=" + data.organization_id;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
-                $("#submitted-error-409").show();
+                $("#update-409").show();
+            } else if (jqXHR.status == 403) {
+                $("#update-403").show();
             } else if (jqXHR.status == 404) {
-                $("#submitted-error-404").show();
+                $("#update-404").show();
             } else {
-                $("#submitted-error").show();
+                $("#update-error").show();
             }
             new Organization().enableButtons();
         });
