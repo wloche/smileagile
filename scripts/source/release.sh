@@ -36,7 +36,7 @@ fi
 
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 tput bold; echo "Composer install"; tput sgr0
-composer --verbose install --no-dev || die "composer install failed"
+composer -q install --no-dev || die "composer install failed"
 
 # Minify them all!
 tput bold; echo "Minify JS files"; tput sgr0
@@ -64,7 +64,6 @@ echo "Clean-up and end";
 rm -rf ${TMP_FOLDER}
 
 # Back to the script's directory
-#cd "$(dirname "$0")"
 cd "${SCRIPT_FOLDER}"
 ${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="../../.elasticbeanstalk/config.yml" --deploy_version=$version
 
