@@ -12,6 +12,7 @@ current_path=$PWD
 
 cd "$(dirname "$0")" || die "Cannot change dir"
 
+SCRIPT_FOLDER=`pwd`
 TMP_FOLDER=/tmp/happy
 ZIP_FOLDER=~/happy_zips
 
@@ -33,8 +34,9 @@ then
     die "ERROR: '\Core\Env::isDev()' must return false"
 fi
 
+${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 tput bold; echo "Composer install"; tput sgr0
-composer -q install --no-dev || die "composer install failed"
+composer --verbose install --no-dev || die "composer install failed"
 
 # Minify them all!
 tput bold; echo "Minify JS files"; tput sgr0
@@ -51,7 +53,7 @@ rm public/css/*.css
 tput bold; echo "ZIP"; tput sgr0
 mkdir -p ${ZIP_FOLDER}
 
-./scripts/source/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
+${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md
@@ -61,10 +63,13 @@ echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${vers
 echo "Clean-up and end";
 rm -rf ${TMP_FOLDER}
 
+# Back to the script's directory
+#cd "$(dirname "$0")"
+cd "${SCRIPT_FOLDER}"
+${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="../../.elasticbeanstalk/config.yml" --deploy_version=$version
+
 # Back to original working directory
 cd "$current_path" || die "Cannot go to $current_path"
-
-./scripts/source/yaml_update.py  --eb_config_file="./.elasticbeanstalk/config.yml" --deploy_version=$version
 
 echo
 echo "### Almost there! One last command to deploy ###"
