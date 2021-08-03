@@ -56,3 +56,10 @@ sudo apt install perl
 # Tools
 - Chromium/Firefox: via the Ubuntu Software
 - PhpStorm: https://www.jetbrains.com/phpstorm/download/
+Within  terminal:
+```
+cd ~/Downloads
+tar xvzf PhpStorm-2021.2.tar.gz
+cd PhpStorm-212.4746.100/bin
+./phpstorm.sh
+```
