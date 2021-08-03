@@ -69,6 +69,14 @@ cd PhpStorm-212.4746.100/bin
 sudo apt install git
 ```
 
+## PHP
+```
+apt install php
+```
+
 ## PhpStorm
 - Get from CVS
 - Git, set https://github.com/wloche/team_happiness_service, login via a token or the website
+- Run `composser install`
+
+
