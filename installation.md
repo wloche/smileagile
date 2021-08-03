@@ -41,4 +41,14 @@ docker exec -it "$web_container_id" /bin/bash
 -- on an SSD, choose dynamic option
 - If the error "kernel driver not installed (rc=-1908)” Error" pops up, https://medium.com/@Aenon/mac-virtualbox-kernel-driver-error-df39e7e10cd8
 - Don't forget abbout the `more` section: https://brb.nci.nih.gov/seqtools/installUbuntu.html#more (including screen size extendable and shared folders)
-
+- VERR_PDM_MEDIA_LOCKED => 
+```
+cd /media/$USERNAME/Bvox_GAs_6.1.26
+./auttorun.sh
+```
+-  Requires gcc, make, perl
+```
+sudo apt install make
+sudo apt install gcc
+sudo apt install perl
+```
