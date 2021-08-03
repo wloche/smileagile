@@ -63,3 +63,12 @@ tar xvzf PhpStorm-2021.2.tar.gz
 cd PhpStorm-212.4746.100/bin
 ./phpstorm.sh
 ```
+
+## Git
+```
+sudo apt install git
+```
+
+## PhpStorm
+- Get from CVS
+- Git, set https://github.com/wloche/team_happiness_service, login via a token or the website
