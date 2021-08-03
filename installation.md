@@ -34,3 +34,11 @@ docker exec -it "$web_container_id" /bin/bash
 
 ## Installation
 ℹ️ https://brb.nci.nih.gov/seqtools/installUbuntu.html
+
+## Tips 💡
+- If the "Fixed size" doessn't work for you:
+-- on an HDD, try to defrag it
+-- on an SSD, choose dynamic option
+- If the error "kernel driver not installed (rc=-1908)” Error" pops up, https://medium.com/@Aenon/mac-virtualbox-kernel-driver-error-df39e7e10cd8
+
+
