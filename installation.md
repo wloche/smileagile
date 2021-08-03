@@ -23,3 +23,8 @@ docker stack deploy -c docker-compose.yml smileagile-dev
 web_container_id=$(docker container ps | grep webphp | awk '{print $1}')
 docker exec -it "$web_container_id" /bin/bash
 ```
+
+# VirtualBox
+ℹ️ Very useful on Mac OS, `6.1.26` as I writee this manual.
+⬇️ https://www.virtualbox.org/wiki/Downloads
+
