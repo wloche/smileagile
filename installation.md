@@ -69,6 +69,26 @@ cd PhpStorm-212.4746.100/bin
 sudo apt install git
 ```
 
+## PHP
+```
+sudo apt install php
+sudo apt install php-curl
+
+sudo apt install php-gd
+sudo apt install php-json
+sudo apt install php-simplexml
+sudo apt install php-xdebug
+sudo apt install php-dom
+sudo apt install php-mbstring
+```
+
+## Composer
+ℹ️ Copy the command lines from https://getcomposer.org/download/
+Also, the final `sudo mv composer.phar /usr/local/bin/composer`.
+
 ## PhpStorm
 - Get from CVS
 - Git, set https://github.com/wloche/team_happiness_service, login via a token or the website
+- Run `composser install`
+
+
