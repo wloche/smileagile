@@ -25,6 +25,9 @@ docker exec -it "$web_container_id" /bin/bash
 ```
 
 # VirtualBox
-ℹ️ Very useful on Mac OS, `6.1.26` as I writee this manual.
+ℹ️ Very useful on Mac OS, `6.1.26` as I write this manual.
 ⬇️ https://www.virtualbox.org/wiki/Downloads
 
+## Ubuntu
+ℹ️ Ubuntu Desktop, 21.04 as I write this manual.
+⬇️ https://ubuntu.com/appliance/vm#download
