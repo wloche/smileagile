@@ -31,3 +31,6 @@ docker exec -it "$web_container_id" /bin/bash
 ## Ubuntu
 ℹ️ Ubuntu Desktop, 21.04 as I write this manual.
 ⬇️ https://ubuntu.com/appliance/vm#download
+
+## Installation
+ℹ️ https://brb.nci.nih.gov/seqtools/installUbuntu.html
