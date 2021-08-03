@@ -71,7 +71,15 @@ sudo apt install git
 
 ## PHP
 ```
-apt install php
+sudo apt install php
+sudo apt install php-curl
+
+sudo apt install php-gd
+sudo apt install php-json
+sudo apt install php-simplexml
+sudo apt install php-xdebug
+sudo apt install php-dom
+sudo apt install php-mbstring
 ```
 
 ## Composer
