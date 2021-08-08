@@ -90,4 +90,23 @@ Also, the final `sudo mv composer.phar /usr/local/bin/composer`.
 - Git, set https://github.com/wloche/team_happiness_service, login via a token or the website
 - Run `composser install`
 
+## Apache
+```
+# Add the rewrite module
+sudo a2enmod rewrite
 
+# Go to your project root, for example:
+cd ~/PhpstormProjects/team_happiness_service
+
+# Create a crafted apache.conf
+DOCUMENT_ROOT="`pwd`/public"
+sed "s=%%DOCUMENT_ROOT%%=$DOCUMENT_ROOT=g" scripts/apache/apache.conf > /tmp/smileagile.conf
+
+# Discard the default apachee conf and replace it
+sudo rm -f /etc/apache2/sites-enabled/000-default.conf
+sudo mv /tmp/smileagile.conf /etc/apache2/sites-available/smileagile.conf
+sudo ln -s ../sites-available/smileagile.conf
+
+# restart apache
+sudo apachectl restart
+```
