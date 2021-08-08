@@ -29,7 +29,7 @@ docker exec -it "$web_container_id" /bin/bash
 ⬇️ https://www.virtualbox.org/wiki/Downloads
 
 ## Ubuntu
-ℹ️ Ubuntu Desktop, 21.04 as I write this manual.
+ℹ️ Ubuntu Desktop, ~~21.04 as I write this manual~~. Use the 18 version to get the "old" MySQL 5.xx branch.
 ⬇️ https://ubuntu.com/appliance/vm#download
 
 ## Installation
@@ -48,38 +48,37 @@ cd /media/$USERNAME/Bvox_GAs_6.1.26
 ```
 -  Requires gcc, make, perl
 ```
-sudo apt install make
-sudo apt install gcc
-sudo apt install perl
+sudo apt install -y make
+sudo apt install -y gcc
+sudo apt install -y perl
 ```
 
 # Tools
 - Chromium/Firefox: via the Ubuntu Software
-- PhpStorm: https://www.jetbrains.com/phpstorm/download/
-Within  terminal:
-```
-cd ~/Downloads
-tar xvzf PhpStorm-2021.2.tar.gz
-cd PhpStorm-212.4746.100/bin
-./phpstorm.sh
-```
+- PhpStorm: via the Ubuntu Software
 
 ## Git
 ```
-sudo apt install git
+sudo apt install -y git
+```
+
+## MySQL
+```
+sudo apt install mysqsl-server
+sudo apt install mysqsl-client
 ```
 
 ## PHP
 ```
-sudo apt install php
-sudo apt install php-curl
+sudo apt install -y php
+sudo apt install -y php-curl
 
-sudo apt install php-gd
-sudo apt install php-json
-sudo apt install php-simplexml
-sudo apt install php-xdebug
-sudo apt install php-dom
-sudo apt install php-mbstring
+sudo apt install -y php-gd
+sudo apt install -y php-json
+sudo apt install -y php-simplexml
+sudo apt install -y php-xdebug
+sudo apt install -y php-dom
+sudo apt install -y php-mbstring
 ```
 
 ## Composer
