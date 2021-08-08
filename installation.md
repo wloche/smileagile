@@ -71,8 +71,9 @@ sudo apt install mysqsl-client
 ## PHP
 ```
 sudo apt install -y php
-sudo apt install -y php-curl
 
+sudo apt install -y php-mysql
+sudo apt install -y php-curl
 sudo apt install -y php-gd
 sudo apt install -y php-json
 sudo apt install -y php-simplexml
