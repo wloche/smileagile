@@ -94,6 +94,7 @@ Also, the final `sudo mv composer.phar /usr/local/bin/composer`.
 ```
 # Add the rewrite module
 sudo a2enmod rewrite
+sudo a2enmod expires
 
 # Go to your project root, for example:
 cd ~/PhpstormProjects/team_happiness_service
@@ -109,4 +110,39 @@ sudo ln -s ../sites-available/smileagile.conf
 
 # restart apache
 sudo apachectl restart
+```
+
+## Make your local env a Dev one
+Make sure your env is set to dev: open the file `src/Core/Env.php`:
+```php
+    public static function isDev(): bool
+    {
+        return true;
+    }
+```
+
+And the logs are accessible for the apache user:
+```shell
+chmod +777 logs
+```
+
+## Database setup
+### Creation
+```shell
+sudo mysql -u root -v < scripts/database/database.sql
+```
+
+### Test
+```shell
+mysql -u thUser -p team_happiness
+mysql> select user_id, email from user;
+```
+Expected
+```text
++---------+--------------------------+
+| user_id | email                    |
++---------+--------------------------+
+|       1 | webmaster@smileagile.com |
++---------+--------------------------+
+1 row in set (0.00 sec)
 ```
