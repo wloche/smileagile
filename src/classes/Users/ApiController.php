@@ -373,7 +373,9 @@ class ApiController extends \Core\Controller\Api
                 'email'     => 'will@loche.info',
                 'plan'      => 'beta'
             ]
-        ))->computeHash($parsedBody['password']);
+        ));
+        $user->computeHash($parsedBody['password']);
+        // Body()->write(json_encode(['hash' => $user->getHash()]));
 
         return $response
             ->withHeader('Content-Type', 'application/json')

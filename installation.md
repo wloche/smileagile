@@ -56,6 +56,7 @@ sudo apt install -y perl
 # Tools
 - Chromium/Firefox: via the Ubuntu Software
 - PhpStorm: via the Ubuntu Software
+- Postman: via the Ubuntu Software
 
 ## Git
 ```
@@ -147,3 +148,30 @@ Expected
 +---------+--------------------------+
 1 row in set (0.00 sec)
 ```
+
+## Set the initial password
+### Tweak/hack the local code
+On the file `src/classes/Users/ApiController.php`, uncomment line 378:
+```phpt
+$response->getBody()->write(json_encode(['hash' => $user->getHash()]));
+```
+### Get the hash
+Using Postman:
+`POST htttp://localhost/backdoor/password`
+
+Header:
+`Content-Type: application/json`
+
+Body:
+```json
+{"password":"your_password"}
+```
+
+Expected:
+```json
+{
+    "hash": "$2y$10$S3cpt0kR28mNB/J6X1bsaucDbYFrui7o.Gjq4gaZwUyh6kQ3hwCYO"
+}
+```
+
+### Update your database
