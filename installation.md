@@ -187,6 +187,5 @@ Query OK, 0 rows affected (0.00 sec)
 
 ### Try and login!
 Go to http://localhost/views/users/auth
-- Email: webmaster@smileagile.com
-- Password: yours
-
+- Email: `webmaster@smileagile.com`
+- Password: `your_password`
