@@ -92,6 +92,8 @@ Also, the final `sudo mv composer.phar /usr/local/bin/composer`.
 - Git, set https://github.com/wloche/team_happiness_service, login via a token or the website
 - Run `composser install`
 
+# Local environment
+
 ## Apache
 ```
 # Add the rewrite module
@@ -189,3 +191,6 @@ Query OK, 0 rows affected (0.00 sec)
 Go to http://localhost/views/users/auth
 - Email: `webmaster@smileagile.com`
 - Password: `your_password`
+
+# Setting some examples
+
