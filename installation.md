@@ -167,7 +167,7 @@ Body:
 {"password":"your_password"}
 ```
 
-Expected:
+Expected (your hash will bee different):
 ```json
 {
     "hash": "$2y$10$S3cpt0kR28mNB/J6X1bsaucDbYFrui7o.Gjq4gaZwUyh6kQ3hwCYO"
@@ -175,3 +175,18 @@ Expected:
 ```
 
 ### Update your database
+```shell
+mysql -u thUser -p team_happiness
+mysql> update user set hash='$2y$10$S3cpt0kR28mNB/J6X1bsaucDbYFrui7o.Gjq4gaZwUyh6kQ3hwCYO' where user_id=1;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+```
+
+### Try and login!
+Go to http://localhost/views/users/auth
+- Email: webmaster@smileagile.com
+- Password: yours
+
