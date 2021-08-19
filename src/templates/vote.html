@@ -84,8 +84,9 @@ class VotesTranslations {
                 {% for vote in votes_happy %}
                 <div class="field">
                     <label class="radio has-text-success">
-                        <input accesskey="{{ 6 - vote }}" tabindex="{{ 6 - vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
-                        <span></span>
+                        <input accesskey="{{ vote }}" tabindex="{{ vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <span class="tag is-success">{{ vote }}</span>
+                        <span class="text"></span>
                     </label>
                 </div>
                 {% endfor %}
@@ -97,8 +98,9 @@ class VotesTranslations {
                 {% for vote in votes_unhappy %}
                 <div class="field">
                     <label class="radio has-text-danger">
-                        <input accesskey="{{ 6 - vote }}" tabindex="{{ 6 - vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
-                        <span></span>
+                        <input accesskey="{{ vote }}" tabindex="{{ vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
+                        <span class="tag is-danger">{{ vote }}</span>
+                        <span class="text"></span>
                     </label>
                 </div>
                 {% endfor %}

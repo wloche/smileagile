@@ -22,7 +22,7 @@ class Votes {
 
             $(".votes input[name='happiness']").each(function() {
                 let v = $(this).val();
-                $(this).next().text(new VotesTranslations().getLabel(v));
+                $(this).parent().find(".text").text(new VotesTranslations().getLabel(v));
             });
 
             $(".votes input[name='happiness']").change(function() {
