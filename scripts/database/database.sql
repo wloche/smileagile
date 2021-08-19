@@ -156,6 +156,7 @@ CREATE TABLE `team_happiness`.`ownership` (
                                               `resource` ENUM('teams', 'organizations')  NOT NULL,
                                               `team_id` INT,
                                               `organization_id` INT,
+                                              `is_favorite` BOOLEAN NOT NULL DEFAULT false,
                                               `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                               `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
 
