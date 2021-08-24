@@ -16,6 +16,17 @@ Edit a user
 
 {% if user %}
 
+<div id="update-409" class="notification is-danger is-hidden">
+    {% trans "A user with this email already exist. Please, choose another email and submit again." %}
+</div>
+<div id="update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this user!" %}
+</div>
+<div id="update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this user." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
 <form name="user" id="user">
     {#
     Account

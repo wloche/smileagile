@@ -118,45 +118,40 @@ msgstr ""
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:298
+#: /tmp/cache/i18n/vote.html.php:306
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:304
+#: /tmp/cache/i18n/vote.html.php:312
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:310
+#: /tmp/cache/i18n/vote.html.php:318
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:316
+#: /tmp/cache/i18n/vote.html.php:324
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:327
+#: /tmp/cache/i18n/vote.html.php:335
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:331
+#: /tmp/cache/i18n/vote.html.php:339
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:335
+#: /tmp/cache/i18n/vote.html.php:343
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:354
+#: /tmp/cache/i18n/vote.html.php:362
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:363
+#: /tmp/cache/i18n/vote.html.php:371
 msgid "Vote"
-msgstr ""
-
-#: /tmp/cache/i18n/emails/layout.html.php:111
-#: /tmp/cache/i18n/layout.html.php:404
-msgid "by"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:94
@@ -224,6 +219,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:349
 msgid "Log in"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:404
+#: /tmp/cache/i18n/emails/layout.html.php:111
+msgid "by"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:424

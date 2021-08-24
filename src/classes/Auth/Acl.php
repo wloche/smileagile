@@ -44,13 +44,16 @@ class Acl extends LaminasAcl
     public const ROLE_ORGANIZATIONS_ADMIN = 'ORGANIZATIONS.ADMIN';
     /** @var string Role: USERS.ADMIN */
     public const ROLE_USERS_ADMIN = 'USERS.ADMIN';
+    /** @var string Role: ADMIN */
+    public const ROLE_ADMIN = 'ADMIN';
 
     /** @var string[] Roles */
     public const ROLES = [
         self::ROLE_GUEST,
         self::ROLE_TEAMS_OWNER, self::ROLE_TEAMS_ADMIN,
         self::ROLE_ORGANIZATIONS_OWNER, self::ROLE_ORGANIZATIONS_ADMIN,
-        self::ROLE_USERS_ADMIN
+        self::ROLE_USERS_ADMIN,
+        self::ROLE_ADMIN
     ];
 
     /**
@@ -71,6 +74,9 @@ class Acl extends LaminasAcl
 
         //--- Roles: USERS.ADMIN
         $this->addRole(self::ROLE_USERS_ADMIN, self::ROLE_GUEST);
+
+        //--- Roles: ADMIN
+        $this->addRole(self::ROLE_ADMIN, self::ROLE_GUEST);
 
         //--- Resources
         $this->addResource(self::RESOURCE_ORGANIZATIONS);
@@ -135,6 +141,14 @@ class Acl extends LaminasAcl
             ]
         );
 
+        //- ADMIN
+//        $this->allow(
+//            self::ROLE_TEAMS_ADMIN,
+//            self::RESOURCE_TEAMS,
+//            [
+//                'localizations.canRead'
+//            ]
+//        );
     }
 
     /**
@@ -146,6 +160,8 @@ class Acl extends LaminasAcl
     {
         return [
             self::ROLE_GUEST       => _('Guest'),
+
+            self::ROLE_ADMIN => _('Site Administrator'),
 
             self::ROLE_USERS_ADMIN => _('Users Administrator'),
 

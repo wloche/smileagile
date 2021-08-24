@@ -52,7 +52,7 @@ CREATE TABLE `team_happiness`.`user` (
 
 CREATE TABLE `team_happiness`.`role` (
                                          `user_id` INT NOT NULL,
-                                         `role` ENUM('GUEST', 'USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER', 'ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER')  NOT NULL,
+                                         `role` ENUM('GUEST', 'USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER', 'ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER', 'ADMIN')  NOT NULL,
                                          `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                          `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                          PRIMARY KEY (`user_id`, `role`),

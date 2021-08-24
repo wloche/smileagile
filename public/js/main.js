@@ -146,6 +146,21 @@ class Main {
 
         return path[i];
     }
+
+    /**
+     * Scroll to an element, show it in case it wasn't
+     *
+     * @see https://stackoverflow.com/questions/6677035/scroll-to-an-element-with-jquery
+     *
+     * @param e DOM element
+     */
+    scrollTo(e) {
+        e.show();
+        $([document.documentElement, document.body]).animate({
+            scrollTop: e.offset().top
+        }, 1500);
+    }
+
 }
 
 window.addEventListener('load', function () {
