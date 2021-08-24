@@ -32,24 +32,45 @@ class Acl extends LaminasAcl
         self::RESOURCE_USERS
     ];
 
+    /** @var string Role: GUEST */
+    public const ROLE_GUEST = 'GUEST';
+    /** @var string Role: TEAMS.OWNER */
+    public const ROLE_TEAMS_OWNER = 'TEAMS.OWNER';
+    /** @var string Role: TEAMS.ADMIN */
+    public const ROLE_TEAMS_ADMIN = 'TEAMS.ADMIN';
+    /** @var string Role: ORGANIZATIONS.OWNER */
+    public const ROLE_ORGANIZATIONS_OWNER = 'ORGANIZATIONS.OWNER';
+    /** @var string Role: ORGANIZATIONS.ADMIN */
+    public const ROLE_ORGANIZATIONS_ADMIN = 'ORGANIZATIONS.ADMIN';
+    /** @var string Role: USERS.ADMIN */
+    public const ROLE_USERS_ADMIN = 'USERS.ADMIN';
+
+    /** @var string[] Roles */
+    public const ROLES = [
+        self::ROLE_GUEST,
+        self::ROLE_TEAMS_OWNER, self::ROLE_TEAMS_ADMIN,
+        self::ROLE_ORGANIZATIONS_OWNER, self::ROLE_ORGANIZATIONS_ADMIN,
+        self::ROLE_USERS_ADMIN
+    ];
+
     /**
      * Acl constructor
      */
     public function __construct()
     {
         //--- Roles: GUEST
-        $this->addRole('GUEST');
+        $this->addRole(self::ROLE_GUEST);
 
         //--- Roles: TEAMS.OWNER|TEAMS.ADMIN
-        $this->addRole('TEAMS.OWNER', 'GUEST');
-        $this->addRole('TEAMS.ADMIN', 'TEAMS.OWNER');
+        $this->addRole(self::ROLE_TEAMS_OWNER, self::ROLE_GUEST);
+        $this->addRole(self::ROLE_TEAMS_ADMIN, self::ROLE_TEAMS_OWNER);
 
         //--- Roles: ORGANIZATIONS.OWNER|ORGANIZATIONS.ADMIN
-        $this->addRole('ORGANIZATIONS.OWNER', 'GUEST');
-        $this->addRole('ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER');
+        $this->addRole(self::ROLE_ORGANIZATIONS_OWNER, self::ROLE_GUEST);
+        $this->addRole(self::ROLE_ORGANIZATIONS_ADMIN, self::ROLE_ORGANIZATIONS_OWNER);
 
         //--- Roles: USERS.ADMIN
-        $this->addRole('USERS.ADMIN', 'GUEST');
+        $this->addRole(self::ROLE_USERS_ADMIN, self::ROLE_GUEST);
 
         //--- Resources
         $this->addResource(self::RESOURCE_ORGANIZATIONS);
@@ -59,14 +80,14 @@ class Acl extends LaminasAcl
         //--- Permissions
         //- Guest
         $this->allow(
-            'GUEST',
+            self::ROLE_GUEST,
             null,
             self::PRIVILEGE_GUEST
         );
 
         //- TEAMS.OWNER
         $this->allow(
-            'TEAMS.OWNER',
+            self::ROLE_TEAMS_OWNER,
             self::RESOURCE_TEAMS,
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canCreateOwn',
@@ -77,7 +98,7 @@ class Acl extends LaminasAcl
 
         //- TEAMS.ADMIN
         $this->allow(
-            'TEAMS.ADMIN',
+            self::ROLE_TEAMS_ADMIN,
             self::RESOURCE_TEAMS,
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canDeleteOwn',
@@ -88,7 +109,7 @@ class Acl extends LaminasAcl
 
         //- ORGANIZATIONS.OWNER
         $this->allow(
-            'ORGANIZATIONS.OWNER',
+            self::ROLE_ORGANIZATIONS_OWNER,
             self::RESOURCE_ORGANIZATIONS,
             [
                 'organizations.canReadOwn', 'organizations.canCreateOwn', 'organizations.canUpdateOwn', 'organizations.canDeleteOwn'
@@ -98,7 +119,7 @@ class Acl extends LaminasAcl
 
         //- ORGANIZATIONS.ADMIN
         $this->allow(
-            'ORGANIZATIONS.ADMIN',
+            self::ROLE_ORGANIZATIONS_ADMIN,
             self::RESOURCE_ORGANIZATIONS,
             [
                 'organizations.canReadOwn', 'organizations.canCreateOwn','organizations.canUpdateOwn', 'organizations.canDeleteOwn'
@@ -107,7 +128,7 @@ class Acl extends LaminasAcl
 
         //- USERS.ADMIN
         $this->allow(
-            'USERS.ADMIN',
+            self::ROLE_USERS_ADMIN,
             self::RESOURCE_USERS,
             [
                 'users.canReadAny', 'users.canUpdateAny', 'users.canDeleteAny',
@@ -124,15 +145,15 @@ class Acl extends LaminasAcl
     static public function getRoleLabels(): array
     {
         return [
-            'GUEST'       => _('Guest'),
+            self::ROLE_GUEST       => _('Guest'),
 
-            'USERS.ADMIN' => _('Users Administrator'),
+            self::ROLE_USERS_ADMIN => _('Users Administrator'),
 
-            'TEAMS.OWNER' => _('Scrum Master'),
-            'TEAMS.ADMIN' => _('Teams Administrator'),
+            self::ROLE_TEAMS_OWNER => _('Scrum Master'),
+            self::ROLE_TEAMS_ADMIN => _('Teams Administrator'),
 
-            'ORGANIZATIONS.OWNER' => _('Organization Owner'),
-            'ORGANIZATIONS.ADMIN' => _('Organizations Administrator')
+            self::ROLE_ORGANIZATIONS_OWNER => _('Organization Owner'),
+            self::ROLE_ORGANIZATIONS_ADMIN => _('Organizations Administrator')
         ];
     }
 

@@ -7,6 +7,7 @@
 
 namespace Tests\UnitTests;
 
+use Auth\Acl;
 use Core\Exception;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
@@ -36,9 +37,9 @@ class RoleTest extends UnitTest
     {
         return [
             //--- Valid roles
-            ['USERS.ADMIN', true],
-            ['TEAMS.ADMIN', true],
-            ['TEAMS.OWNER', true],
+            [Acl::ROLE_USERS_ADMIN, true],
+            [Acl::ROLE_TEAMS_ADMIN, true],
+            [Acl::ROLE_TEAMS_OWNER, true],
             //--- Invalid roles
             ['', false],
             [null, false],
@@ -104,9 +105,12 @@ class RoleTest extends UnitTest
     public function entities(): void
     {
         $entities = new Entities();
-        $this->assertFalse($entities->has('USERS.ADMIN'), "Role 'USERS.ADMIN' is NOT supposed to be in the empty list");
+        $this->assertFalse(
+            $entities->has(Acl::ROLE_USERS_ADMIN),
+            "Role Acl::ROLE_USERS_ADMIN is NOT supposed to be in the empty list"
+        );
 
-        foreach (['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'] as $role) {
+        foreach ([Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER] as $role) {
             try {
                 $entities->addEntity(new Entity(['user_id' => self::USER_ID, 'role' => $role]));
                 $this->assertTrue($entities->has($role), "Role '$role' is supposed to be in");
@@ -115,10 +119,20 @@ class RoleTest extends UnitTest
             }
         }
 
-        $this->assertTrue($entities->has('USERS.ADMIN'), "Role 'USERS.ADMIN' is supposed to be in");
-        $this->assertTrue($entities->has('TEAMS.ADMIN'), "Role 'TEAMS.ADMIN' is supposed to be in");
-        $this->assertTrue($entities->has('TEAMS.OWNER'), "Role 'TEAMS.OWNER' is supposed to be in");
-        $this->assertFalse($entities->has(self::INVALID_ROLE), "Role '" . self::INVALID_ROLE . "' is NOT supposed to be in");
+        $this->assertTrue(
+            $entities->has(Acl::ROLE_USERS_ADMIN),
+            "Role Acl::ROLE_USERS_ADMIN is supposed to be in"
+        );
+        $this->assertTrue(
+            $entities->has(Acl::ROLE_TEAMS_ADMIN),
+            "Role Acl::ROLE_TEAMS_ADMIN is supposed to be in"
+        );
+        $this->assertTrue(
+            $entities->has(Acl::ROLE_TEAMS_OWNER),
+            "Role Acl::ROLE_TEAMS_OWNER is supposed to be in"
+        );
+        $this->assertFalse(
+            $entities->has(self::INVALID_ROLE), "Role '" . self::INVALID_ROLE . "' is NOT supposed to be in");
         $this->assertEquals(3, count($entities));
     }
 
@@ -131,7 +145,7 @@ class RoleTest extends UnitTest
      */
     public function toArray(): void
     {
-        foreach (['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'] as $role) {
+        foreach ([Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER] as $role) {
             try {
                 $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
             } catch (Exception $e) {
@@ -168,7 +182,7 @@ class RoleTest extends UnitTest
     public function claim(): void
     {
         $entities = new Entities();
-        foreach (['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'] as $role) {
+        foreach ([Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER] as $role) {
             try {
                 $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
             } catch (Exception $e) {
@@ -179,8 +193,14 @@ class RoleTest extends UnitTest
         }
 
         //--- Test the actual method
-        $this->assertEquals(['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'], $entities->getRoles());
+        $this->assertEquals(
+            [Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER],
+            $entities->getRoles()
+        );
         //--- Testing the "cool" code that is no longer used in \Roles\Entities::getClaim() ;)
-        $this->assertEquals(['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER'], $entities->toArray('role'));
+        $this->assertEquals(
+            [Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER],
+            $entities->toArray('role')
+        );
     }
 }

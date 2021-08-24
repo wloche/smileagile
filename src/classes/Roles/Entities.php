@@ -38,7 +38,7 @@ class Entities extends \Core\Entities
     /**
      * Get the roles the current user has
      *
-     * @return array f.e. ['USERS.ADMIN', 'TEAMS.ADMIN', 'TEAMS.OWNER']
+     * @return array f.e. [\Auth\Acl::ROLE_USERS_ADMIN', \Auth\Acl::ROLE_TEAMS_ADMIN', \Auth\Acl::ROLE_TEAMS_OWNER]
      */
     public function getRoles(): array
     {
