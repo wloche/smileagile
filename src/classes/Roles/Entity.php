@@ -7,6 +7,8 @@
 
 namespace Roles;
 
+use Auth\Acl;
+
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
@@ -26,13 +28,6 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
     protected $user_id;
     /** @var string Role, one of @see ROLES */
     protected $role;
-    /** @var array Valid roles */
-    private const ROLES = [
-        'GUEST',
-        'USERS.ADMIN',
-        'TEAMS.ADMIN', 'TEAMS.OWNER',
-        'ORGANIZATIONS.ADMIN', 'ORGANIZATIONS.OWNER'
-    ];
 
     /**
      * Accept an array of data matching properties of this class
@@ -112,7 +107,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      */
     public function setRole($role): void
     {
-        if (!in_array($role, self::ROLES)) {
+        if (!in_array($role, Acl::ROLES)) {
             throw new Range("Unknown role '$role'");
         }
         $this->role = $role;
