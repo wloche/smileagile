@@ -13,10 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.45.x] - 2021-08-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
-> - Roles refactoring
+> - Roles refactoring, Adding ADMIN
 
 ### Added
-- [#630] Refactor the roles as constants by @wloche | documentation, enhancement, refactoring, security
+- [#630] Refactor the roles as constants by @wloche | documentation, refactoring, security
+- [#632] Create and expose the ADMIN role by @wloche | security, users
 
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
