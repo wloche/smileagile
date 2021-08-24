@@ -142,13 +142,13 @@ class Acl extends LaminasAcl
         );
 
         //- ADMIN
-//        $this->allow(
-//            self::ROLE_TEAMS_ADMIN,
-//            self::RESOURCE_TEAMS,
-//            [
-//                'localizations.canRead'
-//            ]
-//        );
+        $this->allow(
+            self::ROLE_ADMIN,
+            null,
+            [
+                'locales.canRead'
+            ]
+        );
     }
 
     /**
@@ -159,7 +159,7 @@ class Acl extends LaminasAcl
     static public function getRoleLabels(): array
     {
         return [
-            self::ROLE_GUEST       => _('Guest'),
+            self::ROLE_GUEST => _('Guest'),
 
             self::ROLE_ADMIN => _('Site Administrator'),
 
