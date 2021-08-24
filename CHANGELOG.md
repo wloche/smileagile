@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
+## [0.45.x] - 2021-08-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
+> - Roles refactoring
+
+### Added
+- [#630] Refactor the roles as constants by @wloche | documentation, enhancement, refactoring, security
+
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
 > - Follow-up on UI to create an organization
