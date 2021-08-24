@@ -45,7 +45,6 @@ class Acl extends LaminasAcl
     /** @var string Role: USERS.ADMIN */
     public const ROLE_USERS_ADMIN = 'USERS.ADMIN';
 
-
     /** @var string[] Roles */
     public const ROLES = [
         self::ROLE_GUEST,
