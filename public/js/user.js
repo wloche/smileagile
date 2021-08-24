@@ -98,11 +98,11 @@ class User {
             window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
-                $("#submitted-error-409").show();
+                new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
-                $("#submitted-error-404").show();
+                new Main().scrollTo($("#update-404"));
             } else {
-                $("#submitted-error").show();
+                new Main().scrollTo($("#update-error"));
             }
             new User().enableButtons();
         });
