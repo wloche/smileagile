@@ -48,7 +48,7 @@ class ResourcesMiddleware implements MiddlewareInterface
             $resource = $this->_getResource($request);
             $request = $request->withAttribute('resource', $resource);
         } catch (Exception\Range $e) {
-            $this->_container->get('logger')->info($e->getMessage());
+            $this->_container->get('logger')->debug($e->getMessage());
         }
 
         return $handler->handle($request);

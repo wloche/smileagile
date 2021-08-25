@@ -42,8 +42,6 @@ class ApiController extends \Core\Controller\Api
      */
     public function getAll(Request $request, Response $response): Response
     {
-        $this->getModule('logger')->addInfo('GET teams');
-
         $mapper = new Mapper($this->getModule('db'));
         $teams = $mapper->get();
 
@@ -72,8 +70,6 @@ class ApiController extends \Core\Controller\Api
     public function getOne(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
-        $this->getModule('logger')->addInfo("GET team #$team_id");
-
         $mapper = new Mapper($this->getModule('db'));
         $team = $mapper->getById($team_id);
 

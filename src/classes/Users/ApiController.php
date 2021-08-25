@@ -68,7 +68,6 @@ class ApiController extends \Core\Controller\Api
     public function auth(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
-        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
 
         $user = $this->getCheckUserEmailPassword($parsedBody);
@@ -398,8 +397,6 @@ class ApiController extends \Core\Controller\Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $this->getModule('logger')->addInfo('POST user');
-
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
