@@ -35,8 +35,6 @@ class Controller extends \Core\Controller
     {
         $team_id = (int) $args['team_id'];
 
-        $this->getModule('logger')->addInfo("GET chart for team #$team_id");
-
         //--- Check the team exists
         $mapper = new \Teams\Mapper($this->getModule('db'));
         $team = $mapper->getById($team_id);

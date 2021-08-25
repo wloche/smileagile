@@ -35,8 +35,6 @@ class ViewsController extends \Core\Controller\Views
      */
     public function getAll(Request $request, Response $response): Response
     {
-        $this->getModule('logger')->addInfo('GET teams');
-
         $resource = $request->getAttribute('resource');
 
         $this->getModule('view')->render($response, 'organizations.html', [

@@ -58,7 +58,10 @@ class App
         $container->set('logger', function($c) {
             $logger = new \Monolog\Logger('my_logger');
 
-            $file_handler = new \Monolog\Handler\StreamHandler(__DIR__ . '/../../../logs/app2.log');
+            $file_handler = new \Monolog\Handler\StreamHandler(
+                dirname(__DIR__, 3) . '/logs/app2.log',
+                \Monolog\Logger::INFO
+            );
             $logger->pushHandler($file_handler);
 
             //    $php_console_handler = new \Monolog\Handler\PHPConsoleHandler();

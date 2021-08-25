@@ -99,7 +99,7 @@ class AclMiddleware implements MiddlewareInterface
         }
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
-            $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
+            $this->_container->get('logger')->debug('Guest allowed on ' . $route->getPattern());
 
             if (!$this->isLogged) {
                 return $handler->handle($request)

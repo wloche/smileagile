@@ -34,8 +34,6 @@ class ViewsController extends \Core\Controller\Views
      */
     public function getAll(Request $request, Response $response): Response
     {
-        $this->getModule('logger')->addInfo('GET teams');
-
         $resource = $request->getAttribute('resource');
         if ($resource instanceof Entities) {
             $mapper = new \Surveys\Mapper($this->getModule('db'));

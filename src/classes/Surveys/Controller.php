@@ -42,8 +42,6 @@ class Controller extends \Core\Controller
     {
         $team_id = (int) $args['team_id'];
 
-        $this->getModule('logger')->addInfo("GET surveys for team #$team_id");
-
         try {
             $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
@@ -88,8 +86,6 @@ class Controller extends \Core\Controller
     public function create(Request $request, Response $response, array $args)
     {
         $team_id = (int)$args['team_id'];
-
-        $this->getModule('logger')->addInfo("POST team #$team_id a new survey");
 
         try {
             $mapper = new \Teams\Mapper($this->getModule('db'));
