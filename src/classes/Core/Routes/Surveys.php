@@ -34,11 +34,14 @@ class Surveys extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses VotesApiController::post() */
-        $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post');
+        $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses VotesApiController::post() */
-        $group->delete('/surveys/{survey_uuid}/votes', VotesApiController::class . ':deleteAll');
+        $group->delete('/surveys/{survey_uuid}/votes', VotesApiController::class . ':deleteAll')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses VotesApiController::count() */
-        $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count');
+        $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
     }
 
 }
