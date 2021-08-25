@@ -20,7 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#630] Refactor the roles as constants by @wloche | documentation, refactoring, security
 - [#632] Create and expose the ADMIN role by @wloche | security, users
 - [#629] Expose supported languages by the platform by @wloche | localization, refactoring
-- [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission by wloche | refactoring, security
+- [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission by @wloche | refactoring, security
+- [#634] Cleanup the logs by @wloche | refactoring
 
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
