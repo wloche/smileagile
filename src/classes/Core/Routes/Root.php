@@ -34,7 +34,8 @@ class Root extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses HealthApiController::health() */
-        $group->get('/health', HealthApiController::class . ':health');
+        $group->get('/health', HealthApiController::class . ':health')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         //*** Backdoor ***//
         /* @uses UsersApiController::password() */

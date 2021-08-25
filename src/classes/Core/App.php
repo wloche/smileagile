@@ -181,6 +181,7 @@ class App
         $app->group('/views', Routes\Organizations::class . ':views');
         $app->group('/views', Routes\Ownership::class . ':views');
         $app->group('/views', \Poker\Routes::class . ':views');
+        $app->group('/views', \Admin\Routes::class . ':views');
 
         $app->group('', Routes\Root::class . ':api');
         $app->group('/api', Routes\Teams::class . ':api');
@@ -188,7 +189,8 @@ class App
         $app->group('', Routes\Surveys::class . ':api');
         $app->group('/api', Routes\Organizations::class . ':api');
         $app->group('/api', Routes\Ownership::class . ':api');
-        $app->group('/api', \Poker\Routes::class . ':views');
+        $app->group('/api', \Poker\Routes::class . ':api');
+        $app->group('/api', \Admin\Routes::class . ':api');
     }
 
     /**

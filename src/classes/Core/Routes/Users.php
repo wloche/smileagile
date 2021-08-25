@@ -58,14 +58,17 @@ class Users extends Abstracts
     {
         //--- Guest
         /* @uses \Users\ApiController::auth() */
-        $group->post('/users/auth', UsersApiController::class . ':auth');
+        $group->post('/users/auth', UsersApiController::class . ':auth')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::logout() */
-        $group->delete('/users/auth', UsersApiController::class . ':logout');
+        $group->delete('/users/auth', UsersApiController::class . ':logout')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::create() */
         $group->post('/users', UsersApiController::class . ':create')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::emailValidation() */
-        $group->post('/users/email-validation', UsersApiController::class . ':emailValidation');
+        $group->post('/users/email-validation', UsersApiController::class . ':emailValidation')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         /* @uses \Users\ApiController::resetPassword() */
         $group->post('/users/reset-password/{user_uuid}', UsersApiController::class . ':resetPassword')

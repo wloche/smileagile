@@ -100,30 +100,29 @@ class AclMiddleware implements MiddlewareInterface
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
             $this->_container->get('logger')->info('Guest allowed on ' . $route->getPattern());
+
+            if (!$this->isLogged) {
+                return $handler->handle($request)
+                    ->withHeader('Cache-Control', 'public')
+                    ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
+            }
+
+            $exp = $token->getClaim('exp', false);
             return $handler->handle($request)
                 ->withHeader('Cache-Control', 'public')
-                ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
+                ->withHeader('max-age', $exp - (new \DateTime())->getTimestamp() - 10);
+        }
+
+        if (!$this->isLogged) {
+            $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
+            throw new Unauthorized('Resource is protected and not logged in');
         }
 
         $resource = $request->getAttribute('resource');
-        if ($resource !== null && $permission !== Acl::PRIVILEGE_GUEST) {
-            if (!$this->isLogged) {
-                $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
-                throw new Unauthorized('Resource is protected and not logged in');
-            }
-
-            $bl = $this->_check($resource, $permission);
-            if (!$bl) {
-                $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
-                throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
-            }
-        } else {
-            $error = __METHOD__ . "(): NOT PASSED: permission=$permission";
-            if ($resource === null) {
-                $error .= ', resource IS null';
-            }
-
-            $this->_container->get('logger')->error($error);
+        $bl = $this->_check($resource, $permission);
+        if (!$bl) {
+            $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
+            throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
         }
 
         if (is_array($token) && array_key_exists('exp', $token)) {
