@@ -21,8 +21,20 @@ class Image
 {
     /** @var string URL */
     private $url;
-    /** @var string Exif info on the image */
-    private $exif;
+
+    /** @var int Index for info width */
+    private const INFO_WIDTH = 0;
+    /** @var int Index for info height */
+    private const INFO_HEIGHT = 1;
+    /** @var string Index for info MIME */
+    private const INFO_MIME = 'mime';
+
+    /** @var array info on the image */
+    private $info = [
+        self::INFO_WIDTH  => null,
+        self::INFO_HEIGHT => null,
+        self::INFO_MIME   => null
+    ];
 
     /**
      * Image constructor.
@@ -30,7 +42,7 @@ class Image
      * @throws NotFound
      * @throws Range
      */
-    private function __construct($url)
+    private function __construct(string $url)
     {
         $this->url = $url;
         if (file_exists($url)) {
@@ -41,8 +53,9 @@ class Image
                 throw new NotFound("'$url' is not a valid URL");
             }
         }
-        $this->exif = exif_read_data($path, 'COMPUTED');
-        if (!$this->exif) {
+
+        $this->info = @getimagesize($path);
+        if (!$this->info) {
             throw new Range("'$url' is not a valid Image");
         }
     }
@@ -77,9 +90,6 @@ class Image
      */
     public function isValid(): bool
     {
-        if ($this->exif === false) {
-            return false;
-        }
         if ($this->getHeight() <= 0 || $this->getWidth() <= 0) {
             return false;
         }
@@ -102,7 +112,7 @@ class Image
      */
     public function getWidth(): ?int
     {
-        return $this->exif['COMPUTED']['Width'];
+        return $this->info[self::INFO_WIDTH];
     }
 
     /**
@@ -111,16 +121,17 @@ class Image
      */
     public function getHeight(): ?int
     {
-        return $this->exif['COMPUTED']['Height'];
+        return $this->info[self::INFO_HEIGHT];
     }
 
     /**
      * Get MimeType
      * @return string|null
+     * @usedBy src/templates/vote-og.html
      */
     public function getMimeType(): ?string
     {
-        return $this->exif['MimeType'];
+        return $this->info[self::INFO_MIME];
     }
 
 }

@@ -27,7 +27,7 @@ class Surveys extends Abstracts
         //- Votes
         /* @uses VotesViewsController::form() */
         $group->get('/surveys/{survey_uuid}/votes', VotesViewsController::class . ':form')
-            ->setArgument('permission', Acl::PRIVILEGE_NONE);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
     }
 
     /** @inheritDoc */
