@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Auth;
 
+use DateTimeImmutable;
 use PDO;
 use Psr\Http\Message\RequestInterface;
 use Lcobucci\JWT\Builder;
@@ -108,6 +109,7 @@ class Jwt
      * @return \Lcobucci\JWT\Token
      *
      * @throws \Core\Exception\Env
+     * @throws \Exception
      */
     public function get(): \Lcobucci\JWT\Token
     {
@@ -120,8 +122,8 @@ class Jwt
             ->issuedBy($host)
             ->permittedFor($host)
             ->identifiedBy($this->_getUuid(), true)
-            ->issuedAt($time)
-            ->expiresAt($time + Settings::getInstance()->jwt->expiration)
+            ->issuedAt(new DateTimeImmutable('@' . $time))
+            ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)))
             ->withClaim('user-id', $this->_user->getUserId())
             ->getToken($signer, new Key($secret));
 
