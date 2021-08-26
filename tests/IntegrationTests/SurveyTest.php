@@ -148,7 +148,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}
+     * Test PATCH /api/surveys/{survey_uuid}
      *
      * @test
      * @depends postSurvey
@@ -201,7 +201,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}
+     * Test PATCH /api/surveys/{survey_uuid}
      *
      * @test
      * @depends postSurvey
@@ -252,7 +252,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}, idem
+     * Test PATCH /api/surveys/{survey_uuid}, idem
      *
      * @test
      * @depends postSurvey
@@ -300,7 +300,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}, nonexistent op
+     * Test PATCH /api/surveys/{survey_uuid}, nonexistent op
      *
      * @test
      * @depends postSurvey
@@ -332,7 +332,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}, unsupported op
+     * Test PATCH /api/surveys/{survey_uuid}, unsupported op
      *
      * @test
      * @depends postSurvey
@@ -364,7 +364,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test UPDATE /surveys/{survey_uuid}, unsupported attribute
+     * Test PATCH /api/surveys/{survey_uuid}, unsupported attribute
      *
      * @test
      * @depends postSurvey
@@ -396,7 +396,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test DELETE /surveys/{survey_uuid}
+     * Test DELETE /api/surveys/{survey_uuid}
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
@@ -426,7 +426,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test DELETE /surveys/{survey_uuid}
+     * Test DELETE /api/surveys/{survey_uuid}
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
