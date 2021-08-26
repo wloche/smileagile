@@ -121,7 +121,7 @@ class Jwt
         $token = (new Builder())
             ->issuedBy($host)
             ->permittedFor($host)
-            ->identifiedBy($this->_getUuid(), true)
+            ->identifiedBy($this->_getUuid())
             ->issuedAt(new DateTimeImmutable('@' . $time))
             ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)))
             ->withClaim('user-id', $this->_user->getUserId())
