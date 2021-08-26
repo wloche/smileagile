@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission by @wloche | refactoring, security
 - [#634] Cleanup the logs by @wloche | refactoring
 - [#639] Add icon for Omnichannel team and discard ext-exif dependency by @wloche | data-set, teams, UX
+- [#641] PHP Deprecated after Lcobucci\JWT upgrade by @wloche | bug, refactoring
 
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
