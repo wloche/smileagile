@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
-## [0.45.x] - 2021-08-xx
+## [0.45.x] - 2021-08-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
 > - Roles and permissions refactoring, Adding ADMIN
 > - Expose supported languages by the platform
@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#629] Expose supported languages by the platform by @wloche | localization, refactoring
 - [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission by @wloche | refactoring, security
 - [#634] Cleanup the logs by @wloche | refactoring
+- [#639] Add icon for Omnichannel team and discard ext-exif dependency by @wloche | data-set, teams, UX
 
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
