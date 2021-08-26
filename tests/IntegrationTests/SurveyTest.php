@@ -53,7 +53,7 @@ class SurveyTest extends IntegrationTest
     }
 
     /**
-     * Test POST /teams/{team_id}/surveys
+     * Test POST /api/teams/{team_id}/surveys
      *
      * @test
      *
@@ -114,6 +114,35 @@ class SurveyTest extends IntegrationTest
 
         $this->assertObjectHasAttribute('team_id', $survey);
         $this->assertEquals($survey->getTeamId(), $team->getTeamId());
+
+        return $survey;
+    }
+
+
+    /**
+     * Test GET /views/surveys/{survey_uuid}
+     *
+     * @test
+     * @depends postSurvey
+     * @depends initiate
+     *
+     * @param Entity $survey
+     * @param \Teams\Entity $team
+     *
+     * @return Entity
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     */
+    public function getViewSurvey(Entity $survey, \Teams\Entity $team): Entity
+    {
+        try {
+            $response = $this->getHttp()->get('views/surveys/' . $survey->getUuid() . '/votes');
+            $this->assertEquals(200, $response->getStatusCode());
+        } catch (BadResponseException $e) {
+            $this->fail('Cannot open the survey page: ' . $e->getMessage());
+        }
 
         return $survey;
     }
