@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
-- [#615](https://github.com/wloche/team_happiness_service/issues/615): Removed the AWS message when signing up
+- [#615](https://github.com/wloche/team_happiness_service/issues/615): Removed the AWS registration message when signing up
 
 ## [0.45.x] - 2021-08-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
