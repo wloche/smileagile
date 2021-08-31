@@ -5,11 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [0.46.x] - 2021-08-30
+## Unreleased
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
+
+
+## [0.46.x] - 2021-08-31
 - [#615](https://github.com/wloche/team_happiness_service/issues/615): Removed the AWS registration message when signing up
 
 ## [0.45.x] - 2021-08-29
