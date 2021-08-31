@@ -21,7 +21,7 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 45;
+    private const VERSION_MINOR = 46;
     /** @var int Patch version */
     private const VERSION_PATCH = 0;
     /** @var string EFS Mount: Folder to put common files between instances */
@@ -35,7 +35,7 @@ class Env
      */
     public static function isDev(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -160,7 +160,7 @@ class Env
 
         $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
             ? $_SERVER['RDS_USERNAME']
-            : 'th_user';
+            : 'thUser';
         $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
             ? $_SERVER['RDS_PASSWORD']
             : 'MySDB4TH';
