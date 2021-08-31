@@ -11,8 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
-## [0.46.x] - 2021-08-xx
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
+## [0.46.x] - 2021-09-01
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
+> - Removed the AWS registration Watch Out message
+
+### Added
+- [#615] Removed the AWS registration message when signing up [#602] by @3ythan | users
 
 ### Fixed
 - [#645] Cannot see errors in production by @wloche | bug
