@@ -79,7 +79,7 @@ class Error
             }
         }
 
-        if ($displayErrorDetails && Env::isDev()) {
+        if ($displayErrorDetails && $logErrorDetails) {
             $payload['backtrace'] = $exception->getTrace();
             $payload['file'] = $exception->getFile();
             $payload['line'] = $exception->getLine();
