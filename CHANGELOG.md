@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
+
+## [0.46.x] - 2021-09-01
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
+> - Removed the AWS registration Watch Out message
+
+### Added
+- [#615] Removed the AWS registration message when signing up by @3ythan | users
+
 ## [0.45.x] - 2021-08-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
 > - Roles and permissions refactoring, Adding ADMIN
