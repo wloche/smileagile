@@ -13,7 +13,7 @@ ini_set('display_errors', true);
 require __DIR__ . '/../vendor/autoload.php';
 
 $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
-$debug  = $_GET['debug'] ?? false;
+$debug  = (int) ($_GET['debug'] ?? 0);
 
 try {
     $installedLocales = Locale::getInstalled();
@@ -42,7 +42,7 @@ try {
 
 $translation = gettext("by");
 
-if ($debug) {
+if ($debug === 1) {
     header('Content-Type: text/html; charset=UTF-8');
     echo '<h1>installed_locales</h1>
 <pre>';
@@ -61,11 +61,36 @@ if ($debug) {
     print_r($translation);
     echo '</pre>';
 } else {
-    header('Content-Type: application/json');
-    echo json_encode([
+    $json = json_encode([
         'installed_locales' => $installedLocales,
         'requested_locale' => $locale,
         'used_locale' => $usedLocale,
         'translation' => $translation
     ]);
+
+    if ($json === false || $debug === 2) {
+        header('Content-Type: text/html; charset=UTF-8');
+
+        echo '<h1>installed_locales, JSON_UNESCAPED_UNICODE</h1>
+<pre>';
+        echo json_encode([ 'installed_locales' => $installedLocales ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        echo '</pre>
+<h1>installed_locales</h1>
+<pre>';
+        echo json_encode([ 'installed_locales' => $installedLocales ], JSON_PRETTY_PRINT);
+        echo '</pre>
+<h1>FULL</h1>
+<pre>';
+        echo json_encode([
+            'installed_locales' => $installedLocales,
+            'requested_locale' => $locale,
+            'used_locale' => $usedLocale,
+            'translation' => $translation
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        echo '</pre>';
+    } else {
+        header('Content-Type: application/json');
+        echo $json;
+    }
+
 }
