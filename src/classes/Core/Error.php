@@ -80,7 +80,7 @@ class Error
         }
 
         if ($displayErrorDetails && $logErrorDetails) {
-            $payload['backtrace'] = $exception->getTrace();
+            $payload['backtrace'] = \debug_backtrace(\DEBUG_BACKTRACE_PROVIDE_OBJECT, 10);
             $payload['file'] = $exception->getFile();
             $payload['line'] = $exception->getLine();
             $payload['message'] = $exception->getMessage();
@@ -104,10 +104,10 @@ class Error
         $json = @json_encode($payload, JSON_UNESCAPED_UNICODE);
         if (false === $json) {
             if ($_SERVER['DISPLAY_DEBUG_DETAILS'] ?? false) {
-                var_dump($payload);
+                print_r($payload);
             }
             $response->getBody()->write(
-                json_encode([ 'error' => 'JSON Payload is not valid!' ], JSON_UNESCAPED_UNICODE)
+                json_encode([ 'error' => 'JSON Payload is not valid!' ])
             );
         } else {
             $response->getBody()->write($json);
