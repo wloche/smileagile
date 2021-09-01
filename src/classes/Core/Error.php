@@ -101,9 +101,18 @@ class Error
         }
 
         //--- Not a Web View/HTML => Default to JSON
-        $response->getBody()->write(
-            json_encode($payload, JSON_UNESCAPED_UNICODE)
-        );
+        $json = @json_encode($payload, JSON_UNESCAPED_UNICODE);
+        if (false === $json) {
+            if ($_SERVER['DISPLAY_DEBUG_DETAILS'] ?? false) {
+                var_dump($payload);
+            }
+            $response->getBody()->write(
+                json_encode([ 'error' => 'JSON Payload is not valid!' ], JSON_UNESCAPED_UNICODE)
+            );
+        } else {
+            $response->getBody()->write($json);
+        }
+
         return $response->withStatus($code)
             ->withHeader('Content-Type', 'application/json');
     }
