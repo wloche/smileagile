@@ -46,7 +46,7 @@ class ApiController extends \Core\Controller\Api
             'requested_locale'  => $locale,
             'used_locale'       => $usedLocale,
             'translation'       => $translation
-        ]));
+        ], JSON_UNESCAPED_UNICODE));
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
