@@ -41,12 +41,19 @@ class ApiController extends \Core\Controller\Api
 
         $translation = gettext("by");
 
-        $response->getBody()->write(json_encode([
+        $json = json_encode([
             'installed_locales' => $installedLocales,
             'requested_locale'  => $locale,
             'used_locale'       => $usedLocale,
             'translation'       => $translation
-        ], JSON_UNESCAPED_UNICODE));
+        ], JSON_UNESCAPED_UNICODE);
+
+        if (json_last_error()) {
+            $json = json_encode([
+                'error' => json_last_error_msg()
+            ]);
+        }
+        $response->getBody()->write($json);
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
