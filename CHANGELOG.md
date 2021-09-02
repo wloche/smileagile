@@ -14,12 +14,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.46.x] - 2021-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
 > - Removed the AWS registration Watch Out message
+> - Expose supported languages (fixed)
 
 ### Added
 - [#615] Removed the AWS registration message when signing up [#602] by @3ythan | users
 
 ### Fixed
 - [#645] Cannot see errors in production by @wloche | bug
+- [#629] Expose supported languages by the platform by @wloche | localization, refactoring
 
 ## [0.45.x] - 2021-08-26
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
