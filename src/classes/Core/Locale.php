@@ -139,15 +139,12 @@ class Locale
 
         $output = [];
         $res = 0;
-        $locale = self::DEFAULT_LOCALE . '.UTF-8';
-        setlocale(LC_ALL, $locale);
-        putenv('LC_ALL='.$locale);
         exec('locale -a', $output, $res);
         if ($res !== 0 || !count($output)) {
             throw new Runtime("locale -a error: $res");
         }
 
-        self::$_installed = $output;
+        self::$_installed = array_map('utf8_encode', $output);
         return $output;
     }
 
