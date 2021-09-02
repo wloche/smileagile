@@ -138,7 +138,10 @@ class Locale
         }
 
         $output = [];
-        $res = [];
+        $res = 0;
+        $locale = self::DEFAULT_LOCALE . '.UTF-8';
+        setlocale(LC_ALL, $locale);
+        putenv('LC_ALL='.$locale);
         exec('locale -a', $output, $res);
         if ($res !== 0 || !count($output)) {
             throw new Runtime("locale -a error: $res");

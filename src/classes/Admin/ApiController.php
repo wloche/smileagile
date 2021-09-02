@@ -7,6 +7,7 @@
 
 namespace Admin;
 
+use Core\Exception\Runtime;
 use \Core\Locale;
 
 use Psr\Http\Message\ResponseInterface as Response;
@@ -49,12 +50,10 @@ class ApiController extends \Core\Controller\Api
         ], JSON_UNESCAPED_UNICODE);
 
         if (json_last_error()) {
-            $json = json_encode([
-                'error' => json_last_error_msg()
-            ]);
+            throw new Runtime(json_last_error_msg());
         }
-        $response->getBody()->write($json);
 
+        $response->getBody()->write($json);
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
