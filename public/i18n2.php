@@ -15,8 +15,9 @@ require __DIR__ . '/../vendor/autoload.php';
 $locale = $_GET['locale'] ?? $_SERVER['HTTP_ACCEPT_LANGUAGE'];
 $debug  = (int) ($_GET['debug'] ?? 0);
 
+$locales = Locale::parseHttpAcceptLanguage($locale);
 try {
-    $installedLocales = Locale::getInstalled();
+    $usedLocale = Locale::setLocale($locales);
 } catch (\Core\Exception\Runtime $e) {
     echo json_encode(
         [
@@ -27,9 +28,8 @@ try {
     exit();
 }
 
-$locales = Locale::parseHttpAcceptLanguage($locale);
 try {
-    $usedLocale = Locale::setLocale($locales);
+    $installedLocales = Locale::getInstalled();
 } catch (\Core\Exception\Runtime $e) {
     echo json_encode(
         [
