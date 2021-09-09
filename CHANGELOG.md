@@ -13,10 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.47.x] - 2021-09-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
-> - It's possible to tweak the charts
+> - It's possible to tweak the charts: /views/teams/:team_id/chart?nb_sprints=15
 
 ### Added
 - [#656] No longer hard code the last 10 sprints/surveys by @wloche | charts
+- [#657] Add icon for Core team data-set teams by @wloche | data-set, teams
 
 ## [0.46.x] - 2021-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
