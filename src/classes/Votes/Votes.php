@@ -23,7 +23,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 class Votes
 {
-    /** @var array Votes per sprint */
+    /** @var array Votes per survey */
     private $_votes = [];
 
     /** @var int Max vote */
