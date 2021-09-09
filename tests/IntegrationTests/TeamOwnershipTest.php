@@ -100,7 +100,8 @@ class TeamOwnershipTest extends IntegrationTest
                         'user_id'         => self::USER_2,
                         'resource'        => self::RESOURCE,
                         'team_id'         => $team->getId(),
-                        'organization_id' => null
+                        'organization_id' => null,
+                        'is_favorite'     => 1
                     ]
                 ]
             );

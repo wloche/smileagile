@@ -61,7 +61,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT t.team_id, o.user_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
+        $sql = 'SELECT t.team_id, o.user_id, o.is_favorite, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t, ownership o
             where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource
                order by t.name, t.team_id';

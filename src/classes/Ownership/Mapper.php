@@ -234,8 +234,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $ownership;
 
         $sql = 'insert into ownership
-            (user_id, resource, team_id, organization_id) values
-            (:user_id, :resource, :team_id, :organization_id)';
+            (user_id, resource, team_id, organization_id, is_favorite) values
+            (:user_id, :resource, :team_id, :organization_id, :is_favorite)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
