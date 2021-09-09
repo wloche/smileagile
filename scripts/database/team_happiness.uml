@@ -3,75 +3,104 @@
   <ID>DATABASE</ID>
   <OriginalElement>ee19fccd-90bf-48ea-a6f5-4d43f5d92232.SCHEMA:team_happiness</OriginalElement>
   <nodes>
-    <node x="1124.0" y="263.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team</node>
-    <node x="660.5" y="263.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey</node>
-    <node x="1424.0" y="347.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team</node>
-    <node x="804.0" y="619.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user</node>
-    <node x="1093.0" y="739.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership</node>
-    <node x="665.0" y="-8.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote</node>
-    <node x="1124.5" y="1127.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization</node>
-    <node x="1144.5" y="-32.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate</node>
-    <node x="-32.0" y="775.5">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.role</node>
+    <node x="511.09178498985807" y="24.52941176470602">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey</node>
+    <node x="343.3859026369173" y="363.5294117647063">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate</node>
+    <node x="-261.32378296146044" y="177.94117647058835">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership</node>
+    <node x="-564.7941176470589" y="-217.17647058823476">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.role</node>
+    <node x="-574.1764705882352" y="-8.529411764705713">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user</node>
+    <node x="713.2388438133873" y="387.5294117647063">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote</node>
+    <node x="-102.73554766734287" y="614.8235294117648">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team</node>
+    <node x="124.52890466531437" y="49.647058823529576">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team</node>
+    <node x="-537.7058823529413" y="508.9411764705883">ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization</node>
   </nodes>
   <notes />
   <edges>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey">
-      <point x="0.0" y="88.5" />
-      <point x="0.0" y="-136.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user" relationship="REFERENCES">
+      <point x="-101.0" y="-114.5" />
+      <point x="-210.82378296146044" y="304.6470588235294" />
+      <point x="-459.17647058823525" y="304.6470588235294" />
+      <point x="0.0" y="222.49999999999997" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate">
-      <point x="95.0" y="-0.0" />
-      <point x="-95.5" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" relationship="REFERENCES">
+      <point x="51.75" y="-54.5" />
+      <point x="52.51445233265713" y="562.0588235294118" />
+      <point x="166.5877281947262" y="562.0588235294118" />
+      <point x="166.5877281947262" y="326.64705882352956" />
+      <point x="0.0" y="138.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team">
-      <point x="99.5" y="-0.0" />
-      <point x="-116.0" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user" relationship="REFERENCES">
+      <point x="0.0" y="-114.5" />
+      <point x="-423.20588235294133" y="663.0" />
+      <point x="-459.17647058823525" y="663.0" />
+      <point x="0.0" y="222.49999999999997" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization">
-      <point x="0.0" y="100.5" />
-      <point x="0.0" y="-112.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization" relationship="REFERENCES">
+      <point x="0.0" y="-114.5" />
+      <point x="-109.82378296146044" y="574.1176470588235" />
+      <point x="-423.20588235294133" y="574.1176470588235" />
+      <point x="0.0" y="114.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team">
-      <point x="0.0" y="112.5" />
-      <point x="0.0" y="-136.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" relationship="REFERENCES">
+      <point x="101.0" y="-114.5" />
+      <point x="26.9998732251521" y="177.94117647058835" />
+      <point x="26.9998732251521" y="217.94117647058835" />
+      <point x="239.52890466531437" y="217.94117647058835" />
+      <point x="0.0" y="138.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team">
-      <point x="0.0" y="-100.5" />
-      <point x="0.0" y="136.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user" relationship="REFERENCES">
+      <point x="-9.646551724138021" y="-16.50000000000017" />
+      <point x="229.88235294117635" y="114.52941176470591" />
+      <point x="-459.17647058823525" y="114.52941176470591" />
+      <point x="0.0" y="222.49999999999997" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.role" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user">
-      <point x="392.0" y="-0.0" />
-      <point x="-116.0" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" relationship="REFERENCES">
+      <point x="0.0" y="-114.5" />
+      <point x="437.8859026369173" y="547.0588235294117" />
+      <point x="257.1759634888439" y="547.0588235294117" />
+      <point x="257.1759634888439" y="265.7058823529411" />
+      <point x="239.52890466531437" y="265.7058823529411" />
+      <point x="0.0" y="138.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.ownership" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user">
-      <point x="-147.0" y="-0.0" />
-      <point x="116.0" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" relationship="REFERENCES">
+      <point x="0.0" y="-138.5" />
+      <point x="609.5917849898581" y="187.05882352941177" />
+      <point x="239.52890466531437" y="187.05882352941177" />
+      <point x="0.0" y="138.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user">
-      <point x="-116.0" y="40.0" />
-      <point x="920.0" y="440.0" />
-      <point x="0.0" y="-220.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.survey" relationship="REFERENCES">
+      <point x="-47.0" y="-90.5" />
+      <point x="760.2388438133873" y="415.08823529411757" />
+      <point x="609.5917849898581" y="415.08823529411757" />
+      <point x="0.0" y="138.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.team">
-      <point x="-96.0" y="-0.0" />
-      <point x="116.0" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.vote" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.teammate" relationship="REFERENCES">
+      <point x="47.0" y="-90.5" />
+      <point x="854.2388438133873" y="535.0588235294119" />
+      <point x="437.8859026369173" y="535.0588235294119" />
+      <point x="0.0" y="114.5" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user">
-      <point x="-115.5" y="-0.0" />
-      <point x="920.0" y="1240.0" />
-      <point x="0.0" y="220.5" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization" relationship="REFERENCES">
+      <point x="-51.75" y="-54.5" />
+      <point x="-50.98554766734287" y="679.1176470588236" />
+      <point x="-301.8823529411766" y="679.1176470588236" />
+      <point x="-301.8823529411766" y="678.6470588235294" />
+      <point x="0.1470588235295054" y="55.2058823529411" />
     </edge>
-    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization_team" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.organization">
-      <point x="0.0" y="52.5" />
-      <point x="1520.0" y="1240.0" />
-      <point x="115.5" y="-0.0" />
+    <edge source="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.role" target="ee19fccd-90bf-48ea-a6f5-4d43f5d92232.TABLE:team_happiness.user" relationship="REFERENCES">
+      <point x="0.0" y="-66.5" />
+      <point x="-153.2941176470589" y="15.176470588235276" />
+      <point x="-392.11764705882354" y="15.176470588235276" />
+      <point x="-392.11764705882354" y="287.00000000000006" />
+      <point x="-459.17647058823525" y="287.00000000000006" />
+      <point x="0.0" y="222.49999999999997" />
     </edge>
   </edges>
-  <settings layout="Directed Orthogonal" zoom="1.0" x="965.5" y="799.5" />
+  <settings layout="Hierarchic" zoom="0.8500000000000001" showDependencies="false" x="293.4117647058822" y="396.47058823529403" />
   <SelectedNodes />
   <Categories>
-    <Category>Key columns</Category>
     <Category>Columns</Category>
+    <Category>Comments</Category>
+    <Category>Key columns</Category>
     <Category>Virtual foreign keys</Category>
   </Categories>
 </Diagram>
