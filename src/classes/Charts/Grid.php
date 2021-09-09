@@ -133,7 +133,7 @@ class Grid
         $c = $this->_colorAllocateHex($this->_settings->grid->color);
 
         //- Sprints grid
-        for ($sp = 1; $sp <= $this->_settings->sprints->num; ++$sp) {
+        for ($sp = 1; $sp <= $this->_votes->getNbSurveys(); ++$sp) {
             imageline($this->_image, $this->_getAbs($sp), 0, $this->_getAbs($sp), $h-$m + $ep, $c);
         }
 
@@ -176,7 +176,7 @@ class Grid
      */
     private function _getAbs($sprint): int
     {
-        $numSp = $this->_settings->sprints->num;
+        $numSp = $this->_votes->getNbSurveys();
         if ($sprint > $numSp || $sprint < 0) {
             throw new \OutOfBoundsException("Sprint must be between 0 and $numSp");
         }
@@ -288,7 +288,7 @@ class Grid
         $maxVotes = $this->_votes->getMaxOverall();
         $multiplier = $num * 2 / $maxVotes;
 
-        $numSp = $this->_settings->sprints->num;
+        $numSp = $this->_votes->getNbSurveys();
 
         $m = $this->_settings->grid->margin;
         $w = $this->_settings->chart->width;
@@ -324,7 +324,7 @@ class Grid
         $oneCharHeight = ImageFontHeight($ts);
 
         //- Sprints grid
-        $nbSprints = min(count($sprintNames), $this->_settings->sprints->num);
+        $nbSprints = min(count($sprintNames), $this->_votes->getNbSurveys());
         for ($sp = 1; $sp <= $nbSprints; ++$sp) {
             imagestring($this->_image, $ts, $this->_getAbs($sp)-$oneCharWidth*strlen($sprintNames[$sp])/2, $h-$oneCharHeight, $sprintNames[$sp], $tc);
         }

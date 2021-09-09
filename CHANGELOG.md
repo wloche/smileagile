@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
+## [0.47.x] - 2021-09-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
+> - It's possible to tweak the charts
+
+### Added
+- [#656] No longer hard code the last 10 sprints/surveys by @wloche | charts
+
 ## [0.46.x] - 2021-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
 > - Removed the AWS registration Watch Out message

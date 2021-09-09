@@ -23,8 +23,8 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 class Votes
 {
-    /** @var array Votes */
-    private $_votes;
+    /** @var array Votes per survey */
+    private $_votes = [];
 
     /** @var int Max vote */
     private const VOTE_MAX = 5;
@@ -161,6 +161,16 @@ class Votes
             $max = max($max, count($votes));
         }
         return $max;
+    }
+
+    /**
+     * Get the number of surveys
+     *
+     * @return int
+     */
+    public function getNbSurveys(): int
+    {
+        return count($this->_votes);
     }
 
     /**

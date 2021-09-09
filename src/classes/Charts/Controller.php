@@ -42,11 +42,14 @@ class Controller extends \Core\Controller
         //--- Team exists
         $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
 
+        $nbSprints = \Core\Request::getQueryParam($request, 'nb_sprints')
+            ?: Settings::getInstance()->sprints->num;
+
         $voteMapper = new \Votes\Mapper($this->getModule('db'));
-        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
+        $votes = new \Votes\Votes($nbSprints);
 
         /* @var $survey \Surveys\Entity */
-        foreach ($surveys->getByTeamId($team->getTeamId(), true, 10) as $rank => $survey) {
+        foreach ($surveys->getByTeamId($team->getTeamId(), true, $nbSprints) as $rank => $survey) {
             /* @var $vote \Votes\Entity */
             foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
                 $votes->add($rank, $vote->getHappiness());
