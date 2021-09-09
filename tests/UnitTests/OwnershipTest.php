@@ -59,8 +59,10 @@ class OwnershipTest extends UnitTest
     public function validOwnershipProvider(): array
     {
         return [
-            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null]],
-            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => 43]],
+            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0]],
+            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => 43, 'is_favorite' => 0]],
+            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 1]],
+            [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => 43, 'is_favorite' => 1]],
         ];
     }
 
@@ -105,50 +107,50 @@ class OwnershipTest extends UnitTest
         return [
             //- Null resource
             [
-                ['ownership_id' => 453, 'user_id' => 156, 'resource' => Acl::RESOURCE_NULL, 'team_id' => 453, 'organization_id' => 38],
+                ['ownership_id' => 453, 'user_id' => 156, 'resource' => Acl::RESOURCE_NULL, 'team_id' => 453, 'organization_id' => 38, 'is_favorite' => 0],
                 'Core\Exception\Range',
                 "Unknown resource 'null'"
             ],
             //- Null ids
             [
-                ['ownership_id' => 1557, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null],
+                ['ownership_id' => 1557, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 "user_id attribute is mandatory"
             ],
             [
-                ['ownership_id' => 1556, 'user_id' => 156, 'team_id' => 453, 'organization_id' => null],
+                ['ownership_id' => 1556, 'user_id' => 156, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 "resource attribute is mandatory"
             ],
             //- Teams resource
             [
-                ['ownership_id' => 155, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => 38],
+                ['ownership_id' => 155, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => 38, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'organization_id attribute is forbidden for a teams'
             ],
             [
-                ['ownership_id' => 145, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => null, 'organization_id' => 38],
+                ['ownership_id' => 145, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => null, 'organization_id' => 38, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'user_id attribute is mandatory'
             ],
             [
-                ['ownership_id' => 5215, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => null, 'organization_id' => null],
+                ['ownership_id' => 5215, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => null, 'organization_id' => null, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'team_id attribute is mandatory for a teams'
             ],
             //- Organization resource
             [
-                ['ownership_id' => 2515, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => 453, 'organization_id' => 38],
+                ['ownership_id' => 2515, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => 453, 'organization_id' => 38, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'team_id attribute is forbidden for a organizations'
             ],
             [
-                ['ownership_id' => 4115, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => 453, 'organization_id' => null],
+                ['ownership_id' => 4115, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'organization_id attribute is mandatory for a organizations'
             ],
             [
-                ['ownership_id' => 915, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => null],
+                ['ownership_id' => 915, 'user_id' => 156, 'resource' => Acl::RESOURCE_ORGANIZATIONS, 'team_id' => null, 'organization_id' => null, 'is_favorite' => 0],
                 'Core\Exception\Runtime',
                 'organization_id attribute is mandatory for a organizations'
             ],

@@ -97,7 +97,7 @@ class Mapper extends \Core\Mapper
      */
     public function getByTeamId($team_id): Entities
     {
-        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id
+        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id, is_favorite
             from ownership
             where team_id = :team_id';
 

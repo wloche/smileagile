@@ -29,6 +29,8 @@ class Entity extends DatabaseEntity
     protected $team_id;
     /** @var int organization_id */
     protected $organization_id;
+    /** @var int is_favorite */
+    protected $is_favorite;
 
     /**
      * Accept an array of data matching properties of this class
@@ -56,6 +58,7 @@ class Entity extends DatabaseEntity
         $this->setOwnershipId($data['ownership_id'] ?? 0);
         $this->setUserId($data['user_id']);
         $this->setResource($data['resource']);
+        $this->setIsFavorite($data['is_favorite'] ?? false);
 
         switch ($data['resource']) {
             case Acl::RESOURCE_TEAMS:
@@ -205,6 +208,23 @@ class Entity extends DatabaseEntity
     }
 
     /**
+     * Set is_favorite
+     * @param int $is_favorite
+     */
+    public function setIsFavorite($is_favorite): void
+    {
+        $this->is_favorite = (int) (bool) $is_favorite;
+    }
+    /**
+     * Get is_favorite
+     * @return int
+     */
+    public function getIsFavorite(): ?int
+    {
+        return $this->is_favorite;
+    }
+
+    /**
      * @inheritDoc
      */
     protected function _toArray($includeKey = true, array $cols = []): array
@@ -216,7 +236,8 @@ class Entity extends DatabaseEntity
                     'user_id'         => $this->getUserId(),
                     'resource'        => $this->getResource(),
                     'team_id'         => $this->getTeamId(),
-                    'organization_id' => $this->getOrganizationId()
+                    'organization_id' => $this->getOrganizationId(),
+                    'is_favorite'     => $this->getIsFavorite()
                 ]
             );
     }
