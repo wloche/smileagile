@@ -221,7 +221,7 @@ class ChangelogSection
 
         //--- | xxx[, xxx]* => tags
         $s = preg_replace_callback(
-            '/\| ([a-z]+)(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?(, [a-z]+)?/i',
+            '/\| ([a-z\-]+)(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?/i',
             function ($matches) {
                 //- Discard the initial subject
                 array_shift($matches);
