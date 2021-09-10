@@ -143,6 +143,10 @@ class CleanupTest extends IntegrationTest
      *
      * @param \Teams\Entity $team
      * @param \Surveys\Entities $surveys
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function deleteSurveys(\Teams\Entity $team, \Surveys\Entities $surveys): void
     {
@@ -167,6 +171,10 @@ class CleanupTest extends IntegrationTest
      * @depends getTeam
      *
      * @param \Teams\Entity $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
      */
     public function deleteTeam(\Teams\Entity $team): void
     {
