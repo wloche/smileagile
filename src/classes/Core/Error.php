@@ -44,6 +44,12 @@ class Error
     )
     {
         switch (true) {
+            case $exception instanceof \Lcobucci\JWT\Token\InvalidTokenStructure:
+                // @todo wloche Use \HansOtt\PSR7Cookies\SetCookie;
+                setcookie('token', '');
+                $response = $app->getResponseFactory()->createResponse();
+                return $response->withHeader('Location', '/')->withStatus(307 /*STATUS_TEMPORARY_REDIRECT*/);
+
             case is_a($exception, PDOException::class):
                 $payload = ['error' => 'Database error'];
                 $code = 500;
