@@ -86,23 +86,31 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get ownerships for a team
+     * Get ownerships for a team (and optionally a user only)
      *
      * @param int $team_id team_id
+     * @param int $user_id user_id
      *
      * @return Entities
      *
      * @throws Runtime
      * @throws Range
      */
-    public function getByTeamId($team_id): Entities
+    public function getByTeamId($team_id, $user_id = null): Entities
     {
         $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id, is_favorite
             from ownership
             where team_id = :team_id';
 
+        $data = ['team_id' => $team_id];
+
+        if  ($user_id !== null) {
+            $sql .= ' and user_id = :user_id';
+            $data['user_id'] = $user_id;
+        }
+
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['team_id' => $team_id]);
+        $result = $stmt->execute($data);
 
         $entities = new Entities();
         if ($result !== false) {

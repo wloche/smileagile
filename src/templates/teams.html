@@ -70,6 +70,7 @@ List the teams
 <table class="table is-hoverable is-striped">
     <thead>
     <tr>
+        <th>&nbsp;</th>
         <th>{% trans 'Team' %}</th>
         <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
         <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
@@ -94,6 +95,7 @@ List the teams
 
     <tfoot>
     <tr>
+        <th>&nbsp;</th>
         <th>{% trans 'Team' %}</th>
         <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
         <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
@@ -110,6 +112,15 @@ List the teams
         {% set at_least_one_opened = (team.getAttribute('surveysInfo')['opened'] >= 1) %}
         {% set one_is_opened = (team.getAttribute('surveysInfo')['opened'] == 1) %}
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
+
+            <td>
+                {% if team.getAttribute('isFavorite') %}
+                <button class="button is-small favorite" title="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star"></i></button>
+                {% else %}
+                <button class="button is-small favorite" title="{% trans 'Tag this team as favorite' %}"><i class="far fa-star"></i></button>
+                {% endif %}
+            </td>
+
             <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
             <td class="info is-desktop">
                 <div class="field is-grouped is-grouped-multiline">

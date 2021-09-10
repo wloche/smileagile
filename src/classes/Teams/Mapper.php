@@ -80,7 +80,7 @@ class Mapper extends \Core\Mapper
             while ($row = $stmt->fetch()) {
                 $entity = new Entity($row);
                 try {
-                    $owners = $mapperOwners->getByTeamId($entity->getId());
+                    $owners = $mapperOwners->getByTeamId($entity->getId(), $user_id);
                     $entity->setOwners($owners);
                 } catch (CoreException $e) {
                     trigger_error($e->getMessage(), E_USER_WARNING);

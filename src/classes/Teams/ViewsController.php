@@ -37,9 +37,14 @@ class ViewsController extends \Core\Controller\Views
         $resource = $request->getAttribute('resource');
         if ($resource instanceof Entities) {
             $mapper = new \Surveys\Mapper($this->getModule('db'));
-
             /** @var $team Entity */
             foreach ($resource as $team) {
+
+                $team->setAttribute(
+                    'isFavorite',
+                    $team->getOwners()->current()->getIsFavorite()
+                );
+
                 try {
                     $stats = $mapper->getStatisticsByTeamId($team->getId());
 
