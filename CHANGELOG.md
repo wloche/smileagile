@@ -11,7 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
-## [0.47.x] - 2021-09-xx
+## [0.48.x] - 2021-09-12
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/49)
+> - Got too many teams (because of the organizations), flag your favorite ones to rank them up!
+
+### Added
+- [#626] Teams can be tagged as favorite by @wloche | enhancement, teams
+- 
+## [0.47.x] - 2021-09-09
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
 > - It's possible to tweak the charts: /views/teams/:team_id/chart?nb_sprints=15
 

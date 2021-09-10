@@ -75,6 +75,7 @@ class TeamOwnershipTest extends IntegrationTest
         /** @var $ownershipEntity OwnershipEntity */
         $ownershipEntity = $ownershipEntities->current();
         $this->checkOwnership($ownershipEntity, $team, $this->_userId);
+        $this->assertFalse((bool) $ownershipEntity->getIsFavorite(), 'Team should be tagged as favorite');
     }
 
     /**
@@ -100,7 +101,8 @@ class TeamOwnershipTest extends IntegrationTest
                         'user_id'         => self::USER_2,
                         'resource'        => self::RESOURCE,
                         'team_id'         => $team->getId(),
-                        'organization_id' => null
+                        'organization_id' => null,
+                        'is_favorite'     => 1
                     ]
                 ]
             );
@@ -129,6 +131,62 @@ class TeamOwnershipTest extends IntegrationTest
         }
 
         $this->checkOwnership($ownership, $team, self::USER_2);
+        $this->assertTrue((bool) $ownership->getIsFavorite(), 'Team should be tagged as favorite');
+        return $ownership;
+    }
+
+    /**
+     * Check there are 2 owners
+     *
+     * @test
+     * @depends postTeam
+     *
+     * @depends addOwnership
+     *
+     * @param TeamsEntity $team
+     * @param OwnershipEntity $ownership
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\NotFound
+     */
+    public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership)
+    {
+        try {
+            $response = $this->getHttp()->patch(
+                "/api/teams/{$team->getTeamId()}/ownership/{$ownership->getOwnershipId()}",
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => [
+                        [ 'op' => 'replace', 'path' => '/is_favorite', 'value' => 0 ]
+                    ]
+                ]
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot patch a ownership: ' . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $ownership = new OwnershipEntity($json);
+        } catch (Range $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+            $ownership = null;
+        } catch (Runtime $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+            $ownership = null;
+        }
+
+        $this->checkOwnership($ownership, $team, self::USER_2);
+        $this->assertFalse((bool) $ownership->getIsFavorite(), 'Team should be tagged as favorite');
         return $ownership;
     }
 

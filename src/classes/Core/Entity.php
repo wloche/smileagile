@@ -10,14 +10,28 @@ declare(strict_types=1);
 namespace Core;
 
 use Core\Exception\NotImplemented;
+use Core\Exception\Runtime;
 
 /**
  * Class Entity
  *
  * @package Core
  */
-abstract class Entity
+abstract class Entity implements \ArrayAccess
 {
+
+    /**
+     * For Debug purpose only!
+     *
+     * @return string
+     */
+    public function __toString()
+    {
+        if (!\Core\Env::isDev()) {
+            return '';
+        }
+        return json_encode($this->toArray(), JSON_PRETTY_PRINT) ?: '';
+    }
 
     /**
      * To a JSON string
@@ -27,6 +41,54 @@ abstract class Entity
     public function toJson(): string
     {
         return json_encode($this->toArray());
+    }
+
+    /**
+     * Implements \ArrayAccess
+     * @param mixed $offset
+     * @return bool
+     */
+    public function offsetExists($offset): bool
+    {
+        return isset($this->toArray()[$offset]);
+    }
+
+    /**
+     * Implements \ArrayAccess: getter as an array
+     * @usedBy \Twig via the templates (chaining objects are not working)
+     * @param mixed $offset
+     * @return mixed
+     */
+    public function offsetGet($offset)
+    {
+        return $this->toArray()[$offset];
+    }
+
+    /**
+     * Implements \ArrayAccess: setter as an array
+     *
+     * @param mixed $offset
+     * @param mixed $value
+     * @return void
+     *
+     * @throws Runtime
+     */
+    public function offsetSet($offset, $value): void
+    {
+        throw new Runtime(static::class . ': does not accept direct set');
+    }
+
+    /**
+     * Implements \ArrayAccess: getter as an array
+     *
+     * @param mixed $offset
+     * @return void
+     *
+     * @throws Runtime
+     */
+    public function offsetUnset($offset): void
+    {
+        throw new Runtime(static::class . ': does not accept direct unset');
     }
 
     /**

@@ -47,6 +47,12 @@ class Surveys {
 class Teams {
 
     init() {
+        $("button.favorite").each(function () {
+            $(this).click(function () {
+                new Teams().favorite($(this));
+            });
+        });
+
         $("button.add-survey").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'surveys');
@@ -79,6 +85,36 @@ class Teams {
         $("body").keydown(function(e) {
             if (e.which == 27) {
                 $("#modal-close-survey").removeClass('is-active');
+            }
+        });
+    }
+
+    /**
+     * Go To a subpage of /views/teams/{team_id}
+     * @param button <button>
+     * @param page string ['surveys', 'chart']
+     */
+    favorite(button) {
+        let id = button.parents('tr').attr('id');
+        let teamId = this.getTeamId(id);
+        let isFavorite = button.data("value");
+        let ownershipId = button.data("id");
+
+        let jqxhr = $.ajax({
+            url: "/api/teams/" + teamId + "/ownership/" + ownershipId,
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/is_favorite", "value": !isFavorite } ]),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            //--- Reload the page to get the new sort (favorite are first)
+            window.location.href = "/views/teams?updated_team=" + teamId;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 401) {
+                $("#team-update-401").removeClass('is-hidden');
+            } else if (jqXHR.status == 403) {
+                $("#team-update-403").removeClass('is-hidden');
+            } else {
+                $("#team-update-error").removeClass('is-hidden');
             }
         });
     }

@@ -9,6 +9,7 @@ namespace Ownership;
 
 use Auth\Acl;
 use Core\DatabaseEntity;
+use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
@@ -29,6 +30,8 @@ class Entity extends DatabaseEntity
     protected $team_id;
     /** @var int organization_id */
     protected $organization_id;
+    /** @var int is_favorite */
+    protected $is_favorite;
 
     /**
      * Accept an array of data matching properties of this class
@@ -56,6 +59,7 @@ class Entity extends DatabaseEntity
         $this->setOwnershipId($data['ownership_id'] ?? 0);
         $this->setUserId($data['user_id']);
         $this->setResource($data['resource']);
+        $this->setIsFavorite($data['is_favorite'] ?? false);
 
         switch ($data['resource']) {
             case Acl::RESOURCE_TEAMS:
@@ -205,6 +209,46 @@ class Entity extends DatabaseEntity
     }
 
     /**
+     * Set is_favorite
+     * @param int $is_favorite
+     */
+    public function setIsFavorite($is_favorite): void
+    {
+        $this->is_favorite = (int) (bool) $is_favorite;
+    }
+    /**
+     * Get is_favorite
+     * @return int
+     */
+    public function getIsFavorite(): ?int
+    {
+        return $this->is_favorite;
+    }
+
+    /**
+     * Kinda a generic setter... for 'is_favorite' only!
+     *
+     * @param string $k
+     * @param $v
+     *
+     * @throws NotImplemented
+     */
+    public function set(string $k, $v): void
+    {
+        if (strpos($k, '/') === 0) {
+            $k = substr($k, 1);
+        }
+
+        switch ($k) {
+            case 'is_favorite':
+                $this->setIsFavorite($v);
+                break;
+            default:
+                throw new NotImplemented(__METHOD__ . "($k): column not supported");
+        }
+    }
+
+    /**
      * @inheritDoc
      */
     protected function _toArray($includeKey = true, array $cols = []): array
@@ -216,7 +260,8 @@ class Entity extends DatabaseEntity
                     'user_id'         => $this->getUserId(),
                     'resource'        => $this->getResource(),
                     'team_id'         => $this->getTeamId(),
-                    'organization_id' => $this->getOrganizationId()
+                    'organization_id' => $this->getOrganizationId(),
+                    'is_favorite'     => $this->getIsFavorite()
                 ]
             );
     }
