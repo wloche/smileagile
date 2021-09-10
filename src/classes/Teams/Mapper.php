@@ -64,7 +64,7 @@ class Mapper extends \Core\Mapper
         $sql = 'SELECT t.team_id, o.user_id, o.is_favorite, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t, ownership o
             where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource
-               order by t.name, t.team_id';
+               order by o.is_favorite desc, t.name, t.team_id';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
