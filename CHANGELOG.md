@@ -17,7 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#626] Teams can be tagged as favorite by @wloche | enhancement, teams
-- 
+ 
+### Fixed
+- [#663] Be resilient on wrong JWT format by @wloche | bug, security
+
 ## [0.47.x] - 2021-09-09
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
 > - It's possible to tweak the charts: /views/teams/:team_id/chart?nb_sprints=15
