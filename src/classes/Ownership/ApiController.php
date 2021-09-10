@@ -9,8 +9,16 @@ namespace Ownership;
 
 use Core\Controller\Api;
 
+use Core\Exception\BadRequest as BadRequestException;
+use Core\Exception\Dev as DevException;
+use Core\Exception\NotFound as NotFoundException;
+use Core\Exception\NotImplemented as NotImplementedException;
+use Core\Exception\Range as RangeException;
+use Core\Exception\Runtime as RuntimeException;
+
+use Core\Patch;
 use PDOException;
-use Core\Exception\BadRequest;
+
 use Core\Exception\Conflict;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
@@ -196,7 +204,7 @@ class ApiController extends Api
     }
 
     /**
-     * Update ALL ownership the the given resource
+     * Update ALL ownership the given resource
      *
      * @param Request $request
      * @param Response $response
@@ -252,50 +260,54 @@ class ApiController extends Api
         return $response->withStatus(200);
     }
 
-//    /**
-//     * Update an organization
-//     *
-//     * @param Request $request
-//     * @param Response $response
-//     * @param array $args
-//     * @return Response
-//     *
-//     * @throws Conflict
-//     * @throws NotFound
-//     * @throws Runtime
-//     * @throws BadRequest
-//     * @throws NotImplemented
-//     */
-//    public function update(Request $request, Response $response, array $args): Response
-//    {
-//        $resource = $request->getAttribute('resource');
-//        if (!$resource instanceof Entity) {
-//            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
-//        }
-//
-//        $id = (int) $args['id'];
-//        if ($resource->getId() !== $id) {
-//            throw new NotFound('Organization does not exist');
-//        }
-//
-//        /* @var $resource Entity */
-//        $parsedBody   = \Core\Request::getParsedBody($request);
-//        $organization = $resource->fromArray($parsedBody);
-//        try {
-//            $mapper = new Mapper($this->getModule('db'));
-//            $newTeam = $mapper->update($organization);
-//        } catch (\PDOException $e) {
-//            if ($e->getCode() === '23000') {
-//                $this->getModule('logger')->error($e->getMessage());
-//                throw new Conflict('Organization already exist');
-//            }
-//
-//            throw $e;
-//        }
-//
-//        $response->getBody()->write($newTeam->toJson());
-//
-//        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
-//    }
+    /**
+     * Patch
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws DevException
+     */
+    public function patch(Request $request, Response $response, array $args): Response
+    {
+        $ownership_id = $args['ownership_id'];
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $entity = $mapper->getById($ownership_id);
+        } catch (NotFoundException $e) {
+            $this->getModule('logger')->addError("PATCH user #$ownership_id does not exist");
+            throw new NotFoundException('Ownership does not exist');
+        }
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            try {
+                $entity->set($patch->getPath(), $patch->getValue());
+            } catch (NotImplementedException $e) {
+                throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
+            }
+        }
+
+        $mapper->update($entity);
+        $response->getBody()->write($entity->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
 
 }

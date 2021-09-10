@@ -69,7 +69,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"ownership_id" must be an INT > 0');
         }
 
-        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id
+        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id, is_favorite
             from ownership
             where ownership_id = :ownership_id';
         $stmt = $this->db->prepare($sql);
@@ -284,6 +284,47 @@ class Mapper extends \Core\Mapper
         }
 
         return $this->db->lastInsertId();
+    }
+
+    /**
+     *  Update
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function update(Entity $ownership): Entity
+    {
+        $sql = 'update ownership
+            set user_id = :user_id, 
+                resource = :resource,
+                team_id = :team_id, organization_id = :organization_id,
+                is_favorite = :is_favorite,
+                updated_on = now()
+            where ownership_id = :ownership_id';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            $ownership->toArray(
+                true,
+                [
+                    'ownership_id', 'user_id',
+                    'resource',
+                    'team_id', 'organization_id',
+                    'is_favorite'
+                ]
+            )
+        );
+
+        if (!$result) {
+            trigger_error(__METHOD__ . "({$ownership->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            throw new Runtime("Could not update record");
+        }
+
+        return $this->getById($ownership->getId());
     }
 
 }

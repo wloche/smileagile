@@ -9,6 +9,7 @@ namespace Ownership;
 
 use Auth\Acl;
 use Core\DatabaseEntity;
+use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 
@@ -222,6 +223,29 @@ class Entity extends DatabaseEntity
     public function getIsFavorite(): ?int
     {
         return $this->is_favorite;
+    }
+
+    /**
+     * Kinda a generic setter... for 'is_favorite' only!
+     *
+     * @param string $k
+     * @param $v
+     *
+     * @throws NotImplemented
+     */
+    public function set(string $k, $v): void
+    {
+        if (strpos($k, '/') === 0) {
+            $k = substr($k, 1);
+        }
+
+        switch ($k) {
+            case 'is_favorite':
+                $this->setIsFavorite($v);
+                break;
+            default:
+                throw new NotImplemented(__METHOD__ . "($k): column not supported");
+        }
     }
 
     /**
