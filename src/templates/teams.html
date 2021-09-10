@@ -41,6 +41,24 @@ List the teams
     {% trans "Sorry, an error occurred when updating this survey." %}
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
+<div id="team-update-401" class="notification is-danger is-hidden">
+    {% set followLoginLink %}
+    {% trans "Your session has expired, please log in to try again: %s." %}
+    {% endset %}
+
+    {% set loginLink %}
+    <a href="/views/users/auth" class="is-link">{% trans "Log in" %}</a>
+    {% endset %}
+
+    {{ var|default(followLoginLink|trans|format(loginLink))|raw }}
+</div>
+<div id="team-update-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to update this team!" %}
+</div>
+<div id="team-update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
 
 <div class="modal" id="modal-close-survey">
     <div class="modal-background"></div>
@@ -114,10 +132,10 @@ List the teams
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
 
             <td>
-                {% if team.getAttribute('isFavorite') %}
-                <button class="button is-small favorite" title="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star"></i></button>
+                {% if (team.getAttribute('ownership')['is_favorite']) %}
+                <button class="button is-small favorite" data-value="1" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star"></i></button>
                 {% else %}
-                <button class="button is-small favorite" title="{% trans 'Tag this team as favorite' %}"><i class="far fa-star"></i></button>
+                <button class="button is-small favorite" data-value="0" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Tag this team as favorite' %}"><i class="far fa-star"></i></button>
                 {% endif %}
             </td>
 
