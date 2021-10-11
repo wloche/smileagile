@@ -8,6 +8,7 @@
 namespace Teams;
 
 use Ownership\Entities as Owners;
+use Ownership\Entity   as Owner;
 use Auth\MultiProprietaryInterface;
 use \Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -269,6 +270,23 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     public function getOwners(): ?Owners
     {
         return $this->owners;
+    }
+
+    /**
+     * Get the Ownership of a given user
+     *
+     * @param int $user_id
+     * @return Owner
+     */
+    public function getOwner(int $user_id): ?Owner
+    {
+        /** @var $owner Owner */
+        foreach ($this->owners as $owner) {
+            if ($owner->getUserId() === $user_id) {
+                return $owner;
+            }
+        }
+        return null;
     }
 
     /**

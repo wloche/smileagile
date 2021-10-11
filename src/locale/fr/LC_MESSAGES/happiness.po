@@ -2589,7 +2589,7 @@ msgstr "Équipes"
 msgid "Single owner."
 msgid_plural "%owners_count% co-owners."
 msgstr[0] "Propriétaire unique."
-msgstr[1] ""
+msgstr[1] "%owners_count% co-propriétaires."
 
 #: /tmp/cache/i18n/user.html.php:513
 msgid "No teams for this user."
