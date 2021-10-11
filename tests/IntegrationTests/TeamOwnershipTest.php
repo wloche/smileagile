@@ -136,7 +136,7 @@ class TeamOwnershipTest extends IntegrationTest
     }
 
     /**
-     * Check there are 2 owners
+     * Unset owner #2 (using User #1 => should fail)
      *
      * @test
      * @depends postTeam
@@ -149,8 +149,44 @@ class TeamOwnershipTest extends IntegrationTest
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    public function unsetOwnershipFavoriteWrongOwner(TeamsEntity $team, OwnershipEntity $ownership)
+    {
+        try {
+            $response = $this->getHttp()->patch(
+                "/api/teams/{$team->getTeamId()}/ownership/{$ownership->getOwnershipId()}",
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => [
+                        [ 'op' => 'replace', 'path' => '/is_favorite', 'value' => 0 ]
+                    ]
+                ]
+            );
+            $this->fail('User #1 is not supposed to be able to patch a ownership for user 2');
+        } catch (ClientException $e) {
+            //--- Expected to fail :)
+            $this->assertEquals(403, $e->getCode());
+        }
+    }
+
+    /**
+     * Unset owner #2 (using User #2 => should pass)
+     *
+     * @test
+     * @depends postTeam
+     * @depends addOwnership
+     *
+     * @param TeamsEntity $team
+     * @param OwnershipEntity $ownership
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\NotFound
+     */
     public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership)
     {
+
+        $userId = $this->_userId;
+        $this->_userId = self::USER_2;
+
         try {
             $response = $this->getHttp()->patch(
                 "/api/teams/{$team->getTeamId()}/ownership/{$ownership->getOwnershipId()}",
@@ -187,7 +223,8 @@ class TeamOwnershipTest extends IntegrationTest
 
         $this->checkOwnership($ownership, $team, self::USER_2);
         $this->assertFalse((bool) $ownership->getIsFavorite(), 'Team should be tagged as favorite');
-        return $ownership;
+
+        $this->_userId = $userId;
     }
 
     /**
