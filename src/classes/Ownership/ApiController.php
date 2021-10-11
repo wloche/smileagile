@@ -10,7 +10,7 @@ namespace Ownership;
 use Core\Controller\Api;
 
 use Core\Exception\BadRequest as BadRequestException;
-use Core\Exception\Dev as DevException;
+use Core\Exception\Forbidden as ForbiddenException;
 use Core\Exception\NotFound as NotFoundException;
 use Core\Exception\NotImplemented as NotImplementedException;
 use Core\Exception\Range as RangeException;
@@ -274,7 +274,7 @@ class ApiController extends Api
      * @throws NotImplementedException
      * @throws RangeException
      * @throws RuntimeException
-     * @throws DevException
+     * @throws ForbiddenException
      */
     public function patch(Request $request, Response $response, array $args): Response
     {
@@ -289,6 +289,10 @@ class ApiController extends Api
         } catch (NotFoundException $e) {
             $this->getModule('logger')->addError("PATCH user #$ownership_id does not exist");
             throw new NotFoundException('Ownership does not exist');
+        }
+
+        if ($entity->getUserId() !== $request->getAttribute('loggedUserId')) {
+            throw new ForbiddenException('Ownership does not belong to logged user');
         }
 
         /** @var $patch Patch */
