@@ -41,7 +41,7 @@ class ViewsController extends \Core\Controller\Views
             foreach ($resource as $team) {
                 $team->setAttribute(
                     'ownership',
-                    $team->getOwners()->current()
+                    $team->getOwner($request->getAttribute('loggedUserId'))
                 );
 
                 try {
