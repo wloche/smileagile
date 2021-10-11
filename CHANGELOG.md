@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
+## [0.49.x] - 2021-10-12
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/50)
+> - Bug bix on favorite teams
+> - Celebrating 1 year at [SpotOn](https://www.spoton.com/)!
+
+### Fixed
+- [#665] All teams are reported as "Single Owner" by @wloche | bug, teams, users
+- [#666] Tagging a team as favorite not working for all users by @wloche | bug, teams, users
+
 ## [0.48.x] - 2021-09-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/49)
 > - Got too many teams (because of the organizations), flag your favorite ones to rank them up!
