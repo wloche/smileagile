@@ -5,6 +5,7 @@
  * @package Scripts
  *
  * @see https://javascript-minifier.com/
+ * @see https://www.toptal.com/developers/javascript-minifier/php
  */
 
 namespace Scripts;
@@ -18,7 +19,7 @@ class JsMinifier
 {
 
     /** @var string URL */
-    private const URL = 'https://javascript-minifier.com/raw';
+    private const URL = 'https://www.toptal.com/developers/javascript-minifier/raw';
 
     /**
      * Minifiy the JS
@@ -39,11 +40,12 @@ class JsMinifier
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
             CURLOPT_HTTPHEADER => ["Content-Type: application/x-www-form-urlencoded"],
-            CURLOPT_POSTFIELDS => http_build_query(["input" => $js])
+            CURLOPT_POSTFIELDS => http_build_query([ "input" => $js ])
         ]);
 
         $minified = curl_exec($ch);
 
+        // finally, close the request
         curl_close($ch);
 
         $fm = $file->getPath() . DIRECTORY_SEPARATOR . (new MinimizeFileObject($file))->getMinified();
