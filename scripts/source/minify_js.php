@@ -50,7 +50,13 @@ foreach (new RecursiveDirectoryIterator($tplDir) as $file)
 //    echo $file->getRealPath() . ' | ' . $file->getBasename($file->getExtension()) . ' | ' . $file->getExtension() . ' | ' . "\n";
     echo $file->getFilename() . ": to be minified and copy\n";
 //    $miniFile = Scripts\YuiCompressor::minify($file);
-    $miniFile = Scripts\JsMinifier::minify($file);
+
+    try {
+        $miniFile = Scripts\JsMinifier::minify($file);
+    } catch (\RuntimeException $e) {
+        echo $e->getMessage();
+        exit(1);
+    }
     // --- Move to sub Dir
     $miniFile->copy();
 }
