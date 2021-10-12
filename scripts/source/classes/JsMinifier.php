@@ -5,6 +5,7 @@
  * @package Scripts
  *
  * @see https://javascript-minifier.com/
+ * @see https://www.toptal.com/developers/javascript-minifier/php
  */
 
 namespace Scripts;
@@ -18,7 +19,7 @@ class JsMinifier
 {
 
     /** @var string URL */
-    private const URL = 'https://javascript-minifier.com/raw';
+    private const URL = 'https://www.toptal.com/developers/javascript-minifier/raw';
 
     /**
      * Minifiy the JS
@@ -26,6 +27,7 @@ class JsMinifier
      * @param \SplFileInfo $file
      *
      * @return MinimizeFileObject
+     * @throws \RuntimeExceptionthe
      */
     public static function minify(\SplFileInfo $file): MinimizeFileObject
     {
@@ -38,13 +40,27 @@ class JsMinifier
             CURLOPT_URL => self::URL,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_POST => true,
+            CURLOPT_FAILONERROR => true,
             CURLOPT_HTTPHEADER => ["Content-Type: application/x-www-form-urlencoded"],
-            CURLOPT_POSTFIELDS => http_build_query(["input" => $js])
+            CURLOPT_POSTFIELDS => http_build_query([ "input" => $js ])
         ]);
 
         $minified = curl_exec($ch);
 
+        if ($minified === false) {
+            throw new \RuntimeException('Curl error: ' . curl_error($ch));
+        }
+
+        // finally, close the request
         curl_close($ch);
+
+//        $json = @json_decode($minified);
+//
+//        echo $minified;
+//
+//        if ($json !== null) {
+//            throw new \RuntimeException('Curl error: ' . ($json['alert'] ?? ' unknown'));
+//        }
 
         $fm = $file->getPath() . DIRECTORY_SEPARATOR . (new MinimizeFileObject($file))->getMinified();
         file_put_contents($fm, $minified);
