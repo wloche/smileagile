@@ -554,8 +554,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             ->setMiddlename($values['middlename'] ?? '')
             ->setLastname($values['lastname'])
             ->setLanguage($values['language'])
-            ->setPlan($values['plan'])
-            ->setPlanExpires($values['plan_expires'] ?? null)
+//            ->setPlan($values['plan'])
+//            ->setPlanExpires($values['plan_expires'] ?? null)
 //            ->setIsActive($values['is_active'])
 //            ->setIsEmailValidated($values['is_email_validated'])
         ;
