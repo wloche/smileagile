@@ -29,12 +29,6 @@ Create a survey for a team
     <div class="step-item">
         <div class="step-marker">3</div>
         <div class="step-details">
-            <p class="step-title">{% trans "Plan" %}</p>
-        </div>
-    </div>
-    <div class="step-item">
-        <div class="step-marker">4</div>
-        <div class="step-details">
             <p class="step-title">{% trans "Activation" %}</p>
         </div>
     </div>
@@ -150,82 +144,6 @@ Create a survey for a team
                             </div>
                         </div>
                         <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="step-content has-text-centered" content-step-id="2">
-            {#
-            Plan
-            #}
-            <div class="field is-horizontal">
-                <div class="field-label is-normal">
-                    <label class="label"> </label>
-                </div>
-                <div class="field-body">
-                    <div class="field">
-                        <div class="control">
-                            <label class="radio">
-                                <input type="radio" name="plan" checked value="beta">
-                                {% trans "Pilote (a.k.a. beta test)" %}
-                            </label>
-                        </div>
-                        <p class="help is-info">{% trans "When the beta phase is completed, a 50% discount will be offered to reward your help on improving the product." %}</p>
-                    </div>
-                </div>
-            </div>
-            <div class="field is-horizontal">
-                <div class="field-label is-normal">
-                    <label class="label"> </label>
-                </div>
-                <div class="field-body">
-                    <div class="field">
-                        <div class="control">
-                            <label class="radio" disabled>
-                                <input type="radio" name="plan" value="trial" disabled>
-                                {% trans "Trial (time limited)" %}
-                            </label>
-                        </div>
-                        <p class="help is-info">{% trans "A trial period of 2 months before you decide to subscribe." %}</p>
-                    </div>
-                </div>
-            </div>
-            <div class="field is-horizontal">
-                <div class="field-label is-normal">
-                    <label class="label"> </label>
-                </div>
-                <div class="field-body">
-                    <div class="field">
-                        <div class="control">
-                            <label class="radio" disabled>
-                                <input type="radio" name="plan" value="monthly" disabled>
-                                {% trans "Monthly" %}
-                            </label>
-                        </div>
-                        <p class="help is-info">
-                            {% trans "Refer the plans to see what's included: " %}
-                            <a class="is-link" href="/views/guest/pricing" target="_blank">{% trans "Pricing" %}</a>.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="field is-horizontal">
-                <div class="field-label is-normal">
-                    <label class="label"> </label>
-                </div>
-                <div class="field-body">
-                    <div class="field">
-                        <div class="control">
-                            <label class="radio" disabled>
-                                <input type="radio" name="plan" value="yearly" disabled>
-                                {% trans "Yearly" %}
-                            </label>
-                        </div>
-                        <p class="help is-info">
-                            {% trans "Refer the plans to see what's included: " %}
-                            <a class="is-link" href="/views/guest/pricing" target="_blank">{% trans "Pricing" %}</a>.
-                        </p>
                     </div>
                 </div>
             </div>

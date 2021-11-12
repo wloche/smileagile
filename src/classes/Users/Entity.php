@@ -74,8 +74,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected static $mandatoryAttributes = [
         'email',
         'firstname',
-        'lastname',
-        'plan'
+        'lastname'
     ];
 
     /**
@@ -119,7 +118,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->lastname   = $data['lastname'];
         $this->language   = $data['language'];
 
-        $this->plan         = $data['plan'];
+        $this->plan         = $data['plan'] ?? 'beta';
         $this->plan_expires = $data['plan_expires'] ?? null;
 
         $this->setIsEmailValidated($data['is_email_validated'] ?? 0);
