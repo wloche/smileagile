@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
+## [0.50.x] - 2021-11-12
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/51)
+> - Explain the pricing strategy to come: propose a sponsorship. Discarding any pricing plan on user accounts.
+
+### Changed
+- [#672] Discard the step 3 from the registration by @wloche | users
+
 ## [0.49.x] - 2021-10-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/50)
 > - Bug bix on favorite teams
