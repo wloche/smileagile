@@ -108,36 +108,6 @@ Edit a user
     </div>
 
     {#
-    Plan
-    #}
-    <div class="field is-horizontal">
-        <div class="field-label is-normal">
-            <label class="label">{% trans "Plan" %}</label>
-        </div>
-        <div class="field-body">
-            <div class="field">
-                <div class="control">
-                    <div class="select is-primary">
-                        <select name="plan" id="plan" class="is-hovered" data-validate="require">
-                            <option value="" {% if user.getPlan() is empty %} selected {% endif %} disabled hidden>{% trans "Select a plan" %}</option>
-                            <option value="beta" {% if user.getPlan() == 'beta' %} selected {% endif %}>{% trans "Pilote (a.k.a. beta test)" %}</option>
-                            <option value="trial" {% if user.getPlan() == 'trial' %} selected {% endif %}>{% trans "Trial (time limited)" %}</option>
-                            <option value="monthly" {% if user.getPlan() == 'monthly' %} selected {% endif %}>{% trans "Monthly" %}</option>
-                            <option value="yearly" {% if user.getPlan() == 'yearly' %} selected {% endif %}>{% trans "Yearly" %}</option>
-                        </select>
-                    </div>
-                </div>
-                <p>
-                    {% if user.getPlanExpires() %}
-                    {% trans 'expires on' %} {{ user.getPlanExpires() }}
-                    {% endif %}
-                </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The plan is mandatory" %}</p>
-            </div>
-        </div>
-    </div>
-
-    {#
     Roles
     #}
     <div class="field is-horizontal">
