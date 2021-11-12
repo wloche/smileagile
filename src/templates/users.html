@@ -24,8 +24,6 @@ List the users
         <th>{% trans 'Email' %}</th>
         <th>{% trans 'Language' %}</th>
 
-        <th>{% trans 'Plan' %}</th>
-
         <th>{% trans 'Active' %}</th>
 
         <th>{% trans 'Created on' %}</th>
@@ -42,8 +40,6 @@ List the users
         <th>{% trans 'Last Name' %}</th>
         <th>{% trans 'Email' %}</th>
         <th>{% trans 'Language' %}</th>
-
-        <th>{% trans 'Plan' %}</th>
 
         <th>{% trans 'Active' %}</th>
 
@@ -70,13 +66,6 @@ List the users
             </td>
 
             <td>{{ user.getLanguage() }}</td>
-
-            <td>
-                {{ user.getPlan() }}
-                {% if user.getPlanExpires() %}
-                    {% trans 'expires on' %} {{ user.getPlanExpires() }}
-                {% endif %}
-            </td>
 
             <td>
                 {% if user.getIsActive() %}

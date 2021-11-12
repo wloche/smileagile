@@ -524,7 +524,7 @@ msgstr "Code"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:74
 #: /tmp/cache/i18n/guest.documentation.html.php:332
-#: /tmp/cache/i18n/user.html.php:328
+#: /tmp/cache/i18n/user.html.php:249
 msgid "Roles"
 msgstr "Roles"
 
@@ -560,7 +560,7 @@ msgid "Vote form"
 msgstr "Formulaire de vote"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:126
-#: src/classes/Auth/Acl.php:168
+#: src/classes/Auth/Acl.php:169
 msgid "Scrum Master"
 msgstr "Scrum Master"
 
@@ -1142,9 +1142,6 @@ msgid "Read more about the author"
 msgstr "En savoir plus à propos de l'auteur"
 
 #: /tmp/cache/i18n/guest.home.html.php:221
-#: /tmp/cache/i18n/guest.pricing.html.php:175
-#: /tmp/cache/i18n/guest.pricing.html.php:227
-#: /tmp/cache/i18n/guest.pricing.html.php:260
 msgid "Contact me"
 msgstr "Me contacter"
 
@@ -1153,8 +1150,6 @@ msgid "Go to the contact page"
 msgstr "Aller aux contacts"
 
 #: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:294
-#: /tmp/cache/i18n/users.signup.html.php:376
-#: /tmp/cache/i18n/users.signup.html.php:403
 #: src/classes/Guest/ViewsController.php:131
 msgid "Pricing"
 msgstr "Tarification"
@@ -1292,160 +1287,55 @@ msgstr ""
 "Mon repository Git n’est pas public, je dois d’abord des bouts de code dont "
 "j’ai honte !"
 
+#: /tmp/cache/i18n/guest.pricing.html.php:69
+msgid "No more pricing information!"
+msgstr "Plus d'informations tarifaires !"
+
 #: /tmp/cache/i18n/guest.pricing.html.php:77
-msgid "Pricing information has been removed."
-msgstr "Les informations tarifaires ont été retirées."
-
-#: /tmp/cache/i18n/guest.pricing.html.php:82
-msgid "It's just not the right time to ask for money!"
-msgstr "L'argent n'est pas la priorité du moment !"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:85
 msgid ""
-"This product's goal is to gauge your team's happiness, which in these "
-"troubling days, is even more critical!"
+"The purpose of this tool is to be helpful and used by as many team leads as "
+"possible to get extra insight on their teams."
 msgstr ""
-"L'objectif de ce produit est de mesurer l'humeur des équipes, ce qui en "
-"cette période troublée, est d'autant plus nécessaire !"
+"L'objectif de cet outil est d’être utile et utilisé par autant de managers "
+"que possible pour leur donner une nouvelle perspective."
 
-#: /tmp/cache/i18n/guest.pricing.html.php:88
+#: /tmp/cache/i18n/guest.pricing.html.php:80
+msgid "Requesting a payment was contradicting this vision."
+msgstr "Demander un paiement ne colle pas avec cette vision."
+
+#: /tmp/cache/i18n/guest.pricing.html.php:83
+msgid "The team leads/managers shouldn't have to pay to help their company!"
+msgstr "Pourquoi les managers auraient à payer pour aider leur entreprise ?"
+
+#: /tmp/cache/i18n/guest.pricing.html.php:90
 msgid ""
-"Hence I'd love to see more and more scrum masters and teams to use it for "
-"your own purpose."
+"I'll create a 'Become a SmileAgile sponsor', so the companies can "
+"participate in the hosting of the service."
 msgstr ""
-"C'est pourquoi j'aimerai voir plus de scrum masters et équipes l'utiliser "
-"département pour ton propre usage."
+"Je vais créer une page 'Devenez un sponsor SmileAgile ', à destination des "
+"entreprises, pour quelles puissent contribuer à l'hébergement du service."
 
-#: /tmp/cache/i18n/guest.pricing.html.php:91
+#: /tmp/cache/i18n/guest.pricing.html.php:95
 msgid ""
 "As usual, I'm more than happy to reply to any of your questions and feedback:"
 msgstr ""
 "Comme d'habitude, je suis à ta disposition pour répondre à tes questions et "
 "commentaires :"
 
-#: /tmp/cache/i18n/guest.pricing.html.php:94
+#: /tmp/cache/i18n/guest.pricing.html.php:98
 msgid "contact me."
 msgstr "me contacter."
 
-#: /tmp/cache/i18n/guest.pricing.html.php:103
-msgid "Trial (2 months)"
-msgstr "Essais (2 mois)"
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:61
+msgid "Back to the main documentation"
+msgstr "Retour à la documentation générale"
 
-#: /tmp/cache/i18n/guest.pricing.html.php:107
-msgid "free"
-msgstr "gratuit"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:109
-msgid " for the first 2 months"
-msgstr " pour les 2 premiers mois"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:114
-msgid "1 team"
-msgstr "1 équipe"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:118
-msgid "10 votes max per survey"
-msgstr "10 votes max par sondage"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:122
-msgid "Try-it for free: you'll love it!"
-msgstr "Essaie le gratuitement : tu vas adorer !"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:128
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:69
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:147
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:171
 #: /tmp/cache/i18n/layout.html.php:343
 msgid "Sign up"
 msgstr "S'inscrire"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:136 /tmp/cache/i18n/user.html.php:287
-#: /tmp/cache/i18n/users.signup.html.php:366
-msgid "Monthly"
-msgstr "Mensuel"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:140
-#: /tmp/cache/i18n/guest.pricing.html.php:192
-msgid "To Be Defined"
-msgstr "À déterminer"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:142
-#: /tmp/cache/i18n/guest.pricing.html.php:194
-msgid "TBD"
-msgstr "À déterminer"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:144
-msgid "/month"
-msgstr "/mois"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:149
-#: /tmp/cache/i18n/guest.pricing.html.php:201
-msgid "5 teams"
-msgstr "5 équipes"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:153
-#: /tmp/cache/i18n/guest.pricing.html.php:205
-msgid "15 votes max per survey"
-msgstr "15 votes max par sondage"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:157
-msgid "Still not sure? Go with this no constraint plan."
-msgstr "Pas convaincu ? Ce plan est sans contrainte."
-
-#: /tmp/cache/i18n/guest.pricing.html.php:164
-#: /tmp/cache/i18n/guest.pricing.html.php:216
-msgid "Thank you for your interest."
-msgstr "Merci pour ton intérêt !"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:168
-#: /tmp/cache/i18n/guest.pricing.html.php:220
-msgid "This feature is not implemented yet."
-msgstr "Cette fonctionnalité est en cours d’implémentation."
-
-#: /tmp/cache/i18n/guest.pricing.html.php:172
-#: /tmp/cache/i18n/guest.pricing.html.php:224
-msgid "Feel free to contact me so I can assist you: "
-msgstr "N’hésite pas à me contacter pour que je puisse t’aider : "
-
-#: /tmp/cache/i18n/guest.pricing.html.php:180
-#: /tmp/cache/i18n/guest.pricing.html.php:232
-msgid "Choose"
-msgstr "Choisir"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:188 /tmp/cache/i18n/user.html.php:295
-#: /tmp/cache/i18n/users.signup.html.php:393
-msgid "Yearly"
-msgstr "Annuel"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:196
-msgid "/year"
-msgstr "/an"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:209
-msgid "Best deal!"
-msgstr "Meilleure offre !"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:240
-msgid "Customized"
-msgstr "Personalisé"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:246
-msgid "Contact me to tell your requirements"
-msgstr "Contacte-moi pour me dire tes besoins"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:250
-msgid "<em>e.g.</em> Multi-team report?"
-msgstr "Par ex. : Un graphique multi-équipe ?"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:254
-msgid "<em>e.g.</em> Personalized style to fit your corporate UI?"
-msgstr ""
-"Par ex. : Un style personnalisé pour satisfaire ta charte graphique "
-"entreprise ?"
-
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:61
-msgid "Back to the main documentation"
-msgstr "Retour à la documentation générale"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:83
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:360
@@ -1484,7 +1374,7 @@ msgstr "Mes équipes"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:132
 #: /tmp/cache/i18n/organization.html.php:178
 #: /tmp/cache/i18n/poker.cards.html.php:86 /tmp/cache/i18n/survey.html.php:258
-#: /tmp/cache/i18n/team.html.php:410 /tmp/cache/i18n/user.html.php:648
+#: /tmp/cache/i18n/team.html.php:410 /tmp/cache/i18n/user.html.php:569
 #: /tmp/cache/i18n/users.auth.html.php:155
 #: /tmp/cache/i18n/users.forgotten-password.html.php:112
 #: /tmp/cache/i18n/users.reset-password.html.php:221
@@ -1963,7 +1853,7 @@ msgid "German"
 msgstr "Allemand"
 
 #: /tmp/cache/i18n/layout.html.php:430 /tmp/cache/i18n/user.html.php:222
-#: /tmp/cache/i18n/users.signup.html.php:286
+#: /tmp/cache/i18n/users.signup.html.php:277
 msgid "English"
 msgstr "Anglais"
 
@@ -1972,7 +1862,7 @@ msgid "Spanish"
 msgstr "Espagnol"
 
 #: /tmp/cache/i18n/layout.html.php:443 /tmp/cache/i18n/user.html.php:230
-#: /tmp/cache/i18n/users.signup.html.php:294
+#: /tmp/cache/i18n/users.signup.html.php:285
 msgid "French"
 msgstr "Français"
 
@@ -2059,7 +1949,7 @@ msgstr "Nom du fichier..."
 
 #: /tmp/cache/i18n/organization.html.php:172
 #: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:404
-#: /tmp/cache/i18n/teams.html.php:214 /tmp/cache/i18n/user.html.php:606
+#: /tmp/cache/i18n/teams.html.php:214 /tmp/cache/i18n/user.html.php:527
 #: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "Cancel"
 msgstr "Annuler"
@@ -2073,8 +1963,8 @@ msgid "Add a new organization"
 msgstr "Créer un département"
 
 #: /tmp/cache/i18n/organizations.html.php:78
-#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:552
-#: /tmp/cache/i18n/user.html.php:579
+#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:473
+#: /tmp/cache/i18n/user.html.php:500
 msgid "Organization"
 msgstr "Département"
 
@@ -2131,7 +2021,7 @@ msgstr "Nb votes"
 #: /tmp/cache/i18n/survey.html.php:180 /tmp/cache/i18n/users.auth.html.php:65
 #: /tmp/cache/i18n/users.forgotten-password.html.php:65
 #: /tmp/cache/i18n/users.reset-password.html.php:115
-#: /tmp/cache/i18n/users.signup.html.php:424
+#: /tmp/cache/i18n/users.signup.html.php:312
 #: /tmp/cache/i18n/users.sub-auth.html.php:62
 msgid ""
 "Sorry, an error occurred. Please, contact your admin for some investigation "
@@ -2153,8 +2043,8 @@ msgid "The survey name is is required."
 msgstr "Le nom du sondage est requis."
 
 #: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams.html.php:237
-#: /tmp/cache/i18n/teams.html.php:297 /tmp/cache/i18n/user.html.php:482
-#: /tmp/cache/i18n/user.html.php:509
+#: /tmp/cache/i18n/teams.html.php:297 /tmp/cache/i18n/user.html.php:403
+#: /tmp/cache/i18n/user.html.php:430
 msgid "Team"
 msgstr "Équipe"
 
@@ -2463,11 +2353,11 @@ msgstr ""
 #: /tmp/cache/i18n/users.auth.html.php:114
 #: /tmp/cache/i18n/users.auth.html.php:122
 #: /tmp/cache/i18n/users.forgotten-password.html.php:81
-#: /tmp/cache/i18n/users.html.php:95 /tmp/cache/i18n/users.html.php:147
+#: /tmp/cache/i18n/users.html.php:95 /tmp/cache/i18n/users.html.php:142
 #: /tmp/cache/i18n/users.reset-password.html.php:140
 #: /tmp/cache/i18n/users.reset-password.html.php:148
-#: /tmp/cache/i18n/users.signup.html.php:126
-#: /tmp/cache/i18n/users.signup.html.php:134
+#: /tmp/cache/i18n/users.signup.html.php:117
+#: /tmp/cache/i18n/users.signup.html.php:125
 #: /tmp/cache/i18n/users.sub-auth.html.php:82
 #: /tmp/cache/i18n/users.sub-auth.html.php:90
 msgid "Email"
@@ -2475,151 +2365,126 @@ msgstr "Mél"
 
 #: /tmp/cache/i18n/user.html.php:124
 #: /tmp/cache/i18n/users.reset-password.html.php:154
-#: /tmp/cache/i18n/users.signup.html.php:140
+#: /tmp/cache/i18n/users.signup.html.php:131
 #: /tmp/cache/i18n/users.sub-auth.html.php:96
 msgid "This email is invalid"
 msgstr "Le mél est invalide"
 
 #: /tmp/cache/i18n/user.html.php:128
 #: /tmp/cache/i18n/users.reset-password.html.php:158
-#: /tmp/cache/i18n/users.signup.html.php:144
+#: /tmp/cache/i18n/users.signup.html.php:135
 #: /tmp/cache/i18n/users.sub-auth.html.php:100
 msgid "The email is mandatory"
 msgstr "Le mél est requis"
 
 #: /tmp/cache/i18n/user.html.php:140 /tmp/cache/i18n/user.html.php:148
-#: /tmp/cache/i18n/users.html.php:83 /tmp/cache/i18n/users.html.php:135
-#: /tmp/cache/i18n/users.signup.html.php:210
-#: /tmp/cache/i18n/users.signup.html.php:218
+#: /tmp/cache/i18n/users.html.php:83 /tmp/cache/i18n/users.html.php:130
+#: /tmp/cache/i18n/users.signup.html.php:201
+#: /tmp/cache/i18n/users.signup.html.php:209
 msgid "First Name"
 msgstr "Prénom"
 
-#: /tmp/cache/i18n/user.html.php:155 /tmp/cache/i18n/users.signup.html.php:223
+#: /tmp/cache/i18n/user.html.php:155 /tmp/cache/i18n/users.signup.html.php:214
 msgid "The first name is mandatory"
 msgstr "Le prénom est requis"
 
 #: /tmp/cache/i18n/user.html.php:164 /tmp/cache/i18n/user.html.php:172
-#: /tmp/cache/i18n/users.html.php:87 /tmp/cache/i18n/users.html.php:139
-#: /tmp/cache/i18n/users.signup.html.php:232
-#: /tmp/cache/i18n/users.signup.html.php:240
+#: /tmp/cache/i18n/users.html.php:87 /tmp/cache/i18n/users.html.php:134
+#: /tmp/cache/i18n/users.signup.html.php:223
+#: /tmp/cache/i18n/users.signup.html.php:231
 msgid "Middle Name"
 msgstr "Deuxième nom"
 
 #: /tmp/cache/i18n/user.html.php:184 /tmp/cache/i18n/user.html.php:192
-#: /tmp/cache/i18n/users.html.php:91 /tmp/cache/i18n/users.html.php:143
-#: /tmp/cache/i18n/users.signup.html.php:250
-#: /tmp/cache/i18n/users.signup.html.php:258
+#: /tmp/cache/i18n/users.html.php:91 /tmp/cache/i18n/users.html.php:138
+#: /tmp/cache/i18n/users.signup.html.php:241
+#: /tmp/cache/i18n/users.signup.html.php:249
 msgid "Last Name"
 msgstr "Nom de famille"
 
 #: /tmp/cache/i18n/user.html.php:199 /tmp/cache/i18n/user.html.php:237
-#: /tmp/cache/i18n/users.signup.html.php:263
-#: /tmp/cache/i18n/users.signup.html.php:301
+#: /tmp/cache/i18n/users.signup.html.php:254
+#: /tmp/cache/i18n/users.signup.html.php:292
 msgid "The last Name is mandatory"
 msgstr "Le nom de famille est requis"
 
 #: /tmp/cache/i18n/user.html.php:208 /tmp/cache/i18n/users.html.php:99
-#: /tmp/cache/i18n/users.html.php:151 /tmp/cache/i18n/users.signup.html.php:272
+#: /tmp/cache/i18n/users.html.php:146 /tmp/cache/i18n/users.signup.html.php:263
 msgid "Language"
 msgstr "Langue"
 
-#: /tmp/cache/i18n/user.html.php:249 /tmp/cache/i18n/users.html.php:104
-#: /tmp/cache/i18n/users.html.php:156 /tmp/cache/i18n/users.signup.html.php:103
-msgid "Plan"
-msgstr "Plan"
-
-#: /tmp/cache/i18n/user.html.php:263
-msgid "Select a plan"
-msgstr "Choisir un plan"
-
-#: /tmp/cache/i18n/user.html.php:271 /tmp/cache/i18n/users.signup.html.php:322
-msgid "Pilote (a.k.a. beta test)"
-msgstr "Pilote (le bien nommé bêta test)"
-
-#: /tmp/cache/i18n/user.html.php:279 /tmp/cache/i18n/users.signup.html.php:344
-msgid "Trial (time limited)"
-msgstr "Essais (limité dans le temps)"
-
-#: /tmp/cache/i18n/user.html.php:306 /tmp/cache/i18n/users.html.php:243
-msgid "expires on"
-msgstr "expire le"
-
-#: /tmp/cache/i18n/user.html.php:316
-msgid "The plan is mandatory"
-msgstr "Le plan est requis"
-
-#: /tmp/cache/i18n/user.html.php:368
+#: /tmp/cache/i18n/user.html.php:289
 msgid "Status"
 msgstr "Statut"
 
-#: /tmp/cache/i18n/user.html.php:378
+#: /tmp/cache/i18n/user.html.php:299
 msgid "Added on:"
 msgstr "Ajouté le :"
 
-#: /tmp/cache/i18n/user.html.php:387
+#: /tmp/cache/i18n/user.html.php:308
 msgid "Updated on:"
 msgstr "Mis à jour le :"
 
-#: /tmp/cache/i18n/user.html.php:402 /tmp/cache/i18n/user.html.php:439
+#: /tmp/cache/i18n/user.html.php:323 /tmp/cache/i18n/user.html.php:360
 msgid "Validated on:"
 msgstr "Validé le :"
 
-#: /tmp/cache/i18n/user.html.php:416
+#: /tmp/cache/i18n/user.html.php:337
 msgid "Email has been confirmed."
 msgstr "Le mél a été confirmé."
 
-#: /tmp/cache/i18n/user.html.php:422
+#: /tmp/cache/i18n/user.html.php:343
 msgid "Email has NOT been confirmed."
 msgstr "Le mél n’a PAS été confirmé."
 
-#: /tmp/cache/i18n/user.html.php:436
+#: /tmp/cache/i18n/user.html.php:357
 msgid "User is active."
 msgstr "Le compte est actif."
 
-#: /tmp/cache/i18n/user.html.php:446
+#: /tmp/cache/i18n/user.html.php:367
 msgid "User is NOT active."
 msgstr "Le compte n’est PAS actif."
 
-#: /tmp/cache/i18n/user.html.php:465
+#: /tmp/cache/i18n/user.html.php:386
 msgid "Teams"
 msgstr "Équipes"
 
-#: /tmp/cache/i18n/user.html.php:496 /tmp/cache/i18n/user.html.php:566
+#: /tmp/cache/i18n/user.html.php:417 /tmp/cache/i18n/user.html.php:487
 #, php-format
 msgid "Single owner."
 msgid_plural "%owners_count% co-owners."
 msgstr[0] "Propriétaire unique."
 msgstr[1] "%owners_count% co-propriétaires."
 
-#: /tmp/cache/i18n/user.html.php:513
+#: /tmp/cache/i18n/user.html.php:434
 msgid "No teams for this user."
 msgstr "Aucune équipe pour cet utilisateur."
 
-#: /tmp/cache/i18n/user.html.php:535
+#: /tmp/cache/i18n/user.html.php:456
 msgid "Organizations"
 msgstr "Départements"
 
-#: /tmp/cache/i18n/user.html.php:583
+#: /tmp/cache/i18n/user.html.php:504
 msgid "No organizations for this user."
 msgstr "Aucun département pour cet utilisateur."
 
-#: /tmp/cache/i18n/user.html.php:616
+#: /tmp/cache/i18n/user.html.php:537
 msgid "Inactivate"
 msgstr "Inactive"
 
-#: /tmp/cache/i18n/user.html.php:625
+#: /tmp/cache/i18n/user.html.php:546
 msgid "Activate"
 msgstr "Active"
 
-#: /tmp/cache/i18n/user.html.php:639
+#: /tmp/cache/i18n/user.html.php:560
 msgid "Send validation email"
 msgstr "Envoyer un mél"
 
-#: /tmp/cache/i18n/user.html.php:654
+#: /tmp/cache/i18n/user.html.php:575
 msgid "Delete"
 msgstr "Supprimer"
 
-#: /tmp/cache/i18n/user.html.php:668 /tmp/cache/i18n/users.html.php:299
+#: /tmp/cache/i18n/user.html.php:589 /tmp/cache/i18n/users.html.php:270
 msgid "There is not user yet... strange, isn't-it?!"
 msgstr "Il n’y a aucun utilisateur… étrange, n’est-il pas ?!"
 
@@ -2638,7 +2503,7 @@ msgid "Email Validation"
 msgstr "Vérification du mél"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:164
-#: /tmp/cache/i18n/users.signup.html.php:112
+#: /tmp/cache/i18n/users.signup.html.php:103
 msgid "Activation"
 msgstr "Activation"
 
@@ -2696,8 +2561,8 @@ msgstr "Ton mot de passe est requis."
 #: /tmp/cache/i18n/users.auth.html.php:142
 #: /tmp/cache/i18n/users.reset-password.html.php:168
 #: /tmp/cache/i18n/users.reset-password.html.php:176
-#: /tmp/cache/i18n/users.signup.html.php:154
-#: /tmp/cache/i18n/users.signup.html.php:162
+#: /tmp/cache/i18n/users.signup.html.php:145
+#: /tmp/cache/i18n/users.signup.html.php:153
 #: /tmp/cache/i18n/users.sub-auth.html.php:110
 #: /tmp/cache/i18n/users.sub-auth.html.php:118
 msgid "Password"
@@ -2715,23 +2580,23 @@ msgstr ""
 msgid "Your email..."
 msgstr "Ton mél...."
 
-#: /tmp/cache/i18n/users.html.php:109 /tmp/cache/i18n/users.html.php:161
+#: /tmp/cache/i18n/users.html.php:104 /tmp/cache/i18n/users.html.php:151
 msgid "Active"
 msgstr "Actif"
 
-#: /tmp/cache/i18n/users.html.php:114 /tmp/cache/i18n/users.html.php:166
+#: /tmp/cache/i18n/users.html.php:109 /tmp/cache/i18n/users.html.php:156
 msgid "Created on"
 msgstr "Crée le"
 
-#: /tmp/cache/i18n/users.html.php:118 /tmp/cache/i18n/users.html.php:170
+#: /tmp/cache/i18n/users.html.php:113 /tmp/cache/i18n/users.html.php:160
 msgid "Updated on"
 msgstr "Mis à jour le"
 
-#: /tmp/cache/i18n/users.html.php:122 /tmp/cache/i18n/users.html.php:174
+#: /tmp/cache/i18n/users.html.php:117 /tmp/cache/i18n/users.html.php:164
 msgid "Validated on"
 msgstr "Validé le"
 
-#: /tmp/cache/i18n/users.html.php:126 /tmp/cache/i18n/users.html.php:178
+#: /tmp/cache/i18n/users.html.php:121 /tmp/cache/i18n/users.html.php:168
 msgid "Connected on"
 msgstr "Connecté le"
 
@@ -2750,25 +2615,25 @@ msgid "Your password is reset! You can proceed and Log in: %s."
 msgstr "Ton mot de passe a été ré-initialisé. Tu peux te loguer : %s."
 
 #: /tmp/cache/i18n/users.reset-password.html.php:182
-#: /tmp/cache/i18n/users.signup.html.php:168
+#: /tmp/cache/i18n/users.signup.html.php:159
 #: /tmp/cache/i18n/users.sub-auth.html.php:124
 msgid "The password is mandatory"
 msgstr "Le mot de passe est requis"
 
 #: /tmp/cache/i18n/users.reset-password.html.php:192
 #: /tmp/cache/i18n/users.reset-password.html.php:200
-#: /tmp/cache/i18n/users.signup.html.php:178
-#: /tmp/cache/i18n/users.signup.html.php:186
+#: /tmp/cache/i18n/users.signup.html.php:169
+#: /tmp/cache/i18n/users.signup.html.php:177
 msgid "Confirm password"
 msgstr "Saisie le mot de passe à nouveau"
 
 #: /tmp/cache/i18n/users.reset-password.html.php:206
-#: /tmp/cache/i18n/users.signup.html.php:192
+#: /tmp/cache/i18n/users.signup.html.php:183
 msgid "The confirmed password is mandatory"
 msgstr "La vérification du mot de passe est requise"
 
 #: /tmp/cache/i18n/users.reset-password.html.php:210
-#: /tmp/cache/i18n/users.signup.html.php:196
+#: /tmp/cache/i18n/users.signup.html.php:187
 msgid "The confirmed password is not identical to the password"
 msgstr "Les mots de passe ne sont pas identiques"
 
@@ -2780,30 +2645,11 @@ msgstr "Compte"
 msgid "Profile"
 msgstr "Profil"
 
-#: /tmp/cache/i18n/users.signup.html.php:328
-#, php-format
-msgid ""
-"When the beta phase is completed, a 50% discount will be offered to reward "
-"your help on improving the product."
-msgstr ""
-"Lorsque la phase bêta sera terminée, une promotion de 50% sera offerte en "
-"récompense de ton aide précieuse."
-
-#: /tmp/cache/i18n/users.signup.html.php:350
-msgid "A trial period of 2 months before you decide to subscribe."
-msgstr ""
-"Une période d’essai de 2 mois avant de franchir le pas de la souscription."
-
-#: /tmp/cache/i18n/users.signup.html.php:373
-#: /tmp/cache/i18n/users.signup.html.php:400
-msgid "Refer the plans to see what's included: "
-msgstr "Réfère-toi aux plans pour plus de détail : "
-
-#: /tmp/cache/i18n/users.signup.html.php:414
+#: /tmp/cache/i18n/users.signup.html.php:302
 msgid "Almost done!"
 msgstr "Tu y es presque !"
 
-#: /tmp/cache/i18n/users.signup.html.php:418
+#: /tmp/cache/i18n/users.signup.html.php:306
 msgid ""
 "When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
@@ -2811,7 +2657,7 @@ msgstr ""
 "Clique sur le bouton S’inscrire, un mél sera envoyé peu après : suis les "
 "instructions pour confirmer ton mél."
 
-#: /tmp/cache/i18n/users.signup.html.php:430
+#: /tmp/cache/i18n/users.signup.html.php:318
 msgid ""
 "This email is already used. Please, go back and use another one. Then submit "
 "again."
@@ -2819,7 +2665,7 @@ msgstr ""
 "Ce mél est déjà utilisé. Retourne à la primère page pour en utiliser un "
 "autre avant de soumettre à nouveau."
 
-#: /tmp/cache/i18n/users.signup.html.php:436
+#: /tmp/cache/i18n/users.signup.html.php:324
 msgid ""
 "Once your email is confirmed, the administrator will proceed with your "
 "account."
@@ -2827,19 +2673,19 @@ msgstr ""
 "Une fois ton mél confirmé, l’administrateur procédera à l’activation du "
 "compte."
 
-#: /tmp/cache/i18n/users.signup.html.php:440
+#: /tmp/cache/i18n/users.signup.html.php:328
 msgid "You'll receive an email when your account is activated."
 msgstr "Tu recevra un mél dès que ton compte est activé."
 
-#: /tmp/cache/i18n/users.signup.html.php:449
+#: /tmp/cache/i18n/users.signup.html.php:337
 msgid "Sign Up"
 msgstr "S'inscrire"
 
-#: /tmp/cache/i18n/users.signup.html.php:462
+#: /tmp/cache/i18n/users.signup.html.php:350
 msgid "Previous"
 msgstr "Précédent"
 
-#: /tmp/cache/i18n/users.signup.html.php:468
+#: /tmp/cache/i18n/users.signup.html.php:356
 msgid "Next"
 msgstr "Suivant"
 
@@ -2972,27 +2818,27 @@ msgstr "Voter"
 msgid "Time to go voting!"
 msgstr "Il est temps de voter !"
 
-#: src/classes/Auth/Acl.php:162
+#: src/classes/Auth/Acl.php:163
 msgid "Guest"
 msgstr "Invité"
 
-#: src/classes/Auth/Acl.php:164
+#: src/classes/Auth/Acl.php:165
 msgid "Site Administrator"
 msgstr "Administrateur"
 
-#: src/classes/Auth/Acl.php:166
+#: src/classes/Auth/Acl.php:167
 msgid "Users Administrator"
 msgstr "Administrateur des utilisateurs"
 
-#: src/classes/Auth/Acl.php:169
+#: src/classes/Auth/Acl.php:170
 msgid "Teams Administrator"
 msgstr "Administrateur des équipes"
 
-#: src/classes/Auth/Acl.php:171
+#: src/classes/Auth/Acl.php:172
 msgid "Organization Owner"
 msgstr "Propriétaire du département"
 
-#: src/classes/Auth/Acl.php:172
+#: src/classes/Auth/Acl.php:173
 msgid "Organizations Administrator"
 msgstr "Administrateur des départements"
 
@@ -3048,6 +2894,132 @@ msgstr "Vérification du mél"
 #: src/classes/Users/ViewsController.php:212
 msgid "Users administration"
 msgstr "Administration des utilisateurs"
+
+#~ msgid "Pricing information has been removed."
+#~ msgstr "Les informations tarifaires ont été retirées."
+
+#~ msgid "It's just not the right time to ask for money!"
+#~ msgstr "L'argent n'est pas la priorité du moment !"
+
+#~ msgid ""
+#~ "This product's goal is to gauge your team's happiness, which in these "
+#~ "troubling days, is even more critical!"
+#~ msgstr ""
+#~ "L'objectif de ce produit est de mesurer l'humeur des équipes, ce qui en "
+#~ "cette période troublée, est d'autant plus nécessaire !"
+
+#~ msgid ""
+#~ "Hence I'd love to see more and more scrum masters and teams to use it for "
+#~ "your own purpose."
+#~ msgstr ""
+#~ "C'est pourquoi j'aimerai voir plus de scrum masters et équipes l'utiliser "
+#~ "département pour ton propre usage."
+
+#~ msgid "Trial (2 months)"
+#~ msgstr "Essais (2 mois)"
+
+#~ msgid "free"
+#~ msgstr "gratuit"
+
+#~ msgid " for the first 2 months"
+#~ msgstr " pour les 2 premiers mois"
+
+#~ msgid "1 team"
+#~ msgstr "1 équipe"
+
+#~ msgid "10 votes max per survey"
+#~ msgstr "10 votes max par sondage"
+
+#~ msgid "Try-it for free: you'll love it!"
+#~ msgstr "Essaie le gratuitement : tu vas adorer !"
+
+#~ msgid "Monthly"
+#~ msgstr "Mensuel"
+
+#~ msgid "To Be Defined"
+#~ msgstr "À déterminer"
+
+#~ msgid "TBD"
+#~ msgstr "À déterminer"
+
+#~ msgid "/month"
+#~ msgstr "/mois"
+
+#~ msgid "5 teams"
+#~ msgstr "5 équipes"
+
+#~ msgid "15 votes max per survey"
+#~ msgstr "15 votes max par sondage"
+
+#~ msgid "Still not sure? Go with this no constraint plan."
+#~ msgstr "Pas convaincu ? Ce plan est sans contrainte."
+
+#~ msgid "Thank you for your interest."
+#~ msgstr "Merci pour ton intérêt !"
+
+#~ msgid "This feature is not implemented yet."
+#~ msgstr "Cette fonctionnalité est en cours d’implémentation."
+
+#~ msgid "Feel free to contact me so I can assist you: "
+#~ msgstr "N’hésite pas à me contacter pour que je puisse t’aider : "
+
+#~ msgid "Choose"
+#~ msgstr "Choisir"
+
+#~ msgid "Yearly"
+#~ msgstr "Annuel"
+
+#~ msgid "/year"
+#~ msgstr "/an"
+
+#~ msgid "Best deal!"
+#~ msgstr "Meilleure offre !"
+
+#~ msgid "Customized"
+#~ msgstr "Personalisé"
+
+#~ msgid "Contact me to tell your requirements"
+#~ msgstr "Contacte-moi pour me dire tes besoins"
+
+#~ msgid "<em>e.g.</em> Multi-team report?"
+#~ msgstr "Par ex. : Un graphique multi-équipe ?"
+
+#~ msgid "<em>e.g.</em> Personalized style to fit your corporate UI?"
+#~ msgstr ""
+#~ "Par ex. : Un style personnalisé pour satisfaire ta charte graphique "
+#~ "entreprise ?"
+
+#~ msgid "Plan"
+#~ msgstr "Plan"
+
+#~ msgid "Select a plan"
+#~ msgstr "Choisir un plan"
+
+#~ msgid "Pilote (a.k.a. beta test)"
+#~ msgstr "Pilote (le bien nommé bêta test)"
+
+#~ msgid "Trial (time limited)"
+#~ msgstr "Essais (limité dans le temps)"
+
+#~ msgid "expires on"
+#~ msgstr "expire le"
+
+#~ msgid "The plan is mandatory"
+#~ msgstr "Le plan est requis"
+
+#~ msgid ""
+#~ "When the beta phase is completed, a 50% discount will be offered to "
+#~ "reward your help on improving the product."
+#~ msgstr ""
+#~ "Lorsque la phase bêta sera terminée, une promotion de 50% sera offerte en "
+#~ "récompense de ton aide précieuse."
+
+#~ msgid "A trial period of 2 months before you decide to subscribe."
+#~ msgstr ""
+#~ "Une période d’essai de 2 mois avant de franchir le pas de la souscription."
+
+#~ msgid "Refer the plans to see what's included: "
+#~ msgstr "Réfère-toi aux plans pour plus de détail : "
 
 #~ msgid "Watch Out!"
 #~ msgstr "Attention !"

@@ -3,89 +3,31 @@ Pricing template
 #}
 {% extends "layout.html" %}
 {% block stylesheets %}
-<link type="text/css" href="{{ asset('/css/bulma-pricingtable.min.css') }}" rel="stylesheet"/>
 {% endblock %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/guest.pricing.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
-<div class="notification is-warning is-light">
-    <p class="subtitle is-4"><i class="fas fa-exclamation-triangle"></i> {% trans "Pricing information has been removed." %}</p>
-    <p>
-        {% trans "It's just not the right time to ask for money!" %}
-        {% trans "This product's goal is to gauge your team's happiness, which in these troubling days, is even more critical!" %}
-        {% trans "Hence I'd love to see more and more scrum masters and teams to use it for your own purpose." %}
-        {% trans "As usual, I'm more than happy to reply to any of your questions and feedback:" %}
-        <a class="is-link" href="/views/guest/contact">{% trans 'contact me.' %}</a>
-    </p>
-</div>
 
-<div class="pricing-table">
-    <div class="pricing-plan">
-        <div class="plan-header">{% trans 'Trial (2 months)' %}</div>
-        <div class="plan-price"><span class="plan-price-amount">{% trans 'free' %}</span>{% trans ' for the first 2 months' %}</div>
-        <div class="plan-items">
-            <div class="plan-item">{% trans '1 team' %}</div>
-            <div class="plan-item">{% trans '10 votes max per survey' %}</div>
-            <div class="plan-item">{% trans 'Try-it for free: you\'ll love it!' %}</div>
-        </div>
-        <div class="plan-footer">
-            <a class="button is-fullwidth" href="/views/users/signup" id="choose-free">{% trans 'Sign up' %}</a>
-        </div>
+<article class="message is-info">
+    <div class="message-header">
+        {% trans "No more pricing information!" %}
+        <i class="fas fa-receipt"></i>
     </div>
-
-    <div class="pricing-plan is-warning">
-        <div class="plan-header">{% trans 'Monthly' %}</div>
-        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span><abbr title="{% trans 'To Be Defined' %}">{% trans 'TBD' %}</abbr></span>{% trans '/month' %}</div>
-        <div class="plan-items">
-            <div class="plan-item">{% trans '5 teams' %}</div>
-            <div class="plan-item">{% trans '15 votes max per survey' %}</div>
-            <div class="plan-item">{% trans 'Still not sure? Go with this no constraint plan.' %}</div>
-        </div>
-        <div class="plan-footer">
-            <div class="message is-primary has-text-left is-hidden" id="contact-month">
-                {% trans 'Thank you for your interest.' %}<br/>
-                {% trans 'This feature is not implemented yet.' %}<br/>
-                {% trans 'Feel free to contact me so I can assist you: ' %}
-                <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact me' %}</a>
-            </div>
-            <button class="button is-fullwidth choose" id="choose-month">{% trans 'Choose' %}</button>
-        </div>
+    <div class="message-body">
+        <p>
+            {% trans "The purpose of this tool is to be helpful and used by as many team leads as possible to get extra insight on their teams." %}
+            {% trans "Requesting a payment was contradicting this vision." %}
+            {% trans "The team leads/managers shouldn't have to pay to help their company!" %}
+        </p>
+        <p>
+            <i class="fas fa-lightbulb"></i>
+            {% trans "I'll create a 'Become a SmileAgile sponsor', so the companies can participate in the hosting of the service." %}
+        </p>
+        <p>{% trans "As usual, I'm more than happy to reply to any of your questions and feedback:" %}
+            <a class="is-link" href="/views/guest/contact">{% trans 'contact me.' %}</a></p>
     </div>
+</article>
 
-    <div class="pricing-plan is-active">
-        <div class="plan-header">{% trans 'Yearly' %}</div>
-        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span><abbr title="{% trans 'To Be Defined' %}">{% trans 'TBD' %}</abbr></span>{% trans '/year' %}</div>
-        <div class="plan-items">
-            <div class="plan-item">{% trans '5 teams' %}</div>
-            <div class="plan-item">{% trans '15 votes max per survey' %}</div>
-            <div class="plan-item">{% trans 'Best deal!' %}</div>
-        </div>
-        <div class="plan-footer">
-            <div class="message is-primary has-text-left is-hidden" id="contact-year">
-                {% trans 'Thank you for your interest.' %}<br/>
-                {% trans 'This feature is not implemented yet.' %}<br/>
-                {% trans 'Feel free to contact me so I can assist you: ' %}
-                <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact me' %}</a>
-            </div>
-            <button class="button is-fullwidth choose" id="choose-year">{% trans 'Choose' %}</button>
-        </div>
-    </div>
-
-    <div class="pricing-plan">
-        <div class="plan-header">{% trans 'Customized' %}</div>
-        <div class="plan-price"><span class="plan-price-amount"><span class="plan-price-currency">$</span>??</span>/??</div>
-        <div class="plan-items">
-            <div class="plan-item">{% trans 'Contact me to tell your requirements' %}</div>
-            <div class="plan-item">{% trans '<em>e.g.</em> Multi-team report?' %}</div>
-            <div class="plan-item">{% trans '<em>e.g.</em> Personalized style to fit your corporate UI?' %}</div>
-        </div>
-        <div class="plan-footer">
-            <a class="button is-fullwidth" href="/views/guest/contact">{% trans 'Contact me' %}</a>
-        </div>
-    </div>
-
-</div>
 {% endblock %}
