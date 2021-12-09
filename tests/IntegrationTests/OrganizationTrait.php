@@ -26,6 +26,7 @@ trait OrganizationTrait
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
+     * @throws \Exception
      */
     private function postOneOrganization($name): OrganizationsEntity
     {
@@ -34,7 +35,9 @@ trait OrganizationTrait
                 '/api/organizations',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['name' => $name]
+                    'json' => [
+                        'name' => $name,
+                    ]
                 ]
             );
         } catch (ClientException $e) {
@@ -60,10 +63,11 @@ trait OrganizationTrait
         $this->assertObjectHasAttribute('organization_id', $organization);
         $this->assertIsInt($organization->getId(), 'organization_id is supposed to be an INT');
 
-        $this->assertObjectNotHasAttribute('user_id', $organization);
+        $this->assertObjectHasAttribute('user_id', $organization);
+        $this->assertEquals($this->_userId, $organization->getUserId());
 
         $this->assertObjectHasAttribute('uuid', $organization);
-        $this->assertNotEmpty($team->getUuid());
+        $this->assertNotEmpty($organization->getUuid());
 
         $this->assertObjectHasAttribute('name', $organization);
         $this->assertEquals(self::getOrganizationName(), $organization->getName());
