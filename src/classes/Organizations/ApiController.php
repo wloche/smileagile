@@ -156,6 +156,33 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Get the Teams of an Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range
+     */
+    public function getTeams(Request $request, Response $response): Response
+    {
+        /* @var $resource Entity */
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+        }
+        $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+        $teams = $mapper-> getTeamsByOrganization($resource);
+
+        $response->getBody()->write($teams->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
      * Add a Team to an Organization
      *
      * @param Request $request
