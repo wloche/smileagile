@@ -27,7 +27,7 @@ class ApiController extends \Core\Controller\Api
 {
 
     /**
-     * Get all Teams
+     * Get all Organizations
      *
      * @param Request $request
      * @param Response $response
@@ -38,6 +38,23 @@ class ApiController extends \Core\Controller\Api
     public function getAll(Request $request, Response $response): Response
     {
         /* @var $resource Entities */
+        $resource = $request->getAttribute('resource');
+
+        $response->getBody()->write($resource->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Get one Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     */
+    public function getOne(Request $request, Response $response): Response
+    {
+        /* @var $resource Entitiy */
         $resource = $request->getAttribute('resource');
 
         $response->getBody()->write($resource->toJson());
