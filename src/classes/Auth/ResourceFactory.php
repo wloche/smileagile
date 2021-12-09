@@ -86,13 +86,7 @@ class ResourceFactory
                     return $mapper->getById($id);
                 } elseif ($userId !== null) {
                     $entities = $mapper->getByUserId($userId);
-                    if (count($entities)) {
-                        return $entities;
-                    }
-                    //### No organizations created
-                    $entity = \Organizations\Entity::factory();
-                    $entity->setUserId($userId);
-                    return $entity;
+                    return $entities;
                 }
                 break;
 
