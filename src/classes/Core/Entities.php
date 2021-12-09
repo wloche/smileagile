@@ -240,4 +240,16 @@ abstract class Entities implements \Iterator, \Countable
         return $res;
     }
 
+    /**
+     * To a JSON string
+     *
+     * @return string
+     * @throws Exception\NotImplemented
+     * @throws \ReflectionException
+     */
+    final public function toJson(): string
+    {
+        return json_encode($this->toArray());
+    }
+
 }

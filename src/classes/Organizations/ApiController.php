@@ -27,6 +27,24 @@ class ApiController extends \Core\Controller\Api
 {
 
     /**
+     * Get all Teams
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     * @throws Range
+     */
+    public function getAll(Request $request, Response $response): Response
+    {
+        /* @var $resource Entities */
+        $resource = $request->getAttribute('resource');
+
+        $response->getBody()->write($resource->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
      * Create an Organization
      *
      * @param Request $request
