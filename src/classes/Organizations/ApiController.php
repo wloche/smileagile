@@ -27,6 +27,41 @@ class ApiController extends \Core\Controller\Api
 {
 
     /**
+     * Get all Organizations
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     * @throws Range
+     */
+    public function getAll(Request $request, Response $response): Response
+    {
+        /* @var $resource Entities */
+        $resource = $request->getAttribute('resource');
+
+        $response->getBody()->write($resource->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Get one Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     */
+    public function getOne(Request $request, Response $response): Response
+    {
+        /* @var $resource Entitiy */
+        $resource = $request->getAttribute('resource');
+
+        $response->getBody()->write($resource->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
      * Create an Organization
      *
      * @param Request $request
@@ -118,6 +153,33 @@ class ApiController extends \Core\Controller\Api
         $response->getBody()->write($newTeam->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * Get the Teams of an Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws BadRequest
+     * @throws Range
+     */
+    public function getTeams(Request $request, Response $response): Response
+    {
+        /* @var $resource Entity */
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+        }
+        $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+        $teams = $mapper-> getTeamsByOrganization($resource);
+
+        $response->getBody()->write($teams->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
     }
 
     /**

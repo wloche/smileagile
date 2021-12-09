@@ -29,7 +29,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var int Day shift when generating the chart */
     protected $day_shift = 0;
     /** @var string Chart filename */
-    protected $chart_filename;
+    protected $chart_filename = self::DEFAULT_CHART_FILENAME;
+    /** @var string Default chart file name */
+    private const DEFAULT_CHART_FILENAME = '%%NAME%% Happiness.png';
 
     /**
      * Accept an array of data matching properties of this class
@@ -73,7 +75,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->name = $data['name'];
 
         $this->day_shift      = $data['day_shift'] ?? 0;
-        $this->chart_filename = $data['chart_filename'] ?? '';
+        $this->chart_filename = $data['chart_filename'] ?? self::DEFAULT_CHART_FILENAME;
     }
 
     /**
@@ -209,8 +211,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity = clone $this;
 
         $newEntity->setName($values['name']);
-        $newEntity->setDayShift($values['day_shift']);
-        $newEntity->setChartFilename($values['chart_filename']);
+        $newEntity->setDayShift($values['day_shift'] ?? 0);
+        $newEntity->setChartFilename($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME);
 
         return $newEntity;
     }
