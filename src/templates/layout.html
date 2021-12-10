@@ -166,6 +166,9 @@ if (window.addEventListener) {
             <div class="navbar-item">
                 <div class="buttons">
                     {% if isLogged() %}
+                    <a href="/views/users/current" class="button is-info is-outlined" id="profile">
+                        {% trans 'My Profile' %}
+                    </a>
                     <button class="button is-danger{% if not isLogged() %} is-hidden{% endif %}" id="logout">
                         {% trans 'Log out' %}
                     </button>
