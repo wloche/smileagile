@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#674] Implements `GET /api/organizations` by @wloche | enhancement, organization
 - [#676] Implements `DELETE /api/organizations` by @wloche | enhancement, organization
 - [#679] See my profile by @wloche | enhancement, users
+- [#681] An organization owner can edit the attached teams by @wloche | enhancement, organization
 
 ## [0.50.x] - 2021-11-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/51)
