@@ -91,7 +91,7 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'organization.html', [
             'page_title'   => $title,
             'organization' => $resource,
-            'orgTeamsIds'  => $orgTeams->toArray('team_id'),
+            'orgTeamsIds'  => $orgTeams ? $orgTeams->toArray('team_id') : [],
             'userTeams'    => $userTeams
         ]);
 

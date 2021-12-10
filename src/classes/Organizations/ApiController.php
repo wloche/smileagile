@@ -95,7 +95,7 @@ class ApiController extends \Core\Controller\Api
 
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $newTeam = $mapper->save($organization);
+            $newOrg = $mapper->save($organization);
         } catch (\PDOException $e) {
             trigger_error($e->getMessage(), E_USER_WARNING);
             if ($e->getCode() === '23000') {
@@ -111,9 +111,9 @@ class ApiController extends \Core\Controller\Api
         $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
 
         $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $mapper->updateTeams($resource, $parsedBody['teams'], $userTeams);
+        $mapper->updateTeams($newOrg, $parsedBody['teams'], $userTeams);
 
-        $response->getBody()->write($newTeam->toJson());
+        $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
