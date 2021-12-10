@@ -196,6 +196,40 @@ class ViewsController extends \Core\Controller\Views
      */
     public function update(Request $request, Response $response, array $args): Response
     {
+        return $this->form($request, $response, ['page_title' => _('Users administration'), 'read_only' => false]);
+    }
+
+    /**
+     * View the current user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function current(Request $request, Response $response, array $args): Response
+    {
+        return $this->form($request, $response, ['page_title' => _('My Profile'), 'read_only' => true]);
+    }
+
+    /**
+     * Generic user form
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    private function form(Request $request, Response $response, $args): Response
+    {
         /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
 
@@ -209,7 +243,9 @@ class ViewsController extends \Core\Controller\Views
         $organizations = $organizationsMapper->getByUserId($resource->getUserId());
 
         $this->getModule('view')->render($response, 'user.html', [
-            'page_title'    => _('Users administration'),
+            'page_title'    => $args['page_title'],
+            'read_only'     => $args['read_only'],
+            'back_url'      => \Core\Request::getQueryParam($request, 'back_url'),
             'user'          => $resource,
             'all_roles'     => \Auth\Acl::getRoleLabels(),
             'user_roles'    => $roles,
