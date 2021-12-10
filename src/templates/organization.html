@@ -66,6 +66,23 @@ Edit a organization
         </div>
     </div>
 
+    <p class="subtitle is-4">{% trans "Attached teams" %}</p>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
+            <label class="label">{% trans "Teams" %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                {% for team in userTeams %}
+                <p class="control">
+                    <label class="checkbox"><input name="teams[]" type="checkbox" value="{{ team.getId() }}" {% if team.getId() in orgTeamsIds %} checked {% endif %}/>{{  team.getName() }}</label>
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
