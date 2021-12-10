@@ -44,6 +44,11 @@ class Users extends Abstracts
         $group->get('/users/account-workflow/{user_uuid}', UsersViewsController::class . ':accountWorkflow')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
+        //--- Logged Users
+        /* @uses \Users\ViewsController::current() */
+        $group->get('/users/current', UsersViewsController::class . ':current')
+            ->setArgument('permission', 'users.canReadOwn');
+
         //--- Users Admin
         /* @uses \Users\ViewsController::getAll() */
         $group->get('/users', UsersViewsController::class . ':getAll')

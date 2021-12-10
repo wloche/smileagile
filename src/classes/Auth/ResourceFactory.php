@@ -92,7 +92,9 @@ class ResourceFactory
 
             case 'users':
                 $mapper = new \Users\Mapper($this->_db);
-                if ($id !== null) {
+                if ($id === 'current') {
+                    return $mapper->getById($userId);
+                } elseif ($id !== null) {
                     return $mapper->getById($id);
                 } elseif ($userId !== null) {
                     return $mapper->getAll($userId);

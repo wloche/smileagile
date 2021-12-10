@@ -26,6 +26,15 @@ class Main {
         }
     }
 
+    profile() {
+        const uri = window.location.pathname;
+        if (uri == '/' || uri == '?' || uri == '/?' || uri == '') {
+            window.location.href = "/views/users/current";
+        } else {
+            window.location.href = "/views/users/current?back_url=" + encodeURIComponent(uri);
+        }
+    }
+
     init() {
         if ($("#logout")) {
             $("#logout").click(
@@ -39,6 +48,14 @@ class Main {
             $("#login").click(
                 function () {
                     new Main().login();
+                }
+            );
+        }
+
+        if ($("#profile")) {
+            $("#profile").click(
+                function () {
+                    new Main().profile();
                 }
             );
         }

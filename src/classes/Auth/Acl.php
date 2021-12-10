@@ -133,6 +133,15 @@ class Acl extends LaminasAcl
             ]
         );
 
+        //- Logged USERS
+        $this->allow(
+            [ self::ROLE_TEAMS_OWNER, self::ROLE_ORGANIZATIONS_OWNER ],
+            self::RESOURCE_USERS,
+            [
+                'users.canReadOwn'
+            ]
+        );
+
         //- USERS.ADMIN
         $this->allow(
             self::ROLE_USERS_ADMIN,
