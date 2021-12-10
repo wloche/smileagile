@@ -8,6 +8,13 @@
 namespace Tests\IntegrationTests;
 
 use Tests\Core\IntegrationTest;
+use Organizations\Entity;
+
+use Core\Env;
+
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
+use \Core\Exception\Range;
 
 /**
  * Class OrganizationTest
@@ -39,15 +46,39 @@ class OrganizationTest extends IntegrationTest
      *
      * @test
      *
-     * @return \Organizations\Entity
+     * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
-    public function postOrganization(): \Organizations\Entity
+    public function postOrganization(): Entity
     {
         return $this->postOneOrganization(self::getOrganizationName());
+    }
+
+    /**
+     * Test DELETE /teams/{team_id}
+     *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
+     * @test
+     * @depends postOrganization
+     *
+     * @param Entity $organization
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     *
+     */
+    public function deleteOrganization(Entity $organization): void
+    {
+        if (!Env::isDev()) {
+            $this->markTestSkipped('Cannot delete organizations by Env settings');
+        }
+        $response = $this->getHttp()->delete('/api/organizations/' . $organization->getId());
+        $this->assertEquals(204, $response->getStatusCode());
     }
 
     /**

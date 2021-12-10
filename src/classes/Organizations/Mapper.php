@@ -7,6 +7,8 @@
 
 namespace Organizations;
 
+use \Core\Env;
+
 use \Core\Exception\Forbidden;
 use \Core\Exception\NotFound;
 use \Core\Exception\Runtime;
@@ -179,24 +181,24 @@ class Mapper extends \Core\Mapper
      * @throws Forbidden
      * @throws Range
      */
-//    public function delete($organization_id): void
-//    {
-//        //--- Sanity + check it exists => NotFound
-//        $organization = $this->getById($organization_id);
-//
-//        if (!Env::isDev()) {
-//            throw new Forbidden('Teams cannot only be deleted in DEV');
-//        }
-//
-//        //--- Delete the team
-//        $sql = 'DELETE from team
-//            where team_id = :team_id';
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute(['team_id' => $organization->getId()]);
-//
-//        if (!$result) {
-//            throw new Runtime("Cannot delete Team #{$organization->getId()}");
-//        }
-//    }
+    public function delete($organization_id): void
+    {
+        //--- Sanity + check it exists => NotFound
+        $organization = $this->getById($organization_id);
+
+        if (!Env::isDev()) {
+            throw new Forbidden('Organizations cannot only be deleted in DEV');
+        }
+
+        //--- Delete the team
+        $sql = 'DELETE from organization
+            where organization_id = :organization_id';
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['organization_id' => $organization->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete Organization #{$organization->getId()}");
+        }
+    }
 
 }
