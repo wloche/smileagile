@@ -7,12 +7,14 @@
 
 namespace Organizations;
 
-use Core\Exception\Forbidden;
-use Core\Exception\NotFound;
-use Core\Exception\Range;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
+use Core\Env;
+
+use Core\Exception\Forbidden;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
 use Core\Exception\BadRequest;
 use Core\Exception\NotImplemented;
 use Core\Exception\Conflict;
@@ -243,6 +245,39 @@ class ApiController extends \Core\Controller\Api
         $response->getBody()->write($newTeam->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Delete an Organization
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Forbidden|NotFound
+     * @throws Runtime
+     * @throws Range|Conflict
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        /* @var $resource Entity */
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+        }
+
+        $id = (int) $args['id'];
+        if ($resource->getId() != $id) {
+            throw new Conflict('Inconsistent Id: expected ' . $id);
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($id);
+
+        return $response->withStatus(204);
     }
 
 }

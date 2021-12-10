@@ -61,10 +61,13 @@ class Organizations extends Abstracts
         /* @uses OrganizationsApiController::update() */
         $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
             ->setArgument('permission', 'organizations.canUpdateOwn');
+        /* @uses OrganizationsApiController::delete() */
+        $group->delete('/organizations/{id}', OrganizationsApiController::class . ':delete')
+            ->setArgument('permission', 'organizations.canDeleteOwn');
 //        /* @uses OrganizationsApiController::() */
 //        $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
 //            ->setArgument('permission', 'organizations.canUpdateOwn');
-        /* @uses OrganizationsTeamsApiController::addTeam() */
+        /* @uses OrganizationsApiController::addTeam() */
         $group->post('/organizations/{id}/teams', OrganizationsApiController::class . ':addTeam')
             ->setArgument('permission', 'organizations.canUpdateOwn');
     }
