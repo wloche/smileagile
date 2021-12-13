@@ -9,7 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
-- [#407](https://github.com/wloche/team_happiness_service/issues/407): Can manage an organization via the web site
 
 ## [0.51.x] - 2021-12-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/52)
@@ -20,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#676] Implements `DELETE /api/organizations` by @wloche | enhancement, organization
 - [#679] See my profile by @wloche | enhancement, users
 - [#681] An organization owner can edit the attached teams by @wloche | enhancement, organization
+- [#407] EPIC: Can manage an organization via the web site by @wloche | organization, teams
 
 ## [0.50.x] - 2021-11-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/51)
