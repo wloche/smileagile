@@ -126,26 +126,6 @@ Edit a user
     </div>
 
     {#
-    Security
-
-    <div class="field is-horizontal">
-        <div class="field-label is-normal">
-            <label class="label">{% trans "Security" %}</label>
-        </div>
-        <div class="field-body">
-            <div class="field">
-                <p class="control">
-                    <label class="checkbox"><input name="is_sharing_teams_with_peers" type="checkbox" value="{{ role }}" {% if user.getIsSharingTeamsAcrossPeers() %} checked {% endif %}/>{% trans "Sharing all my teams with my peers (with the same email domain address)" %}</label>
-                </p>
-                <p class="control">
-                    <label class="checkbox"><input name="is_sharing_teams_with_org" type="checkbox" value="{{ role }}" {% if user.getIsSharingTeamsAcrossOrg() %} checked {% endif %}/>{% trans "Sharing all my teams with my organization (with the same email domain address)" %}</label>
-                </p>
-            </div>
-        </div>
-    </div>
-    #}
-
-    {#
     Flags
     #}
     <div class="field is-horizontal">
