@@ -178,6 +178,22 @@ class Main {
         }, 1500);
     }
 
+    // @see https://html-online.com/articles/get-url-parameters-javascript/
+    getUrlVars() {
+        let vars = {};
+        let parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+            vars[key] = value;
+        });
+        return vars;
+    }
+    // @see https://html-online.com/articles/get-url-parameters-javascript/
+    getUrlParam(parameter, defaultValue) {
+        let urlparameter = defaultValue;
+        if (window.location.href.indexOf(parameter) > -1){
+            urlparameter = this.getUrlVars()[parameter];
+        }
+        return decodeURIComponent(urlparameter);
+    }
 }
 
 window.addEventListener('load', function () {

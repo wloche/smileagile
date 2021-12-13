@@ -80,7 +80,7 @@ class ResourcesMiddleware implements MiddlewareInterface
 
         $resource = $splitUri[1];
         if (count($splitUri) >= 3) {
-            //# 'new' or an id
+            //# 'new', 'current' or an id
             $id = $splitUri[2];
         } elseif ($request->getMethod() === RequestMethodInterface::METHOD_POST) {
             //# Force 'new' as POST => ADD/CREATE

@@ -14,6 +14,7 @@ namespace Users;
 
 use Core\Exception\Conflict       as ConflictException;
 use Core\Exception\BadRequest     as BadRequestException;
+use Core\Exception\Forbidden      as ForbiddenException;
 use Core\Exception\NotImplemented as NotImplementedException;
 use Core\Exception\Range          as RangeException;
 use Core\Exception\Runtime        as RuntimeException;
@@ -427,6 +428,46 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Update the current user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws ConflictException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws ForbiddenException
+     */
+    public function update_current(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new RuntimeException('\Teams\User expected, got ' . get_class($resource));
+        }
+
+        if ($request->getAttribute('loggedUserId') !== $resource->getId()) {
+            throw new ForbiddenException('Cannot update another user');
+        }
+
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $userData = array_intersect_key(
+            $parsedBody,
+            array_flip([ 'firstname', 'middlename', 'lastname', 'language' ])
+        );
+
+        $newUser = $this->_update($resource, array_merge($resource->toArray(), $userData));
+        $response->getBody()->write($newUser->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
      * Update a user
      *
      * @param Request $request
@@ -455,23 +496,12 @@ class ApiController extends \Core\Controller\Api
 
         /* @var $resource Entity */
         $parsedBody = \Core\Request::getParsedBody($request);
-        $user = $resource->fromArray($parsedBody);
-        try {
-            $mapper = new Mapper($this->getModule('db'));
-            $newUser = $mapper->update($user);
-        } catch (\PDOException $e) {
-            if ($e->getCode() === '23000') {
-                $this->getModule('logger')->error($e->getMessage());
-                throw new ConflictException('User already exist');
-            }
-
-            throw $e;
-        }
+        $newUser = $this->_update($resource, $parsedBody);
 
         try {
             $roles = new \Roles\Entities();
             foreach ($parsedBody['roles'] as $role) {
-                $roles->addEntity(new \Roles\Entity(['user_id' => $user->getUserId(), 'role' => $role]));
+                $roles->addEntity(new \Roles\Entity(['user_id' => $newUser->getUserId(), 'role' => $role]));
             }
             $mapper = new \Roles\Mapper($this->getModule('db'));
             $newRoles = $mapper->update($roles);
@@ -553,6 +583,34 @@ class ApiController extends \Core\Controller\Api
         $response->getBody()->write($user->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Update a user
+     *
+     * @param $resource
+     * @param $userData
+     * @return Entity
+     * @throws ConflictException
+     * @throws NotFoundException
+     * @throws RangeException
+     * @throws RuntimeException
+     */
+    private function _update($resource, $userData): Entity
+    {
+        $user = $resource->fromArray($userData);
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newUser = $mapper->update($user);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new ConflictException('User already exist');
+            }
+
+            throw $e;
+        }
+        return $user;
     }
 
 }

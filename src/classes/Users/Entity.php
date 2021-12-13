@@ -490,7 +490,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
-     * Kinda a generic setter... for 'is_closed' only!
+     * Kinda a generic setter... for 'is_active' only!
      *
      * @param string $k
      * @param $v

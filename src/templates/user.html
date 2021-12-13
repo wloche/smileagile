@@ -38,7 +38,7 @@ Edit a user
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input {% if (read_only) %}disabled{% endif %} class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
+                    <input {% if (current_user) %}disabled{% endif %} class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
                 <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
@@ -57,7 +57,7 @@ Edit a user
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input {% if (read_only) %}disabled{% endif %} class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'First Name' %}" autofocus data-validate="require" autocomplete="fname" value="{{ user.getFirstName() }}">
+                    <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'First Name' %}" autofocus data-validate="require" autocomplete="fname" value="{{ user.getFirstName() }}">
                 </p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The first name is mandatory" %}</p>
             </div>
@@ -70,7 +70,7 @@ Edit a user
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-right">
-                    <input {% if (read_only) %}disabled{% endif %} class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middle Name' %}" autofocus autocomplete="mname" value="{{ user.getMiddleName() }}">
+                    <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middle Name' %}" autofocus autocomplete="mname" value="{{ user.getMiddleName() }}">
                 </p>
             </div>
         </div>
@@ -82,7 +82,7 @@ Edit a user
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input {% if (read_only) %}disabled{% endif %} class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Last Name' %}" autofocus data-validate="require" autocomplete="lname" value="{{ user.getLastName() }}">
+                    <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Last Name' %}" autofocus data-validate="require" autocomplete="lname" value="{{ user.getLastName() }}">
                 </p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
             </div>
@@ -96,7 +96,7 @@ Edit a user
             <div class="field">
                 <div class="control">
                     <div class="select">
-                        <select {% if (read_only) %}disabled{% endif %} name="language" id="language" type="se" autofocus autocomplete="language">
+                        <select name="language" id="language" type="se" autofocus autocomplete="language">
                             <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
                             <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
                         </select>
@@ -118,13 +118,12 @@ Edit a user
             <div class="field">
                 {% for role, label in all_roles %}
                 <p class="control">
-                    <label class="checkbox"><input {% if (read_only) %}disabled{% endif %} name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
+                    <label class="checkbox"><input {% if (current_user) %}disabled{% endif %} name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
                 </p>
                 {% endfor %}
             </div>
         </div>
     </div>
-
 
     {#
     Flags
@@ -248,14 +247,14 @@ Edit a user
     #}
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
-        {% if read_only %}
-            <a class="button is-dark is-medium is-outlined" type="button" href="{{ back_url ?: '/' }}">
-                <span class="icon is-small">
-                    <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
-                </span>
-                <span>{% trans 'Back' %}</span>
-            </a>
-        {% elseif not read_only %}
+        {% if current_user %}
+            <button id="button-cancel" class="button is-danger is-medium" type="button">
+                {% trans 'Cancel' %}
+            </button>
+            <button id="button-submit" class="button is-primary is-medium" type="button">
+                {% trans 'Submit' %}
+            </button>
+        {% else %}
             <button id="button-cancel" class="button is-danger is-medium" type="button">
                 {% trans 'Cancel' %}
             </button>
@@ -287,7 +286,7 @@ Edit a user
 
 {% else %}
 <div class="notification is-information">
-    {% trans "There is not user yet... strange, isn't-it?!" %}
+    {% trans "There is no user yet... strange, isn't it?!" %}
 </div>
 {% endif %}
 
