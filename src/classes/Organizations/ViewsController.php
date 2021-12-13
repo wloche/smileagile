@@ -58,6 +58,8 @@ class ViewsController extends \Core\Controller\Views
      * @throws NotFound
      * @throws Runtime
      * @throws \Core\Exception\Range
+     * @throws \Core\Exception
+     * @throws \ReflectionException
      */
     public function form(Request $request, Response $response, array $args): Response
     {
@@ -65,6 +67,8 @@ class ViewsController extends \Core\Controller\Views
             $title = _('Create an organization');
             $resource = (new Entity([], true))
                 ->setChartFilename('%%NAME%% Happiness.png');
+
+            $orgTeams = null;
         } else {
             $resource = $request->getAttribute('resource');
             if (!$resource instanceof Entity) {
@@ -76,11 +80,19 @@ class ViewsController extends \Core\Controller\Views
             if ($resource->getId() !== $id) {
                 throw new NotFound('Organization does not exist');
             }
+
+            $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+            $orgTeams = $mapper->getTeamsByOrganization($resource);
         }
+
+        $mapper = new \Teams\Mapper($this->getModule('db'));
+        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
 
         $this->getModule('view')->render($response, 'organization.html', [
             'page_title'   => $title,
-            'organization' => $resource
+            'organization' => $resource,
+            'orgTeamsIds'  => $orgTeams ? $orgTeams->toArray('team_id') : [],
+            'userTeams'    => $userTeams
         ]);
 
         return $response;

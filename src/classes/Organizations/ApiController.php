@@ -95,7 +95,7 @@ class ApiController extends \Core\Controller\Api
 
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $newTeam = $mapper->save($organization);
+            $newOrg = $mapper->save($organization);
         } catch (\PDOException $e) {
             trigger_error($e->getMessage(), E_USER_WARNING);
             if ($e->getCode() === '23000') {
@@ -106,8 +106,14 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        $response->getBody()->write($newTeam->toJson());
+        //--- (de)Attach teams
+        $mapper = new \Teams\Mapper($this->getModule('db'));
+        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
 
+        $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+        $mapper->updateTeams($newOrg, $parsedBody['teams'], $userTeams);
+
+        $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
@@ -142,7 +148,7 @@ class ApiController extends \Core\Controller\Api
         $organization = $resource->fromArray($parsedBody);
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $newTeam = $mapper->update($organization);
+            $newOrg = $mapper->update($organization);
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
@@ -152,8 +158,14 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        $response->getBody()->write($newTeam->toJson());
+        //--- (de)Attach teams
+        $mapper = new \Teams\Mapper($this->getModule('db'));
+        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
 
+        $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+        $mapper->updateTeams($resource, $parsedBody['teams'], $userTeams);
+
+        $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
@@ -178,9 +190,9 @@ class ApiController extends \Core\Controller\Api
             throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
         }
         $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $teams = $mapper-> getTeamsByOrganization($resource);
+        $orgs = $mapper-> getTeamsByOrganization($resource);
 
-        $response->getBody()->write($teams->toJson());
+        $response->getBody()->write($orgs->toJson());
         return $response->withHeader('Content-Type', 'application/json');
     }
 
