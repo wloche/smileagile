@@ -274,13 +274,6 @@ Edit a user
             <button id="button-submit" class="button is-primary is-medium" type="button">
                 {% trans 'Submit' %}
             </button>
-
-            <a class="button is-dark is-medium is-outlined" type="button" href="{{ back_url ?: '/' }}">
-                <span class="icon is-small">
-                    <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
-                </span>
-                <span>{% trans 'Back' %}</span>
-            </a>
         {% else %}
             <button id="button-cancel" class="button is-danger is-medium" type="button">
                 {% trans 'Cancel' %}
