@@ -196,7 +196,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        return $this->form($request, $response, ['page_title' => _('Users administration'), 'read_only' => false]);
+        return $this->form($request, $response, ['page_title' => _('Users administration'), 'current_user' => false]);
     }
 
     /**
@@ -213,7 +213,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function current(Request $request, Response $response, array $args): Response
     {
-        return $this->form($request, $response, ['page_title' => _('My Profile'), 'read_only' => true]);
+        return $this->form($request, $response, ['page_title' => _('My Profile'), 'current_user' => true]);
     }
 
     /**
@@ -244,7 +244,7 @@ class ViewsController extends \Core\Controller\Views
 
         $this->getModule('view')->render($response, 'user.html', [
             'page_title'    => $args['page_title'],
-            'read_only'     => $args['read_only'],
+            'current_user'     => $args['current_user'],
             'back_url'      => \Core\Request::getQueryParam($request, 'back_url'),
             'user'          => $resource,
             'all_roles'     => \Auth\Acl::getRoleLabels(),

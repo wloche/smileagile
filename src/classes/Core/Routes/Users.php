@@ -83,6 +83,11 @@ class Users extends Abstracts
         $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
+        //--- Logged Users
+        /* @uses \Users\ApiController::update_current() */
+        $group->put('/users/current', UsersApiController::class . ':update_current')
+            ->setArgument('permission', 'users.canUpdateOwn');
+
         //--- Users Admin
         /* @uses \Users\ApiController::update() */
         $group->put('/users/{user_id}', UsersApiController::class . ':update')
