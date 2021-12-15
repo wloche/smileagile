@@ -34,6 +34,8 @@ CREATE TABLE `team_happiness`.`user` (
                                            `language` VARCHAR(5),
                                            `plan` VARCHAR(20) NOT NULL DEFAULT 'trial',
                                            `plan_expires` date,
+                                           `is_sharing_teams_with_peers` BOOLEAN NOT NULL DEFAULT false,
+                                           `is_sharing_teams_across_org` BOOLEAN NOT NULL DEFAULT false,
                                            `is_email_validated` tinyint NOT NULL default 0,
                                            `is_active` tinyint NOT NULL default 0,
                                            `hash` VARCHAR(255) NOT NULL,
