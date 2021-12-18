@@ -68,6 +68,8 @@ Edit a organization
 
     <p class="subtitle is-4">{% trans "Attached teams" %}</p>
 
+
+    {% if userTeams|length %}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label">{% trans "Teams" %}</label>
@@ -82,6 +84,11 @@ Edit a organization
             </div>
         </div>
     </div>
+    {% else %}
+    <div class="notification is-information">
+        {% trans "You have no teams yet." %}
+    </div>
+    {% endif %}
 
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
