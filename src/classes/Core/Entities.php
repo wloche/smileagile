@@ -95,7 +95,7 @@ abstract class Entities implements \Iterator, \Countable
      * Get user_id
      * @return int
      */
-    public function getUserId(): int
+    public function getUserId(): ?int
     {
         return $this->user_id;
     }
