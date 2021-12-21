@@ -115,7 +115,7 @@ class Votes {
     voted(nbVotes) {
         localStorage.setItem(this.getUuid(), '1');
 
-!        if (nbVotes >= 1 || nbVotes <= 3) {
+        if (nbVotes >= 1 && nbVotes <= 3) {
             $("#voted-nb_" + nbVotes).removeClass('is-hidden');
         }
 
