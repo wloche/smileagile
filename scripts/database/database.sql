@@ -107,6 +107,7 @@ CREATE TABLE `team_happiness`.`team` (
 CREATE TABLE `team_happiness`.`organization_team` (
                                                       `organization_id` INT NOT NULL,
                                                       `team_id` INT NOT NULL,
+                                                      `is_shared_across_org` BOOLEAN NOT NULL DEFAULT false,
                                                       `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                                       PRIMARY KEY (`organization_id`, `team_id`),
                                                       FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
