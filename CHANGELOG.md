@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.53.x] - 2022-01-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
-> - ...
+> - No longer adds a note on missed podium
 
 ### Changed
 - [#691] Discard the "miss the podium" message by @wloche | votes
