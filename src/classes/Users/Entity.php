@@ -70,6 +70,11 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var string connected_on */
     protected $connected_on;
 
+    /** @var int is_sharing_teams_with_peers */
+    protected $is_sharing_teams_with_peers;
+    /** @var int is_sharing_teams_across_org */
+    protected $is_sharing_teams_across_org;
+
     /** @var array Mandatory attributes */
     protected static $mandatoryAttributes = [
         'email',
@@ -130,6 +135,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->updated_on   = $data['updated_on']   ?? '';
         $this->validated_on = $data['validated_on'] ?? '';
         $this->connected_on = $data['connected_on'] ?? '';
+
+        $this->is_sharing_teams_with_peers = (int) ((bool) $data['is_sharing_teams_with_peers'] ?? false);
+        $this->is_sharing_teams_across_org = (int) ((bool) $data['is_sharing_teams_across_org'] ?? false);
     }
 
     /**
@@ -405,6 +413,44 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->connected_on;
     }
 
+    /**
+     * Get is_sharing_teams_with_peers
+     * @return string
+     */
+    public function getIsSharingTeamsWithPeers(): int
+    {
+        return $this->is_sharing_teams_with_peers;
+    }
+    /**
+     * Set is_sharing_teams_with_peers
+     * @param int $is_sharing_teams_with_peers
+     * @return string
+     */
+    public function setIsSharingTeamsWithPeers($is_sharing_teams_with_peers): self
+    {
+        $this->is_sharing_teams_with_peers = (int) (bool) $is_sharing_teams_with_peers;
+        return $this;
+    }
+
+    /**
+     * Get is_sharing_teams_across_org
+     * @return string
+     */
+    public function getIsSharingTeamsAcrossOrg(): int
+    {
+        return $this->is_sharing_teams_across_org;
+    }
+    /**
+     * Set is_sharing_teams_across_org
+     * @param int $is_sharing_teams_across_org
+     * @return string
+     */
+    public function setIsSharingTeamsAcrossOrg($is_sharing_teams_across_org): self
+    {
+        $this->is_sharing_teams_across_org = (int) (bool) $is_sharing_teams_across_org;
+        return $this;
+    }
+
 
     /**
      * Get name (shortcut for first + middle + last)
@@ -544,7 +590,10 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                     'is_email_validated' => $this->getIsEmailValidated(),
                     'is_active'          => $this->getIsActive(),
 
-                    'hash' => $this->getHash()
+                    'hash' => $this->getHash(),
+
+                    'is_sharing_teams_with_peers' => $this->getIsSharingTeamsWithPeers(),
+                    'is_sharing_teams_across_org' => $this->getIsSharingTeamsAcrossOrg(),
                 ]
             );
     }
@@ -556,8 +605,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     {
         $newEntity = clone $this;
 
+        if (array_key_exists('email', $values)) {
+            $newEntity->setEmail($values['email']);
+        }
+
         $newEntity
-            ->setEmail($values['email'])
+//            ->setEmail($values['email'])
             ->setFirstname($values['firstname'])
             ->setMiddlename($values['middlename'] ?? '')
             ->setLastname($values['lastname'])
@@ -566,6 +619,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 //            ->setPlanExpires($values['plan_expires'] ?? null)
 //            ->setIsActive($values['is_active'])
 //            ->setIsEmailValidated($values['is_email_validated'])
+            ->setIsSharingTeamsWithPeers($values['is_sharing_teams_with_peers'])
+            ->setIsSharingTeamsAcrossOrg($values['is_sharing_teams_across_org'])
         ;
 
         return $newEntity;

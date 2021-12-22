@@ -406,7 +406,7 @@ class ApiController extends \Core\Controller\Api
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user->computeHash($parsedBody['password']);
-            $newTeam = $mapper->save($user);
+            $newUser = $mapper->save($user);
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
@@ -422,7 +422,7 @@ class ApiController extends \Core\Controller\Api
             ->setToUSer($user)
             ->send();
 
-        $response->getBody()->write($newTeam->toJson());
+        $response->getBody()->write($newUser->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
@@ -457,12 +457,8 @@ class ApiController extends \Core\Controller\Api
         /* @var $resource Entity */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $userData = array_intersect_key(
-            $parsedBody,
-            array_flip([ 'firstname', 'middlename', 'lastname', 'language' ])
-        );
-
-        $newUser = $this->_update($resource, array_merge($resource->toArray(), $userData));
+        unset($parsedBody['email']);
+        $newUser = $this->_update($resource, $parsedBody);
         $response->getBody()->write($newUser->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
@@ -598,6 +594,7 @@ class ApiController extends \Core\Controller\Api
      */
     private function _update($resource, $userData): Entity
     {
+        /** @var $resource Entity */
         $user = $resource->fromArray($userData);
         try {
             $mapper = new Mapper($this->getModule('db'));

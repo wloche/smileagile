@@ -196,8 +196,16 @@ class Mapper extends \Core\Mapper
         $entity = clone $user;
 
         $sql = 'insert into user
-            (uuid, api_key, email, firstname, middlename, lastname, language, plan, plan_expires, is_email_validated, is_active, hash) values
-            (:uuid, :api_key, :email, :firstname, :middlename, :lastname, :language, :plan, :plan_expires, :is_email_validated, :is_active, :hash)';
+            (uuid, api_key, 
+             email, firstname, middlename, lastname, language,
+             plan, plan_expires, 
+             is_sharing_teams_with_peers, is_sharing_teams_across_org,
+             is_email_validated, is_active, hash) values
+            (:uuid, :api_key, 
+             :email, :firstname, :middlename, :lastname, :language, 
+             :plan, :plan_expires, 
+             :is_sharing_teams_with_peers, :is_sharing_teams_across_org,
+             :is_email_validated, :is_active, :hash)';
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
@@ -379,6 +387,7 @@ class Mapper extends \Core\Mapper
 
         $sql = 'update user
             set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname, language = :language,
+                is_sharing_teams_with_peers = :is_sharing_teams_with_peers, is_sharing_teams_across_org = :is_sharing_teams_across_org,
                 plan = :plan, plan_expires = :plan_expires, 
                 is_email_validated = :is_email_validated,
                 uuid = :uuid,
@@ -391,6 +400,7 @@ class Mapper extends \Core\Mapper
                 true,
                 [
                     'email', 'firstname', 'middlename', 'lastname', 'language',
+                    'is_sharing_teams_with_peers', 'is_sharing_teams_across_org',
                     'plan', 'plan_expires',
                     'is_email_validated',
                     'uuid',
