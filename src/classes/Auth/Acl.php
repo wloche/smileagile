@@ -98,9 +98,17 @@ class Acl extends LaminasAcl
             [
                 'teams.canReadOwn', 'teams.canUpdateOwn', 'teams.canCreateOwn',
                 'teams.surveys.canViewOwn', 'teams.surveys.canCreateOwn', 'teams.surveys.canUpdateOwn', 'teams.surveys.canDeleteOwn',
-                'teams.ownership.canReadOwn', 'teams.ownership.canCreateOwn', 'teams.ownership.canUpdateOwn', 'teams.ownership.canDeleteOwn'
+                'teams.ownership.canReadOwn', /*'teams.ownership.canCreateOwn',*/ 'teams.ownership.canUpdateOwn', 'teams.ownership.canDeleteOwn'
             ],
             new MultiOwnershipAssertion()
+        );
+
+        $this->allow(
+            self::ROLE_TEAMS_OWNER,
+            self::RESOURCE_TEAMS,
+            [
+                'teams.ownership.canCreateOwn'
+            ]
         );
 
         //- TEAMS.ADMIN

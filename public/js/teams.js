@@ -70,6 +70,11 @@ class Teams {
                 new Teams().goTo($(this), 'comments');
             });
         });
+        $("button.add-team").each(function () {
+            $(this).click(function () {
+                new Teams().add($(this));
+            });
+        });
 
         //--- Close the survey confirmation Modal
         $(".modal .delete").each(function (index) {
@@ -85,6 +90,40 @@ class Teams {
         $("body").keydown(function(e) {
             if (e.which == 27) {
                 $("#modal-close-survey").removeClass('is-active');
+            }
+        });
+    }
+
+    /**
+     * Go To a subpage of /views/teams/{team_id}
+     * @param button <button>
+     * @param page string ['surveys', 'chart']
+     */
+    add(button) {
+        let teamId = button.parents('tr').attr('data-id');
+
+        let jqxhr = $.ajax({
+            url: "/api/teams/" + teamId + "/ownership",
+            type: "POST",
+            data: JSON.stringify(
+                {
+                    "user_id": "current",
+                    "resource": "teams",
+                    "team_id": teamId,
+                    "organization_id": null
+                }
+            ),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (jqXHR) {
+            //--- Reload the page to get the new sort (favorite are first)
+            window.location.href = "/views/teams?updated_team=" + teamId;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 401) {
+                $("#team-update-401").removeClass('is-hidden');
+            } else if (jqXHR.status == 403) {
+                $("#team-update-403").removeClass('is-hidden');
+            } else {
+                $("#team-update-error").removeClass('is-hidden');
             }
         });
     }

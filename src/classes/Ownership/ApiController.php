@@ -124,7 +124,7 @@ class ApiController extends Api
      * @throws BadRequest
      * @throws Range|NotFound
      * @link ResourceInterface
-     *
+     * @todo Wil : Check for intrusions
      */
     public function create(Request $request, Response $response, array $args): Response
     {
@@ -142,6 +142,10 @@ class ApiController extends Api
 
         /* @var $parsedBody array */
         $parsedBody = \Core\Request::getParsedBody($request);
+
+        if ($parsedBody['user_id'] === 'current') {
+            $parsedBody['user_id'] = $request->getAttribute('loggedUserId');
+        }
 
         $ownership = new Entity($parsedBody);
         if ($ownership->getResource() != $resource->getResourceId()) {

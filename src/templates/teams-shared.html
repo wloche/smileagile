@@ -4,7 +4,7 @@
     <tr>
         <th>{% trans 'Team' %}</th>
         <th>{% trans 'Owner(s)' %}</th>
-        <th>{% trans 'Add the team' %}</th>
+        <th>{% trans 'Add the team to your list' %}</th>
     </tr>
     </thead>
 
@@ -12,7 +12,7 @@
     <tr>
         <th>{% trans 'Team' %}</th>
         <th>{% trans 'Owner(s)' %}</th>
-        <th>{% trans 'Add the team' %}</th>
+        <th>{% trans 'Add the team to your list' %}</th>
     </tr>
     </tfoot>
 
@@ -43,6 +43,7 @@
 
 {% else %}
 <div class="notification is-information">
-    {% trans "There are no shared teams yet." %}
+    <p>{% trans "There are no shared teams yet." %}</p>
+    <p><i class="fas fa-info-circle"></i> {% trans "Make sure your teammates check 'I allow my peers to manage my teams' and you are using the same domain name in your emails." %}</p>
 </div>
 {% endif %}
