@@ -67,9 +67,27 @@ class ViewsController extends \Core\Controller\Views
             $resource = null;
         }
 
+        $userMapper = new \Users\Mapper($this->getModule('db'));
+        $user = $userMapper->getById($request->getAttribute('loggedUserId'));
+
+        $teamsMapper = new Mapper($this->getModule('db'));
+        $sharedTeams = $teamsMapper->getByDomainName($user);
+
+        $usersMapper = new \Users\Mapper($this->getModule('db'));
+        foreach ($sharedTeams as $team) {
+            $owners = $team->getOwners();
+            $users = new \Users\Entities();
+            foreach ($owners as $owner) {
+                /** @var $owner \Ownership\Entity */
+                $users->addEntity($usersMapper->getById($owner->getUserId()));
+            }
+            $team->setAttribute('owners', $users);
+        }
+
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
             'teams'        => $resource,
+            'shared_teams' => $sharedTeams,
             'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
             'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING)
         ]);

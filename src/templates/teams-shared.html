@@ -1,3 +1,48 @@
-<div class="notification is-warning">
-    {% trans "Not implemented yet." %}
+{% if shared_teams|length %}
+<table class="table is-hoverable is-striped">
+    <thead>
+    <tr>
+        <th>{% trans 'Team' %}</th>
+        <th>{% trans 'Owner(s)' %}</th>
+        <th>{% trans 'Add the team' %}</th>
+    </tr>
+    </thead>
+
+    <tfoot>
+    <tr>
+        <th>{% trans 'Team' %}</th>
+        <th>{% trans 'Owner(s)' %}</th>
+        <th>{% trans 'Add the team' %}</th>
+    </tr>
+    </tfoot>
+
+    <tbody>
+    {% for team in shared_teams %}
+    <tr data-id="{{ team.getId() }}">
+        <td>{{ team.getName() }}</td>
+        <td>
+        {% if team.getAttribute('owners') is empty %}
+            <p class="is-danger">{% trans "No owners? How's that even possible?!" %}</p>
+        {% else %}
+            <ul class="mt-0">
+            {% for user in team.getAttribute('owners') %}
+            <li>
+                {{user.getName()}} [{{user.getEmail()}}]
+            </li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        </td>
+        <td>
+            <button class="button is-link add-team" title="{% trans 'Add the team to your list' %}"><i class="fas fa-plus"></i></button>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<div class="notification is-information">
+    {% trans "There are no shared teams yet." %}
 </div>
+{% endif %}
