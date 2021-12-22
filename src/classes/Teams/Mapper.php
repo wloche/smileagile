@@ -116,11 +116,13 @@ class Mapper extends \Core\Mapper
     public function getByDomainName(\Users\entity $user): Entities
     {
         $sql = "select distinct team.*
-                from ownership own, team
+                from ownership own, team, user u
                 where resource = 'teams'
                   and own.user_id in (select user_id from user where email like :domain_name)
                   and own.team_id = team.team_id
                   and own.user_id <> :user_id
+                  and own.user_id = u.user_id
+                  and u.is_sharing_teams_with_peers = 1
                   and (
                       select count(o.team_id)
                       from ownership o
