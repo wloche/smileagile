@@ -121,6 +121,11 @@ class Mapper extends \Core\Mapper
                   and own.user_id in (select user_id from user where email like :domain_name)
                   and own.team_id = team.team_id
                   and own.user_id <> :user_id
+                  and (
+                      select count(o.team_id)
+                      from ownership o
+                      where o.team_id = team.team_id and o.user_id = :user_id
+                    ) = 0
                 order by name";
 
         $stmt = $this->db->prepare($sql);
