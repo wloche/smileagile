@@ -40,6 +40,8 @@ class App
 {
     /** @var \Slim\App Instance of the Slim application */
     private $_app;
+    /** @var \Slim\App Singleton */
+    private static $_instance;
 
     /**
      * App constructor
@@ -167,6 +169,7 @@ class App
         $app->addMiddleware(new \Tuupola\Middleware\ServerTimingMiddleware);
 
         $this->_app = $app;
+        self::$_instance = $app;
     }
 
     /**
@@ -204,6 +207,18 @@ class App
     public function get(): \Slim\App
     {
         return $this->_app;
+    }
+
+    /**
+     * Singleton
+     * @return \Slim\App
+     */
+    public static function getInstance(): \Slim\App
+    {
+        if (self::$_instance === null) {
+            $app = new self();
+        }
+        return self::$_instance;
     }
 
 }

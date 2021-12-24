@@ -24,4 +24,12 @@ interface MultiProprietaryInterface
      * @return Owners
      */
     public function getOwners();
+
+    /**
+     * Is the given user a legit (potential) owner?
+     *
+     * @param int $user_id User Id
+     * @return bool
+     */
+    public function isOwner($user_id): bool;
 }

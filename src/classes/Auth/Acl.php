@@ -108,7 +108,8 @@ class Acl extends LaminasAcl
             self::RESOURCE_TEAMS,
             [
                 'teams.ownership.canCreateOwn'
-            ]
+            ],
+            new MultiOwnershipAssertion()
         );
 
         //- TEAMS.ADMIN
