@@ -1226,8 +1226,8 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:132
 #: /tmp/cache/i18n/organization.html.php:237
 #: /tmp/cache/i18n/poker.cards.html.php:86 /tmp/cache/i18n/survey.html.php:258
-#: /tmp/cache/i18n/team.html.php:410 /tmp/cache/i18n/user.html.php:583
-#: /tmp/cache/i18n/user.html.php:634 /tmp/cache/i18n/users.auth.html.php:155
+#: /tmp/cache/i18n/team.html.php:410 /tmp/cache/i18n/user.html.php:597
+#: /tmp/cache/i18n/user.html.php:648 /tmp/cache/i18n/users.auth.html.php:155
 #: /tmp/cache/i18n/users.forgotten-password.html.php:112
 #: /tmp/cache/i18n/users.reset-password.html.php:221
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
@@ -1763,7 +1763,7 @@ msgstr ""
 msgid "Attached teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:181 /tmp/cache/i18n/user.html.php:432
+#: /tmp/cache/i18n/organization.html.php:181 /tmp/cache/i18n/user.html.php:446
 msgid "Teams"
 msgstr ""
 
@@ -1774,8 +1774,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:231
 #: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:404
-#: /tmp/cache/i18n/teams.html.php:218 /tmp/cache/i18n/user.html.php:577
-#: /tmp/cache/i18n/user.html.php:592
+#: /tmp/cache/i18n/teams.html.php:218 /tmp/cache/i18n/user.html.php:591
+#: /tmp/cache/i18n/user.html.php:606
 #: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "Cancel"
 msgstr ""
@@ -1789,8 +1789,8 @@ msgid "Add a new organization"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:78
-#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:519
-#: /tmp/cache/i18n/user.html.php:546
+#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:533
+#: /tmp/cache/i18n/user.html.php:560
 msgid "Organization"
 msgstr ""
 
@@ -1870,8 +1870,8 @@ msgstr ""
 #: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams-mine.html.php:55
 #: /tmp/cache/i18n/teams-mine.html.php:115
 #: /tmp/cache/i18n/teams-shared.html.php:44
-#: /tmp/cache/i18n/teams-shared.html.php:61 /tmp/cache/i18n/user.html.php:449
-#: /tmp/cache/i18n/user.html.php:476
+#: /tmp/cache/i18n/teams-shared.html.php:61 /tmp/cache/i18n/user.html.php:463
+#: /tmp/cache/i18n/user.html.php:490
 msgid "Team"
 msgstr ""
 
@@ -2182,7 +2182,7 @@ msgid ""
 "using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:154 /tmp/cache/i18n/user.html.php:308
+#: /tmp/cache/i18n/teams-shared.html.php:154 /tmp/cache/i18n/user.html.php:311
 msgid "I allow my peers to manage my teams"
 msgstr ""
 
@@ -2276,82 +2276,90 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:310 /tmp/cache/i18n/user.html.php:322
+#: /tmp/cache/i18n/user.html.php:313 /tmp/cache/i18n/user.html.php:332
 msgid "(users must use the same email domain address)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:320
+#: /tmp/cache/i18n/user.html.php:316
+msgid "Used for <em>'Teams from my teammates'</em>"
+msgstr ""
+
+#: /tmp/cache/i18n/user.html.php:330
 msgid "I allow my teams' votes to be seen within my organization"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:335
+msgid "Will be use in a future iteration"
+msgstr ""
+
+#: /tmp/cache/i18n/user.html.php:349
 msgid "Status"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:345
+#: /tmp/cache/i18n/user.html.php:359
 msgid "Added on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:354
+#: /tmp/cache/i18n/user.html.php:368
 msgid "Updated on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:369 /tmp/cache/i18n/user.html.php:406
+#: /tmp/cache/i18n/user.html.php:383 /tmp/cache/i18n/user.html.php:420
 msgid "Validated on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:383
+#: /tmp/cache/i18n/user.html.php:397
 msgid "Email has been confirmed."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:389
+#: /tmp/cache/i18n/user.html.php:403
 msgid "Email has NOT been confirmed."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:403
+#: /tmp/cache/i18n/user.html.php:417
 msgid "User is active."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:413
+#: /tmp/cache/i18n/user.html.php:427
 msgid "User is NOT active."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:463 /tmp/cache/i18n/user.html.php:533
+#: /tmp/cache/i18n/user.html.php:477 /tmp/cache/i18n/user.html.php:547
 #, php-format
 msgid "Single owner."
 msgid_plural "%owners_count% co-owners."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /tmp/cache/i18n/user.html.php:480
+#: /tmp/cache/i18n/user.html.php:494
 msgid "No teams for this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:502
+#: /tmp/cache/i18n/user.html.php:516
 msgid "Organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:550
+#: /tmp/cache/i18n/user.html.php:564
 msgid "No organizations for this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:602
+#: /tmp/cache/i18n/user.html.php:616
 msgid "Inactivate"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:611
+#: /tmp/cache/i18n/user.html.php:625
 msgid "Activate"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:625
+#: /tmp/cache/i18n/user.html.php:639
 msgid "Send validation email"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:640
+#: /tmp/cache/i18n/user.html.php:654
 msgid "Delete"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:657
+#: /tmp/cache/i18n/user.html.php:671
 msgid "There is no user yet... strange, isn't it?!"
 msgstr ""
 
