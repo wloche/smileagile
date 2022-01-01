@@ -10,8 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
-## [0.53.x] - 2022-01-xx
+## [0.53.x] - 2022-01-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
+> - !!Happy New Year!!
 > - No longer adds a note on missed podium
 > - You can share your teams within your company!
 
