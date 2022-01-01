@@ -42,8 +42,12 @@
 </table>
 
 {% else %}
+
+{% set makeSureCheckbox %} {% trans "Make sure your teammates check <em>'%s'</em> in their profiles and you are using the same domain name in your emails." %}{% endset %}
+{% set allowMyPeers %} {% trans "I allow my peers to manage my teams" %}{% endset %}
+
 <div class="notification is-information">
     <p>{% trans "There are no shared teams yet." %}</p>
-    <p><i class="fas fa-info-circle"></i> {% trans "Make sure your teammates check 'I allow my peers to manage my teams' and you are using the same domain name in your emails." %}</p>
+    <p><i class="fas fa-info-circle"></i> {{ var|default(makeSureCheckbox|trans|format(allowMyPeers))|raw }}</p>
 </div>
 {% endif %}
