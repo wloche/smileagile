@@ -13,9 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.53.x] - 2022-01-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
 > - No longer adds a note on missed podium
+> - You can share your teams within your company!
 
 ### Changed
 - [#691] Discard the "miss the podium" message by @wloche | votes
+
+### Added
+- [#685] Setting to allow team co-ownership within the same company by @wloche | enhancement, teams
 
 ## [0.52.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/53)
