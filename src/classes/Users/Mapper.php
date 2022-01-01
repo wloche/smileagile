@@ -394,19 +394,6 @@ class Mapper extends \Core\Mapper
                 updated_on = now()
             where user_id = :user_id';
 
-
-//        var_dump($user->toArray(
-//            true,
-//            [
-//                'email', 'firstname', 'middlename', 'lastname', 'language',
-//                'is_sharing_teams_with_peers', 'is_sharing_teams_across_org',
-//                'plan', 'plan_expires',
-//                'is_email_validated',
-//                'uuid',
-//                'user_id'
-//            ]
-//        ));
-
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(
             $user->toArray(
