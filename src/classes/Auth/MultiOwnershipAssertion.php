@@ -8,6 +8,7 @@
 
 namespace Auth;
 
+use Core\Mapper;
 use Laminas\Permissions\Acl\Assertion\AssertionInterface;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 
@@ -38,9 +39,16 @@ class MultiOwnershipAssertion implements AssertionInterface
             return true;
         }
 
-        return in_array(
+        $app = \Core\App::getInstance();
+        $loggedUserId = $app->getContainer()->get('loggedUserId');
+
+        if (in_array(
             $role->getOwnerId(),
             $resource->getOwners()->getUserIds($resource->getResourceId())
-        );
+        )) {
+            return true;
+        };
+
+        return $resource->isOwner($loggedUserId);
     }
 }

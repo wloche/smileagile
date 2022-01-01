@@ -594,6 +594,7 @@ class ApiController extends \Core\Controller\Api
      */
     private function _update($resource, $userData): Entity
     {
+        /** @var $resource Entity */
         $user = $resource->fromArray($userData);
         try {
             $mapper = new Mapper($this->getModule('db'));

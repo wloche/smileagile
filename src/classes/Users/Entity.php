@@ -461,6 +461,14 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->getFirstname() . ' ' . $this->getMiddlename() . ' ' . $this->getLastname();
     }
 
+    /**
+     * Get the domain name of the user's email
+     * @return string
+     */
+    public function getDomainName(): string
+    {
+        return substr(strrchr($this->getEmail(), "@"), 1);
+    }
 
     /**
      * Check the password against the hash

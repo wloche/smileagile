@@ -67,30 +67,8 @@ class Mapper extends \Core\Mapper
                order by o.is_favorite desc, t.name, t.team_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
-        if (!$result) {
-            throw new NotFound("Team w/ user_id='$user_id' does not exist");
-        }
-
-        $entities = new Entities();
-
-        if ($result !== false) {
-            $mapperOwners = new \Ownership\Mapper($this->db);
-
-            while ($row = $stmt->fetch()) {
-                $entity = new Entity($row);
-                try {
-                    $owners = $mapperOwners->getByTeamId($entity->getId());
-                    $entity->setOwners($owners);
-                } catch (CoreException $e) {
-                    trigger_error($e->getMessage(), E_USER_WARNING);
-                    throw $e;
-                }
-                $entities->addEntity($entity);
-            }
-        }
-
-        return $entities;
+        $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
+        return $this->_hydrate($stmt);
     }
 
     /**
@@ -118,23 +96,44 @@ class Mapper extends \Core\Mapper
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['team_id' => (int) $team_id]);
 
-        if ($result) {
-            $res = $stmt->fetch();
-            if ($res !== false) {
-                $entity = new Entity($res);
-                try {
-                    $mapperOwners = new \Ownership\Mapper($this->db);
-                    $owners = $mapperOwners->getByTeamId($entity->getId()); //->addTo($entity);
-                    $entity->setOwners($owners);
-                } catch (CoreException $e) {
-                    trigger_error($e->getMessage(), E_USER_WARNING);
-                    throw $e;
-                }
-                return $entity;
-            }
+        if (!$result) {
+            throw new NotFound("Team id='$team_id' does not exist");
         }
+        return $this->_hydrate($stmt, true);
+    }
 
-        throw new NotFound("Team id='$team_id' does not exist");
+
+    /**
+     * Get the teams based on domain names
+     * @param \Users\entity $user
+     * @return Entities
+     * @throws CoreException
+     * @throws Range
+     * @throws Runtime
+     *
+     * @todo Wil: Don't forget the flag!
+     */
+    public function getByDomainName(\Users\entity $user): Entities
+    {
+        $sql = "select distinct team.*
+                from ownership own, team, user u
+                where resource = 'teams'
+                  and own.user_id in (select user_id from user where email like :domain_name)
+                  and own.team_id = team.team_id
+                  and own.user_id <> :user_id
+                  and own.user_id = u.user_id
+                  and u.is_sharing_teams_with_peers = 1
+                  and (
+                      select count(o.team_id)
+                      from ownership o
+                      where o.team_id = team.team_id and o.user_id = :user_id
+                    ) = 0
+                order by name";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['user_id' => $user->getId(), 'domain_name' => '%@' . $user->getDomainName()]);
+
+        return $this->_hydrate($stmt);
     }
 
     /**
@@ -252,4 +251,38 @@ class Mapper extends \Core\Mapper
         }
     }
 
+    /**
+     * Hydrate the list of teams with the owners
+     *
+     * @param \PDOStatement $stmt
+     * @param bool          $singleton
+     * @return Entity|Entities
+     *
+     * @throws CoreException
+     * @throws Range
+     * @throws Runtime
+     */
+    private function _hydrate($stmt, $singleton = false)
+    {
+        $entities = new Entities();
+
+        $mapperOwners = new \Ownership\Mapper($this->db);
+        while ($row = $stmt->fetch()) {
+            $entity = new Entity($row);
+            try {
+                $owners = $mapperOwners->getByTeamId($entity->getId());
+                $entity->setOwners($owners);
+            } catch (CoreException $e) {
+                trigger_error($e->getMessage(), E_USER_WARNING);
+                throw $e;
+            }
+
+            if ($singleton) {
+                return $entity;
+            }
+            $entities->addEntity($entity);
+        }
+
+        return $entities;
+    }
 }

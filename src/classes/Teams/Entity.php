@@ -308,4 +308,36 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
         return \Auth\Acl::RESOURCE_TEAMS;
     }
 
+    /**
+     * Is the given user a legit (potential) owner?
+     *
+     * @param int $user_id User Id
+     * @return bool
+     *
+     * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\NotFound
+     * @throws Range
+     */
+    public function isOwner($user_id): bool
+    {
+        $app = \Core\App::getInstance();
+
+        $userMapper = new \Users\Mapper($app->getContainer()->get('db'));
+        $user = $userMapper->getById($user_id);
+
+        $teamMapper = new Mapper($app->getContainer()->get('db'));
+        $teams = $teamMapper->getByDomainName($user);
+
+        foreach ($teams as $team) {
+            if ($team->getId() === $this->getId()) {
+//                trigger_error(__METHOD__ . "({$user_id}): TRUE", E_USER_NOTICE);
+                return true;
+            }
+        }
+
+//        trigger_error(__METHOD__ . "({{$user_id}}): FALSE", E_USER_NOTICE);
+        return false;
+    }
+
 }

@@ -118,6 +118,7 @@ class AclMiddleware implements MiddlewareInterface
             throw new Unauthorized('Resource is protected and not logged in');
         }
 
+        $this->_container->set('loggedUserId', $this->userId);
         $resource = $request->getAttribute('resource');
         $bl = $this->_check($resource, $permission);
         if (!$bl) {
