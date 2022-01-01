@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#685] Setting to allow team co-ownership within the same company by @wloche | enhancement, teams
+- [#693] Add teams that are shared by teammates by @wloche | enhancement, teams
 
 ## [0.52.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/53)
