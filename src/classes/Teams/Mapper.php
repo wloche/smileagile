@@ -99,7 +99,12 @@ class Mapper extends \Core\Mapper
         if (!$result) {
             throw new NotFound("Team id='$team_id' does not exist");
         }
-        return $this->_hydrate($stmt, true);
+
+        try {
+            return $this->_hydrate($stmt, true);
+        } catch (NotFound $e) {
+            throw new NotFound("Team id='$team_id' does not exist");
+        }
     }
 
 
@@ -283,6 +288,10 @@ class Mapper extends \Core\Mapper
             $entities->addEntity($entity);
         }
 
+        if ($singleton) {
+            //--- No entity added and we are in singleton mode => no results
+            throw new NotFound("Team does not exist");
+        }
         return $entities;
     }
 }
