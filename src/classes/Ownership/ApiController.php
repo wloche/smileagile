@@ -124,7 +124,6 @@ class ApiController extends Api
      * @throws BadRequest
      * @throws Range|NotFound
      * @link ResourceInterface
-     * @todo Wil : Check for intrusions
      */
     public function create(Request $request, Response $response, array $args): Response
     {
