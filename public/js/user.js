@@ -95,10 +95,17 @@ class User {
             data: JSON.stringify(data),
             contentType: "application/json; charset=utf-8"
         }).done(function (data, textStatus, jqXHR) {
-            window.location.href = new Main().getUrlParam(
-                'back_url',
-                "/views/users?updated_user=" + data.user_id
-            );
+            if (new User().getUserId() === "current") {
+                window.location.href = new Main().getUrlParam(
+                    'back_url',
+                    "/"
+                );
+            } else {
+                window.location.href = new Main().getUrlParam(
+                    'back_url',
+                    "/views/users?updated_user=" + data.user_id
+                );
+            }
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
