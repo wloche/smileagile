@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
-## [0.53.x] - 2022-01-01
+## [0.53.x] - 2022-01-01 ~ 2022-01-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
 > - !!Happy New Year!!
 > - No longer adds a note on missed podium
@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [#685] Setting to allow team co-ownership within the same company by @wloche | enhancement, teams
 - [#693] Add teams that are shared by teammates by @wloche | enhancement, teams
+
+### Fixed
+- [#700] (v0.53.1) My profile update error when coming from home by @wloche | bug, users
 
 ## [0.52.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/53)
