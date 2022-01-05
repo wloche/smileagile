@@ -55,6 +55,26 @@ Edit a organization
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
+            <label class="label" for="aggregated_weeks">{% trans 'Number of weeks to aggregate:' %}</label>
+        </div>
+        <div class="field-body">
+            <div class="field">
+                <p class="control">
+                    <div class="select is-normal">
+                        <select name="aggregated_weeks" id="aggregated_weeks">
+                            <option value="1" {% if organization.getAggregatedWeeks() == 1 %}selected{% endif %}>1</option>
+                            <option value="2" {% if organization.getAggregatedWeeks() == 2 %}selected{% endif %}>2</option>
+                            <option value="3" {% if organization.getAggregatedWeeks() == 3 %}selected{% endif %}>3</option>
+                        </select>
+                    </div>
+                </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="field is-horizontal">
+        <div class="field-label is-normal">
             <label class="label" for="chart_filename">{% trans 'Filename for the chart:' %}</label>
         </div>
         <div class="field-body">
