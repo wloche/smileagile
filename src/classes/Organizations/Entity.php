@@ -28,6 +28,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $name = '';
     /** @var int Day shift when generating the chart */
     protected $day_shift = 0;
+    /** @var int Aggregated Weeks when generating the chart */
+    protected $aggregated_weeks = 0;
     /** @var string Chart filename */
     protected $chart_filename = self::DEFAULT_CHART_FILENAME;
     /** @var string Default chart file name */
@@ -74,8 +76,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         }
         $this->name = $data['name'];
 
-        $this->day_shift      = $data['day_shift'] ?? 0;
-        $this->chart_filename = $data['chart_filename'] ?? self::DEFAULT_CHART_FILENAME;
+        $this->day_shift        = $data['day_shift'] ?? 0;
+        $this->aggregated_weeks = $data['aggregated_weeks'] ?? 1;
+        $this->chart_filename   = $data['chart_filename'] ?? self::DEFAULT_CHART_FILENAME;
     }
 
     /**
@@ -179,6 +182,26 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Set Aggregated Weeks when generating the chart
+     * @param int $aggregated_weeks
+     * @return self
+     */
+    public function setAggregatedWeeks(int $aggregated_weeks): self
+    {
+        $this->aggregated_weeks = $aggregated_weeks;
+        return $this;
+    }
+
+    /**
+     * Set Aggregated Weeks when generating the chart
+     * @return int
+     */
+    public function getAggregatedWeeks(): int
+    {
+        return $this->aggregated_weeks;
+    }
+
+    /**
      * Set chart's filename
      * @param string $chart_filename
      * @return self
@@ -212,6 +235,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
         $newEntity->setName($values['name']);
         $newEntity->setDayShift($values['day_shift'] ?? 0);
+        $newEntity->setAggregatedWeeks($values['aggregated_weeks'] ?? 1);
         $newEntity->setChartFilename($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME);
 
         return $newEntity;
@@ -226,11 +250,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             array_merge(
                 $includeKey ? ['organization_id' => $this->getOrganizationId()] : [],
                 [
-                    'user_id'        => $this->getUserId(),
-                    'uuid'           => $this->getUuid(),
-                    'name'           => $this->getName(),
-                    'day_shift'      => $this->getDayShift(),
-                    'chart_filename' => $this->getChartFilename()
+                    'user_id'          => $this->getUserId(),
+                    'uuid'             => $this->getUuid(),
+                    'name'             => $this->getName(),
+                    'day_shift'        => $this->getDayShift(),
+                    'aggregated_weeks' => $this->getAggregatedWeeks(),
+                    'chart_filename'   => $this->getChartFilename()
                 ]
             );
     }
