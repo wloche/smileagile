@@ -80,6 +80,7 @@ CREATE TABLE `team_happiness`.`organization` (
                                                  `uuid` VARCHAR(36) NOT NULL,
                                                  `name` VARCHAR(45) NOT NULL,
                                                  `day_shift` INT NOT NULL DEFAULT 0,
+                                                 `aggregated_weeks` INT NOT NULL DEFAULT 1,
                                                  `chart_filename` VARCHAR(255),
                                                  `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                                  `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
