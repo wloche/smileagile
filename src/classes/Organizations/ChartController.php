@@ -53,7 +53,7 @@ class ChartController extends \Core\Controller\Views
         $surveysMapper = new \Surveys\Mapper($this->getModule('db'));
 
         $voteMapper = new \Votes\Mapper($this->getModule('db'));
-        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num *  $resource->getAggregatedWeeks());
+        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
 
         $ranks = [];
         $rank = 0;
@@ -71,8 +71,6 @@ class ChartController extends \Core\Controller\Views
                 }
             }
         }
-
-        $votes->aggregateRanks($resource->getAggregatedWeeks());
         $grid = new \Charts\Grid(Settings::getInstance(), $votes);
 
         $grid->drawVotes();
