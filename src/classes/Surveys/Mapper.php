@@ -122,7 +122,14 @@ class Mapper extends \Core\Mapper
         $results = [];
         if ($result) {
             while ($row = $stmt->fetch()) {
-                $results[$row['survey_year_week']][] = new Entity($row);
+                $yw = $row['survey_year_week'];
+                if ($organization->getAggregatedWeeks() > 1) {
+                    list($year, $week) = explode('.', $yw);
+                    $week = ((int) ($week / $organization->getAggregatedWeeks()))
+                          * $organization->getAggregatedWeeks();
+                    $yw = $year . '.' . $week;
+                }
+                $results[$yw][] = new Entity($row);
             }
         }
 
