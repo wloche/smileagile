@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
+## [0.54.x] - 2022-01-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/55)
+> - Add a parameter to combine orgs chars within the same/consecutive weeks
+
+### Added
+- [#702] Add a parameter to combine orgs chars within the same/consecutive weeks by @wloche | chart, enhancement, organization
+
 ## [0.53.x] - 2022-01-01 ~ 2022-01-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
 > - !!Happy New Year!!
