@@ -29,7 +29,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var int Day shift when generating the chart */
     protected $day_shift = 0;
     /** @var int Aggregated Weeks when generating the chart */
-    protected $aggregated_weeks = 0;
+    protected $aggregated_weeks = 1;
     /** @var string Chart filename */
     protected $chart_filename = self::DEFAULT_CHART_FILENAME;
     /** @var string Default chart file name */
