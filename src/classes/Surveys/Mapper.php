@@ -125,9 +125,11 @@ class Mapper extends \Core\Mapper
                 $yw = $row['survey_year_week'];
                 if ($organization->getAggregatedWeeks() > 1) {
                     list($year, $week) = explode('.', $yw);
+                    $week = (int) $week - 1;
                     $week = ((int) ($week / $organization->getAggregatedWeeks()))
-                          * $organization->getAggregatedWeeks();
-                    $yw = $year . '.' . $week;
+                          * $organization->getAggregatedWeeks()
+                          + 1;
+                    $yw = $year . '.' . sprintf('%02d', $week);
                 }
                 $results[$yw][] = new Entity($row);
             }
