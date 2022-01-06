@@ -30,7 +30,7 @@ class Mapper extends \Core\Mapper
      */
     public function get(): array
     {
-        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
             from organization';
         $stmt = $this->db->query($sql);
 
@@ -60,7 +60,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"user_id" must be an INT');
         }
 
-        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
             from organization
             where user_id = :user_id
             order by name, organization_id';
@@ -97,7 +97,7 @@ class Mapper extends \Core\Mapper
             throw new Range('"organization_id" must be an INT');
         }
 
-        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, chart_filename
+        $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
             from organization
             where organization_id = :organization_id';
         $stmt = $this->db->prepare($sql);
@@ -127,8 +127,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $organization;
 
         $sql = 'insert into organization
-            (user_id, uuid, name, day_shift, chart_filename) values
-            (:user_id, :uuid, :name, :day_shift, :chart_filename)';
+            (user_id, uuid, name, day_shift, aggregated_weeks, chart_filename) values
+            (:user_id, :uuid, :name, :day_shift, :aggregated_weeks, :chart_filename)';
 
         $stmt = $this->db->prepare($sql);
 
@@ -158,11 +158,12 @@ class Mapper extends \Core\Mapper
         $sql = 'update organization
                 set name = :name,
                     day_shift = :day_shift,
+                    aggregated_weeks = :aggregated_weeks,
                     chart_filename = :chart_filename
                 where organization_id = :organization_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute($entity->toArray(true, ['name', 'day_shift', 'organization_id', 'chart_filename']));
+        $result = $stmt->execute($entity->toArray(true, ['name', 'day_shift', 'aggregated_weeks', 'organization_id', 'chart_filename']));
 
         if (!$result) {
             throw new Runtime('Could not update the organization');

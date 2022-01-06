@@ -243,4 +243,33 @@ class Votes
         return $survey;
     }
 
+    /**
+     * Aggregate the votes per x weeks
+     *
+     * @param int $nbWeeks Nb of weeks to aggregate the votes
+     */
+    public function aggregateRanks(int $nbWeeks)
+    {
+        if ($nbWeeks === 1) {
+            //--- No changes needed
+            return;
+        }
+
+        $votes = [];
+        $i = 1;
+        foreach ($this->_votes as $rank => $vote) {
+            if (!array_key_exists($i, $votes)) {
+                $votes[$i] = $vote;
+            } else {
+                $votes[$i] = array_merge($votes[$i], $vote);
+            }
+
+            if ($rank % $nbWeeks === 0) {
+                $i++;
+            }
+        }
+
+        $this->_votes = $votes;
+    }
+
 }
