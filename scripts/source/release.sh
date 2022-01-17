@@ -21,7 +21,12 @@ rm -rf ${TMP_FOLDER}; mkdir ${TMP_FOLDER}
 cd ${TMP_FOLDER} || die "Cannot change dir to ${TMP_FOLDER}"
 
 tput bold; echo "Cloning the repo"; tput sgr0
-git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
+# git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
+
+rm /root/.gitconfig
+gh config set git_protocol https -h github.com
+gh auth setup-git
+gh repo clone https://github.com/wloche/team_happiness_service.git || die "gh repo clone failed"
 
 # Check the Env::isDev() returns false
 
