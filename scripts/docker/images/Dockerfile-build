@@ -1,0 +1,58 @@
+# PHP + Apache
+# docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
+# docker build -t smileagile/dev:7.4 - < Dockerfile-php-dev
+
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
+# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -ti --rm smileagile/build:7.4 bash
+# ./scripts/source/release.sh
+
+
+## docker run -v ${HOME}/team_happiness_service:/usr/src -ti --rm smileagile/release:7.4 
+## docker run -v ${HOME}/team_happiness_service:/var/www/src -ti --rm smileagile/release:7.4 bash
+
+
+#FROM php:7.4-apache
+FROM smileagile/php-7.4-apache:7.4
+#FROM php:7.4-cli
+#FROM php:7.4
+
+# install xdebug
+#RUN pecl install xdebug
+#RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
+#RUN docker-php-ext-enable xdebug
+
+
+#LABEL "io.smileagile.vendor"="SmileAgile-dev"
+#LABEL description="Provide a PHP/apche image ready to use to dev on SmileAgile."
+
+#COPY ${HOME}/team_happiness_service /usr/src
+#COPY /home/will/team_happiness_service/scripts /usr/src/scripts
+
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+RUN apt update
+RUN apt install gh
+RUN apt install -y python
+RUN apt install -y python3-yaml
+#RUN apt install python3-pip
+#RUN pip3 install pyyaml
+
+CMD rm -f /root/.gitconfig; touch /root/.gitconfig
+#CMD git config --global user.email "wloche@hotmail.com"
+
+
+#CMD git config --global credential.helper cache
+#CMD git config --global credential.https://github.com.username wloche
+# git clone https://github.com/foo/repository.git
+# git clone -q https://wloche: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@github.com/wloche/team_happiness_service.git
+
+# CMD gh auth login --with-token < /var/www/src/scripts/git/token
+# CMD gh repo clone https://github.com/wloche/team_happiness_service.git
+#ENTRYPOINT ls /usr/src/
+#CMD cd /var/www/src; composer release
+
+RUN apt install openssh-client
+#RUN apk add --no-cache openssh-client
+RUN mkdir -p -m 0700 ~/.ssh && ssh-keyscan gitlab.com >> ~/.ssh/known_hosts
+RUN --mount=type=ssh ssh -q -T git@gitlab.com 2>&1 | tee /hello
+
