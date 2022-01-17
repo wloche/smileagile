@@ -3,10 +3,10 @@
 
 FROM php:7.4-apache
 
-LABEL "io.smileagile.vendor"="SmileAgile"
-LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
-LABEL version="7.4"
-LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+#LABEL "io.smileagile.vendor"="SmileAgile"
+#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
+#LABEL version="7.4"
+#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
 
 # Dev env
 RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
@@ -42,11 +42,19 @@ RUN ln -s /var/www/dotfiles/.gitignore_global ~/.gitignore_global
 RUN echo 'source ~/.bash_profile' >> ~/.bashrc
 
 # install xdebug
-RUN pecl install xdebug
-RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
-RUN docker-php-ext-enable xdebug
+#RUN pecl install xdebug
+#RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
+#RUN docker-php-ext-enable xdebug
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 # Set working directory to web files
 WORKDIR /var/www/src/
+
+
+
+LABEL "io.smileagile.vendor"="SmileAgile"
+LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
+LABEL version="7.4"
+LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+
