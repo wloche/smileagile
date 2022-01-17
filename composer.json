@@ -4,7 +4,7 @@
         "slim/psr7": "^0.3.0",
         "monolog/monolog": "^1.24",
         "ext-gd": "^7.1",
-        "ext-json": "^1.5",
+        "ext-json": "*",
         "php": "^7.1",
         "ext-PDO": "^7.1",
         "nikic/php-parser": "^4.2",

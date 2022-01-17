@@ -1,4 +1,4 @@
-#!/home/will/.pyenv/versions/3.7.2/bin/python
+#!/usr/bin/env python3
 #
 # Update:
 # - composer.json: Discard the 'require-dev' key (causing troubles in AWS deployments)
