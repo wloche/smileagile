@@ -23,3 +23,25 @@ docker stack deploy -c docker-compose.yml smileagile-dev
 web_container_id=$(docker container ps | grep webphp | awk '{print $1}')
 docker exec -it "$web_container_id" /bin/bash
 ```
+
+# Building the app
+
+## Pre-requisites
+- On your local machine:
+-- git
+-- docker
+-- A local copy of the repo: `gh repo clone wloche/team_happiness_service`
+- you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `ITHUB_TOKEN=ghp_****`
+
+## Creating the images
+```shell
+cd team_happiness_service/scripts/docker/images/
+docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
+DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
+```
+
+## Building!
+```shell
+docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -ti --rm smileagile/build:7.4 bash
+./scripts/source/release.sh
+```
