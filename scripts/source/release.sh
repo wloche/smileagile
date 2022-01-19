@@ -23,7 +23,6 @@ cd ${TMP_FOLDER} || die "Cannot change dir to ${TMP_FOLDER}"
 tput bold; echo "Cloning the repo"; tput sgr0
 # git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
 
-rm /root/.gitconfig
 gh config set git_protocol https -h github.com
 gh auth setup-git
 gh repo clone https://github.com/wloche/team_happiness_service.git || die "gh repo clone failed"
@@ -70,11 +69,22 @@ rm -rf ${TMP_FOLDER}
 
 # Back to the script's directory
 cd "${SCRIPT_FOLDER}"
-${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="../../.elasticbeanstalk/config.yml" --deploy_version=$version
+CONFIG_YML="../../.elasticbeanstalk/config.yml"
+if [ -f "${CONFIG_YML}" ]; then
+	${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version=$version || die "Cannot update eb_config_file"
+else
+	tput bold; echo "Skipping ${CONFIG_YML} update (not present)"; tput sgr0
+fi
 
 # Back to original working directory
 cd "$current_path" || die "Cannot go to $current_path"
 
 echo
-echo "### Almost there! One last command to deploy ###"
-tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
+
+if [ -f "${CONFIG_YML}" ]; then
+	echo "### Almost there! One last command to deploy ###"
+	tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
+else
+	echo "Build is there '${ZIP_FOLDER}/team_happiness-${version}.zip'"
+fi
+
