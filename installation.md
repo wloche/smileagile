@@ -42,6 +42,6 @@ DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
 
 ## Building!
 ```shell
-docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -ti --rm smileagile/build:7.4 bash
-./scripts/source/release.sh
+mkdir -p ~/happy_zips
+docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build:7.4
 ```
