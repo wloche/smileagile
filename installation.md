@@ -31,7 +31,7 @@ docker exec -it "$web_container_id" /bin/bash
 -- git
 -- docker
 -- A local copy of the repo: `gh repo clone wloche/team_happiness_service`
-- you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `ITHUB_TOKEN=ghp_****`
+- you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
 
 ## Creating the images
 ```shell
