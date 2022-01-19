@@ -35,7 +35,7 @@ docker exec -it "$web_container_id" /bin/bash
 
 ## Creating the images
 ```shell
-cd team_happiness_service/scripts/docker/images/
+cd ~/team_happiness_service/scripts/docker/images/
 docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
 DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
 ```
