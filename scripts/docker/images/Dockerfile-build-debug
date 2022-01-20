@@ -1,0 +1,20 @@
+# PHP + Apache
+# docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:7.4 - < Dockerfile-build-debug
+# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:7.4 bash
+
+FROM smileagile/php-7.4-apache:7.4
+
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+RUN apt update
+RUN apt install gh
+RUN apt install -y python
+RUN apt install -y python3-yaml
+
+RUN apt install -y default-jre
+
+CMD rm -f /root/.gitconfig; touch /root/.gitconfig
+
+#ENTRYPOINT ./scripts/source/release.sh
+CMD echo "Run ./scripts/source/release.sh"
