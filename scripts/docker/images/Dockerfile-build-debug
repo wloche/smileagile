@@ -1,4 +1,6 @@
-# PHP + Apache
+# Image to build the app (Debug version, release.sh has to be executed manually)
+#
+# Usage:
 # docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:7.4 - < Dockerfile-build-debug
 # docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:7.4 bash
