@@ -24,6 +24,23 @@ web_container_id=$(docker container ps | grep webphp | awk '{print $1}')
 docker exec -it "$web_container_id" /bin/bash
 ```
 
+# Docker Cleaning
+Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes)
+
+`docker system prune -a`
+
+`docker images -a |  grep "smile"`
+
+`docker rmi $(docker images -a -q)`
+
+`docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
+
+## Stop + remove containers
+```shell
+docker stop $(docker ps -a -q)
+docker rm $(docker ps -a -q)
+```
+
 # Building the app
 
 ## Pre-requisites
@@ -33,15 +50,25 @@ docker exec -it "$web_container_id" /bin/bash
 -- A local copy of the repo: `gh repo clone wloche/team_happiness_service`
 - you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
 
-## Creating the images
+## One single command!
 ```shell
-cd ~/team_happiness_service/scripts/docker/images/
-docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
-DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
+cd ~/team_happiness_service
+make build
 ```
 
-## Building!
+> Check out `~/happy_zips` folder, it conttains `team_happiness-Major.minor.patch.zip`.
+
+## Cleaning!
+For building, 2 images have been created:
 ```shell
-mkdir -p ~/happy_zips
-docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build:7.4
+% docker images
+REPOSITORY                  TAG       IMAGE ID       CREATED             SIZE
+smileagile/build            7.4       650d34f8d610   About an hour ago   1.05GB
+smileagile/php-7.4-apache   7.4       22a0d5d5e982   About an hour ago   584MB
+```
+
+To remove them:
+```shell
+cd ~/team_happiness_service
+make clean
 ```
