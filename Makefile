@@ -1,0 +1,33 @@
+# Do itt All, and Smile :)
+#
+# - make build: create ~/happy_zips /team_happiness-Major.minor.patch.zip
+# clean: discard smileagile/php-7.4-apache and smileagile/build images
+
+# https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
+ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
+PHP_VERSION=7.4
+
+build: image_build
+	# Building! Creating the zip file in ~/happy_zips
+ifeq ("$(wildcard ~/.docker-build.env)","")
+	$(error "missing ~/.docrelease.shker-build.env")
+endif
+	cd "${ROOT_DIR}/scripts/docker/images/"; \
+	mkdir -p ~/happy_zips; \
+	docker run --env-file ~/.docker-build.env \
+	-v ${ROOT_DIR}:/var/www/src -v ~/happy_zips:/root/happy_zips \
+	-ti --rm smileagile/build:${PHP_VERSION}
+
+image_build:
+	# Creating the image for build
+	cd "${ROOT_DIR}/scripts/docker/images/"; \
+    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
+    DOCKER_BUILDKIT=1 docker build -t smileagile/build:${PHP_VERSION} - < Dockerfile-build
+
+clean:
+ifneq ("$(shell docker images -q smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} 2> /dev/null)", "")
+	docker rmi "smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION}"
+endif
+ifneq ("$(shell docker images -q smileagile/build:${PHP_VERSION} 2> /dev/null)", "")
+	docker rmi "smileagile/build:${PHP_VERSION}"
+endif
