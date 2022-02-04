@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#712] Add a team image for WCL@SpotOn by @wloche | data-set, teams
+- [#708] Playing around Dockerfiles: bundle the app via a container by @wloche | DevOps
 
 ## [0.54.x] - 2022-01-06
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/55)
