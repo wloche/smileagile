@@ -10,27 +10,29 @@ die() {
 
 current_path=$PWD
 
+tag=`git tag --sort=committerdate | tail -1` || die "Cannot get the Git Tags"
+echo "Tag '${tag}' will be used"
+
 cd "$(dirname "$0")" || die "Cannot change dir"
 
 SCRIPT_FOLDER=`pwd`
 TMP_FOLDER=/tmp/happy
 ZIP_FOLDER=~/happy_zips
 
-# Cloning from Git
-rm -rf ${TMP_FOLDER}; mkdir ${TMP_FOLDER}
-cd ${TMP_FOLDER} || die "Cannot change dir to ${TMP_FOLDER}"
+# Extracting from Git tag
+tput bold; echo "Extracting from Git tag ${tag}"; tput sgr0
 
-tput bold; echo "Cloning the repo"; tput sgr0
-# git clone -q https://github.com/wloche/team_happiness_service.git  || die "git clone failed"
+rm -rf ${TMP_FOLDER}; mkdir -p ${TMP_FOLDER}/team_happiness_service
+cd $SCRIPT_FOLDER/../..
+#git archive --format=tar https://github.com/wloche/team_happiness_service.git /tree/${tag} -o ${TMP_FOLDER}/happy-${tag}.tar
+git archive --format=tar "${tag}" -o "${TMP_FOLDER}/happy-${tag}.tar"
 
-gh config set git_protocol https -h github.com
-gh auth setup-git
-gh repo clone https://github.com/wloche/team_happiness_service.git || die "gh repo clone failed"
-
-# Check the Env::isDev() returns false
-
+# Extracting locally
+cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}"
+tar xf "../happy-${tag}.tar"
 cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
 
+# Check isDev is false
 tput bold; echo "Check isDev is false"; tput sgr0
 isDev=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isDev();'`
 if [ ! -z "${isDev}" ]
