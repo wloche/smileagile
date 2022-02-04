@@ -10,7 +10,7 @@ PHP_VERSION=7.4
 build: image_build
 	# Building! Creating the zip file in ~/happy_zips
 ifeq ("$(wildcard ~/.docker-build.env)","")
-	$(error "missing ~/.docrelease.shker-build.env")
+	$(error "missing ~/.docker-build.env file containing your GITHUB_TOKEN")
 endif
 	cd "${ROOT_DIR}/scripts/docker/images/"; \
 	mkdir -p ~/happy_zips; \
