@@ -29,6 +29,9 @@ while getopts "qh?vt:" opt; do
       ;;
     t)
       tag=$OPTARG
+      if [ ! $(git tag -l "$tag") ]; then
+        die "Unknown Git tag: $tag"
+      fi
       ;;
     :)
       die "${OPTARG} requires an argument."
