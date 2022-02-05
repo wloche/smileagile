@@ -7,6 +7,16 @@
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
 
+
+# If the first argument is "run"... | https://stackoverflow.com/a/14061796
+ifeq (build,$(firstword $(MAKECMDGOALS)))
+  # use the rest as arguments for "build"
+  RUN_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  # ...and turn them into do-nothing targets
+  $(eval $(RUN_ARGS):;@:)
+endif
+
+
 build: image_build
 	# Building! Creating the zip file in ~/happy_zips
 ifeq ("$(wildcard ~/.docker-build.env)","")
@@ -16,7 +26,8 @@ endif
 	mkdir -p ~/happy_zips; \
 	docker run --env-file ~/.docker-build.env \
 	-v ${ROOT_DIR}:/var/www/src -v ~/happy_zips:/root/happy_zips \
-	-ti --rm smileagile/build:${PHP_VERSION}
+	-ti --rm smileagile/build:${PHP_VERSION} \
+	$(RUN_ARGS)
 
 image_build:
 	# Creating the image for build
