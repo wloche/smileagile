@@ -8,10 +8,49 @@ die() {
   exit 1
 }
 
+usage() {
+  echo "Usage: $0 [ -h ] [ -q ] [ -t GIT_TAG ]" 1>&2
+}
+
+quiet=0
+verbose=0
+tag=""
+while getopts "qh?vt:" opt; do
+  case "$opt" in
+    h|\?)
+      usage
+      exit 0
+      ;;
+    v)
+      verbose=1
+      ;;
+    q)
+      quiet=1
+      ;;
+    t)
+      tag=$OPTARG
+      if [ ! $(git tag -l "$tag") ]; then
+        die "Unknown Git tag: $tag"
+      fi
+      ;;
+    :)
+      die "${OPTARG} requires an argument."
+      ;;
+    *)
+      die "Unknown option: $opt"
+      ;;
+  esac
+done
+
 current_path=$PWD
 
-tag=`git tag --sort=committerdate | tail -1` || die "Cannot get the Git Tags"
-echo "Tag '${tag}' will be used"
+if [ -z "${tag}" ]
+then
+  tag=`git tag --sort=committerdate | tail -1` || die "Cannot get the Git Tags"
+  echo "Tag '${tag}' will be used (from Git)"
+else
+  echo "Tag '${tag}' will be used (from argument)"
+fi
 
 cd "$(dirname "$0")" || die "Cannot change dir"
 
