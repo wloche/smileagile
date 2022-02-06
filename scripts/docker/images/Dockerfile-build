@@ -18,4 +18,5 @@ CMD rm -f /root/.gitconfig; touch /root/.gitconfig
 
 RUN apt install -y default-jre
 
-ENTRYPOINT ./scripts/source/release.sh
+ENTRYPOINT ["./scripts/source/release.sh"]
+#ENTRYPOINT ["./scripts/docker/images/params.sh"]

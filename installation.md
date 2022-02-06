@@ -56,6 +56,11 @@ cd ~/team_happiness_service
 make build
 ```
 
+Build a specific tag?
+```shell
+make -B --always-make build -- -t v0.56.0
+```
+
 > Check out `~/happy_zips` folder, it conttains `team_happiness-Major.minor.patch.zip`.
 
 ## Cleaning!
