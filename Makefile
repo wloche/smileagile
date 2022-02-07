@@ -43,4 +43,4 @@ ifneq ("$(shell docker images -q smileagile/build:${PHP_VERSION} 2> /dev/null)",
 	docker rmi "smileagile/build:${PHP_VERSION}"
 endif
 
-.PHONY: clean build
+.PHONY: clean build image_uat
