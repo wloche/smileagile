@@ -1,0 +1,9 @@
+# docker build -f Dockerfile-params -t params .
+# docker run params arg1 arg2
+
+FROM centos:7
+COPY ./params.sh /params.sh
+
+#ENTRYPOINT ["echo", "Hello"]CMD [“Darwin”]
+ENTRYPOINT ["/params.sh"]
+#ENTRYPOINT ["/params.sh"]CMD ["arg1"]
