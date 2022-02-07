@@ -6,7 +6,7 @@
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
-
+APP_VERSION=0.56.0
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
 ifeq (build,$(firstword $(MAKECMDGOALS)))
@@ -15,6 +15,21 @@ ifeq (build,$(firstword $(MAKECMDGOALS)))
   # ...and turn them into do-nothing targets
   $(eval $(MAKE_ARGS):;@:)
 endif
+
+
+
+image_uat:
+	# Creating the image for build
+	cd "${ROOT_DIR}/scripts/docker/images/"; \
+	docker build -t smileagile/php-7.4-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
+	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} - < Dockerfile-webapp-uat
+	# docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:0.56.0 bash
+
+#    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
+#	docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:${APP_VERSION} bash
+#
+#    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
+#    DOCKER_BUILDKIT=1 docker build -t smileagile/uat:${APP_VERSION} - < Dockerfile-uat
 
 
 build: image_build
