@@ -113,19 +113,14 @@ cd "${SCRIPT_FOLDER}"
 CONFIG_YML="../../.elasticbeanstalk/config.yml"
 if [ -f "${CONFIG_YML}" ]; then
 	${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version=$version || die "Cannot update eb_config_file"
+	echo "### Almost there! One last command to deploy ###"
+	tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
 else
 	tput bold; echo "Skipping ${CONFIG_YML} update (not present)"; tput sgr0
+	echo "Build is there '${ZIP_FOLDER}/team_happiness-${version}.zip'"
 fi
 
 # Back to original working directory
 cd "$current_path" || die "Cannot go to $current_path"
 
 echo
-
-if [ -f "${CONFIG_YML}" ]; then
-	echo "### Almost there! One last command to deploy ###"
-	tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
-else
-	echo "Build is there '${ZIP_FOLDER}/team_happiness-${version}.zip'"
-fi
-
