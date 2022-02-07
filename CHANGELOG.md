@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 
+## [0.56.x] - 2022-02-07
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/57)
+> - Images for a SpotOn teams
+
+### Added
+- [#720] Add SpotOn team images by @wloche | data-set, teams
+- [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
+
 ## [0.55.x] - 2022-02-06
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/56)
 > - Image for a SpotOn team
