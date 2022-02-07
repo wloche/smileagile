@@ -72,3 +72,12 @@ To remove them:
 cd ~/team_happiness_service
 make clean
 ```
+
+## HowTo... Git
+
+### Update a tag
+https://www.toolsqa.com/git/git-delete-tag/
+```shell
+git tag -f v0.56.0 dbf3dded
+git push --force origin v0.56.0
+```
