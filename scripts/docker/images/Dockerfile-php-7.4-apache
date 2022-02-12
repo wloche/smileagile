@@ -44,8 +44,8 @@ WORKDIR /var/www/src/
 
 
 
-LABEL "io.smileagile.vendor"="SmileAgile"
-LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
-LABEL version="7.4"
-LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+#LABEL "io.smileagile.vendor"="SmileAgile"
+#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
+#LABEL version="7.4"
+#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
 

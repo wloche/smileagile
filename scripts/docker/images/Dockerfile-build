@@ -3,7 +3,11 @@
 # Usage:
 # docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
-# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4
+#
+# docker build -t smileagile/php-7.4-apache:7.4 -f Dockerfile-php-7.4-apache .
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
+# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4 arg1 arg2
+# docker run --env-file ~/.docker-build.env -v ${HOME}/PhpstormProjects/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4 arg1 arg2
 
 FROM smileagile/php-7.4-apache:7.4
 
