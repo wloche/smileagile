@@ -8,6 +8,7 @@ ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
 APP_VERSION=0.56.0
 
+
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
 ifeq (build,$(firstword $(MAKECMDGOALS)))
   # use the rest as arguments for "build"
@@ -17,13 +18,50 @@ ifeq (build,$(firstword $(MAKECMDGOALS)))
 endif
 
 
+ifeq (, $(shell which "docker compose"))
+  ifeq (, $(shell which "docker-compose"))
+    $(error "No docker compose in $(PATH), consider installing docker-compose or docker desktop")
+  endif
+  DOCKER_COMPOSE="docker-compose"
+else
+  DOCKER_COMPOSE="docker compose"
+endif
 
-image_uat:
+
+#echo "docker=${DOCKER_COMPOSE}";
+
+
+
+uat:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up;
+	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build -d;
+
+uat_stop:
+	docker container stop -t 1 smileagile-web-uat
+
+uat_logs:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml logs
+
+uat_ps:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml ps
+
+uat_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
+	#docker compose -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
+
+uat_image:
+
 	# Creating the image for build
-	cd "${ROOT_DIR}/scripts/docker/images/"; \
-	docker build -t smileagile/php-7.4-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
-	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} - < Dockerfile-webapp-uat
-	# docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:0.56.0 bash
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	cp "${HOME}/happy_zips/team_happiness-${APP_VERSION}.zip" images; \
+	docker build -t smileagile/php-7.4-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
+	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} -f images/Dockerfile-webapp-uat --build-arg APP_VERSION=${APP_VERSION} .
+
+	# docker run -ti --rm smileagile/webapp-uat:0.56.0 bash
 
 #    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
 #	docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:${APP_VERSION} bash
@@ -58,4 +96,4 @@ ifneq ("$(shell docker images -q smileagile/build:${PHP_VERSION} 2> /dev/null)",
 	docker rmi "smileagile/build:${PHP_VERSION}"
 endif
 
-.PHONY: clean build image_uat
+.PHONY: clean build image_uat uat uat_logs uat_ps uat_shell
