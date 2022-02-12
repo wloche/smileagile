@@ -244,7 +244,7 @@ class VoteTest extends IntegrationTest
      */
     public function deleteVotes($survey): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete votes by Env settings');
         }
 

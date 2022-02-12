@@ -241,8 +241,8 @@ class Mapper extends \Core\Mapper
         //--- Sanity + check it exists => NotFound
         $team = $this->getById($team_id);
 
-        if (!Env::isDev()) {
-            throw new Forbidden('Teams cannot only be deleted in DEV');
+        if (Env::isProd()) {
+            throw new Forbidden('Teams cannot be deleted in PROD');
         }
 
         //--- Delete the team

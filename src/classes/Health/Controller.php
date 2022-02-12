@@ -77,7 +77,7 @@ class Controller extends \Core\Controller
      * -- message: string
      * -- success: boolean
      * - environment
-     * -- is_dev: @see Env::isDev()
+     * -- type: @see Env::isDev(), Env::isUat(), Env::isProd()
      * -- up_time: string f.e. "up 34 minutes"
      *
      * @uses Env::getVersion()
@@ -127,7 +127,9 @@ class Controller extends \Core\Controller
                 'success' => $dbHealth['status']
             ],
             'environment' => [
-                'is_dev' => Env::isDev(),
+                'type' => Env::isDev()
+                    ? 'DEV'
+                    : (Env::isUat() ? 'UAT' : 'PROD'),
                 'up_time' => self::_getUpTime()
             ]
         ];

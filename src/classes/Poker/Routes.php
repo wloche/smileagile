@@ -23,11 +23,11 @@ class Routes extends Abstracts
     public static function views(RouteCollectorProxy $group): void
     {
         //--- Guests
-        /* @uses GuestViewsController::pricing() */
+        /* @uses ViewsController::init() */
         $group->get('/poker', ViewsController::class . ':init')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         //--- Guests
-        /* @uses GuestViewsController::pricing() */
+        /* @uses ViewsController::room() */
         $group->get('/poker/room/{room_uuid}', ViewsController::class . ':room')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
     }

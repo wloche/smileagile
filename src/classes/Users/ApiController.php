@@ -109,7 +109,7 @@ class ApiController extends \Core\Controller\Api
                 time() + Settings::getInstance()->jwt->expiration,
                 '/',
                 '',
-                !Env::isDev(),
+                Env::isProd(),
                 true,
                 'strict'
             );
@@ -154,7 +154,7 @@ class ApiController extends \Core\Controller\Api
                 1,
                 '/',
                 '',
-                !Env::isDev(),
+                Env::isProd(),
                 true,
                 'strict'
             );
@@ -198,7 +198,7 @@ class ApiController extends \Core\Controller\Api
         //-- Passed: check uuid/token
         if ($user->getUuid() !== $parsedBody['uuid']) {
             $this->getModule('logger')->addError('Uuid not matching');
-            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #UUID' : ''));
+            throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #UUID' : ''));
         }
 
         $mapper = new Mapper($this->getModule('db'));
@@ -226,12 +226,12 @@ class ApiController extends \Core\Controller\Api
             $user = $mapper->getByEmail($parsedBody['email']);
         } catch (NotFoundException $e) {
             $this->getModule('logger')->addError('Could not fetch user by email');
-            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #email' : ''));
+            throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #email' : ''));
         }
 
         if (!$user->checkPassword($parsedBody['password'])) {
             $this->getModule('logger')->addError('Password not matching');
-            throw new NotFoundException('Credentials error' . (Env::isDev() ? ' #password' : ''));
+            throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #password' : ''));
         }
 
         return $user;

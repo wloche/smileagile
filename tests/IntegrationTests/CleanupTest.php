@@ -35,8 +35,8 @@ class CleanupTest extends IntegrationTest
      */
     public function getTeam(): \Teams\Entity
     {
-        if (!Env::isDev()) {
-            $this->markTestSkipped('Cannot run the tests when the environment is not DEV');
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot run the tests when the environment is PROD');
         }
 
         try {

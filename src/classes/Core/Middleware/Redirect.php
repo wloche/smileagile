@@ -47,8 +47,8 @@ class Redirect implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        if (Env::isDev() || $request->getHeader('User-Agent') === ['ELB-HealthChecker/1.0']) {
-            //--- DEV or AWS ELB check => proceed
+        if (!Env::isProd() || $request->getHeader('User-Agent') === ['ELB-HealthChecker/1.0']) {
+            //--- non Prod or AWS ELB check => proceed
             return $handler->handle($request);
         }
 

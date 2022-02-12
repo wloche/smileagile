@@ -91,7 +91,7 @@ class TeamTest extends IntegrationTest
      */
     public function deleteDupedTeam($team): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
@@ -191,7 +191,7 @@ class TeamTest extends IntegrationTest
      */
     public function deleteTeam($team): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
@@ -215,7 +215,7 @@ class TeamTest extends IntegrationTest
      */
     public function reDeleteTeam($team): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         try {
