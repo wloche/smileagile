@@ -90,12 +90,12 @@ abstract class Message
     {
         $uri = $this->request->getUri();
 
-        $name = Env::isDev()
-            ? $uri->getScheme() . '://'
-            : 'https://';
+        $name = Env::isProd()
+            ? 'https://'
+            : $uri->getScheme() . '://';
 
         $name .= $uri->getHost();
-        if (Env::isDev()) {
+        if (!Env::isProd()) {
             $name .= ':' . $uri->getPort();
         }
 

@@ -74,7 +74,7 @@ class OrganizationTest extends IntegrationTest
      */
     public function deleteOrganization(Entity $organization): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete organizations by Env settings');
         }
         $response = $this->getHttp()->delete('/api/organizations/' . $organization->getId());

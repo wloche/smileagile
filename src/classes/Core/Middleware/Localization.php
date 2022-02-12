@@ -102,7 +102,7 @@ class Localization implements MiddlewareInterface
                 1,
                 '/',
                 '',
-                !Env::isDev(),
+                Env::isProd(),
                 true,
                 'strict'
             );
@@ -132,7 +132,7 @@ class Localization implements MiddlewareInterface
                 time() + Settings::getInstance()->jwt->expiration + 10,
                 '/',
                 '',
-                !Env::isDev(),
+                Env::isProd(),
                 true,
                 'strict'
             );

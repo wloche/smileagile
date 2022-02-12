@@ -27,15 +27,42 @@ class Env
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
+    /** @var string Internal environment tag: DEV */
+    private const _DEV = 'dev';
+    /** @var string Internal environment tag: UAT */
+    private const _UAT = 'uat';
+    /** @var string Internal environment tag: PROD */
+    private const _PROD = 'prod';
+
+    /** @var string _DEV, _UAT, _PROD */
+    private const DEPLOYED_ENV = self::_DEV;
+
     /**
      * Is-it a dev instance?
      *
      * @return bool
-     * @todo Code it thanks to AWS $_SERVER values
      */
     public static function isDev(): bool
     {
-        return false;
+        return self::DEPLOYED_ENV === self::_DEV;
+    }
+    /**
+     * Is-it a UAT instance?
+     *
+     * @return bool
+     */
+    public static function isUat(): bool
+    {
+        return self::DEPLOYED_ENV === self::_UAT;
+    }
+    /**
+     * Is-it a PROD instance?
+     *
+     * @return bool
+     */
+    public static function isProd(): bool
+    {
+        return self::DEPLOYED_ENV === self::_PROD;
     }
 
     /**
@@ -67,7 +94,7 @@ class Env
      */
     public static function getJwtSecret(): string
     {
-        if (!self::isDev() && !getenv('JWT_SECRET')) {
+        if (self::isProd() && !getenv('JWT_SECRET')) {
             throw new EnvException('JWT_SECRET env variable is not set');
         }
         return getenv('JWT_SECRET') ?: 'superSecretKey';
@@ -99,7 +126,7 @@ class Env
      */
     public static function getPwdPepper(): string
     {
-        if (!self::isDev() && !getenv('PWD_PEPPER')) {
+        if (self::isProd() && !getenv('PWD_PEPPER')) {
             throw new EnvException('PWD_PEPPER env variable is not set');
         }
         return getenv('PWD_PEPPER') ?: 'superSecretPepper';

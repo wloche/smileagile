@@ -416,7 +416,7 @@ class SurveyTest extends IntegrationTest
      */
     public function deleteSurvey(Entity $survey, \Teams\Entity $team): Entity
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete surveys by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid());
@@ -444,7 +444,7 @@ class SurveyTest extends IntegrationTest
      */
     public function reDeleteSurvey(Entity $survey, \Teams\Entity $team): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete surveys by Env settings');
         }
 

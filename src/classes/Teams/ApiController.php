@@ -143,8 +143,8 @@ class ApiController extends \Core\Controller\Api
         $team_id = (int) $args['team_id'];
         $this->getModule('logger')->addInfo("DELETE team#$team_id");
 
-        if (!Env::isDev()) {
-            throw new Forbidden('Teams cannot only be deleted in DEV');
+        if (Env::isProd()) {
+            throw new Forbidden('Teams cannot be deleted in PROD');
         }
 
         $ownerMapper = new \Ownership\Mapper($this->getModule('db'));

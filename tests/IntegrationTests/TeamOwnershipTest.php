@@ -384,7 +384,7 @@ class TeamOwnershipTest extends IntegrationTest
      */
     public function deleteTeam(TeamsEntity $team): void
     {
-        if (!Env::isDev()) {
+        if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
