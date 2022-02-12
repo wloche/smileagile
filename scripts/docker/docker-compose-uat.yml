@@ -1,0 +1,25 @@
+
+# cd scripts/docker; docker compose -p smileagile-uat -f docker-compose-uat.yml up -d
+
+# docker compose -p smileagile-uat ps
+# docker compose -p smileagile-uat stop; docker compose -p smileagile-uat -f docker-compose-uat.yml rm -f
+# docker compose -p smileagile-uat logs
+
+#  docker compose -p smileagile-uat -f docker-compose-uat.yml exec web-uat bash
+
+
+
+
+version: '3.8'
+services:
+  smileagile-web-uat:
+    container_name: smileagile-web-uat
+#    image: php:8.0-apache
+    image: smileagile/webapp-uat:0.56.0
+#    entrypoint: "apachectl start"
+    entrypoint: ["sh", "-c", "sleep 2073600"]
+
+    #    volumes:
+#      - ./php/src:/var/www/html/
+    ports:
+      - 8000:80

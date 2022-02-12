@@ -29,6 +29,11 @@ uat_ps:
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	docker compose -p smileagile-uat ps
 
+uat_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	docker compose -p smileagile-uat exec smileagile-web-uat bash
+	#docker compose -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
+
 image_uat:
 
 	# Creating the image for build
@@ -72,4 +77,4 @@ ifneq ("$(shell docker images -q smileagile/build:${PHP_VERSION} 2> /dev/null)",
 	docker rmi "smileagile/build:${PHP_VERSION}"
 endif
 
-.PHONY: clean build image_uat uat uat-logs
+.PHONY: clean build image_uat uat uat_logs uat_ps uat_shell
