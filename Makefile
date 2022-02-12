@@ -8,6 +8,7 @@ ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
 APP_VERSION=0.56.0
 
+
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
 ifeq (build,$(firstword $(MAKECMDGOALS)))
   # use the rest as arguments for "build"
@@ -17,24 +18,42 @@ ifeq (build,$(firstword $(MAKECMDGOALS)))
 endif
 
 
+ifeq (, $(shell which "docker compose"))
+  ifeq (, $(shell which "docker-compose"))
+    $(error "No docker compose in $(PATH), consider installing docker-compose or docker desktop")
+  endif
+  DOCKER_COMPOSE="docker-compose"
+else
+  DOCKER_COMPOSE="docker compose"
+endif
+
+
+#echo "docker=${DOCKER_COMPOSE}";
+
+
+
 uat:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker compose -p smileagile-uat -f docker-compose-uat.yml up --build -d;
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up;
+	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build -d;
+
+uat_stop:
+	docker container stop -t 1 smileagile-web-uat
 
 uat_logs:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker compose -p smileagile-uat logs
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml logs
 
 uat_ps:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker compose -p smileagile-uat ps
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml ps
 
 uat_shell:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker compose -p smileagile-uat exec smileagile-web-uat bash
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
 	#docker compose -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
 
-image_uat:
+uat_image:
 
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \

@@ -45,4 +45,8 @@ RUN cd /var/www/src/; composer update
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
-CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]
+## Env::isDev() => true
+RUN sed -i 's/return false/return true/g' /var/www/src/src/classes/Core/Env.php
+RUN mkdir /var/www/src/logs
+RUN touch /var/www/src/logs/app2.log
+#CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]
