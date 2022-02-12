@@ -71,12 +71,12 @@ cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDE
 tar xf "../happy-${tag}.tar"
 cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
 
-# Check isDev is false
-tput bold; echo "Check isDev is false"; tput sgr0
-isDev=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isDev();'`
-if [ ! -z "${isDev}" ]
+# Check isProd is true
+tput bold; echo "Check isProd is true"; tput sgr0
+isProd=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isProd();'`
+if [ -z "${isProd}" ]
 then
-    die "ERROR: '\Core\Env::isDev()' must return false"
+    die "ERROR: '\Core\Env::isProd()' must return true"
 fi
 
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
