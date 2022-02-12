@@ -47,6 +47,7 @@ docker rm $(docker ps -a -q)
 - On your local machine:
 -- git
 -- docker
+-- docker-compose: [Install Docker Compose](https://docs.docker.com/compose/install/)
 -- A local copy of the repo: `gh repo clone wloche/team_happiness_service`
 - you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
 
@@ -76,6 +77,15 @@ To remove them:
 ```shell
 cd ~/team_happiness_service
 make clean
+```
+
+## HowTo... Git
+
+### Update a tag
+https://www.toolsqa.com/git/git-delete-tag/
+```shell
+git tag -f v0.56.0 26c9ef5
+git push --force origin v0.56.0
 ```
 
 ## HowTo... Git
