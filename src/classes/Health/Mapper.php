@@ -20,12 +20,26 @@ class Mapper extends \Core\Mapper
     private $_error;
 
     /**
+     * Mapper constructor (may be null).
+     *
+     * @param PDO $db
+     */
+    public function __construct($db)
+    {
+        $this->db = $db;
+    }
+
+    /**
      * Get last n closed surveys
      *
      * @return bool
      */
-    public function check()
+    public function check(): bool
     {
+        if ($this->db === null) {
+            $this->_error = new \PDOException('Cannot connect to database');
+            return false;
+        }
         try {
             $this->db->beginTransaction();
             $this->db->commit();
