@@ -35,6 +35,7 @@ endif
 uat:
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up;
+	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build --force-recreate --always-recreate-deps;
 	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build -d;
 
 uat_stop:
@@ -55,6 +56,10 @@ uat_shell:
 uat_db_shell:
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-db-uat bash;
+
+uat_mysql:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash 'mysql --host ${RDS_HOSTNAME} --user ${RDS_USERNAME} -p${RDS_PASSWORD};'
 
 uat_image:
 
