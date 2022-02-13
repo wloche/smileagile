@@ -178,19 +178,10 @@ class Env
      */
     public static function getDb(): PDO
     {
-        $db['host']   = array_key_exists('RDS_HOSTNAME', $_SERVER)
-            ? $_SERVER['RDS_HOSTNAME']
-            : '127.0.0.1';
-        $db['port'] = array_key_exists('RDS_PORT', $_SERVER)
-            ? (int) $_SERVER['RDS_PORT']
-            : 3306;
-
-        $db['user']   = array_key_exists('RDS_USERNAME', $_SERVER)
-            ? $_SERVER['RDS_USERNAME']
-            : 'th_user';
-        $db['pass']   = array_key_exists('RDS_PASSWORD', $_SERVER)
-            ? $_SERVER['RDS_PASSWORD']
-            : 'MySDB4TH';
+        $db['host'] = getenv('RDS_HOSTNAME') ?: '127.0.0.1';
+        $db['port'] = getenv('RDS_PORT')     ?: 3306;
+        $db['user'] = getenv('RDS_USERNAME') ?: 'th_user';
+        $db['pass'] = getenv('RDS_PASSWORD') ?: 'MySDB4TH';
         $db['dbname'] = 'team_happiness';
 
         $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
