@@ -61,19 +61,6 @@ CREATE TABLE `team_happiness`.`role` (
                                          FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
                                     );
 
-insert into `team_happiness`.`role` (user_id, role) values (
-                                                               (select user_id from `team_happiness`.`user`
-                                                                where email = 'webmaster@smileagile.com'),
-                                                               'USERS.ADMIN');
-insert into `team_happiness`.`role` (user_id, role) values (
-                                                               (select user_id from `team_happiness`.`user`
-                                                                where email = 'webmaster@smileagile.com'),
-                                                               'TEAMS.ADMIN');
-insert into `team_happiness`.`role` (user_id, role) values (
-                                                               (select user_id from `team_happiness`.`user`
-                                                                where email = 'webmaster@smileagile.com'),
-                                                               'ORGANIZATIONS.ADMIN');
-
 CREATE TABLE `team_happiness`.`organization` (
                                                  `organization_id` INT NOT NULL AUTO_INCREMENT,
                                                  `user_id` INT NOT NULL,
@@ -181,5 +168,24 @@ CREATE TABLE `team_happiness`.`ownership` (
 
 /* INSERT Initial User*/
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('webmaster@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
-/* Note:  */
+COMMIT;
+
+
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'USERS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'TEAMS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'ORGANIZATIONS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'ADMIN');
+
 COMMIT;

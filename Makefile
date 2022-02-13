@@ -6,7 +6,7 @@
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
-APP_VERSION=0.56.0
+APP_VERSION=0.57.0
 
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
@@ -38,11 +38,11 @@ uat:
 	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build -d;
 
 uat_stop:
-	docker container stop -t 1 smileagile-web-uat
+	docker container stop -t 1 smileagile-web-uat;
 
 uat_logs:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml logs
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml logs;
 
 uat_ps:
 	cd "${ROOT_DIR}/scripts/docker/"; \
@@ -50,8 +50,11 @@ uat_ps:
 
 uat_shell:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
-	#docker compose -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash;
+
+uat_db_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-db-uat bash;
 
 uat_image:
 

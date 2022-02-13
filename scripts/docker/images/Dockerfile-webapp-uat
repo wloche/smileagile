@@ -34,6 +34,9 @@ RUN pecl install xdebug
 RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
 RUN docker-php-ext-enable xdebug
 
+# IP tools + MySQL client
+RUN apt-get install -y iputils-ping
+RUN apt-get install -y mariadb-client
 
 # install the app
 ARG APP_VERSION
@@ -45,8 +48,10 @@ RUN cd /var/www/src/; composer update
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
-## Env::isDev() => true
-RUN sed -i 's/return false/return true/g' /var/www/src/src/classes/Core/Env.php
+
+
+## Env::isUat() => true
+RUN sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_UAT/g' /var/www/src/src/classes/Core/Env.php
 RUN mkdir /var/www/src/logs
-RUN touch /var/www/src/logs/app2.log
+RUN touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
 #CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]

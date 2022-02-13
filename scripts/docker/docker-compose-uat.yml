@@ -12,13 +12,36 @@
 
 version: '3.8'
 services:
+
+  smileagile-db-uat:
+    container_name: smileagile-db-uat
+    image: mysql:5.7
+    restart: always
+    environment:
+      #        MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
+      #  MYSQL_DATABASE: MY_DATABASE
+      #  MYSQL_USER: MYSQL_USER
+      #  MYSQL_PASSWORD: MYSQL_PASSWORD
+      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_pwd
+      - MYSQL_USER=dbuser
+      - MYSQL_PASSWORD=dbpass
+    ports:
+      - 3366:3306
+    networks:
+      - smileagile-network-uat
+    secrets:
+      - db_pwd
+
   smileagile-web-uat:
     container_name: smileagile-web-uat
     build:
       context: ./images
       dockerfile: Dockerfile-webapp-uat
 #    image: php:8.0-apache
-    image: smileagile/webapp-uat:0.56.0
+    image: smileagile/webapp-uat:0.57.0
+    environment:
+      - RDS_HOSTNAME=smileagile-db-uat
+    command: mysql --host=smileagile-db-uat -pmegaDbPass < /var/www/src/scripts/database/database.sql
     entrypoint: "apache2-foreground"
       #entrypoint: "apachectl start -D FOREGROUND"
       #entrypoint: ["sh", "-c", "sleep 2073600"]
@@ -27,3 +50,15 @@ services:
 #      - ./php/src:/var/www/html/
     ports:
       - 8000:80
+    networks:
+      - smileagile-network-uat
+    depends_on:
+      - smileagile-db-uat
+
+networks:
+  smileagile-network-uat:
+    driver: bridge
+
+secrets:
+  db_pwd:
+    file: ./mysql/root_password.txt
