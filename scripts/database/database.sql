@@ -183,5 +183,9 @@ insert into `team_happiness`.`role` (user_id, role) values (
                                                                (select user_id from `team_happiness`.`user`
                                                                 where email = 'webmaster@smileagile.com'),
                                                                'ORGANIZATIONS.ADMIN');
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'webmaster@smileagile.com'),
+                                                               'ADMIN');
 
 COMMIT;
