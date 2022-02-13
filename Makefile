@@ -50,8 +50,11 @@ uat_ps:
 
 uat_shell:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
-	#docker compose -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash;
+
+uat_db_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-db-uat bash;
 
 uat_image:
 
