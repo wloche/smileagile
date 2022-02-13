@@ -43,6 +43,8 @@ services:
     image: smileagile/webapp-uat:0.57.0
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
+      - RDS_USERNAME=thUser
+      - RDS_PASSWORD=MySDB4TH
     command: >
       bash -c "mysql --host=smileagile-db-uat -pmegaDbPass < /var/www/src/scripts/database/database.sql
       && apache2-foreground"
@@ -59,6 +61,7 @@ services:
       - smileagile-network-uat
     depends_on:
       - smileagile-db-uat
+    restart: on-failure:5
 
 networks:
   smileagile-network-uat:
