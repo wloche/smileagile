@@ -45,7 +45,7 @@ ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
 RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
 RUN cd /var/www/src/; composer update
 
-RUN cd /var/www/src/; composer require phpunit/phpunit:7
+RUN cd /var/www/src/; composer require -W phpunit/phpunit:7.5
 
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
