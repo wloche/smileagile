@@ -88,7 +88,6 @@ CREATE TABLE `team_happiness`.`team` (
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`team_id`),
-                                           UNIQUE INDEX `team_name_UNIQUE` (`name` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
                                            FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
 
