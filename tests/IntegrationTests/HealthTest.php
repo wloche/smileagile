@@ -79,7 +79,8 @@ class HealthTest extends IntegrationTest
 
         //--- environment
         $this->assertObjectHasAttribute('environment', $body, 'The attribute "environment" is expected');
-        $this->assertObjectHasAttribute('is_dev', $body->environment, 'The attribute "environment.is_dev" is expected');
+        $this->assertObjectHasAttribute('type', $body->environment, 'The attribute "environment.type" is expected');
+        $this->assertContains($body->environment->type, ['DEV', 'UAT', 'PROD'], 'The attribute "environment.type" is out of expected range');
         $this->assertObjectHasAttribute('up_time', $body->environment, 'The attribute "environment.up_time" is expected');
     }
 
