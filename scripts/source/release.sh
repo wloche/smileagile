@@ -101,7 +101,7 @@ mkdir -p ${ZIP_FOLDER}
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
-zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md
+zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md phpunit.xml
 echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${version}.zip; tput sgr0
 
 # Clean-up
