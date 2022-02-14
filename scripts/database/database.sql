@@ -188,4 +188,12 @@ insert into `team_happiness`.`role` (user_id, role) values (
                                                                 where email = 'webmaster@smileagile.com'),
                                                                'ADMIN');
 
+/* INSERT Initial User*/
+INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`)
+ VALUES ('unit-tests@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'unit-tests@smileagile.com'),
+                                                               'TEAMS.OWNER');
+
 COMMIT;
