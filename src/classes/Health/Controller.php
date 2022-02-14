@@ -105,15 +105,16 @@ class Controller extends \Core\Controller
                     'status' => false,
                     'message' => $mapper->getError()->getCode() . ': Cannot connect to DataBase'
                 ];
-
+                trigger_error($mapper->getError()->getMessage(), E_USER_WARNING);
                 $this->getModule('logger')->error(__METHOD__ . '():' . $mapper->getError()->getMessage());
             }
 
         } catch (\Exception $e) {
             $dbHealth = [
                 'status' => false,
-                'message' => $e->getCode() . ': ' . $e->getMessage()
+                'message' => $e->getCode() . ': Cannot connect to DataBase'
             ];
+            trigger_error($e->getMessage(), E_USER_WARNING);
             $this->getModule('logger')->error(__METHOD__ . '():' . $e->getMessage());
         }
 
