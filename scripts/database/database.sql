@@ -88,7 +88,6 @@ CREATE TABLE `team_happiness`.`team` (
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`team_id`),
-                                           UNIQUE INDEX `team_name_UNIQUE` (`name` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
                                            FOREIGN KEY (user_id) REFERENCES `user`(`user_id`));
 
@@ -187,5 +186,13 @@ insert into `team_happiness`.`role` (user_id, role) values (
                                                                (select user_id from `team_happiness`.`user`
                                                                 where email = 'webmaster@smileagile.com'),
                                                                'ADMIN');
+
+/* INSERT Initial User*/
+INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`)
+ VALUES ('unit-tests@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
+insert into `team_happiness`.`role` (user_id, role) values (
+                                                               (select user_id from `team_happiness`.`user`
+                                                                where email = 'unit-tests@smileagile.com'),
+                                                               'TEAMS.OWNER');
 
 COMMIT;

@@ -58,7 +58,7 @@ class TeamTest extends IntegrationTest
     }
 
     /**
-     * Test POST /teams (again, expect a 409)
+     * Test POST /teams (again, expected to work just fine!!)
      *
      * @test
      * @depends postTeam
