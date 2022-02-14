@@ -184,8 +184,13 @@ class Env
         $db['pass'] = getenv('RDS_PASSWORD') ?: 'MySDB4TH';
         $db['dbname'] = 'team_happiness';
 
-        $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
-            $db['user'], $db['pass']);
+        try {
+            $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
+                $db['user'], $db['pass']);
+        } catch (\PDOException $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            throw $e;
+        }
 
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);

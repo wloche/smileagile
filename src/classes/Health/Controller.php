@@ -91,6 +91,8 @@ class Controller extends \Core\Controller
     public function health(Request $request, Response $response, array $args)
     {
         try {
+            $db = \Core\Env::getDb();
+
             $mapper = new Mapper($this->getModule('db'));
 
             if ($mapper->check()) {
@@ -103,7 +105,7 @@ class Controller extends \Core\Controller
                     'status' => false,
                     'message' => $mapper->getError()->getCode() . ': Cannot connect to DataBase'
                 ];
-
+                trigger_error($mapper->getError()->getMessage(), E_USER_WARNING);
                 $this->getModule('logger')->error(__METHOD__ . '():' . $mapper->getError()->getMessage());
             }
 
@@ -112,6 +114,7 @@ class Controller extends \Core\Controller
                 'status' => false,
                 'message' => $e->getCode() . ': Cannot connect to DataBase'
             ];
+            trigger_error($e->getMessage(), E_USER_WARNING);
             $this->getModule('logger')->error(__METHOD__ . '():' . $e->getMessage());
         }
 
