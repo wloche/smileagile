@@ -14,10 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.57.x] - 2022-02-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
 > - Image for a SpotOn team
-> - Docker image for UAT _(WIP)_
+> - Docker image for UAT: 100% passing
 
 ## Added
 - [#728] Make /health resilient by @wloche | bug, DevOps
+- [#735] Make Tests passing in Docker by @wloche | DevOps, testing
 
 ### Updated
 - [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
