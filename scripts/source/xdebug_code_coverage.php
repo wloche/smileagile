@@ -18,7 +18,7 @@ class Coverage
 
         xdebug_set_filter(
             XDEBUG_FILTER_CODE_COVERAGE,
-            XDEBUG_PATH_BLACKLIST,
+            defined('XDEBUG_PATH_EXCLUDE') ? XDEBUG_PATH_EXCLUDE : XDEBUG_PATH_BLACKLIST,
             [ dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR ]
         );
         xdebug_start_code_coverage(XDEBUG_CC_UNUSED | XDEBUG_CC_DEAD_CODE);

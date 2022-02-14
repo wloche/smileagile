@@ -45,6 +45,8 @@ ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
 RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
 RUN cd /var/www/src/; composer update
 
+RUN cd /var/www/src/; composer require phpunit/phpunit:7
+
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
@@ -54,4 +56,5 @@ COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 RUN sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_UAT/g' /var/www/src/src/classes/Core/Env.php
 RUN mkdir /var/www/src/logs
 RUN touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
+RUN mkdir /var/www/src/logs/coverages; chmod go+w /var/www/src/logs/coverages
 #CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]
