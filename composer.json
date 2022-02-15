@@ -39,7 +39,7 @@
         "ext-xdebug": "*"
     },
     "scripts": {
-        "test": "XDEBUG_MODE=coverage ./vendor/bin/phpunit",
+        "test": "mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit",
         "coverage": "./scripts/source/coverage.sh",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
