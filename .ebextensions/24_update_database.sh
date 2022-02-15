@@ -11,6 +11,6 @@ echo "// 24_update_database.sh in progress \\"
     -p$RDS_PASSWORD \
     -h $RDS_HOSTNAME \
     $RDS_DB_NAME \
-    < scripts/database/upgrades/upgrade-00008.sql
+    < scripts/database/upgrades/upgrade-00009.sql
 
 echo "\\ 24_update_database.sh completed //"
