@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
+- A better morale graph UI
 
-
-## [0.57.x] - 2022-02-xx
+## [0.57.x] - 2022-02-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
+> - Happy Valentines'!
 > - Image for a SpotOn team
 > - Docker image for UAT: 100% passing
 
