@@ -36,6 +36,26 @@ cd ~/team_happiness_service
 wmake dev_shell
 ```
 
+### Tests
+```shell
+root@fac3eec00d3a:/var/www/src# composer test
+```
+
+Expected result:
+```shell
+> mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit
+PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+
+SSSSS..........................................................  63 / 156 ( 40%)
+............................................................... 126 / 156 ( 80%)
+..............................                                  156 / 156 (100%)
+
+Time: 47.83 seconds, Memory: 12.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 156, Assertions: 569, Skipped: 5.
+```
+
 ### Cloc
 ```shell
 root@19af8b5bfc22:/var/www/src# composer cloc
