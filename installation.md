@@ -28,6 +28,58 @@ wmake dev_shell
 ## Stop + remove containers
 `Ctrl` - C :)
 
+## Dev tools
+
+Within the web dev container:
+```shell script
+cd ~/team_happiness_service
+wmake dev_shell
+```
+
+### Cloc
+```shell
+root@19af8b5bfc22:/var/www/src# composer cloc
+> ./scripts/source/cloc.sh
+root@19af8b5bfc22:/var/www/src# ls -lrt
+total 2436
+...
+-rw-r--r--  1 root root    1432 Feb 15 18:08 cloc.json
+root@19af8b5bfc22:/var/www/src# cat cloc.json 
+```
+
+Extract of generated `cloc.json`:
+```json
+{
+  "header": {
+    "cloc_url": "github.com/AlDanial/cloc",
+    "cloc_version": "1.86",
+    "elapsed_seconds": 3.82402515411377,
+    "n_files": 285,
+    "n_lines": 64584,
+    "files_per_second": 74.5287984555765,
+    "lines_per_second": 16889.0102437016
+  },
+  "JavaScript": {
+    "nFiles": 29,
+    "blank": 2889,
+    "comment": 2541,
+    "code": 11320
+  },
+  "PHP": {
+    "nFiles": 145,
+    "blank": 2415,
+    "comment": 7075,
+    "code": 9747
+  },
+  "PO File": {
+    "nFiles": 7,
+    "blank": 1646,
+    "comment": 2132,
+    "code": 4070
+  }
+}
+```
+
 # Building the app
 
 ## Pre-requisites
