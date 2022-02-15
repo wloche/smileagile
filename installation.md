@@ -1,54 +1,40 @@
-# Installation (dev)
+# Development installation
 :smiling_imp: Dev only!! :smiling_imp:
 
-# Docker
+## Pre-requisites:
+- Git repo is cloned:`gh repo clone wloche/team_happiness_service`
+- docker is working / Docker Desktop
+  - [Docker Desktop overview](https://docs.docker.com/desktop/)
+  - [Install Docker Compose](https://docs.docker.com/compose/install/)
+
+## Create the docker image
 ```shell script
-cd scripts/docker
+cd ~/team_happiness_service
+make dev_image
 ```
 
-## Creating the apache-php image
+## Spin up the environment
 ```shell script
-docker build -t smileagile-webphp -f images/Dockerfile-php-apache .
-```
-
-## Starting the containers
-```shell script
-docker swarm leave --force
-docker swarm init
-docker stack deploy -c docker-compose.yml smileagile-dev
+cd ~/team_happiness_service
+APP_ROOT=$(dirname `pwd`) make dev
 ```
 
 ## Shell to apache-php
 ```shell script
-web_container_id=$(docker container ps | grep webphp | awk '{print $1}')
-docker exec -it "$web_container_id" /bin/bash
+cd ~/team_happiness_service
+wmake dev_shell
 ```
-
-# Docker Cleaning
-Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes)
-
-`docker system prune -a`
-
-`docker images -a |  grep "smile"`
-
-`docker rmi $(docker images -a -q)`
-
-`docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
 
 ## Stop + remove containers
-```shell
-docker stop $(docker ps -a -q)
-docker rm $(docker ps -a -q)
-```
+`Ctrl` - C :)
 
 # Building the app
 
 ## Pre-requisites
-- On your local machine:
--- git
--- docker
--- docker-compose: [Install Docker Compose](https://docs.docker.com/compose/install/)
--- A local copy of the repo: `gh repo clone wloche/team_happiness_service`
+- Git repo is cloned:`gh repo clone wloche/team_happiness_service`
+- docker is working / Docker Desktop
+    - [Docker Desktop overview](https://docs.docker.com/desktop/)
+    - [Install Docker Compose](https://docs.docker.com/compose/install/)
 - you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
 
 ## One single command!
@@ -112,11 +98,9 @@ git tag -f v0.56.0 26c9ef5
 git push --force origin v0.56.0
 ```
 
-## HowTo... Git
-
-### Update a tag
-https://www.toolsqa.com/git/git-delete-tag/
-```shell
-git tag -f v0.56.0 dbf3dded
-git push --force origin v0.56.0
-```
+# Cleanup Docker imagess and containers
+Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes)
+- `docker system prune -a`
+- `docker images -a |  grep "smile"`
+- `docker rmi $(docker images -a -q)`
+- `docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`

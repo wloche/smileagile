@@ -1,14 +1,9 @@
+# --- Docker compose file for development --
+# MySQL: jdbc:mysql://localhost:3360/team_happiness
+# Web: http://localhost:8080/health
 
-# cd scripts/docker; docker compose -p smileagile-dev -f docker-compose-dev.yml up -d
-
-# docker compose -p smileagile-dev ps
-# docker compose -p smileagile-dev stop; docker compose -p smileagile-dev -f docker-compose-dev.yml rm -f
-# docker compose -p smileagile-dev logs
-
-#  docker compose -p smileagile-dev -f docker-compose-dev.yml exec web-dev bash
-
-
-
+# set APP_ROOT to your own env, f.e. "$HOME/PhpstormProjects":
+# APP_ROOT="${HOME}/PhpstormProjects" make dev
 
 version: '3.8'
 services:
@@ -16,7 +11,6 @@ services:
   smileagile-db-dev:
     container_name: smileagile-db-dev
     image: mysql:5.7
-    #restart: always
     environment:
       - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_pwd
       - MYSQL_USER=dbuser
@@ -35,25 +29,15 @@ services:
     build:
       context: ./images
       dockerfile: Dockerfile-webapp-dev
-#      args:
-#        - APP_VERSION=0.57.1
-    #    image: php:8.0-apache
     image: smileagile/webapp-dev:latest
     environment:
       - RDS_HOSTNAME=smileagile-db-dev
       - RDS_USERNAME=thUser
       - RDS_PASSWORD=MySDB4TH
     volumes:
-      - ${HOME}/PhpstormProjects/team_happiness_service:/var/www/src
+      - ${APP_ROOT:-$HOME}/team_happiness_service:/var/www/src
     command: >
       bash -c "apache2-foreground"
-      #command: mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql; apache2-foreground
-      #entrypoint: "apache2-foreground"
-      #entrypoint: "apachectl start -D FOREGROUND"
-      #entrypoint: ["sh", "-c", "sleep 2073600"]
-
-    #    volumes:
-    #      - ./php/src:/var/www/html/
     ports:
       - 8080:80
     networks:
