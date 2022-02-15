@@ -38,9 +38,9 @@ services:
       context: ./images
       dockerfile: Dockerfile-webapp-uat
       args:
-        - APP_VERSION=0.57.0
+        - APP_VERSION=0.57.1
 #    image: php:8.0-apache
-    image: smileagile/webapp-uat:0.57.0
+    image: smileagile/webapp-uat:0.57.1
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
       - RDS_USERNAME=thUser
