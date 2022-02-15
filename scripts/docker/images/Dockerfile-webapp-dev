@@ -53,8 +53,8 @@ COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
 
 ## Env::isDev() => true
-RUN sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_DEV/g' /var/www/src/src/classes/Core/Env.php
-RUN mkdir /var/www/src/logs
-RUN touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
-RUN mkdir /var/www/src/logs/coverages; chmod go+w /var/www/src/logs/coverages
+CMD sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_DEV/g' /var/www/src/src/classes/Core/Env.php
+CMD mkdir /var/www/src/logs
+CMD touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
+CMD mkdir /var/www/src/logs/coverages; chmod go+w /var/www/src/logs/coverages
 #CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]

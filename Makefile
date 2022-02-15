@@ -30,6 +30,22 @@ endif
 
 #echo "docker=${DOCKER_COMPOSE}";
 
+dev:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-dev -f docker-compose-dev.yml up;
+
+dev_stop:
+	docker container stop -t 1 smileagile-web-dev;
+
+dev_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-dev -f docker-compose-dev.yml exec smileagile-web-dev bash;
+
+dev_image:
+	# Creating the image for build
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	docker build -t smileagile/php-7.4-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
+	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-dev:latest -f images/Dockerfile-webapp-dev .
 
 
 uat:
