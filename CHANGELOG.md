@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Added
 - [#728] Make /health resilient by @wloche | bug, DevOps
 - [#735] Make Tests passing in Docker by @wloche | DevOps, testing
+- [#723] Add a team image by @wloche | data-set, teams
 
 ### Updated
 - [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
