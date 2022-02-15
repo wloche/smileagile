@@ -1,0 +1,60 @@
+# Image to test the app
+#
+# Usage:
+# docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
+# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 - < Dockerfile-webapp-uat
+# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat -t params . --build-arg HOME=$HOME
+# docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:0.56.0 bash
+# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg HOME=$HOME .
+
+# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg APP_VERSION=0.56.0 .
+
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:7.4 bash
+
+
+
+FROM smileagile/php-7.4-apache:7.4
+
+#RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+#RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+RUN apt update
+#RUN apt install gh
+#RUN apt install -y python
+#RUN apt install -y python3-yaml
+
+RUN apt install -y w3m
+
+CMD rm -f /root/.gitconfig; touch /root/.gitconfig
+
+#RUN apt install -y default-jre
+
+# install xdebug
+RUN pecl install xdebug
+RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
+RUN docker-php-ext-enable xdebug
+
+# IP tools + MySQL client
+RUN apt-get install -y iputils-ping
+RUN apt-get install -y mariadb-client
+
+# install the app
+ARG APP_VERSION
+
+#ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
+#RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
+CMD cd /var/www/src/; composer update
+
+#RUN cd /var/www/src/; composer require -W phpunit/phpunit:7.5
+
+COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
+COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
+
+
+
+## Env::isDev() => true
+CMD sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_DEV/g' /var/www/src/src/classes/Core/Env.php
+CMD mkdir /var/www/src/logs
+CMD touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
+CMD mkdir /var/www/src/logs/coverages; chmod go+w /var/www/src/logs/coverages
+#CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]

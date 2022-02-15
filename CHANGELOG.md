@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale graph UI
 
+## [0.58.x] - 2022-02-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/59)
+> - Dev environment fully operational
+
+## Added
+- [#743] Refactor the docker compose for dev by @wloche | DevOps, onboarding
+
 ## [0.57.x] - 2022-02-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
 > - Happy Valentines'!
