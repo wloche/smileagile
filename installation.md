@@ -79,6 +79,30 @@ cd ~/team_happiness_service
 make clean
 ```
 
+# Testing the app
+```shell
+cd ~/team_happiness_service
+make build
+make uat_image
+make uat
+```
+
+```shell
+make uat_shell
+root@2dee0858d927:/var/www/src# composer test
+> XDEBUG_MODE=coverage ./vendor/bin/phpunit
+PHPUnit 7.5.0 by Sebastian Bergmann and contributors.
+
+SSSSS..........................................................  63 / 156 ( 40%)
+............................................................... 126 / 156 ( 80%)
+..............................                                  156 / 156 (100%)
+
+Time: 4.67 seconds, Memory: 12.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 156, Assertions: 569, Skipped: 5.
+```
+
 ## HowTo... Git
 
 ### Update a tag
