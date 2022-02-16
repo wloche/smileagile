@@ -5,7 +5,7 @@
 
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-PHP_VERSION=7.4
+PHP_VERSION=8.1
 APP_VERSION=0.57.1
 
 
@@ -82,7 +82,7 @@ uat_image:
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	cp "${HOME}/happy_zips/team_happiness-${APP_VERSION}.zip" images; \
-	docker build -t smileagile/php-7.4-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
+	docker build -t smileagile/php-${PHP_VERSION}-apache:latest - < images/Dockerfile-php-${PHP_VERSION}-apache; \
 	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} -f images/Dockerfile-webapp-uat --build-arg APP_VERSION=${APP_VERSION} .
 
 	# docker run -ti --rm smileagile/webapp-uat:0.56.0 bash
