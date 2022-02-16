@@ -100,6 +100,40 @@ Extract of generated `cloc.json`:
 }
 ```
 
+## Tests Coverage
+```shell
+root@15e28dc69410:/var/www/src# composer coverage
+> ./scripts/source/coverage.sh
+Erasing any previous reports and logs
+PHPUnit in action!
+PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+
+SSSSS..........................................................  63 / 156 ( 40%)
+............................................................... 126 / 156 ( 80%)
+..............................                                  156 / 156 (100%)
+
+Time: 32.42 seconds, Memory: 12.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 156, Assertions: 569, Skipped: 5.
+Generating the doc
+/var/www/src/scripts/source
+Processing coverage (1/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1644977360.9306.json
+Processing coverage (1/104) from IntegrationTests_CleanupTest_getTeam-1644977360.9306
+Processing coverage (2/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1644977361.8185.json
+...
+Processing coverage (103/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #4-1644977392.2143
+Processing coverage (104/104) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368.json
+Processing coverage (104/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368
+Generating final report...
+Report generated successfully
+Check out ~/docs/coverage-report
+```
+
+Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
+![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
+
+
 # Building the app
 
 ## Pre-requisites
