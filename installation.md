@@ -159,6 +159,50 @@ Generating .pot file based on ViewsController.php files
 
 > Generates `.pot` files into `src/locale`. Then use your best `.po` editor to add translations.
 
+## PHP Documentation
+> `composer doc` or `./scripts/source/phpdoc.sh`:
+```shell
+phpDocumentor v3.3.1-rc@05fc413
+
+Parsing files
+
+   1/146 [>---------------------------]   0%
+  15/146 [==>-------------------------]  10%
+  30/146 [=====>----------------------]  20%
+ [../..]
+ 132/146 [=========================>--]  90%
+ 146/146 [============================] 100%
+Applying transformations (can take a while)
+
+  1/21 [=>--------------------------]   4%
+  2/21 [==>-------------------------]   9%
+  3/21 [====>-----------------------]  14%
+ [../..]
+ 19/21 [=========================>--]  90%
+ 21/21 [============================] 100%
+All done in 1 minute 2 seconds!
+```
+
+> Watch out the Class Diagram!
+![phpdoc](public/images/documentation/code-phpdoc.png)
+
+### Errors
+> In case `docker` is not installed:
+```shell
+composer doc
+> ./scripts/source/phpdoc.sh
+FATAL ERROR: docker could not be found (status 0)
+Script ./scripts/source/phpdoc.sh handling the doc event returned with error code 1
+```
+
+> When you run it from a `docker` container:
+```shell
+root@0a5792ec1f2c:/var/www/src# composer doc
+> ./scripts/source/phpdoc.sh
+FATAL ERROR: Run this command within your host './scripts/source/phpdoc.sh' instead of this container. (status 0)
+Script ./scripts/source/phpdoc.sh handling the doc event returned with error code 1
+```
+
 # Building the app
 
 ## Pre-requisites
