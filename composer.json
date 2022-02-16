@@ -39,12 +39,14 @@
         "ext-xdebug": "*"
     },
     "scripts": {
-        "test": "XDEBUG_MODE=coverage ./vendor/bin/phpunit",
+        "test": "mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit",
         "coverage": "./scripts/source/coverage.sh",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
-        "release": "./scripts/source/release.sh",
-        "swagger": "./scripts/source/swagger.sh",
+        "release": [
+            "echo 'Deprecated: use 'make build' instead.'",
+            "exit 1"
+        ],
         "i18n": "./scripts/source/i18n.sh",
         "emails": "./src/templates/emails/mjml/mjml.sh",
         "deploy": "./scripts/source/deploy.sh",

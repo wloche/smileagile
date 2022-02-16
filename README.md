@@ -15,17 +15,17 @@ Being French, my scale starts at 0. For 2 reasons:
 * Starting at 0, my teammates have to choose between 2 which is below the average and 3, above it.
 
 ### The Happy team
-![alt test](public/images/documentation/chart-happy.png)
+![Happy team morale](public/images/documentation/chart-happy.png)
 This team is around 4 which is fantastic!
 The had an extra developer at the sprint 16 which caused some flux on the previous sprint but then kept the mood high!
 
 ### The Grumpy team
-![alt test](public/images/documentation/chart-grumpy.png)
+![Grumpy team morale](public/images/documentation/chart-grumpy.png)
 Because not all the teams are happy, it's important to measure the emerging trends.
 The next step is to identify the causes: is it a shared feeling or coming from a few teammates?
 
 ### The Undecided team
-![alt test](public/images/documentation/chart-undecided.png)
+![Undecided team morale](public/images/documentation/chart-undecided.png)
 Finally, especially when starting a team from scratch, the team is not stabilized yet. Everybody is gauging her/his peers and seniors.
 
 # Installation

@@ -28,6 +28,181 @@ wmake dev_shell
 ## Stop + remove containers
 `Ctrl` - C :)
 
+## Dev tools
+
+Within the web dev container:
+```shell script
+cd ~/team_happiness_service
+wmake dev_shell
+```
+
+### Tests
+```shell
+root@fac3eec00d3a:/var/www/src# composer test
+```
+
+Expected result:
+```shell
+> mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit
+PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+
+SSSSS..........................................................  63 / 156 ( 40%)
+............................................................... 126 / 156 ( 80%)
+..............................                                  156 / 156 (100%)
+
+Time: 47.83 seconds, Memory: 12.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 156, Assertions: 569, Skipped: 5.
+```
+
+### Cloc
+```shell
+root@19af8b5bfc22:/var/www/src# composer cloc
+> ./scripts/source/cloc.sh
+root@19af8b5bfc22:/var/www/src# ls -lrt
+total 2436
+...
+-rw-r--r--  1 root root    1432 Feb 15 18:08 cloc.json
+root@19af8b5bfc22:/var/www/src# cat cloc.json 
+```
+
+Extract of generated `cloc.json`:
+```json
+{
+  "header": {
+    "cloc_url": "github.com/AlDanial/cloc",
+    "cloc_version": "1.86",
+    "elapsed_seconds": 3.82402515411377,
+    "n_files": 285,
+    "n_lines": 64584,
+    "files_per_second": 74.5287984555765,
+    "lines_per_second": 16889.0102437016
+  },
+  "JavaScript": {
+    "nFiles": 29,
+    "blank": 2889,
+    "comment": 2541,
+    "code": 11320
+  },
+  "PHP": {
+    "nFiles": 145,
+    "blank": 2415,
+    "comment": 7075,
+    "code": 9747
+  },
+  "PO File": {
+    "nFiles": 7,
+    "blank": 1646,
+    "comment": 2132,
+    "code": 4070
+  }
+}
+```
+
+## Tests Coverage
+```shell
+root@15e28dc69410:/var/www/src# composer coverage
+> ./scripts/source/coverage.sh
+Erasing any previous reports and logs
+PHPUnit in action!
+PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+
+SSSSS..........................................................  63 / 156 ( 40%)
+............................................................... 126 / 156 ( 80%)
+..............................                                  156 / 156 (100%)
+
+Time: 32.42 seconds, Memory: 12.00 MB
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 156, Assertions: 569, Skipped: 5.
+Generating the doc
+/var/www/src/scripts/source
+Processing coverage (1/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1644977360.9306.json
+Processing coverage (1/104) from IntegrationTests_CleanupTest_getTeam-1644977360.9306
+Processing coverage (2/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1644977361.8185.json
+...
+Processing coverage (103/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #4-1644977392.2143
+Processing coverage (104/104) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368.json
+Processing coverage (104/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368
+Generating final report...
+Report generated successfully
+Check out ~/docs/coverage-report
+```
+
+Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
+![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
+
+## Generating the emails templates
+```shell
+root@15e28dc69410:/var/www/src# composer emails
+> ./src/templates/emails/mjml/mjml.sh
+```
+
+> Generates `.html` files into `src/templates/emails`, based on `.mjml` files in `src/templates/emails/mjml`.
+
+## Generating the .POT files
+```shell
+oot@0a5792ec1f2c:/var/www/src# composer i18n
+> ./scripts/source/i18n.sh
+Erasing any previous cache
+Generating PHP files based from TWIG templates
+> changelog-og.html
+> changelog.html
+> emails/layout.html
+[../..]
+> vote.html
+Generating .pot file based on TWIG templates files
+Generating vote.pot only
+Generating .pot file based on ViewsController.php files
+```
+
+> Generates `.pot` files into `src/locale`. Then use your best `.po` editor to add translations.
+
+## PHP Documentation
+> `composer doc` or `./scripts/source/phpdoc.sh`:
+```shell
+phpDocumentor v3.3.1-rc@05fc413
+
+Parsing files
+
+   1/146 [>---------------------------]   0%
+  15/146 [==>-------------------------]  10%
+  30/146 [=====>----------------------]  20%
+ [../..]
+ 132/146 [=========================>--]  90%
+ 146/146 [============================] 100%
+Applying transformations (can take a while)
+
+  1/21 [=>--------------------------]   4%
+  2/21 [==>-------------------------]   9%
+  3/21 [====>-----------------------]  14%
+ [../..]
+ 19/21 [=========================>--]  90%
+ 21/21 [============================] 100%
+All done in 1 minute 2 seconds!
+```
+
+> Watch out the Class Diagram!
+![phpdoc](public/images/documentation/code-phpdoc.png)
+
+### Errors
+> In case `docker` is not installed:
+```shell
+composer doc
+> ./scripts/source/phpdoc.sh
+FATAL ERROR: docker could not be found (status 0)
+Script ./scripts/source/phpdoc.sh handling the doc event returned with error code 1
+```
+
+> When you run it from a `docker` container:
+```shell
+root@0a5792ec1f2c:/var/www/src# composer doc
+> ./scripts/source/phpdoc.sh
+FATAL ERROR: Run this command within your host './scripts/source/phpdoc.sh' instead of this container. (status 0)
+Script ./scripts/source/phpdoc.sh handling the doc event returned with error code 1
+```
+
 # Building the app
 
 ## Pre-requisites

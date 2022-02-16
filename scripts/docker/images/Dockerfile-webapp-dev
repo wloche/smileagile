@@ -38,19 +38,17 @@ RUN docker-php-ext-enable xdebug
 RUN apt-get install -y iputils-ping
 RUN apt-get install -y mariadb-client
 
-# install the app
-ARG APP_VERSION
+# Dev tools
+RUN apt-get install -y cloc
+RUN apt-get install -y nodejs npm
+RUN npm install mjml
+RUN apt-get install -y gettext
 
-#ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
-#RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
+# setup the app
 CMD cd /var/www/src/; composer update
-
-#RUN cd /var/www/src/; composer require -W phpunit/phpunit:7.5
 
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
-
-
 
 ## Env::isDev() => true
 CMD sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_DEV/g' /var/www/src/src/classes/Core/Env.php

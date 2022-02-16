@@ -100,7 +100,7 @@ class App
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
-        if (Env::isUat()) {
+        if (!Env::isProd()) {
             $app->addMiddleware(new \Core\Middleware\XdebugCoverage($container));
         }
 

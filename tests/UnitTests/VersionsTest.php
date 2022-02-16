@@ -7,17 +7,17 @@
 
 namespace Tests\UnitTests;
 
-use PHPUnit\Framework\TestCase;
 use Core\Version;
 use Core\Versions;
 use Core\Exception\Runtime;
+use Tests\Core\UnitTest;
 
 /**
  * Class VersionsTest
  *
  * @package Tests\UnitTests
  */
-class VersionsTest extends TestCase
+class VersionsTest extends UnitTest
 {
 
     /**
