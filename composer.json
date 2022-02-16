@@ -43,7 +43,10 @@
         "coverage": "./scripts/source/coverage.sh",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",
-        "release": "./scripts/source/release.sh",
+        "release": [
+            "echo 'Deprecated: use 'make build' instead.'",
+            "exit 1"
+        ],
         "swagger": "./scripts/source/swagger.sh",
         "i18n": "./scripts/source/i18n.sh",
         "emails": "./src/templates/emails/mjml/mjml.sh",
