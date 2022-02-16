@@ -8,6 +8,8 @@ die() {
   exit 1
 }
 
+die "Deprecated: use 'make build' instead, then the 'eb deploy' will show up."
+
 cd "$(dirname "$0")" || die "Cannot change dir"
 cd ../..
 
