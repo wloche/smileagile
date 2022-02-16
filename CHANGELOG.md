@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Added
 - [#743] Refactor the docker compose for dev by @wloche | DevOps, onboarding
+- [#745] Follow-up for dev env by @wloche | DevOps, onboarding
 
 ## [0.57.x] - 2022-02-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
