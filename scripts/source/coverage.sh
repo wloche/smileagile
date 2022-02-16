@@ -21,7 +21,7 @@ mkdir -p ../../docs/coverage-report || die "Cannot create ~/docs/coverage-report
 
 echo "PHPUnit in action!"
 cd ../..
-vendor/bin/phpunit --colors=always || die "phpunit failed"
+export XDEBUG_MODE=coverage; vendor/bin/phpunit --colors=always || die "phpunit failed"
 
 echo "Generating the doc"
 cd - || die "Cannot go the the previous directory!"
