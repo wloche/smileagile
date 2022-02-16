@@ -141,6 +141,24 @@ root@15e28dc69410:/var/www/src# composer emails
 
 > Generates `.html` files into `src/templates/emails`, based on `.mjml` files in `src/templates/emails/mjml`.
 
+## Generating the .POT files
+```shell
+oot@0a5792ec1f2c:/var/www/src# composer i18n
+> ./scripts/source/i18n.sh
+Erasing any previous cache
+Generating PHP files based from TWIG templates
+> changelog-og.html
+> changelog.html
+> emails/layout.html
+[../..]
+> vote.html
+Generating .pot file based on TWIG templates files
+Generating vote.pot only
+Generating .pot file based on ViewsController.php files
+```
+
+> Generates `.pot` files into `src/locale`. Then use your best `.po` editor to add translations.
+
 # Building the app
 
 ## Pre-requisites
