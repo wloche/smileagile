@@ -7,7 +7,9 @@
 
 namespace Tests\IntegrationTests;
 
+use Core\Exception\Range;
 use GuzzleHttp\Exception\BadResponseException;
+use PHPUnit\Framework\TestCase;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
 
@@ -231,9 +233,164 @@ class VoteTest extends IntegrationTest
     }
 
     /**
-     * Delete Votes
+     * Get the morale chart for the team (no closed survey)
      *
      * @test
+     *
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getEmptyChart(\Teams\Entity $team): void
+    {
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=just-be-happy.png");
+        $this->assertEquals(200, $response->getStatusCode(), 'Wrongly HTTP error code expected');
+        $this->assertEquals(
+            'image/png',
+            $response->getHeader('Content-Type')[0],
+            'Wrongly Content-Type expected');
+        $this->assertEquals(
+            'inline; filename=" just-be-happy.png"',
+            $response->getHeader('Content-Disposition')[0],
+            'Wrongly Content-Disposition expected');
+    }
+
+    /**
+     * Get no comments for the team (no closed survey)
+     *
+     * @test
+     *
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     * s
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getNoComments(\Teams\Entity $team): void
+    {
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/comments");
+        $this->assertEquals(200, $response->getStatusCode(), 'Wrongly HTTP error code expected');
+        $this->assertEquals(
+            'text/html; charset=UTF-8',
+            $response->getHeader('Content-Type')[0],
+            'Wrongly Content-Type expected');
+        $this->assertStringContainsString('You have no votes on this team', $response->getBody());
+    }
+
+    /**
+     * Test PATCH /api/surveys/{survey_uuid}
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends initiateTeam
+     *
+     * @param \Surveys\Entity $survey
+     * @param \Teams\Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     */
+    public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $teamTest->closeSurvey($survey, $team);
+        $teamTest->tearDown();
+    }
+
+
+    /**
+     * Serial valid vote poster... but on closed survey
+     *
+     * @test
+     * @depends      initiateSurvey
+     * @dataProvider validVotesProvider
+     *
+     * @param int $happiness Happiness (from invalidVotesProvider())
+     * @param string $comment Comment (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey Survey
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function postValidVotesOnClosedSurvey($happiness, $comment, \Surveys\Entity $survey): void
+    {
+        try {
+            $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => ['happiness' => $happiness, 'comment' => $comment]
+                ]
+            );
+            $this->fail('Expected a : ' . $response->getMessage());
+        } catch (BadResponseException $e) {
+            $this->assertEquals(409, $e->getCode());
+        }
+    }
+
+    /**
+     * Get the morale chart for the team
+     *
+     * @test
+     *
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getChart(\Teams\Entity $team): void
+    {
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=just-be-happy.png");
+        $this->assertEquals(200, $response->getStatusCode(), 'Wrongly HTTP error code expected');
+        $this->assertEquals(
+            'image/png',
+            $response->getHeader('Content-Type')[0],
+            'Wrongly Content-Type expected');
+        $this->assertEquals(
+            'inline; filename=" just-be-happy.png"',
+            $response->getHeader('Content-Disposition')[0],
+            'Wrongly Content-Disposition expected');
+    }
+
+    /**
+     * Get the comments for the team
+     *
+     * @test
+     *
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     * s
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getComments(\Teams\Entity $team): void
+    {
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/comments");
+        $this->assertEquals(200, $response->getStatusCode(), 'Wrongly HTTP error code expected');
+        $this->assertEquals(
+            'text/html; charset=UTF-8',
+            $response->getHeader('Content-Type')[0],
+            'Wrongly Content-Type expected');
+        $this->assertStringNotContainsString('You have no votes on this team', $response->getBody());
+    }
+
+    /**
+     * Delete Votes
+     *
+     * @ test
      * @depends initiateSurvey
      *
      * @param \Surveys\Entity $survey
@@ -255,7 +412,7 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
+     * @ test
      *
      * @depends initiateSurvey
      * @depends initiateTeam
@@ -278,7 +435,7 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
+     * @ test
      *
      * @depends initiateTeam
      *
