@@ -305,7 +305,6 @@ class VoteTest extends IntegrationTest
         $teamTest->tearDown();
     }
 
-
     /**
      * Serial valid vote poster... but on closed survey
      *
@@ -385,6 +384,28 @@ class VoteTest extends IntegrationTest
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
         $this->assertStringNotContainsString('You have no votes on this team', $response->getBody());
+    }
+
+    /**
+     * Test PATCH /api/surveys/{survey_uuid}
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends initiateTeam
+     *
+     * @param \Surveys\Entity $survey
+     * @param \Teams\Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     */
+    public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $teamTest->reOpenSurvey($survey, $team);
+        $teamTest->tearDown();
     }
 
     /**
