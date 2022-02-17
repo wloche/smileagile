@@ -411,7 +411,7 @@ class VoteTest extends IntegrationTest
     /**
      * Delete Votes
      *
-     * @ test
+     * @test
      * @depends initiateSurvey
      *
      * @param \Surveys\Entity $survey
@@ -433,7 +433,7 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @ test
+     * @test
      *
      * @depends initiateSurvey
      * @depends initiateTeam
@@ -456,7 +456,7 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @ test
+     * @test
      *
      * @depends initiateTeam
      *
