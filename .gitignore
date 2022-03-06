@@ -21,3 +21,6 @@ logs/
 
 # Documentation related
 /cloc.json
+
+# env settings
+/.web.env

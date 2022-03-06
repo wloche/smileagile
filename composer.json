@@ -22,7 +22,8 @@
         "phpmailer/phpmailer": "^6.1",
         "laminas/laminas-permissions-acl": "^2.7",
         "ext-libxml": "*",
-        "ext-simplexml": "*"
+        "ext-simplexml": "*",
+        "aws/aws-sdk-php": "^3.209"
     },
     "autoload": {
         "psr-4": {
@@ -35,7 +36,6 @@
         "phpunit/phpunit": "^7",
         "zircote/swagger-php": "^3.0",
         "ext-curl": "^7.2",
-        "aws/aws-sdk-php": "^3.133",
         "ext-xdebug": "*"
     },
     "scripts": {
