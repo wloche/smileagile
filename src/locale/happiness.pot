@@ -1067,7 +1067,7 @@ msgstr ""
 msgid ""
 "Besides a long lasting bug (preventing your team image to be kept after a "
 "deployment, WIP!), I covered my former teammates needs a well as mine, "
-"including: HTTPS are implemented, teams dashboard, morale chart combining "
+"including: implementing HTTPS, teams dashboard, morale chart combining "
 "multiple teams and even sharing teams, so you can enjoy some time off."
 msgstr ""
 

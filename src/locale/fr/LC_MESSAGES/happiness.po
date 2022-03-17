@@ -1172,7 +1172,7 @@ msgstr "Si finalisé signifie sa fin de vie… et bien non !"
 
 #: /tmp/cache/i18n/guest.home.html.php:269
 msgid "That being said, I use it for quite some time, along peers."
-msgstr ""
+msgstr "Cela dit, mes pairs et moi-même l’utilisons depuis quelques années."
 
 #: /tmp/cache/i18n/guest.home.html.php:276
 msgid "Any missing features?"
@@ -1184,13 +1184,13 @@ msgstr "klaxon"
 
 #: /tmp/cache/i18n/guest.home.html.php:285
 msgid "Your feedback is more than welcome!"
-msgstr "Tes commentaires et retours d’expérience sont bienvenus !"
+msgstr "Tes commentaires et retours d’expérience sont les bienvenus !"
 
 #: /tmp/cache/i18n/guest.home.html.php:291
 msgid ""
 "Besides a long lasting bug (preventing your team image to be kept after a "
 "deployment, WIP!), I covered my former teammates needs a well as mine, "
-"including: HTTPS are implemented, teams dashboard, morale chart combining "
+"including: implementing HTTPS, teams dashboard, morale chart combining "
 "multiple teams and even sharing teams, so you can enjoy some time off."
 msgstr ""
 "Il me reste un bug de longue durée (empêchant de conserver l’image de ton "
@@ -1205,6 +1205,8 @@ msgid ""
 "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the "
 "product, especially the morale chart!"
 msgstr ""
+"La UI/UX n’est pas mon point fort ! Tes idées et retours sont les bienvenus, "
+"en particulier le graphique !"
 
 #: /tmp/cache/i18n/guest.home.html.php:304
 msgid "Are the votes really anonymous?"
