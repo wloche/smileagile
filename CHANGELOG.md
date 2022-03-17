@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#745] Follow-up for dev env by @wloche | DevOps, onboarding
 - [#748] Improve Test Coverage by @wloche | testing
 
+### Updated
+- [#752] Update homepage wording by @wloche | documentation
+
 ## [0.57.x] - 2022-02-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
 > - Happy Valentines'!
