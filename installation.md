@@ -22,7 +22,7 @@ APP_ROOT=$(dirname `pwd`) make dev
 ## Shell to apache-php
 ```shell script
 cd ~/team_happiness_service
-wmake dev_shell
+APP_ROOT=$(dirname `pwd`) make dev_shell
 ```
 
 ## Stop + remove containers
@@ -33,7 +33,7 @@ wmake dev_shell
 Within the web dev container:
 ```shell script
 cd ~/team_happiness_service
-wmake dev_shell
+make dev_shell
 ```
 
 ### Tests

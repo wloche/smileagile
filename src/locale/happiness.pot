@@ -51,7 +51,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:158
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:59
 #: /tmp/cache/i18n/layout.html.php:411 src/classes/Admin/ApiController.php:43
-#: src/classes/Core/Locale.php:241
+#: src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
 
@@ -567,18 +567,18 @@ msgid "Cookie"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:196
-#: /tmp/cache/i18n/guest.home.html.php:322
+#: /tmp/cache/i18n/guest.home.html.php:323
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:199
-#: /tmp/cache/i18n/guest.home.html.php:325
+#: /tmp/cache/i18n/guest.home.html.php:326
 msgid "Which applies to scrum masters only."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:202
-#: /tmp/cache/i18n/guest.home.html.php:331
+#: /tmp/cache/i18n/guest.home.html.php:332
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
@@ -1048,97 +1048,96 @@ msgid "Nope, as finalized might mean... its end of life!"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:269
-msgid ""
-"That being said, though fully operational for my teams, it's still in beta."
+msgid "That being said, I use it for quite some time, along peers."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:276
-msgid "What is missing to make it production ready?"
+msgid "Any missing features?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:281
-msgid "Authentication and HTTPS are implemented, huge step achieved!"
+msgid "bull horn"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:284
+#: /tmp/cache/i18n/guest.home.html.php:285
+msgid "Your feedback is more than welcome!"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:291
 msgid ""
-"The team dashboard for the scrum master is complete, including the comments "
-"visualization along with the votes."
+"Besides a long lasting bug (preventing your team image to be kept after a "
+"deployment, WIP!), I covered my former teammates needs a well as mine, "
+"including: implementing HTTPS, teams dashboard, morale chart combining "
+"multiple teams and even sharing teams, so you can enjoy some time off."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:290
+#: /tmp/cache/i18n/guest.home.html.php:297
 msgid ""
-"The user registration has been initiated, including the users "
-"administration... sending emails is still in sandbox mode."
+"UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the "
+"product, especially the morale chart!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:296
-msgid ""
-"Dedicated image per team to share it via the OG tags... is there but crushed "
-"after each release, booh!"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.home.html.php:303
+#: /tmp/cache/i18n/guest.home.html.php:304
 msgid "Are the votes really anonymous?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:308
+#: /tmp/cache/i18n/guest.home.html.php:309
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:311
+#: /tmp/cache/i18n/guest.home.html.php:312
 msgid ""
 "As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:314
+#: /tmp/cache/i18n/guest.home.html.php:315
 msgid ""
 "The local storage is used to avoid voting twice. Only the survey UUID is "
 "stored, not even the actual vote neither the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:319
+#: /tmp/cache/i18n/guest.home.html.php:320
 msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:328
+#: /tmp/cache/i18n/guest.home.html.php:329
 msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:337
+#: /tmp/cache/i18n/guest.home.html.php:338
 msgid "More about the storage usage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:344
+#: /tmp/cache/i18n/guest.home.html.php:345
 msgid "What is the licence?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:349
+#: /tmp/cache/i18n/guest.home.html.php:350
 msgid "The code is under the"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:352
+#: /tmp/cache/i18n/guest.home.html.php:353
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:359
+#: /tmp/cache/i18n/guest.home.html.php:360
 msgid "So, is is free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:364
+#: /tmp/cache/i18n/guest.home.html.php:365
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:367
+#: /tmp/cache/i18n/guest.home.html.php:368
 msgid ""
 "I'm planning on proposing a cheap pricing, not to make tons of profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:370
+#: /tmp/cache/i18n/guest.home.html.php:371
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
@@ -1226,7 +1225,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:132
 #: /tmp/cache/i18n/organization.html.php:278
 #: /tmp/cache/i18n/organization-shared.html.php:279
-#: /tmp/cache/i18n/poker.cards.html.php:114 /tmp/cache/i18n/survey.html.php:258
+#: /tmp/cache/i18n/poker.cards.html.php:86 /tmp/cache/i18n/survey.html.php:258
 #: /tmp/cache/i18n/team.html.php:410 /tmp/cache/i18n/user.html.php:597
 #: /tmp/cache/i18n/user.html.php:648 /tmp/cache/i18n/users.auth.html.php:155
 #: /tmp/cache/i18n/users.forgotten-password.html.php:112
@@ -1846,11 +1845,11 @@ msgstr ""
 msgid "You have no organizations yet."
 msgstr ""
 
-#: /tmp/cache/i18n/poker.cards.html.php:79
+#: /tmp/cache/i18n/poker.cards.html.php:51
 msgid "Your estimate"
 msgstr ""
 
-#: /tmp/cache/i18n/poker.cards.html.php:129
+#: /tmp/cache/i18n/poker.cards.html.php:101
 msgid "Your team's estimates"
 msgstr ""
 
