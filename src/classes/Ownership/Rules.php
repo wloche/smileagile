@@ -12,8 +12,6 @@ namespace Ownership;
  * Class Rules
  *
  * @package Ownership
- *
- * @todo Wil: Write UT
  */
 class Rules
 {
