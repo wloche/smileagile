@@ -7,6 +7,7 @@
 
 namespace Users;
 
+use Core\Exception\Conflict;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime as RuntimeException;
@@ -419,15 +420,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getIsSharingTeamsWithPeers(): int
     {
-        return $this->is_sharing_teams_with_peers;
+        return (int) ($this->is_sharing_teams_with_peers && !$this->isRestrictedEmail());
     }
+
     /**
      * Set is_sharing_teams_with_peers
      * @param int $is_sharing_teams_with_peers
      * @return string
+     * @throws Conflict
      */
     public function setIsSharingTeamsWithPeers($is_sharing_teams_with_peers): self
     {
+        if ($this->isRestrictedEmail() && $is_sharing_teams_with_peers) {
+            throw new Conflict("Cannot share teams with peers due to email restriction");
+        }
         $this->is_sharing_teams_with_peers = (int) (bool) $is_sharing_teams_with_peers;
         return $this;
     }
@@ -438,15 +444,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getIsSharingTeamsAcrossOrg(): int
     {
-        return $this->is_sharing_teams_across_org;
+        return (int) ($this->is_sharing_teams_across_org && !$this->isRestrictedEmail());
     }
+
     /**
      * Set is_sharing_teams_across_org
      * @param int $is_sharing_teams_across_org
      * @return string
+     * @throws Conflict
      */
     public function setIsSharingTeamsAcrossOrg($is_sharing_teams_across_org): self
     {
+        if ($this->isRestrictedEmail() && $is_sharing_teams_across_org) {
+            throw new Conflict("Cannot share teams across org due to email restriction");
+        }
         $this->is_sharing_teams_across_org = (int) (bool) $is_sharing_teams_across_org;
         return $this;
     }
@@ -468,6 +479,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getDomainName(): string
     {
         return substr(strrchr($this->getEmail(), "@"), 1);
+    }
+
+    /**
+     * Is the restricted Domain Name for co-ownership
+     * @uses \Ownership\Rules
+     * @return bool
+     */
+    public function isRestrictedEmail(): bool
+    {
+        return \Ownership\Rules::isRestrictedDomainNames($this->getEmail());
     }
 
     /**
