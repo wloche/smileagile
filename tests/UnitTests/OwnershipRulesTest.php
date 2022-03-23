@@ -38,7 +38,7 @@ class OwnershipRulesTest extends UnitTest
             ['wloche@live.fr'],
             ['wloche@zoho.com'],
             ['wloche@yahoo.fr'],
-            ['wloche@aol.fr']
+            ['wloche@aol.fr'],
         ];
     }
 
@@ -69,6 +69,7 @@ class OwnershipRulesTest extends UnitTest
             ['wilfried.loche@bmwgroup.com'],
             ['wilfried.loche@expedia.com'],
             ['wloche@spoton.com'],
+            [''],
         ];
     }
 
