@@ -111,7 +111,8 @@ class ViewsController extends \Core\Controller\Views
     public function signup(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.signup.html', [
-            'page_title' => _('Signing up')
+            'page_title' => _('Signing up'),
+            'restricted_domain_names' => \Ownership\Rules::getRestrictedDomainNames()
         ]);
 
         return $response;

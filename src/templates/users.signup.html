@@ -45,6 +45,20 @@ Create a survey for a team
                 </div>
                 <div class="field-body">
                     <div class="field">
+                        <div class="notification is-info is-light has-text-justified">
+                            <p>
+                                <i class="fa-solid fa-note-sticky"></i>
+                                {% trans "Note the email domain name is important." %}
+                            </p>
+                            <p>
+                                {% trans "I encourage you to use your corporate email, so you can share your teams across your company." %}
+                                {% trans "Any emails matching the following domain names won't be able to do so:" %}
+                                {% for domain in restricted_domain_names %}
+                                    <span class="tag is-info">{{ domain }}*</span>
+                                {% endfor %}
+                            </p>
+                        </div>
+
                         <p class="control has-icons-left">
                             <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete="email">
                             <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
