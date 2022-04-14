@@ -16,7 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > - Dev environment fully operational
 
 ### Added
-- [#752] Update homepage wording by @wloche | documentation
 - [#743] Refactor the docker compose for dev by @wloche | DevOps, onboarding
 - [#745] Follow-up for dev env by @wloche | DevOps, onboarding
 - [#748] Improve Test Coverage by @wloche | testing
