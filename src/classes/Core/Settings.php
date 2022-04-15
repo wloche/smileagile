@@ -147,6 +147,18 @@ final class Settings implements \ArrayAccess
     }
 
     /**
+     * Is Maintenance?
+     *
+     * @return bool
+     */
+    public static function isUnderMaintenance(): bool
+    {
+        return false;
+        $settings = self::getInstance();
+        return $settings->env->is_under_maintenance;
+    }
+
+    /**
      * Retrieve a value and return $default if there is no element set.
      *
      * @param  string $name

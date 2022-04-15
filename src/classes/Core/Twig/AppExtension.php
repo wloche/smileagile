@@ -8,6 +8,7 @@
 namespace Core\Twig;
 
 use Core\Exception\Runtime;
+use Core\Settings;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 use Auth\AclMiddleware;
@@ -56,22 +57,25 @@ class AppExtension extends AbstractExtension
      * - @uses aclPermission()
      * - @uses isLogged()
      * - @uses hasRole()
+     * - @uses isMSIE()
+     * - @uses isUnderMaintenance()
      *
      * @return array
      */
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('serviceVersion',    [$this, 'serviceVersion']),
-            new TwigFunction('serviceName',       [$this, 'serviceName']),
-            new TwigFunction('adminName',         [$this, 'adminName']),
-            new TwigFunction('adminEmail',        [$this, 'adminEmail']),
-            new TwigFunction('adminEmailSubject', [$this, 'adminEmailSubject']),
-            new TwigFunction('currentLocale',     [$this, 'currentLocale']),
-            new TwigFunction('aclPermission',     [$this, 'aclPermission']),
-            new TwigFunction('isLogged',          [$this, 'isLogged']),
-            new TwigFunction('hasRole',           [$this, 'hasRole']),
-            new TwigFunction('isMSIE',   [$this, 'isMSIE']),
+            new TwigFunction('serviceVersion',     [$this, 'serviceVersion']),
+            new TwigFunction('serviceName',        [$this, 'serviceName']),
+            new TwigFunction('adminName',          [$this, 'adminName']),
+            new TwigFunction('adminEmail',         [$this, 'adminEmail']),
+            new TwigFunction('adminEmailSubject',  [$this, 'adminEmailSubject']),
+            new TwigFunction('currentLocale',      [$this, 'currentLocale']),
+            new TwigFunction('aclPermission',      [$this, 'aclPermission']),
+            new TwigFunction('isLogged',           [$this, 'isLogged']),
+            new TwigFunction('hasRole',            [$this, 'hasRole']),
+            new TwigFunction('isMSIE',             [$this, 'isMSIE']),
+            new TwigFunction('isUnderMaintenance', [$this, 'isUnderMaintenance']),
         ];
     }
 
@@ -198,6 +202,16 @@ class AppExtension extends AbstractExtension
             preg_match('~MSIE|Internet Explorer~i', $ua)
             || (strpos($ua, 'Trident/7.0') !== false && strpos($ua, 'rv:11.0') !== false)
         );
+    }
+
+    /**
+     * Check if the service is under maintenance
+     *
+     * @return bool
+     */
+    public function isUnderMaintenance(): bool
+    {
+        return Settings::isUnderMaintenance();
     }
 
 }
