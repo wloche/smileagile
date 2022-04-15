@@ -12,10 +12,38 @@ usage() {
   echo "Usage: $0 [ -h ] [ -q ] [ -t GIT_TAG ]" 1>&2
 }
 
+#ZIP_PREFIX="team_happiness"
+ZIP_PREFIX="smileagile"
+
+# Check isProd is true
+deployedEnv() {
+  flavor=$1
+  Flavor="${flavor^}"
+  FLAVOR="${flavor^^}"
+
+  tput bold; echo "Check isProd is true (Git)"; tput sgr0
+  isProd=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isProd();'`
+  if [ -z "${isProd}" ]
+  then
+      die "ERROR: '\Core\Env::isProd()' must return true (Git)"
+  fi
+
+  # Update the code/env
+  sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_'"$FLAVOR"'/g' "./src/classes/Core/Env.php"
+
+  tput bold; echo "Check is${Flavor} is true (deployed)"; tput sgr0
+  isEnv=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::is'${Flavor}'();'`
+  if [ -z "${isEnv}" ]
+  then
+      die "ERROR: '\Core\Env::is${Flavor}()' must return true (deployed)"
+  fi
+}
+
 quiet=0
 verbose=0
 tag=""
-while getopts "qh?vt:" opt; do
+flavor="prod"
+while getopts "qh?vt:f:" opt; do
   case "$opt" in
     h|\?)
       usage
@@ -26,6 +54,12 @@ while getopts "qh?vt:" opt; do
       ;;
     q)
       quiet=1
+      ;;
+    f)
+      flavor=$OPTARG
+      if [[ "$flavor" != "prod" && "$flavor" != "uat" && "$flavor" != "dev" ]]; then
+        die "Unknown flavor: $flavor"
+      fi
       ;;
     t)
       tag=$OPTARG
@@ -71,13 +105,8 @@ cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDE
 tar xf "../happy-${tag}.tar"
 cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
 
-# Check isProd is true
-tput bold; echo "Check isProd is true"; tput sgr0
-isProd=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::isProd();'`
-if [ -z "${isProd}" ]
-then
-    die "ERROR: '\Core\Env::isProd()' must return true"
-fi
+# Check isEnv is true
+deployedEnv "$flavor"
 
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 tput bold; echo "Composer install"; tput sgr0
@@ -101,8 +130,9 @@ mkdir -p ${ZIP_FOLDER}
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
-zip -qr ${ZIP_FOLDER}/team_happiness-${version}.zip .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md phpunit.xml
-echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/team_happiness-${version}.zip; tput sgr0
+zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
+zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ public/ scripts/database src/ tests/ composer.json CHANGELOG.md README.md phpunit.xml
+echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/${zip_file}; tput sgr0
 
 # Clean-up
 echo "Clean-up and end";
@@ -112,12 +142,12 @@ rm -rf ${TMP_FOLDER}
 cd "${SCRIPT_FOLDER}"
 CONFIG_YML="../../.elasticbeanstalk/config.yml"
 if [ -f "${CONFIG_YML}" ]; then
-	${SCRIPT_FOLDER}/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version=$version || die "Cannot update eb_config_file"
+	"${SCRIPT_FOLDER}"/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version="$version"-"$flavor" || die "Cannot update eb_config_file"
 	echo "### Almost there! One last command to deploy ###"
-	tput bold; echo "eb deploy --label team_happiness_service-v$version --staged --message \"xxx\""; tput sgr0
+	tput bold; echo "eb deploy --label team_happiness_service-v$version-#flavor --staged --message \"xxx\""; tput sgr0
 else
 	tput bold; echo "Skipping ${CONFIG_YML} update (not present)"; tput sgr0
-	echo "Build is there '${ZIP_FOLDER}/team_happiness-${version}.zip'"
+	echo "Build is there '${ZIP_FOLDER}/${zip_file}'"
 fi
 
 # Back to original working directory
