@@ -7,6 +7,7 @@
 
 namespace Health;
 
+use Core\Settings;
 use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -79,6 +80,7 @@ class Controller extends \Core\Controller
      * - environment
      * -- type: @see Env::isDev(), Env::isUat(), Env::isProd()
      * -- up_time: string f.e. "up 34 minutes"
+     * -- is_under_maintenance: boolean @see Settings::isUnderMaintenance()
      *
      * @uses Env::getVersion()
      *
@@ -133,7 +135,8 @@ class Controller extends \Core\Controller
                 'type' => Env::isDev()
                     ? 'DEV'
                     : (Env::isUat() ? 'UAT' : 'PROD'),
-                'up_time' => self::_getUpTime()
+                'up_time'              => self::_getUpTime(),
+                'is_under_maintenance' => Settings::isUnderMaintenance()
             ]
         ];
         $response->getBody()->write(json_encode($health));
