@@ -16,6 +16,8 @@ class ChangelogSection
 {
     /** @var string /!\ Yanked version /!\ */
     private const YANKED = '[YANKED]';
+    /** @var string /!\ HTML WIP /!\ */
+    private const WIP = '<em>(WIP)</em>';
     /** @var bool Is-it this release yanked? */
     private $isYanked = false;
 
@@ -205,7 +207,10 @@ class ChangelogSection
     /**
      * Replaces using GigHub patterns
      *
-     * - #nnn => https://github.com/wloche/team_happiness_service/issues/nnn
+     * - #nnn => issue link, https://github.com/wloche/team_happiness_service/issues/nnn
+     * - @xxx => username
+     * | xxx[, xxx]* => tags
+     * _(WIP)_ => warning tag
      *
      * @param string $s
      * @return string
@@ -240,6 +245,9 @@ class ChangelogSection
             },
             $s
         );
+
+        //--- _(WIP)_ => warning tag
+        $s = str_replace('<em>(WIP)</em>', '<span class="tag is-warning">' . _('WIP') . '</span>', $s);
 
         return $s;
     }
