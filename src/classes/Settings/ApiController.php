@@ -1,0 +1,172 @@
+<?php
+/**
+ * Class ApiController
+ *
+ * @package Settings
+ */
+
+namespace Settings;
+
+use Core\Controller\Api;
+
+use Core\Exception\BadRequest as BadRequestException;
+use Core\Exception\Forbidden as ForbiddenException;
+use Core\Exception\NotFound as NotFoundException;
+use Core\Exception\NotImplemented as NotImplementedException;
+use Core\Exception\Range as RangeException;
+use Core\Exception\Runtime as RuntimeException;
+
+use Core\Exception\Conflict;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\NotImplemented;
+use Core\Exception\Runtime;
+
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+
+/**
+ * Class Controller
+ *
+ * @package Settings
+ */
+class ApiController extends Api
+{
+
+    /**
+     * Get all Ownership of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws NotImplemented
+     * @throws Runtime
+     * @throws \ReflectionException
+     * @link ResourceInterface
+     */
+    public function getAll(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entities) {
+            throw new Runtime('\Settings\Entities expected, got ' . get_class($resource));
+        }
+
+        $response->getBody()->write(json_encode($resource->toArray()));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Get one Ownership of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+//    public function getOne(Request $request, Response $response, array $args): Response
+//    {
+//    }
+
+    /**
+     * Create an Ownership on a @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict
+     * @throws Runtime
+     * @throws Range|NotFound
+     * @link ResourceInterface
+     */
+//    public function create(Request $request, Response $response, array $args): Response
+//    {
+//        $response->getBody()->write($newOwnership->toJson());
+//        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+//    }
+
+    /**
+     * Delete a Team
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Range
+     */
+//    public function delete(Request $request, Response $response, array $args): Response
+//    {
+//        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+//        $resource = $request->getAttribute('resource');
+//
+//        if (!$resource instanceof MultiProprietaryInterface) {
+//            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
+//        }
+//
+//        $id = (int) $args['resource_id'];
+//        if ($resource->getId() !== $id) {
+//            throw new NotFound('Resource does not exist');
+//        }
+//
+//        $ownership_id = (int) $args['ownership_id'];
+//        $mapper = new Mapper($this->getModule('db'));
+//        $mapper->deleteById($ownership_id);
+//
+//        return $response->withStatus(204);
+//    }
+
+    /**
+     * Update ALL ownership the given resource
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws NotImplemented
+     * @throws \ReflectionException
+     */
+//    public function update(Request $request, Response $response, array $args): Response
+//    {
+//        return $response->withStatus(200);
+//    }
+
+    /**
+     * Patch
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     * @throws ForbiddenException
+     */
+//    public function patch(Request $request, Response $response, array $args): Response
+//    {
+//        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+//    }
+
+}
