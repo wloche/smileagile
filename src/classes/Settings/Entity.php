@@ -7,16 +7,18 @@
 
 namespace Settings;
 
+use Auth\Acl;
 use Core\DatabaseEntity;
 use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
  * Class Entity
  *
  * @package Settings
  */
-class Entity extends DatabaseEntity
+class Entity extends DatabaseEntity implements ResourceInterface
 {
     /** @var int setting_id */
     protected $setting_id;
@@ -59,7 +61,7 @@ class Entity extends DatabaseEntity
         }
 
         $this->setSettingId($data['setting_id'] ?? 0);
-        $this->setUserId($data['domain']);
+        $this->setDomain($data['domain']);
         $this->setKey($data['key']);
         $this->setValue($data['value'] ?? '');
     }
@@ -223,6 +225,14 @@ class Entity extends DatabaseEntity
         ;
 
         return $newEntity;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getResourceId()
+    {
+        return Acl::RESOURCE_SETTINGS;
     }
 
 }
