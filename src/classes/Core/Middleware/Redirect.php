@@ -11,6 +11,7 @@ namespace Core\Middleware;
 
 use Core\Settings;
 use Core\Env;
+use Fig\Http\Message\RequestMethodInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Slim\Psr7\Factory\ResponseFactory as SlimPsr7ResponseFactory;
@@ -21,6 +22,10 @@ use Fig\Http\Message\StatusCodeInterface;
 
 /**
  * Class Redirect
+ *
+ * - Based on the scheme and domain name + settings, might redirect to the expected host
+ * - If @see Settings::isUnderMaintenance() and not a GET => 503
+
  *
  * @package Core\Middleware
  */
@@ -42,11 +47,20 @@ class Redirect implements MiddlewareInterface
 
     /**
      * Based on the scheme and domain name + settings, might redirect to the expected host
-     *
+     * If @see Settings::isUnderMaintenance() and not a GET => 503
      * @inheritDoc
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        if ($request->getMethod() !== RequestMethodInterface::METHOD_GET) {
+            if (Settings::isUnderMaintenance()) {
+                $response = (new SlimPsr7ResponseFactory)->createResponse(StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE);
+                trigger_error("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded", E_USER_NOTICE);
+                $this->_container->get('logger')->warning("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded");
+                return $response;
+            }
+        }
+
         if (!Env::isProd() || $request->getHeader('User-Agent') === ['ELB-HealthChecker/1.0']) {
             //--- non Prod or AWS ELB check => proceed
             return $handler->handle($request);
