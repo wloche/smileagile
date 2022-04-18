@@ -35,7 +35,7 @@ class ApiController extends Api
 {
 
     /**
-     * Get all Ownership of a @link ResourceInterface
+     * Get all Settings of a @link ResourceInterface
      *
      * @param Request $request
      * @param Response $response
@@ -61,7 +61,7 @@ class ApiController extends Api
     }
 
     /**
-     * Get one Ownership of a @link ResourceInterface
+     * Get one Setting of a @link ResourceInterface
      *
      * @param Request $request
      * @param Response $response
@@ -73,9 +73,18 @@ class ApiController extends Api
      * @throws Range
      * @throws Runtime
      */
-//    public function getOne(Request $request, Response $response, array $args): Response
-//    {
-//    }
+    public function getOne(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Settings\Entity expected, got ' . get_class($resource));
+        }
+
+        $response->getBody()->write(json_encode($resource->toArray()));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
 
     /**
      * Create an Ownership on a @param Request $request
