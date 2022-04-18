@@ -203,7 +203,7 @@ final class Settings implements \ArrayAccess
      * @return void
      * @throws \RuntimeException
      */
-    protected function __set($name, $value): void
+    public function __set($name, $value): void
     {
         $this->_data[$name] = $value;
     }
