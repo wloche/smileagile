@@ -61,7 +61,7 @@ class ApiController extends Api
     }
 
     /**
-     * Get all Settings by domain
+     * Get all Settings by domain/key (optional)
      *
      * @param Request $request
      * @param Response $response
@@ -73,10 +73,10 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
-    public function getByDomain(Request $request, Response $response, array $args): Response
+    public function getByDomainKey(Request $request, Response $response, array $args): Response
     {
         $mapper = new Mapper($this->getModule('db'));
-        $settings = $mapper->getByDomain($args['domain']);
+        $settings = $mapper->getByDomainKey($args['domain'], $args['key'] ?: null);
 
         $response->getBody()->write($settings->toJson());
         return $response->withHeader('Content-Type', 'application/json');

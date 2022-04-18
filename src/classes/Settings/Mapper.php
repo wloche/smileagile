@@ -82,21 +82,28 @@ class Mapper extends \Core\Mapper
      * Get settings by domain
      *
      * @param string $domain domain
+     * @param string $key    Key
      *
      * @return Entities
      *
      * @throws Runtime
      * @throws Range
      */
-    public function getByDomain($domain): Entities
+    public function getByDomainKey($domain, $key = null): Entities
     {
+        $data = [ 'domain' => $domain ];
+
         $sql = 'SELECT setting_id, domain, `key`, value
             from setting
-            where domain = :domain
-            order by `key`';
+            where domain = :domain';
+        if ($key !== null) {
+            $sql .= ' and `key` = :key';
+            $data['key'] = $key;
+        }
+        $sql .= ' order by `key`';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute([ 'domain' => $domain ]);
+        $result = $stmt->execute($data);
 
         $entities = new Entities();
         if ($result !== false) {
