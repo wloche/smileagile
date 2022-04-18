@@ -61,6 +61,28 @@ class ApiController extends Api
     }
 
     /**
+     * Get all Settings by domain
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws NotImplemented
+     * @throws Runtime
+     * @throws \ReflectionException
+     * @link ResourceInterface
+     */
+    public function getByDomain(Request $request, Response $response, array $args): Response
+    {
+        $mapper = new Mapper($this->getModule('db'));
+        $settings = $mapper->getByDomain($args['domain']);
+
+        $response->getBody()->write($settings->toJson());
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
      * Get one Setting of a @link ResourceInterface
      *
      * @param Request $request
