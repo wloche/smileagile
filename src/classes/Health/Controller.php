@@ -77,6 +77,7 @@ class Controller extends \Core\Controller
      * - database
      * -- message: string
      * -- success: boolean
+     * -- version: int
      * - environment
      * -- type: @see Env::isDev(), Env::isUat(), Env::isProd()
      * -- up_time: string f.e. "up 34 minutes"
@@ -100,7 +101,8 @@ class Controller extends \Core\Controller
             if ($mapper->check()) {
                 $dbHealth = [
                     'status' => true,
-                    'message' => 'Database is connected'
+                    'message' => 'Database is connected',
+                    'version' => (Settings::getInstance())->database->version
                 ];
             } else {
                 $dbHealth = [
@@ -127,10 +129,7 @@ class Controller extends \Core\Controller
                 'message' => 'Application is running, v' . Env::getVersion(),
                 'success' => true
             ],
-            'database' => [
-                'message' => $dbHealth['message'],
-                'success' => $dbHealth['status']
-            ],
+            'database' => $dbHealth,
             'environment' => [
                 'type' => Env::isDev()
                     ? 'DEV'
