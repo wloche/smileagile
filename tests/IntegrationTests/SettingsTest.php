@@ -29,12 +29,13 @@ class SettingsTest extends IntegrationTest
      * Test GET /api/settings
      *
      * @test
+     * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
-    public function getSettings(): void
+    public function getSettings(): Entity
     {
         $response = $this->getHttp()->get('/api/settings');
 
@@ -58,6 +59,46 @@ class SettingsTest extends IntegrationTest
             $this->assertIsString($setting->getKey());
             $this->assertObjectHasAttribute('value', $setting);
         }
+
+        return $setting;
+    }
+
+
+    /**
+     * Test GET /api/settings/:id
+     *
+     * @test
+     * @depends getSettings
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function getOneSettings(Entity $setting): void
+    {
+        $id = $setting->getId();
+        $this->assertIsInt($id);
+
+        $response = $this->getHttp()->get("/api/settings/$id");
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $setting = new \Settings\Entity($json);
+        $this->assertIsInt($setting->getId());
+        $this->assertObjectHasAttribute('domain', $setting);
+        $this->assertIsString($setting->getDomain());
+        $this->assertObjectHasAttribute('key', $setting);
+        $this->assertIsString($setting->getKey());
+        $this->assertObjectHasAttribute('value', $setting);
     }
 
 }
