@@ -1,0 +1,34 @@
+<?php
+/**
+ * Implements the routes for Settings
+ *
+ * @package Settings
+ */
+declare(strict_types=1);
+namespace Settings;
+
+use Core\Routes\Abstracts;
+use Slim\Routing\RouteCollectorProxy;
+
+/**
+ * Implements the routes for Settings
+ *
+ * @package Settings
+ */
+class Routes extends Abstracts
+{
+
+    /** @inheritDoc */
+    public static function views(RouteCollectorProxy $group): void
+    {
+    }
+
+    /** @inheritDoc */
+    public static function api(RouteCollectorProxy $group): void
+    {
+        /* @uses ApiController::getAll() */
+        $group->get('/settings', ApiController::class . ':getAll')
+            ->setArgument('permission', 'settings.canRead');
+    }
+
+}

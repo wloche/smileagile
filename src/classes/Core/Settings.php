@@ -111,6 +111,8 @@ final class Settings implements \ArrayAccess
 
     /** @var array Data */
     private $_data;
+    /** @var bool Are database settings loaded? */
+    private static $_dbSettingsLoaded = false;
     /** @var self Singleton */
     private static $_instance;
 
@@ -147,7 +149,20 @@ final class Settings implements \ArrayAccess
     }
 
     /**
+     * Is the service under Maintenance?
+     *
+     * @return bool
+     */
+    public static function isUnderMaintenance(): bool
+    {
+        $settings = self::getInstance();
+        return (bool) $settings->env->is_under_maintenance;
+    }
+
+    /**
      * Retrieve a value and return $default if there is no element set.
+     *
+     * If the element/key is not present, fetch the database settings and try again.
      *
      * @param  string $name
      * @param  mixed  $default
@@ -158,6 +173,12 @@ final class Settings implements \ArrayAccess
         if (array_key_exists($name, $this->_data)) {
             return $this->_data[$name];
         }
+
+        if (!self::$_dbSettingsLoaded) {
+            self::_loadDbSettings();
+            return $this->get($name, $default);
+        }
+
         return $default;
     }
 
@@ -184,7 +205,7 @@ final class Settings implements \ArrayAccess
      */
     public function __set($name, $value): void
     {
-        throw new \RuntimeException('Config is read only');
+        $this->_data[$name] = $value;
     }
 
     /**
@@ -230,7 +251,7 @@ final class Settings implements \ArrayAccess
      */
     public function offsetSet($offset, $value): void
     {
-        $this->__set($offset, $value);
+        throw new \RuntimeException('Config is read only');
     }
     /**
      * offsetUnset(): defined by ArrayAccess interface.
@@ -263,6 +284,39 @@ final class Settings implements \ArrayAccess
 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (self::getInstance())->mail->port;
+    }
+
+    /**
+     * Load settings stored in `setting` table
+     *
+     * @uses \Settings\Mapper
+     *
+     * @throws Exception\Runtime
+     * @throws \Psr\Container\NotFoundExceptionInterface
+     * @throws Exception\Range
+     * @throws \Psr\Container\ContainerExceptionInterface
+     */
+    private static function _loadDbSettings()
+    {
+        //## @warning: Has to be set at the beginning because I use a getter bellow which would recall this method
+        self::$_dbSettingsLoaded = true;
+        $singleton = self::$_instance;
+
+        $app = \Core\App::getInstance();
+        $settingsMapper = new \Settings\Mapper($app->getContainer()->get('db'));
+        $settings = $settingsMapper->getAll();
+        foreach ($settings as $setting) {
+            /* @var $setting \Settings\Entity */
+            $domain = $setting->getDomain();
+            $key = $setting->getKey();
+            $value = $setting->getValue();
+
+            if (!$singleton->$domain) {
+                $singleton->$domain = new self([$key => $value]);;
+            } else {
+                $singleton->$domain->$key = $value;
+            }
+        }
     }
 
 }

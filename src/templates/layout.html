@@ -95,6 +95,10 @@ if (window.addEventListener) {
 </div>
 {% endif %}
 
+{% if isUnderMaintenance() %}
+<section class="hero is-warning">
+    <div class="hero-head">
+{% endif %}
 <nav id="navbar" class="navbar{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         <a class="navbar-item" href="https://www.smileagile.io" title="SmileAgile.io">
@@ -185,6 +189,19 @@ if (window.addEventListener) {
         </div>
     </div>
 </nav>
+
+{% if isUnderMaintenance() %}
+    </div>
+    <div class="hero-body">
+        <p class="title">
+            <i class="fa-solid fa-link-slash"></i> {% trans 'Maintenance' %}
+        </p>
+        <p class="subtitle">
+            {% trans 'A maintenance is on its way. The service is in read only mode so you should not loose any data.' %}
+        </p>
+    </div>
+</section>
+{% endif %}
 
 <section class="section content">
 {% if page_title and not no_page_header %}

@@ -101,6 +101,16 @@ class ResourceFactory
                 }
                 break;
 
+            case \Auth\Acl::RESOURCE_SETTINGS:
+                $mapper = new \Settings\Mapper($this->_db);
+                if ($id !== null) {
+                    return $mapper->getById($id);
+                } elseif ($userId !== null) {
+                    //--- Logged user, passed ACL
+                    return $mapper->getAll();
+                }
+                break;
+
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
