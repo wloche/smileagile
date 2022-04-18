@@ -100,14 +100,14 @@ class Controller extends \Core\Controller
 
             if ($mapper->check()) {
                 $dbHealth = [
-                    'status' => true,
                     'message' => 'Database is connected',
-                    'version' => (Settings::getInstance())->database->version
+                    'version' => (Settings::getInstance())->database->version,
+                    'success' => true
                 ];
             } else {
                 $dbHealth = [
-                    'status' => false,
-                    'message' => $mapper->getError()->getCode() . ': Cannot connect to DataBase'
+                    'message' => $mapper->getError()->getCode() . ': Cannot connect to DataBase',
+                    'success' => false
                 ];
                 trigger_error($mapper->getError()->getMessage(), E_USER_WARNING);
                 $this->getModule('logger')->error(__METHOD__ . '():' . $mapper->getError()->getMessage());
@@ -115,8 +115,8 @@ class Controller extends \Core\Controller
 
         } catch (\Exception $e) {
             $dbHealth = [
-                'status' => false,
-                'message' => $e->getCode() . ': Cannot connect to DataBase'
+                'message' => $e->getCode() . ': Cannot connect to DataBase',
+                'success' => false
             ];
             trigger_error($e->getMessage(), E_USER_WARNING);
             $this->getModule('logger')->error(__METHOD__ . '():' . $e->getMessage());
