@@ -170,7 +170,7 @@ class ApiController extends Api
     }
 
     /**
-     * Delete a Team
+     * Delete a Setting
      *
      * @param Request $request
      * @param Response $response
@@ -183,26 +183,16 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Range
      */
-//    public function delete(Request $request, Response $response, array $args): Response
-//    {
-//        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-//        $resource = $request->getAttribute('resource');
-//
-//        if (!$resource instanceof MultiProprietaryInterface) {
-//            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-//        }
-//
-//        $id = (int) $args['resource_id'];
-//        if ($resource->getId() !== $id) {
-//            throw new NotFound('Resource does not exist');
-//        }
-//
-//        $ownership_id = (int) $args['ownership_id'];
-//        $mapper = new Mapper($this->getModule('db'));
-//        $mapper->deleteById($ownership_id);
-//
-//        return $response->withStatus(204);
-//    }
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($resource);
+
+        return $response->withStatus(204);
+    }
 
     /**
      * Update a setting

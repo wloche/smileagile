@@ -46,6 +46,10 @@ class Routes extends Abstracts
         /* @uses ApiController::update() */
         $group->put('/settings/{id:[0-9]+}', ApiController::class . ':update')
             ->setArgument('permission', 'settings.canUpdate');
+
+        /* @uses ApiController::delete() */
+        $group->delete('/settings/{id:[0-9]+}', ApiController::class . ':delete')
+            ->setArgument('permission', 'settings.canDelete');
     }
 
 }
