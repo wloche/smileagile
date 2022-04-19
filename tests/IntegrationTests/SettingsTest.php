@@ -173,18 +173,15 @@ class SettingsTest extends IntegrationTest
             $this->fail('Expected a valid JSON');
         }
 
-        /** @var Entity $item */
-        foreach ($json as $item) {
-            $setting = new \Settings\Entity($item);
-            $this->assertIsInt($setting->getId());
-            $this->assertObjectHasAttribute('domain', $setting);
-            $this->assertIsString($setting->getDomain());
-            $this->assertEquals($domain, $setting->getDomain());
-            $this->assertObjectHasAttribute('key', $setting);
-            $this->assertIsString($setting->getKey());
-            $this->assertEquals($key, $setting->getKey());
-            $this->assertObjectHasAttribute('value', $setting);
-        }
+        $setting = new \Settings\Entity($json);
+        $this->assertIsInt($setting->getId());
+        $this->assertObjectHasAttribute('domain', $setting);
+        $this->assertIsString($setting->getDomain());
+        $this->assertEquals($domain, $setting->getDomain());
+        $this->assertObjectHasAttribute('key', $setting);
+        $this->assertIsString($setting->getKey());
+        $this->assertEquals($key, $setting->getKey());
+        $this->assertObjectHasAttribute('value', $setting);
     }
 
 }
