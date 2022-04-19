@@ -82,28 +82,21 @@ class Mapper extends \Core\Mapper
      * Get settings by domain
      *
      * @param string $domain domain
-     * @param string $key    Key
      *
      * @return Entities
      *
      * @throws Runtime
      * @throws Range
      */
-    public function getByDomainKey($domain, $key = null): Entities
+    public function getByDomain($domain): Entities
     {
-        $data = [ 'domain' => $domain ];
-
         $sql = 'SELECT setting_id, domain, `key`, value
             from setting
-            where domain = :domain';
-        if ($key !== null) {
-            $sql .= ' and `key` = :key';
-            $data['key'] = $key;
-        }
-        $sql .= ' order by `key`';
+            where domain = :domain
+            order by `key`';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute($data);
+        $result = $stmt->execute([ 'domain' => $domain ]);
 
         $entities = new Entities();
         if ($result !== false) {
@@ -113,6 +106,42 @@ class Mapper extends \Core\Mapper
         }
 
         return $entities;
+    }
+
+    /**
+     * Get setting by domain/key
+     *
+     * @param string $domain domain
+     * @param string $key Key
+     *
+     * @return Entities
+     *
+     * @throws Runtime
+     * @throws Range
+     * @throws NotFound
+     */
+    public function getByDomainKey($domain, $key): Entity
+    {
+        $sql = 'SELECT setting_id, domain, `key`, value
+            from setting
+            where domain = :domain
+             and `key` = :key
+            order by `key`';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'domain' => $domain,
+                'key'    => $key
+            ]
+        );
+
+        $entities = new Entities();
+        if ($result !== false) {
+            return new Entity($stmt->fetch());
+        }
+
+        throw new NotFound("Seetting $domain/$key not found");
     }
 
     /**
