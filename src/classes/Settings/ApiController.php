@@ -132,22 +132,42 @@ class ApiController extends Api
     }
 
     /**
-     * Create an Ownership on a @param Request $request
+     * Create a setting
+     *
+     * @param Request $request
      * @param Response $response
      * @param array $args
      *
      * @return Response
      *
-     * @throws Conflict
+     * @throws BadRequestException
+     * @throws NotImplemented
+     * @throws Range
      * @throws Runtime
-     * @throws Range|NotFound
-     * @link ResourceInterface
+     * @throws UnprocessableException
      */
-//    public function create(Request $request, Response $response, array $args): Response
-//    {
-//        $response->getBody()->write($newOwnership->toJson());
-//        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
-//    }
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        unset($parsedBody['setting_id']);
+        $setting = Entity::factory()->fromArray($parsedBody);
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newSetting = $mapper->save($setting);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new UnprocessableException("Setting {$setting->getDomain()}/{$setting->getKey()} already exists");
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newSetting->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
 
     /**
      * Delete a Team
