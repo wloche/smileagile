@@ -102,10 +102,12 @@ class Entity extends DatabaseEntity implements ResourceInterface
     /**
      * Set domain
      * @param string $domain
+     * @return Entity
      */
-    public function setDomain($domain): void
+    public function setDomain($domain): self
     {
         $this->domain = $domain;
+        return $this;
     }
     /**
      * Get domain
@@ -119,10 +121,12 @@ class Entity extends DatabaseEntity implements ResourceInterface
     /**
      * Set key
      * @param string $key
+     * @return Entity
      */
-    public function setKey($key): void
+    public function setKey($key): self
     {
         $this->key = $key;
+        return $this;
     }
     /**
      * Get key
@@ -136,10 +140,12 @@ class Entity extends DatabaseEntity implements ResourceInterface
     /**
      * Set value
      * @param string $value
+     * @return Entity
      */
-    public function setValue($value): void
+    public function setValue($value): self
     {
         $this->value = $value;
+        return $this;
     }
     /**
      * Get value

@@ -167,7 +167,7 @@ class Acl extends LaminasAcl
             self::ROLE_ADMIN,
             self::RESOURCE_SETTINGS,
             [
-                'settings.canRead'
+                'settings.canRead', 'settings.canUpdate'
             ]
         );
     }

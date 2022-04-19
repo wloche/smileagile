@@ -15,6 +15,7 @@ use Core\Exception\NotFound as NotFoundException;
 use Core\Exception\NotImplemented as NotImplementedException;
 use Core\Exception\Range as RangeException;
 use Core\Exception\Runtime as RuntimeException;
+use Core\Exception\Unprocessable as UnprocessableException;
 
 use Core\Exception\Conflict;
 use Core\Exception\NotFound;
@@ -162,7 +163,7 @@ class ApiController extends Api
 //    }
 
     /**
-     * Update ALL ownership the given resource
+     * Update a setting
      *
      * @param Request $request
      * @param Response $response
@@ -173,11 +174,46 @@ class ApiController extends Api
      * @throws Runtime
      * @throws NotImplemented
      * @throws \ReflectionException
+     * @throws Conflict
+     * @throws UnprocessableException|BadRequestException
      */
-//    public function update(Request $request, Response $response, array $args): Response
-//    {
-//        return $response->withStatus(200);
-//    }
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Settings\Entity expected, got ' . get_class($resource));
+        }
+
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $setting = $resource->fromArray($parsedBody);
+        if ($resource->getId() !== $setting->getId()) {
+            throw new UnprocessableException('setting_id are not consistent');
+        }
+        if ($resource->getDomain() !== $setting->getDomain()) {
+            throw new UnprocessableException('domain are not consistent');
+        }
+        if ($resource->getKey() !== $setting->getKey()) {
+            throw new UnprocessableException('key are not consistent');
+        }
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newSetting = $mapper->update($setting);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Setting already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newSetting->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
 
     /**
      * Patch

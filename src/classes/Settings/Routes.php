@@ -35,6 +35,10 @@ class Routes extends Abstracts
         /* @uses ApiController::getByDomainKey() */
         $group->get('/settings/{domain:[a-z_\-]+}[/{key:[a-z_\-]+}]', ApiController::class . ':getByDomainKey')
             ->setArgument('permission', 'settings.canRead');
+
+        /* @uses ApiController::update() */
+        $group->put('/settings/{id:[0-9]+}', ApiController::class . ':update')
+            ->setArgument('permission', 'settings.canUpdate');
     }
 
 }
