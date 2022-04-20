@@ -80,7 +80,7 @@ trait SettingTrait
      *
      * @throws Runtime
      */
-    private function getOneSetting(Entity $setting): void
+    private function getSettingById(Entity $setting): void
     {
         $id = $setting->getId();
         $this->assertIsInt($id);

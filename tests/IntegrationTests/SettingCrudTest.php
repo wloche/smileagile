@@ -13,7 +13,6 @@ use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ClientException;
 use Settings\Entity;
 use \Core\Exception\Range;
-use \Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
@@ -27,7 +26,7 @@ use Tests\Core\IntegrationTest;
  */
 class SettingCrudTest extends IntegrationTest
 {
-    /** Generic methods for Teams */
+    /** Generic methods for Settings */
     use SettingTrait;
 
     /** @var int User Id to be used for the tests */
@@ -159,7 +158,7 @@ class SettingCrudTest extends IntegrationTest
      */
     public function getOneSetting1(Entity $setting): void
     {
-        $this->getOneSetting($setting);
+        $this->getSettingById($setting);
     }
 
     /**

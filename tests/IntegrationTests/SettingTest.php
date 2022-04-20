@@ -22,6 +22,9 @@ use Tests\Core\IntegrationTest;
  */
 class SettingTest extends IntegrationTest
 {
+    /** Generic methods for Settings */
+    use SettingTrait;
+
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
 
@@ -77,29 +80,7 @@ class SettingTest extends IntegrationTest
      */
     public function getOneSetting(Entity $setting): void
     {
-        $id = $setting->getId();
-        $this->assertIsInt($id);
-
-        $response = $this->getHttp()->get("/api/settings/$id");
-
-        //--- Basic
-        $this->assertEquals(200, $response->getStatusCode());
-        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
-
-        //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->fail('Expected a valid JSON');
-        }
-
-        $setting = new \Settings\Entity($json);
-        $this->assertIsInt($setting->getId());
-        $this->assertEquals($id, $setting->getId());
-        $this->assertObjectHasAttribute('domain', $setting);
-        $this->assertIsString($setting->getDomain());
-        $this->assertObjectHasAttribute('key', $setting);
-        $this->assertIsString($setting->getKey());
-        $this->assertObjectHasAttribute('value', $setting);
+        $this->getSettingById($setting);
     }
 
     /**
