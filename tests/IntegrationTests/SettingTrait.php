@@ -1,0 +1,133 @@
+<?php
+/**
+ * Trait SettingTrait
+ *
+ * Generic methods for Settings
+ */
+namespace Tests\IntegrationTests;
+
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\Runtime;
+use GuzzleHttp\Exception\ClientException;
+use Organizations\Entity as OrganizationsEntity;
+use Settings\Entity;
+
+/**
+ * Trait SettingTrait
+ *
+ * Generic methods for Settings
+ *
+ * @package Tests\IntegrationTests
+ */
+trait SettingTrait
+{
+
+    /**
+     * Create a setting
+     *
+     * @param array $data
+     *
+     * @return Entity
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    private function postOneSetting(array $data): Entity
+    {
+        $response = $this->getHttp()->post('/api/settings',
+            [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => $data
+            ]
+        );
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $setting = new Entity($json);
+        } catch (\Exception $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('setting_id', $setting);
+        $this->assertIsInt($setting->getSettingId(), 'setting_id is supposed to be an INT');
+
+        $this->assertObjectHasAttribute('domain', $setting);
+        $this->assertEquals($data['domain'], $setting->getDomain());
+
+        $this->assertObjectHasAttribute('key', $setting);
+        $this->assertEquals($data['key'], $setting->getKey());
+
+        $this->assertObjectHasAttribute('value', $setting);
+        $this->assertEquals($data['value'], $setting->getValue());
+
+        return $setting;
+    }
+
+    /**
+     * Get a Setting
+     *
+     * @param Entity $setting
+     *
+     * @throws Runtime
+     */
+    private function getOneSetting(Entity $setting): void
+    {
+        $id = $setting->getId();
+        $this->assertIsInt($id);
+
+        $response = $this->getHttp()->get("/api/settings/$id");
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $retSetting = new \Settings\Entity($json);
+        $this->assertIsInt($retSetting->getId());
+        $this->assertEquals($id, $retSetting->getId());
+
+        $this->assertObjectHasAttribute('domain', $retSetting);
+        $this->assertEquals($setting->getDomain(), $retSetting->getDomain());
+
+        $this->assertObjectHasAttribute('key', $retSetting);
+        $this->assertEquals($setting->getKey(), $retSetting->getKey());
+
+        $this->assertObjectHasAttribute('value', $retSetting);
+        $this->assertEquals($setting->getValue(), $retSetting->getValue());
+    }
+
+    /**
+     * Delete a Setting
+     *
+     * @param Entity $setting
+     *
+     * @throws Runtime
+     */
+    private function deleteOneSetting(Entity $setting): void
+    {
+        $id = $setting->getId();
+        $this->assertIsInt($id);
+
+        $response = $this->getHttp()->delete("/api/settings/$id");
+
+        //--- Basic
+        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEmpty((string) $response->getBody());
+    }
+
+}
