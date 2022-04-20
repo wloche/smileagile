@@ -18,9 +18,6 @@ use Tests\Core\IntegrationTest;
 /**
  * Class SettingCrudTest
  *
- * @todo POST TEST_2
- * @todo Test PUT
- *
  * @package Tests\IntegrationTests
  */
 class SettingCrudTest extends IntegrationTest
@@ -117,6 +114,7 @@ class SettingCrudTest extends IntegrationTest
             $this->fail('Cannot create a setting: ' . $e->getMessage());
         }
     }
+
     /**
      * Test (again) POST /api/settings [{@link TEST_DOMAIN}, {@link TEST_KEY_1}, {@link TEST_VALUE_1}]
      *
@@ -179,6 +177,155 @@ class SettingCrudTest extends IntegrationTest
     }
 
     /**
+     * Test POST /api/settings [{@link TEST_DOMAIN}, {@link TEST_KEY_2}, {@link TEST_VALUE_2}]
+     *
+     * Expected 404
+     *
+     * @test
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function postSettingTest2(): Entity
+    {
+        try {
+            return $this->postOneSetting(
+                [
+                    'domain' => self::TEST_DOMAIN,
+                    'key'    => self::TEST_KEY_2,
+                    'value'  => self::TEST_VALUE_2
+                ]
+            );
+        } catch (BadResponseException $e) {
+            $this->fail('Cannot create a setting: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Test GET /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest2
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function getOneSetting2(Entity $setting): void
+    {
+        $this->getSettingById($setting);
+    }
+
+
+    /**
+     * Test GET /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @depends postSettingTest2
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function getTwoSettingByDomain(Entity $setting1, Entity $setting2): void
+    {
+        $settings = $this->getSettingByDomain($setting1);
+        $this->assertCount(2, $settings);
+        $this->assertEquals($setting1, $settings->current());
+        $this->assertEquals($setting2, $settings->next());
+    }
+
+    /**
+     * Test PUT /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function updateSetting1(Entity $setting): void
+    {
+        $setting = clone $setting;
+        $setting->setValue('Does-it work?');
+        $this->putOneSetting($setting);
+    }
+
+    /**
+     * Test PUT /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function updateSetting1NokId(Entity $setting): void
+    {
+        try {
+            $setting = clone $setting;
+            $setting->setSettingId($setting->getSettingId() + 10);
+            $this->putOneSetting($setting);
+            $this->fail('404 expected');
+        } catch (ClientException $e) {
+            $this->assertEquals(404, $e->getCode());
+        }
+    }
+
+    /**
+     * Test PUT /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function updateSetting1NokDomain(Entity $setting): void
+    {
+        try {
+            $setting = clone $setting;
+            $setting->setDomain('NEW Domain is not allowed');
+            $this->putOneSetting($setting);
+            $this->fail('422 expected');
+        } catch (ClientException $e) {
+            $this->assertEquals(422, $e->getCode());
+        }
+    }
+    /**
+     * Test PUT /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function updateSetting1NokKey(Entity $setting): void
+    {
+        try {
+            $setting = clone $setting;
+            $setting->setKey('NEW Key is not allowed');
+            $this->putOneSetting($setting);
+            $this->fail('422 expected');
+        } catch (ClientException $e) {
+            $this->assertEquals(422, $e->getCode());
+        }
+    }
+
+    /**
      * Test DELETE /api/settings/:id
      *
      * @test
@@ -190,6 +337,22 @@ class SettingCrudTest extends IntegrationTest
      * @throws Runtime
      */
     public function deleteSetting1(Entity $setting): void
+    {
+        $this->deleteOneSetting($setting);
+    }
+
+    /**
+     * Test DELETE /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest2
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function deleteSetting2(Entity $setting): void
     {
         $this->deleteOneSetting($setting);
     }

@@ -25,7 +25,7 @@ trait SettingTrait
 {
 
     /**
-     * Create a setting
+     * Test POST /api/settings
      *
      * @param array $data
      *
@@ -119,7 +119,7 @@ trait SettingTrait
      *
      * @throws Runtime
      */
-    public function getSettingByDomainAndKey(Entity $setting): void
+    private function getSettingByDomainAndKey(Entity $setting): void
     {
         $domain = $setting->getDomain();
         $this->assertIsString($domain);
@@ -164,7 +164,7 @@ trait SettingTrait
      *
      * @throws Runtime
      */
-    public function getSettingByDomain(Entity $setting): Entities
+    private function getSettingByDomain(Entity $setting): Entities
     {
         $domain = $setting->getDomain();
         $this->assertIsString($domain);
@@ -195,6 +195,61 @@ trait SettingTrait
         }
 
         return $settings;
+    }
+
+    /**
+     * Test PUT /api/settings/:id
+     *
+     * @param Entity $setting
+     *
+     * @return Entity
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    private function putOneSetting(Entity $setting): Entity
+    {
+        $id = $setting->getId();
+        $this->assertIsInt($id);
+
+        $response = $this->getHttp()->put("/api/settings/$id",
+            [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => $setting->toArray()
+            ]
+        );
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $this->getSettingById($setting);
+//
+//        try {
+//            $setting = new Entity($json);
+//        } catch (\Exception $e) {
+//            $this->fail('Not a valid JSON: ' . $e->getMessage());
+//        }
+//
+//        $this->assertObjectHasAttribute('setting_id', $setting);
+//        $this->assertIsInt($setting->getSettingId(), 'setting_id is supposed to be an INT');
+//
+//        $this->assertObjectHasAttribute('domain', $setting);
+//        $this->assertEquals($data['domain'], $setting->getDomain());
+//
+//        $this->assertObjectHasAttribute('key', $setting);
+//        $this->assertEquals($data['key'], $setting->getKey());
+//
+//        $this->assertObjectHasAttribute('value', $setting);
+//        $this->assertEquals($data['value'], $setting->getValue());
+
+        return $setting;
     }
 
     /**
