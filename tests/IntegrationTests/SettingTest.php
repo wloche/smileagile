@@ -137,32 +137,7 @@ class SettingTest extends IntegrationTest
      */
     public function getSettingsByDomainAndKey(Entity $setting): void
     {
-        $domain = $setting->getDomain();
-        $this->assertIsString($domain);
-        $key = $setting->getKey();
-        $this->assertIsString($key);
-
-        $response = $this->getHttp()->get("/api/settings/$domain/$key");
-
-        //--- Basic
-        $this->assertEquals(200, $response->getStatusCode());
-        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
-
-        //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->fail('Expected a valid JSON');
-        }
-
-        $setting = new \Settings\Entity($json);
-        $this->assertIsInt($setting->getId());
-        $this->assertObjectHasAttribute('domain', $setting);
-        $this->assertIsString($setting->getDomain());
-        $this->assertEquals($domain, $setting->getDomain());
-        $this->assertObjectHasAttribute('key', $setting);
-        $this->assertIsString($setting->getKey());
-        $this->assertEquals($key, $setting->getKey());
-        $this->assertObjectHasAttribute('value', $setting);
+        $this->getSettingByDomainAndKey($setting);
     }
 
 }

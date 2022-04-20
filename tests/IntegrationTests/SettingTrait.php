@@ -74,7 +74,7 @@ trait SettingTrait
     }
 
     /**
-     * Get a Setting
+     * Test GET /api/settings/:id
      *
      * @param Entity $setting
      *
@@ -108,6 +108,49 @@ trait SettingTrait
         $this->assertEquals($setting->getKey(), $retSetting->getKey());
 
         $this->assertObjectHasAttribute('value', $retSetting);
+        $this->assertEquals($setting->getValue(), $retSetting->getValue());
+    }
+
+    /**
+     * Test GET /api/settings/:domain/:key
+     *
+     * @param Entity $retSetting
+     *
+     * @throws Runtime
+     */
+    public function getSettingByDomainAndKey(Entity $setting): void
+    {
+        $domain = $setting->getDomain();
+        $this->assertIsString($domain);
+        $key = $setting->getKey();
+        $this->assertIsString($key);
+
+        $response = $this->getHttp()->get("/api/settings/$domain/$key");
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $retSetting = new \Settings\Entity($json);
+        $this->assertIsInt($retSetting->getId());
+        $this->assertEquals($setting->getId(), $retSetting->getId());
+
+        $this->assertObjectHasAttribute('domain', $retSetting);
+        $this->assertIsString($retSetting->getDomain());
+        $this->assertEquals($domain, $retSetting->getDomain());
+
+        $this->assertObjectHasAttribute('key', $retSetting);
+        $this->assertIsString($retSetting->getKey());
+        $this->assertEquals($key, $retSetting->getKey());
+
+        $this->assertObjectHasAttribute('value', $retSetting);
+        $this->assertIsString($retSetting->getValue());
         $this->assertEquals($setting->getValue(), $retSetting->getValue());
     }
 
