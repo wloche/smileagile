@@ -136,12 +136,11 @@ class Mapper extends \Core\Mapper
             ]
         );
 
-        $entities = new Entities();
-        if ($result !== false) {
-            return new Entity($stmt->fetch());
+        if ($result && $row = $stmt->fetch()) {
+            return new Entity($row);
         }
 
-        throw new NotFound("Seetting $domain/$key not found");
+        throw new NotFound("Setting $domain/$key not found");
     }
 
     /**
