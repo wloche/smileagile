@@ -1,6 +1,6 @@
 <?php
 /**
- * Class SettingsCrudTest
+ * Class SettingCrudTest
  *
  * @package Tests\IntegrationTests
  */
@@ -17,7 +17,7 @@ use \Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
- * Class SettingsCrudTest
+ * Class SettingCrudTest
  *
  * @todo POST TEST_2
  * @todo Test GET /domain on a list
@@ -25,7 +25,7 @@ use Tests\Core\IntegrationTest;
  *
  * @package Tests\IntegrationTests
  */
-class SettingsCrudTest extends IntegrationTest
+class SettingCrudTest extends IntegrationTest
 {
     /** Generic methods for Teams */
     use SettingTrait;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Class SettingsTest
+ * Class SettingTest
  *
  * @package Tests\IntegrationTests
  */
@@ -16,11 +16,11 @@ use \Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
- * Class SettingsTests
+ * Class SettingTest
  *
  * @package Tests\IntegrationTests
  */
-class SettingsTest extends IntegrationTest
+class SettingTest extends IntegrationTest
 {
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
