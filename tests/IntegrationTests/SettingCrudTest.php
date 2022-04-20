@@ -19,7 +19,6 @@ use Tests\Core\IntegrationTest;
  * Class SettingCrudTest
  *
  * @todo POST TEST_2
- * @todo Test GET /domain on a list
  * @todo Test PUT
  *
  * @package Tests\IntegrationTests
@@ -159,6 +158,24 @@ class SettingCrudTest extends IntegrationTest
     public function getOneSetting1(Entity $setting): void
     {
         $this->getSettingById($setting);
+    }
+
+    /**
+     * Test GET /api/settings/:id
+     *
+     * @test
+     * @depends postSettingTest1
+     * @param Entity $setting
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function getOneSettingByDomain(Entity $setting): void
+    {
+        $settings = $this->getSettingByDomain($setting);
+        $this->assertCount(1, $settings);
+        $this->assertEquals($setting, $settings->current());
     }
 
     /**

@@ -11,6 +11,7 @@ use Core\Exception\Range;
 use Core\Exception\Runtime;
 use GuzzleHttp\Exception\ClientException;
 use Organizations\Entity as OrganizationsEntity;
+use Settings\Entities;
 use Settings\Entity;
 
 /**
@@ -152,6 +153,48 @@ trait SettingTrait
         $this->assertObjectHasAttribute('value', $retSetting);
         $this->assertIsString($retSetting->getValue());
         $this->assertEquals($setting->getValue(), $retSetting->getValue());
+    }
+
+    /**
+     * Test GET /api/settings/:domain
+     *
+     * @param Entity $retSetting
+     *
+     * @return Entities
+     *
+     * @throws Runtime
+     */
+    public function getSettingByDomain(Entity $setting): Entities
+    {
+        $domain = $setting->getDomain();
+        $this->assertIsString($domain);
+
+        $response = $this->getHttp()->get("/api/settings/$domain");
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $this->assertIsArray($json);
+
+        $settings = new Entities();
+        foreach ($json as $data) {
+            $entity = Entity::factory()->fromArray($data);
+
+            $this->assertObjectHasAttribute('domain', $entity);
+            $this->assertIsString($entity->getDomain());
+            $this->assertEquals($domain, $entity->getDomain());
+
+            $settings->addEntity($entity);
+        }
+
+        return $settings;
     }
 
     /**
