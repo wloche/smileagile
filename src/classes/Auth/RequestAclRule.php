@@ -32,6 +32,11 @@ final class RequestAclRule implements RuleInterface
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
-        return ($permission !== Acl::PRIVILEGE_NONE && $permission !== Acl::PRIVILEGE_GUEST);
+        // trigger_error(__METHOD__ . '(): ' . $permission, E_USER_NOTICE);
+        return (
+            $permission !== Acl::PRIVILEGE_NONE
+            && $permission !== Acl::PRIVILEGE_GUEST
+            && $permission !== Acl::PRIVILEGE_GUEST_LOCAL
+        );
     }
 }

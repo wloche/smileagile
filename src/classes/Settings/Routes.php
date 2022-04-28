@@ -36,6 +36,9 @@ class Routes extends Abstracts
         $group->get('/settings/{domain:[a-z_\-]+}', ApiController::class . ':getByDomain')
             ->setArgument('permission', 'settings.canRead');
         /* @uses ApiController::getByDomainKey() */
+        $group->get('/settings/{domain:env}/{key:is_under_maintenance}', ApiController::class . ':getByDomainKey')
+            ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST_LOCAL);
+        /* @uses ApiController::getByDomainKey() */
         $group->get('/settings/{domain:[a-z_\-]+}/{key:[a-z_\-]+}', ApiController::class . ':getByDomainKey')
             ->setArgument('permission', 'settings.canRead');
 
