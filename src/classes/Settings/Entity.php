@@ -85,7 +85,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
     }
 
     /** @inheritDoc */
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->getSettingId();
     }

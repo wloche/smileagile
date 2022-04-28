@@ -117,4 +117,54 @@ class SettingTest extends IntegrationTest
         $this->getSettingByDomainAndKey($setting);
     }
 
+    /**
+     * Test GET /api/settings/env/is_under_maintenance with no token => should work
+     *
+     * @test
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function getSettingsByEnvAndIsUnderMaintenance(): void
+    {
+        $this->unsetUserId();
+
+        /** @var Entity $setting */
+        $setting = (Entity::factory())
+            ->setDomain('env')
+            ->setKey('is_under_maintenance')
+            ->setValue(0);
+
+        $this->getSettingByDomainAndKey($setting);
+        $this->resetUserId();
+    }
+
+    /**
+     * Test GET /api/settings/database/version with no token => should NOT work
+     *
+     * @test
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getSettingsByDatabaseAndVersion(): void
+    {
+        $this->unsetUserId();
+
+        /** @var Entity $setting */
+        $setting = (Entity::factory())
+            ->setDomain('database')
+            ->setKey('version')
+            ->setValue(0);
+
+        try {
+            $this->getSettingByDomainAndKey($setting);
+            $this->fail('Expected a 401');
+        } catch (ClientException $e) {
+            $this->assertEquals(401, $e->getCode());
+        }
+        $this->resetUserId();
+    }
+
 }

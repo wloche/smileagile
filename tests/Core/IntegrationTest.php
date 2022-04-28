@@ -31,6 +31,8 @@ abstract class IntegrationTest extends TestCase
 
     /** @var \Users\Entity */
     private $_user;
+    /** @var int User Id which was set in {@link $_userId} */
+    private $backedUserId = null;
     /** @var \PDO */
     private $_db;
 
@@ -106,6 +108,25 @@ abstract class IntegrationTest extends TestCase
         }
 
         return $this->_http;
+    }
+
+    /**
+     * Anonymous test
+     */
+    final public function unsetUserId()
+    {
+        if ($this->_userId !== null) {
+            $this->backedUserId = $this->_userId;
+            $this->_userId = null;
+        }
+    }
+    /**
+     * Reset the initial @link $user_id
+     */
+    final public function resetUserId()
+    {
+        $this->_userId = $this->backedUserId;
+        $this->backedUserId = null;
     }
 
 }

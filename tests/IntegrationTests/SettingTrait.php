@@ -139,8 +139,10 @@ trait SettingTrait
         }
 
         $retSetting = new \Settings\Entity($json);
-        $this->assertIsInt($retSetting->getId());
-        $this->assertEquals($setting->getId(), $retSetting->getId());
+        if ($setting->getId()) {
+            $this->assertIsInt($retSetting->getId());
+            $this->assertEquals($setting->getId(), $retSetting->getId());
+        }
 
         $this->assertObjectHasAttribute('domain', $retSetting);
         $this->assertIsString($retSetting->getDomain());
