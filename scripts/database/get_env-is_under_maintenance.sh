@@ -46,7 +46,7 @@ while getopts "qh" opt; do
   esac
 done
 
-json=$(curl -s --location --request GET 'http://localhost:8080/api/settings/env/is_under_maintenance')
+json=$(curl -s --location --request GET 'http://localhost:80/api/settings/env/is_under_maintenance')
 res=$(echo "$json" | php -r 'print_r(json_decode(file_get_contents("php://stdin"), false)->value);')
 
 if [ "$quiet" -eq 1 ]; then
