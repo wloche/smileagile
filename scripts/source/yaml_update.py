@@ -27,7 +27,7 @@ def update_eb_config(eb_config_file, deploy_version):
    with open(eb_config_file) as f:
        eb_config = yaml.load(f, Loader=yaml.FullLoader)
 
-   eb_config["deploy"]["artifact"] = "/home/will/happy_zips/team_happiness-" + deploy_version + ".zip"
+   eb_config["deploy"]["artifact"] = "/home/will/happy_zips/smileagile-" + deploy_version + ".zip"
 
    with open(eb_config_file, "w") as f:
        yaml.dump(eb_config, f)
