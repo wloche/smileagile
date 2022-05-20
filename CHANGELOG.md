@@ -11,9 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale graph UI
 
-## [0.59.x] - 2022-04-xx
+## [0.59.x] - 2022-05-20
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/60)
-> - Run on AWS Graviton platform
+> - Run on AWS Graviton platform (Prep work)
 
 ### Added
 - [#623] AWS: Your environment is using a deprecated platform branch (bis!) _(WIP)_ by @wloche | DevOps, refactoring
