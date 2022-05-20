@@ -113,7 +113,7 @@ class AclMiddleware implements MiddlewareInterface
                 ->withHeader('max-age', $exp - (new \DateTime())->getTimestamp() - 10);
         }
 
-        if (!$this->isLogged) {
+        if (!$this->isLogged && $permission !== Acl::PRIVILEGE_GUEST_LOCAL) {
             $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
             throw new Unauthorized('Resource is protected and not logged in');
         }
@@ -147,9 +147,14 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return bool
      */
-    private function _check($resource, $privilege): bool
+    private function _check(ResourceInterface $resource, $privilege): bool
     {
         $acl = new \Auth\Acl();
+
+        if ($this->roles === null) {
+            trigger_error(__METHOD__ . "({$resource->getResourceId()}, $privilege): check for Guest", E_USER_NOTICE);
+            return $acl->isAllowed(Acl::ROLE_GUEST, $resource, $privilege);
+        }
 
         foreach ($this->roles as $role) {
             /** @var $role RoleInterface */

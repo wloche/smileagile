@@ -15,6 +15,8 @@ class Acl extends LaminasAcl
     public const PRIVILEGE_NONE = 'none';
     /** @var string No privileges required: guests are welcome */
     public const PRIVILEGE_GUEST = 'guest';
+    /** @var string No privileges required: scripts from localhost are welcome */
+    public const PRIVILEGE_GUEST_LOCAL = 'localhost';
 
     /** @var string Resource: organizations */
     public const RESOURCE_ORGANIZATIONS = 'organizations';
@@ -89,6 +91,12 @@ class Acl extends LaminasAcl
 
         //--- Permissions
         //- Guest
+        $this->allow(
+            self::ROLE_GUEST,
+            self::RESOURCE_SETTINGS,
+            Acl::PRIVILEGE_GUEST_LOCAL,
+            new LocalhostAssertion()
+        );
         $this->allow(
             self::ROLE_GUEST,
             null,
@@ -167,7 +175,7 @@ class Acl extends LaminasAcl
             self::ROLE_ADMIN,
             self::RESOURCE_SETTINGS,
             [
-                'settings.canRead'
+                'settings.canRead', 'settings.canUpdate', 'settings.canCreate', 'settings.canDelete'
             ]
         );
     }

@@ -104,7 +104,10 @@ class ResourceFactory
             case \Auth\Acl::RESOURCE_SETTINGS:
                 $mapper = new \Settings\Mapper($this->_db);
                 if ($id !== null) {
-                    return $mapper->getById($id);
+                    if ((int) $id > 0) {
+                        return $mapper->getById($id);
+                    }
+                    return \Settings\Entity::factory();
                 } elseif ($userId !== null) {
                     //--- Logged user, passed ACL
                     return $mapper->getAll();

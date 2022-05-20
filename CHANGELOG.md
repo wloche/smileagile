@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#623] AWS: Your environment is using a deprecated platform branch (bis!) _(WIP)_ by @wloche | DevOps, refactoring
 - [#362] Service is in maintenance by @wloche | DevOps, enhancement
 - [#762] UI enhancement on changelog by @wloche | documentation, UI
+- [#764] CRUD on /settings by @wloche | DevOps, enhancement
 
 ## [0.58.x] - 2022-04-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/59)

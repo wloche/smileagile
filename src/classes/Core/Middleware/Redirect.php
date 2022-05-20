@@ -47,13 +47,14 @@ class Redirect implements MiddlewareInterface
 
     /**
      * Based on the scheme and domain name + settings, might redirect to the expected host
-     * If @see Settings::isUnderMaintenance() and not a GET => 503
+     * If @see Settings::isUnderMaintenance() and not a GET and not on localhost => 503
      * @inheritDoc
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        $uri = $request->getUri();
         if ($request->getMethod() !== RequestMethodInterface::METHOD_GET) {
-            if (Settings::isUnderMaintenance()) {
+            if ($uri->getHost() !== 'localhost' && Settings::isUnderMaintenance()) {
                 $response = (new SlimPsr7ResponseFactory)->createResponse(StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE);
                 trigger_error("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded", E_USER_NOTICE);
                 $this->_container->get('logger')->warning("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded");
@@ -67,7 +68,6 @@ class Redirect implements MiddlewareInterface
         }
 
         $redirect = false;
-        $uri = $request->getUri();
 
         if (
             Settings::getInstance()->host->https_redirect

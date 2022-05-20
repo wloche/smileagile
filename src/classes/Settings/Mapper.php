@@ -109,6 +109,41 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get setting by domain/key
+     *
+     * @param string $domain domain
+     * @param string $key Key
+     *
+     * @return Entities
+     *
+     * @throws Runtime
+     * @throws Range
+     * @throws NotFound
+     */
+    public function getByDomainKey($domain, $key): Entity
+    {
+        $sql = 'SELECT setting_id, domain, `key`, value
+            from setting
+            where domain = :domain
+             and `key` = :key
+            order by `key`';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            [
+                'domain' => $domain,
+                'key'    => $key
+            ]
+        );
+
+        if ($result && $row = $stmt->fetch()) {
+            return new Entity($row);
+        }
+
+        throw new NotFound("Setting $domain/$key not found");
+    }
+
+    /**
      * Delete a setting
      *
      * @param Entity $setting
