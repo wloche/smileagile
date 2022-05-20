@@ -311,7 +311,7 @@ final class Settings implements \ArrayAccess
             $key = $setting->getKey();
             $value = $setting->getValue();
 
-            if (!$singleton->$domain) {
+            if (!property_exists($singleton, $domain)) {
                 $singleton->$domain = new self([$key => $value]);;
             } else {
                 $singleton->$domain->$key = $value;
