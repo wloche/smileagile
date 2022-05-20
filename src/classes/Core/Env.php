@@ -114,7 +114,7 @@ class Env
      */
     public static function getRelaxedHosts(): array
     {
-        return [ 'localhost', '127.0.0.1', 'smileagile-graviton-prod.us-east-1.elasticbeanstalk.com' ];
+        return [ 'localhost', '127.0.0.1', Settings::getInstance()->host->domain_name, 'smileagile-graviton-prod.us-east-1.elasticbeanstalk.com' ];
     }
 
     /**
