@@ -23,7 +23,7 @@ class Env
     /** @var int Minor version */
     private const VERSION_MINOR = 59;
     /** @var int Patch version */
-    private const VERSION_PATCH = 1;
+    private const VERSION_PATCH = 2;
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
@@ -114,7 +114,7 @@ class Env
      */
     public static function getRelaxedHosts(): array
     {
-        return [ 'localhost', '127.0.0.1', 'smileagile-graviton-prod.us-east-1.elasticbeanstalk.com' ];
+        return [ 'localhost', '127.0.0.1', Settings::getInstance()->host->domain_name, 'smileagile-graviton-prod.us-east-1.elasticbeanstalk.com' ];
     }
 
     /**
