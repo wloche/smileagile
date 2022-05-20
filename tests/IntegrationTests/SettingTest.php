@@ -167,4 +167,48 @@ class SettingTest extends IntegrationTest
         $this->resetUserId();
     }
 
+    /**
+     * Test PATCH /api/settings/env/is_under_maintenance with no token => should work
+     *
+     * @test
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function updateSettingByEnvAndIsUnderMaintenance1(): void
+    {
+        $this->unsetUserId();
+
+        /** @var Entity $setting */
+        $setting = (Entity::factory())
+            ->setDomain('env')
+            ->setKey('is_under_maintenance')
+            ->setValue(1);
+
+        $this->patchOneSettingByDomainAndKey($setting);
+        $this->resetUserId();
+    }
+
+    /**
+     * Test PATCH /api/settings/env/is_under_maintenance with no token => should work
+     *
+     * @test
+     *
+     * @throws Range
+     * @throws Runtime
+     */
+    public function updateSettingByEnvAndIsUnderMaintenance0(): void
+    {
+        $this->unsetUserId();
+
+        /** @var Entity $setting */
+        $setting = (Entity::factory())
+            ->setDomain('env')
+            ->setKey('is_under_maintenance')
+            ->setValue(0);
+
+        $this->patchOneSettingByDomainAndKey($setting);
+        $this->resetUserId();
+    }
+
 }

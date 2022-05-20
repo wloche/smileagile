@@ -27,6 +27,8 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
+use Core\Patch;
+
 /**
  * Class Controller
  *
@@ -248,7 +250,8 @@ class ApiController extends Api
     }
 
     /**
-     * Patch
+     * Patch api/settings/env/is_under_maintenance
+     * [ { "op": "replace", "path": "/value", "value": 0 } ]
      *
      * @param Request $request
      * @param Response $response
@@ -263,9 +266,38 @@ class ApiController extends Api
      * @throws RuntimeException
      * @throws ForbiddenException
      */
-//    public function patch(Request $request, Response $response, array $args): Response
-//    {
-//        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
-//    }
+    public function patchByDomainKey(Request $request, Response $response, array $args): Response
+    {
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $setting = $mapper->getByDomainKey($args['domain'], $args['key']);
+        } catch (NotFoundException $e) {
+            $this->getModule('logger')->addError("PATCH setting {$args['domain']}/{$args['key']} does not exist");
+            throw new NotFoundException('Setting does not exist');
+        }
+
+        /* @var $parsedBody \Core\Patches */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        $this->getModule('logger')->addInfo("UPDATE setting {$args['domain']}/{$args['key']} #{$setting->getId()}");
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            try {
+                $setting->set($patch->getPath(), $patch->getValue());
+            } catch (NotImplementedException $e) {
+                throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
+            }
+        }
+
+        $mapper->update($setting);
+        $response->getBody()->write($setting->toJson());
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
 
 }

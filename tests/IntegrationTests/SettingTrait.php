@@ -13,6 +13,7 @@ use GuzzleHttp\Exception\ClientException;
 use Organizations\Entity as OrganizationsEntity;
 use Settings\Entities;
 use Settings\Entity;
+use Slim\Psr7\Response;
 
 /**
  * Trait SettingTrait
@@ -90,8 +91,19 @@ trait SettingTrait
 
         //--- Basic
         $this->assertEquals(200, $response->getStatusCode());
-        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+        $this->assertNotEmpty((string)$response->getBody(), 'Expected a response body');
 
+        $this->assertJsonResponse($setting, $response);
+    }
+
+    /**
+     * Assert response == object
+     * @param Entity $setting
+     * @param Response $response
+     * @throws Runtime
+     */
+    private function assertJsonResponse(Entity $setting, \GuzzleHttp\Psr7\Response $response): void
+    {
         //--- Check the body is valid
         $json = @json_decode($response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
@@ -100,7 +112,9 @@ trait SettingTrait
 
         $retSetting = new \Settings\Entity($json);
         $this->assertIsInt($retSetting->getId());
-        $this->assertEquals($id, $retSetting->getId());
+        if ($setting->getId()) {
+            $this->assertEquals($setting->getId(), $retSetting->getId());
+        }
 
         $this->assertObjectHasAttribute('domain', $retSetting);
         $this->assertEquals($setting->getDomain(), $retSetting->getDomain());
@@ -232,25 +246,49 @@ trait SettingTrait
         }
 
         $this->getSettingById($setting);
-//
-//        try {
-//            $setting = new Entity($json);
-//        } catch (\Exception $e) {
-//            $this->fail('Not a valid JSON: ' . $e->getMessage());
-//        }
-//
-//        $this->assertObjectHasAttribute('setting_id', $setting);
-//        $this->assertIsInt($setting->getSettingId(), 'setting_id is supposed to be an INT');
-//
-//        $this->assertObjectHasAttribute('domain', $setting);
-//        $this->assertEquals($data['domain'], $setting->getDomain());
-//
-//        $this->assertObjectHasAttribute('key', $setting);
-//        $this->assertEquals($data['key'], $setting->getKey());
-//
-//        $this->assertObjectHasAttribute('value', $setting);
-//        $this->assertEquals($data['value'], $setting->getValue());
+        return $setting;
+    }
 
+    /**
+     * Test PATCH /api/settings/:domain/:key
+     *
+     * @param Entity $setting
+     *
+     * @return Entity
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    private function patchOneSettingByDomainAndKey(Entity $setting): Entity
+    {
+        $domain = $setting->getDomain();
+        $this->assertIsString($domain);
+        $key = $setting->getKey();
+        $this->assertIsString($key);
+        $value = $setting->getValue();
+        $this->assertIsString($value);
+
+        $response = $this->getHttp()->patch("/api/settings/$domain/$key",
+            [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' =>
+                    [
+                        [ "op" => "replace", "path" => "/value", "value" => (int) $value ]
+                    ]
+            ]
+        );
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $this->assertJsonResponse($setting, $response);
         return $setting;
     }
 
