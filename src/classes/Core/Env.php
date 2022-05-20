@@ -21,9 +21,9 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 59;
+    private const VERSION_MINOR = 60;
     /** @var int Patch version */
-    private const VERSION_PATCH = 2;
+    private const VERSION_PATCH = 0;
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
@@ -35,7 +35,7 @@ class Env
     private const _PROD = 'prod';
 
     /** @var string _DEV, _UAT, _PROD */
-    private const DEPLOYED_ENV = self::_PROD;
+    private const DEPLOYED_ENV = self::_DEV;
 
     /**
      * Is-it a dev instance?
@@ -180,7 +180,7 @@ class Env
     {
         $db['host'] = getenv('RDS_HOSTNAME') ?: '127.0.0.1';
         $db['port'] = getenv('RDS_PORT')     ?: 3306;
-        $db['user'] = getenv('RDS_USERNAME') ?: 'th_user';
+        $db['user'] = getenv('RDS_USERNAME') ?: 'thUser';
         $db['pass'] = getenv('RDS_PASSWORD') ?: 'MySDB4TH';
         $db['dbname'] = 'team_happiness';
 
