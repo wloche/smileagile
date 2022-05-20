@@ -144,7 +144,7 @@ CONFIG_YML="../../.elasticbeanstalk/config.yml"
 if [ -f "${CONFIG_YML}" ]; then
 	"${SCRIPT_FOLDER}"/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version="$version"-"$flavor" || die "Cannot update eb_config_file"
 	echo "### Almost there! One last command to deploy ###"
-	tput bold; echo "eb deploy --label team_happiness_service-v$version-#flavor --staged --message \"xxx\""; tput sgr0
+	tput bold; echo "eb deploy --label $ZIP_PREFIX-v$version-$flavor --staged --message \"xxx\""; tput sgr0
 else
 	tput bold; echo "Skipping ${CONFIG_YML} update (not present)"; tput sgr0
 	echo "Build is there '${ZIP_FOLDER}/${zip_file}'"
