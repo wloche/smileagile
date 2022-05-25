@@ -13,6 +13,8 @@ GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`message_user`;
+DROP TABLE IF EXISTS `team_happiness`.`message`;
 DROP TABLE IF EXISTS `team_happiness`.`ownership`;
 DROP TABLE IF EXISTS `team_happiness`.`vote`;
 DROP TABLE IF EXISTS `team_happiness`.`teammate`;
@@ -180,6 +182,30 @@ CREATE TABLE `team_happiness`.`ownership` (
                                                   unique (resource, organization_id, user_id)
 
 );
+
+CREATE TABLE `team_happiness`.`message` (
+                                            `message_id` INT NOT NULL AUTO_INCREMENT,
+                                            `roles` VARCHAR(255) NOT NULL,
+                                            `subject` VARCHAR(255) NOT NULL,
+                                            `body` text NOT NULL,
+                                            `owner_id` INT NOT NULL,
+                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                            `sent_on` DATETIME,
+                                            PRIMARY KEY (`message_id`),
+                                            FOREIGN KEY (owner_id) REFERENCES `user`(`user_id`)
+);
+
+CREATE TABLE `team_happiness`.`message_user` (
+                                             `message_id` INT NOT NULL,
+                                             `user_id` INT NOT NULL,
+                                             `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                             `sent_on` DATETIME,
+                                             FOREIGN KEY (message_id) REFERENCES `message`(`message_id`),
+                                             FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
+);
+
+
 
 /* INSERT Initial User*/
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('webmaster@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
