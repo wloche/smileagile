@@ -31,7 +31,7 @@ class ApiController extends Api
 {
 
     /**
-     * Get all Settings of a @link ResourceInterface
+     * Get all Messages of a @link ResourceInterface
      *
      * @param Request $request
      * @param Response $response
@@ -57,7 +57,7 @@ class ApiController extends Api
     }
 
     /**
-     * Get one Setting of a @link ResourceInterface
+     * Get one Message of a @link ResourceInterface
      *
      * @param Request $request
      * @param Response $response
@@ -83,7 +83,7 @@ class ApiController extends Api
     }
 
     /**
-     * Create a setting
+     * Create a Message
      *
      * @param Request $request
      * @param Response $response
@@ -124,7 +124,7 @@ class ApiController extends Api
     }
 
     /**
-     * Delete a Setting
+     * Delete a Message
      *
      * @param Request $request
      * @param Response $response
@@ -198,6 +198,47 @@ class ApiController extends Api
 
         $response->getBody()->write($newMessage->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * Send one Message of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function send(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Messages\Entity expected, got ' . get_class($resource));
+        }
+
+        $usersMapper = new \Users\Mapper($this->getModule('db'));
+        $users = $usersMapper->getByRoles(explode(',', $resource->getRoles()));
+
+        $sentTo = new \Users\Entities();
+        /* @var $user \Users\Entity */
+        foreach ($users as $user) {
+            if ($args['user_id'] && ((int) $args['user_id'] !== $user->getId())) {
+                continue;
+            }
+
+            $sentTo->addEntity($user);
+
+        }
+
+//        $response->getBody()->write(json_encode($sentTo->toArray()));
+        $response->getBody()->write(json_encode(['emails' => $sentTo->toArray('email')]));
+        return $response->withHeader('Content-Type', 'application/json');
     }
 
 }

@@ -37,7 +37,7 @@ class Routes extends Abstracts
         $group->post('/messages', ApiController::class . ':create')
             ->setArgument('permission', 'messages.canCreate');
         /* @uses ApiController::send() */
-        $group->post('/messages/{id:[0-9]+}/send', ApiController::class . ':send')
+        $group->post('/messages/{id:[0-9]+}/send[/{user_id:[0-9]+}]', ApiController::class . ':send')
             ->setArgument('permission', 'messages.canSend');
 
         /* @uses ApiController::update() */
