@@ -159,10 +159,9 @@ class Mapper extends \Core\Mapper
      *
      * @param array $roles Roles
      *
-     * @return Entity
+     * @return Entities
      *
-     * @throws NotFound
-     * @throws Range
+     * @throws Range|Runtime
      */
     public function getByRoles(array $roles): Entities
     {
