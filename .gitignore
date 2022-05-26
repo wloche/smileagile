@@ -21,3 +21,7 @@ logs/
 
 # Documentation related
 /cloc.json
+
+# node
+/npm-debug.log
+/node_modules/

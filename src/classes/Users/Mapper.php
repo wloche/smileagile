@@ -155,6 +155,42 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get users given a list of roles
+     *
+     * @param array $roles Roles
+     *
+     * @return Entities
+     *
+     * @throws Range|Runtime
+     */
+    public function getByRoles(array $roles): Entities
+    {
+        $entities = new Entities();
+
+        if (count($roles) === 0) {
+            return $entities;
+        }
+
+        $inRoles  = str_repeat('?,', count($roles) - 1) . '?';
+        $sql = "SELECT distinct user.*
+            from user, role
+            where role.role in ($inRoles) and role.user_id = user.user_id
+            order by user_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute($roles);
+        if ($result === false) {
+            throw new Runtime('No users matches with the given roles: "' . implode(',', $roles) . '"');
+        }
+
+        while ($row = $stmt->fetch()) {
+            $entities->addEntity(new Entity($row));
+        }
+
+        return $entities;
+    }
+
+    /**
      * Get a User by its UUID
      *
      * @param $uuid

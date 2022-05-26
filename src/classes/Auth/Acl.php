@@ -26,6 +26,8 @@ class Acl extends LaminasAcl
     public const RESOURCE_USERS = 'users';
     /** @var string Resource: settings */
     public const RESOURCE_SETTINGS = 'settings';
+    /** @var string Resource: messages */
+    public const RESOURCE_MESSAGES = 'messages';
     /** @var string Resource: null */
     public const RESOURCE_NULL = 'null';
 
@@ -35,6 +37,7 @@ class Acl extends LaminasAcl
         self::RESOURCE_TEAMS,
         self::RESOURCE_USERS,
         self::RESOURCE_SETTINGS,
+        self::RESOURCE_MESSAGES,
     ];
 
     /** @var string Role: GUEST */
@@ -88,6 +91,7 @@ class Acl extends LaminasAcl
         $this->addResource(self::RESOURCE_TEAMS);
         $this->addResource(self::RESOURCE_USERS);
         $this->addResource(self::RESOURCE_SETTINGS);
+        $this->addResource(self::RESOURCE_MESSAGES);
 
         //--- Permissions
         //- Guest
@@ -176,6 +180,13 @@ class Acl extends LaminasAcl
             self::RESOURCE_SETTINGS,
             [
                 'settings.canRead', 'settings.canUpdate', 'settings.canCreate', 'settings.canDelete'
+            ]
+        );
+        $this->allow(
+            self::ROLE_ADMIN,
+            self::RESOURCE_MESSAGES,
+            [
+                'messages.canRead', 'messages.canUpdate', 'messages.canCreate', 'messages.canDelete', 'messages.canSend'
             ]
         );
     }

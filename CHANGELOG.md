@@ -9,7 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
-- A better morale graph UI
+- A better morale chart UI
+
+## [0.60.x] - 2022-05-26
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
+> - Send messages (emails) to users
+
+### Added
+- [#774] Create an API to store and send messages by @wloche | messages, users
+
+### Fixed
+- [#772] Deployment script not up to date by @wloche | bug, DevOps
 
 ## [0.59.x] - 2022-05-20
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/60)

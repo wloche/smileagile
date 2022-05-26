@@ -1,0 +1,264 @@
+<?php
+/**
+ * Class ApiController
+ *
+ * @package Messages
+ */
+
+namespace Messages;
+
+use Core\Controller\Api;
+
+use Core\Exception\BadRequest as BadRequestException;
+use Core\Exception\Unprocessable as UnprocessableException;
+
+use Core\Exception\Conflict;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\NotImplemented;
+use Core\Exception\Runtime;
+
+use Core\Message\EmailValidation;
+use Core\Message\Post;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+
+/**
+ * Class Messages
+ *
+ * @package Messages
+ */
+class ApiController extends Api
+{
+
+    /**
+     * Get all Messages of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws NotImplemented
+     * @throws Runtime
+     * @throws \ReflectionException
+     * @link ResourceInterface
+     */
+    public function getAll(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entities) {
+            throw new Runtime('\Messages\Entities expected, got ' . get_class($resource));
+        }
+
+        $response->getBody()->write(json_encode($resource->toArray()));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Get one Message of a @link ResourceInterface
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getOne(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Messages\Entity expected, got ' . get_class($resource));
+        }
+
+        $response->getBody()->write(json_encode($resource->toArray()));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * Create a Message
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     * @throws UnprocessableException
+     */
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        unset($parsedBody['message_id']);
+
+        /* @var $message Entity */
+        $message = Entity::factory()->fromArray($parsedBody);
+        $message->setOwnerId($request->getAttribute('loggedUserId'));
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newMessage = $mapper->save($message);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new UnprocessableException("Message already exists");
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newMessage->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Delete a Message
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws Range
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($resource);
+
+        return $response->withStatus(204);
+    }
+
+    /**
+     * Update a message
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws NotImplemented
+     * @throws \ReflectionException
+     * @throws Conflict
+     * @throws UnprocessableException|BadRequestException
+     */
+    public function update(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Messages\Entity expected, got ' . get_class($resource));
+        }
+
+        /* @var $message Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+        $message = $resource->fromArray($parsedBody);
+
+        if ($resource->getId() !== $message->getId()) {
+            throw new UnprocessableException('message_id are not consistent');
+        }
+
+        if ((int) $request->getAttribute('loggedUserId') != $message->getOwnerId()) {
+            throw new UnprocessableException('owner_id are not consistent');
+        }
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newMessage = $mapper->update($message);
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Conflict('Message already exist');
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write($newMessage->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * Send one Message of a
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     * @throws \Core\Exception\Dev
+     * @throws \ReflectionException
+     * @link ResourceInterface
+     */
+    public function send(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Messages\Entity expected, got ' . get_class($resource));
+        }
+
+        $usersMapper = new \Users\Mapper($this->getModule('db'));
+        $users = $usersMapper->getByRoles(explode(',', $resource->getRoles()));
+
+        $messagesUsersMapper = new \MessagesUsers\Mapper($this->getModule('db'));
+
+        $message = new Post($request, EmailValidation::TRANSPORT_EMAIL);
+        $message->setMessage($resource);
+
+        $sentTo = new \Users\Entities();
+        /* @var $user \Users\Entity */
+        foreach ($users as $user) {
+            if ($args['user_id'] && ((int) $args['user_id'] !== $user->getId())) {
+                continue;
+            }
+
+            $sentTo->addEntity($user);
+
+            //--- Send validation email
+            $message
+                ->setToUSer($user)
+                ->send();
+
+            try {
+                $messageUser = new \MessagesUsers\Entity(['message_id' => $resource->getId(), 'user_id' => $user->getId()]);
+                $messagesUsersMapper->save($messageUser);
+            } catch (\Exception $e) {
+                trigger_error('Error while saving sent info: ' . $e->getMessage(), E_USER_WARNING);
+            }
+        }
+
+//        $response->getBody()->write(json_encode($sentTo->toArray()));
+        $response->getBody()->write(json_encode(['emails' => $sentTo->toArray('email')]));
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+}
