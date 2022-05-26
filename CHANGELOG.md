@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#772] Deployment script not up to date by @wloche | bug, DevOps
+- [#776] prod env screwed up :( by @wloche | bug, DevOps
 
 ## [0.59.x] - 2022-05-20
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/60)
