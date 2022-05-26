@@ -18,6 +18,8 @@ use Core\Exception\Range;
 use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
 
+use Core\Message\EmailValidation;
+use Core\Message\Post;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -201,17 +203,19 @@ class ApiController extends Api
     }
 
     /**
-     * Send one Message of a @link ResourceInterface
-     *
+     * Send one Message of a
      * @param Request $request
      * @param Response $response
      * @param array $args
      *
      * @return Response
      *
-     * @throws NotFound
+     * @throws NotImplemented
      * @throws Range
      * @throws Runtime
+     * @throws \Core\Exception\Dev
+     * @throws \ReflectionException
+     * @link ResourceInterface
      */
     public function send(Request $request, Response $response, array $args): Response
     {
@@ -225,6 +229,9 @@ class ApiController extends Api
         $usersMapper = new \Users\Mapper($this->getModule('db'));
         $users = $usersMapper->getByRoles(explode(',', $resource->getRoles()));
 
+        $message = new Post($request, EmailValidation::TRANSPORT_EMAIL);
+        $message->setMessage($resource);
+
         $sentTo = new \Users\Entities();
         /* @var $user \Users\Entity */
         foreach ($users as $user) {
@@ -234,6 +241,10 @@ class ApiController extends Api
 
             $sentTo->addEntity($user);
 
+            //--- Send validation email
+            $message
+                ->setToUSer($user)
+                ->send();
         }
 
 //        $response->getBody()->write(json_encode($sentTo->toArray()));
