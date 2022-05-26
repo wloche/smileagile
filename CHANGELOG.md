@@ -11,9 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
+## [0.61.x] - 2022-05-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
+> - Finalize AWS Graviton
+
+### Added
+- [#780] Auto schema update: get_database-version.sh by @wloche | DevOps
+
 ## [0.60.x] - 2022-05-26
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
 > - Send messages (emails) to users
+> - Forced migration to AWS Graviton!
 
 ### Added
 - [#774] Create an API to store and send messages by @wloche | messages, users

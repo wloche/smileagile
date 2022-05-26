@@ -220,7 +220,12 @@ make build
 
 Build a specific tag?
 ```shell
-make -- -t v0.56.0
+make -- -t v0.61.0
+```
+
+Build a specific flavor?
+```shell
+make build -- -f uat
 ```
 
 > Check out `~/happy_zips` folder, it conttains `team_happiness-Major.minor.patch.zip`.
