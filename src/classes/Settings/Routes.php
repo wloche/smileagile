@@ -38,6 +38,8 @@ class Routes extends Abstracts
         /* @uses ApiController::getByDomainKey() */
         $group->get('/settings/{domain:env}/{key:is_under_maintenance}', ApiController::class . ':getByDomainKey')
             ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST_LOCAL);
+        $group->get('/settings/{domain:database}/{key:version}', ApiController::class . ':getByDomainKey')
+            ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST_LOCAL);
         /* @uses ApiController::patchByDomainKey() */
         $group->patch('/settings/{domain:env}/{key:is_under_maintenance}', ApiController::class . ':patchByDomainKey')
             ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST_LOCAL);
