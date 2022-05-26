@@ -24,3 +24,7 @@ CREATE TABLE `team_happiness`.`message_user` (
     FOREIGN KEY (message_id) REFERENCES `message`(`message_id`),
     FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
 );
+
+update setting set value = 11, updated_on = CURRENT_TIME
+               where domain = 'database' and `key` = 'version';
+commit;
