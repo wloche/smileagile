@@ -1,0 +1,5 @@
+## SmileAgile.io: {{ subject }} ##
+
+{{ body }}
+
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

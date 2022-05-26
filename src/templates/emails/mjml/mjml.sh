@@ -17,3 +17,4 @@ mjml --version > /dev/null || die "mjml must be setup, use 'npm install mjml'"
 mjml users.validate-email.mjml --config.minify true -o ../users.validate-email.html
 mjml users.activated-account.mjml --config.minify true -o ../users.activated-account.html
 mjml users.forgotten-password.mjml --config.minify true -o ../users.forgotten-password.html
+mjml generic-message.mjml --config.minify true -o ../generic-message.html
