@@ -141,7 +141,7 @@ class SettingTest extends IntegrationTest
     }
 
     /**
-     * Test GET /api/settings/database/version with no token => should NOT work
+     * Test GET /api/settings/database/version with no token => should work
      *
      * @test
      *
@@ -157,13 +157,7 @@ class SettingTest extends IntegrationTest
             ->setDomain('database')
             ->setKey('version')
             ->setValue(0);
-
-        try {
-            $this->getSettingByDomainAndKey($setting);
-            $this->fail('Expected a 401');
-        } catch (ClientException $e) {
-            $this->assertEquals(401, $e->getCode());
-        }
+        $this->getSettingByDomainAndKey($setting, false);
         $this->resetUserId();
     }
 

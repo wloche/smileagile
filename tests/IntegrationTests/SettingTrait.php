@@ -130,10 +130,11 @@ trait SettingTrait
      * Test GET /api/settings/:domain/:key
      *
      * @param Entity $retSetting
+     * @param bool   $assertValue
      *
      * @throws Runtime
      */
-    private function getSettingByDomainAndKey(Entity $setting): void
+    private function getSettingByDomainAndKey(Entity $setting, $assertValue = true): void
     {
         $domain = $setting->getDomain();
         $this->assertIsString($domain);
@@ -168,7 +169,9 @@ trait SettingTrait
 
         $this->assertObjectHasAttribute('value', $retSetting);
         $this->assertIsString($retSetting->getValue());
-        $this->assertEquals($setting->getValue(), $retSetting->getValue());
+        if ($assertValue) {
+            $this->assertEquals($setting->getValue(), $retSetting->getValue());
+        }
     }
 
     /**
