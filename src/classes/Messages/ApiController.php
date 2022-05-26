@@ -229,6 +229,8 @@ class ApiController extends Api
         $usersMapper = new \Users\Mapper($this->getModule('db'));
         $users = $usersMapper->getByRoles(explode(',', $resource->getRoles()));
 
+        $messagesUsersMapper = new \MessagesUsers\Mapper($this->getModule('db'));
+
         $message = new Post($request, EmailValidation::TRANSPORT_EMAIL);
         $message->setMessage($resource);
 
@@ -245,6 +247,13 @@ class ApiController extends Api
             $message
                 ->setToUSer($user)
                 ->send();
+
+            try {
+                $messageUser = new \MessagesUsers\Entity(['message_id' => $resource->getId(), 'user_id' => $user->getId()]);
+                $messagesUsersMapper->save($messageUser);
+            } catch (\Exception $e) {
+                trigger_error('Error while saving sent info: ' . $e->getMessage(), E_USER_WARNING);
+            }
         }
 
 //        $response->getBody()->write(json_encode($sentTo->toArray()));
