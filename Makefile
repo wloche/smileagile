@@ -6,7 +6,7 @@
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
-APP_VERSION=0.59.1
+APP_VERSION=0.61.0
 
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796

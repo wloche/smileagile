@@ -9,7 +9,7 @@ die() {
 }
 
 usage() {
-  echo "Usage: $0 [ -h ] [ -q ] [ -t GIT_TAG ]" 1>&2
+  echo "Usage: $0 [ -h ] [ -q ] [ -t GIT_TAG ] [ -f prod|uat|dev ]" 1>&2
 }
 
 #ZIP_PREFIX="team_happiness"
