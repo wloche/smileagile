@@ -114,6 +114,19 @@ class ResourceFactory
                 }
                 break;
 
+            case \Auth\Acl::RESOURCE_MESSAGES:
+                $mapper = new \Messages\Mapper($this->_db);
+                if ($id !== null) {
+                    if ((int) $id > 0) {
+                        return $mapper->getById($id);
+                    }
+                    return \Messages\Entity::factory();
+                } elseif ($userId !== null) {
+                    //--- Logged user, passed ACL
+                    return $mapper->getAll();
+                }
+                break;
+
             default:
                 throw new Range("Unsupported resource '$resource'");
         }
