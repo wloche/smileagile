@@ -93,25 +93,20 @@ class Teams {
             }
         });
 
-        // new ClipboardJS('.btn');
-
-
-
+        //-- ClipboardJS
         let clipboard = new ClipboardJS('.clipboard');
 
         clipboard.on('success', function(e) {
-            // console.info('Action:', e.action);
-            // console.info('Text:', e.text);
-            // console.info('Trigger:', e.trigger);
             new Teams().clipboardSuccess(e);
             e.clearSelection();
         });
         clipboard.on('error', function(e) {
-            // console.error('Action:', e.action);
-            // console.error('Trigger:', e.trigger);
             new Teams().clipboardError(e);
         });
-        // new ClipboardJS('.button.clipboard');
+
+        if ($("tr.is-selected button.clipboard").length) {
+            $("tr.is-selected button.clipboard").trigger("click");
+        }
     }
 
     /**

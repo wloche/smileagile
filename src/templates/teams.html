@@ -18,7 +18,7 @@ List the teams
 
 {% if survey_op == 'created' %}
 <div id="survey-created" class="notification is-success">
-    {% trans "The survey has been created." %}
+    {% trans "The survey has been created and the link copied." %}
     {% set surveyInfo %}
     {% trans "Click on the %s icon copy its link." %}
     {% endset %}
@@ -108,7 +108,5 @@ List the teams
         {% include 'teams-shared.html' %}
     </section>
 </div>
-
-
 
 {% endblock %}
