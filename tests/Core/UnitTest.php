@@ -24,7 +24,7 @@ abstract class UnitTest extends TestCase
     /**
      * This method is called before each test.
      */
-    final protected function setUp()/* The :void return type declaration that should be here would cause a BC issue */
+    final protected function setUp(): void
     {
         $this->_testName = str_replace('\\', '_', get_class($this)) . '_' . $this->getName();
 
@@ -44,7 +44,7 @@ abstract class UnitTest extends TestCase
     /**
      * This method is called after each test
      */
-    final protected function tearDown()
+    final protected function tearDown(): void
     {
         if (!$this->_xdebugPresent) {
             return;
