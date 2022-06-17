@@ -1,4 +1,4 @@
-# Do itt All, and Smile :)
+# Do it All, and Smile :)
 #
 # - make build: create ~/happy_zips /team_happiness-Major.minor.patch.zip
 # - clean: discard smileagile/php-7.4-apache and smileagile/build images
@@ -83,7 +83,7 @@ uat_image:
 
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	cp "${HOME}/happy_zips/team_happiness-${APP_VERSION}.zip" images; \
+	cp "${HOME}/happy_zips/smileagile-${APP_VERSION}-uat.zip" images; \
 	docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
 	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} -f images/Dockerfile-webapp-uat --build-arg APP_VERSION=${APP_VERSION} .
 
