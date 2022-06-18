@@ -103,10 +103,6 @@ class Teams {
         clipboard.on('error', function(e) {
             new Teams().clipboardError(e);
         });
-
-        if ($("tr.is-selected button.clipboard").length) {
-            $("tr.is-selected button.clipboard").trigger("click");
-        }
     }
 
     /**
