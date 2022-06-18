@@ -18,9 +18,9 @@ List the teams
 
 {% if survey_op == 'created' %}
 <div id="survey-created" class="notification is-success">
-    {% trans "The survey has been created and the link copied." %}
+    {% trans "The survey has been created." %}
     {% set surveyInfo %}
-    {% trans "Click on the %s icon copy its link." %}
+    {% trans "Click on the %s icon copy the URL." %}
     {% endset %}
     {% set surveyLinkCopyButton %}
         <button id="copy_survey_link" class="button is-small is-success is-light" title="{% trans "Copy the survey link" %}"><i class="fa-solid fa-link"></i></button>
