@@ -103,6 +103,12 @@ class Teams {
         clipboard.on('error', function(e) {
             new Teams().clipboardError(e);
         });
+
+        if ($("tr.is-selected button.clipboard").length && $('#copy_survey_link').length) {
+            $('#copy_survey_link').click(function () {
+                $("tr.is-selected button.clipboard").trigger("click");
+            });
+        }
     }
 
     /**

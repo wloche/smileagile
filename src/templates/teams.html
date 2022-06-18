@@ -22,7 +22,10 @@ List the teams
     {% set surveyInfo %}
     {% trans "Click on the %s icon copy its link." %}
     {% endset %}
-    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fa-solid fa-link"></i>&nbsp;'))|raw }}
+    {% set surveyLinkCopyButton %}
+        <button id="copy_survey_link" class="button is-small is-success is-light" title="{% trans "Copy the survey link" %}"><i class="fa-solid fa-link"></i></button>
+    {% endset %}
+    {{ var|default(surveyInfo|trans|format(surveyLinkCopyButton))|raw }}
 </div>
 {% endif %}
 

@@ -148,7 +148,7 @@ List my teams
                 <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% elseif one_is_opened %}
                 <button class="button is-small is-primary close-survey" title="{% trans 'Close the survey' %}" data-uuid="{{ team.getAttribute('openedSurveyUuid') }}"><i class="fas fa-stop"></i></button>
-                <button data-clipboard-text="https://www.smileagile.io/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="button clipboard is-small is-info" title="{% trans 'Copy the survey link' %}" target="_blank"><i class="fa-solid fa-link"></i></button>
+                <button data-clipboard-text="https://www.smileagile.io/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="button clipboard is-small is-info" title="{% trans 'Copy the survey link' %}"><i class="fa-solid fa-link"></i></button>
                 {% else %}
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                 {% endif %}
