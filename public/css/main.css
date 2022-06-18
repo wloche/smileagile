@@ -100,6 +100,24 @@ input[type=radio][name="survey_wording"]:checked ~ ul li {
     background-color: #e0eafa;
 }
 
+@keyframes succeeded {
+    from {background-color: #3298dc;}
+    to {background-color: #48c774;}
+}
+.button.has-succeeded {
+    animation-name: succeeded;
+    animation-duration: 1s;
+}
+
+@keyframes failed {
+    from {background-color: #3298dc;}
+    to {background-color: #f14668;}
+}
+.button.has-failed {
+    animation-name: failed;
+    animation-duration: 1s;
+}
+
 /* About */
 .fa-linkedin {
     color: #0077b5;

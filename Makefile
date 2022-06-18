@@ -45,7 +45,7 @@ dev_image:
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
-	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-dev:latest -f images/Dockerfile-webapp-dev .
+	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-dev:${PHP_VERSION} -f images/Dockerfile-webapp-dev .
 
 
 uat:

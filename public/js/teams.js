@@ -92,6 +92,51 @@ class Teams {
                 $("#modal-close-survey").removeClass('is-active');
             }
         });
+
+        //-- ClipboardJS
+        let clipboard = new ClipboardJS('.clipboard');
+
+        clipboard.on('success', function(e) {
+            new Teams().clipboardSuccess(e);
+            e.clearSelection();
+        });
+        clipboard.on('error', function(e) {
+            new Teams().clipboardError(e);
+        });
+
+        if ($("tr.is-selected button.clipboard").length && $('#copy_survey_link').length) {
+            $('#copy_survey_link').click(function () {
+                $("tr.is-selected button.clipboard").trigger("click");
+            });
+        }
+    }
+
+    /**
+     *
+     * @param e Event
+     */
+    clipboardSuccess(e) {
+        $(e.trigger)
+            .addClass('has-succeeded')
+            .delay(1500)
+            .queue(function (next) {
+                $(this).removeClass('has-succeeded')
+                next();
+            });
+    }
+
+    /**
+     *
+     * @param e Event
+     */
+    clipboardError(e) {
+        $(e.trigger)
+            .addClass('has-failed')
+            .delay(1500)
+            .queue(function (next) {
+                $(this).removeClass('has-failed')
+                next();
+            });
     }
 
     /**

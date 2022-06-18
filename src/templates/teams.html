@@ -6,6 +6,7 @@ List the teams
 {% block javascript %}
 <script defer src="{{ asset('/js/teams.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 <script defer src="{{ asset('/js/tabs.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer src="{{ asset('/js/clipboard.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -19,9 +20,12 @@ List the teams
 <div id="survey-created" class="notification is-success">
     {% trans "The survey has been created." %}
     {% set surveyInfo %}
-    {% trans "Click on the %s icon to see and share its link." %}
+    {% trans "Click on the %s icon to copy its URL." %}
     {% endset %}
-    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-external-link-alt"></i>&nbsp;'))|raw }}
+    {% set surveyLinkCopyButton %}
+        <button id="copy_survey_link" class="button is-small is-success is-light" title="{% trans 'Copy the survey URL' %}"><i class="fa-solid fa-link"></i></button>
+    {% endset %}
+    {{ var|default(surveyInfo|trans|format(surveyLinkCopyButton))|raw }}
 </div>
 {% endif %}
 
@@ -93,7 +97,7 @@ List the teams
         <li id="teams-shared">
             <a id="teams-shared2">
                 <span class="icon is-small"><i class="fas fa-share-alt" aria-hidden="true"></i></span>
-                <span>{% trans 'Teams from my teammates' %}</a>
+                <span>{% trans 'Teams from my teammates' %}</span></a>
         </li>
     </ul>
 </div>
@@ -107,7 +111,5 @@ List the teams
         {% include 'teams-shared.html' %}
     </section>
 </div>
-
-
 
 {% endblock %}

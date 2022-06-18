@@ -26,7 +26,7 @@ class AssetExtension extends AbstractExtension
         ],
         [
             'prefix' => 'clipboard.min.js',
-            'version' => '2.0.6'
+            'version' => '2.0.11'
         ]
     ];
 
