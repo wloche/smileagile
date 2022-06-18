@@ -11,9 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
-## [0.61.x] - 2022-06-xx
+## [0.61.x] - 2022-06-18
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
 > - Finalize AWS Graviton
+> - Instead of the open the link, copy the survey URL
 
 ### Added
 - [#780] Auto schema update: get_database-version.sh by @wloche | DevOps
