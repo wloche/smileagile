@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#780] Auto schema update: get_database-version.sh by @wloche | DevOps
 - [#613] Instead of the open the link, copy the survey link by @wloche | enhancement, Surveys
 
+### Fixed
+- [#789] JS Minifiy error by @wloche | bug, DevOps
+
 ## [0.60.x] - 2022-05-26
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
 > - Send messages (emails) to users
