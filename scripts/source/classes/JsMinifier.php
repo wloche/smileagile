@@ -19,7 +19,7 @@ class JsMinifier
 {
 
     /** @var string URL */
-    private const URL = 'https://www.toptal.com/developers/javascript-minifier/raw';
+    private const URL = 'https://www.toptal.com/developers/javascript-minifier/api/raw';
 
     /**
      * Minifiy the JS
@@ -46,11 +46,16 @@ class JsMinifier
         ]);
 
         $minified = curl_exec($ch);
-
-        if ($minified === false) {
+        if ($minified === false || curl_error($ch)) {
             throw new \RuntimeException('Curl error: ' . curl_error($ch));
         }
 
+        $info = curl_getinfo($ch);
+        if ($info['http_code'] === 308) {
+            throw new \RuntimeException('Curl error: New API URL ' . $info['redirect_url']);
+        } elseif ($info['http_code'] !== 200) {
+            throw new \RuntimeException('Curl error: Status ' . $info['http_code']);
+        }
         // finally, close the request
         curl_close($ch);
 
