@@ -11,12 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
-## [0.62.x] - 2022-06-xx
+## [0.62.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
 > - Maintenance
 
 ### Updated
 - [#792] Update jQuery by @wloche | DevOps
+- [#794] AWS ELB error: Severe status on health by @wloche | DevOps
 
 ## [0.61.x] - 2022-06-18
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
