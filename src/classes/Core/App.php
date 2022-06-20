@@ -90,7 +90,7 @@ class App
         $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Routes Middleware
-        if (Env::isDev()) {
+        if (!Env::isDev()) {
             $cacheRoutes = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'routes.php';
             $routeParser = $app
                 ->getRouteCollector()
