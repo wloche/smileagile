@@ -89,9 +89,18 @@ class App
         $authAclMiddleware = new \Auth\AclMiddleware($container);
         $app->addMiddleware(new Middleware\UserProfile($container));
 
+        // Add Routes Middleware
+        if (!Env::isDev()) {
+            $cacheRoutes = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'routes.php';
+        }
+        $routeParserCollector = $app->getRouteCollector();
+        if (!Env::isDev()) {
+            $routeParserCollector->setCacheFile($cacheRoutes);
+        }
+        $routeParser = $routeParserCollector->getRouteParser();
+
         // Add Twig-View Middleware
         $basePath = '/';
-        $routeParser = $app->getRouteCollector()->getRouteParser();
         $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
         $twig->addExtension(new \Twig\Extensions\I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
