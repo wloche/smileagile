@@ -21,7 +21,7 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 0;
     /** @var int Minor version */
-    private const VERSION_MINOR = 62;
+    private const VERSION_MINOR = 63;
     /** @var int Patch version */
     private const VERSION_PATCH = 0;
     /** @var string EFS Mount: Folder to put common files between instances */

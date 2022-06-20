@@ -28,23 +28,23 @@ class Ownership extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses OwnershipApiController::getAll() */
-        $group->get('/teams/{resource_id}/ownership', OwnershipApiController::class . ':getAll')
+        $group->get('/teams/{resource_id:[0-9]+}/ownership', OwnershipApiController::class . ':getAll')
             ->setArgument('permission', 'teams.ownership.canReadOwn');
         /* @uses OwnershipApiController::getOne() */
-        $group->get('/teams/{resource_id}/ownership/{ownership_id}', OwnershipApiController::class . ':getOne')
+        $group->get('/teams/{resource_id:[0-9]+}/ownership/{ownership_id}', OwnershipApiController::class . ':getOne')
             ->setArgument('permission', 'teams.ownership.canReadOwn');
 
         /* @uses OwnershipApiController::create() */
-        $group->post('/teams/{resource_id}/ownership', OwnershipApiController::class . ':create')
+        $group->post('/teams/{resource_id:[0-9]+}/ownership', OwnershipApiController::class . ':create')
             ->setArgument('permission', 'teams.ownership.canCreateOwn');
         /* @uses OwnershipApiController::delete() */
-        $group->delete('/teams/{resource_id}/ownership/{ownership_id}', OwnershipApiController::class . ':delete')
+        $group->delete('/teams/{resource_id:[0-9]+}/ownership/{ownership_id}', OwnershipApiController::class . ':delete')
             ->setArgument('permission', 'teams.ownership.canDeleteOwn');
         /* @uses OwnershipApiController::patch() */
-        $group->patch('/teams/{resource_id}/ownership/{ownership_id}', OwnershipApiController::class . ':patch')
+        $group->patch('/teams/{resource_id:[0-9]+}/ownership/{ownership_id}', OwnershipApiController::class . ':patch')
             ->setArgument('permission', 'teams.ownership.canUpdateOwn');
         /* @uses OwnershipApiController::update() */
-        $group->put('/teams/{resource_id}/ownership', OwnershipApiController::class . ':update')
+        $group->put('/teams/{resource_id:[0-9]+}/ownership', OwnershipApiController::class . ':update')
             ->setArgument('permission', 'teams.ownership.canUpdateOwn');
     }
 

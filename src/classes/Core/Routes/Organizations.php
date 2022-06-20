@@ -33,12 +33,12 @@ class Organizations extends Abstracts
             ->setArgument('permission', 'organizations.canCreateOwn')
             ->setArgument('operation', 'new');
         /* @uses OrganizationsViewsController::form() */
-        $group->get('/organizations/{id}', OrganizationsViewsController::class . ':form')
+        $group->get('/organizations/{id:[0-9]+}', OrganizationsViewsController::class . ':form')
             ->setArgument('permission', 'organizations.canUpdateOwn');
 
         //- Chart
         /* @uses OrganizationsChartController::draw() */
-        $group->get('/organizations/{id}/chart', OrganizationsChartController::class . ':draw')
+        $group->get('/organizations/{id:[0-9]+}/chart', OrganizationsChartController::class . ':draw')
             ->setArgument('permission', 'organizations.canReadOwn');
     }
 
@@ -49,26 +49,26 @@ class Organizations extends Abstracts
         $group->get('/organizations', OrganizationsApiController::class . ':getAll')
             ->setArgument('permission', 'organizations.canReadOwn');
         /* @uses OrganizationsApiController::getOne() */
-        $group->get('/organizations/{id}', OrganizationsApiController::class . ':getOne')
+        $group->get('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':getOne')
             ->setArgument('permission', 'organizations.canReadOwn');
         /* @uses OrganizationsApiController::getTeams() */
-        $group->get('/organizations/{id}/teams', OrganizationsApiController::class . ':getTeams')
+        $group->get('/organizations/{id:[0-9]+}/teams', OrganizationsApiController::class . ':getTeams')
             ->setArgument('permission', 'organizations.canReadOwn');
 
         /* @uses OrganizationsApiController::create() */
         $group->post('/organizations', OrganizationsApiController::class . ':create')
             ->setArgument('permission', 'organizations.canCreateOwn');
         /* @uses OrganizationsApiController::update() */
-        $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
+        $group->put('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':update')
             ->setArgument('permission', 'organizations.canUpdateOwn');
         /* @uses OrganizationsApiController::delete() */
-        $group->delete('/organizations/{id}', OrganizationsApiController::class . ':delete')
+        $group->delete('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':delete')
             ->setArgument('permission', 'organizations.canDeleteOwn');
 //        /* @uses OrganizationsApiController::() */
-//        $group->put('/organizations/{id}', OrganizationsApiController::class . ':update')
+//        $group->put('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':update')
 //            ->setArgument('permission', 'organizations.canUpdateOwn');
         /* @uses OrganizationsApiController::addTeam() */
-        $group->post('/organizations/{id}/teams', OrganizationsApiController::class . ':addTeam')
+        $group->post('/organizations/{id:[0-9]+}/teams', OrganizationsApiController::class . ':addTeam')
             ->setArgument('permission', 'organizations.canUpdateOwn');
     }
 
