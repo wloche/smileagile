@@ -90,14 +90,17 @@ class App
         $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Routes Middleware
-        if (!Env::isDev()) {
+        if (Env::isDev()) {
             $cacheRoutes = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'cache' . DIRECTORY_SEPARATOR . 'routes.php';
+            $routeParser = $app
+                ->getRouteCollector()
+                ->setCacheFile($cacheRoutes)
+                ->getRouteParser();
+        } else {
+            $routeParser = $app
+                ->getRouteCollector()
+                ->getRouteParser();
         }
-        $routeParserCollector = $app->getRouteCollector();
-        if (!Env::isDev()) {
-            $routeParserCollector->setCacheFile($cacheRoutes);
-        }
-        $routeParser = $routeParserCollector->getRouteParser();
 
         // Add Twig-View Middleware
         $basePath = '/';
