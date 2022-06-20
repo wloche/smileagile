@@ -54,7 +54,7 @@ class Users extends Abstracts
         $group->get('/users', UsersViewsController::class . ':getAll')
             ->setArgument('permission', 'users.canReadAny');
         /* @uses \Users\ViewsController::update() */
-        $group->get('/users/{user_id}', UsersViewsController::class . ':update')
+        $group->get('/users/{user_id:[0-9]+}', UsersViewsController::class . ':update')
             ->setArgument('permission', 'users.canUpdateAny');
     }
 
@@ -90,10 +90,10 @@ class Users extends Abstracts
 
         //--- Users Admin
         /* @uses \Users\ApiController::update() */
-        $group->put('/users/{user_id}', UsersApiController::class . ':update')
+        $group->put('/users/{user_id:[0-9]+}', UsersApiController::class . ':update')
             ->setArgument('permission', 'users.canUpdateAny');
         /* @uses \Users\ApiController::patch() */
-        $group->patch('/users/{user_id}', UsersApiController::class . ':patch')
+        $group->patch('/users/{user_id:[0-9]+}', UsersApiController::class . ':patch')
             ->setArgument('permission', 'users.canUpdateAny');
     }
 
