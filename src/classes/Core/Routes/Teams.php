@@ -38,24 +38,24 @@ class Teams extends Abstracts
             ->setArgument('permission', 'teams.canCreateOwn')
             ->setArgument('operation', 'new');
         /* @uses \Teams\ViewsController::form() */
-        $group->get('/teams/{team_id}', TeamsViewsController::class . ':form')
+        $group->get('/teams/{team_id:[0-9]+}', TeamsViewsController::class . ':form')
             ->setArgument('permission', 'teams.canUpdateOwn');
         /* @uses \Teams\ViewsController::exportImport() */
-        $group->get('/teams/{team_id}/exportImport', TeamsViewsController::class . ':exportImport')
+        $group->get('/teams/{team_id:[0-9]+}/exportImport', TeamsViewsController::class . ':exportImport')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
         //- Surveys management (hence based on the team resource to fetch the ownership)
         /* @uses \Surveys\ViewsController::form() */
-        $group->get('/teams/{team_id}/surveys', SurveysViewsController::class . ':form')
+        $group->get('/teams/{team_id:[0-9]+}/surveys', SurveysViewsController::class . ':form')
             ->setArgument('permission', 'teams.surveys.canCreateOwn');
 
         /* @uses VotesViewsController::comments() */
-        $group->get('/teams/{team_id}/comments', VotesViewsController::class . ':comments')
+        $group->get('/teams/{team_id:[0-9]+}/comments', VotesViewsController::class . ':comments')
             ->setArgument('permission', 'teams.canReadOwn');
 
         //- Chart
         /* @uses ChartsViewsController::draw() */
-        $group->get('/teams/{team_id}/chart', ChartsViewsController::class . ':draw')
+        $group->get('/teams/{team_id:[0-9]+}/chart', ChartsViewsController::class . ':draw')
             ->setArgument('permission', 'teams.canReadOwn');
     }
 
@@ -67,36 +67,36 @@ class Teams extends Abstracts
         $group->get('/teams', TeamsApiController::class . ':getAll')
             ->setArgument('permission', 'teams.canReadOwn');
         /* @uses TeamsApiController::getOne() */
-        $group->get('/teams/{team_id}', TeamsApiController::class . ':getOne')
+        $group->get('/teams/{team_id:[0-9]+}', TeamsApiController::class . ':getOne')
             ->setArgument('permission', 'teams.canReadOwn');
         /* @uses TeamsApiController::create() */
         $group->post('/teams', TeamsApiController::class . ':create')
             ->setArgument('permission', 'teams.canCreateOwn');
         /* @uses TeamsApiController::delete() */
-        $group->delete('/teams/{team_id}', TeamsApiController::class . ':delete')
+        $group->delete('/teams/{team_id:[0-9]+}', TeamsApiController::class . ':delete')
             ->setArgument('permission', 'teams.canDeleteOwn');
         /* @uses TeamsApiController::update() */
-        $group->put('/teams/{team_id}', TeamsApiController::class . ':update')
+        $group->put('/teams/{team_id:[0-9]+}', TeamsApiController::class . ':update')
             ->setArgument('permission', 'teams.canUpdateOwn');
         /* @uses TeamsApiController::uploadPicture() */
-        $group->post('/teams/{team_id}/picture', TeamsApiController::class . ':uploadPicture')
+        $group->post('/teams/{team_id:[0-9]+}/picture', TeamsApiController::class . ':uploadPicture')
             ->setArgument('permission', 'teams.canUpdateOwn');
         /* @uses TeamsApiController::exportImport() */
-        $group->get('/teams/{team_id}/export', TeamsApiController::class . ':export')
+        $group->get('/teams/{team_id:[0-9]+}/export', TeamsApiController::class . ':export')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
         //- Surveys management (hence based on the team resource to fetch the ownership)
         /* @uses SurveysApiController::getAll() */
-        $group->get('/teams/{team_id}/surveys', SurveysApiController::class . ':getAll')
+        $group->get('/teams/{team_id:[0-9]+}/surveys', SurveysApiController::class . ':getAll')
             ->setArgument('permission', 'teams.surveys.canViewOwn');
         /* @uses SurveysApiController::create() */
-        $group->post('/teams/{team_id}/surveys', SurveysApiController::class . ':create')
+        $group->post('/teams/{team_id:[0-9]+}/surveys', SurveysApiController::class . ':create')
             ->setArgument('permission', 'teams.surveys.canCreateOwn');
         /* @uses SurveysApiController::update() */
-        $group->patch('/teams/{team_id}/surveys/{survey_uuid}', SurveysApiController::class . ':update')
+        $group->patch('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}', SurveysApiController::class . ':update')
             ->setArgument('permission', 'teams.surveys.canUpdateOwn');
         /* @uses SurveysApiController::delete() */
-        $group->delete('/teams/{team_id}/surveys/{survey_uuid}', SurveysApiController::class . ':delete')
+        $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}', SurveysApiController::class . ':delete')
             ->setArgument('permission', 'teams.surveys.canDeleteOwn');
     }
 
