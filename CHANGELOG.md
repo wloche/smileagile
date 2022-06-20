@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
+## [0.63.x] - 2022-06-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
+> - Maintenance
+
+### Fixed
+- [#798] Get locales no longer work by @wloche | bug, DevOps
+
 ## [0.62.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
 > - Maintenance
