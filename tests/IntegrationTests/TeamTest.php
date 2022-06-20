@@ -37,8 +37,11 @@ class TeamTest extends IntegrationTest
 
     /** @var \string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
-        ['/views/teams'],
-        ['/views/teams/new'],
+        ['/views/teams', true],            // Protected page
+        ['/views/teams', false, true],     // Should pass with current user_id
+
+        ['/views/teams/new', true],        // Protected page
+        ['/views/teams/new', false, true], // Should pass with current user_id
     ];
 
     /**

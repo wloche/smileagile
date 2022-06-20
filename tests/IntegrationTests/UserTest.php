@@ -26,7 +26,8 @@ class UserTest extends IntegrationTest
 
     /** @var string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
-        ['/views/users'],
+        ['/views/users', true],        // Protected page
+        ['/views/users', false, true], // Should pass with current user_id
     ];
 
 }

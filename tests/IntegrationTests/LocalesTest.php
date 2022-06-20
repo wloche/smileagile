@@ -1,0 +1,56 @@
+<?php
+/**
+ * Class LocalesTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class LocalesTest
+ *
+ * @package Tests\IntegrationTests
+ */
+class LocalesTest extends IntegrationTest
+{
+
+    /** Generic Check Pages Are Accessible test */
+    use CheckPagesAreAccessibleTrait;
+
+    /** @var string[] Accessible Pages */
+    private const ACCESSIBLE_PAGES_PROVIDER = [
+        ['/api/locales', true],
+    ];
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /**
+     * Test GET /api/locales
+     *
+     * @test
+     */
+    public function getLocales(): void
+    {
+        $response = $this->getHttp()->get('/api/locales');
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        $this->assertArrayHasKey('installed_locales', $json);
+        $this->assertIsArray($json['installed_locales']);
+        $this->assertArrayHasKey('requested_locale', $json);
+        $this->assertArrayHasKey('used_locale', $json);
+        $this->assertArrayHasKey('translation', $json);
+    }
+
+}

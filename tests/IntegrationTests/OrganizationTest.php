@@ -38,7 +38,11 @@ class OrganizationTest extends IntegrationTest
 
     /** @var string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
-        ['/views/organizations'],
+        ['/views/organizations', true],        // Protected page
+        ['/views/organizations', false, true], // Should pass with current user_id
+
+        ['/views/organizations/new', true],        // Protected page
+        ['/views/organizations/new', false, true], // Should pass with current user_id
     ];
 
     /**
