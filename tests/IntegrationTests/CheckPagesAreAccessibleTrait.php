@@ -45,13 +45,27 @@ trait CheckPagesAreAccessibleTrait
      * @test
      * @dataProvider accessiblePagesProvider
      *
-     * @param string $url    URL to be tested from @see accessiblePagesProvider()
-     * @param bool   $isAuth Is this URL the authentication page from @see accessiblePagesProvider()
+     * @param string $url      URL to be tested from @see accessiblePagesProvider()
+     * @param bool   $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
+     * @param bool   $keepUser Is the current user should bee kept or use anonymous from @see accessiblePagesProvider()
      */
-    public function checkPageIsAccessible($url, $isAuth = false): void
+    public function checkPageIsAccessible($url, $isAuth = false, $keepUser = false): void
     {
-        $response = $this->getHttp()->request('GET', $url);
-
+        try {
+            if (!$keepUser) {
+                $this->unsetUserId();
+            }
+            $response = $this->getHttp()->request('GET', $url);
+            if (!$keepUser) {
+                $this->resetUserId();
+            }
+        } catch (\GuzzleHttp\Exception\RequestException $e) {
+            $this->assertStringStartsWith('/api', $url);
+            if ($isAuth) {
+                $this->assertEquals(401, $e->getCode());
+                return;
+            }
+        }
         $this->assertEquals(200, $response->getStatusCode());
 
         $contentType = $response->getHeaders()['Content-Type'][0];
