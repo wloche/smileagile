@@ -56,7 +56,7 @@ class Controller extends \Core\Controller
             }
         }
 
-        $grid = new Grid(Settings::getInstance(), $votes);
+        $grid = new GdGrid(Settings::getInstance(), $votes);
 
         $grid->drawVotes();
         $grid->drawDeviation();
