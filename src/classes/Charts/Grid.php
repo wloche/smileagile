@@ -7,6 +7,7 @@
 
 namespace Charts;
 
+use Core\Exception\Runtime;
 use \Core\Settings;
 
 /**
@@ -24,6 +25,9 @@ abstract class Grid
 
     /** @var Settings Settings */
     protected $_settings;
+
+    /** @var string Content type */
+    protected const CONTENT_TYPE = '';
 
     /**
      * @todo Use \Votes\Votes::getMaxVote()
@@ -57,6 +61,19 @@ abstract class Grid
      * @return false|string
      */
     abstract public function getImage();
+
+    /**
+     * Get @see CONTENT_TYPE
+     * @return string
+     * @throws Runtime
+     */
+    final public function getContentType(): string
+    {
+        if (!static::CONTENT_TYPE) {
+            throw new Runtime(get_class($this) . '::CONTENT_TYPE must be defined');
+        }
+        return static::CONTENT_TYPE;
+    }
 
     /**
      * Draw the axis

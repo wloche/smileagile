@@ -69,7 +69,7 @@ class Controller extends \Core\Controller
             ?: Settings::getInstance()->chart->filename;
 
         return $response
-            ->withHeader('Content-Type', 'image/png')
+            ->withHeader('Content-Type', $grid->getContentType())
             ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
     }
 

@@ -23,6 +23,8 @@ class GdGrid extends Grid
     protected $_image;
     /** @var array Hash map on allocated colors */
     private $_colorAllocatedHex = [];
+    /** @var string Content type */
+    protected const CONTENT_TYPE = 'image/png';
 
     /**
      * Initialization
