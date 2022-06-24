@@ -29,11 +29,11 @@ final class Settings implements \ArrayAccess
     /** @var array Settings */
     private static $_settings = [
         'votes' => [
-            'color' => 0x0012FF00,
+            'color' => 0x0012FFFF,
             'multiplier' => 2,
-            'inside_color' => 0x6464C86F,
-            'outside_color' => 0x6464C86F,
-            'text_color' => 0x80FF8000,
+            'inside_color' => 0x6464c8d0,
+            'outside_color' => 0x3434906f,
+            'text_color' => 0x80FF80FF,
             'text_size' => 3,
         ],
         'chart' => [
@@ -43,25 +43,25 @@ final class Settings implements \ArrayAccess
             'filename' => 'happiness.png'
         ],
         'axis' => [
-            'color' => 0xc0c0c000,
+            'color' => 0xc0c0c0FF,
             'thickness' => 2,
             'extra_pixels' => 3,
             'arrow_height' => 8,
             'arrow_width' => 4,
             'sprints' => [
-                'text_color' => 0x50505000,
+                'text_color' => 0x505050FF,
                 'text_size' => 2,
                 'reg_exp_search' => '/.*(20\d+).?wk(\d+).*/i',
                 'reg_exp_replace' => '\1 WK\2',
             ],
             'votes' => [
                 'shadow_text_color' => 0xffffff20,
-                'text_color' => 0x50505000,
+                'text_color' => 0x505050FF,
                 'text_size' => 6,
             ],
         ],
         'grid' => [
-            'color' => 0xd0d0d000,
+            'color' => 0xd0d0d0FF,
             'margin' => 25,
             'extra_pixels' => 3,
         ],
@@ -69,13 +69,13 @@ final class Settings implements \ArrayAccess
             'num' => 10,
         ],
         'average' => [
-            'color_up' => 0x4Dff4D00,
-            'color_down' => 0xFF4D4D00,
+            'color_up' => 0x4Dff4DFF,
+            'color_down' => 0xFF4D4DFF,
             'thickness' => 3,
             'pin_thickness' => 5
         ],
         'trend' => [
-            'color' => 0x00ff0000,
+            'color' => 0x00ff007F,
             'bg_color' => 0xc0c0c030,
             'thickness' => 3,
             'pin_thickness' => 5

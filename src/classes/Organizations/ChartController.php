@@ -6,6 +6,8 @@
  */
 namespace Organizations;
 
+use Charts\Formatters\GdGrid;
+use Charts\Grid;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Core\Settings;
@@ -71,7 +73,10 @@ class ChartController extends \Core\Controller\Views
                 }
             }
         }
-        $grid = new \Charts\Grid(Settings::getInstance(), $votes);
+
+
+        $formatterGrid = new GdGrid();
+        $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
         $grid->drawDeviation();

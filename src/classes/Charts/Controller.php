@@ -6,6 +6,8 @@
  */
 namespace Charts;
 
+use Charts\Formatters\GdGrid;
+use Charts\Formatters\SvgGrid;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Core\Settings;
@@ -19,17 +21,10 @@ class Controller extends \Core\Controller
 {
 
     /**
-     * Draw the chart
-     *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
-     *
-     * @return Response
-     * 
+     * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\Range
      * @throws \Core\Exception\NotFound
-     *
-     * @todo Implement limit parameter
      */
     public function draw(Request $request, Response $response, array $args)
     {
@@ -56,7 +51,9 @@ class Controller extends \Core\Controller
             }
         }
 
-        $grid = new GdGrid(Settings::getInstance(), $votes);
+//        $formatterGrid = new SvgGrid();
+        $formatterGrid = new GdGrid();
+        $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
         $grid->drawDeviation();
