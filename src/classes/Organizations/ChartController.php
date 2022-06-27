@@ -7,6 +7,7 @@
 namespace Organizations;
 
 use Charts\Formatters\GdGrid;
+use Charts\Formatters\SvgGrid;
 use Charts\Grid;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -75,7 +76,8 @@ class ChartController extends \Core\Controller\Views
         }
 
 
-        $formatterGrid = new GdGrid();
+        $formatterGrid = new SvgGrid();
+//        $formatterGrid = new GdGrid();
         $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
@@ -89,7 +91,7 @@ class ChartController extends \Core\Controller\Views
             ?: Settings::getInstance()->chart->filename;
 
         return $response
-            ->withHeader('Content-Type', 'image/png')
+            ->withHeader('Content-Type', $grid->getContentType())
             ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
     }
 
