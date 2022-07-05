@@ -50,6 +50,14 @@ class GdGrid extends FormatterGrid
     }
 
     /**
+     * Destructor
+     */
+    public function __destruct()
+    {
+        imagedestroy($this->_image);
+    }
+
+    /**
      * Get the PNG
      *
      * @return false|string
@@ -66,24 +74,22 @@ class GdGrid extends FormatterGrid
     /**
      * Allocate a color
      *
-     * @param string $hex RGB + Alpha (00-7f)
+     * @param int $hex RGB + Alpha (00-7f)
      *                    An alpha value between 0 and 127. 0 indicates completely opaque while 127 indicates completely transparent
      *
      * @return false|int
      */
     protected function _colorAllocateHex($hex)
     {
-        $s = dechex($hex);
-
-        if (isset($this->_colorAllocatedHex[$s])) {
-            return $this->_colorAllocatedHex[$s];
+        if (isset($this->_colorAllocatedHex[$hex])) {
+            return $this->_colorAllocatedHex[$hex];
         }
 
-        return $this->_colorAllocatedHex[$s] = imagecolorallocatealpha($this->_image,
+        return $this->_colorAllocatedHex[$hex] = imagecolorallocatealpha($this->_image,
             0xFF & ($hex >> 0x18),
             0xFF & ($hex >> 0x10),
             0xFF & ($hex >> 0x8),
-            0x7F - ((0xFF & $hex)/2)
+            0x7F - ((0xFF & $hex) >> 1)
         );
     }
 
@@ -99,13 +105,6 @@ class GdGrid extends FormatterGrid
      */
     public function gradientEllipseAlpha($cx, $cy, $w, $h, int $ic, int $oc)
     {
-        $ics = dechex($ic);
-        $ocs = dechex($oc);
-        trigger_error("gradientEllipseAlpha($cx, $cy, $w, $h, $ics, $ocs)", E_USER_NOTICE);
-
-        $ic = (int) $this->_colorAllocateHex($ic);
-        $oc = (int) $this->_colorAllocateHex($oc);
-
         $w = abs($w);
         $h = abs($h);
 
@@ -149,8 +148,6 @@ class GdGrid extends FormatterGrid
     public function text(int $font, int $x, int $y, string $string, int $color): bool
     {
         $c = $this->_colorAllocateHex($color);
-        $s = dechex($color);
-        trigger_error("imagestring($font, $x, $y, $string, $s/$c)", E_USER_NOTICE);
         return imagestring($this->_image, $font, $x, $y, $string, $c);
     }
     public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): bool
