@@ -110,26 +110,16 @@ class SvgGrid extends FormatterGrid
             ->setAttribute('id', 'range_' . ++$n);
         $innerStop = (new SVGStop())
             ->setAttribute('offset', '10%')
-            ->setAttribute('stop-color', '#' . dechex($ic));
+            ->setAttribute('stop-color', sprintf("#%'.08x\n", $ic));
         $outerStop = (new SVGStop())
             ->setAttribute('offset', '95%')
-            ->setAttribute('stop-color', '#' . dechex($oc));
+            ->setAttribute('stop-color', sprintf("#%'.08x\n", $oc));
         $gradient
             ->addChild($innerStop)
             ->addChild($outerStop);
         $this->_defs['radialGradient']["$ic-$oc"] = $gradient;
 
         return 'range_' . $n;
-
-/*
-<defs xmlns="http://www.w3.org/2000/svg">
-  <radialGradient xmlns="http://www.w3.org/2000/svg" id="myGradient">
-     <stop offset="10%" stop-color="#6464c86f"/>
-     <stop offset="95%" stop-color="#6464c86f"/>
-  </radialGradient>
-</defs>
- */
-
     }
 
     public function gradientEllipseAlpha($cx, $cy, $w, $h, int $ic, int $oc): ?bool
@@ -145,29 +135,6 @@ class SvgGrid extends FormatterGrid
         $ellipse = (new SVGEllipse($cx, $cy, $w/2, $h/2))
             ->setStyle('fill', "url('#$gradientId')");
 
-//
-//        $ellipse = (new SVGEllipse($cx, $cy, $w/2, $h/2))
-//            ->setStyle('fill', 'none')
-//            ->setStyle('stroke', '#' . dechex($ic))
-//            ->setStyle('stroke-width', '2px');
-//
-//        $gradient = (new SVGRadialGradient());
-//        $innerStop = (new SVGStop())
-//            ->setAttribute('offset', '10%')
-//            ->setAttribute('stop-color', '#' . dechex($ic));
-//        $outerStop = (new SVGStop())
-//            ->setAttribute('offset', '95%')
-//            ->setAttribute('stop-color', '#' . dechex($oc));
-//        $gradient
-//            ->addChild($innerStop)
-//            ->addChild($outerStop);
-//        $ellipse->addChild($gradient);
-
-//        'stop-color', 'stop-opacity',
-
-//            <stop offset="10%" stop-color="gold" />
-//      <stop offset="95%" stop-color="red" />
-
         $this->_doc->addChild($ellipse);
         return true;
     }
@@ -175,7 +142,7 @@ class SvgGrid extends FormatterGrid
     public function line(int $x1, int $y1, int $x2, int $y2, int $color): ?bool
     {
         $line = new SVGLine($x1, $y1, $x2, $y2);
-        $line->setStyle('stroke', '#' . dechex($color));
+        $line->setStyle('stroke', sprintf("#%'.08x\n", $color));
         $this->_doc->addChild($line);
         return true;
     }
@@ -189,7 +156,7 @@ class SvgGrid extends FormatterGrid
             (new SVGText($string, $x, $y))
             ->setFont($font)
             ->setSize($size *2.5 . 'px')
-            ->setStyle('stroke', '#' . dechex($color))
+            ->setStyle('stroke', sprintf("#%'.08x\n", $color))
             ->setStyle('stroke-width', 1)
         );
 
@@ -200,7 +167,7 @@ class SvgGrid extends FormatterGrid
     {
         // TODO: Implement filledRectangle() method.
         $square = new SVGRect($x1, $y1, $x2-$x1, $y2-$y1);
-        $square->setStyle('fill', '#' . dechex($color));
+        $square->setStyle('fill', sprintf("#%'.08x\n", $color));
         $this->_doc->addChild($square);
         return true;
     }
@@ -208,8 +175,8 @@ class SvgGrid extends FormatterGrid
     public function filledPolygon(array $points, ?int $color = null): ?bool
     {
         $poly = (new SVGPolyline($points))
-            ->setStyle('stroke', '#' . dechex($color))
-            ->setStyle('fill', '#' . dechex($color))
+            ->setStyle('stroke', sprintf("#%'.08x\n", $color))
+            ->setStyle('fill', sprintf("#%'.08x\n", $color))
             ->setStyle('stroke-width', 1);
 
         $this->_doc->addChild($poly);
