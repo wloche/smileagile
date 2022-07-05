@@ -147,15 +147,19 @@ class SvgGrid extends FormatterGrid
         return true;
     }
 
-    public function text(int $size, int $x, int $y, string $string, int $color): ?bool
+    public function text(int $font, int $x, int $y, string $string, int $color): ?bool
     {
-        $font = new SVGFont('openGost', 'OpenGostTypeA-Regular.ttf');
+        $size = ($font === 2)
+              ? 10
+              : 15;
+
+        $font = new SVGFont('Arial, Helvetica, sans-serif', '');
         $this->_doc->addChild($font);
 
         $this->_doc->addChild(
             (new SVGText($string, $x, $y))
             ->setFont($font)
-            ->setSize($size *2.5 . 'px')
+            ->setSize($size . 'px')
             ->setStyle('stroke', sprintf("#%'.08x\n", $color))
             ->setStyle('stroke-width', 1)
         );
