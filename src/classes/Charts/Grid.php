@@ -78,7 +78,6 @@ final class Grid
     {
         //--- Axis
         $c = $this->_settings->axis->color;
-//        $c = $this->_colorAllocateHex($this->_settings->axis->color);
 
         $m = $this->_settings->grid->margin;
         $w = $this->_settings->chart->width;
@@ -88,15 +87,13 @@ final class Grid
         $aw = $this->_settings->axis->arrow_width;
 
         //- Votes axis
-        //### imagefilledrectangle($this->_image, $m-$t/2, $ah, $m+$t/2, $h-$m, $c);
         $this->_formatterGrid->filledRectangle($m-$t/2, $ah, $m+$t/2, $h-$m, $c);
         //- Sprints axis
-        //### imagefilledrectangle($this->_image, $m, $h-$m-$t/2, $w-$ah, $h-$m+$t/2, $c);
         $this->_formatterGrid->filledRectangle($m, $h-$m-$t/2, $w-$ah, $h-$m+$t/2, $c);
 
         //--- Grid
         $ep = $this->_settings->grid->extra_pixels;
-//        $c = $this->_colorAllocateHex($this->_settings->grid->color);
+        $c = $this->_settings->grid->color;
 
         //- Sprints grid
         for ($sp = 1; $sp <= $this->_votes->getNbSurveys(); ++$sp) {
@@ -252,8 +249,6 @@ final class Grid
 
         $cUp = $this->_settings->average->color_up;
         $cDown = $this->_settings->average->color_down;
-//        $cUp = $this->_colorAllocateHex($this->_settings->average->color_up);
-//        $cDown = $this->_colorAllocateHex($this->_settings->average->color_down);
 
         $t = $this->_settings->average->thickness;
         $pt = $this->_settings->average->pin_thickness;
@@ -305,7 +300,8 @@ final class Grid
             $this->_formatterGrid->filledRectangle(
                 $this->_getAbs($sp) - $pt/2, $this->_getOrd($trend['a']) - $pt/2,
                 $this->_getAbs($sp) + $pt/2, $this->_getOrd($trend['a']) + $pt/2,
-                $c);
+                $c
+            );
 
             if ($sp < count($trends) && $deviations[$sp + 1] !== null) {
                 $points = [
