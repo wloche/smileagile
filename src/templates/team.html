@@ -5,6 +5,7 @@ Edit a team
 
 {% block javascript %}
 <script defer src="{{ asset('/js/team.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer src="{{ asset('/js/form-validation.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% endblock %}
 
 {% block content %}
@@ -42,14 +43,10 @@ Edit a team
     </p>
 </div>
 
-<form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
+<form name="team" class="validation-form" id="form-entity" method="POST" enctype="multipart/form-data">
 
     <p class="subtitle is-4">{% trans "Team's settings" %}</p>
 
-    <div id="missing-name" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "The name of the team is required." %}
-    </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label" for="name">{% trans "Team name:" %}</label>
@@ -57,8 +54,9 @@ Edit a team
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The team name is mandatory" %}</p>
             </div>
         </div>
     </div>
@@ -70,8 +68,9 @@ Edit a team
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ team.getChartFilename() }}" />
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'e.g. %%TEAM%% Happiness.svg' %}" value="{{ team.getChartFilename() }}" data-handler="imageFilename" />
                 </p>
+                <p class="help is-danger invalid is-hidden">{% trans "This filename must use `.png` or `.svg` extension." %}</p>
             </div>
         </div>
     </div>
@@ -104,10 +103,6 @@ Edit a team
 
     <p class="subtitle is-4">{% trans "Surveys' settings" %}</p>
 
-    <div id="missing-survey_pattern" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "The pattern of the surveys is required." %}
-    </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label has-icons-right" for="survey_pattern"><span class="icon info has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Pattern of the surveys:' %}</label>
@@ -115,8 +110,9 @@ Edit a team
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="survey_pattern" id="survey_pattern" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
+                    <input type="text" name="survey_pattern" id="survey_pattern" data-validate="require" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The pattern of the surveys is mandatory" %}</p>
             </div>
         </div>
     </div>

@@ -19,17 +19,10 @@ class Controller extends \Core\Controller
 {
 
     /**
-     * Draw the chart
-     *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
-     *
-     * @return Response
-     * 
+     * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\Range
      * @throws \Core\Exception\NotFound
-     *
-     * @todo Implement limit parameter
      */
     public function draw(Request $request, Response $response, array $args)
     {
@@ -56,7 +49,8 @@ class Controller extends \Core\Controller
             }
         }
 
-        $grid = new Grid(Settings::getInstance(), $votes);
+        $formatterGrid = FormatterGrid::strategy($team);
+        $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
         $grid->drawDeviation();
@@ -69,7 +63,7 @@ class Controller extends \Core\Controller
             ?: Settings::getInstance()->chart->filename;
 
         return $response
-            ->withHeader('Content-Type', 'image/png')
+            ->withHeader('Content-Type', $grid->getContentType())
             ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
     }
 

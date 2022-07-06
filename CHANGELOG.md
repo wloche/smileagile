@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
 > - Maintenance
 
+### Added
+- [#612] Generate an SVG for the happiness chart by @wloche | chart, enhancement
+
 ### Fixed
 - [#798] Get locales no longer work by @wloche | bug, DevOps
 
