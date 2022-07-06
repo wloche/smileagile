@@ -34,7 +34,7 @@ class GdGrid extends FormatterGrid
      * @uses Votes
      * @throws Runtime
      */
-    protected function _init()
+    protected function _init(): void
     {
         $this->_image = @imagecreatetruecolor($this->_settings->chart->width, $this->_settings->chart->height);
 
@@ -93,16 +93,7 @@ class GdGrid extends FormatterGrid
         );
     }
 
-    /**
-     * Draw a gradient ellipse using alpha
-     *
-     * @param int $cx Center X
-     * @param int $cy Center Y
-     * @param int $w Width
-     * @param int $h Height
-     * @param string $ic Inners color
-     * @param string $oc Outer color
-     */
+    /** @inheritDoc */
     public function gradientEllipseAlpha($cx, $cy, $w, $h, int $ic, int $oc)
     {
         $w = abs($w);
@@ -140,21 +131,28 @@ class GdGrid extends FormatterGrid
         }
     }
 
+    /** @inheritDoc */
     public function line(int $x1, int $y1, int $x2, int $y2, int $color): bool
     {
         $c = $this->_colorAllocateHex($color);
         return imageline($this->_image, $x1, $y1, $x2, $y2, $c);
     }
+
+    /** @inheritDoc */
     public function text(int $font, int $x, int $y, string $string, int $color): bool
     {
         $c = $this->_colorAllocateHex($color);
         return imagestring($this->_image, $font, $x, $y, $string, $c);
     }
+
+    /** @inheritDoc */
     public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): bool
     {
         $c = $this->_colorAllocateHex($color);
         return imagefilledrectangle($this->_image, $x1, $y1, $x2, $y2, $c);
     }
+
+    /** @inheritDoc */
     public function filledPolygon(array $points, ?int $color = null): ?bool
     {
         $c = $this->_colorAllocateHex($color);

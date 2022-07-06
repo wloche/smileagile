@@ -47,7 +47,7 @@ class SvgGrid extends FormatterGrid
      *
      * @uses Votes
      */
-    protected function _init()
+    protected function _init(): void
     {
         $this->_image = new SVG($this->_settings->chart->width, $this->_settings->chart->height);
         
@@ -59,9 +59,10 @@ class SvgGrid extends FormatterGrid
     }
 
     /**
-     * Get the PNG
+     * Get the SVG
      *
      * @return false|string
+     * @throws Runtime
      */
     public function getImage()
     {
@@ -69,6 +70,18 @@ class SvgGrid extends FormatterGrid
         return (string) $this->_image;
     }
 
+    /**
+     * Add SVG Definitions
+     *
+     * Example: <defs xmlns="http://www.w3.org/2000/svg">
+     *            <radialGradient xmlns="http://www.w3.org/2000/svg" id="myGradient">
+     *              <stop offset="10%" stop-color="#6464c86f"/>
+     *              <stop offset="95%" stop-color="#6464c86f"/>
+     *            </radialGradient>
+     *          </defs>
+     *
+     * @throws Runtime
+     */
     private function addDefs()
     {
         $defs = new SVGDefs();
@@ -84,17 +97,16 @@ class SvgGrid extends FormatterGrid
         }
 
         $this->_doc->addChild($defs);
-
-        /*
-        <defs xmlns="http://www.w3.org/2000/svg">
-          <radialGradient xmlns="http://www.w3.org/2000/svg" id="myGradient">
-             <stop offset="10%" stop-color="#6464c86f"/>
-             <stop offset="95%" stop-color="#6464c86f"/>
-          </radialGradient>
-        </defs>
-         */
     }
 
+    /**
+     * Get the Gradient ID
+     *
+     * @param int $ic Inner color
+     * @param int $oc Outer color
+     *
+     * @return string
+     */
     private function getGradientId(int $ic, int $oc): string
     {
         static $n = 0;
@@ -122,15 +134,13 @@ class SvgGrid extends FormatterGrid
         return 'range_' . $n;
     }
 
+    /**
+     * @inheritDoc
+     * Example: <ellipse xmlns="http://www.w3.org/2000/svg" cx="68" cy="116" rx="45.333333333333" ry="51.333333333333" fill="url('#myGradient')">
+     *          </ellipse>
+     */
     public function gradientEllipseAlpha($cx, $cy, $w, $h, int $ic, int $oc): ?bool
     {
-
-        /*
-
-        <ellipse xmlns="http://www.w3.org/2000/svg" cx="68" cy="116" rx="45.333333333333" ry="51.333333333333" fill="url('#myGradient')">
-</ellipse>
-         */
-
         $gradientId = $this->getGradientId($ic, $oc);
         $ellipse = (new SVGEllipse($cx, $cy, $w/2, $h/2))
             ->setStyle('fill', "url('#$gradientId')");
@@ -139,6 +149,7 @@ class SvgGrid extends FormatterGrid
         return true;
     }
 
+    /** @inheritDoc */
     public function line(int $x1, int $y1, int $x2, int $y2, int $color): ?bool
     {
         $line = new SVGLine($x1, $y1, $x2, $y2);
@@ -147,6 +158,7 @@ class SvgGrid extends FormatterGrid
         return true;
     }
 
+    /** @inheritDoc */
     public function text(int $font, int $x, int $y, string $string, int $color): ?bool
     {
         $size = ($font === 2)
@@ -168,15 +180,16 @@ class SvgGrid extends FormatterGrid
         return false;
     }
 
+    /** @inheritDoc */
     public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): ?bool
     {
-        // TODO: Implement filledRectangle() method.
         $square = new SVGRect($x1, $y1, $x2-$x1, $y2-$y1);
         $square->setStyle('fill', sprintf("#%'.08x\n", $color));
         $this->_doc->addChild($square);
         return true;
     }
 
+    /** @inheritDoc */
     public function filledPolygon(array $points, ?int $color = null): ?bool
     {
         $poly = (new SVGPolyline($points))
@@ -187,4 +200,5 @@ class SvgGrid extends FormatterGrid
         $this->_doc->addChild($poly);
         return true;
     }
+
 }
