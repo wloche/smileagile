@@ -7,8 +7,8 @@ class Team {
     submit() {
         this.resetForm();
 
-        if (!this.check()) {
-            return false;
+        if (!new FormValidation().isFormValid()) {
+            return;
         }
 
         let name = $("#name").val();
@@ -76,38 +76,11 @@ class Team {
         });
     }
 
-    check() {
-        let bl = this.checkFieldNotEmpty("name");
-        bl = this.checkFieldNotEmpty("survey_pattern") && bl;
-        return bl;
-    }
-
-    checkFieldNotEmpty(fieldName) {
-        let v = $("#" + fieldName).val();
-
-        if (v === '') {
-            $("#missing-" + fieldName).fadeIn( "slow");
-
-            $([document.documentElement, document.body]).animate({
-                scrollTop: $("#missing-" + fieldName).offset().top
-            }, 1000);
-            return false;
-        } else {
-            $( "#missing-" + fieldName).fadeOut("fast");
-            return true;
-        }
-    }
-
     submitted(teamId) {
         window.location.href = "/views/teams?updated_team=" + teamId;
     }
 
     init() {
-        $(".notification .delete").each(function (index) {
-            $(this).click(function () {
-                $(this).parent().fadeOut();
-            });
-        });
 
         $("#button-cancel").click(
             function () {
@@ -154,9 +127,7 @@ class Team {
     }
 
     resetForm() {
-        $(".notification").each(function (index) {
-            $(this).hide().removeClass('is-hidden');
-        });
+        new FormValidation().reset();
     }
 
     getTeamId() {
