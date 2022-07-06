@@ -6,8 +6,6 @@
  */
 namespace Charts;
 
-use Charts\Formatters\GdGrid;
-use Charts\Formatters\SvgGrid;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Core\Settings;
@@ -51,8 +49,7 @@ class Controller extends \Core\Controller
             }
         }
 
-//        $formatterGrid = new SvgGrid();
-        $formatterGrid = new GdGrid();
+        $formatterGrid = FormatterGrid::strategy($team);
         $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
