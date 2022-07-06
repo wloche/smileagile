@@ -162,6 +162,7 @@ class SvgGrid extends FormatterGrid
             ->setSize($size . 'px')
             ->setStyle('stroke', sprintf("#%'.08x\n", $color))
             ->setStyle('stroke-width', 1)
+            ->setStyle('fill', sprintf("#%'.08x\n", $color))
         );
 
         return false;
