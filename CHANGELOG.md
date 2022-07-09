@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#798] Get locales no longer work by @wloche | bug, DevOps
+- [#797] Change webmaster@smileagile.com by @wloche | bug, DevOps
 
 ## [0.62.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
