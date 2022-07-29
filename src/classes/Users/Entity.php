@@ -540,20 +540,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
-     * UUID generation
-     * @return string
-     */
-    private function generateUuid(): string
-    {
-        try {
-            $uuid = bin2hex(random_bytes(18));
-        } catch (\Exception $e) {
-            $uuid = uniqid('', true);
-        }
-        return $uuid;
-    }
-
-    /**
      * Reset the UUID
      * @return self
      */
