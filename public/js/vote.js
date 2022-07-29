@@ -100,7 +100,7 @@ class Votes {
             contentType: "application/json; charset=utf-8"
         }).done(function(data, status, jqXHR) {
             let nbVotes = jqXHR.getResponseHeader('X-Total-Count');
-            new Votes().voted(nbVotes);
+            new Votes().voted(nbVotes, data);
         }).fail(function() {
             $( "#voting-error" ).show();
             $("#button-vote").removeClass("is-loading");
@@ -112,8 +112,8 @@ class Votes {
         return localStorage.getItem(this.getUuid()) != null;
     }
 
-    voted(nbVotes) {
-        localStorage.setItem(this.getUuid(), '1');
+    voted(nbVotes, data) {
+        localStorage.setItem(this.getUuid(), data.undo_token);
 
         if (nbVotes >= 1 && nbVotes <= 3) {
             $("#voted-nb_" + nbVotes).removeClass('is-hidden');
