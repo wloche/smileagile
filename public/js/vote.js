@@ -8,11 +8,20 @@ class Votes {
     init() {
         this.resetNotifications();
 
-        if (this.alreadyVoted()) {
+        if (this.alreadyVoted() && !this.undoVote()) {
             $("#already-voted").show();
+
+            if (this.hasUndoToken()) {
+                $("#undo-votes").show();
+            }
+
             $("#self-promotion").show();
             $("form[name=vote]").hide();
         } else {
+            if (this.undoVote()) {
+                $("#undo-vote").show();
+            }
+
             $(".notification .delete").each(function( index ) {
                 $( this ).click(function() {
                     $( this ).parent().fadeOut();
@@ -110,6 +119,12 @@ class Votes {
 
     alreadyVoted() {
         return localStorage.getItem(this.getUuid()) != null;
+    }
+    hasUndoToken() {
+        return localStorage.getItem(this.getUuid()) != null && localStorage.getItem(this.getUuid()) != "1";
+    }
+    undoVote() {
+        return new Main().getUrlParam('undo') == 1;
     }
 
     voted(nbVotes, data) {
