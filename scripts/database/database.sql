@@ -155,6 +155,7 @@ CREATE TABLE `team_happiness`.`vote` (
                                            `comment` VARCHAR(500),
                                            `undo_token` VARCHAR(36),
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                           `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`vote_id`),
                                            FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`),
                                            FOREIGN KEY (teammate_id) REFERENCES `teammate`(`teammate_id`),
