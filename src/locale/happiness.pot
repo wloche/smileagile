@@ -950,7 +950,7 @@ msgid ""
 "you: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:169
+#: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:186
 msgid "Read more about this product"
 msgstr ""
 
@@ -1413,42 +1413,42 @@ msgid "As of the version 0.41.x, you can choose between 4 options:"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:433
-#: /tmp/cache/i18n/team.html.php:285 /tmp/cache/i18n/vote.html.php:181
+#: /tmp/cache/i18n/team.html.php:285 /tmp/cache/i18n/vote.html.php:198
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:437
-#: /tmp/cache/i18n/team.html.php:289 /tmp/cache/i18n/vote.html.php:291
+#: /tmp/cache/i18n/team.html.php:289 /tmp/cache/i18n/vote.html.php:308
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443
-#: /tmp/cache/i18n/team.html.php:303 /tmp/cache/i18n/vote.html.php:187
+#: /tmp/cache/i18n/team.html.php:303 /tmp/cache/i18n/vote.html.php:204
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:447
-#: /tmp/cache/i18n/team.html.php:307 /tmp/cache/i18n/vote.html.php:297
+#: /tmp/cache/i18n/team.html.php:307 /tmp/cache/i18n/vote.html.php:314
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:453
-#: /tmp/cache/i18n/team.html.php:321 /tmp/cache/i18n/vote.html.php:193
+#: /tmp/cache/i18n/team.html.php:321 /tmp/cache/i18n/vote.html.php:210
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:457
-#: /tmp/cache/i18n/team.html.php:325 /tmp/cache/i18n/vote.html.php:303
+#: /tmp/cache/i18n/team.html.php:325 /tmp/cache/i18n/vote.html.php:320
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:463
-#: /tmp/cache/i18n/team.html.php:339 /tmp/cache/i18n/vote.html.php:199
+#: /tmp/cache/i18n/team.html.php:339 /tmp/cache/i18n/vote.html.php:216
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:467
-#: /tmp/cache/i18n/team.html.php:343 /tmp/cache/i18n/vote.html.php:309
+#: /tmp/cache/i18n/team.html.php:343 /tmp/cache/i18n/vote.html.php:326
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
@@ -1982,7 +1982,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:169
 #: /tmp/cache/i18n/teams.comments.html.php:206
-#: /tmp/cache/i18n/vote.html.php:347
+#: /tmp/cache/i18n/vote.html.php:364
 msgid "Back"
 msgstr ""
 
@@ -2661,74 +2661,86 @@ msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:115
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:122
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:122
+#: /tmp/cache/i18n/vote.html.php:129
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:128 /tmp/cache/i18n/vote.html.php:130
+#: /tmp/cache/i18n/vote.html.php:135 /tmp/cache/i18n/vote.html.php:137
 msgid "Trophy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:132
+#: /tmp/cache/i18n/vote.html.php:139
 msgid ""
 "Congrats! You are the first one to vote. Spread the word about your well "
 "deserved trophy!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:138 /tmp/cache/i18n/vote.html.php:140
+#: /tmp/cache/i18n/vote.html.php:145 /tmp/cache/i18n/vote.html.php:147
 msgid "Medal"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:142
+#: /tmp/cache/i18n/vote.html.php:149
 msgid ""
 "Yahoo, you got the second place today, spread the word about your well "
 "deserved second place!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:148 /tmp/cache/i18n/vote.html.php:150
+#: /tmp/cache/i18n/vote.html.php:155 /tmp/cache/i18n/vote.html.php:157
 msgid "Award"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:152
+#: /tmp/cache/i18n/vote.html.php:159
 msgid ""
 "That was close, you complete the podium today, congrats! Spread the word on "
 "how you were so close!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:161
+#: /tmp/cache/i18n/vote.html.php:167
+msgid "Have you misclicked? No worries, use this link: "
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:170
+msgid "Re-vote"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:178
 msgid ""
 "If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:165
+#: /tmp/cache/i18n/vote.html.php:182
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
 "friends and scrum masters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:210
+#: /tmp/cache/i18n/vote.html.php:227
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:320
+#: /tmp/cache/i18n/vote.html.php:337
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:324
+#: /tmp/cache/i18n/vote.html.php:341
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:328
+#: /tmp/cache/i18n/vote.html.php:345
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:356
+#: /tmp/cache/i18n/vote.html.php:373
 msgid "Vote"
 msgstr ""
 
