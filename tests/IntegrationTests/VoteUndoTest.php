@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Core\Exception\Conflict;
 use Core\Exception\Range;
 use GuzzleHttp\Exception\BadResponseException;
 use PHPUnit\Framework\TestCase;
@@ -165,58 +166,29 @@ class VoteUndoTest extends IntegrationTest
      */
     public function undoPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
     {
-        list($happiness, $comment) = [5, 'PUT: Incredibly super happy!'];
-        try {
-            $response = $this->getHttp()->put('/surveys/' . $survey->getUuid() . '/votes/' . $vote->getUndoToken(),
-                [
-                    'headers' => ['Content-Type' => 'application/json'],
-                    'json' => ['happiness' => $happiness, 'comment' => $comment]
-                ]
-            );
-        } catch (BadResponseException $e) {
-            $this->fail('Cannot create a vote: ' . $e->getMessage());
-        }
-
-        //--- Basic
-        $this->assertEquals(200, $response->getStatusCode());
-        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
-
-        //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $this->fail('Expected a valid JSON');
-        }
-
-        try {
-            $reVote = new \Votes\Entity($json);
-        } catch (\Exception $e) {
-            $this->fail('Not a valid JSON: ' . $e->getMessage());
-        }
-
-//        $this->assertObjectHasAttribute('vote_id', $reVote);
-//        $this->assertIsInt($reVote->getVoteId(), 'vote_id is supposed to be an INT');
-//        $this->assertEquals($vote->getVoteId(), $reVote->getVoteId());
-
-        $this->assertObjectHasAttribute('survey_id', $reVote);
-        $this->assertEquals($survey->getSurveyId(), $reVote->getSurveyId());
-
-        $this->assertObjectHasAttribute('teammate_id', $reVote);
-        $this->assertNull($reVote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
-
-        $this->assertObjectHasAttribute('happiness', $reVote);
-        $this->assertEquals($happiness, $reVote->getHappiness());
-
-        $this->assertObjectHasAttribute('comment', $reVote);
-        $this->assertEquals($comment, $reVote->getComment());
-
-        $this->assertObjectHasAttribute('undo_token', $reVote);
-        $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
-
-        return $reVote;
+        return $this->putVote($survey, $vote, [5, 'PUT: Incredibly super happy!']);
     }
 
-
-
+    /**
+     * POST a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity $vote Vote
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoAgainPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
+    {
+        return $this->putVote($survey, $vote, [5, 'PUT 2: Incredibly super happy!']);
+    }
 
     /**
      * Test PATCH /api/surveys/{survey_uuid}
@@ -240,7 +212,30 @@ class VoteUndoTest extends IntegrationTest
         $teamTest->tearDown();
     }
 
-
+    /**
+     * POST a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoAgainPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity $vote Vote
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoPostClosedSurvey(\Surveys\Entity $survey, \Votes\Entity $vote)
+    {
+        try {
+            return $this->putVote($survey, $vote, [5, 'PUT Closed 2: too late to vote!']);
+        } catch (\Exception $e) {
+            $this->assertEquals(409, $e->getCode());
+            return;
+        }
+        $this->fail("Should not be able to update a vote on a closed survey");
+    }
 
     /**
      * Test PATCH /api/surveys/{survey_uuid}
@@ -329,5 +324,67 @@ class VoteUndoTest extends IntegrationTest
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();
     }
+
+    /**
+     * PUT a valid vote
+     *
+     * @param \Surveys\Entity $survey  Survey
+     * @param \Votes\Entity   $vote    Vote
+     * @param array           $content [$happiness, $comment]
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    private function putVote(\Surveys\Entity $survey, \Votes\Entity $vote, array $content): \Votes\Entity
+    {
+        list($happiness, $comment) = $content;
+        $response = $this->getHttp()->put('/surveys/' . $survey->getUuid() . '/votes/' . $vote->getUndoToken(),
+            [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => ['happiness' => $happiness, 'comment' => $comment]
+            ]
+        );
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $reVote = new \Votes\Entity($json);
+        } catch (\Exception $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+//        $this->assertObjectHasAttribute('vote_id', $reVote);
+//        $this->assertIsInt($reVote->getVoteId(), 'vote_id is supposed to be an INT');
+//        $this->assertEquals($vote->getVoteId(), $reVote->getVoteId());
+
+        $this->assertObjectHasAttribute('survey_id', $reVote);
+        $this->assertEquals($survey->getSurveyId(), $reVote->getSurveyId());
+
+        $this->assertObjectHasAttribute('teammate_id', $reVote);
+        $this->assertNull($reVote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
+
+        $this->assertObjectHasAttribute('happiness', $reVote);
+        $this->assertEquals($happiness, $reVote->getHappiness());
+
+        $this->assertObjectHasAttribute('comment', $reVote);
+        $this->assertEquals($comment, $reVote->getComment());
+
+        $this->assertObjectHasAttribute('undo_token', $reVote);
+        $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
+
+        return $reVote;
+    }
+
 
 }
