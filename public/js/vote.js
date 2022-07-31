@@ -102,19 +102,39 @@ class Votes {
         let happiness = $("input[type=radio][name=happiness]:checked").val();
         let comment = $("#comment").val();
 
-        let jqxhr = $.ajax({
-            url: "/surveys/" + this.getUuid() + "/votes",
-            type: "POST",
-            data: JSON.stringify({ happiness: happiness, comment: comment }),
-            contentType: "application/json; charset=utf-8"
-        }).done(function(data, status, jqXHR) {
-            let nbVotes = jqXHR.getResponseHeader('X-Total-Count');
-            new Votes().voted(nbVotes, data);
-        }).fail(function() {
-            $( "#voting-error" ).show();
-            $("#button-vote").removeClass("is-loading");
-            $("#button-vote").prop('disabled', false);
-        });
+        if (this.hasUndoToken()) {
+            let jqxhr = $.ajax({
+                url: "/surveys/" + this.getUuid() + "/votes/" + localStorage.getItem(this.getUuid()),
+                type: "PUT",
+                data: JSON.stringify({ happiness: happiness, comment: comment }),
+                contentType: "application/json; charset=utf-8"
+            }).done(function(data, status, jqXHR) {
+                let nbVotes = jqXHR.getResponseHeader('X-Total-Count');
+                new Votes().voted(nbVotes, data);
+                $("#undo-vote").hide();
+                $("#undo-votes").show();
+            }).fail(function() {
+                $( "#voting-error" ).show();
+                $("#button-vote").removeClass("is-loading");
+                $("#button-vote").prop('disabled', false);
+            });
+        } else {
+            let jqxhr = $.ajax({
+                url: "/surveys/" + this.getUuid() + "/votes",
+                type: "POST",
+                data: JSON.stringify({ happiness: happiness, comment: comment }),
+                contentType: "application/json; charset=utf-8"
+            }).done(function(data, status, jqXHR) {
+                let nbVotes = jqXHR.getResponseHeader('X-Total-Count');
+                new Votes().voted(nbVotes, data);
+                $("#undo-votes").show();
+            }).fail(function() {
+                $( "#voting-error" ).show();
+                $("#button-vote").removeClass("is-loading");
+                $("#button-vote").prop('disabled', false);
+            });
+        }
+
     }
 
     alreadyVoted() {

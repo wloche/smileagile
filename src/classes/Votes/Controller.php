@@ -79,6 +79,69 @@ class Controller extends \Core\Controller
     }
 
     /**
+     * Update a Vote on a given survey_uuid and an undo_token
+     *
+     * @uses Votes::getSurveyByUuid()
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Conflict Survey is closed
+     * @throws Runtime  Missing {survey_id} in the path
+     * @throws NotFound Survey does not exist
+     * @throws Range    Vote cannot be inserted
+     */
+    public function put(Request $request, Response $response, array $args): Response
+    {
+        $survey = Votes::getSurveyByUuid($this, $args);
+        if ($survey->getIsClosed()) {
+            // @todo valid_from / valid_to not taken yet
+            // 405 Method Not Allowed
+            $this->getModule('logger')->addError("PUT vote for survey #{$args['survey_uuid']} is closed");
+            throw new Conflict('Survey is closed');
+        }
+
+        if (!array_key_exists('undo_token', $args)) {
+            throw new Runtime('Missing undo_token in path');
+        }
+
+        try {
+            /* @var $parsedBody \Core\Patches */
+            $parsedBody = \Core\Request::getParsedBody($request);
+            $vote = new Entity(
+                [
+                    'survey_id'  => $survey->getSurveyId(),
+                    'undo_token' => $args['undo_token']
+                ]
+                + $parsedBody
+            );
+
+            $mapper = new Mapper($this->getModule('db'));
+            $newVote = $mapper->update($vote);
+        } catch (\Exception $e) {
+            $this->getModule('logger')->addError($e->getMessage());
+            throw new Range('Vote cannot be updated: ' . $e->getMessage());
+        }
+
+        $nbVotes = 0;
+        try {
+            $nbVotes = $mapper->getCountBySurveyId($survey->getSurveyId());
+        } catch (\Exception $e) {
+            trigger_error($e->getMessage(), E_USER_WARNING);
+        }
+
+        $response->getBody()->write($newVote->toJson());
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withHeader('X-Total-Count', $nbVotes)
+            ->withStatus(200);
+    }
+
+    /**
      * Count on Vote for a given survey_uuid
      *
      * @uses Votes::getSurveyByUuid()

@@ -169,7 +169,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws \RuntimeException
      */
-    public function save(Entity $vote)
+    public function save(Entity $vote): Entity
     {
         $entity = clone $vote;
 
@@ -185,6 +185,39 @@ class Mapper extends \Core\Mapper
         }
 
         $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
+
+    /**
+     * Update a Vote
+     *
+     * @param Entity $vote
+     *
+     * @return Entity
+     */
+    public function update(Entity $vote): Entity
+    {
+        $undo_token = $vote->getUndoToken();
+        $entity = clone $vote;
+
+        $sql = "update vote set
+                    teammate_id = :teammate_id,
+                    happiness = :happiness,
+                    comment = :comment,
+                    undo_token = :undo_token,
+                    updated_on = NOW()
+                where undo_token = :prior_undo_token
+                and survey_id = :survey_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            $entity->toArray(false) + [ 'prior_undo_token' => $undo_token ]
+        );
+
+        if (!$result) {
+            throw new \RuntimeException("could not update record");
+        }
+
         return $entity;
     }
 
