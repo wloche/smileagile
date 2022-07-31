@@ -260,6 +260,47 @@ class VoteUndoTest extends IntegrationTest
     }
 
     /**
+     * Invalid votes
+     *
+     * @return array
+     */
+    public function invalidVotesProvider(): array
+    {
+        return [
+            [-1, 'Cannot handle negative vote!', 416],
+            [6, '6 is too much', 416],
+            [null, 'Happiness is mandatory', 416],
+            [2.4, 'Must be an INT', 416],
+            ['re', 'No strings allowed', 416],
+            [3, str_pad('TEST 501c',  501, '___'), 416],
+        ];
+    }
+
+    /**
+     * Serial invalid vote poster :)
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoAgainPostValidVote
+     * @dataProvider invalidVotesProvider
+     *
+     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param string          $comment   Comment (from invalidVotesProvider())
+     * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey    Survey
+     * @param \Votes\Entity   $vote      Vote
+     */
+    public function postInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
+    {
+        try {
+            $this->putVote($survey, $vote, [$happiness, $comment]);
+            $this->fail("Should not be abl to update this invalid vote ['$happiness', '$comment']");
+        } catch (\Exception $e) {
+            $this->assertEquals($errorCode, $e->getCode(), 'Wrongly HTTP error code expected');
+        }
+    }
+
+    /**
      * Delete Votes
      *
      * @test
