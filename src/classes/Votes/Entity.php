@@ -75,6 +75,14 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /**
+     * Force a new token on cloning
+     */
+    public function __clone()
+    {
+        $this->undo_token = $this->generateUuid();
+    }
+
+    /**
      * Set primary key (vote_id)
      * @param int $id
      */
