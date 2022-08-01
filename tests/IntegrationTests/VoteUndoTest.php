@@ -10,7 +10,6 @@ namespace Tests\IntegrationTests;
 use Core\Exception\Conflict;
 use Core\Exception\Range;
 use GuzzleHttp\Exception\BadResponseException;
-use PHPUnit\Framework\TestCase;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
 
@@ -149,14 +148,14 @@ class VoteUndoTest extends IntegrationTest
 
 
     /**
-     * POST a valid vote
+     * PUT (re-vote) a valid vote
      *
      * @test
      * @depends initiateSurvey
      * @depends postValidVote
      *
      * @param \Surveys\Entity $survey Survey
-     * @param \Votes\Entity $vote Vote
+     * @param \Votes\Entity   $vote   Vote
      *
      * @return \Votes\Entity
      *
@@ -170,14 +169,14 @@ class VoteUndoTest extends IntegrationTest
     }
 
     /**
-     * POST a valid vote
+     * PUT (re-vote) again a valid vote
      *
      * @test
      * @depends initiateSurvey
      * @depends undoPostValidVote
      *
      * @param \Surveys\Entity $survey Survey
-     * @param \Votes\Entity $vote Vote
+     * @param \Votes\Entity   $vote   Vote
      *
      * @return \Votes\Entity
      *
@@ -188,6 +187,30 @@ class VoteUndoTest extends IntegrationTest
     public function undoAgainPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
     {
         return $this->putVote($survey, $vote, [5, 'PUT 2: Incredibly super happy!']);
+    }
+
+    /**
+     * PUT (re-vote) again a prior token
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity   $vote  s Vote
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoAgainPostUsedToken(\Surveys\Entity $survey, \Votes\Entity $vote)
+    {
+        try {
+            $this->putVote($survey, $vote, [5, 'PUT 2: Token no longer valid!']);
+            $this->fail("Should not have been able to undo a vote based on used token");
+        } catch (\Exception $e) {
+            $this->assertEquals(416, $e->getCode());
+        }
     }
 
     /**
@@ -290,7 +313,7 @@ class VoteUndoTest extends IntegrationTest
      * @param \Surveys\Entity $survey    Survey
      * @param \Votes\Entity   $vote      Vote
      */
-    public function postInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
+    public function undoPostInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
     {
         try {
             $this->putVote($survey, $vote, [$happiness, $comment]);

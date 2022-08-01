@@ -214,7 +214,7 @@ class Mapper extends \Core\Mapper
             $entity->toArray(false) + [ 'prior_undo_token' => $undo_token ]
         );
 
-        if (!$result) {
+        if (!$result || $stmt->rowCount() !== 1) {
             throw new \RuntimeException("could not update record");
         }
 
