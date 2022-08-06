@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#612] Generate an SVG for the happiness chart by @wloche | chart, enhancement
+- [#359] Possible to "undo" a vote by @wloche | enhancement, votes
 
 ### Fixed
 - [#798] Get locales no longer work by @wloche | bug, DevOps

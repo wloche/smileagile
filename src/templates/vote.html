@@ -29,6 +29,10 @@ class VotesTranslations {
     {% trans "You already voted for this survey, thanks again!" %}
 </div>
 
+<div id="undo-vote" class="notification is-info is-hidden is-light">
+    <i class="fa-solid fa-rotate-left"></i> {% trans "Once submitted, this vote will replace your prior vote." %}
+</div>
+
 <div id="voting-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
 </div>
@@ -45,6 +49,11 @@ class VotesTranslations {
     <div id="voted-nb_3" class="has-text-centered is-hidden">
         <i class="fas fa-award" alt="{% trans 'Award' %}" title="{% trans 'Award' %}"></i> {% trans "That was close, you complete the podium today, congrats! Spread the word on how you were so close!" %}
     </div>
+</div>
+
+<div id="undo-votes" class="notification is-info is-hidden">
+    {% trans "Have you misclicked? No worries, use this link: " %}
+    <a class="is-link" href="?undo=1"><i class="fa-solid fa-rotate-left"></i> {% trans "Re-vote" %}</a>.
 </div>
 
 <article class="message is-info is-hidden" id="self-promotion">

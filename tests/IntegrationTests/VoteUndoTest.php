@@ -1,0 +1,455 @@
+<?php
+/**
+ * Class VoteUndoTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Core\Exception\Conflict;
+use Core\Exception\Range;
+use GuzzleHttp\Exception\BadResponseException;
+use Tests\Core\IntegrationTest;
+use \Core\Env;
+
+/**
+ * Class VoteUndoTest
+ *
+ * @package Tests\IntegrationTests
+ */
+class VoteUndoTest extends IntegrationTest
+{
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /**
+     * Initiate Surveys testing by creating a team
+     *
+     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     *
+     * @test
+     *
+     * @return \Teams\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     *
+     * @todo How to use TeamTest::run('postTeam') and get the returned value?
+     */
+    public function initiateTeam(): \Teams\Entity
+    {
+        $teamTest = new TeamTest();
+        $teamTest->setUp();
+        $team = $teamTest->postTeam();
+        $teamTest->tearDown();
+
+        $this->assertIsInt($team->getId());
+
+        return $team;
+    }
+
+    /**
+     * Initiate Surveys testing by creating a team
+     *
+     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     *
+     * @test
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     *
+     * @return \Surveys\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     *
+     * @todo How to use TeamTest::run('postTeam') and get the returned value?
+     */
+    public function initiateSurvey($team): \Surveys\Entity
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $survey = $teamTest->postSurvey($team);
+        $teamTest->tearDown();
+
+        $this->assertIsInt($survey->getId());
+
+        return $survey;
+    }
+
+    /**
+     * POST a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     *
+     * @param \Surveys\Entity $survey Survey
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function postValidVote($survey): \Votes\Entity
+    {
+        list($happiness, $comment) = [4, 'POST: Super duper happy!'];
+        try {
+            //# http://{{domain}}/surveys/{{survey_uuid}}/votes?happiness=5&comment=Yahoo
+            $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => ['happiness' => $happiness, 'comment' => $comment]
+                ]
+            );
+        } catch (BadResponseException $e) {
+            $this->fail('Cannot create a vote: ' . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $vote = new \Votes\Entity($json);
+        } catch (\Exception $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('vote_id', $vote);
+        $this->assertIsInt($vote->getVoteId(), 'vote_id is supposed to be an INT');
+
+        $this->assertObjectHasAttribute('survey_id', $vote);
+        $this->assertEquals($survey->getSurveyId(), $vote->getSurveyId());
+
+        $this->assertObjectHasAttribute('teammate_id', $vote);
+        $this->assertNull($vote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
+
+        $this->assertObjectHasAttribute('happiness', $vote);
+        $this->assertEquals($happiness, $vote->getHappiness());
+
+        $this->assertObjectHasAttribute('comment', $vote);
+        $this->assertEquals($comment, $vote->getComment());
+
+        $this->assertObjectHasAttribute('undo_token', $vote);
+
+        return $vote;
+    }
+
+
+    /**
+     * PUT (re-vote) a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends postValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity   $vote   Vote
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
+    {
+        return $this->putVote($survey, $vote, [5, 'PUT: Incredibly super happy!']);
+    }
+
+    /**
+     * PUT (re-vote) again a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity   $vote   Vote
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoAgainPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
+    {
+        return $this->putVote($survey, $vote, [5, 'PUT 2: Incredibly super happy!']);
+    }
+
+    /**
+     * PUT (re-vote) again a prior token
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity   $vote  s Vote
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoAgainPostUsedToken(\Surveys\Entity $survey, \Votes\Entity $vote)
+    {
+        try {
+            $this->putVote($survey, $vote, [5, 'PUT 2: Token no longer valid!']);
+            $this->fail("Should not have been able to undo a vote based on used token");
+        } catch (\Exception $e) {
+            $this->assertEquals(416, $e->getCode());
+        }
+    }
+
+    /**
+     * Test PATCH /api/surveys/{survey_uuid}
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends initiateTeam
+     *
+     * @param \Surveys\Entity $survey
+     * @param \Teams\Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     */
+    public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $teamTest->closeSurvey($survey, $team);
+        $teamTest->tearDown();
+    }
+
+    /**
+     * POST a valid vote
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoAgainPostValidVote
+     *
+     * @param \Surveys\Entity $survey Survey
+     * @param \Votes\Entity $vote Vote
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function undoPostClosedSurvey(\Surveys\Entity $survey, \Votes\Entity $vote)
+    {
+        try {
+            return $this->putVote($survey, $vote, [5, 'PUT Closed 2: too late to vote!']);
+        } catch (\Exception $e) {
+            $this->assertEquals(409, $e->getCode());
+            return;
+        }
+        $this->fail("Should not be able to update a vote on a closed survey");
+    }
+
+    /**
+     * Test PATCH /api/surveys/{survey_uuid}
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends initiateTeam
+     *
+     * @param \Surveys\Entity $survey
+     * @param \Teams\Entity $team
+     *
+     * @throws Range
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Runtime
+     */
+    public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $teamTest->reOpenSurvey($survey, $team);
+        $teamTest->tearDown();
+    }
+
+    /**
+     * Invalid votes
+     *
+     * @return array
+     */
+    public function invalidVotesProvider(): array
+    {
+        return [
+            [-1, 'Cannot handle negative vote!', 416],
+            [6, '6 is too much', 416],
+            [null, 'Happiness is mandatory', 416],
+            [2.4, 'Must be an INT', 416],
+            ['re', 'No strings allowed', 416],
+            [3, str_pad('TEST 501c',  501, '___'), 416],
+        ];
+    }
+
+    /**
+     * Serial invalid vote poster :)
+     *
+     * @test
+     * @depends initiateSurvey
+     * @depends undoAgainPostValidVote
+     * @dataProvider invalidVotesProvider
+     *
+     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param string          $comment   Comment (from invalidVotesProvider())
+     * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
+     * @param \Surveys\Entity $survey    Survey
+     * @param \Votes\Entity   $vote      Vote
+     */
+    public function undoPostInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
+    {
+        try {
+            $this->putVote($survey, $vote, [$happiness, $comment]);
+            $this->fail("Should not be abl to update this invalid vote ['$happiness', '$comment']");
+        } catch (\Exception $e) {
+            $this->assertEquals($errorCode, $e->getCode(), 'Wrongly HTTP error code expected');
+        }
+    }
+
+    /**
+     * Delete Votes
+     *
+     * @test
+     * @depends initiateSurvey
+     *
+     * @param \Surveys\Entity $survey
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function deleteVotes($survey): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete votes by Env settings');
+        }
+
+        $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
+        $this->assertEquals(204, $response->getStatusCode());
+    }
+
+    /**
+     * Finishing Votes testing by deleting a team
+     *
+     * @test
+     *
+     * @depends initiateSurvey
+     * @depends initiateTeam
+     *
+     * @param \Surveys\Entity $survey
+     * @param \Teams\Entity   $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function finalizeSurvey($survey, $team): void
+    {
+        $teamTest = new SurveyTest();
+        $teamTest->setUp();
+        $teamTest->deleteSurvey($survey, $team);
+        $teamTest->tearDown();
+    }
+
+    /**
+     * Finishing Votes testing by deleting a team
+     *
+     * @test
+     *
+     * @depends initiateTeam
+     *
+     * @param \Teams\Entity $team
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function finalizeTeam($team): void
+    {
+        $teamTest = new TeamTest();
+        $teamTest->setUp();
+        $teamTest->deleteTeam($team);
+        $teamTest->tearDown();
+    }
+
+    /**
+     * PUT a valid vote
+     *
+     * @param \Surveys\Entity $survey  Survey
+     * @param \Votes\Entity   $vote    Vote
+     * @param array           $content [$happiness, $comment]
+     *
+     * @return \Votes\Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    private function putVote(\Surveys\Entity $survey, \Votes\Entity $vote, array $content): \Votes\Entity
+    {
+        list($happiness, $comment) = $content;
+        $response = $this->getHttp()->put('/surveys/' . $survey->getUuid() . '/votes/' . $vote->getUndoToken(),
+            [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => ['happiness' => $happiness, 'comment' => $comment]
+            ]
+        );
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $reVote = new \Votes\Entity($json);
+        } catch (\Exception $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+//        $this->assertObjectHasAttribute('vote_id', $reVote);
+//        $this->assertIsInt($reVote->getVoteId(), 'vote_id is supposed to be an INT');
+//        $this->assertEquals($vote->getVoteId(), $reVote->getVoteId());
+
+        $this->assertObjectHasAttribute('survey_id', $reVote);
+        $this->assertEquals($survey->getSurveyId(), $reVote->getSurveyId());
+
+        $this->assertObjectHasAttribute('teammate_id', $reVote);
+        $this->assertNull($reVote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
+
+        $this->assertObjectHasAttribute('happiness', $reVote);
+        $this->assertEquals($happiness, $reVote->getHappiness());
+
+        $this->assertObjectHasAttribute('comment', $reVote);
+        $this->assertEquals($comment, $reVote->getComment());
+
+        $this->assertObjectHasAttribute('undo_token', $reVote);
+        $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
+        $this->assertRegExp('/[a-z0-9]{36}/', $reVote->getUndoToken());
+
+        return $reVote;
+    }
+
+
+}
