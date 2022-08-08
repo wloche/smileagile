@@ -16,10 +16,11 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "css-build": "node-sass --omit-source-map-url sass/smileagile-light.scss ../../public/css/smileagile-light.css; node-sass --omit-source-map-url sass/smileagile-dark.scss ../../public/css/smileagile-dark.css",
-    "min-css-build": "node-sass --omit-source-map-url sass/smileagile-light.scss ../../public/css/smileagile-light.min.css --output-style compressed; node-sass --omit-source-map-url sass/smileagile-dark.scss ../../public/css/smileagile-dark.min.css --output-style compressed",
-    "css-watch": "npm run css-build -- --watch",
-    "start": "npm run css-watch"
+    "css-build":     "find sass -name 'smile*.scss' -exec sh -c 'node-sass --omit-source-map-url $0 ../../public/css/$(basename $0 .scss).css' {} \\;",
+    "min-css-build": "find sass -name 'smile*.scss' -exec sh -c 'node-sass $0 ../../public/css/$(basename $0 .scss).min.css --output-style compressed' {} \\;",
+    "css-watch":     "npm run css-build -- --watch; npm run min-css-build -- --watch",
+    "start": "npm run css-watch",
+    "clean": "rm -f ../../public/css/smileagile*.css"
   },
   "repository": {
     "type": "git",
@@ -35,5 +36,5 @@
   "bugs": {
     "url": "https://github.com/wloche/team_happiness_service/issues"
   },
-  "homepage": "https://github.com/wloche/team_happiness_service#readme"
+  "homepage": "https://github.com/wloche/team_happiness_service/blob/master/installation.md#generating-the-css-files"
 }
