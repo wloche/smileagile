@@ -143,7 +143,7 @@ root@15e28dc69410:/var/www/src# composer emails
 
 ## Generating the .POT files
 ```shell
-oot@0a5792ec1f2c:/var/www/src# composer i18n
+root@0a5792ec1f2c:/var/www/src# composer i18n
 > ./scripts/source/i18n.sh
 Erasing any previous cache
 Generating PHP files based from TWIG templates
@@ -158,6 +158,28 @@ Generating .pot file based on ViewsController.php files
 ```
 
 > Generates `.pot` files into `src/locale`. Then use your best `.po` editor to add translations.
+
+## Generating the CSS files
+```shell
+% composer i18n
+cd scripts/mybulma; 
+# Install dependencies
+npm install
+# Generates CSS and .MIN.CSS
+npm run css-build; npm run min-css-build
+```
+
+```shell
+Rendering Complete, saving .css file...
+Wrote CSS to ~/public/css/smileagile-light.css
+Rendering Complete, saving .css file...
+Wrote CSS to ~/public/css/smileagile-dark.css
+
+Rendering Complete, saving .css file...
+Wrote CSS to ~/public/css/smileagile-light.min.css
+Rendering Complete, saving .css file...
+Wrote CSS to ~/public/css/smileagile-dark.min.css
+```
 
 ## PHP Documentation
 > `composer doc` or `./scripts/source/phpdoc.sh`:
