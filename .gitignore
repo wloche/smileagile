@@ -25,3 +25,7 @@ logs/
 # node
 /npm-debug.log
 /node_modules/
+
+# My Bulma :)
+/scripts/mybulma/package-lock.json
+/scripts/mybulma/node_modules/

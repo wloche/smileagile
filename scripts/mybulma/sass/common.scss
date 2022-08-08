@@ -1,0 +1,233 @@
+// -----------------------------------------------------------------------------
+// Add-on for SmileAgile
+// -----------------------------------------------------------------------------
+
+@import "../node_modules/bulma/sass/utilities/initial-variables";
+@import "../node_modules/bulma/sass/utilities/derived-variables";
+@import "blockquotes";
+
+/** Generic **/
+label.has-icons-right span.info {
+  float: right;
+  cursor: help !important;
+  display: block;
+}
+
+label.checkbox input[type=checkbox] {
+  margin-right: .5em;
+}
+
+div.field p.control {
+  margin: 0;
+}
+
+/** Footer **/
+.footer {
+  padding: 1rem;
+}
+.footer .content {
+  margin: 0;
+}
+
+/** Footer:languages **/
+#languages {
+  font-size: 0.75rem;
+  list-style: none;
+  margin: 0;
+}
+#languages li {
+  display: inline;
+}
+#languages li::before {
+  content: "|";
+  margin: 0 .5em 0 .5em;
+}
+#languages li:last-child:after {
+  content: "|";
+  margin: 0 .5em 0 .5em;
+}
+#languages li.is-active {
+;
+}
+#languages li.is-link {
+  cursor: pointer;
+  color: $link-dark;
+}
+#languages li.is-link:hover {
+  color: $grey-dark;
+}
+
+/* Surveys */
+li.list-item {
+  background-color: $white-ter;
+}
+
+li.list-item.is-warning {
+  background-color: $danger-light;
+  color: $white;
+}
+
+.survey-info, .survey-close {
+  height: 1.5rem !important;
+  z-index: 10 !important;
+}
+.survey-close {
+  cursor: alias !important;
+}
+.survey-info {
+  cursor: help !important;
+}
+
+.icon.is-action {
+  cursor: pointer;
+  pointer-events: initial !important;
+}
+
+/* Teams */
+#pattern-information li span {
+  font-family: monospace !important;
+}
+
+.list-item.is-success {
+  background-color: findDarkColor($success, 30%);
+  color: $white;
+}
+
+.radio.is-fullwidth {
+  display: block;
+  width: 100%;
+  margin-left: 0.5em;
+}
+
+input[type=radio][name="survey_wording"]:checked ~ ul li {
+  background-color: $white-ter;
+}
+
+@keyframes succeeded {
+  from {background-color: $link;}
+  to {background-color: $primary;}
+}
+.button.has-succeeded {
+  animation-name: succeeded;
+  animation-duration: 1s;
+}
+
+@keyframes failed {
+  from {background-color: $link;}
+  to {background-color: $danger;}
+}
+.button.has-failed {
+  animation-name: failed;
+  animation-duration: 1s;
+}
+
+/* About */
+.fa-linkedin {
+  color: #0077b5;
+  /* #FFFFFF */
+}
+
+.strava {
+  color: #fc5200 !important;
+}
+
+article p.is-spaced {
+  margin-bottom: .5rem;
+}
+article p.is-spaced:last-child {
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 1024px) {
+  .toc {
+    display: none !important;
+  }
+}
+
+/* users.signup (but any forms) */
+.help {
+  text-align: left !important;
+}
+
+/* Votes */
+span.vote {
+  font-family: monospace;
+  position: absolute;
+}
+span.vote::before {
+  content: "[";
+}
+span.vote::after {
+  content: "]";
+  margin-right: .5em
+}
+
+.content ul.votes {
+  margin-left: 0;
+}
+
+.card-content {
+  padding: .5rem;
+}
+
+ul.votes li p
+{
+  padding-left: 2.5em;
+  padding-right: .5em
+}
+
+ul.votes li.vote-0,
+ul.votes li.vote-1,
+ul.votes li.vote-2 {
+  background-color: $danger !important;
+  color: $white;
+}
+
+ul.votes li.vote-3,
+ul.votes li.vote-4,
+ul.votes li.vote-5 {
+  background-color: $success !important;
+  color: $white;
+}
+
+img.is-vbottom {
+  vertical-align: bottom;
+}
+
+/* Users */
+table.is-clickable td, ul.is-clickable li {
+  cursor: pointer;
+}
+
+/* Documentation */
+img.screenshot {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(50, 152, 220, 0.5);
+  display: block;
+}
+.content blockquote ul {
+  margin-top: 0;
+}
+
+/* Comments */
+.copy-survey-comments {
+  position: absolute;
+  right: 1em;
+}
+
+@media screen and (min-width: 1024px) {
+  /* Table of Contents */
+  .toc {
+    display: none !important;
+  }
+  /* Teams */
+  .info.is-mobile {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  /* Teams */
+  .info.is-desktop {
+    display: none !important;
+  }
+}
