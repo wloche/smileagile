@@ -1,0 +1,356 @@
+// 1. Import the initial variables
+
+@charset "utf-8";
+
+@import "../node_modules/bulma/sass/utilities/initial-variables";
+@import "../node_modules/bulma/sass/utilities/derived-variables";
+@import "../node_modules/bulma/sass/utilities/functions";
+@import "../node_modules/bulma/sass/elements/button.sass";
+@import "../node_modules/bulma/sass/components/navbar.sass";
+
+
+//$colors: mergeColorMaps(
+//                (
+//                        "white": ($white, $black),
+//                        "black": ($black, $white),
+//                        "light": ($light, $light-invert),
+//                        "dark": ($dark, $dark-invert),
+//                        "primary": ($primary, $primary-invert, $primary-light, $primary-dark),
+//                        "link": ($link, $link-invert, $link-light, $link-dark),
+//                        "info": ($info, $info-invert, $info-light, $info-dark),
+//                        "success": ($success, $success-invert, $success-light, $success-dark),
+//                        "warning": ($warning, $warning-invert, $warning-light, $warning-dark),
+//                        "danger": ($danger, $danger-invert, $danger-light, $danger-dark)
+//                ),
+//                $custom-colors
+//);
+
+$scheme-main: $grey-darker;
+$scheme-main-bis: $grey-dark;
+$scheme-main-ter: $grey-light;
+
+$scheme-invert: $white;
+$scheme-invert-bis: $grey-light;
+$scheme-invert-ter: $grey-lightest;
+
+$dark: $grey-light;
+$text: $grey-lightest;
+$background: $grey-darker;
+
+
+$primary: $turquoise;
+$link: $blue;
+$info: $cyan;
+$success: $green;
+$warning: $yellow;
+$danger: $red;
+//$dark: $grey-lightest;
+$dark: $grey-darker;
+//$text: $white;
+$text: $grey-dark;
+
+
+
+$title-color: #fff;
+$subtitle-color: $grey-light;
+$subtitle-strong-color: $grey-light;
+
+
+$navbar-background-color: $primary;
+$navbar-item-color: $text;
+
+
+//
+////$white:        hsl(0, 0%, 4%) !default
+////$white-bis:    hsl(0, 0%, 7%) !default
+////$white-ter:    hsl(0, 0%, 14%) !default
+////
+////$grey-lightest:  hsl(0, 0%, 21%) !default
+////$grey-lighter:    hsl(0, 0%, 29%) !default
+////$grey-light:         hsl(0, 0%, 48%) !default
+////$grey:   hsl(0, 0%, 71%) !default
+////$grey-dark: hsl(0, 0%, 86%) !default
+////$grey-darker: hsl(0, 0%, 93%) !default
+////
+////$black-ter:    hsl(0, 0%, 96%) !default
+////$black-bis:    hsl(0, 0%, 98%) !default
+////$black:        hsl(0, 0%, 100%) !default
+//
+//
+////$black:        hsl(0, 0%, 4%) !default
+////$black-bis:    hsl(0, 0%, 7%) !default
+////$black-ter:    hsl(0, 0%, 14%) !default
+////
+////$grey-darker:  hsl(0, 0%, 21%) !default
+////$grey-dark:    hsl(0, 0%, 29%) !default
+////$grey:         hsl(0, 0%, 48%) !default
+////$grey-light:   hsl(0, 0%, 71%) !default
+////$grey-lighter: hsl(0, 0%, 86%) !default
+////$grey-lightest: hsl(0, 0%, 93%) !default
+////
+////$white-ter:    hsl(0, 0%, 96%) !default
+////$white-bis:    hsl(0, 0%, 98%) !default
+////$white:        hsl(0, 0%, 100%) !default
+//
+//
+////$scheme-main: $white;
+////$scheme-main-bis $scheme-main-ter $scheme-invert $scheme-invert-bis $scheme-invert-ter
+////$scheme-main: $white;
+////$scheme-invert: #303030;
+//
+//
+//$grey-lighter: #dbdee0;
+//$grey-light: #8c9b9d;
+//$grey: darken($grey-light, 18);
+//$grey-dark: darken($grey, 18);
+//$grey-darker: darken($grey, 23);
+//
+//$orange: #e67e22;
+//$yellow: #f1b70e;
+//$green: #2ecc71;
+//$turquoise: #1abc9c;
+//$blue: #3498db;
+//$purple: #8e44ad;
+//$red: #e74c3c;
+//$white-ter: #ecf0f1;
+//$primary: #375a7f !default;
+//$yellow-invert: #fff;
+//
+//
+////$subtitle-color: $grey-dark;
+//$title-color: #fff;
+//$subtitle-color: $grey-light;
+//$subtitle-strong-color: $grey-light;
+//
+//
+//$navbar-background-color: $primary;
+//$navbar-item-color: $text;
+//$navbar-item-hover-color: $link;
+//$navbar-item-hover-background-color: transparent;
+//$navbar-item-active-color: $link;
+//$navbar-dropdown-arrow: #fff;
+//$navbar-divider-background-color: rgba(0, 0, 0, 0.2);
+//$navbar-dropdown-border-top: 1px solid $navbar-divider-background-color;
+//$navbar-dropdown-background-color: $primary;
+//$navbar-dropdown-item-hover-color: $grey-lighter;
+//$navbar-dropdown-item-hover-background-color: transparent;
+//$navbar-dropdown-item-active-background-color: transparent;
+//$navbar-dropdown-item-active-color: $link;
+//
+//$dropdown-content-background-color: $background;
+//$dropdown-item-color: $text;
+//
+//$progress-value-background-color: $grey-lighter;
+//
+//$bulmaswatch-import-font: true !default;
+//
+//$file-cta-background-color: $grey-darker;
+//
+//$progress-bar-background-color: $grey-dark;
+//
+//$panel-heading-background-color: $grey-dark;
+//
+//
+//
+//$border-width: 2px;
+//
+//.button {
+//  transition: all 200ms ease;
+//  border-width: $border-width;
+//  color: $white;
+//
+//  &.is-active,
+//  &.is-focused,
+//  &:active,
+//  &:focus {
+//    box-shadow: 0 0 0 2px rgba($button-focus-border-color, 0.5);
+//  }
+//  @each $name, $pair in $colors {
+//    $color: nth($pair, 1);
+//    $color-invert: nth($pair, 2);
+//
+//    &.is-#{$name} {
+//      &.is-hovered,
+//      &:hover {
+//        background-color: lighten($color, 7.5%);
+//      }
+//
+//      &.is-active,
+//      &.is-focused,
+//      &:active,
+//      &:focus {
+//        border-color: $color;
+//        box-shadow: 0 0 0 2px rgba($color, 0.5);
+//      }
+//    }
+//  }
+//}
+//
+//
+//.label {
+//  color: $grey-lighter;
+//}
+//
+//.input,
+//.textarea {
+//  transition: all 200ms ease;
+//  box-shadow: none;
+//  border-width: $border-width;
+//  padding-left: 1em;
+//  padding-right: 1em;
+//}
+//
+//.select {
+//  &:after,
+//  select {
+//    border-width: $border-width;
+//  }
+//}
+//
+//.control {
+//  &.has-addons {
+//    .button,
+//    .input,
+//    .select {
+//      margin-right: -$border-width;
+//    }
+//  }
+//}
+//
+//.notification {
+//  background-color: $grey-dark;
+//}
+//
+//
+//.card {
+//  $card-border-color: lighten($grey-darker, 5);
+//  box-shadow: none;
+//  border: $border-width solid $card-border-color;
+//  background-color: $grey-darker;
+//  border-radius: $radius;
+//
+//  .card-image {
+//    img {
+//      border-radius: $radius $radius 0 0;
+//    }
+//  }
+//
+//  .card-header {
+//    box-shadow: none;
+//    background-color: rgba($black-bis, 0.2);
+//    border-radius: $radius $radius 0 0;
+//  }
+//
+//  .card-footer {
+//    background-color: rgba($black-bis, 0.2);
+//  }
+//
+//  .card-footer,
+//  .card-footer-item {
+//    border-width: $border-width;
+//    border-color: $card-border-color;
+//  }
+//}
+//
+//.notification {
+//  @each $name, $pair in $colors {
+//    $color: nth($pair, 1);
+//    $color-invert: nth($pair, 2);
+//
+//    &.is-#{$name} {
+//      a:not(.button) {
+//        color: $color-invert;
+//        text-decoration: underline;
+//      }
+//    }
+//  }
+//}
+//
+//.tag {
+//  border-radius: $radius;
+//}
+//
+//.menu-list {
+//  a {
+//    transition: all 300ms ease;
+//  }
+//}
+//
+//.modal-card-body {
+//  background-color: $grey-darker;
+//}
+//
+//.modal-card-foot,
+//.modal-card-head {
+//  border-color: $grey-dark;
+//}
+//
+//.message-header {
+//  font-weight: $weight-bold;
+//  background-color: $grey-dark;
+//  color: $white;
+//}
+//
+//.message-body {
+//  border-width: $border-width;
+//  border-color: $grey-dark;
+//}
+//
+//.navbar {
+//  border-radius: $radius;
+//
+//  &.is-transparent {
+//    background: none;
+//  }
+//
+//  &.is-primary {
+//    .navbar-dropdown {
+//      a.navbar-item.is-active {
+//        background-color: $link;
+//      }
+//    }
+//  }
+//
+//  @include until($navbar-breakpoint) {
+//    .navbar-menu {
+//      background-color: $navbar-background-color;
+//      border-radius: 0 0 $radius $radius;
+//    }
+//  }
+//}
+//
+//
+//.tabs {
+//  a {
+//    border-bottom-width: $border-width;
+//    margin-bottom: -$border-width;
+//  }
+//
+//  ul {
+//    border-bottom-width: $border-width;
+//  }
+//
+//  &.is-boxed {
+//    a {
+//      border-width: $border-width;
+//    }
+//
+//    li.is-active a {
+//      background-color: darken($grey-darker, 4);
+//    }
+//  }
+//
+//  &.is-toggle {
+//    li a {
+//      border-width: $border-width;
+//      margin-bottom: 0;
+//    }
+//
+//    li + li {
+//      margin-left: -$border-width;
+//    }
+//  }
+//}
+
+@import "../node_modules/bulma/bulma.sass";
+@import "common.scss";
