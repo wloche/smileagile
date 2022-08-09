@@ -1,3 +1,11 @@
+/**
+ * Derived from Slate theme: https://github.com/jenil/bulmaswatch/tree/gh-pages/slate
+ * @link https://github.com/jenil/bulmaswatch/blob/gh-pages/slate/_overrides.scss
+ */
+/**
+ * Derived from Slate theme: https://github.com/jenil/bulmaswatch/tree/gh-pages/slate
+ * @link https://github.com/jenil/bulmaswatch/blob/gh-pages/slate/_variables.scsss
+ */
 .navbar {
   background-color: #3a3f44;
   min-height: 4rem;
