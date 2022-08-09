@@ -7947,9 +7947,6 @@ div.field p.control {
   cursor: pointer;
   color: #3850b7; }
 
-#languages li.is-link:hover {
-  color: #4a4a4a; }
-
 /* Surveys */
 li.list-item {
   background-color: whitesmoke; }
