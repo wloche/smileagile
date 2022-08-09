@@ -46,15 +46,9 @@ div.field p.control {
   content: "|";
   margin: 0 .5em 0 .5em;
 }
-#languages li.is-active {
-;
-}
 #languages li.is-link {
   cursor: pointer;
   color: $link-dark;
-}
-#languages li.is-link:hover {
-  color: $grey-dark;
 }
 
 /* Surveys */
