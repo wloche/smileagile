@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ currentLocale() }}">
+<html lang="{{ currentLocale() }}" data-theme="{{ appareance }}">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,8 +42,8 @@
     {% block javascript %}
     {% endblock %}
 <!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">-->
-<!--    <link rel="stylesheet" href="{{ asset('/css/smileagile-dark.css') }}">-->
-    <link rel="stylesheet" href="{{ asset('/css/smileagile-light.css') }}">
+    <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-dark.css') }}">
+<!--    <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-light.css') }}">-->
     {% block stylesheets %}
     {% endblock %}
 
@@ -168,6 +168,10 @@ if (window.addEventListener) {
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
+                    <button class="button is-info is-outlined dark" id="theme">
+                        <i class="fa-solid fa-moon dark"></i>
+                        <i class="fa-solid fa-sun light"></i>
+                    </button>
                     {% if isLogged() %}
                     <button class="button is-info is-outlined" id="profile">
                         {% trans 'My Profile' %}

@@ -69,9 +69,58 @@ class Main {
             }
         );
 
+        if ($('#theme')) {
+            this.initTheme();
+        }
         if ($('#languages')) {
             this.initLanguages();
         }
+    }
+
+    initTheme() {
+        // const theme = $("html").attr("data-theme").split("-")[0];
+        // this.setTheme(theme);
+        let theme = "light";
+        if (window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = "dark"
+        }
+        this.setTheme(theme);
+
+        window.matchMedia('(prefers-color-scheme: dark)')
+            .addEventListener('change', event => {
+                if (event.matches) {
+                    new Main().setTheme("dark");
+                } else {
+                    new Main().setTheme("light");
+                }
+            });
+
+        $('#theme').click(
+            function () {
+                console.debug($(this));
+                new Main().setTheme($(this).hasClass("dark") ? "light" : "dark");
+                //window.location.href = window.location.pathname + "?theme=" + $(this).hasClass("dark") ? "dark" : "light";
+            }
+        );
+    }
+
+    setTheme(theme) {
+        theme = (theme == "dark") ? "dark" : "light";
+        console.debug(theme);
+
+        // const themed = $('#theme li').hasClass("dark") ? "dark" : "light";
+        // if (themed == theme) {
+        //     //return;
+        // }
+        Main.theme = theme;
+
+        $('#theme').removeClass(theme === "light" ? "dark" : "light");
+        $('#theme').addClass(theme);
+
+        const linkObject = $('link[data-id="theme-link"]');
+        $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.css"/>');
+        linkObject.remove();
     }
 
     initLanguages() {
