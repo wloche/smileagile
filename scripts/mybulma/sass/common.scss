@@ -208,6 +208,22 @@ img.screenshot {
   right: 1em;
 }
 
+/* Appearance / Theme*/
+#theme.dark > svg.dark {
+  display: none;
+}
+#theme.dark > svg.light {
+  visibility: visible;
+  display: block;
+}
+#theme.light > svg.dark {
+  visibility: visible;
+  display: block;
+}
+#theme.light > svg.light {
+  display: none;
+}
+
 @media screen and (min-width: 1024px) {
   /* Table of Contents */
   .toc {
