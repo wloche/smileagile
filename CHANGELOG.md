@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.64.x] - 2022-08-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
-> - Re-Vote!
+> - Dark mode!
 
 ### Added
 - [#803] Dark Mode support @wloche | enhancement, UI
