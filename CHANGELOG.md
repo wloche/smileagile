@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.63.x] - 2022-08-22
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
-> - Maintenance
+> - Re-Vote!
 
 ### Added
 - [#612] Generate an SVG for the happiness chart by @wloche | chart, enhancement
