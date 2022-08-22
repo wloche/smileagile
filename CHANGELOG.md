@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
+## [0.64.x] - 2022-08-xx
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
+> - Re-Vote!
+
+### Added
+- [#803] Dark Mode support @wloche | enhancement, UI
+
+### Updated
+- [#807] Amazon Linux 2/3.3.13 is Deprecated by @wloche | DevOps
+
 ## [0.63.x] - 2022-08-22
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
 > - Re-Vote!
