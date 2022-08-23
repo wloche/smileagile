@@ -103,8 +103,8 @@
   .navbar-item,
   .navbar-link {
     color: rgba($white, 0.75);
-    border-left: 1px solid rgba($white, 0.1);
-    border-right: 1px solid rgba($black, 0.2);
+    //border-left: 1px solid rgba($white, 0.1);
+    //border-right: 1px solid rgba($black, 0.2);
 
     &.is-active {
       background-color: rgba($dark, 0.1);
@@ -112,7 +112,7 @@
 
     &:hover {
       color: $white;
-      border-left: 1px solid rgba($black, 0.2);
+      //border-left: 1px solid rgba($black, 0.2);
       background-color: rgba($black, 0.2);
     }
   }
