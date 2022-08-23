@@ -9137,7 +9137,7 @@ img.screenshot {
   position: absolute;
   right: 1em; }
 
-/* */
+/* Appearance / Theme*/
 #theme.dark > svg.dark {
   display: none; }
 
@@ -9164,6 +9164,187 @@ img.screenshot {
   /* Teams */
   .info.is-desktop {
     display: none !important; } }
+
+.accordions .accordion {
+  display: flex;
+  flex-direction: column;
+  background-color: #3a3f44;
+  border-radius: 4px;
+  font-size: 1rem; }
+  .accordions .accordion:not(:last-child) {
+    margin-bottom: 1.5rem; }
+  .accordions .accordion strong {
+    color: currentColor; }
+  .accordions .accordion a:not(.button):not(.tag) {
+    color: currentColor;
+    text-decoration: underline; }
+  .accordions .accordion.is-small {
+    font-size: 0.85rem; }
+  .accordions .accordion.is-medium {
+    font-size: 1.25rem; }
+  .accordions .accordion.is-large {
+    font-size: 1.5rem; }
+  .accordions .accordion:not(:first-child) .accordion-header {
+    border-radius: 0; }
+  .accordions .accordion:not(:last-child) {
+    margin-bottom: 0; }
+    .accordions .accordion:not(:last-child) .accordion-content {
+      border-radius: 0; }
+  .accordions .accordion .toggle,
+  .accordions .accordion [data-action="toggle"] {
+    cursor: pointer; }
+  .accordions .accordion .accordion-header {
+    align-items: center;
+    background-color: #aaa;
+    border-radius: 4px 4px 0 0;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    line-height: 1.25;
+    padding: 0.5em 0.75em;
+    position: relative; }
+    .accordions .accordion .accordion-header .toggle {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -moz-appearance: none;
+      -webkit-appearance: none;
+      background-color: rgba(10, 10, 10, 0.2);
+      border: none;
+      border-radius: 290486px;
+      display: inline-block;
+      flex-grow: 0;
+      flex-shrink: 0;
+      margin-left: 0.75em;
+      height: 20px;
+      width: 20px;
+      max-height: 20px;
+      max-width: 20px;
+      min-height: 20px;
+      min-width: 20px;
+      outline: none;
+      position: relative;
+      vertical-align: top; }
+      .accordions .accordion .accordion-header .toggle::before {
+        color: white;
+        display: flex;
+        left: 0;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        content: '\002B';
+        line-height: 0;
+        justify-content: center;
+        align-items: center; }
+      .accordions .accordion .accordion-header .toggle::after {
+        display: none; }
+    .accordions .accordion .accordion-header + .accordion-body {
+      overflow-y: hidden;
+      max-height: 0;
+      color: #aaa;
+      border: 1px solid #52575c;
+      border-radius: 4px;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      border-top: none;
+      -webkit-transition: max-height .2s ease;
+      -moz-transition: max-height .2s ease;
+      -o-transition: max-height .2s ease;
+      transition: max-height .2s ease; }
+      .accordions .accordion .accordion-header + .accordion-body .accordion-content {
+        padding: 1em 1.25em; }
+        .accordions .accordion .accordion-header + .accordion-body .accordion-content code,
+        .accordions .accordion .accordion-header + .accordion-body .accordion-content pre {
+          background-color: white; }
+        .accordions .accordion .accordion-header + .accordion-body .accordion-content pre code {
+          background-color: transparent; }
+  .accordions .accordion.is-active .accordion-header .toggle::before {
+    content: '\002D'; }
+  .accordions .accordion.is-active .accordion-body {
+    max-height: 100em; }
+  .accordions .accordion.is-white {
+    background-color: white; }
+    .accordions .accordion.is-white .accordion-header {
+      background-color: white;
+      color: #0a0a0a; }
+    .accordions .accordion.is-white .accordion-content {
+      border-color: white;
+      color: #4d4d4d; }
+  .accordions .accordion.is-black {
+    background-color: #fafafa; }
+    .accordions .accordion.is-black .accordion-header {
+      background-color: #0a0a0a;
+      color: white; }
+    .accordions .accordion.is-black .accordion-content {
+      border-color: #0a0a0a;
+      color: #090909; }
+  .accordions .accordion.is-light {
+    background-color: #fafafa; }
+    .accordions .accordion.is-light .accordion-header {
+      background-color: whitesmoke;
+      color: rgba(0, 0, 0, 0.7); }
+    .accordions .accordion.is-light .accordion-content {
+      border-color: whitesmoke;
+      color: #505050; }
+  .accordions .accordion.is-dark {
+    background-color: #f9fafa; }
+    .accordions .accordion.is-dark .accordion-header {
+      background-color: #202328;
+      color: #fff; }
+    .accordions .accordion.is-dark .accordion-content {
+      border-color: #202328;
+      color: #1b1e21; }
+  .accordions .accordion.is-primary {
+    background-color: #fafafa; }
+    .accordions .accordion.is-primary .accordion-header {
+      background-color: #52575c;
+      color: #fff; }
+    .accordions .accordion.is-primary .accordion-content {
+      border-color: #52575c;
+      color: #3d3e3f; }
+  .accordions .accordion.is-link {
+    background-color: #fafafa; }
+    .accordions .accordion.is-link .accordion-header {
+      background-color: #fafafa;
+      color: #52575c; }
+    .accordions .accordion.is-link .accordion-content {
+      border-color: #fafafa;
+      color: #4e4e4e; }
+  .accordions .accordion.is-info {
+    background-color: #f7fafd; }
+    .accordions .accordion.is-info .accordion-header {
+      background-color: #26679c;
+      color: #fff; }
+    .accordions .accordion.is-info .accordion-content {
+      border-color: #26679c;
+      color: #1d4667; }
+  .accordions .accordion.is-success {
+    background-color: #f8fcf8; }
+    .accordions .accordion.is-success .accordion-header {
+      background-color: #62c462;
+      color: #fff; }
+    .accordions .accordion.is-success .accordion-content {
+      border-color: #62c462;
+      color: #2a4f2a; }
+  .accordions .accordion.is-warning {
+    background-color: #fffbf5; }
+    .accordions .accordion.is-warning .accordion-header {
+      background-color: #f89406;
+      color: #fff; }
+    .accordions .accordion.is-warning .accordion-content {
+      border-color: #f89406;
+      color: #513308; }
+  .accordions .accordion.is-danger {
+    background-color: #fef6f6; }
+    .accordions .accordion.is-danger .accordion-header {
+      background-color: #ee5f5b;
+      color: #fff; }
+    .accordions .accordion.is-danger .accordion-content {
+      border-color: #ee5f5b;
+      color: #ba231f; }
 
 .message .subtitle {
   color: white; }
