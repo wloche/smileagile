@@ -24,6 +24,8 @@ class Entity extends \Core\DatabaseEntity
     protected $happiness;
     /** @var string comment */
     protected $comment;
+    /** @var string undo_token */
+    protected $undo_token;
 
     /**
      * Accept an array of data matching properties of this class
@@ -62,6 +64,22 @@ class Entity extends \Core\DatabaseEntity
         $this->teammate_id = @$data['teammate_id'];
         $this->happiness   = (int) $data['happiness'];
         $this->comment     = $data['comment'];
+
+        //--- Create also a UUID if needed
+        if (!array_key_exists('undo_token', $data)) {
+            $this->undo_token = $this->generateUuid();
+        } else {
+            $this->undo_token = $data['undo_token'];
+        }
+
+    }
+
+    /**
+     * Force a new token on cloning
+     */
+    public function __clone()
+    {
+        $this->undo_token = $this->generateUuid();
     }
 
     /**
@@ -130,6 +148,15 @@ class Entity extends \Core\DatabaseEntity
         return $this->comment;
     }
 
+    /**
+     * Get undo_token
+     * @return string
+     */
+    public function getUndoToken()
+    {
+        return $this->undo_token;
+    }
+
     /** @inheritDoc */
     protected function _toArray($includeKey = true): array
     {
@@ -141,6 +168,7 @@ class Entity extends \Core\DatabaseEntity
                     'teammate_id'   => $this->getTeammateid(),
                     'happiness'     => $this->getHappiness(),
                     'comment'       => $this->getComment(),
+                    'undo_token'    => $this->getUndoToken(),
                 ]
             );
     }

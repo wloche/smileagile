@@ -36,7 +36,10 @@ class Surveys extends Abstracts
         /* @uses VotesApiController::post() */
         $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
-        /* @uses VotesApiController::post() */
+        /* @uses VotesApiController::put() */
+        $group->put('/surveys/{survey_uuid}/votes/{undo_token:[a-z0-9]{36}}', VotesApiController::class . ':put')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses VotesApiController::deleteAll() */
         $group->delete('/surveys/{survey_uuid}/votes', VotesApiController::class . ':deleteAll')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses VotesApiController::count() */

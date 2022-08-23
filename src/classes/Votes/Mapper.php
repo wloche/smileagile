@@ -27,12 +27,13 @@ class Mapper extends \Core\Mapper
      *
      * @throws \RuntimeException
      */
-    public function getBySurveyId($survey_id) {
+    public function getBySurveyId($survey_id)
+    {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \RuntimeException('"survey_id" must be an INT');
         }
 
-        $sql = "SELECT vte.vote_id, vte.survey_id, vte.teammate_id, vte.happiness, vte.comment
+        $sql = "SELECT vte.vote_id, vte.survey_id, vte.teammate_id, vte.happiness, vte.comment, vte.undo_token
             from vote vte
             where vte.survey_id = :survey_id";
 
@@ -58,7 +59,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws \RuntimeException
      */
-    public function getCountBySurveyId($survey_id) {
+    public function getCountBySurveyId($survey_id)
+    {
         if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
             throw new \RuntimeException('"survey_id" must be an INT');
         }
@@ -121,7 +123,8 @@ class Mapper extends \Core\Mapper
      * @throws \RuntimeException
      * @throws NotImplemented
      */
-    public function getById($vote_id) {
+    public function getById($vote_id)
+    {
         if (!filter_var($vote_id, FILTER_SANITIZE_NUMBER_INT) && !$vote_id) {
             throw new \RuntimeException('"vote_id" must be an INT');
         }
@@ -142,7 +145,7 @@ class Mapper extends \Core\Mapper
             throw new \http\Exception\BadConversionException('"team_id" must be an INT');
         }
 
-        $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment, svy.updated_on
+        $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment, vte.undo_token, svy.updated_on
             from vote vte, survey svy
             where vte.survey_id = svy.survey_id and svy.team_id = :team_id and svy.is_closed = 1
             order by COALESCE(svy.valid_from, svy.created_on) desc, svy.survey_id desc, vte.happiness';
@@ -166,12 +169,13 @@ class Mapper extends \Core\Mapper
      *
      * @throws \RuntimeException
      */
-    public function save(Entity $vote) {
+    public function save(Entity $vote): Entity
+    {
         $entity = clone $vote;
 
         $sql = "insert into vote
-            (survey_id, teammate_id, happiness, comment) values
-            (:survey_id, :teammate_id, :happiness, :comment)";
+            (survey_id, teammate_id, happiness, comment, undo_token) values
+            (:survey_id, :teammate_id, :happiness, :comment, :undo_token)";
 
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute($entity->toArray(false));
@@ -181,6 +185,39 @@ class Mapper extends \Core\Mapper
         }
 
         $entity->setId($this->db->lastInsertId());
+        return $entity;
+    }
+
+    /**
+     * Update a Vote
+     *
+     * @param Entity $vote
+     *
+     * @return Entity
+     */
+    public function update(Entity $vote): Entity
+    {
+        $undo_token = $vote->getUndoToken();
+        $entity = clone $vote;
+
+        $sql = "update vote set
+                    teammate_id = :teammate_id,
+                    happiness = :happiness,
+                    comment = :comment,
+                    undo_token = :undo_token,
+                    updated_on = NOW()
+                where undo_token = :prior_undo_token
+                and survey_id = :survey_id";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(
+            $entity->toArray(false) + [ 'prior_undo_token' => $undo_token ]
+        );
+
+        if (!$result || $stmt->rowCount() !== 1) {
+            throw new \RuntimeException("could not update record");
+        }
+
         return $entity;
     }
 

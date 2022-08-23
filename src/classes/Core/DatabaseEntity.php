@@ -70,6 +70,20 @@ abstract class DatabaseEntity extends Entity
     }
 
     /**
+     * UUID generation
+     * @return string
+     */
+    protected final function generateUuid(): string
+    {
+        try {
+            $uuid = bin2hex(random_bytes(18));
+        } catch (\Exception $e) {
+            $uuid = uniqid('', true);
+        }
+        return $uuid;
+    }
+
+    /**
      * Factory of empty resources
      *
      * @return DatabaseEntity

@@ -11,6 +11,6 @@ exit
 #    -p$RDS_PASSWORD \
 #    -h $RDS_HOSTNAME \
 #    $RDS_DB_NAME \
-#    < scripts/database/upgrades/upgrade-00011.sql
+#    < scripts/database/upgrades/upgrade-00012.sql
 #
 #echo "\\ 24_update_database.sh completed //"

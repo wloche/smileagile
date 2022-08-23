@@ -72,6 +72,7 @@ abstract class FormatterGrid
     {
         switch (pathinfo($team->getChartFilename(), PATHINFO_EXTENSION)) {
             case 'png':
+            case '':
                 $formatterGrid = new GdGrid();
                 break;
             case 'svg':

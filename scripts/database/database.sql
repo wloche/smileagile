@@ -38,7 +38,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '11');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '12');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -153,10 +153,13 @@ CREATE TABLE `team_happiness`.`vote` (
                                            `teammate_id` INT,
                                            `happiness` INT NOT NULL,
                                            `comment` VARCHAR(500),
+                                           `undo_token` VARCHAR(36),
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                           `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            PRIMARY KEY (`vote_id`),
                                            FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`),
-                                           FOREIGN KEY (teammate_id) REFERENCES `teammate`(`teammate_id`));
+                                           FOREIGN KEY (teammate_id) REFERENCES `teammate`(`teammate_id`),
+                                           UNIQUE INDEX `survey_undo_token_UNIQUE` (`survey_id` ASC, `undo_token` ASC));
 
 CREATE TABLE `team_happiness`.`ownership` (
                                               `ownership_id` INT NOT NULL AUTO_INCREMENT,
