@@ -161,7 +161,6 @@ Generating .pot file based on ViewsController.php files
 
 ## Generating the CSS files
 ```shell
-% composer i18n
 cd scripts/mybulma; 
 # Install dependencies
 npm install
@@ -179,6 +178,26 @@ Rendering Complete, saving .css file...
 Wrote CSS to ~/public/css/smileagile-light.min.css
 Rendering Complete, saving .css file...
 Wrote CSS to ~/public/css/smileagile-dark.min.css
+```
+
+### Troubleshooting
+Got this error message?
+```shell
+npm update
+▐ ╢░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░╟
+WARN engine node-sass@7.0.1: wanted: {"node":">=12"} (current: {"node":"8.10.0","npm":"3.5.2"})
+npm ERR! Linux 5.4.0-124-generic
+npm ERR! argv "/usr/bin/node" "/usr/bin/npm" "update"
+npm ERR! node v8.10.0
+npm ERR! npm  v3.5.2
+npm ERR! code EMISSINGARG
+```
+
+You are using an outdated version of node, check this out [Installation instructions](https://github.com/nodesource/distributions#installation-instructions), f.e.:
+```shell
+# https://github.com/nodesource/distributions#installation-instructions Installation instructions
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
 ```
 
 ## PHP Documentation
