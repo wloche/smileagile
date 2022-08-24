@@ -121,6 +121,15 @@ class Main {
         const linkObject = $('link[data-id="theme-link"]');
         $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.css"/>');
         linkObject.remove();
+
+        let jqxhr = $.ajax({
+            url: "/api/users/current",
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/theme", "value": theme } ]),
+            contentType: "application/json; charset=utf-8"
+        }).fail(function (jqXHR) {
+            console.error("The theme could not stored in cookie: " + theme);
+        });
     }
 
     initLanguages() {
