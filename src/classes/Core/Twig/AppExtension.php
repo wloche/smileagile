@@ -59,6 +59,7 @@ class AppExtension extends AbstractExtension
      * - @uses hasRole()
      * - @uses isMSIE()
      * - @uses isUnderMaintenance()
+     * - @uses getTheme()
      *
      * @return array
      */
@@ -76,6 +77,7 @@ class AppExtension extends AbstractExtension
             new TwigFunction('hasRole',            [$this, 'hasRole']),
             new TwigFunction('isMSIE',             [$this, 'isMSIE']),
             new TwigFunction('isUnderMaintenance', [$this, 'isUnderMaintenance']),
+            new TwigFunction('getTheme',           [$this, 'getTheme']),
         ];
     }
 
@@ -212,6 +214,20 @@ class AppExtension extends AbstractExtension
     public function isUnderMaintenance(): bool
     {
         return Settings::isUnderMaintenance();
+    }
+
+    /**
+     * Get the current theme
+     *
+     * @return string ""|"dark"|"light"
+     */
+    public function getTheme(): string
+    {
+        $theme = $_COOKIE['theme'] ?: '';
+        if (!in_array($theme, ['dark', 'light'])) {
+            $theme = '';
+        }
+        return $theme;
     }
 
 }

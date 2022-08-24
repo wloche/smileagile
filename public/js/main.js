@@ -78,14 +78,15 @@ class Main {
     }
 
     initTheme() {
-        // const theme = $("html").attr("data-theme").split("-")[0];
-        // this.setTheme(theme);
-        let theme = "light";
-        if (window.matchMedia &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            theme = "dark"
+        let theme = $("html").attr("data-theme");
+        if (theme === '') {
+            //--- Theme has not be set by user or automatically yet
+            if (window.matchMedia &&
+                window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                theme = "dark"
+            }
+            this.setTheme(theme);
         }
-        this.setTheme(theme);
 
         window.matchMedia('(prefers-color-scheme: dark)')
             .addEventListener('change', event => {
@@ -98,9 +99,7 @@ class Main {
 
         $('#theme').click(
             function () {
-                console.debug($(this));
                 new Main().setTheme($(this).hasClass("dark") ? "light" : "dark");
-                //window.location.href = window.location.pathname + "?theme=" + $(this).hasClass("dark") ? "dark" : "light";
             }
         );
     }
@@ -109,12 +108,14 @@ class Main {
         theme = (theme == "dark") ? "dark" : "light";
         console.debug(theme);
 
-        // const themed = $('#theme li').hasClass("dark") ? "dark" : "light";
-        // if (themed == theme) {
-        //     //return;
-        // }
+        const themed = $("html").attr("data-theme"); //$('html').hasClass("dark") ? "dark" : "light";
+        if (themed == theme) {
+            //console.debug("Theme stays " + theme);
+            return;
+        }
         Main.theme = theme;
-
+        $("html").attr("data-theme", theme);
+        //console.debug("Theme was " + themed + ", changing to " + theme);
         $('#theme').removeClass(theme === "light" ? "dark" : "light");
         $('#theme').addClass(theme);
 
