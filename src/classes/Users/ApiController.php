@@ -247,7 +247,6 @@ class ApiController extends \Core\Controller\Api
      * @return Response
      *
      * @throws BadRequestException
-     * @throws EnvException
      * @throws NotFoundException
      * @throws RangeException
      * @throws RuntimeException
@@ -438,7 +437,6 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequestException
      * @throws ConflictException
      * @throws NotFoundException
-     * @throws NotImplementedException
      * @throws RangeException
      * @throws RuntimeException
      * @throws ForbiddenException
@@ -464,6 +462,47 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Patch the current user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws NotImplementedException
+     * @throws RuntimeException
+     *
+     * @todo Wil: set it to the user profile when logged in?
+     */
+    public function patch_current(Request $request, Response $response, array $args): Response
+    {
+        /* @var $resource Entity */
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            switch ($patch->getPath()) {
+                case '/theme':
+                    if (!in_array($patch->getValue(), ['', 'dark', 'light'])) {
+                        throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark oor light only");
+                    }
+                    $cookie = self::setCookie('theme', $patch->getValue());
+                    $response = $cookie->addToResponse($response);
+                    break;
+                default:
+                    throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
+            }
+        }
+
+        return $response->withStatus(204);
+    }
+
+    /**
      * Update a user
      *
      * @param Request $request
@@ -474,7 +513,6 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequestException
      * @throws ConflictException
      * @throws NotFoundException
-     * @throws NotImplementedException
      * @throws RangeException
      * @throws RuntimeException
      */
@@ -608,6 +646,36 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
         return $user;
+    }
+
+    /**
+     * Set the $name cookie to $value
+     *
+     * @param string $name
+     * @param string $value
+     * @param int    $extra_expiration
+     * @return SetCookie
+     * @throws RuntimeException
+     */
+    protected static function setCookie($name, $value, $extra_expiration = 0): SetCookie
+    {
+        try {
+            $cookie = new SetCookie(
+                $name,
+                $value,
+                time() + Settings::getInstance()->jwt->expiration + $extra_expiration,
+                '/',
+                '',
+                Env::isProd(),
+                true,
+                'strict'
+            );
+        } catch (InvalidArgumentException $e) {
+//            $this->_container->get('logger')->addError($e->getMessage());
+            trigger_error($e->getMessage(), E_USER_WARNING);
+            throw new RuntimeException("Cannot set the $name cookie");
+        }
+        return $cookie;
     }
 
 }

@@ -88,6 +88,11 @@ class Users extends Abstracts
         $group->put('/users/current', UsersApiController::class . ':update_current')
             ->setArgument('permission', 'users.canUpdateOwn');
 
+        //--- Anonymous
+        /* @uses \Users\ApiController::patch_current() */
+        $group->patch('/users/current', UsersApiController::class . ':patch_current')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
         //--- Users Admin
         /* @uses \Users\ApiController::update() */
         $group->put('/users/{user_id:[0-9]+}', UsersApiController::class . ':update')
