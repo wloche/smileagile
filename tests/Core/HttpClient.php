@@ -36,6 +36,9 @@ class HttpClient extends \GuzzleHttp\Client
     /** @var string */
     private $_testName = '';
 
+    /** @var CookieJar */
+    private $cookieJar;
+
     /**
      * Override the parent to add the JWT in the cookies
      *
@@ -54,13 +57,21 @@ class HttpClient extends \GuzzleHttp\Client
         $request = new Psr7\Request($method, $uri, $headers, $body, $version);
         //+++ Just to get the request!
 
-        $options['cookies'] = $this->getJwtCookieJar($request);
+        $options['cookies'] = ($this->cookieJar = $this->getJwtCookieJar($request));
 
         if ($this->_testName !== '') {
             $options['headers']['testName'] = $this->_testName;
         }
 
         return parent::requestAsync($method, $uri, $options);
+    }
+
+    /**
+     * @return CookieJar
+     */
+    public function getCookieJar(): CookieJar
+    {
+        return $this->cookieJar;
     }
 
     /**

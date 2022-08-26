@@ -12,6 +12,7 @@ use Core\Exception\Runtime;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 
+use GuzzleHttp\Cookie\CookieJar;
 use \PHPUnit\Framework\TestCase;
 
 /**
@@ -127,6 +128,14 @@ abstract class IntegrationTest extends TestCase
     {
         $this->_userId = $this->backedUserId;
         $this->backedUserId = null;
+    }
+
+    /**
+     * @return CookieJar
+     */
+    final public function getCookieJar(): CookieJar
+    {
+        $this->_http->getCookieJar();
     }
 
 }
