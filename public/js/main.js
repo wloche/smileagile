@@ -119,9 +119,8 @@ class Main {
         $('#theme').removeClass(theme === "light" ? "dark" : "light");
         $('#theme').addClass(theme);
 
-        const linkObject = $('link[data-id="theme-link"]');
-        $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.min.css"/>');
-        linkObject.remove();
+        const href = $('head link[data-id]').attr('href');
+        $('head link[data-id]').attr('href', href.replace(/(dark)|(light)/, theme));
 
         let jqxhr = $.ajax({
             url: "/api/users/current",
