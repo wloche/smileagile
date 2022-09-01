@@ -6,8 +6,12 @@ zips/
 /composer.lock
 # .DS_Store files
 .DS_Store
-# Ignore logs folder
+# Ignore temp or generated folder
 logs/
+/cache/*
+/docs/coverage-report/*
+/docs/php/*
+
 # Ignore CDN CSS
 /public/css/bulma.css
 /public/css/bulma.min.css
@@ -25,3 +29,7 @@ logs/
 # node
 /npm-debug.log
 /node_modules/
+
+# My Bulma :)
+/scripts/mybulma/package-lock.json
+/scripts/mybulma/node_modules/

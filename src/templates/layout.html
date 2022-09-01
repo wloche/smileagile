@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ currentLocale() }}">
+<html lang="{{ currentLocale() }}" data-theme="{{ getTheme() }}">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,10 +41,15 @@
     <script defer src="{{ asset('/js/main.min.js') }}"></script>
     {% block javascript %}
     {% endblock %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">
+
+    {% if getTheme() == 'dark' %}
+        <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-dark.css') }}" />
+    {% else %}
+        <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-light.css') }}" />
+    {% endif %}
+
     {% block stylesheets %}
     {% endblock %}
-    <link type="text/css" rel="stylesheet" href="{{ asset('/css/main.min.css') }}"/>
 
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#FFFFFF" />
@@ -167,6 +172,10 @@ if (window.addEventListener) {
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
+                    <button class="button is-info is-outlined {{ getTheme() }}" id="theme">
+                        <i class="fa-solid fa-moon dark"></i>
+                        <i class="fa-solid fa-sun light"></i>
+                    </button>
                     {% if isLogged() %}
                     <button class="button is-info is-outlined" id="profile">
                         {% trans 'My Profile' %}

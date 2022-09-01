@@ -1,0 +1,30 @@
+@charset "utf-8";
+// 1. Import the initial variables
+
+@import "../node_modules/bulma/sass/utilities/initial-variables";
+
+$info: darken($cyan, 15);;
+$info-light: darken($cyan, 25);
+$info-dark: $white-bis;
+
+@import "slate_ovreridess";
+
+//&.is-#{$name}
+//  background-color: $color-light
+//  .message-header
+//    background-color: $color
+//    color: $color-invert
+//  .message-body
+//    border-color: $color
+//    color: $color-dark
+
+//$colors: mergeColorMaps(("white": ($white, $black), "black": ($black, $white), "light": ($light, $light-invert), "dark": ($dark, $dark-invert), "primary": ($primary, $primary-invert, $primary-light, $primary-dark), "link": ($link, $link-invert, $link-light, $link-dark), "info": ($info, $info-invert, $info-light, $info-dark), "success": ($success, $success-invert, $success-light, $success-dark), "warning": ($warning, $warning-invert, $warning-light, $warning-dark), "danger": ($danger, $danger-invert, $danger-light, $danger-dark)), $custom-colors);
+//$message-colors: mergeColorMaps(("white": ($white, $black), "black": ($black, $white), "light": ($light, $light-invert), "dark": ($dark, $dark-invert), "primary": ($primary, $primary-invert, $primary-light, $primary-dark), "link": ($link, $link-invert, $link-light, $link-dark), "info": ($info, $info-invert, $info-light, $info-dark), "success": ($success, $success-invert, $success-light, $success-dark), "warning": ($warning, $warning-invert, $warning-light, $warning-dark), "danger": ($danger, $danger-invert, $danger-light, $danger-dark)), $custom-colors);
+
+@import "../node_modules/bulma/bulma.sass";
+@import "common.scss";
+@import "bulma-accordion";
+
+.message .subtitle {
+  color: $white;
+}

@@ -69,9 +69,68 @@ class Main {
             }
         );
 
+        if ($('#theme')) {
+            this.initTheme();
+        }
         if ($('#languages')) {
             this.initLanguages();
         }
+    }
+
+    initTheme() {
+        let theme = $("html").attr("data-theme");
+        if (theme === '') {
+            //--- Theme has not be set by user or automatically yet
+            if (window.matchMedia &&
+                window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                theme = "dark"
+            }
+            this.setTheme(theme);
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)')
+            .addEventListener('change', event => {
+                if (event.matches) {
+                    new Main().setTheme("dark");
+                } else {
+                    new Main().setTheme("light");
+                }
+            });
+
+        $('#theme').click(
+            function () {
+                new Main().setTheme($(this).hasClass("dark") ? "light" : "dark");
+            }
+        );
+    }
+
+    setTheme(theme) {
+        theme = (theme == "dark") ? "dark" : "light";
+        console.debug(theme);
+
+        const themed = $("html").attr("data-theme"); //$('html').hasClass("dark") ? "dark" : "light";
+        if (themed == theme) {
+            //console.debug("Theme stays " + theme);
+            return;
+        }
+        Main.theme = theme;
+        $("html").attr("data-theme", theme);
+        //console.debug("Theme was " + themed + ", changing to " + theme);
+        $('#theme').removeClass(theme === "light" ? "dark" : "light");
+        $('#theme').addClass(theme);
+
+        const linkObject = $('link[data-id="theme-link"]');
+        $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.css"/>');
+        linkObject.remove();
+
+        let jqxhr = $.ajax({
+            url: "/api/users/current",
+            type: "PATCH",
+            data: JSON.stringify([ { "op": "replace", "path": "/theme", "value": theme } ]),
+            contentType: "application/json; charset=utf-8"
+        }).fail(function (jqXHR) {
+            console.error("The theme could not stored in cookie: " + theme);
+        });
     }
 
     initLanguages() {

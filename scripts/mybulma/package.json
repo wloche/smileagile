@@ -1,0 +1,40 @@
+{
+  "dependencies": {
+    "mjml": "^4.12.0"
+  },
+  "name": "smileagile",
+  "description": "## Some background As a scrum master, I'm very aware of the teams' satisfaction. A team that is unhappy directly impact its velocity but more  importantly the team members are more likely to quit.",
+  "version": "0.63.0",
+  "main": "sass/smileagile.scss",
+  "directories": {
+    "doc": "../../docs",
+    "test": "../../tests"
+  },
+  "devDependencies": {
+    "bulma": "^0.9.4",
+    "node-sass": "^7.0.1"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "css-build":     "find sass -name 'smile*.scss' -exec sh -c 'node-sass --omit-source-map-url $0 ../../public/css/$(basename $0 .scss).css' {} \\;",
+    "min-css-build": "find sass -name 'smile*.scss' -exec sh -c 'node-sass $0 ../../public/css/$(basename $0 .scss).min.css --output-style compressed' {} \\;",
+    "css-watch":     "npm run css-build -- --watch; npm run min-css-build -- --watch",
+    "start": "npm run css-watch",
+    "clean": "rm -f ../../public/css/smileagile*.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wloche/team_happiness_service.git"
+  },
+  "keywords": [
+    "bulma",
+    "agile",
+    "smileagile"
+  ],
+  "author": "Wilfried Loche <wilfried.wl.loche@gmail.com>",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/wloche/team_happiness_service/issues"
+  },
+  "homepage": "https://github.com/wloche/team_happiness_service/blob/master/installation.md#generating-the-css-files"
+}

@@ -72,8 +72,7 @@ class UserProfile implements MiddlewareInterface
                 $token = $request->getCookieParams()['token'];
 
                 $token = (new Parser())->parse($token);
-                $token->getClaims();
-                $userId = $token->getClaim('user-id');
+                $userId = $token->claims()->get('user-id');
 
                 $mapper = new Mapper($this->_container->get('db'));
                 $user = $mapper->getById($userId);
