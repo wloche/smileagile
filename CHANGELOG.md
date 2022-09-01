@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
-## [0.64.x] - 2022-08-xx
+## [0.64.x] - 2022-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
 > - Dark mode!
 
