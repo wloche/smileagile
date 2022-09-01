@@ -106,7 +106,7 @@ class Main {
 
     setTheme(theme) {
         theme = (theme == "dark") ? "dark" : "light";
-        console.debug(theme);
+        //console.debug(theme);
 
         const themed = $("html").attr("data-theme"); //$('html').hasClass("dark") ? "dark" : "light";
         if (themed == theme) {
@@ -120,7 +120,7 @@ class Main {
         $('#theme').addClass(theme);
 
         const linkObject = $('link[data-id="theme-link"]');
-        $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.css"/>');
+        $('head').append('<link data-id="theme-link" rel="stylesheet" type="text/css" href="/css/smileagile-' + theme + '.min.css"/>');
         linkObject.remove();
 
         let jqxhr = $.ajax({
