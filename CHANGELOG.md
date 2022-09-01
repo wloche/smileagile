@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Updated
 - [#807] Amazon Linux 2/3.3.13 is Deprecated by @wloche | DevOps
 
+### Fixed
+- [#812] CSS not passing with v0.64.0!! by @wloche | bug, UI
+
 ## [0.63.x] - 2022-08-22
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
 > - Re-Vote!
