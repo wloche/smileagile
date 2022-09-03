@@ -14,9 +14,12 @@ namespace Auth;
 use DateTimeImmutable;
 use PDO;
 use Psr\Http\Message\RequestInterface;
-use Lcobucci\JWT\Builder;
+
+use Lcobucci\JWT\Token\Builder;
+use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
-use Lcobucci\JWT\Signer\Key;
+use Lcobucci\JWT\Signer\Key\InMemory;
+
 use Core\Settings;
 use Core\Env;
 
@@ -115,17 +118,16 @@ class Jwt
     {
         $host = $this->_request->getUri()->getHost();
         $time = time();
-        $signer = new Sha256();
-        $secret = Env::getJwtSecret();
+        $config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
 
-        $token = (new Builder())
+        $token = $config->builder()
             ->issuedBy($host)
             ->permittedFor($host)
             ->identifiedBy($this->_getUuid())
             ->issuedAt(new DateTimeImmutable('@' . $time))
             ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)))
             ->withClaim('user-id', $this->_user->getUserId())
-            ->getToken($signer, new Key($secret));
+            ->getToken($config->signer(), $config->signingKey());
 
         return $token;
     }
@@ -141,7 +143,7 @@ class Jwt
      */
     public function __toString()
     {
-        return (string) $this->get();
+        return $this->get()->toString();
     }
 
 }
