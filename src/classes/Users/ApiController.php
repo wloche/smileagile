@@ -415,14 +415,20 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        //--- Send validation email
-        $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
-        $message
-            ->setToUSer($user)
-            ->send();
+        try {
+            //--- Send validation email
+            $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
+            $message
+                ->setToUSer($user)
+                ->send();
+        } catch (\Core\Exception\Runtime $e) {
+            trigger_error('[' . $e->getCode() . ']: ' . $e->getMessage(), E_USER_WARNING);
+            if ($e->getMessage() !== 'Message could not be sent') {
+                throw $e;
+            }
+        }
 
         $response->getBody()->write($newUser->toJson());
-
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
