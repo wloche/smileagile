@@ -50,6 +50,164 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Create a User
+     *
+     * @test
+     * @return Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function createUser(): Entity
+    {
+        return $this->postUser(new Entity(self::$user));
+    }
+
+    /**
+     * Test POST /teams (again, expected to work just fine!!)
+     *
+     * @test
+     * @depends createUser
+     * @param Entity $user
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function createUserAgain(Entity $user)
+    {
+        try {
+            $this->postUser(new Entity(self::$user));
+            $this->fail('Expected a conflict exception');
+        } catch (ClientException $e) {
+            $this->assertEquals(409, $e->getCode());
+        }
+    }
+
+    /**
+     * Test DELETE /users/{user_id}
+     *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     *
+     */
+    public function deleteUser(Entity $user): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete users by Env settings');
+        }
+        $response = $this->getHttp()->delete('/api/teams/' . $user->getId());
+        $this->assertEquals(204, $response->getStatusCode());
+    }
+
+    /**
+     * Create a Users: POST /api/users
+     *
+     * @param Entity $user
+     * @return Entity
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    private function postUser(Entity $user): ?Entity
+    {
+        try {
+            $response = $this->getHttp()->post(
+                '/api/users',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => $user->toArray(false)
+                ]
+            );
+
+            //--- Basic
+            $this->assertEquals(201, $response->getStatusCode());
+            $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+            //--- Check the body is valid
+            $json = @json_decode($response->getBody(), true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                $this->fail('Expected a valid JSON');
+            }
+        } catch (ClientException $e) {
+            if ($e->getCode() !== 400) {
+                throw $e;
+            }
+
+            //--- Check the body is valid
+            $json = @json_decode($e->getMessage(), true);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                $this->fail('Expected a valid JSON');
+            }
+        }
+
+        try {
+            $entity = new Entity($json);
+        } catch (Range $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertIsInt($entity->getId(), 'user_id is supposed to be an INT');
+
+        $this->assertObjectHasAttribute('uuid', $entity);
+        $this->assertNotEmpty($entity->getUuid());
+
+        return $entity;
+    }
+
+    /**
+     * Serial test POST /api/users/current: valid and invalid cases
+     *
+     * @test
+     *
+     * @param string $op
+     * @param string $path
+     * @param string $value
+     * @param int $status
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+//    public function successfulAuth(string $op, string $path, string $value, int $status)
+//    {
+//        $client = $this->getHttp();
+//        try {
+//            $response = $client->post('/api/users/auth',
+//                [
+//                    'headers' => ['Content-Type' => 'application/json'],
+//                    'json' =>
+//                        [
+//                            ["op" => $op, "path" => $path, "value" => $value]
+//                        ]
+//                ]
+//            );
+//            $this->assertEquals($status, $response->getStatusCode());
+//            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
+//
+//            if ($value) {
+//                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
+//            } else {
+//                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
+//            }
+//        } catch (BadResponseException $e) {
+//            $this->assertEquals($status, $e->getCode());
+//            $this->assertStringContainsString('{"error":"', $e->getMessage());
+//        }
+//    }
+
+    /**
      * Serial test PATCH /api/users/current: valid and invalid cases
      *
      * @test
