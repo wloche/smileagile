@@ -7,8 +7,12 @@
 
 namespace Tests\IntegrationTests;
 
+use Core\Env;
+use Core\Exception\Range;
 use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
+use Users\Entity;
 
 /**
  * Class UserTest
@@ -29,6 +33,21 @@ class UserTest extends IntegrationTest
     private const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/users', true],        // Protected page
         ['/views/users', false, true], // Should pass with current user_id
+    ];
+
+    private const EMAIL = 'unittest@smileagile.io';
+    private const PASSWORD = 'un!++3$t';
+
+    private static array $user = [
+        'email'    => self::EMAIL,
+        'password' => self::PASSWORD,
+        'password_confirm' => self::PASSWORD,
+        'firstname' => 'Unit',
+        'middlename' => 'MiddleName',
+        'lastname' => 'TEST',
+        'language' => 'fr-FR',
+        'is_sharing_teams_with_peers' => true,
+        'is_sharing_teams_across_org' => true,
     ];
 
     /**
