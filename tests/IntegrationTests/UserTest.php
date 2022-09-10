@@ -124,7 +124,7 @@ class UserTest extends IntegrationTest
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete users by Env settings');
         }
-        $response = $this->getHttp()->delete('/api/teams/' . $user->getId());
+        $response = $this->getHttp()->delete('/api/users/' . $user->getId());
         $this->assertEquals(204, $response->getStatusCode());
     }
 

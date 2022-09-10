@@ -626,6 +626,40 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Delete a User
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws ForbiddenException
+     * @throws NotFoundException
+     * @throws RuntimeException
+     * @throws RangeException
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
+        }
+        $user_id = (int) $args['user_id'];
+        $this->getModule('logger')->addInfo("DELETE user#$user_id");
+
+        if (Env::isProd()) {
+            throw new ForbiddenException('Users cannot be deleted in PROD');
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($resource);
+
+        return $response->withStatus(204);
+    }
+
+    /**
      * Update a user
      *
      * @param $resource

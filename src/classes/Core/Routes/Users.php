@@ -94,6 +94,9 @@ class Users extends Abstracts
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         //--- Users Admin
+        /* @uses \Users\ApiController::delete() */
+        $group->delete('/users/{user_id:[0-9]+}', UsersApiController::class . ':delete')
+            ->setArgument('permission', 'users.canDeleteAny');
         /* @uses \Users\ApiController::update() */
         $group->put('/users/{user_id:[0-9]+}', UsersApiController::class . ':update')
             ->setArgument('permission', 'users.canUpdateAny');
