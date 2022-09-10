@@ -182,6 +182,17 @@ class UserTest extends IntegrationTest
         $this->assertObjectHasAttribute('uuid', $entity);
         $this->assertNotEmpty($entity->getUuid());
 
+        $this->assertEquals($user->getEmail(), $entity->getEmail());
+//        $this->assertTrue($entity->checkPassword(self::PASSWORD));
+
+        $this->assertEquals($user->getFirstname(), $entity->getFirstname());
+        $this->assertEquals($user->getMiddlename(), $entity->getMiddlename());
+        $this->assertEquals($user->getLastname(), $entity->getLastname());
+
+        $this->assertEquals($user->getLanguage(), $entity->getLanguage());
+        $this->assertEquals($user->getIsSharingTeamsWithPeers(), $entity->getIsSharingTeamsWithPeers());
+        $this->assertEquals($user->getIsSharingTeamsAcrossOrg(), $entity->getIsSharingTeamsAcrossOrg());
+
         return $entity;
     }
 
