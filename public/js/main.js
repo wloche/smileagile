@@ -122,6 +122,9 @@ class Main {
         const href = $('head link[data-id]').attr('href');
         $('head link[data-id]').attr('href', href.replace(/(dark)|(light)/, theme));
 
+        const src = $('.navbar-brand img').attr('src');
+        $('.navbar-brand img').attr('src', src.replace(/(dark)|(light)/, theme));
+
         let jqxhr = $.ajax({
             url: "/api/users/current",
             type: "PATCH",
