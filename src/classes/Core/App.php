@@ -79,10 +79,10 @@ class App
         }
 
         $container->set('resourceFactory', function($container) {
-            return new \Auth\ResouceFactory($container->get(‘db’));
+            return new \Auth\ResouceFactory($container->get('db'));
         });
 
-//        $container[‘myController’] = function($c) {
+//        $container['myController'] = function($c) {
 //            return new MyController($c->get(‘db’));
 //        };
 
