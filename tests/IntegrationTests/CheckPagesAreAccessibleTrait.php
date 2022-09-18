@@ -23,7 +23,7 @@ trait CheckPagesAreAccessibleTrait
 {
 
     /**
-     * Accessible Pages Provider
+     * Accessible Pages Provider, declared via the constant `ACCESSIBLE_PAGES_PROVIDER`
      *
      * @uses ACCESSIBLE_PAGES_PROVIDER
      *
@@ -48,6 +48,11 @@ trait CheckPagesAreAccessibleTrait
      * @param string $url      URL to be tested from @see accessiblePagesProvider()
      * @param bool   $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
      * @param bool   $keepUser Is the current user should bee kept or use anonymous from @see accessiblePagesProvider()
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     * @throws \GuzzleHttp\Exception\GuzzleException
      */
     public function checkPageIsAccessible($url, $isAuth = false, $keepUser = false): void
     {

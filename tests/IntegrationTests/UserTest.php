@@ -17,8 +17,6 @@ use Users\Entity;
 /**
  * Class UserTest
  *
- * @uses CheckPagesAreAccessibleTrait::checkPageIsAccessible()
- *
  * @package Tests\IntegrationTests
  */
 class UserTest extends IntegrationTest
