@@ -38,14 +38,15 @@ class UserTest extends IntegrationTest
 
     private static array $user = [
         'email'    => self::EMAIL,
-        'password' => self::PASSWORD,
-        'password_confirm' => self::PASSWORD,
         'firstname' => 'Unit',
         'middlename' => 'MiddleName',
         'lastname' => 'TEST',
-        'language' => 'fr-FR',
-        'is_sharing_teams_with_peers' => true,
-        'is_sharing_teams_across_org' => true,
+        'password' => self::PASSWORD,
+        'password_confirm' => self::PASSWORD,
+//        'language' => 'fr-FR',
+        'plan'     => 'beta',
+//        'is_sharing_teams_with_peers' => true,
+//        'is_sharing_teams_across_org' => true,
     ];
 
     /**
@@ -103,6 +104,42 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Try to authenticate the user via POST /api/users/auth: should fail
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function unsuccessfulAuth(Entity $user)
+    {
+        $client = $this->getHttp();
+        try {
+            $response = $client->post('/api/users/auth',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => self::PASSWORD
+                        ]
+                ]
+            );
+            $this->fail("Expected a 404 error ");
+//            $this->assertEquals(200, $response->getStatusCode());
+//            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
+//            $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
+        } catch (BadResponseException $e) {
+            $this->assertEquals(404, $e->getCode());
+            $this->assertStringContainsString('{"error":"Credentials error', $e->getMessage());
+        }
+    }
+
+    /**
      * Test DELETE /users/{user_id}
      *
      * @use Env::isDev() to check whether the delete is authorized
@@ -125,6 +162,8 @@ class UserTest extends IntegrationTest
         $response = $this->getHttp()->delete('/api/users/' . $user->getId());
         $this->assertEquals(204, $response->getStatusCode());
     }
+
+
 
     /**
      * Create a Users: POST /api/users
@@ -190,6 +229,9 @@ class UserTest extends IntegrationTest
         $this->assertEquals($user->getLanguage(), $entity->getLanguage());
         $this->assertEquals($user->getIsSharingTeamsWithPeers(), $entity->getIsSharingTeamsWithPeers());
         $this->assertEquals($user->getIsSharingTeamsAcrossOrg(), $entity->getIsSharingTeamsAcrossOrg());
+
+
+//        $this->assertTrue($entity->checkPassword(self::PASSWORD), 'Password is not valid');
 
         return $entity;
     }
