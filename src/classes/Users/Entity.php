@@ -122,7 +122,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->firstname  = $data['firstname'];
         $this->middlename = $data['middlename'] ?? '';
         $this->lastname   = $data['lastname'];
-        $this->language   = $data['language'];
+        $this->language   = $data['language'] ?? Locale::DEFAULT_LOCALE;
 
         $this->plan         = $data['plan'] ?? 'beta';
         $this->plan_expires = $data['plan_expires'] ?? null;
@@ -137,8 +137,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->validated_on = $data['validated_on'] ?? '';
         $this->connected_on = $data['connected_on'] ?? '';
 
-        $this->is_sharing_teams_with_peers = (int) ((bool) $data['is_sharing_teams_with_peers'] ?? false);
-        $this->is_sharing_teams_across_org = (int) ((bool) $data['is_sharing_teams_across_org'] ?? false);
+        $this->is_sharing_teams_with_peers = (int) (bool) ($data['is_sharing_teams_with_peers'] ?? false);
+        $this->is_sharing_teams_across_org = (int) (bool) ($data['is_sharing_teams_across_org'] ?? false);
     }
 
     /**
