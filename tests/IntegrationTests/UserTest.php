@@ -470,6 +470,56 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Serial test PATCH /api/users/current: valid and invalid cases
+     *
+     * @test
+     * @dataProvider patchThemeProvider
+     * @depends createUser
+     * @depends successfulAuth
+     *
+     * @param string $op
+     * @param string $path
+     * @param string $value
+     * @param int $status
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function patchTheme(string $op, string $path, string $value, int $status, Entity $user)
+    {
+        $this->unsetUserId();
+        $this->_userId = $user->getUserId();
+
+        $client = $this->getHttp();
+        try {
+            $response = $client->patch('/api/users/current',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            ["op" => $op, "path" => $path, "value" => $value]
+                        ]
+                ]
+            );
+            $this->assertEquals($status, $response->getStatusCode());
+            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
+
+            if ($value) {
+                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
+            } else {
+                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
+            }
+        } catch (BadResponseException $e) {
+            $this->assertEquals($status, $e->getCode());
+            $this->assertStringContainsString('{"error":"', $e->getMessage());
+        }
+
+        $this->resetUserId();
+    }
+
+    /**
      * Logout via DELETE /api/users/auth
      *
      * @covers \Users\ApiController::logout()
@@ -611,48 +661,6 @@ class UserTest extends IntegrationTest
         $this->assertEquals($user->getIsSharingTeamsAcrossOrg(), $entity->getIsSharingTeamsAcrossOrg());
 
         return $entity;
-    }
-
-    /**
-     * Serial test PATCH /api/users/current: valid and invalid cases
-     *
-     * @test
-     * @dataProvider patchThemeProvider
-     *
-     * @param string $op
-     * @param string $path
-     * @param string $value
-     * @param int $status
-     *
-     * @throws NotFound
-     * @throws Range
-     * @throws Runtime
-     */
-    public function patchTheme(string $op, string $path, string $value, int $status)
-    {
-        $client = $this->getHttp();
-        try {
-            $response = $client->patch('/api/users/current',
-                [
-                    'headers' => ['Content-Type' => 'application/json'],
-                    'json' =>
-                        [
-                            ["op" => $op, "path" => $path, "value" => $value]
-                        ]
-                ]
-            );
-            $this->assertEquals($status, $response->getStatusCode());
-            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
-
-            if ($value) {
-                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
-            } else {
-                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
-            }
-        } catch (BadResponseException $e) {
-            $this->assertEquals($status, $e->getCode());
-            $this->assertStringContainsString('{"error":"', $e->getMessage());
-        }
     }
 
 }
