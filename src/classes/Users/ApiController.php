@@ -225,12 +225,12 @@ class ApiController extends \Core\Controller\Api
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByEmail($parsedBody['email']);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->addError('Could not fetch user by email');
+            $this->getModule('logger')->debug('Could not fetch user by email: ' . $parsedBody['email']);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #email' : ''));
         }
 
         if (!$user->checkPassword($parsedBody['password'])) {
-            $this->getModule('logger')->addError('Password not matching');
+            $this->getModule('logger')->debug('Password not matching: ' . $parsedBody['email']);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #password' : ''));
         }
 

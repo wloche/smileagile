@@ -8,6 +8,7 @@
 namespace Tests\IntegrationTests;
 
 use Core\Env;
+use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use GuzzleHttp\Exception\BadResponseException;
@@ -34,9 +35,14 @@ class UserTest extends IntegrationTest
         ['/views/users', false, true], // Should pass with current user_id
     ];
 
+    /** @var string Email */
     private const EMAIL = 'unittest@smileagile.io';
+    /** @var string Password */
     private const PASSWORD = 's3cr3t-pwd';
+    /** @var string Language */
+    private const LANGUAGE = 'fr-FR';
 
+    /** @var array|string[] Test user */
     private static array $user = [
         'email'    => self::EMAIL,
         'firstname' => 'Unit',
@@ -44,7 +50,8 @@ class UserTest extends IntegrationTest
         'lastname' => 'TEST',
         'password' => self::PASSWORD,
         'password_confirm' => self::PASSWORD,
-        'plan' => 'beta'
+        'plan' => 'beta',
+        'language' => self::LANGUAGE
     ];
 
     /**
@@ -71,9 +78,9 @@ class UserTest extends IntegrationTest
      * @test
      * @return Entity
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function createUser(): Entity
     {
@@ -87,9 +94,9 @@ class UserTest extends IntegrationTest
      * @depends createUser
      * @param Entity $user
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function createUserAgain(Entity $user)
     {
@@ -104,16 +111,18 @@ class UserTest extends IntegrationTest
     /**
      * Try to authenticate the user via POST /api/users/auth: should fail
      *
+     * @covers \Users\ApiController::auth()
+     *
      * @test
      * @depends createUser
      *
      * @param Entity $user
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
-    public function unsuccessfulAuth(Entity $user)
+    public function unsuccessfulAuthDueToEmail(Entity $user)
     {
         $this->unsetUserId();
 
@@ -138,9 +147,332 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Try to validate the email via POST /api/users/email-validation: should fail (wrong password)
+     *
+     * @covers \Users\ApiController::emailValidation()
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     */
+    public function validateEmailWrongEmail(Entity $user)
+    {
+        $this->unsetUserId();
+
+        try {
+            $client = $this->getHttp();
+            $response = $client->post('/api/users/email-validation',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => 'NOT-THE-EMAIL@smileagile.io',
+                            "password" => self::PASSWORD,
+                            'uuid'     => $user->getUuid()
+                        ]
+                ]
+            );
+            $this->fail('emailValidation() should fail with invalid credentials');
+        } catch (\Exception $e) {
+            $this->assertEquals(404, $e->getCode());
+        }
+        $this->resetUserId();
+    }
+
+    /**
+     * Try to validate the email via POST /api/users/email-validation: should fail (wrong password)
+     *
+     * @covers \Users\ApiController::emailValidation()
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     */
+    public function validateEmailWrongPassword(Entity $user)
+    {
+        $this->unsetUserId();
+
+        try {
+            $client = $this->getHttp();
+            $response = $client->post('/api/users/email-validation',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => 'NOT-THE-PASSWORD',
+                            'uuid'     => $user->getUuid()
+                        ]
+                ]
+            );
+            $this->fail('emailValidation() should fail with invalid credentials');
+        } catch (\Exception $e) {
+            $this->assertEquals(404, $e->getCode());
+        }
+        $this->resetUserId();
+    }
+
+    /**
+     * Try to validate the email via POST /api/users/email-validation: should fail (wrong UUID)
+     *
+     * @covers \Users\ApiController::emailValidation()
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function validateEmailWrongUuid(Entity $user)
+    {
+        $this->unsetUserId();
+
+        try {
+            $client = $this->getHttp();
+            $response = $client->post('/api/users/email-validation',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => self::PASSWORD,
+                            'uuid'     => 'INVALID_UUID'
+                        ]
+                ]
+            );
+            $this->fail('emailValidation() should fail with valid credentials but wrong UUID');
+        } catch (\Exception $e) {
+            $this->assertEquals(404, $e->getCode());
+        }
+        $this->resetUserId();
+    }
+
+    /**
+     * Validate the email via POST /api/users/email-validation
+     *
+     * @covers \Users\ApiController::emailValidation()
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function validateEmail(Entity $user)
+    {
+        $this->unsetUserId();
+
+        try {
+            $client = $this->getHttp();
+            $response = $client->post('/api/users/email-validation',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            'email'    => self::EMAIL,
+                            'password' => self::PASSWORD,
+                            'uuid'     => $user->getUuid()
+                        ]
+                ]
+            );
+        } catch (\Exception $e) {
+            $this->fail("Could not activate email's user: " . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertEmpty((string) $response->getBody(), 'No response body expected');
+
+        $this->resetUserId();
+    }
+
+    /**
+     * Try to authenticate the user via POST /api/users/auth: should fail
+     *
+     * @covers \Users\ApiController::auth()
+     *
+     * @test
+     * @depends createUser
+     * @depends validateEmail
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function unsuccessfulAuthDueToInactive(Entity $user)
+    {
+        $this->unsetUserId();
+
+        $client = $this->getHttp();
+        try {
+            $response = $client->post('/api/users/auth',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => self::PASSWORD
+                        ]
+                ]
+            );
+            $this->fail("Expected a 416 error ");
+        } catch (BadResponseException $e) {
+            $this->assertEquals(416, $e->getCode());
+            $this->assertStringContainsString('{"location":', $e->getMessage());
+        }
+        $this->resetUserId();
+    }
+
+    /**
+     * Activate the user via PATCH /api/users/{user_id:[0-9]+}, fail due to permissions
+     *
+     * @covers \Users\ApiController::patch()
+     *
+     * @test
+     * @depends createUser
+     * @depends validateEmail
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function activateUserFailDueToMissingPermissions(Entity $user)
+    {
+        $this->unsetUserId();
+
+        $client = $this->getHttp();
+        try {
+            $response = $client->patch('/api/users/' . $user->getUserId(),
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            [ 'op' => 'replace', 'path' => '/is_active', 'value' => '1' ]
+                        ]
+                ]
+            );
+            $this->fail("Expected a 401 error ");
+        } catch (BadResponseException $e) {
+            $this->assertEquals(401, $e->getCode());
+        }
+        $this->resetUserId();
+    }
+
+    /**
+     * Activate the user via PATCH /api/users/{user_id:[0-9]+}
+     *
+     * @covers \Users\ApiController::patch()
+     *
+     * @test
+     * @depends createUser
+     * @depends validateEmail
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function activateUser(Entity $user)
+    {
+        $client = $this->getHttp();
+        try {
+            $response = $client->patch('/api/users/' . $user->getUserId(),
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            [ 'op' => 'replace', 'path' => '/is_active', 'value' => '1' ]
+                        ]
+                ]
+            );
+        } catch (\Exception $e) {
+            $this->fail("Couldn't activate the user: " . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $entity = new Entity($json);
+        } catch (Range $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertEquals($user->getId(), $entity->getId());
+        $this->assertEquals($user->getUuid(), $entity->getUuid());
+        $this->assertEquals(1, $entity->getIsActive());
+    }
+
+    /**
+     * Try to authenticate the user via POST /api/users/auth: should fail
+     *
+     * @covers \Users\ApiController::auth()
+     *
+     * @test
+     * @depends createUser
+     * @depends activateUser
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function successfulAuth(Entity $user)
+    {
+        $this->unsetUserId();
+
+        $client = $this->getHttp();
+        try {
+            $response = $client->post('/api/users/auth',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => self::PASSWORD
+                        ]
+                ]
+            );
+        } catch (BadResponseException $e) {
+            $this->fail("Cannot authenticate: " . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
+
+        $this->assertNotEmpty($client->getCookieJar()->getCookieByName('token')->getValue());
+        $this->assertEquals(self::LANGUAGE, $client->getCookieJar()->getCookieByName('lang')->getValue());
+
+        $this->resetUserId();
+    }
+
+    /**
      * Test DELETE /users/{user_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @use Env::isProd() to check whether the delete is authorized
      *
      * @test
      * @depends createUser
@@ -161,17 +493,15 @@ class UserTest extends IntegrationTest
         $this->assertEquals(204, $response->getStatusCode());
     }
 
-
-
     /**
      * Create a Users: POST /api/users
      *
      * @param Entity $user
      * @return Entity
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     private function postUser(Entity $user): ?Entity
     {
@@ -248,9 +578,9 @@ class UserTest extends IntegrationTest
      * @param string $value
      * @param int $status
      *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function patchTheme(string $op, string $path, string $value, int $status)
     {
