@@ -9,6 +9,7 @@ namespace Tests\IntegrationTests;
 
 use Core\Env;
 use Core\Exception\Range;
+use Core\Exception\Runtime;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
@@ -34,7 +35,7 @@ class UserTest extends IntegrationTest
     ];
 
     private const EMAIL = 'unittest@smileagile.io';
-    private const PASSWORD = 'un!++3$t';
+    private const PASSWORD = 's3cr3t-pwd';
 
     private static array $user = [
         'email'    => self::EMAIL,
@@ -43,10 +44,7 @@ class UserTest extends IntegrationTest
         'lastname' => 'TEST',
         'password' => self::PASSWORD,
         'password_confirm' => self::PASSWORD,
-//        'language' => 'fr-FR',
-        'plan'     => 'beta',
-//        'is_sharing_teams_with_peers' => true,
-//        'is_sharing_teams_across_org' => true,
+        'plan' => 'beta'
     ];
 
     /**
@@ -117,6 +115,8 @@ class UserTest extends IntegrationTest
      */
     public function unsuccessfulAuth(Entity $user)
     {
+        $this->unsetUserId();
+
         $client = $this->getHttp();
         try {
             $response = $client->post('/api/users/auth',
@@ -130,13 +130,11 @@ class UserTest extends IntegrationTest
                 ]
             );
             $this->fail("Expected a 404 error ");
-//            $this->assertEquals(200, $response->getStatusCode());
-//            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
-//            $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
         } catch (BadResponseException $e) {
-            $this->assertEquals(404, $e->getCode());
-            $this->assertStringContainsString('{"error":"Credentials error', $e->getMessage());
+            $this->assertEquals(416, $e->getCode());
+            $this->assertStringContainsString('{"location":', $e->getMessage());
         }
+        $this->resetUserId();
     }
 
     /**
@@ -182,7 +180,7 @@ class UserTest extends IntegrationTest
                 '/api/users',
                 [
                     'headers' => ['Content-Type' => 'application/json'],
-                    'json' => $user->toArray(false)
+                    'json' => self::$user
                 ]
             );
 
@@ -220,7 +218,13 @@ class UserTest extends IntegrationTest
         $this->assertNotEmpty($entity->getUuid());
 
         $this->assertEquals($user->getEmail(), $entity->getEmail());
-//        $this->assertTrue($entity->checkPassword(self::PASSWORD));
+        try {
+            $this->assertTrue($entity->checkPassword(self::PASSWORD), 'Password is not valid');
+        } catch (\Core\Exception\Env $e) {
+            $this->fail('Env: ' . $e->getMessage());
+        } catch (Runtime $e) {
+            $this->fail('Runtime: ' . $e->getMessage());
+        }
 
         $this->assertEquals($user->getFirstname(), $entity->getFirstname());
         $this->assertEquals($user->getMiddlename(), $entity->getMiddlename());
@@ -230,52 +234,8 @@ class UserTest extends IntegrationTest
         $this->assertEquals($user->getIsSharingTeamsWithPeers(), $entity->getIsSharingTeamsWithPeers());
         $this->assertEquals($user->getIsSharingTeamsAcrossOrg(), $entity->getIsSharingTeamsAcrossOrg());
 
-
-//        $this->assertTrue($entity->checkPassword(self::PASSWORD), 'Password is not valid');
-
         return $entity;
     }
-
-    /**
-     * Serial test POST /api/users/current: valid and invalid cases
-     *
-     * @test
-     *
-     * @param string $op
-     * @param string $path
-     * @param string $value
-     * @param int $status
-     *
-     * @throws \Core\Exception\NotFound
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
-     */
-//    public function successfulAuth(string $op, string $path, string $value, int $status)
-//    {
-//        $client = $this->getHttp();
-//        try {
-//            $response = $client->post('/api/users/auth',
-//                [
-//                    'headers' => ['Content-Type' => 'application/json'],
-//                    'json' =>
-//                        [
-//                            ["op" => $op, "path" => $path, "value" => $value]
-//                        ]
-//                ]
-//            );
-//            $this->assertEquals($status, $response->getStatusCode());
-//            $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
-//
-//            if ($value) {
-//                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
-//            } else {
-//                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
-//            }
-//        } catch (BadResponseException $e) {
-//            $this->assertEquals($status, $e->getCode());
-//            $this->assertStringContainsString('{"error":"', $e->getMessage());
-//        }
-//    }
 
     /**
      * Serial test PATCH /api/users/current: valid and invalid cases
