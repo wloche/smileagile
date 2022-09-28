@@ -470,6 +470,52 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Logout via DELETE /api/users/auth
+     *
+     * @covers \Users\ApiController::logout()
+     *
+     * @test
+     * @depends createUser
+     * @depends successfulAuth
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function logout(Entity $user)
+    {
+        $this->unsetUserId();
+        $this->_userId = $user->getUserId();
+
+        $client = $this->getHttp();
+        try {
+            $response = $client->delete('/api/users/auth',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            "email"    => self::EMAIL,
+                            "password" => self::PASSWORD
+                        ]
+                ]
+            );
+        } catch (BadResponseException $e) {
+            $this->fail("Cannot logout: " . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
+
+        $this->assertEquals('deleted', $client->getCookieJar()->getCookieByName('token')->getValue());
+        $this->assertEquals('deleted', $client->getCookieJar()->getCookieByName('lang')->getValue());
+
+        $this->resetUserId();
+    }
+
+    /**
      * Test DELETE /users/{user_id}
      *
      * @use Env::isProd() to check whether the delete is authorized
