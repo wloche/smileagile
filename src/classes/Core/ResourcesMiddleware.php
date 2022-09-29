@@ -89,7 +89,11 @@ class ResourcesMiddleware implements MiddlewareInterface
             $id = null;
         }
 
-        $userId = $request->getAttribute('token')['user-id'];
+        if ($request->getAttribute('token')) {
+            $userId = $request->getAttribute('token')['user-id'];
+        } else {
+            $userId = null;
+        }
 
         $factory = new \Auth\ResourceFactory($this->_container->get('db'));
         return $factory->factory($resource, $id, $userId);
