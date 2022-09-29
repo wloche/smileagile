@@ -12,7 +12,8 @@ namespace Core\Middleware;
 use Core\Exception\Runtime;
 use Users\Mapper;
 
-use Lcobucci\JWT\Parser;
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Psr\Http\Message\ResponseInterface;
@@ -71,7 +72,7 @@ class UserProfile implements MiddlewareInterface
             try {
                 $token = $request->getCookieParams()['token'];
 
-                $token = (new Parser())->parse($token);
+                $token = (new Parser(new JoseEncoder()))->parse($token);
                 $userId = $token->claims()->get('user-id');
 
                 $mapper = new Mapper($this->_container->get('db'));

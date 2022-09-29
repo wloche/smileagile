@@ -97,7 +97,7 @@ class Env
         if (self::isProd() && !getenv('JWT_SECRET')) {
             throw new EnvException('JWT_SECRET env variable is not set');
         }
-        return getenv('JWT_SECRET') ?: 'superSecretKey';
+        return getenv('JWT_SECRET') ?: 'v3rySup3rDuperExtraL0NGS3cretKey';
     }
 
     /**

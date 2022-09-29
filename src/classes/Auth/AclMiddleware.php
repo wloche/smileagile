@@ -8,7 +8,8 @@
 namespace Auth;
 
 use Core\Settings;
-use Lcobucci\JWT\Parser;
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
@@ -87,9 +88,8 @@ class AclMiddleware implements MiddlewareInterface
             if ($this->isLogged) {
                 $token = $request->getCookieParams()['token'];
 
-                $token = (new Parser())->parse($token); // Parses from a string
-                $token->getClaims(); // Retrieves the token claims
-                $this->userId = $token->getClaim('user-id');
+                $token = (new Parser(new JoseEncoder()))->parse($token); // Parses from a string
+                $this->userId = $token->claims()->get('user-id');
             }
         }
 
@@ -107,7 +107,7 @@ class AclMiddleware implements MiddlewareInterface
                     ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
             }
 
-            $exp = $token->getClaim('exp', false);
+            $exp = $token->claims()->get('exp', false);
             return $handler->handle($request)
                 ->withHeader('Cache-Control', 'public')
                 ->withHeader('max-age', $exp - (new \DateTime())->getTimestamp() - 10);

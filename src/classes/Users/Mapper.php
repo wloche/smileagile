@@ -7,6 +7,8 @@
 
 namespace Users;
 
+use Core\Env;
+use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
@@ -451,5 +453,36 @@ class Mapper extends \Core\Mapper
         }
 
         return $this->getById($user->getId());
+    }
+
+    /**
+     * Delete a user (only if user is inactive)
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Forbidden
+     * @throws Runtime
+     */
+    public function delete(Entity $user)
+    {
+        //--- Check it exists => NotFound
+        $newUser = $this->getById($user->getId());
+
+        if (Env::isProd()) {
+            throw new Forbidden('Teams cannot be deleted in PROD');
+        }
+
+        //--- Delete the team
+        $sql = 'DELETE from user
+            where user_id = :user_id
+              and is_active = 0';
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute(['user_id' => $user->getId()]);
+
+        if (!$result) {
+            throw new Runtime("Cannot delete User #{$user->getId()}");
+        }
     }
 }

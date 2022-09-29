@@ -76,7 +76,7 @@ abstract class IntegrationTest extends TestCase
     /**
      * This method is called after each test
      */
-    final public function tearDown()
+    final public function tearDown(): void
     {
         $this->_http = null;
     }

@@ -44,6 +44,11 @@ class User {
             }
         );
 
+        $("#button-delete").click(
+            function () {
+                new User().delete();
+            }
+        );
         this.resetForm();
     }
 
@@ -135,11 +140,38 @@ class User {
             window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
-                $("#submitted-error-409").show();
+                new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
-                $("#submitted-error-404").show();
+                new Main().scrollTo($("#update-404"));
             } else {
-                $("#submitted-error").show();
+                new Main().scrollTo($("#update-error"));
+            }
+            new User().enableButtons();
+        });
+    }
+
+    delete() {
+        if (!this.isFormValid()) {
+            return;
+        }
+
+        this.resetNotifications();
+        this.disableButtons();
+
+        const user_id = this.getUserId();
+        let jqxhr = $.ajax({
+            url: "/api/users/" + user_id,
+            type: "DELETE",
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data, textStatus, jqXHR) {
+            window.location.href = "/views/users?deleted_user=" + user_id;
+        }).fail(function (jqXHR) {
+            if (jqXHR.status == 403) {
+                new Main().scrollTo($("#delete-403"));
+            } else if (jqXHR.status == 422 || jqXHR.status == 500) {
+                new Main().scrollTo($("#delete-422"));
+            } else {
+                new Main().scrollTo($("#delete-error"));
             }
             new User().enableButtons();
         });

@@ -13,6 +13,11 @@ List the users
     {% trans "The user has been updated." %}
 </div>
 {% endif %}
+{% if deleted_user %}
+<div id="delete-200" class="notification is-success">
+    {% trans "The user has been deleted." %}
+</div>
+{% endif %}
 
 {% if users|length %}
 <table class="table is-hoverable is-striped is-clickable" id="users">

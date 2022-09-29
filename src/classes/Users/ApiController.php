@@ -22,6 +22,7 @@ use Core\Exception\NotFound       as NotFoundException;
 use Core\Exception\Env            as EnvException;
 use Core\Exception\Dev            as DevException;
 
+use Core\Exception\Unprocessable;
 use Core\Locale;
 use Core\Message\ForgottenPassword;
 use Core\Middleware\Localization;
@@ -129,7 +130,7 @@ class ApiController extends \Core\Controller\Api
 
         return $response
             ->withHeader('Content-Type', 'application/json')
-            ->withStatus(201);
+            ->withStatus(204);
     }
 
     /**
@@ -225,12 +226,12 @@ class ApiController extends \Core\Controller\Api
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByEmail($parsedBody['email']);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->addError('Could not fetch user by email');
+            $this->getModule('logger')->debug('Could not fetch user by email: ' . $parsedBody['email']);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #email' : ''));
         }
 
         if (!$user->checkPassword($parsedBody['password'])) {
-            $this->getModule('logger')->addError('Password not matching');
+            $this->getModule('logger')->debug('Password not matching: ' . $parsedBody['email']);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #password' : ''));
         }
 
@@ -415,14 +416,20 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        //--- Send validation email
-        $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
-        $message
-            ->setToUSer($user)
-            ->send();
+        try {
+            //--- Send validation email
+            $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
+            $message
+                ->setToUSer($user)
+                ->send();
+        } catch (\Core\Exception\Runtime $e) {
+            trigger_error('[' . $e->getCode() . ']: ' . $e->getMessage(), E_USER_WARNING);
+            if ($e->getMessage() !== 'Message could not be sent') {
+                throw $e;
+            }
+        }
 
         $response->getBody()->write($newUser->toJson());
-
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
     }
 
@@ -538,7 +545,7 @@ class ApiController extends \Core\Controller\Api
                 $roles->addEntity(new \Roles\Entity(['user_id' => $newUser->getUserId(), 'role' => $role]));
             }
             $mapper = new \Roles\Mapper($this->getModule('db'));
-            $newRoles = $mapper->update($roles);
+            $newRoles = $mapper->update($user_id, $roles);
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
@@ -617,6 +624,41 @@ class ApiController extends \Core\Controller\Api
         $response->getBody()->write($user->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+    }
+
+    /**
+     * Delete a User
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws ForbiddenException
+     * @throws NotFoundException
+     * @throws RuntimeException
+     * @throws RangeException
+     * @throws Unprocessable
+     */
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
+        }
+
+        if ($resource->getIsActive()) {
+            $this->getModule('logger')->error("DELETE user#" . $resource->getUserId() . ': cannot delete an active user');
+            throw new Unprocessable('User is active: cannot be deleted');
+        }
+
+        $this->getModule('logger')->addInfo("DELETE user#" . $resource->getUserId());
+        $mapper = new Mapper($this->getModule('db'));
+        $mapper->delete($resource);
+
+        return $response->withStatus(204);
     }
 
     /**
