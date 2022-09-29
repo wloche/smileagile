@@ -566,9 +566,43 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Test DELETE /users/{user_id}: Fails due to missing permissions
+     *
+     * @use Env::isProd() to check whether delete is authorized
+     *
+     * @test
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     *
+     */
+    public function deleteUserFailsDueToPermissions(Entity $user): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete users by Env settings');
+        }
+
+        $this->unsetUserId();
+        $this->_userId = $user->getUserId();
+
+        try {
+            $response = $this->getHttp()->delete('/api/users/' . $user->getId());
+            $this->fail('Expected a 403 error');
+        } catch (ClientException $e) {
+            $this->assertEquals(403, $e->getCode());
+        }
+
+        $this->resetUserId();
+    }
+
+    /**
      * Test DELETE /users/{user_id}
      *
-     * @use Env::isProd() to check whether the delete is authorized
+     * @use Env::isProd() to check whether delete is authorized
      *
      * @test
      * @depends createUser
