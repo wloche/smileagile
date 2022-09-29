@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.66.x] - 2022-10-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
 
+### Added
+- [#827] Changelog: localize the release day by @wloche | documentation, SEO
+
 ### Fixed
 - [#833] Follow-up on dark/light logo @wloche | bug, UI
 
