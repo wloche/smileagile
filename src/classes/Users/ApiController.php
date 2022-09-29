@@ -545,7 +545,7 @@ class ApiController extends \Core\Controller\Api
                 $roles->addEntity(new \Roles\Entity(['user_id' => $newUser->getUserId(), 'role' => $role]));
             }
             $mapper = new \Roles\Mapper($this->getModule('db'));
-            $newRoles = $mapper->update($roles);
+            $newRoles = $mapper->update($user_id, $roles);
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());

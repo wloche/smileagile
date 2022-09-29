@@ -62,7 +62,7 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['user_id' => $user_id]);
 
         if (!$result) {
-            throw new Runtime("Cannot delete Team #{$survey->getId()}");
+            throw new Runtime("Cannot delete Roles for user #{$user_id}");
         }
     }
 
@@ -84,7 +84,7 @@ class Mapper extends \Core\Mapper
         foreach ($roles as $role) {
             $result = $stmt->execute($role->toArray(true));
             if (!$result) {
-                throw new Runtime("Cannot delete Team #{$survey->getId()}");
+                throw new Runtime("Cannot insert Role #{$role->getRole()} for user {$role->getUserId()}");
             }
         }
 
@@ -97,19 +97,18 @@ class Mapper extends \Core\Mapper
      * @uses deleteByUserId()
      * @uses save()
      *
+     * @param int      $userId
      * @param Entities $roles
      * @return Entities
+     *
      * @throws Range
      * @throws Runtime
      */
-    public function update(Entities $roles): Entities
+    public function update($userId, Entities $roles): Entities
     {
-        $userId = null;
         /* @var $role Entity */
         foreach ($roles as $role) {
-            if ($userId === null) {
-                $userId = $role->getUserId();
-            } elseif ($userId !== $role->getUserId()) {
+            if ($userId !== $role->getUserId()) {
                 throw new Range('userId must be constant');
             }
         }
