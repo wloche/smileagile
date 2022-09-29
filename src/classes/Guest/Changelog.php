@@ -172,7 +172,7 @@ class Changelog
                     $release->setIsLast(true);
                 }
                 $currentContent = '';
-                $release->setTitle($item->asXml());
+                $release->explodeTitle($item->asXml());
                 continue;
             }
             if (!$releasedContent) {

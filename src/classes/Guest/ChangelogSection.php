@@ -18,6 +18,11 @@ class ChangelogSection
     private const YANKED = '[YANKED]';
     /** @var string /!\ HTML WIP /!\ */
     private const WIP = '<em>(WIP)</em>';
+
+    /** @var string Version number */
+    private string $version;
+    /** @var ?\DateTime Release day */
+    private ?\DateTime $day;
     /** @var bool Is-it this release yanked? */
     private $isYanked = false;
 
@@ -77,25 +82,67 @@ class ChangelogSection
     }
 
     /**
-     * @return string
-     */
-    public function getTitle(): string
-    {
-        return $this->title;
-    }
-
-    /**
+     * Explode the title into version, day and Yanked
+     *
      * @param $title
      * @return $this
      */
-    public function setTitle($title): self
+    public function explodeTitle($title): self
     {
-        $this->title = trim(strip_tags($title, '<a>'));
-        if (strpos($this->title, self::YANKED) !== false) {
-            $this->title = str_replace(' ' . self::YANKED, '', $this->title);
-            $this->setIsYanked(true);
-        }
+        $title = trim(strip_tags($title, '<a>'));
+
+        $matches = [];
+        preg_match('/\[([0-9]+\.[0-9]+\.[0-9a-z]+)\] - ([0-9]+)-([0-9]+)-([0-9a-z]+)( \[YANKED\])?/', $title, $matches);
+        @list(, $version, $year, $month, $day, $yanked) = $matches;
+
+        $this->setVersion($version);
+        $this->setDay($year, $month, $day);
+        $this->setIsYanked((bool) $yanked);
+
         return $this;
+    }
+
+    /**
+     * @return string
+     */
+    public function getVersion(): string
+    {
+        return $this->version;
+    }
+
+    /**
+     * @param $version
+     * @return void
+     */
+    private function setVersion($version)
+    {
+        $this->version = $version;
+    }
+
+    /**
+     * Return the localized day
+     * @return string
+     */
+    public function getLocaleDay(): string
+    {
+        if (!$this->day) {
+            return '...';
+        }
+        return strftime('%x', $this->day->getTimestamp());
+    }
+
+    /**
+     * @param $year
+     * @param $month
+     * @param $day
+     */
+    private function setDay($year, $month, $day)
+    {
+        try {
+            $this->day = new \DateTime("$year-$month-$day");
+        } catch (\Exception $e) {
+            $this->day = null;
+        }
     }
 
     /**

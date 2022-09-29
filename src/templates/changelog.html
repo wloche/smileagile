@@ -45,7 +45,7 @@ Changelog template
             <span class="icon">
                 <i class="fas fa-book" title="{% trans 'Book' %}"></i>
             </span>
-            {{ release.getTitle()|raw }}
+            [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
         </p>
     </div>
     <div class="message-body">{{ release.getDescription() |raw }}</div>
@@ -63,9 +63,8 @@ Changelog template
                 {% else %}
                     <i class="fas fa-book" title="{% trans 'Book' %}"></i>
                 {% endif %}
-
                 </span>
-                {{ release.getTitle()|raw }}
+                [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
             </p>
         </div>
         <div class="accordion-body">
