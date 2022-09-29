@@ -227,7 +227,7 @@ class AppExtension extends AbstractExtension
         if (!in_array($theme, ['dark', 'light'])) {
             $theme = '';
         }
-        return $theme;
+        return $theme ?: 'light';
     }
 
 }
