@@ -82,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#774] Create an API to store and send messages by @wloche | messages, users
+- [#584] AWS: upgrade to PHP 7.4, done via #623 by @wloche | DevOps
 
 ### Fixed
 - [#772] Deployment script not up to date by @wloche | bug, DevOps
