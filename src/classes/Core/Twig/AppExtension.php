@@ -223,7 +223,7 @@ class AppExtension extends AbstractExtension
      */
     public function getTheme(): string
     {
-        $theme = $_COOKIE['theme'] ?: '';
+        $theme = $_COOKIE['theme'] ?? '';
         if (!in_array($theme, ['dark', 'light'])) {
             $theme = '';
         }
