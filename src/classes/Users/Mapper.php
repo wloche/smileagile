@@ -456,7 +456,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Delete a user
+     * Delete a user (only if user is inactive)
      *
      * @param Entity $user
      *
@@ -476,7 +476,8 @@ class Mapper extends \Core\Mapper
 
         //--- Delete the team
         $sql = 'DELETE from user
-            where user_id = :user_id';
+            where user_id = :user_id
+              and is_active = 0';
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(['user_id' => $user->getId()]);
 

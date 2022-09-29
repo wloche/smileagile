@@ -22,6 +22,7 @@ use Core\Exception\NotFound       as NotFoundException;
 use Core\Exception\Env            as EnvException;
 use Core\Exception\Dev            as DevException;
 
+use Core\Exception\Unprocessable;
 use Core\Locale;
 use Core\Message\ForgottenPassword;
 use Core\Middleware\Localization;
@@ -639,6 +640,7 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFoundException
      * @throws RuntimeException
      * @throws RangeException
+     * @throws Unprocessable
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
@@ -646,13 +648,13 @@ class ApiController extends \Core\Controller\Api
         if (!$resource instanceof Entity) {
             throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
         }
-        $user_id = (int) $args['user_id'];
-        $this->getModule('logger')->addInfo("DELETE user#$user_id");
 
-        if (Env::isProd()) {
-            throw new ForbiddenException('Users cannot be deleted in PROD');
+        if ($resource->getIsActive()) {
+            $this->getModule('logger')->error("DELETE user#" . $resource->getUserId() . ': cannot delete an active user');
+            throw new Unprocessable('User is active: cannot be deleted');
         }
 
+        $this->getModule('logger')->addInfo("DELETE user#" . $resource->getUserId());
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
 

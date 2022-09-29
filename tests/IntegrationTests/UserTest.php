@@ -568,9 +568,8 @@ class UserTest extends IntegrationTest
     /**
      * Test DELETE /users/{user_id}: Fails due to missing permissions
      *
-     * @use Env::isProd() to check whether delete is authorized
-     *
      * @test
+     * @covers \Users\ApiController::delete()
      * @depends createUser
      *
      * @param Entity $user
@@ -578,14 +577,9 @@ class UserTest extends IntegrationTest
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
     public function deleteUserFailsDueToPermissions(Entity $user): void
     {
-        if (Env::isProd()) {
-            $this->markTestSkipped('Cannot delete users by Env settings');
-        }
-
         $this->unsetUserId();
         $this->_userId = $user->getUserId();
 
@@ -600,11 +594,88 @@ class UserTest extends IntegrationTest
     }
 
     /**
-     * Test DELETE /users/{user_id}
-     *
-     * @use Env::isProd() to check whether delete is authorized
+     * Test DELETE /users/{user_id}: fail on active user
      *
      * @test
+     * @covers \Users\ApiController::delete()
+     * @depends createUser
+     *
+     * @param Entity $user
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     *
+     */
+    public function deleteActiveUser(Entity $user): void
+    {
+        try {
+            $response = $this->getHttp()->delete('/api/users/' . $user->getId());
+            $this->fail('422 expected when deleting an active user');
+        } catch (ClientException $e) {
+            $this->assertEquals(422, $e->getCode());
+        }
+    }
+
+    /**
+     * Inactivate the user via PATCH /api/users/{user_id:[0-9]+}
+     *
+     * @covers \Users\ApiController::patch()
+     *
+     * @test
+     * @depends createUser
+     * @depends validateEmail
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function inactivateUser(Entity $user)
+    {
+        $client = $this->getHttp();
+        try {
+            $response = $client->patch('/api/users/' . $user->getUserId(),
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' =>
+                        [
+                            [ 'op' => 'replace', 'path' => '/is_active', 'value' => '0' ]
+                        ]
+                ]
+            );
+        } catch (\Exception $e) {
+            $this->fail("Couldn't activate the user: " . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $entity = new Entity($json);
+        } catch (Range $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertEquals($user->getId(), $entity->getId());
+        $this->assertEquals($user->getUuid(), $entity->getUuid());
+        $this->assertEquals(0, $entity->getIsActive());
+    }
+
+    /**
+     * Test DELETE /users/{user_id}
+     *
+     * @test
+     * @covers \Users\ApiController::delete()
      * @depends createUser
      *
      * @param Entity $user
@@ -616,9 +687,6 @@ class UserTest extends IntegrationTest
      */
     public function deleteUser(Entity $user): void
     {
-        if (Env::isProd()) {
-            $this->markTestSkipped('Cannot delete users by Env settings');
-        }
         $response = $this->getHttp()->delete('/api/users/' . $user->getId());
         $this->assertEquals(204, $response->getStatusCode());
     }
