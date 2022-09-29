@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
-## [0.65.x] - 2022-09-xx
+## [0.65.x] - 2022-09-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/66)
 > - Can delete a User
 > - Referenced/categorized by Zscaler
