@@ -13,10 +13,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.65.x] - 2022-09-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/66)
-> - ...
+> - Can delete a User
+> - Referenced/categorized by Zscaler
+> - Mandate PHP 7.4 (Already using it for quite some time!)
+
+### Added
+- [#312] Can delete a User by @wloche | enhancement, users
+- [#823] 403-Forbidden when using Zscaler security (big thanks @Jmeza081 for pinpointing it) by @Jmeza081 | security
+- [#811] Mandate PHP 7.4 by @wloche | DevOps, security
+
+### Changed
+- [#809] Increase Code Coverage _(WIP)_ by @wloche | enhancement, refactoring
 
 ### Fixed
 - [#820] Dark mode: logo by @wloche | bug, UI
+- [#825] Cannot remove all roles on a user by @wloche | bug, users
 
 ## [0.64.x] - 2022-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
@@ -25,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [#803] Dark Mode support @wloche | enhancement, UI
 
-### Updated
+### Changed
 - [#807] Amazon Linux 2/3.3.13 is Deprecated by @wloche | DevOps
 
 ### Fixed
@@ -48,7 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
 > - Maintenance
 
-### Updated
+### Changed
 - [#792] Update jQuery by @wloche | DevOps
 - [#794] AWS ELB error: Severe status on health by @wloche | DevOps
 
@@ -71,6 +82,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#774] Create an API to store and send messages by @wloche | messages, users
+- [#584] AWS: upgrade to PHP 7.4, done via #623 by @wloche | DevOps
 
 ### Fixed
 - [#772] Deployment script not up to date by @wloche | bug, DevOps
@@ -96,7 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#748] Improve Test Coverage by @wloche | testing
 - [#751] Add advise on email during registration by @wloche | documentation, enhancement, users
 
-### Updated
+### Changed
 - [#752] Update homepage wording by @wloche | documentation
 
 ## [0.57.x] - 2022-02-14
@@ -110,7 +122,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#735] Make Tests passing in Docker by @wloche | DevOps, testing
 - [#723] Add a team image by @wloche | data-set, teams
 
-### Updated
+### Changed
 - [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
 
 ## [0.56.x] - 2022-02-07
