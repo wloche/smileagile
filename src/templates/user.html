@@ -27,6 +27,18 @@ Edit a user
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
+<div id="delete-403" class="notification is-danger is-hidden">
+    {% trans "You are not allowed to delete this user!" %}
+</div>
+<div id="delete-422" class="notification is-danger is-hidden">
+    {% trans "This user cannot be deleted!" %}
+    {% trans "A user has to be inactive, with no roles and no longer owning any teams nor organizations." %}
+</div>
+<div id="delete-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when deleting this user." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
 <form name="user" id="user">
     {#
     Account

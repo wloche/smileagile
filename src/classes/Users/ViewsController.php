@@ -177,7 +177,8 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'users.html', [
             'page_title'   => _('Users administration'),
             'users'        => $resource,
-            'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null)
+            'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null),
+            'deleted_user' => \Core\Request::getQueryParam($request, 'deleted_user', \Core\Request::TYPE_INT, null),
         ]);
 
         return $response;
