@@ -24,11 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - [#809] Increase Code Coverage _(WIP)_ by @wloche | enhancement, refactoring
+- [#690] Upgrade lcobucci/jwt to version 4.0.4 or later (via #811) by @wloche | DevOps, security
 
 ### Fixed
 - [#820] Dark mode: logo by @wloche | bug, UI
 - [#825] Cannot remove all roles on a user by @wloche | bug, users
-- [#690] Upgrade lcobucci/jwt to version 4.0.4 or later (via #811) by @wloche | DevOps, security
+- [#830] Production failure: cannot login by @wloche | bug, DevOps, security, users
 
 ## [0.64.x] - 2022-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
