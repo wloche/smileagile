@@ -110,7 +110,7 @@ class AclMiddleware implements MiddlewareInterface
             $exp = $token->claims()->get('exp', false);
             return $handler->handle($request)
                 ->withHeader('Cache-Control', 'public')
-                ->withHeader('max-age', $exp - (new \DateTime())->getTimestamp() - 10);
+                ->withHeader('max-age', $exp->getTimestamp() - (new \DateTime())->getTimestamp() - 10);
         }
 
         if (!$this->isLogged && $permission !== Acl::PRIVILEGE_GUEST_LOCAL) {
