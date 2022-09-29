@@ -54,7 +54,7 @@ Changelog template
 
 <section class="accordions">
     {% for release in changelog.getReleases() %}
-    <article class="accordion{% if release.isLast() %} is-active{% endif %}">
+    <article class="accordion{% if release.isLast() %} is-active{% endif %}{% if release.getIsYanked() %} is-danger{% endif %}">
         <div class="accordion-header toggle">
             <p>
                 <span class="icon">

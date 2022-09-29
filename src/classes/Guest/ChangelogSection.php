@@ -92,6 +92,7 @@ class ChangelogSection
     {
         $this->title = trim(strip_tags($title, '<a>'));
         if (strpos($this->title, self::YANKED) !== false) {
+            $this->title = str_replace(' ' . self::YANKED, '', $this->title);
             $this->setIsYanked(true);
         }
         return $this;

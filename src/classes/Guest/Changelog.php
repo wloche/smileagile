@@ -66,6 +66,7 @@ class Changelog
 
     /**
      * @return string
+     * @usedBy src/templates/changelog.html
      */
     public function getDescription(): string
     {
@@ -94,6 +95,7 @@ class Changelog
 
     /**
      * @return string
+     * @usedBy src/templates/changelog.html
      */
     public function getUnreleased(): string
     {
@@ -133,6 +135,7 @@ class Changelog
 
     /**
      * @return array
+     * @usedBy src/templates/changelog.html
      */
     public function getReleases(): array
     {
