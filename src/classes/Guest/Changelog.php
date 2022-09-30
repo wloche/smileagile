@@ -143,6 +143,21 @@ class Changelog
     }
 
     /**
+     * Get the latest release date in ISO format
+     * @return string
+     */
+    public function getLastReleaseDay(): string
+    {
+        /* @var ChangelogSection $release */
+        foreach ($this->releases as $release) {
+            if ($release->getIsLast()) {
+                return $release->getIsoDay();
+            }
+        }
+        return '';
+    }
+
+    /**
      * Parse the releases
      *
      * @param SimpleXMLIterator $xml

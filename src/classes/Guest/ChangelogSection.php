@@ -123,6 +123,18 @@ class ChangelogSection
      * Return the localized day
      * @return string
      */
+    public function getIsoDay(): string
+    {
+        if (!$this->day) {
+            return date('Y-m-d');
+        }
+        return date('Y-m-d', $this->day->getTimestamp());
+    }
+
+    /**
+     * Return the localized day
+     * @return string
+     */
     public function getLocaleDay(): string
     {
         if (!$this->day) {
