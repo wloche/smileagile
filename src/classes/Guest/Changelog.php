@@ -12,7 +12,6 @@ use SimpleXMLElement;
 use SimpleXMLIterator;
 use SplFileInfo;
 use Parsedown;
-use function GuzzleHttp\default_ca_bundle;
 
 /**
  * Class Changelog
@@ -24,20 +23,16 @@ class Changelog
 {
 
     /** @var SplFileInfo */
-    private $file;
+    private SplFileInfo $file;
 
     /** @var string Description */
-    private $description = '';
+    private string $description = '';
 
-    /**
-     * @var string
-     */
-    private $unreleased = '';
+    /** @var string Unreleased */
+    private string $unreleased = '';
 
-    /**
-     * @var array
-     */
-    private $releases = [];
+    /** @var array Releases */
+    private array $releases = [];
 
     /**
      * Changelog constructor.
@@ -55,20 +50,23 @@ class Changelog
 
     /**
      * Parse the CHANGELOG.xml
+     * @throws \Exception
      */
     public function parse(): self
     {
         $xml = new SimpleXMLIterator($this->getXml(), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 
-        $this->setDescription($xml);
-        $this->setUnreleased($xml);
-        $this->setReleases($xml);
+        $this
+            ->setDescription($xml)
+            ->setUnreleased($xml)
+            ->setReleases($xml);
 
         return $this;
     }
 
     /**
      * @return string
+     * @usedBy src/templates/changelog.html
      */
     public function getDescription(): string
     {
@@ -97,6 +95,7 @@ class Changelog
 
     /**
      * @return string
+     * @usedBy src/templates/changelog.html
      */
     public function getUnreleased(): string
     {
@@ -136,6 +135,7 @@ class Changelog
 
     /**
      * @return array
+     * @usedBy src/templates/changelog.html
      */
     public function getReleases(): array
     {
@@ -172,7 +172,7 @@ class Changelog
                     $release->setIsLast(true);
                 }
                 $currentContent = '';
-                $release->setTitle($item->asXml());
+                $release->explodeTitle($item->asXml());
                 continue;
             }
             if (!$releasedContent) {
@@ -217,8 +217,8 @@ XML;
      */
     public function getHtml(): string
     {
-        $parsedown = new Parsedown();
-        return $parsedown->text(file_get_contents((string) $this->file));
+        $parseDown = new Parsedown();
+        return $parseDown->text(file_get_contents((string) $this->file));
     }
 
 }

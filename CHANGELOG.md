@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.66.x] - 2022-10-xx
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
 
+### Added
+- [#827] Changelog: localize the release day by @wloche | documentation, SEO
+
 ### Fixed
 - [#833] Follow-up on dark/light logo @wloche | bug, UI
 
@@ -596,38 +599,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/2)
 > Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
-
-
-[0.33.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.33
-[0.32.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.32
-[0.31.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.31
-[0.30.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.30
-[0.29.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.29
-[0.28.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.28
-[0.27.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.27
-[0.26.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.26
-[0.25.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.25
-[0.24.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.24
-[0.23.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.23
-[0.22.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.22
-[0.21.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.21
-[0.20.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.20
-[0.19.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.19
-[0.18.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.18
-[0.17.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.17
-[0.16.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.16
-[0.15.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.15
-[0.14.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.14
-[0.13.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.13
-[0.12.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.12
-[0.11.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.11
-[0.10.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.10
-[0.9.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.9
-[0.8.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.8
-[0.8.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.8
-[0.7.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.7.0
-[0.6.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.6.0
-[0.5.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.5.0
-[0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
-[0.4.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.4.1
-[0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63

@@ -45,7 +45,7 @@ Changelog template
             <span class="icon">
                 <i class="fas fa-book" title="{% trans 'Book' %}"></i>
             </span>
-            {{ release.getTitle()|raw }}
+            [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
         </p>
     </div>
     <div class="message-body">{{ release.getDescription() |raw }}</div>
@@ -54,7 +54,7 @@ Changelog template
 
 <section class="accordions">
     {% for release in changelog.getReleases() %}
-    <article class="accordion{% if release.isLast() %} is-active{% endif %}">
+    <article class="accordion{% if release.isLast() %} is-active{% endif %}{% if release.getIsYanked() %} is-danger{% endif %}">
         <div class="accordion-header toggle">
             <p>
                 <span class="icon">
@@ -63,9 +63,8 @@ Changelog template
                 {% else %}
                     <i class="fas fa-book" title="{% trans 'Book' %}"></i>
                 {% endif %}
-
                 </span>
-                {{ release.getTitle()|raw }}
+                [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
             </p>
         </div>
         <div class="accordion-body">
