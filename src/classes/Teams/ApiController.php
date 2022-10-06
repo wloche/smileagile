@@ -306,8 +306,7 @@ class ApiController extends \Core\Controller\Api
             $mapper->updatePicture($resource->setPictureName($filename));
         }
 
-        return $response->withHeader('Content-Type', 'application/json')
-            ->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
