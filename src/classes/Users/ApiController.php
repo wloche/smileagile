@@ -338,9 +338,7 @@ class ApiController extends \Core\Controller\Api
         $newUser->computeHash($parsedBody['password']);
         $mapper->updatePassword($newUser);
 
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
