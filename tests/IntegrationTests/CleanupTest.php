@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
@@ -130,7 +131,7 @@ class CleanupTest extends IntegrationTest
 
         foreach ($surveys as $survey) {
             $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
-            $this->assertEquals(204, $response->getStatusCode());
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         }
     }
 

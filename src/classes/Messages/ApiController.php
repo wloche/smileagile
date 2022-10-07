@@ -20,6 +20,7 @@ use Core\Exception\Runtime;
 
 use Core\Message\EmailValidation;
 use Core\Message\Post;
+use Fig\Http\Message\StatusCodeInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -122,7 +123,7 @@ class ApiController extends Api
         }
 
         $response->getBody()->write($newMessage->toJson());
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -147,7 +148,7 @@ class ApiController extends Api
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**

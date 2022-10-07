@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
 use Surveys\Entity;
 use Core\Exception\Range;
@@ -82,7 +83,7 @@ class SurveyTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -177,7 +178,7 @@ class SurveyTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -231,7 +232,7 @@ class SurveyTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -280,7 +281,7 @@ class SurveyTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -420,7 +421,7 @@ class SurveyTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete surveys by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
 
         return $survey;
     }

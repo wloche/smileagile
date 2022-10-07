@@ -11,6 +11,7 @@ use Core\Exception\Conflict;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Slim\Exception\HttpBadRequestException;
@@ -75,7 +76,7 @@ class Controller extends \Core\Controller
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withHeader('X-Total-Count', $nbVotes)
-            ->withStatus(201);
+            ->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -191,7 +192,7 @@ class Controller extends \Core\Controller
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteBySurveyId($survey);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
 }

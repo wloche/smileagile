@@ -11,6 +11,7 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
@@ -62,9 +63,9 @@ class UserTest extends IntegrationTest
     public function patchThemeProvider(): array
     {
         return [
-            ['replace', '/theme', 'dark', 204],          // valid theme
-            ['replace', '/theme', 'light', 204],         // valid theme
-            ['replace', '/theme', '', 204],              // removing user's choice
+            ['replace', '/theme', 'dark', StatusCodeInterface::STATUS_NO_CONTENT],          // valid theme
+            ['replace', '/theme', 'light', StatusCodeInterface::STATUS_NO_CONTENT],         // valid theme
+            ['replace', '/theme', '', StatusCodeInterface::STATUS_NO_CONTENT],              // removing user's choice
             ['replace', 'theme', '', 501],               // invalid path
             ['replace', '/theme', 'invalid-theme', 400], // invalid theme
             ['add',     '/theme', 'light', 501],         // invalid operation
@@ -403,7 +404,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -460,7 +461,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
 
         $this->assertNotEmpty($client->getCookieJar()->getCookieByName('token')->getValue());
@@ -556,7 +557,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
 
         $this->assertEquals('deleted', $client->getCookieJar()->getCookieByName('token')->getValue());
@@ -650,7 +651,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -688,7 +689,7 @@ class UserTest extends IntegrationTest
     public function deleteUser(Entity $user): void
     {
         $response = $this->getHttp()->delete('/api/users/' . $user->getId());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**
@@ -713,7 +714,7 @@ class UserTest extends IntegrationTest
             );
 
             //--- Basic
-            $this->assertEquals(201, $response->getStatusCode());
+            $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
             $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
             //--- Check the body is valid

@@ -7,6 +7,7 @@
 
 namespace Organizations;
 
+use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -111,10 +112,10 @@ class ApiController extends \Core\Controller\Api
         $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
 
         $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $mapper->updateTeams($newOrg, $parsedBody['teams'], $userTeams);
+        $mapper->updateTeams($newOrg, $parsedBody['teams'] ?? [], $userTeams);
 
         $response->getBody()->write($newOrg->toJson());
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -256,7 +257,7 @@ class ApiController extends \Core\Controller\Api
 
         $response->getBody()->write($newTeam->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -289,7 +290,7 @@ class ApiController extends \Core\Controller\Api
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($id);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
 }
