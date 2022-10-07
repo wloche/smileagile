@@ -22,14 +22,27 @@ class Surveys {
         });
     }
 
+    revert(button) {
+        const uuid = button.attr("data-uuid");
+        const id = button.parents('tr').attr('id');
+        const teamId = new Teams().getTeamId(id);
+
+        this.patch(teamId, uuid, 0);
+    }
+
     close(teamId, uuid) {
+        this.patch(teamId, uuid, 1);
+    }
+
+    patch(teamId, uuid, value) {
         let jqxhr = $.ajax({
             url: "/api/teams/" + teamId + "/surveys/" + uuid,
             type: "PATCH",
-            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": 1 } ]),
+            data: JSON.stringify([ { "op": "replace", "path": "/is_closed", "value": value } ]),
             contentType: "application/json; charset=utf-8"
         }).done(function (jqXHR) {
-            window.location.href = "/views/teams?survey_op=closed&updated_team=" + teamId;
+            const op = (value == 1) ? "closed" : "reopened";
+            window.location.href = "/views/teams?survey_op=" + op + "&updated_team=" + teamId;
         }).fail(function (jqXHR) {
             if (jqXHR.status == 403) {
                 $("#survey-update-403").removeClass('is-hidden');
@@ -57,6 +70,12 @@ class Teams {
         $("button.add-survey").each(function () {
             $(this).click(function () {
                 new Teams().goTo($(this), 'surveys');
+            });
+        });
+
+        $("button.revert-survey").each(function () {
+            $(this).click(function () {
+                new Surveys().revert($(this));
             });
         });
 
