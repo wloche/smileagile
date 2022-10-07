@@ -151,6 +151,9 @@ List my teams
                 <button data-clipboard-text="https://www.smileagile.io/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="button clipboard is-small is-info" title="{% trans 'Copy the survey URL' %}"><i class="fa-solid fa-link"></i></button>
                 {% else %}
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
+                    {% if team.getAttribute('surveysInfo')['closed'] %}
+                    <button class="button is-small is-warning revert-survey" title="{% trans 'Reopen a survey' %}"><i class="fa-solid fa-rotate-left"></i></button>
+                    {% endif %}
                 {% endif %}
             </td>
             <td><a class="button is-small is-info" href="/views/teams/{{ team.getId() }}/chart?filename={{ team.getChartFilename(false)|escape('html_attr') }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
