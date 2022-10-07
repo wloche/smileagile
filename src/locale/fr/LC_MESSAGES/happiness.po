@@ -32,27 +32,27 @@ msgstr "Ampoule"
 msgid "Unreleased"
 msgstr "Non publié"
 
-#: /tmp/cache/i18n/changelog.html.php:141
+#: /tmp/cache/i18n/changelog.html.php:144
 msgid "Book out of order"
 msgstr "Livre hors service"
 
-#: /tmp/cache/i18n/changelog.html.php:147
+#: /tmp/cache/i18n/changelog.html.php:150
 msgid "Book"
 msgstr "Livre"
 
-#: /tmp/cache/i18n/changelog.html.php:180
+#: /tmp/cache/i18n/changelog.html.php:184
 msgid "Added"
 msgstr "Ajoutés"
 
-#: /tmp/cache/i18n/changelog.html.php:200
+#: /tmp/cache/i18n/changelog.html.php:204
 msgid "Fixed"
 msgstr "Corrigés"
 
-#: /tmp/cache/i18n/changelog.html.php:220
+#: /tmp/cache/i18n/changelog.html.php:224
 msgid "Changed"
 msgstr "Modifiés"
 
-#: /tmp/cache/i18n/changelog-og.html.php:48
+#: /tmp/cache/i18n/changelog-og.html.php:51
 msgid "The SmileAgile.io Changelog"
 msgstr "Les changements sur SmileAgile.io"
 
@@ -139,7 +139,7 @@ msgstr "Clique sur le bouton ci-dessous pour t’identifier."
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:152
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:340
-#: /tmp/cache/i18n/layout.html.php:388 /tmp/cache/i18n/teams.html.php:175
+#: /tmp/cache/i18n/layout.html.php:388 /tmp/cache/i18n/teams.html.php:221
 #: /tmp/cache/i18n/users.account-workflow.html.php:197
 #: /tmp/cache/i18n/users.account-workflow.html.php:253
 #: /tmp/cache/i18n/users.reset-password.html.php:98
@@ -1345,7 +1345,7 @@ msgstr "S'inscrire"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:83
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:360
-#: src/classes/Teams/ViewsController.php:114
+#: src/classes/Teams/ViewsController.php:115
 msgid "Create a team"
 msgstr "Créer une équipe"
 
@@ -1362,7 +1362,7 @@ msgstr "Partage le sondage"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:104
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:646
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:674
-#: /tmp/cache/i18n/teams.html.php:208 /tmp/cache/i18n/teams.html.php:227
+#: /tmp/cache/i18n/teams.html.php:254 /tmp/cache/i18n/teams.html.php:273
 #: /tmp/cache/i18n/teams-mine.html.php:403
 msgid "Close the survey"
 msgstr "Ferme le sondage"
@@ -1373,8 +1373,8 @@ msgid "Enjoy the results"
 msgstr "Mets en plein la vue"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:128
-#: /tmp/cache/i18n/layout.html.php:266 /tmp/cache/i18n/teams.html.php:245
-#: src/classes/Teams/ViewsController.php:88
+#: /tmp/cache/i18n/layout.html.php:266 /tmp/cache/i18n/teams.html.php:291
+#: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr "Mes équipes"
 
@@ -1922,8 +1922,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:80 /tmp/cache/i18n/survey.html.php:91
 #: /tmp/cache/i18n/team.export-import.html.php:80
-#: /tmp/cache/i18n/team.html.php:84 /tmp/cache/i18n/teams.html.php:155
-#: /tmp/cache/i18n/teams.html.php:198 /tmp/cache/i18n/user.html.php:97
+#: /tmp/cache/i18n/team.html.php:84 /tmp/cache/i18n/teams.html.php:201
+#: /tmp/cache/i18n/teams.html.php:244 /tmp/cache/i18n/user.html.php:97
 #: /tmp/cache/i18n/user.html.php:122
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
@@ -1987,13 +1987,13 @@ msgid "Teams"
 msgstr "Équipes"
 
 #: /tmp/cache/i18n/organization.html.php:260
-#: /tmp/cache/i18n/teams-mine.html.php:451
+#: /tmp/cache/i18n/teams-mine.html.php:463
 msgid "You have no teams yet."
 msgstr "Tu n'as pas d'équipe."
 
 #: /tmp/cache/i18n/organization.html.php:272
 #: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:406
-#: /tmp/cache/i18n/teams.html.php:231 /tmp/cache/i18n/user.html.php:624
+#: /tmp/cache/i18n/teams.html.php:277 /tmp/cache/i18n/user.html.php:624
 #: /tmp/cache/i18n/user.html.php:639
 #: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "Cancel"
@@ -2021,7 +2021,7 @@ msgid "Chart"
 msgstr "Graphique"
 
 #: /tmp/cache/i18n/organizations.html.php:132
-#: /tmp/cache/i18n/teams-mine.html.php:429
+#: /tmp/cache/i18n/teams-mine.html.php:441
 msgid "View the chart"
 msgstr "Voir le graphique"
 
@@ -2037,11 +2037,11 @@ msgstr ""
 msgid "Your team's estimates"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:146
+#: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:192
 msgid "You are not allowed to update this survey!"
 msgstr "Tu n'es pas autorisé à modifier ce sondage !"
 
-#: /tmp/cache/i18n/survey.html.php:88 /tmp/cache/i18n/teams.html.php:152
+#: /tmp/cache/i18n/survey.html.php:88 /tmp/cache/i18n/teams.html.php:198
 msgid "Sorry, an error occurred when updating this survey."
 msgstr "Désolé, une erreur est survenue lors de la modification de ce sondage."
 
@@ -2110,12 +2110,12 @@ msgstr ""
 "soumettre à nouveau."
 
 #: /tmp/cache/i18n/team.export-import.html.php:71
-#: /tmp/cache/i18n/team.html.php:75 /tmp/cache/i18n/teams.html.php:189
+#: /tmp/cache/i18n/team.html.php:75 /tmp/cache/i18n/teams.html.php:235
 msgid "You are not allowed to update this team!"
 msgstr "Tu n'es pas autorisé à modifier cette équipe !"
 
 #: /tmp/cache/i18n/team.export-import.html.php:77
-#: /tmp/cache/i18n/team.html.php:81 /tmp/cache/i18n/teams.html.php:195
+#: /tmp/cache/i18n/team.html.php:81 /tmp/cache/i18n/teams.html.php:241
 msgid "Sorry, an error occurred when updating this team."
 msgstr ""
 "Désolé, une erreur est survenue lors de la mise à jour de cette équipe."
@@ -2297,29 +2297,43 @@ msgstr "Clique sur l’icône %s pour copier son lien."
 msgid "Copy the survey URL"
 msgstr "Copier le lien du sondage"
 
-#: /tmp/cache/i18n/teams.html.php:124
+#: /tmp/cache/i18n/teams.html.php:125
 msgid "The survey has been closed."
 msgstr "Le sondage a été fermé."
 
-#: /tmp/cache/i18n/teams.html.php:130
+#: /tmp/cache/i18n/teams.html.php:131
 #, php-format
-msgid "Click on the %s icon to see the chart."
-msgstr "Clique sur l’icône %s pour voir le graphique."
+msgid "Click on the %s button to see the chart."
+msgstr "Clique sur le bouton %s pour voir le graphique."
 
-#: /tmp/cache/i18n/teams.html.php:164
+#: /tmp/cache/i18n/teams.html.php:146
+#, php-format
+msgid "If you misclicked, click on the %s button to reopen it."
+msgstr "Si tu as cliqué trop vite, clique sur le bouton %s pour le réouvrir."
+
+#: /tmp/cache/i18n/teams.html.php:167
+msgid "The survey has been reopened."
+msgstr "Le sondage a été réouvert."
+
+#: /tmp/cache/i18n/teams.html.php:175
+#, php-format
+msgid "If you misclicked, click on the %s button to close it again."
+msgstr "Si tu as cliqué trop vite, clique sur le bouton %s pour le refermer."
+
+#: /tmp/cache/i18n/teams.html.php:210
 #, php-format
 msgid "Your session has expired, please log in to try again: %s."
 msgstr "Ta session est expirée, merci de te reloguer puis réessayer : %s."
 
-#: /tmp/cache/i18n/teams.html.php:212
+#: /tmp/cache/i18n/teams.html.php:258
 msgid "close"
 msgstr "fermer"
 
-#: /tmp/cache/i18n/teams.html.php:218
+#: /tmp/cache/i18n/teams.html.php:264
 msgid "Are you sure to close the current survey for the following team?"
 msgstr "Es-tu sûr de vouloir fermer le sondage en cours pour cette équipe ?"
 
-#: /tmp/cache/i18n/teams.html.php:254
+#: /tmp/cache/i18n/teams.html.php:300
 msgid "Teams from my teammates"
 msgstr "Équipes de mes collègues"
 
@@ -2396,7 +2410,11 @@ msgstr "Dernier"
 msgid "Create a survey"
 msgstr "Créer un sondage"
 
-#: /tmp/cache/i18n/teams-mine.html.php:433
+#: /tmp/cache/i18n/teams-mine.html.php:424
+msgid "Reopen the last survey"
+msgstr "Réouvre le dernier sondage"
+
+#: /tmp/cache/i18n/teams-mine.html.php:445
 msgid "View the comments"
 msgstr "Voir les commentaires"
 
@@ -2462,6 +2480,8 @@ msgid ""
 "A user has to be inactive, with no roles and no longer owning any teams nor "
 "organizations."
 msgstr ""
+"Un utilisateur doit être inactif, avec aucun rôles et propriétaire d'aucune "
+"équipe ni organisations."
 
 #: /tmp/cache/i18n/user.html.php:119
 msgid "Sorry, an error occurred when deleting this user."
@@ -3016,12 +3036,12 @@ msgstr "%s : Vérification du mél"
 msgid "%s: Forgotten Password"
 msgstr "%s : Mot de passe oublié"
 
-#: src/classes/Guest/Changelog.php:50
+#: src/classes/Guest/Changelog.php:45
 #, php-format
 msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr "Le fichier \"%s\" est manquant et par conséquent ne peut être lu."
 
-#: src/classes/Guest/ChangelogSection.php:250
+#: src/classes/Guest/ChangelogSection.php:310
 msgid "WIP"
 msgstr "En cours"
 
