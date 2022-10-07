@@ -152,7 +152,7 @@ List my teams
                 {% else %}
                 <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
                     {% if team.getAttribute('surveysInfo')['closed'] %}
-                    <button class="button is-small is-warning revert-survey" title="{% trans 'Reopen a survey' %}"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="button is-small is-warning revert-survey" title="{% trans 'Reopen a survey' %}" data-uuid="{{ team.getAttribute('surveysInfo')['last_survey_uuid'] }}"><i class="fa-solid fa-rotate-left"></i></button>
                     {% endif %}
                 {% endif %}
             </td>
