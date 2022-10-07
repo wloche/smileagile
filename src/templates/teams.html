@@ -31,11 +31,31 @@ List the teams
 
 {% if survey_op == 'closed' %}
 <div id="survey-closed" class="notification is-success">
+    <p>
     {% trans "The survey has been closed." %}
     {% set surveyInfo %}
-    {% trans "Click on the %s icon to see the chart." %}
+    {% trans "Click on the %s button to see the chart." %}
     {% endset %}
-    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-chart-line"></i>&nbsp;'))|raw }}
+    {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-chart-line"></i>&nbsp;'))|raw }}.
+    </p>
+    <p>
+    {% set surveyClosed %}
+    {% trans "If you misclicked, click on the %s button to reopen it." %}
+    {% endset %}
+    {{ var|default(surveyClosed|trans|format('&nbsp;<i class="fa-solid fa-rotate-left"></i> '))|raw }}.
+    </p>
+</div>
+{% endif %}
+
+{% if survey_op == 'reopened' %}
+<div id="survey-reopened" class="notification is-success">
+    <p>{% trans "The survey has been reopened." %}</p>
+    <p>
+        {% set surveyReopened %}
+        {% trans "If you misclicked, click on the %s button to close it again." %}
+        {% endset %}
+        {{ var|default(surveyReopened|trans|format('&nbsp;<i class="fas fa-stop"></i> '))|raw }}.
+    </p>
 </div>
 {% endif %}
 
