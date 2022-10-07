@@ -91,6 +91,8 @@ class Surveys {
             });
         });
 
+        $("#name").focus();
+
         $("form div.field input").keydown(function( event ) {
             if (event.which == 13) {
                 event.preventDefault();
