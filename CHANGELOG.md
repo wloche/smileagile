@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#835] Changelog: Changelog: auto article:published_time by @wloche | documentation, SEO
 - [#832] Save a team no longer redirect to the list by @wloche | bug, teams
 - [#840] Make the survey creation/closure faster! by @wloche | Surveys
+- [#842] Can re-open a survey! by @wloche | Surveys
 
 ### Fixed
 - [#833] Follow-up on dark/light logo @wloche | bug, UI
