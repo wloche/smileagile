@@ -9,6 +9,7 @@ namespace Tests\IntegrationTests;
 
 use Auth\Acl;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 
 use Teams\Entity as TeamsEntity;
@@ -111,7 +112,7 @@ class TeamOwnershipTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -202,7 +203,7 @@ class TeamOwnershipTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -341,7 +342,7 @@ class TeamOwnershipTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'A response body is not expected');
     }
 
@@ -388,7 +389,7 @@ class TeamOwnershipTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**

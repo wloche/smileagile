@@ -7,6 +7,7 @@
 namespace Tests\IntegrationTests;
 
 use Core\Exception\Range;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Organizations\Entity as OrganizationsEntity;
 
@@ -45,7 +46,7 @@ trait OrganizationTrait
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid

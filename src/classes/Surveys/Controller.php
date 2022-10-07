@@ -17,6 +17,7 @@ use Core\Exception\NotImplemented;
 use Core\Patch;
 use Core\Settings;
 
+use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -113,7 +114,7 @@ class Controller extends \Core\Controller
 
         $response->getBody()->write($newSurvey->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -184,7 +185,7 @@ class Controller extends \Core\Controller
         $mapper->update($survey);
         $response->getBody()->write($survey->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -230,7 +231,7 @@ class Controller extends \Core\Controller
 
         $mapperSurveys->delete($survey);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
 }

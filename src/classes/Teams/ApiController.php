@@ -120,7 +120,7 @@ class ApiController extends \Core\Controller\Api
 
         $response->getBody()->write($newTeam->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**

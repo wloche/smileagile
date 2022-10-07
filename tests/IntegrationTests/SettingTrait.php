@@ -9,6 +9,7 @@ namespace Tests\IntegrationTests;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Organizations\Entity as OrganizationsEntity;
 use Settings\Entities;
@@ -45,7 +46,7 @@ trait SettingTrait
         );
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -282,7 +283,7 @@ trait SettingTrait
         );
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -310,7 +311,7 @@ trait SettingTrait
         $response = $this->getHttp()->delete("/api/settings/$id");
 
         //--- Basic
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody());
     }
 

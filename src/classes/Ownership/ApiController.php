@@ -17,6 +17,7 @@ use Core\Exception\Range as RangeException;
 use Core\Exception\Runtime as RuntimeException;
 
 use Core\Patch;
+use Fig\Http\Message\StatusCodeInterface;
 use PDOException;
 
 use Core\Exception\Conflict;
@@ -168,7 +169,7 @@ class ApiController extends Api
 
         $response->getBody()->write($newOwnership->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -203,7 +204,7 @@ class ApiController extends Api
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteById($ownership_id);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -314,7 +315,7 @@ class ApiController extends Api
         $mapper->update($entity);
         $response->getBody()->write($entity->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
 }

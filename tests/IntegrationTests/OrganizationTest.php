@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Fig\Http\Message\StatusCodeInterface;
 use Tests\Core\IntegrationTest;
 use Organizations\Entity;
 
@@ -82,7 +83,7 @@ class OrganizationTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete organizations by Env settings');
         }
         $response = $this->getHttp()->delete('/api/organizations/' . $organization->getId());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**

@@ -7,8 +7,8 @@
 
 namespace Tests\IntegrationTests;
 
-use Core\Exception\Conflict;
 use Core\Exception\Range;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
@@ -111,7 +111,7 @@ class VoteUndoTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -342,7 +342,7 @@ class VoteUndoTest extends IntegrationTest
         }
 
         $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**

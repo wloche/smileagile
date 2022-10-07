@@ -128,9 +128,7 @@ class ApiController extends \Core\Controller\Api
             throw new RuntimeException('Cannot set the cookie');
         }
 
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -167,9 +165,7 @@ class ApiController extends \Core\Controller\Api
             throw new RuntimeException('Cannot delete the lang cookie');
         }
 
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(201);
+        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -428,7 +424,9 @@ class ApiController extends \Core\Controller\Api
         }
 
         $response->getBody()->write($newUser->toJson());
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -504,7 +502,7 @@ class ApiController extends \Core\Controller\Api
             }
         }
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -621,7 +619,7 @@ class ApiController extends \Core\Controller\Api
         $mapper->update($user);
         $response->getBody()->write($user->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(201);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
@@ -656,7 +654,7 @@ class ApiController extends \Core\Controller\Api
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
 
-        return $response->withStatus(204);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**

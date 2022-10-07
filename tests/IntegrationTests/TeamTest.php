@@ -9,6 +9,7 @@ namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Teams\Entity;
 use \Core\Exception\Range;
@@ -98,7 +99,7 @@ class TeamTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**
@@ -190,7 +191,6 @@ class TeamTest extends IntegrationTest
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
     public function deleteTeam($team): void
     {
@@ -198,7 +198,7 @@ class TeamTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete teams by Env settings');
         }
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**

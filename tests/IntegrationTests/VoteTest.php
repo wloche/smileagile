@@ -8,6 +8,7 @@
 namespace Tests\IntegrationTests;
 
 use Core\Exception\Range;
+use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
 use PHPUnit\Framework\TestCase;
 use Tests\Core\IntegrationTest;
@@ -132,7 +133,7 @@ class VoteTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(201, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -430,7 +431,7 @@ class VoteTest extends IntegrationTest
         }
 
         $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
-        $this->assertEquals(204, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 
     /**
