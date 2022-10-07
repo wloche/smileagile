@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [#827] Changelog: localize the release day by @wloche | documentation, SEO
 - [#835] Changelog: Changelog: auto article:published_time by @wloche | documentation, SEO
+- [#832] Save a team no longer redirect to the list by @wloche | bug, teams
 
 ### Fixed
 - [#833] Follow-up on dark/light logo @wloche | bug, UI
