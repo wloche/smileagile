@@ -18,6 +18,7 @@ class Surveys {
             $(this).click(function () {
                 new Surveys().close(teamId, uuid);
             });
+            $(this).focus();
         });
     }
 
