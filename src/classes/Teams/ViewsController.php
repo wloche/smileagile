@@ -56,6 +56,7 @@ class ViewsController extends \Core\Controller\Views
                         $lastClosedSurvey = $mapper->getLast($team->getId(), true);
 
                         $votesMapper = new \Votes\Mapper($this->getModule('db'));
+                        $stats['last_survey_uuid'] = $lastClosedSurvey->getUuid();
                         $stats['votes_on_last'] = $votesMapper->getCountBySurveyId($lastClosedSurvey->getSurveyId());
                     }
                     $team->setAttribute('surveysInfo', $stats);
