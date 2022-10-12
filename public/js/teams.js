@@ -4,37 +4,19 @@
  * @namespace Teams
  */
 class Surveys {
-
-    confirm(button) {
-        const uuid = button.attr("data-uuid");
-        const id = button.parents('tr').attr('id');
-        const teamId = new Teams().getTeamId(id);
-
-        const team = button.parents('tr').find(".team").text();
-        $("#team-close-survey").text(team);
-        $("#modal-close-survey").addClass('is-active');
-
-        $(".modal .close").each(function (index) {
-            $(this).click(function () {
-                new Surveys().close(teamId, uuid);
-            });
-            $(this).focus();
-        });
-    }
-
     revert(button) {
+        this.patch(button, 0);
+    }
+
+    close(button) {
+        this.patch(button, 1);
+    }
+
+    patch(button, value) {
         const uuid = button.attr("data-uuid");
         const id = button.parents('tr').attr('id');
         const teamId = new Teams().getTeamId(id);
 
-        this.patch(teamId, uuid, 0);
-    }
-
-    close(teamId, uuid) {
-        this.patch(teamId, uuid, 1);
-    }
-
-    patch(teamId, uuid, value) {
         let jqxhr = $.ajax({
             url: "/api/teams/" + teamId + "/surveys/" + uuid,
             type: "PATCH",
@@ -81,7 +63,7 @@ class Teams {
 
         $("button.close-survey").each(function () {
             $(this).click(function () {
-                new Surveys().confirm($(this));
+                new Surveys().close($(this));
             });
         });
 
