@@ -82,11 +82,6 @@ li.list-item.is-warning {
   font-family: monospace !important;
 }
 
-.list-item.is-success {
-  background-color: findDarkColor($success, 30%);
-  color: $white;
-}
-
 .radio.is-fullwidth {
   display: block;
   width: 100%;

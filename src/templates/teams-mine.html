@@ -61,7 +61,7 @@ List my teams
                 {% endif %}
             </td>
 
-            <td><a class="team list-item {% if updated_team == team.getId() %} is-success{% endif %}" href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
+            <td><a href="/views/teams/{{ team.getId() }}">{{ team.getName() }}</a></td>
             <td class="info is-desktop">
                 <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
