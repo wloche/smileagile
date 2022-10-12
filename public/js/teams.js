@@ -5,22 +5,18 @@
  */
 class Surveys {
     revert(button) {
-        const uuid = button.attr("data-uuid");
-        const id = button.parents('tr').attr('id');
-        const teamId = new Teams().getTeamId(id);
-
-        this.patch(teamId, uuid, 0);
+        this.patch(button, 0);
     }
 
     close(button) {
+        this.patch(button, 1);
+    }
+
+    patch(button, value) {
         const uuid = button.attr("data-uuid");
         const id = button.parents('tr').attr('id');
         const teamId = new Teams().getTeamId(id);
 
-        this.patch(teamId, uuid, 1);
-    }
-
-    patch(teamId, uuid, value) {
         let jqxhr = $.ajax({
             url: "/api/teams/" + teamId + "/surveys/" + uuid,
             type: "PATCH",
