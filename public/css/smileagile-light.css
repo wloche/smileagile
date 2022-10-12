@@ -7973,10 +7973,6 @@ li.list-item.is-warning {
 #pattern-information li span {
   font-family: monospace !important; }
 
-.list-item.is-success {
-  background-color: #267d56;
-  color: white; }
-
 .radio.is-fullwidth {
   display: block;
   width: 100%;

@@ -2930,8 +2930,8 @@ div.icon-text {
       width: 1%; }
     .table td.is-selected,
     .table th.is-selected {
-      background-color: #52575c;
-      color: #fff; }
+      background-color: #838a91;
+      color: white; }
       .table td.is-selected a,
       .table td.is-selected strong,
       .table th.is-selected a,
@@ -2945,14 +2945,14 @@ div.icon-text {
     .table th:not([align]) {
       text-align: left; }
   .table tr.is-selected {
-    background-color: #52575c;
-    color: #fff; }
+    background-color: #838a91;
+    color: white; }
     .table tr.is-selected a,
     .table tr.is-selected strong {
       color: currentColor; }
     .table tr.is-selected td,
     .table tr.is-selected th {
-      border-color: #fff;
+      border-color: white;
       color: currentColor; }
   .table thead {
     background-color: transparent; }
@@ -9025,10 +9025,6 @@ li.list-item.is-warning {
 /* Teams */
 #pattern-information li span {
   font-family: monospace !important; }
-
-.list-item.is-success {
-  background-color: #2d772d;
-  color: white; }
 
 .radio.is-fullwidth {
   display: block;
