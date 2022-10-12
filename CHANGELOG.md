@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#833] Follow-up on dark/light logo @wloche | bug, UI
+- [#845] Review the active team @wloche | bug, teams, UI
 
 ## [0.65.x] - 2022-09-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/66)
