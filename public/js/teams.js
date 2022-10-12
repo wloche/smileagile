@@ -4,24 +4,6 @@
  * @namespace Teams
  */
 class Surveys {
-
-    confirm(button) {
-        const uuid = button.attr("data-uuid");
-        const id = button.parents('tr').attr('id');
-        const teamId = new Teams().getTeamId(id);
-
-        const team = button.parents('tr').find(".team").text();
-        $("#team-close-survey").text(team);
-        $("#modal-close-survey").addClass('is-active');
-
-        $(".modal .close").each(function (index) {
-            $(this).click(function () {
-                new Surveys().close(teamId, uuid);
-            });
-            $(this).focus();
-        });
-    }
-
     revert(button) {
         const uuid = button.attr("data-uuid");
         const id = button.parents('tr').attr('id');
@@ -30,7 +12,11 @@ class Surveys {
         this.patch(teamId, uuid, 0);
     }
 
-    close(teamId, uuid) {
+    close(button) {
+        const uuid = button.attr("data-uuid");
+        const id = button.parents('tr').attr('id');
+        const teamId = new Teams().getTeamId(id);
+
         this.patch(teamId, uuid, 1);
     }
 
@@ -81,7 +67,7 @@ class Teams {
 
         $("button.close-survey").each(function () {
             $(this).click(function () {
-                new Surveys().confirm($(this));
+                new Surveys().close($(this));
             });
         });
 
