@@ -199,6 +199,7 @@ class App
         $app->group('/api', \Admin\Routes::class . ':api');
         $app->group('/api', \Settings\Routes::class . ':api');
         $app->group('/api', \Messages\Routes::class . ':api');
+        $app->group('/api', \Tokens\Routes::class . ':api');
     }
 
     /**

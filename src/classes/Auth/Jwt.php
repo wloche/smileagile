@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Auth;
 
 use DateTimeImmutable;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use PDO;
 use Psr\Http\Message\RequestInterface;
 
@@ -34,6 +35,8 @@ class Jwt
     private $_request;
     /** @var \Users\Entity */
     private $_user;
+    /** @var ResourceInterface|null */
+    private $_resource;
     /** @var PDO */
     private $_db;
 
@@ -60,6 +63,19 @@ class Jwt
     public function withUser(\Users\Entity $user): self
     {
         $this->_user = $user;
+        return $this;
+    }
+
+    /**
+     * Set the current Resource
+     *
+     * @param ResourceInterface $resource
+     *
+     * @return Jwt
+     */
+    public function withResource(ResourceInterface $resource): self
+    {
+        $this->_resource = $resource;
         return $this;
     }
 
@@ -120,16 +136,23 @@ class Jwt
         $time = time();
         $config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
 
-        $token = $config->builder()
+        $builder = $config->builder()
             ->issuedBy($host)
             ->permittedFor($host)
             ->identifiedBy($this->_getUuid())
             ->issuedAt(new DateTimeImmutable('@' . $time))
-            ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)))
-            ->withClaim('user-id', $this->_user->getUserId())
-            ->getToken($config->signer(), $config->signingKey());
+            ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)));
 
-        return $token;
+        if (null !== $this->_user) {
+            $builder->withClaim('user-id', $this->_user->getUserId());
+        }
+
+        if (null !== $this->_resource) {
+            $builder->withClaim('resource', $this->_resource->getResourceId());
+            $builder->withClaim('resource-id', $this->_resource->getId());
+        }
+
+        return $builder->getToken($config->signer(), $config->signingKey());
     }
 
     /**

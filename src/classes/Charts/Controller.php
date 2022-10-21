@@ -24,7 +24,18 @@ class Controller extends \Core\Controller
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\NotFound
      */
-    public function draw(Request $request, Response $response, array $args)
+    public function drawByToken(Request $request, Response $response, array $args): Response
+    {
+        return $this->draw($request, $response, $args);
+    }
+
+    /**
+     * @throws \Core\Exception\Runtime
+     * @throws \Core\Exception
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\NotFound
+     */
+    public function draw(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
 
