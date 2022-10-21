@@ -181,7 +181,7 @@ class App
     {
         $app->group('', Routes\Root::class . ':views');
         $app->group('/views', Routes\Guest::class . ':views');
-        $app->group('/views', Routes\Teams::class . ':views');
+        $app->group('/views', \Teams\Routes::class . ':views');
         $app->group('/views', Routes\Users::class . ':views');
         $app->group('/views', Routes\Surveys::class . ':views');
         $app->group('/views', Routes\Organizations::class . ':views');
@@ -190,7 +190,7 @@ class App
         $app->group('/views', \Admin\Routes::class . ':views');
 
         $app->group('', Routes\Root::class . ':api');
-        $app->group('/api', Routes\Teams::class . ':api');
+        $app->group('/api', \Teams\Routes::class . ':api');
         $app->group('/api', Routes\Users::class . ':api');
         $app->group('', Routes\Surveys::class . ':api');
         $app->group('/api', Routes\Organizations::class . ':api');

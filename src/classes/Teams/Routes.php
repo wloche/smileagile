@@ -2,10 +2,12 @@
 /**
  * Implements the routes for Teams
  *
- * @package Core\Routes
+ * @package Teams
  */
 declare(strict_types=1);
-namespace Core\Routes;
+namespace Teams;
+
+use Core\Routes\Abstracts;
 
 use Teams\ViewsController as TeamsViewsController;
 use Teams\ApiController as TeamsApiController;
@@ -21,9 +23,9 @@ use Slim\Routing\RouteCollectorProxy;
 /**
  * Implements the routes for Teams
  *
- * @package Core\Routes
+ * @package Teams
  */
-class Teams extends Abstracts
+class Routes extends Abstracts
 {
 
     /** @inheritDoc */
