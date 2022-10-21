@@ -51,10 +51,11 @@ class Mapper extends \Core\Mapper
             from token
             where
                 resource = :resource
-                and team_id = :team_id";
+              and ((resource = 'teams' and team_id = :id)
+                or (resource = 'organizations' and organization_id = :id))";
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute([ 'resource' => $resource, 'team_id' => $id ]);
+        $result = $stmt->execute([ 'resource' => $resource, 'id' => $id ]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -90,6 +91,33 @@ class Mapper extends \Core\Mapper
 
         $entity->setId($this->db->lastInsertId());
         return $entity;
+    }
+
+    /**
+     * Delete token for a resource
+     *
+     * @param string $resource
+     * @param int    $id
+     * @throws Exception\Runtime
+     * @throws Exception\NotFound
+     */
+    public function deleteByResourceAndId(string $resource, int $id): void
+    {
+        $sql = "DELETE from token
+            where
+                resource = :resource
+              and ((resource = 'teams' and team_id = :id)
+                or (resource = 'organizations' and organization_id = :id))";
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute([ 'resource' => $resource, 'id' => $id ]);
+
+        if (!$result) {
+            throw new Exception\Runtime("Cannot delete Token for resource $resource #$id");
+        }
+        if ($stmt->rowCount() !== 1) {
+            throw new Exception\NotFound("Token for resource $resource #$id does not exist");
+        }
     }
 
 }

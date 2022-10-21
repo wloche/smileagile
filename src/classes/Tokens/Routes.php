@@ -34,6 +34,10 @@ class Routes extends Abstracts
         $group->post('/teams/{id:[0-9]+}/token', ApiController::class . ':createForTeam')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
+        /* @uses ApiController::revokeForTeam() */
+        $group->delete('/teams/{id:[0-9]+}/token', ApiController::class . ':revokeForTeam')
+            ->setArgument('permission', 'teams.canUpdateOwn');
+
     }
 
 }

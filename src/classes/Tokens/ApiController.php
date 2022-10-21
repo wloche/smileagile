@@ -105,4 +105,32 @@ class ApiController extends Api
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
+    /**
+     * Revoke the token for a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     * @throws Exception\Unprocessable
+     */
+    public function revokeForTeam(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Teams\Entity */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof \Teams\Entity) {
+            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $entity = $mapper->deleteByResourceAndId(\Auth\Acl::RESOURCE_TEAMS, $resource->getId());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
 }
