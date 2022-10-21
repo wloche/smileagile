@@ -9,8 +9,7 @@ namespace Tokens;
 
 use Core\Controller\Api;
 
-use Core\Exception\Runtime as RuntimeException;
-use Core\Exception\Unprocessable as UnprocessableException;
+use Core\Exception;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -32,6 +31,11 @@ class ApiController extends Api
      * @param array $args
      *
      * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     * @throws Exception\Unprocessable
      */
     public function createForTeam(Request $request, Response $response, array $args): Response
     {
@@ -39,7 +43,7 @@ class ApiController extends Api
         $resource = $request->getAttribute('resource');
 
         if (!$resource instanceof \Teams\Entity) {
-            throw new RuntimeException('\Teams\Entities expected, got ' . get_class($resource));
+            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
         }
 
         $jwt = new \Auth\Jwt($request);
@@ -62,7 +66,7 @@ class ApiController extends Api
 
             if ($e->getCode() === '23000') {
                 $this->getModule('logger')->error($e->getMessage());
-                throw new UnprocessableException("Token {$entity->getResource()}/{$entity->getTeamId()} already exists");
+                throw new Exception\Unprocessable("Token {$entity->getResource()}/{$entity->getTeamId()} already exists");
             }
 
             throw $e;
