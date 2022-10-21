@@ -48,7 +48,11 @@ class Controller extends \Core\Controller
 
         $jwt = $args['token'];
 
-        $token = (new Parser(new JoseEncoder()))->parse($jwt);
+        try {
+            $token = (new Parser(new JoseEncoder()))->parse($jwt);
+        } catch (\Exception $e) {
+            throw new ForbiddenException('Token is invalid');
+        }
 
         if (!$token->hasBeenIssuedBy($request->getUri()->getHost())) {
             throw new ForbiddenException('Token has been issued for another service');
