@@ -7,13 +7,12 @@
 namespace Charts;
 
 use Core\Exception;
-use Core\Exception\NotFound;
-use Core\Exception\Range;
+
 use Lcobucci\JWT\Encoding\JoseEncoder;
 use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use \Core\Settings;
+use Core\Settings;
 
 /**
  * Class Controller
@@ -24,6 +23,8 @@ class Controller extends \Core\Controller
 {
 
     /**
+     * Draw the chart via a given token
+     *
      * @param Request $request
      * @param Response $response
      * @param array $args
@@ -31,9 +32,9 @@ class Controller extends \Core\Controller
      *
      * @throws Exception\Forbidden
      * @throws Exception\Runtime
+     * @throws Exception\NotFound
+     * @throws Exception\Range
      * @throws Exception
-     * @throws NotFound
-     * @throws Range
      */
     public function drawByToken(Request $request, Response $response, array $args): Response
     {
@@ -70,10 +71,12 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * @throws \Core\Exception\Runtime
-     * @throws \Core\Exception
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\NotFound
+     * Draw the chart via a given team (and permission allows)
+     *
+     * @throws Exception\Runtime
+     * @throws Exception\Range
+     * @throws Exception\NotFound
+     * @throws Exception
      */
     public function draw(Request $request, Response $response, array $args): Response
     {
