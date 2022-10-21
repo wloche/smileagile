@@ -6,6 +6,13 @@
  */
 namespace Charts;
 
+use Core\Exception;
+use Core\Exception\Forbidden as ForbiddenException;
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\Runtime as RuntimeException;
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Core\Settings;
@@ -19,13 +26,44 @@ class Controller extends \Core\Controller
 {
 
     /**
-     * @throws \Core\Exception\Runtime
-     * @throws \Core\Exception
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\NotFound
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws ForbiddenException
+     * @throws RuntimeException
+     * @throws Exception
+     * @throws NotFound
+     * @throws Range
      */
     public function drawByToken(Request $request, Response $response, array $args): Response
     {
+        /** @var $resource \Teams\Entity */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof \Teams\Entity) {
+            throw new RuntimeException('\Teams\Entities expected, got ' . get_class($resource));
+        }
+
+        $jwt = $args['token'];
+
+        $token = (new Parser(new JoseEncoder()))->parse($jwt);
+
+        if (!$token->hasBeenIssuedBy($request->getUri()->getHost())) {
+            throw new ForbiddenException('Token has been issued for another service');
+        }
+        if ($token->isExpired(new \DateTime())) {
+            throw new ForbiddenException('Token has expired');
+        }
+
+        if (
+            $token->claims()->get('resource') !== $resource->getResourceId()
+            || $token->claims()->get('resource-id') !== $resource->getId()
+        ) {
+            throw new ForbiddenException('Resource not allowed via this token');
+        }
+
         return $this->draw($request, $response, $args);
     }
 
