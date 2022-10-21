@@ -27,7 +27,7 @@ class Routes extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses ApiController::createForTeam() */
-        $group->post('/teams/{id:[0-9]+}/tokens', ApiController::class . ':createForTeam')
+        $group->post('/teams/{id:[0-9]+}/token', ApiController::class . ':createForTeam')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
     }
