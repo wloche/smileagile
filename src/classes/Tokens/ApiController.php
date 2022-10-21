@@ -24,6 +24,35 @@ class ApiController extends Api
 {
 
     /**
+     * Get a token for a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     * @throws Exception\Unprocessable
+     */
+    public function getForTeam(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Teams\Entity */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof \Teams\Entity) {
+            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
+        }
+
+        $mapper = new Mapper($this->getModule('db'));
+        $entity = $mapper->getByTeam($resource->getId());
+        $response->getBody()->write($entity->toJson());
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
      * Create a token for a team
      *
      * @param Request $request
