@@ -7,10 +7,8 @@
 namespace Charts;
 
 use Core\Exception;
-use Core\Exception\Forbidden as ForbiddenException;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
-use Core\Exception\Runtime as RuntimeException;
 use Lcobucci\JWT\Encoding\JoseEncoder;
 use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -31,8 +29,8 @@ class Controller extends \Core\Controller
      * @param array $args
      * @return Response
      *
-     * @throws ForbiddenException
-     * @throws RuntimeException
+     * @throws Exception\Forbidden
+     * @throws Exception\Runtime
      * @throws Exception
      * @throws NotFound
      * @throws Range
@@ -43,7 +41,7 @@ class Controller extends \Core\Controller
         $resource = $request->getAttribute('resource');
 
         if (!$resource instanceof \Teams\Entity) {
-            throw new RuntimeException('\Teams\Entities expected, got ' . get_class($resource));
+            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
         }
 
         $jwt = $args['token'];
@@ -51,21 +49,21 @@ class Controller extends \Core\Controller
         try {
             $token = (new Parser(new JoseEncoder()))->parse($jwt);
         } catch (\Exception $e) {
-            throw new ForbiddenException('Token is invalid');
+            throw new Exception\Forbidden('Token is invalid');
         }
 
         if (!$token->hasBeenIssuedBy($request->getUri()->getHost())) {
-            throw new ForbiddenException('Token has been issued for another service');
+            throw new Exception\Forbidden('Token has been issued for another service');
         }
         if ($token->isExpired(new \DateTime())) {
-            throw new ForbiddenException('Token has expired');
+            throw new Exception\Unauthorized('Token has expired');
         }
 
         if (
             $token->claims()->get('resource') !== $resource->getResourceId()
             || $token->claims()->get('resource-id') !== $resource->getId()
         ) {
-            throw new ForbiddenException('Resource not allowed via this token');
+            throw new Exception\Forbidden('Resource not allowed via this token');
         }
 
         return $this->draw($request, $response, $args);
