@@ -49,7 +49,9 @@ class ApiController extends Api
         $mapper = new Mapper($this->getModule('db'));
         $entity = $mapper->getByTeam($resource->getId());
         $response->getBody()->write($entity->toJson());
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(StatusCodeInterface::STATUS_OK);
     }
 
     /**
