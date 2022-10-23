@@ -80,9 +80,9 @@ class ApiController extends Api
 
         $entity = new Entity(
             [
-                'resource' => \Auth\Acl::RESOURCE_TEAMS,
-                'team_id'  => $resource->getId(),
-                'jwt'      => $jwt->get()->toString()
+                'resource'     => \Auth\Acl::RESOURCE_TEAMS,
+                'resource_id'  => $resource->getId(),
+                'jwt'          => $jwt->get()->toString()
             ]
         );
 

@@ -34,7 +34,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get a token by team
+     * Get a token by a resource
      *
      * @param string $resource
      * @param int    $id
@@ -47,7 +47,7 @@ class Mapper extends \Core\Mapper
      */
     private function getByResourceAndId(string $resource, int $id): Entity
     {
-        $sql = "SELECT *
+        $sql = "SELECT *, if(resource = 'teams', team_id, organization_id) as resource_id
             from token
             where
                 resource = :resource
@@ -82,8 +82,20 @@ class Mapper extends \Core\Mapper
             (resource, team_id, organization_id, jwt) values
             (:resource, :team_id, :organization_id, :jwt)';
 
+        $data = [
+          'resource' => $entity->getResource(),
+          'team_id' =>
+              ($entity->getResource() === \Auth\Acl::RESOURCE_TEAMS)
+                  ? $entity->getResourceId()
+                  : null,
+          'organization_id' =>
+              ($entity->getResource() === \Auth\Acl::RESOURCE_ORGANIZATIONS)
+                  ? $entity->getResourceId()
+                  : null,
+          'jwt' => $entity->getJwt(),
+        ];
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute($entity->toArray(false));
+        $result = $stmt->execute($data);
 
         if (!$result) {
             throw new Exception\Runtime('Could not save record');
