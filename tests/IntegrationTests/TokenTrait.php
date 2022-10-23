@@ -71,6 +71,52 @@ trait TokenTrait
 
     /**
      */
+    private function getToken(DatabaseEntity $entity): TokensEntity
+    {
+        try {
+            $response = $this->getHttp()->get(
+                "/api/{$entity->getResourceId()}/{$entity->getId()}/token",
+                [
+                    'headers' => ['Content-Type' => 'application/json']
+                ]
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot retrieve a token: ' . $e->getMessage());
+        }
+
+        //--- Basic
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            $this->fail('Expected a valid JSON');
+        }
+
+        try {
+            $token = new TokensEntity($json);
+        } catch (Exception\Range|Exception\Runtime $e) {
+            $this->fail('Not a valid JSON: ' . $e->getMessage());
+        }
+
+        $this->assertObjectHasAttribute('token_id', $token);
+        $this->assertIsInt($token->getId(), 'token_id is supposed to be an INT');
+
+        $this->assertObjectHasAttribute('resource', $token);
+        $this->assertEquals($entity->getResourceId(), $token->getResource());
+
+        $this->assertObjectHasAttribute('resource_id', $token);
+        $this->assertEquals($entity->getId(), $token->getResourceId());
+
+        $this->assertObjectHasAttribute('jwt', $token);
+        $this->assertNotEmpty($token->getJwt());
+
+        return $token;
+    }
+
+    /**
+     */
     private function deleteToken(DatabaseEntity $entity): void
     {
         try {
@@ -81,7 +127,7 @@ trait TokenTrait
                 ]
             );
         } catch (ClientException $e) {
-            $this->fail('Cannot create a token: ' . $e->getMessage());
+            $this->fail('Cannot delete a token: ' . $e->getMessage());
         }
 
         //--- Basic

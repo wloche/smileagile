@@ -110,7 +110,19 @@ class TeamTokenTest extends IntegrationTest
         $this->fail('A token should be attached to the team and prevent its deletion');
     }
 
-
+    /**
+     * Test GET /teams/token
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity $team
+     */
+    public function getTeamToken(Entity $team, TokensEntity $token): void
+    {
+        $this->getToken($team);
+    }
 
     /**
      * Test DELETE /teams/token
