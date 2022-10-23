@@ -24,6 +24,13 @@ trait TokenTrait
 {
 
     /**
+     * @covers \Tokens\ApiController::createForTeam
+     *
+     * @param DatabaseEntity $entity
+     * @return TokensEntity
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
      */
     private function createToken(DatabaseEntity $entity): TokensEntity
     {
@@ -70,6 +77,13 @@ trait TokenTrait
     }
 
     /**
+     * @covers \Tokens\ApiController::getForTeam
+     *
+     * @param DatabaseEntity $entity
+     * @return TokensEntity
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
      */
     private function getToken(DatabaseEntity $entity): TokensEntity
     {
@@ -116,6 +130,13 @@ trait TokenTrait
     }
 
     /**
+     * @covers \Tokens\ApiController::revokeForTeam
+     *
+     * @param DatabaseEntity $entity
+     * @return void
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
      */
     private function deleteToken(DatabaseEntity $entity): void
     {
