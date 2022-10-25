@@ -11,7 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 
-## [0.66.x] - 2022-10-xx
+## [0.67.x] - 2022-10-25
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
+> - Publish a chart publicly (via API only)
+
+### Added
+- [#827] [API] Publish a chart publicly by @wloche | chart, teams
+
+## [0.66.x] - 2022-10-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
 
 ### Added
