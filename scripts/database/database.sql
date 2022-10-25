@@ -38,7 +38,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '12');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '13');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -208,7 +208,29 @@ CREATE TABLE `team_happiness`.`message_user` (
                                              FOREIGN KEY (user_id) REFERENCES `user`(`user_id`)
 );
 
+CREATE TABLE `team_happiness`.`token` (
+                                          `token_id` INT NOT NULL AUTO_INCREMENT,
 
+                                          `resource` ENUM('teams', 'organizations')  NOT NULL,
+                                          `team_id` INT,
+                                          `organization_id` INT,
+                                          `jwt` text NOT NULL,
+
+                                          `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                          `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
+
+                                          PRIMARY KEY (`token_id`),
+
+                                          constraint token_team_FK
+                                              FOREIGN KEY (team_id) REFERENCES `team`(`team_id`),
+                                          constraint token_organization_FK
+                                              FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
+
+                                          constraint token_team_UNIQUE
+                                              unique (resource, team_id),
+                                          constraint token_organization_UNIQUE
+                                              unique (resource, organization_id)
+);
 
 /* INSERT Initial User*/
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('wilfried.wl.loche+smileagile@gmail.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);

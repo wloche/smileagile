@@ -1,0 +1,41 @@
+digraph "message" {
+
+splines  = ortho;
+fontname = "Inconsolata";
+
+node [colorscheme = ylgnbu4];
+edge [colorscheme = dark28, dir = both];
+
+message           [shape = record, pos = "21.519,26.452!"   , label = "{ message |  roles : varchar(255)\l  subject : varchar(255)\l  body : text\l  owner_id : int(11)\l  created_on : datetime\l  updated_on : datetime\l  sent_on : datetime\l| message_id : int(11)\l }"];
+message_user      [shape = record, pos = "20.329,19.339!"   , label = "{ message_user |  message_id : int(11)\l  user_id : int(11)\l  created_on : datetime\l  sent_on : datetime\l }"];
+organization      [shape = record, pos = "-2.668,20.435!"   , label = "{ organization |  user_id : int(11)\l  uuid : varchar(36)\l  name : varchar(45)\l  day_shift : int(11)\l  aggregated_weeks : int(11)\l  chart_filename : varchar(255)\l  created_on : datetime\l  updated_on : datetime\l| organization_id : int(11)\l }"];
+organization_team [shape = record, pos = "3.094,18.251!"    , label = "{ organization_team |  is_shared_across_org : tinyint(1)\l  created_on : datetime\l| organization_id : int(11)\l  team_id : int(11)\l }"];
+ownership         [shape = record, pos = "6.368,14.037!"    , label = "{ ownership |  user_id : int(11)\l  resource : enum('teams', 'organizations')\l  team_id : int(11)\l  organization_id : int(11)\l  is_favorite : tinyint(1)\l  created_on : datetime\l  updated_on : datetime\l| ownership_id : int(11)\l }"];
+role              [shape = record, pos = "-3.051,25.786!"   , label = "{ role |  created_on : datetime\l  updated_on : datetime\l| user_id : int(11)\l  role : enum('guest', 'users.admin', 'teams.admin', 'teams.owner', 'organizations.admin', 'organizations.owner', 'admin')\l }"];
+setting           [shape = record, pos = "2.158,23.132!"    , label = "{ setting |  domain : varchar(36)\l  key : varchar(255)\l  value : varchar(255)\l  created_on : datetime\l  updated_on : datetime\l| setting_id : int(11)\l }"];
+survey            [shape = record, pos = "17.627,14.704!"   , label = "{ survey |  uuid : varchar(36)\l  name : varchar(45)\l  is_anonymous : tinyint(1)\l  is_closed : tinyint(1)\l  team_id : int(11)\l  valid_from : date\l  valid_to : date\l  created_on : datetime\l  updated_on : datetime\l| survey_id : int(11)\l }"];
+team              [shape = record, pos = "12.387,19.534!"   , label = "{ team |  user_id : int(11)\l  uuid : varchar(36)\l  name : varchar(45)\l  picture_name : varchar(48)\l  survey_pattern : varchar(255)\l  chart_filename : varchar(255)\l  survey_wording : int(11)\l  created_on : datetime\l  updated_on : datetime\l| team_id : int(11)\l }"];
+teammate          [shape = record, pos = "13.438,8.206!"    , label = "{ teammate |  team_id : int(11)\l  first_name : varchar(45)\l  last_name : varchar(45)\l  nickname : varchar(45)\l  email : varchar(255)\l  created_on : datetime\l  updated_on : datetime\l| teammate_id : int(11)\l }"];
+token             [shape = record, pos = "2.158,9.976!"     , label = "{ token |  resource : enum('teams', 'organizations')\l  team_id : int(11)\l  organization_id : int(11)\l  jwt : text\l  created_on : datetime\l  updated_on : datetime\l| token_id : int(11)\l }"];
+user              [shape = record, pos = "9.626,28.286!"    , label = "{ user |  uuid : varchar(36)\l  email : varchar(255)\l  firstname : varchar(255)\l  middlename : varchar(255)\l  lastname : varchar(255)\l  language : varchar(5)\l  plan : varchar(20)\l  is_email_validated : tinyint(4)\l  is_active : tinyint(4)\l  plan_expires : date\l  is_sharing_teams_with_peers : tinyint(1)\l  is_sharing_teams_across_org : tinyint(1)\l  hash : varchar(255)\l  api_key : varchar(36)\l  created_on : datetime\l  updated_on : datetime\l  validated_on : datetime\l  connected_on : datetime\l| user_id : int(11)\l }"];
+vote              [shape = record, pos = "17.855,9.570!"    , label = "{ vote |  survey_id : int(11)\l  teammate_id : int(11)\l  happiness : int(11)\l  comment : varchar(500)\l  undo_token : varchar(36)\l  created_on : datetime\l  updated_on : datetime\l| vote_id : int(11)\l }"];
+
+message           -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "owner_id:user_id", headlabel = ""];
+message_user      -> message           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "message_id", headlabel = ""];
+message_user      -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id", headlabel = ""];
+organization      -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id", headlabel = ""];
+organization_team -> organization      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "organization_id", headlabel = ""];
+organization_team -> team              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "team_id", headlabel = ""];
+ownership         -> organization      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "organization_id", headlabel = ""];
+ownership         -> team              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "team_id", headlabel = ""];
+ownership         -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id", headlabel = ""];
+role              -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id", headlabel = ""];
+survey            -> team              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "team_id", headlabel = ""];
+team              -> user              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id", headlabel = ""];
+teammate          -> team              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "team_id", headlabel = ""];
+token             -> organization      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "organization_id", headlabel = ""];
+token             -> team              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "team_id", headlabel = ""];
+vote              -> survey            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "survey_id", headlabel = ""];
+vote              -> teammate          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "teammate_id", headlabel = ""];
+
+}

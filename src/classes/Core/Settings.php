@@ -40,7 +40,8 @@ final class Settings implements \ArrayAccess
             'bg_color' => 0xFFFFFF7F,
             'width' => 900,
             'height' => 450,
-            'filename' => 'happiness.png'
+            'filename' => 'happiness.png',
+            'expiration' => 60*60*24*30*6 // ~6 months 'PT15M' // 15 min // 6 months, @see https://www.php.net/manual/en/dateinterval.construct.php
         ],
         'axis' => [
             'color' => 0xc0c0c0FF,
@@ -81,7 +82,7 @@ final class Settings implements \ArrayAccess
             'pin_thickness' => 5
         ],
         'http_cache' => [
-            'max_age' => 60*60*24 // (11) seconds before the page expires
+            'max_age' => 60*60*24 // (1d) seconds before the page expires
         ],
         'jwt' => [
             'expiration' => 60*60 // (1h) seconds before the token expires

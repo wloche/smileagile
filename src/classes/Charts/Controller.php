@@ -6,9 +6,13 @@
  */
 namespace Charts;
 
+use Core\Exception;
+
+use Lcobucci\JWT\Encoding\JoseEncoder;
+use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use \Core\Settings;
+use Core\Settings;
 
 /**
  * Class Controller
@@ -19,12 +23,62 @@ class Controller extends \Core\Controller
 {
 
     /**
-     * @throws \Core\Exception\Runtime
-     * @throws \Core\Exception
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\NotFound
+     * Draw the chart via a given token
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     *
+     * @throws Exception\Forbidden
+     * @throws Exception\Runtime
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception
      */
-    public function draw(Request $request, Response $response, array $args)
+    public function drawByToken(Request $request, Response $response, array $args): Response
+    {
+        /** @var $resource \Teams\Entity */
+        $resource = $request->getAttribute('resource');
+
+        if (!$resource instanceof \Teams\Entity) {
+            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
+        }
+
+        $jwt = $args['token'];
+
+        try {
+            $token = (new Parser(new JoseEncoder()))->parse($jwt);
+        } catch (\Exception $e) {
+            throw new Exception\Forbidden('Token is invalid');
+        }
+
+        if (!$token->hasBeenIssuedBy($request->getUri()->getHost())) {
+            throw new Exception\Forbidden('Token has been issued for another service');
+        }
+        if ($token->isExpired(new \DateTime())) {
+            throw new Exception\Unauthorized('Token has expired');
+        }
+
+        if (
+            $token->claims()->get('resource') !== $resource->getResourceId()
+            || $token->claims()->get('resource-id') !== $resource->getId()
+        ) {
+            throw new Exception\Forbidden('Resource not allowed via this token');
+        }
+
+        return $this->draw($request, $response, $args);
+    }
+
+    /**
+     * Draw the chart via a given team (and permission allows)
+     *
+     * @throws Exception\Runtime
+     * @throws Exception\Range
+     * @throws Exception\NotFound
+     * @throws Exception
+     */
+    public function draw(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
 

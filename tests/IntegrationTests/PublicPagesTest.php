@@ -31,7 +31,7 @@ class PublicPagesTest extends IntegrationTest
         ['/views/guest/bugs'],
 
         ['/views/users/signup'],
-        ['/views/users/auth', true],
+        ['/views/users/auth'],
         ['/views/users/forgotten-password'],
     ];
 

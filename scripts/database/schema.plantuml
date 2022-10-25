@@ -1,0 +1,156 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class message {
+   roles: varchar(255)
+   subject: varchar(255)
+   body: text
+   owner_id: int(11)
+   created_on: datetime
+   updated_on: datetime
+   sent_on: datetime
+   message_id: int(11)
+}
+class message_user {
+   message_id: int(11)
+   user_id: int(11)
+   created_on: datetime
+   sent_on: datetime
+}
+class organization {
+   user_id: int(11)
+   uuid: varchar(36)
+   name: varchar(45)
+   day_shift: int(11)
+   aggregated_weeks: int(11)
+   chart_filename: varchar(255)
+   created_on: datetime
+   updated_on: datetime
+   organization_id: int(11)
+}
+class organization_team {
+   is_shared_across_org: tinyint(1)
+   created_on: datetime
+   organization_id: int(11)
+   team_id: int(11)
+}
+class ownership {
+   user_id: int(11)
+   resource: enum('teams', 'organizations')
+   team_id: int(11)
+   organization_id: int(11)
+   is_favorite: tinyint(1)
+   created_on: datetime
+   updated_on: datetime
+   ownership_id: int(11)
+}
+class role {
+   created_on: datetime
+   updated_on: datetime
+   user_id: int(11)
+   role: enum('guest', 'users.admin', 'teams.admin', 'teams.owner', 'organizations.admin', 'organizations.owner', 'admin')
+}
+class setting {
+   domain: varchar(36)
+   key: varchar(255)
+   value: varchar(255)
+   created_on: datetime
+   updated_on: datetime
+   setting_id: int(11)
+}
+class survey {
+   uuid: varchar(36)
+   name: varchar(45)
+   is_anonymous: tinyint(1)
+   is_closed: tinyint(1)
+   team_id: int(11)
+   valid_from: date
+   valid_to: date
+   created_on: datetime
+   updated_on: datetime
+   survey_id: int(11)
+}
+class team {
+   user_id: int(11)
+   uuid: varchar(36)
+   name: varchar(45)
+   picture_name: varchar(48)
+   survey_pattern: varchar(255)
+   chart_filename: varchar(255)
+   survey_wording: int(11)
+   created_on: datetime
+   updated_on: datetime
+   team_id: int(11)
+}
+class teammate {
+   team_id: int(11)
+   first_name: varchar(45)
+   last_name: varchar(45)
+   nickname: varchar(45)
+   email: varchar(255)
+   created_on: datetime
+   updated_on: datetime
+   teammate_id: int(11)
+}
+class token {
+   resource: enum('teams', 'organizations')
+   team_id: int(11)
+   organization_id: int(11)
+   jwt: text
+   created_on: datetime
+   updated_on: datetime
+   token_id: int(11)
+}
+class user {
+   uuid: varchar(36)
+   email: varchar(255)
+   firstname: varchar(255)
+   middlename: varchar(255)
+   lastname: varchar(255)
+   language: varchar(5)
+   plan: varchar(20)
+   is_email_validated: tinyint(4)
+   is_active: tinyint(4)
+   plan_expires: date
+   is_sharing_teams_with_peers: tinyint(1)
+   is_sharing_teams_across_org: tinyint(1)
+   hash: varchar(255)
+   api_key: varchar(36)
+   created_on: datetime
+   updated_on: datetime
+   validated_on: datetime
+   connected_on: datetime
+   user_id: int(11)
+}
+class vote {
+   survey_id: int(11)
+   teammate_id: int(11)
+   happiness: int(11)
+   comment: varchar(500)
+   undo_token: varchar(36)
+   created_on: datetime
+   updated_on: datetime
+   vote_id: int(11)
+}
+
+message            -[#595959,plain]-^  user              : "owner_id:user_id"
+message_user       -[#595959,plain]-^  message           : "message_id"
+message_user       -[#595959,plain]-^  user              : "user_id"
+organization       -[#595959,plain]-^  user              : "user_id"
+organization_team  -[#595959,plain]-^  organization      : "organization_id"
+organization_team  -[#595959,plain]-^  team              : "team_id"
+ownership          -[#595959,plain]-^  organization      : "organization_id"
+ownership          -[#595959,plain]-^  team              : "team_id"
+ownership          -[#595959,plain]-^  user              : "user_id"
+role               -[#595959,plain]-^  user              : "user_id"
+survey             -[#595959,plain]-^  team              : "team_id"
+team               -[#595959,plain]-^  user              : "user_id"
+teammate           -[#595959,plain]-^  team              : "team_id"
+token              -[#595959,plain]-^  organization      : "organization_id"
+token              -[#595959,plain]-^  team              : "team_id"
+vote               -[#595959,plain]-^  survey            : "survey_id"
+vote               -[#595959,plain]-^  teammate          : "teammate_id"
+@enduml

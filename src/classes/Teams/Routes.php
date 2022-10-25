@@ -2,10 +2,12 @@
 /**
  * Implements the routes for Teams
  *
- * @package Core\Routes
+ * @package Teams
  */
 declare(strict_types=1);
-namespace Core\Routes;
+namespace Teams;
+
+use Core\Routes\Abstracts;
 
 use Teams\ViewsController as TeamsViewsController;
 use Teams\ApiController as TeamsApiController;
@@ -21,9 +23,9 @@ use Slim\Routing\RouteCollectorProxy;
 /**
  * Implements the routes for Teams
  *
- * @package Core\Routes
+ * @package Teams
  */
-class Teams extends Abstracts
+class Routes extends Abstracts
 {
 
     /** @inheritDoc */
@@ -54,6 +56,9 @@ class Teams extends Abstracts
             ->setArgument('permission', 'teams.canReadOwn');
 
         //- Chart
+        /* @uses ChartsViewsController::drawByToken() */
+        $group->get('/teams/{team_id:[0-9]+}/chart/token/{token}', ChartsViewsController::class . ':drawByToken')
+            ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST);
         /* @uses ChartsViewsController::draw() */
         $group->get('/teams/{team_id:[0-9]+}/chart', ChartsViewsController::class . ':draw')
             ->setArgument('permission', 'teams.canReadOwn');

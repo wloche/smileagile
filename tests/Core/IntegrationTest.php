@@ -93,7 +93,7 @@ abstract class IntegrationTest extends TestCase
     final public function getHttp(): HttpClient
     {
         if ($this->_http === null) {
-            $this->_http = (new HttpClient(['base_uri' => self::DEFAULT_URI]))
+            $this->_http = (new HttpClient(['base_uri' => self::DEFAULT_URI, 'allow_redirects' => false]))
                 ->withDomainName(self::DEFAULT_URI)
                 ->withTest($this);
 

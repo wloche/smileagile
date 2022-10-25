@@ -1,0 +1,249 @@
+<?php
+/**
+ * Class TeamTokenTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Core\Exception\NotFound;
+use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
+use Teams\Entity;
+use Tokens\Entity as TokensEntity;
+use Core\Exception\Range;
+use Core\Env;
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class TeamTokenTest
+ *
+ * @uses CheckPagesAreAccessibleTrait::checkPageIsAccessible()
+ *
+ * @package Tests\IntegrationTests
+ */
+class TeamTokenTest extends IntegrationTest
+{
+    /** Generic methods for Teams */
+    use TeamTrait;
+    /** Generic methods for Tokens */
+    use TokenTrait;
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /** @var string Team name for tests */
+    private const TEAM_NAME = 'UnitTest-Token';
+
+    /**
+     * Test POST /teams
+     *
+     * @test
+     *
+     * @return Entity
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function postTeam(): Entity
+    {
+        return $this->postOneTeam(self::getTeamName());
+    }
+
+    /**
+     * Test that the team chart is protected
+     *
+     * @test
+     * @depends postTeam
+     *
+     * @param Entity $team
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkProtectedPath(Entity $team)
+    {
+        $this->unsetUserId();
+
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=morale.png");
+        $this->assertEquals(StatusCodeInterface::STATUS_FOUND, $response->getStatusCode());
+        $this->assertEquals('/views/users/auth?back_uri=' . urlencode("/views/teams/{$team->getId()}/chart"), $response->getHeaderLine('Location'));
+
+        $this->resetUserId();
+    }
+
+    /**
+     * Test POST /teams/token
+     *
+     * @test
+     * @depends postTeam
+     *
+     * @param Entity $team
+     * @return TokensEntity
+     */
+    public function postTeamToken(Entity $team): TokensEntity
+    {
+        return $this->createToken($team);
+    }
+
+    /**
+     * Test DELETE /teams/{team_id}
+     *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity $team
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function deleteTeamFail(Entity $team, TokensEntity $token): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete teams by Env settings');
+        }
+        try {
+            $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
+        } catch (\GuzzleHttp\Exception\ServerException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_INTERNAL_SERVER_ERROR, $e->getCode());
+            $this->assertStringContainsString('Database error', $e->getMessage());
+            return;
+        }
+
+        $this->fail('A token should be attached to the team and prevent its deletion');
+    }
+
+    /**
+     * Test GET /teams/token
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function getTeamToken(Entity $team, TokensEntity $token): void
+    {
+        $this->getToken($team);
+    }
+
+    /**
+     * Test that the team chart is protected by a token
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkJwtPath(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/{$token->getJwt()}?filename=morale.png");
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        $this->assertEquals('image/png', $response->getHeaderLine('Content-Type'));
+        $this->assertEquals('inline; filename=" morale.png"', $response->getHeaderLine('Content-Disposition'));
+
+        $this->resetUserId();
+    }
+
+    /**
+     * Test an invalid token raises a 403
+     *
+     * @anonymous To user unsetUserId() and resetUserId()
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkWrongJwtPath(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        try {
+            $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/BAD{$token->getJwt()}?filename=morale.png");
+            $this->fail("The chart is not supposed to be accesiible with an invalid token");
+        } catch (\GuzzleHttp\Exception\ClientException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $e->getCode());
+        }
+
+        $this->resetUserId();
+    }
+
+    /**
+     * Test DELETE /teams/token
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity $team
+     */
+    public function revokeTeamToken(Entity $team, TokensEntity $token): void
+    {
+        $this->deleteToken($team);
+    }
+
+    /**
+     * Test DELETE /teams/{team_id}
+     *
+     * @use Env::isDev() to check whether the delete is authorized
+     *
+     * @test
+     * @depends postTeam
+     *
+     * @param Entity $team
+     *
+     * @throws Range
+     * @throws NotFound
+     * @throws Runtime
+     */
+    public function deleteTeam(Entity $team): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete teams by Env settings');
+        }
+
+        $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+    }
+
+    /**
+     * Get the team test's name
+     *
+     * @return string
+     */
+    public static function getTeamName(): string
+    {
+        return self::TEAM_NAME;
+    }
+
+}
