@@ -128,7 +128,7 @@ class TeamTokenTest extends IntegrationTest
      * @depends postTeam
      * @depends postTeamToken
      *
-     * @param Entity $team
+     * @param Entity       $team
      * @param TokensEntity $token
      *
      * @throws NotFound
@@ -138,6 +138,34 @@ class TeamTokenTest extends IntegrationTest
     public function getTeamToken(Entity $team, TokensEntity $token): void
     {
         $this->getToken($team);
+    }
+
+    /**
+     * Test that the team chart is protected by a token
+     *
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkJwtPath(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/{$token->getJwt()}?filename=morale.png");
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        $this->assertEquals('image/png', $response->getHeaderLine('Content-Type'));
+        $this->assertEquals('inline; filename=" morale.png"', $response->getHeaderLine('Content-Disposition'));
+
+        $this->resetUserId();
     }
 
     /**
