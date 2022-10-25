@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
+- [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
 ## [0.67.x] - 2022-10-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
@@ -20,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.66.x] - 2022-10-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
+> - SEO on the changelog
+> - User XP updates around the survey + UI fixes
+> - Celebrating 2 years at [SpotOn](https://www.spoton.com/)!
 
 ### Added
 - [#827] Changelog: localize the release day by @wloche | documentation, SEO
