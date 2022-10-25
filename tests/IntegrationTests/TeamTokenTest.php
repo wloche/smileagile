@@ -169,6 +169,36 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
+     * Test an invalid token raises a 403
+     *
+     * @anonymous To user unsetUserId() and resetUserId()
+     * @test
+     * @depends postTeam
+     * @depends postTeamToken
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkWrongJwtPath(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        try {
+            $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/BAD{$token->getJwt()}?filename=morale.png");
+            $this->fail("The chart is not supposed to be accesiible with an invalid token");
+        } catch (\GuzzleHttp\Exception\ClientException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $e->getCode());
+        }
+
+        $this->resetUserId();
+    }
+
+    /**
      * Test DELETE /teams/token
      *
      * @test
