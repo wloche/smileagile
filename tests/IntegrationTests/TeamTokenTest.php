@@ -12,8 +12,8 @@ use Core\Exception\Runtime;
 use Fig\Http\Message\StatusCodeInterface;
 use Teams\Entity;
 use Tokens\Entity as TokensEntity;
-use \Core\Exception\Range;
-use \Core\Env;
+use Core\Exception\Range;
+use Core\Env;
 use Tests\Core\IntegrationTest;
 
 /**
@@ -29,23 +29,12 @@ class TeamTokenTest extends IntegrationTest
     use TeamTrait;
     /** Generic methods for Tokens */
     use TokenTrait;
-    /** Generic Check Pages Are Accessible test */
-//    use CheckPagesAreAccessibleTrait;
 
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest-Token';
-
-    /** @var \string[][] Accessible Pages */
-//    private const ACCESSIBLE_PAGES_PROVIDER = [
-//        ['/views/teams', true],            // Protected page
-//        ['/views/teams', false, true],     // Should pass with current user_id
-//
-//        ['/views/teams/new', true],        // Protected page
-//        ['/views/teams/new', false, true], // Should pass with current user_id
-//    ];
 
     /**
      * Test POST /teams
@@ -63,7 +52,29 @@ class TeamTokenTest extends IntegrationTest
         return $this->postOneTeam(self::getTeamName());
     }
 
+    /**
+     * Test that the team chart is protected
+     *
+     * @test
+     * @depends postTeam
+     *
+     * @param Entity $team
+     *
+     * @return void
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    public function checkProtectedPath(Entity $team)
+    {
+        $this->unsetUserId();
 
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=morale.png");
+        $this->assertEquals(StatusCodeInterface::STATUS_FOUND, $response->getStatusCode());
+        $this->assertEquals('/views/users/auth?back_uri=' . urlencode("/views/teams/{$team->getId()}/chart"), $response->getHeaderLine('Location'));
+
+        $this->resetUserId();
+    }
 
     /**
      * Test POST /teams/token
@@ -118,6 +129,11 @@ class TeamTokenTest extends IntegrationTest
      * @depends postTeamToken
      *
      * @param Entity $team
+     * @param TokensEntity $token
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
      */
     public function getTeamToken(Entity $team, TokensEntity $token): void
     {
