@@ -100,10 +100,6 @@ class App
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
-        if (!Env::isProd()) {
-            $app->addMiddleware(new \Core\Middleware\XdebugCoverage($container));
-        }
-
         $app->addMiddleware(new \Core\Middleware\Redirect($container));
         $app->addMiddleware($authAclMiddleware);
         $app->addMiddleware(new \Core\ResourcesMiddleware($container));
@@ -142,6 +138,10 @@ class App
 
         $contentLengthMiddleware = new ContentLengthMiddleware();
         $app->addMiddleware($contentLengthMiddleware);
+
+        if (!Env::isProd()) {
+            $app->addMiddleware(new \Core\Middleware\XdebugCoverage($container));
+        }
 
         // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
         $app->addRoutingMiddleware();
