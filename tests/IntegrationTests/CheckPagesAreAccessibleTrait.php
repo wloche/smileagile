@@ -10,11 +10,25 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use Fig\Http\Message\StatusCodeInterface;
 
 /**
  * Trait CheckPagesAreAccessibleTrait
  *
- * Generic methods for Teams
+ * Generic Check that Pages Are Accessible test
+ *
+ * Declare `ACCESSIBLE_PAGES_PROVIDER` as an array of
+ * `[ string $url, bool $isAuth = false, bool $keepUser = false ]`
+ *
+ * ```php
+ *     // Generic Check Pages Are Accessible test
+ *     use CheckPagesAreAccessibleTrait;
+ *     // @var string[][] Accessible Pages
+ *     private const ACCESSIBLE_PAGES_PROVIDER = [
+ *         ['/views/guest/documentation'],
+ *         ['/views/teams', true],            // Protected page
+ *         ['/views/teams', false, true],     // Should pass with current user_id
+ * ```
  *
  * @package Tests\IntegrationTests
  * Must implement the constant @see ACCESSIBLE_PAGES_PROVIDER
@@ -46,15 +60,15 @@ trait CheckPagesAreAccessibleTrait
      * @dataProvider accessiblePagesProvider
      *
      * @param string $url      URL to be tested from @see accessiblePagesProvider()
-     * @param bool   $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
-     * @param bool   $keepUser Is the current user should bee kept or use anonymous from @see accessiblePagesProvider()
+     * @param bool $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
+     * @param bool $keepUser Is the current user should bee kept or use anonymous from @see accessiblePagesProvider()
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function checkPageIsAccessible($url, $isAuth = false, $keepUser = false): void
+    public function checkPageIsAccessible(string $url, bool $isAuth = false, bool $keepUser = false): void
     {
         try {
             if (!$keepUser) {
@@ -71,23 +85,29 @@ trait CheckPagesAreAccessibleTrait
                 return;
             }
         }
-        $this->assertEquals(200, $response->getStatusCode());
+        if ($isAuth) {
+            //--- Checks the authentication is required
+            $this->assertEquals(StatusCodeInterface::STATUS_FOUND, $response->getStatusCode());
+            $this->assertStringContainsString('/views/users/auth?back_uri=', $response->getHeaderLine('Location'));
+        } else {
+            //--- Checks the authentication is not required
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+            //--- Checks the service name is in the title
+            $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            //--- Checks the service name is NOT TWICE in the title
+            $this->assertNotRegExp('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
+
+            if (strpos($url, '/auth') === false) {
+                $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+            } else {
+                //--- Auth page requested!
+                $this->assertRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+            }
+        }
 
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
-
-        //--- Checks the service name is in the title
-        $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
-        //--- Checks the service name is NOT TWICE in the title
-        $this->assertNotRegExp('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
-
-        if ($isAuth) {
-            //--- Checks the authentication is required
-            $this->assertRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
-        } else {
-            //--- Checks the authentication is not required
-            $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
-        }
     }
 
 }
