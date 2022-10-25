@@ -23,6 +23,7 @@ use Lcobucci\JWT\Signer\Key\InMemory;
 
 use Core\Settings;
 use Core\Env;
+use Core\Exception;
 
 /**
  * Class Jwt
@@ -39,6 +40,8 @@ class Jwt
     private $_resource;
     /** @var PDO */
     private $_db;
+    /** @var  */
+    private $expiration;
 
     /** @var string Claim separator for the roles */
     private const ROLES_CLAIM_SEPARATOR = '|';
@@ -63,6 +66,7 @@ class Jwt
     public function withUser(\Users\Entity $user): self
     {
         $this->_user = $user;
+        $this->expiration = Settings::getInstance()->jwt->expiration;
         return $this;
     }
 
@@ -76,6 +80,7 @@ class Jwt
     public function withResource(ResourceInterface $resource): self
     {
         $this->_resource = $resource;
+        $this->expiration = Settings::getInstance()->chart->expiration;
         return $this;
     }
 
@@ -127,11 +132,19 @@ class Jwt
      *
      * @return \Lcobucci\JWT\Token
      *
-     * @throws \Core\Exception\Env
+     * @throws Exception\Env
+     * @throws Exception\Runtime
      * @throws \Exception
      */
     public function get(): \Lcobucci\JWT\Token
     {
+        if (null === $this->_user && null === $this->_resource) {
+            throw new Exception\Runtime('Need a generic resource or a user to put in the JWT');
+        }
+        if (null === $this->expiration) {
+            throw new Exception\Runtime('Expiration not set for the JWT');
+        }
+
         $host = $this->_request->getUri()->getHost();
         $time = time();
         $config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
@@ -141,7 +154,7 @@ class Jwt
             ->permittedFor($host)
             ->identifiedBy($this->_getUuid())
             ->issuedAt(new DateTimeImmutable('@' . $time))
-            ->expiresAt(new DateTimeImmutable('@' . ($time + Settings::getInstance()->jwt->expiration)));
+            ->expiresAt(new DateTimeImmutable('@' . ($time + $this->expiration)));
 
         if (null !== $this->_user) {
             $builder->withClaim('user-id', $this->_user->getUserId());
