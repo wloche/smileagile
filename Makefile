@@ -30,7 +30,7 @@ endif
 
 #echo "docker=${DOCKER_COMPOSE}";
 
-dev:
+dev: dev_image
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	${DOCKER_COMPOSE} -p smileagile-dev -f docker-compose-dev.yml up;
 
