@@ -40,6 +40,7 @@ RUN apt-get install -y mariadb-client
 
 # Dev tools
 RUN apt-get install -y cloc
+RUN apt update
 RUN apt-get install -y nodejs npm
 RUN npm install mjml
 RUN apt-get install -y gettext
