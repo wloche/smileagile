@@ -14,7 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.68.x] - 2022-11-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
-> - Bugfix on user deletion
+> - Bugfix on user deletion + French localization
+
+### Added
+- [#855] mél => Courriel by @wloche | localization
 
 ### Fixed
 - [#854] Cannot delete a user (PROD) @wloche | bug, users

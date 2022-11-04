@@ -10,21 +10,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n >= 2);\n"
-"X-Generator: Poedit 3.1.1\n"
+"X-Generator: Poedit 3.2.1\n"
 
-#: /tmp/cache/i18n/changelog.html.php:83
-#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:313
-#: src/classes/Guest/ViewsController.php:174
+#: /tmp/cache/i18n/changelog.html.php:83 /tmp/cache/i18n/guest.home.html.php:155
+#: /tmp/cache/i18n/layout.html.php:313 src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr "Changelog"
 
-#: /tmp/cache/i18n/changelog.html.php:101
-#: /tmp/cache/i18n/guest.home.html.php:106
+#: /tmp/cache/i18n/changelog.html.php:101 /tmp/cache/i18n/guest.home.html.php:106
 msgid "Ideas"
 msgstr "Idées"
 
-#: /tmp/cache/i18n/changelog.html.php:103
-#: /tmp/cache/i18n/guest.home.html.php:108
+#: /tmp/cache/i18n/changelog.html.php:103 /tmp/cache/i18n/guest.home.html.php:108
 msgid "Light bulb"
 msgstr "Ampoule"
 
@@ -89,8 +86,7 @@ msgstr "Documentation"
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:138
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:138
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:138
-#: /tmp/cache/i18n/layout.html.php:325
-#: src/classes/Guest/ViewsController.php:149
+#: /tmp/cache/i18n/layout.html.php:325 src/classes/Guest/ViewsController.php:149
 msgid "About"
 msgstr "À propos"
 
@@ -168,11 +164,9 @@ msgstr "Tu as demandé un nouveau mot de passe pour ton compte."
 
 #: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:61
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:146
-msgid ""
-"Click on the button below to confirm your request and choose a new password."
+msgid "Click on the button below to confirm your request and choose a new password."
 msgstr ""
-"Clique sur le bouton ci-dessous pour confirmer ta demande et choisir un mot "
-"de passe."
+"Clique sur le bouton ci-dessous pour confirmer ta demande et choisir un mot de passe."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:43
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:55
@@ -186,7 +180,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:275
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:294
 msgid "Validate your email"
-msgstr "Valide ton mél"
+msgstr "Valide ton courriel"
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:59
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:144
@@ -197,33 +191,30 @@ msgstr "Tu y es presque !"
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:146
 msgid "Click on the button below to validate your email."
-msgstr "Clique sur le bouton ci-dessous pour valider ton mél."
+msgstr "Clique sur le bouton ci-dessous pour valider ton courriel."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:63
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:148
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:47
 msgid "Then the administrator will be able to validate your account."
-msgstr "Une fois ton mél confirmé, l’administrateur pourra valider ton compte."
+msgstr "Une fois ton courriel confirmé, l’administrateur pourra valider ton compte."
 
 #: /tmp/cache/i18n/emails/users.activated-account.txt.php:47
 msgid "Copy the following URL into your favorite web browser to log in."
-msgstr ""
-"Copie cette URL dans le navigateur Internet de ton choix pour t’identifier."
+msgstr "Copie cette URL dans le navigateur Internet de ton choix pour t’identifier."
 
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:45
 msgid ""
-"Copy the following URL into your favorite web browser to confirm your reset "
-"and choose a new password."
+"Copy the following URL into your favorite web browser to confirm your reset and "
+"choose a new password."
 msgstr ""
-"Copie cette URL dans le navigateur Internet de ton choix pour confirmer ta "
-"demande et choisir un mot de passe."
+"Copie cette URL dans le navigateur Internet de ton choix pour confirmer ta demande "
+"et choisir un mot de passe."
 
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:45
-msgid ""
-"Copy the following URL into your favorite web browser to validate your email."
+msgid "Copy the following URL into your favorite web browser to validate your email."
 msgstr ""
-"Copie cette URL dans le navigateur Internet de ton choix pour valider ton "
-"mél."
+"Copie cette URL dans le navigateur Internet de ton choix pour valider ton courriel."
 
 #: /tmp/cache/i18n/error.html.php:58
 msgid "Happiness is not Found!"
@@ -243,35 +234,29 @@ msgstr ""
 
 #: /tmp/cache/i18n/errors.401.html.php:54
 msgid ""
-"Hoping your happiness won't be much affected, it seems you are not "
-"authorized to go this path!"
+"Hoping your happiness won't be much affected, it seems you are not authorized to go "
+"this path!"
 msgstr ""
-"En espérant ne pas affecter ton moral, il semblerait que ce chemin ne te "
-"soit pas autorisé !"
+"En espérant ne pas affecter ton moral, il semblerait que ce chemin ne te soit pas "
+"autorisé !"
 
 #: /tmp/cache/i18n/errors.wip.html.php:53
-msgid ""
-"Hoping your happiness won't be much affected, this page is 'Work In "
-"Progress'!"
-msgstr ""
-"En espérant ne pas affecter ton moral, cette page est ‘en construction’ !"
+msgid "Hoping your happiness won't be much affected, this page is 'Work In Progress'!"
+msgstr "En espérant ne pas affecter ton moral, cette page est ‘en construction’ !"
 
 #: /tmp/cache/i18n/errors.wip.html.php:61
 msgid "And maybe to help you keeping the good mood..."
 msgstr "Et pour t’aider à conserver ta bonne humeur..."
 
-#: /tmp/cache/i18n/errors.wip.html.php:65
-#: src/classes/Guest/ViewsController.php:58
+#: /tmp/cache/i18n/errors.wip.html.php:65 src/classes/Guest/ViewsController.php:58
 msgid "Work In Progress"
 msgstr "En construction"
 
-#: /tmp/cache/i18n/guest.about.html.php:53
-#: /tmp/cache/i18n/guest.about.html.php:68
+#: /tmp/cache/i18n/guest.about.html.php:53 /tmp/cache/i18n/guest.about.html.php:68
 msgid "About this product"
 msgstr "À propos de ce produit"
 
-#: /tmp/cache/i18n/guest.about.html.php:57
-#: /tmp/cache/i18n/guest.about.html.php:213
+#: /tmp/cache/i18n/guest.about.html.php:57 /tmp/cache/i18n/guest.about.html.php:213
 msgid "About the author"
 msgstr "À propos de l'auteur"
 
@@ -281,28 +266,27 @@ msgstr "Genèse"
 
 #: /tmp/cache/i18n/guest.about.html.php:80
 msgid ""
-"Informally inquiring the mood of my teams, has always been one of my "
-"'management' pillars."
+"Informally inquiring the mood of my teams, has always been one of my 'management' "
+"pillars."
 msgstr ""
-"Recueillir de manière informelle la santé morale de mes équipes, a toujours "
-"été une de mes priorités."
+"Recueillir de manière informelle la santé morale de mes équipes, a toujours été une "
+"de mes priorités."
 
 #: /tmp/cache/i18n/guest.about.html.php:83
 msgid ""
-"That started with some~ish beers at the pubs then I had some official budget "
-"for the teams lunch: a revolution for some companies!"
+"That started with some~ish beers at the pubs then I had some official budget for the "
+"teams lunch: a revolution for some companies!"
 msgstr ""
-"Cela a commencé par des bonnes soirées aux pubs et puis j’ai obtenu un "
-"budget pour des repas d’équipes : une révolution pour certaines boîtes !"
+"Cela a commencé par des bonnes soirées aux pubs et puis j’ai obtenu un budget pour "
+"des repas d’équipes : une révolution pour certaines boîtes !"
 
 #: /tmp/cache/i18n/guest.about.html.php:86
 msgid ""
-"Though I had a clear picture of the team and desiderata from each "
-"individuals, I had no data to back me up when debating with my managers."
+"Though I had a clear picture of the team and desiderata from each individuals, I had "
+"no data to back me up when debating with my managers."
 msgstr ""
-"J’avais certes une idée précise de chaque équipe et des desiderata "
-"individuels, je n’avais aucune données tangible pour les défendre auprès de "
-"ma hiérarchie."
+"J’avais certes une idée précise de chaque équipe et des desiderata individuels, je "
+"n’avais aucune données tangible pour les défendre auprès de ma hiérarchie."
 
 #: /tmp/cache/i18n/guest.about.html.php:93
 msgid "Data requested"
@@ -312,13 +296,12 @@ msgstr "Données requises"
 #, php-format
 msgid "New country (the USA %s), new company (%s), I needed official data."
 msgstr ""
-"Nouveau pays (les États-Unis %s), nouvelle entreprise (%s), j’avais besoin "
-"de données."
+"Nouveau pays (les États-Unis %s), nouvelle entreprise (%s), j’avais besoin de "
+"données."
 
 #: /tmp/cache/i18n/guest.about.html.php:112
 msgid "Beyond the data, I was missing the trend on my teams' mood."
-msgstr ""
-"Au delà des données, il me manquait la tendance du moral de mes équipes."
+msgstr "Au delà des données, il me manquait la tendance du moral de mes équipes."
 
 #: /tmp/cache/i18n/guest.about.html.php:120
 #, php-format
@@ -326,32 +309,32 @@ msgid ""
 "I started officially asking my team via a biweekly survey via %s, then I was "
 "compiling the results on an Excel Sheet."
 msgstr ""
-"J’ai commencé officiellement à sonder mon équipe toutes les 2 semaines via "
-"%s, ensuite je compilais les résultats sur Excel."
+"J’ai commencé officiellement à sonder mon équipe toutes les 2 semaines via %s, "
+"ensuite je compilais les résultats sur Excel."
 
 #: /tmp/cache/i18n/guest.about.html.php:131
 msgid ""
-"Patty helped me with the perfect wording! The happiness survey quickly "
-"became an happy routine."
+"Patty helped me with the perfect wording! The happiness survey quickly became an "
+"happy routine."
 msgstr ""
-"Patty m’a aidé pour trouver les mots ! Le “happiness survey” est rapidement "
-"devenu une routine “happy”."
+"Patty m’a aidé pour trouver les mots ! Le “happiness survey” est rapidement devenu "
+"une routine “happy”."
 
 #: /tmp/cache/i18n/guest.about.html.php:134
 msgid ""
-"Discussing with the team of the trend and how to counter any downhill "
-"shifting has been fruitful."
+"Discussing with the team of the trend and how to counter any downhill shifting has "
+"been fruitful."
 msgstr ""
-"Parler avec l’équipe de la tendance et comment contrer des mauvaises pentes "
-"a été très fructueux."
+"Parler avec l’équipe de la tendance et comment contrer des mauvaises pentes a été "
+"très fructueux."
 
 #: /tmp/cache/i18n/guest.about.html.php:137
 msgid ""
-"Furthermore, the chart pinpoint the team's frustration. It becomes a "
-"powerful tool to reach out the leadership management."
+"Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool "
+"to reach out the leadership management."
 msgstr ""
-"Par ailleurs, le graphique met en exergue la frustration de l’équipe. Cela "
-"devient un outil persuasif auprès de la hiérarchie."
+"Par ailleurs, le graphique met en exergue la frustration de l’équipe. Cela devient "
+"un outil persuasif auprès de la hiérarchie."
 
 #: /tmp/cache/i18n/guest.about.html.php:145
 msgid "This product"
@@ -361,25 +344,24 @@ msgstr "Ce produit"
 #, php-format
 msgid "Why creating a product if %s and Excel work well, you might wonder..."
 msgstr ""
-"Tu pourrait te demander pourquoi créer un produit si %s et Excel "
-"fonctionnent..."
+"Tu pourrait te demander pourquoi créer un produit si %s et Excel fonctionnent..."
 
 #: /tmp/cache/i18n/guest.about.html.php:164
 msgid ""
-"Well, first of, for any reasons, I've never been able to get on the same "
-"Excel Sheet a bubble chart and the trend."
+"Well, first of, for any reasons, I've never been able to get on the same Excel Sheet "
+"a bubble chart and the trend."
 msgstr ""
-"La première raison et que je n’ai jamais été capable de placer le bulbe "
-"chart et la courbe de tendance sur le même graphique Excel."
+"La première raison et que je n’ai jamais été capable de placer le bulbe chart et la "
+"courbe de tendance sur le même graphique Excel."
 
 #: /tmp/cache/i18n/guest.about.html.php:172
 #, php-format
 msgid ""
-"As a user of %s, I love to see the trend with the 'width' of the spectrum, "
-"which also was difficult to get via Excel."
+"As a user of %s, I love to see the trend with the 'width' of the spectrum, which "
+"also was difficult to get via Excel."
 msgstr ""
-"En tant qu’utilisateur de %s, j’adore vérifier ma courbe avec notamment la "
-"largeur du spectre, qui été également difficile à avoir sous Excel."
+"En tant qu’utilisateur de %s, j’adore vérifier ma courbe avec notamment la largeur "
+"du spectre, qui été également difficile à avoir sous Excel."
 
 #: /tmp/cache/i18n/guest.about.html.php:183
 msgid "Eventually, I guess I missed coding!"
@@ -485,8 +467,7 @@ msgstr "Plus à propos de moi"
 msgid "Feel free to contact me: "
 msgstr "N’hésite pas à me contacter : "
 
-#: /tmp/cache/i18n/guest.about.html.php:327
-#: /tmp/cache/i18n/guest.contact.html.php:95
+#: /tmp/cache/i18n/guest.about.html.php:327 /tmp/cache/i18n/guest.contact.html.php:95
 msgid "LinkedIn profile"
 msgstr "Profil LinkedIn"
 
@@ -498,7 +479,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:69
 msgid "Feel free to contact me via Twitter, emails or LinkedIn: "
-msgstr "N’hésite pas à me contacter via Twitter, adresses mél ou LinkedIn : "
+msgstr "N’hésite pas à me contacter via Twitter, adresse courriel ou LinkedIn : "
 
 #: /tmp/cache/i18n/guest.contact.html.php:81
 msgid "Tweet to %twitterSmileAgile%"
@@ -509,8 +490,7 @@ msgid "Follow %twitterSmileAgile%"
 msgstr "Suivre %twitterSmileAgile%"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:58
-#: /tmp/cache/i18n/guest.home.html.php:149
-#: /tmp/cache/i18n/guest.home.html.php:186
+#: /tmp/cache/i18n/guest.home.html.php:149 /tmp/cache/i18n/guest.home.html.php:186
 msgid "Scrum Master: Step by step"
 msgstr "Scrum Master : pas à pas"
 
@@ -530,8 +510,7 @@ msgid "Coding"
 msgstr "Code"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:74
-#: /tmp/cache/i18n/guest.documentation.html.php:332
-#: /tmp/cache/i18n/user.html.php:278
+#: /tmp/cache/i18n/guest.documentation.html.php:332 /tmp/cache/i18n/user.html.php:278
 msgid "Roles"
 msgstr "Roles"
 
@@ -541,22 +520,20 @@ msgstr "Traductions"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:96
 msgid ""
-"Motto: must provide the confidence to the users their input is anonymous and "
-"useful for their scrum master."
+"Motto: must provide the confidence to the users their input is anonymous and useful "
+"for their scrum master."
 msgstr ""
-"Devise : convaincre les membres de l'équipe que leurs données sont anonymes "
-"et utiles pour leur scrum master."
+"Devise : convaincre les membres de l'équipe que leurs données sont anonymes et "
+"utiles pour leur scrum master."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:103
 msgid "'Regular' user"
 msgstr "Utilisateur “standard”"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:108
-msgid ""
-"The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
+msgid "The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
 msgstr ""
-"Chaque membre de l’équipe reçoit une URL partagée par sont scrum master, par "
-"ex. : "
+"Chaque membre de l’équipe reçoit une URL partagée par sont scrum master, par ex. : "
 
 #: /tmp/cache/i18n/guest.documentation.html.php:115
 msgid "This basic web page invites the member to vote: "
@@ -566,15 +543,14 @@ msgstr "Cette page web simple invite chacun à coter : "
 msgid "Vote form"
 msgstr "Formulaire de vote"
 
-#: /tmp/cache/i18n/guest.documentation.html.php:126
-#: src/classes/Auth/Acl.php:208
+#: /tmp/cache/i18n/guest.documentation.html.php:126 src/classes/Auth/Acl.php:208
 msgid "Scrum Master"
 msgstr "Scrum Master"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:131
 msgid ""
-"As a scrum master, you have a dashboard of your teams to manage them and "
-"their surveys, desktop view:"
+"As a scrum master, you have a dashboard of your teams to manage them and their "
+"surveys, desktop view:"
 msgstr ""
 "En tant que scrum master, un tableau de bord récapitule tes équipes avec les "
 "statistiques des sondages passés en en cours, vue desktop :"
@@ -608,11 +584,10 @@ msgstr "Note"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:158
 msgid ""
-"The clipboard icon copies the comments and votes. The checkbox emphasis the "
-"comments."
+"The clipboard icon copies the comments and votes. The checkbox emphasis the comments."
 msgstr ""
-"L'icône presse-papiers copie les commentaires et les votes. La case à cocher "
-"extrait les commentaires."
+"L'icône presse-papiers copie les commentaires et les votes. La case à cocher extrait "
+"les commentaires."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:164
 msgid "And of course you can follow the trend of your team's happiness:"
@@ -623,11 +598,10 @@ msgid "Happiness chart"
 msgstr "Graphique de la bonne humeur"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:185
-msgid ""
-"Data Privacy and anonymous votes are the key of getting actual feedback."
+msgid "Data Privacy and anonymous votes are the key of getting actual feedback."
 msgstr ""
-"Le respect de la vie privée et de l’anonymat des votes sont la clé pour "
-"garantir des réponses honnêtes."
+"Le respect de la vie privée et de l’anonymat des votes sont la clé pour garantir des "
+"réponses honnêtes."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:191
 msgid "Cookie"
@@ -635,11 +609,9 @@ msgstr "Cookie"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:196
 #: /tmp/cache/i18n/guest.home.html.php:323
-msgid ""
-"One cookie is used to store the authentication token when you are logged in."
+msgid "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
-"Un cookie est utilisé pour stocker le jeton d’authentification une fois "
-"identifié."
+"Un cookie est utilisé pour stocker le jeton d’authentification une fois identifié."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:199
 #: /tmp/cache/i18n/guest.home.html.php:326
@@ -649,19 +621,18 @@ msgstr "Ceci ne s’applique qu’aux scrum masters."
 #: /tmp/cache/i18n/guest.documentation.html.php:202
 #: /tmp/cache/i18n/guest.home.html.php:332
 msgid ""
-"Another cookie is used to store the language you select when clicking on the "
-"footer."
+"Another cookie is used to store the language you select when clicking on the footer."
 msgstr ""
-"Un second cookie est utilisé pour conserver la langue sélectionnée depuis le "
-"pied de page."
+"Un second cookie est utilisé pour conserver la langue sélectionnée depuis le pied de "
+"page."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:205
 msgid ""
-"In short, if you do not change the default language and are not a scrum "
-"master, no cookies is set!"
+"In short, if you do not change the default language and are not a scrum master, no "
+"cookies is set!"
 msgstr ""
-"En somme, si tu ne changes pas ta langue par défaut et que tu n’es pas un "
-"scrum master, aucun cookie ne sera placé !"
+"En somme, si tu ne changes pas ta langue par défaut et que tu n’es pas un scrum "
+"master, aucun cookie ne sera placé !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:208
 msgid "Hence, cookies are absolutely not required to vote."
@@ -674,14 +645,14 @@ msgstr "Stockage local"
 #: /tmp/cache/i18n/guest.documentation.html.php:220
 msgid "Local Storage is used to gently prevent a user from voting twice."
 msgstr ""
-"Le stockage local est utilisé pour empêcher un utilisateur de voter 2 fois "
-"pour le même sondage."
+"Le stockage local est utilisé pour empêcher un utilisateur de voter 2 fois pour le "
+"même sondage."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:223
 msgid "Only the UUID of the survey is put, no data entered by the user is set."
 msgstr ""
-"Seul le UUID du sondage y est placé, aucune donnée saisie par l’utilisateur "
-"n’y est stockée."
+"Seul le UUID du sondage y est placé, aucune donnée saisie par l’utilisateur n’y est "
+"stockée."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:241
 msgid "PHP is a controversial language... even better!"
@@ -693,8 +664,7 @@ msgstr "PHP"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:252
 msgid "I chose PHP because it's by far the language I know the best."
-msgstr ""
-"J’ai choisis ce langage car il est de loin celui que je maîtrise le mieux."
+msgstr "J’ai choisis ce langage car il est de loin celui que je maîtrise le mieux."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:255
 msgid "That being said, it's been a while since I coded for real!"
@@ -702,8 +672,7 @@ msgstr "Cela dit, je n’ai pas codé depuis un bail !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:258
 msgid "I wanted a quick win with a REST implementation."
-msgstr ""
-"Je voulais un “truc qui marche rapidement” avec un implémentation REST."
+msgstr "Je voulais un “truc qui marche rapidement” avec un implémentation REST."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:265
 #, php-format
@@ -717,14 +686,13 @@ msgstr "Slim était un choix simple."
 #: /tmp/cache/i18n/guest.documentation.html.php:280
 msgid "Weeks in, weeks out, I asked my teams to use a cURL command to vote."
 msgstr ""
-"Les semaines passants, j’ai demandé à mes équipes d’utiliser une commande "
-"cURL pout voter."
+"Les semaines passants, j’ai demandé à mes équipes d’utiliser une commande cURL pout "
+"voter."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:283
 msgid "That was a great success with my developers, not really for my POs!"
 msgstr ""
-"C’était un succès total auprès de mes développeurs, beaucoup moins avec mes "
-"POs !"
+"C’était un succès total auprès de mes développeurs, beaucoup moins avec mes POs !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:286
 msgid "It was time to create a user friendly web page for them."
@@ -740,21 +708,18 @@ msgid "PHP is still often taken has a second (or 3rd!) class language."
 msgstr "PHP est encore moqué, un langage de seconde zone."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:306
-msgid ""
-"I did my best as a PHP architect within ADP to elevate the best practices."
+msgid "I did my best as a PHP architect within ADP to elevate the best practices."
 msgstr ""
-"J’ai fais de mon mieux en tant qu’architecte PHP au sein d’ADP pour utiliser "
-"les meilleures pratiques logicielles."
+"J’ai fais de mon mieux en tant qu’architecte PHP au sein d’ADP pour utiliser les "
+"meilleures pratiques logicielles."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:309
 msgid ""
-"We were not ashamed at all when comparing the code base of the other "
-"legitimate 'Java' teams, especially when comparing the performance and "
-"scaling!"
+"We were not ashamed at all when comparing the code base of the other legitimate "
+"'Java' teams, especially when comparing the performance and scaling!"
 msgstr ""
-"Nous n’avions pas à rougir de la comparaison des codes sources avec les "
-"équipes légitimes ‘Java’, en particulier en comparant les performance et "
-"montée en charge !"
+"Nous n’avions pas à rougir de la comparaison des codes sources avec les équipes "
+"légitimes ‘Java’, en particulier en comparant les performance et montée en charge !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:316
 msgid "Swagger"
@@ -774,16 +739,15 @@ msgstr "GUEST"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:350
 msgid "That's the default role, obviously with no need to log in."
-msgstr ""
-"C’est le rôle par défaut, avec évidemment, aucun besoin de s’identifier."
+msgstr "C’est le rôle par défaut, avec évidemment, aucun besoin de s’identifier."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:353
 msgid ""
-"Guests can see the information (including this page!), but above all: can "
-"vote via the link created by the scrum master."
+"Guests can see the information (including this page!), but above all: can vote via "
+"the link created by the scrum master."
 msgstr ""
-"Les invités peuvent voir les informations (dont cette page !), mais par "
-"dessus tout : peuvent voter grâce au lien Internet créé par le scrum master."
+"Les invités peuvent voir les informations (dont cette page !), mais par dessus "
+"tout : peuvent voter grâce au lien Internet créé par le scrum master."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:360
 msgid "TEAMS.OWNER"
@@ -791,8 +755,8 @@ msgstr "TEAMS.OWNER"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:365
 msgid ""
-"Basically the Scrum Master. This role allows the scrum master to manage her/"
-"his teams, manage the surveys and get the charts."
+"Basically the Scrum Master. This role allows the scrum master to manage her/his "
+"teams, manage the surveys and get the charts."
 msgstr ""
 "Autrement nommé le scrum master. Ce rôle permet au scrum master de gérer ses "
 "équipes, les sondages et de visualiser les graphiques."
@@ -803,11 +767,11 @@ msgstr "TEAMS.ADMIN"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:377
 msgid ""
-"This role allows the logged user to edit any teams, even if this user is not "
-"the owner."
+"This role allows the logged user to edit any teams, even if this user is not the "
+"owner."
 msgstr ""
-"Ce rôle autorise l’administrateur à modifier toutes les équipes, y compris "
-"celles dont il/elle n’est pas le/la propriétaire."
+"Ce rôle autorise l’administrateur à modifier toutes les équipes, y compris celles "
+"dont il/elle n’est pas le/la propriétaire."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:384
 msgid "ORGANIZATIONS.OWNER"
@@ -818,8 +782,8 @@ msgid ""
 "A Scrum Master of multiple teams or a director level. This role enables the "
 "organization view and an access to the aggregated chart."
 msgstr ""
-"Un scrum master de plusieurs équipes ou un niveau directeur. Ce rôle donne "
-"accès à la vue des départements et ainsi au graphique agrégé."
+"Un scrum master de plusieurs équipes ou un niveau directeur. Ce rôle donne accès à "
+"la vue des départements et ainsi au graphique agrégé."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:396
 msgid "ORGANIZATIONS.ADMIN"
@@ -827,11 +791,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:401
 msgid ""
-"This role allows the logged user to edit any organizations, even if this "
-"user is not the owner."
+"This role allows the logged user to edit any organizations, even if this user is not "
+"the owner."
 msgstr ""
-"Ce rôle autorise l’administrateur à modifier tous les départements, y "
-"compris ceeux dont il/elle n’est pas le/la propriétaire."
+"Ce rôle autorise l’administrateur à modifier tous les départements, y compris ceeux "
+"dont il/elle n’est pas le/la propriétaire."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:408
 msgid "USERS.ADMIN"
@@ -840,8 +804,8 @@ msgstr "USERS.ADMIN"
 #: /tmp/cache/i18n/guest.documentation.html.php:413
 msgid "This role allows the logged user to approve the self-registered users."
 msgstr ""
-"Ce rôle autorise l’administrateur à approuver les comptes des utilisateurs "
-"s’étant enregistré."
+"Ce rôle autorise l’administrateur à approuver les comptes des utilisateurs s’étant "
+"enregistré."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:426
 msgid "Translation"
@@ -849,8 +813,7 @@ msgstr "Traduction"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:433
 msgid "Willing to help and support a new language? You are more than welcome!"
-msgstr ""
-"Prêt à aider et supporter une nouvelle langue ? Tu es plus que bienvenue !"
+msgstr "Prêt à aider et supporter une nouvelle langue ? Tu es plus que bienvenue !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:439
 msgid "Format"
@@ -859,11 +822,11 @@ msgstr "Format"
 #: /tmp/cache/i18n/guest.documentation.html.php:447
 #, php-format
 msgid ""
-"Not a big fan of re-inventing the wheel. I've been using %s for years and it "
-"helped me so greatly that I haven't tried to challenge it!"
+"Not a big fan of re-inventing the wheel. I've been using %s for years and it helped "
+"me so greatly that I haven't tried to challenge it!"
 msgstr ""
-"Toujours pas partisan de réinventer la roue. J’ai utilisé %s pendant des "
-"années et m’a tant été utile que je ne me suis pas posé de question !"
+"Toujours pas partisan de réinventer la roue. J’ai utilisé %s pendant des années et "
+"m’a tant été utile que je ne me suis pas posé de question !"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:460
 msgid "Tooling"
@@ -872,18 +835,16 @@ msgstr "Outils"
 #: /tmp/cache/i18n/guest.documentation.html.php:468
 #, php-format
 msgid ""
-"Of course you can edit the %s files manually but I personally like the help "
-"of tools."
+"Of course you can edit the %s files manually but I personally like the help of tools."
 msgstr ""
-"Tu peux bien évidemment éditer les fichiers %s à la main mais je préfère "
-"m’aider d’outils adéquats."
+"Tu peux bien évidemment éditer les fichiers %s à la main mais je préfère m’aider "
+"d’outils adéquats."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:482
 #, php-format
 msgid "In this case, I'm using %s: so useful that I highly suggest it."
 msgstr ""
-"Dans ce cas, j’utilise %s : il est si pratique que je le recommande "
-"chaudement."
+"Dans ce cas, j’utilise %s : il est si pratique que je le recommande chaudement."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:495
 msgid "How To"
@@ -892,11 +853,11 @@ msgstr "Pas à pas"
 #: /tmp/cache/i18n/guest.documentation.html.php:503
 #, php-format
 msgid ""
-"Because the Git repository is not public yet, contact the author to get the "
-"updated %s file."
+"Because the Git repository is not public yet, contact the author to get the updated "
+"%s file."
 msgstr ""
-"Mon repo Git n’est pas encore public, contacte l’auteur pour avoir le "
-"dernier fichier %s."
+"Mon repo Git n’est pas encore public, contacte l’auteur pour avoir le dernier "
+"fichier %s."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:514
 msgid "The process will be using the regular pull request."
@@ -904,11 +865,11 @@ msgstr "Le processus utilisera un Pull Request."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:517
 msgid ""
-"If you are not a developer, requesting and sending the update to the author "
-"can still be used."
+"If you are not a developer, requesting and sending the update to the author can "
+"still be used."
 msgstr ""
-"Si tu n’es pas un développeur, demander et retourner la mise mise à jour à "
-"l’auteur est toujours une option."
+"Si tu n’es pas un développeur, demander et retourner la mise mise à jour à l’auteur "
+"est toujours une option."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:527
 #, php-format
@@ -926,18 +887,18 @@ msgstr "Ouvrir l’outil :"
 #: /tmp/cache/i18n/guest.documentation.html.php:557
 #, php-format
 msgid ""
-"Click the button 'Edit a Translation' and choose the %s file of the language "
-"you'd like to improve:"
+"Click the button 'Edit a Translation' and choose the %s file of the language you'd "
+"like to improve:"
 msgstr ""
-"Clique le bouton ‘Editer une traduction’ et choisis le fichier %s "
-"correspondant à la langue que tu veux améliorer :"
+"Clique le bouton ‘Editer une traduction’ et choisis le fichier %s correspondant à la "
+"langue que tu veux améliorer :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:576
 #, php-format
 msgid "Updating the translations using 'Catalog/Update from the %s file...':"
 msgstr ""
-"Mettre à jour les traductions en utilisant ‘Catalogue/Mettre à jour depuis "
-"le fichier %s…’ :"
+"Mettre à jour les traductions en utilisant ‘Catalogue/Mettre à jour depuis le "
+"fichier %s…’ :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:592
 msgid "Correct/add a missing translation:"
@@ -950,36 +911,32 @@ msgstr ""
 "‘Enregistrer’ :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:608
-msgid ""
-"For a mysterious reason, you might have this error message, simply discard "
-"it:"
+msgid "For a mysterious reason, you might have this error message, simply discard it:"
 msgstr ""
-"Pour une raison qui m’échappe, tu pourrais avoir ce message d’erreur, tu "
-"peux l’ignorer :"
+"Pour une raison qui m’échappe, tu pourrais avoir ce message d’erreur, tu peux "
+"l’ignorer :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:620
 #, php-format
 msgid ""
-"The %s file contains your updates. The tool automatically compile it to a %s "
-"file."
+"The %s file contains your updates. The tool automatically compile it to a %s file."
 msgstr ""
-"Le fichier %s contient tes mises à jour. L’outil le compile automatiquement "
-"en un fichier %s."
+"Le fichier %s contient tes mises à jour. L’outil le compile automatiquement en un "
+"fichier %s."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:630
-msgid ""
-"If you can create a PR, create a translation issue, then a PR referencing it."
+msgid "If you can create a PR, create a translation issue, then a PR referencing it."
 msgstr ""
-"Si tu peux créer un Pull Request, crée une ‘issue’ de traduction, ensuite un "
-"Pull Request s’y référençant."
+"Si tu peux créer un Pull Request, crée une ‘issue’ de traduction, ensuite un Pull "
+"Request s’y référençant."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:633
 msgid ""
-"In case you can not (let's say, the Git Repo is not public yet!), simply "
-"send the author the 2 files."
+"In case you can not (let's say, the Git Repo is not public yet!), simply send the "
+"author the 2 files."
 msgstr ""
-"Si tu ne pouvez pas (mettons que le repository n’est pas encore public !), "
-"envoie simplement les 2 fichiers à l’autre."
+"Si tu ne pouvez pas (mettons que le repository n’est pas encore public !), envoie "
+"simplement les 2 fichiers à l’autre."
 
 #: /tmp/cache/i18n/guest.documentation.html.php:636
 msgid "I'll make sure your name is on the credits."
@@ -1005,8 +962,7 @@ msgstr "Choix de la langue"
 #: /tmp/cache/i18n/guest.documentation.html.php:673
 #, php-format
 msgid "When saving the %s and %s files, the structure has to be followed:"
-msgstr ""
-"En enregistrant les fichiers %s et %s, la structure doit être la suivante :"
+msgstr "En enregistrant les fichiers %s et %s, la structure doit être la suivante :"
 
 #: /tmp/cache/i18n/guest.documentation.html.php:684
 msgid "And the filename has to be:"
@@ -1041,13 +997,13 @@ msgstr "Bienvenue sur SmileAgile.io !"
 msgid "The chemical equation for the happiness is there: "
 msgstr "L’équation du bonheur est ici : "
 
-#: /tmp/cache/i18n/guest.home.html.php:64
-#: /tmp/cache/i18n/guest.home.html.php:66 /tmp/cache/i18n/vote.html.php:71
+#: /tmp/cache/i18n/guest.home.html.php:64 /tmp/cache/i18n/guest.home.html.php:66
+#: /tmp/cache/i18n/vote.html.php:71
 msgid "Unhappy"
 msgstr "Mécontent"
 
-#: /tmp/cache/i18n/guest.home.html.php:71
-#: /tmp/cache/i18n/guest.home.html.php:73 /tmp/cache/i18n/vote.html.php:75
+#: /tmp/cache/i18n/guest.home.html.php:71 /tmp/cache/i18n/guest.home.html.php:73
+#: /tmp/cache/i18n/vote.html.php:75
 msgid "Happy"
 msgstr "Heureux"
 
@@ -1057,11 +1013,10 @@ msgstr "Ce produit vous aidera à mesurer l'humeur/le bonheur de vos équipes !"
 
 #: /tmp/cache/i18n/guest.home.html.php:88
 msgid ""
-"If you are a scrum master (officially or not!), I created this product for "
-"you: "
+"If you are a scrum master (officially or not!), I created this product for you: "
 msgstr ""
-"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu "
-"pour toi : "
+"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu pour "
+"toi : "
 
 #: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:186
 msgid "Read more about this product"
@@ -1073,46 +1028,43 @@ msgstr "En quoi cela m'est utile ?"
 
 #: /tmp/cache/i18n/guest.home.html.php:116
 msgid ""
-"An easy and straightforward tool to gather the happiness level of your "
-"team(s) and their comments."
+"An easy and straightforward tool to gather the happiness level of your team(s) and "
+"their comments."
 msgstr ""
-"Un outil simple et efficace pour mesurer l'humeur/le bonheur de tes équipes "
-"et leurs commentaires."
+"Un outil simple et efficace pour mesurer l'humeur/le bonheur de tes équipes et leurs "
+"commentaires."
 
 #: /tmp/cache/i18n/guest.home.html.php:122
 msgid ""
-"The votes are reflected by a bubble chart and the comments are easy to copy/"
-"paste into your favorite wiki or the tool of your choice."
+"The votes are reflected by a bubble chart and the comments are easy to copy/paste "
+"into your favorite wiki or the tool of your choice."
 msgstr ""
-"Les votes sont posés sur un graphique à bulles et les commentaires sont "
-"faciles à copier/coller dans ton wiki, tableur ou outil de ton choix."
+"Les votes sont posés sur un graphique à bulles et les commentaires sont faciles à "
+"copier/coller dans ton wiki, tableur ou outil de ton choix."
 
 #: /tmp/cache/i18n/guest.home.html.php:125
 msgid ""
-"You choose the wording which matches your team's habits for the survey: "
-"'<em>last sprint</em>', a generic '<em>previous/this week</em>', or an "
-"agnostic '<em>last survey</em>'."
+"You choose the wording which matches your team's habits for the survey: '<em>last "
+"sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last "
+"survey</em>'."
 msgstr ""
 "Tu choisis la formulation appropriée selon l'habitude de ton équipe pour le "
-"sondage : '<em>dernier sprint</em>', un générique '<em>semaine dernière/"
-"cette semaine</em>', ou l'agnostique '<em>dernier sondage</em>'."
+"sondage : '<em>dernier sprint</em>', un générique '<em>semaine dernière/cette "
+"semaine</em>', ou l'agnostique '<em>dernier sondage</em>'."
 
 #: /tmp/cache/i18n/guest.home.html.php:128
 msgid ""
-"Finally, the product provides an 'organization' view to aggregate your "
-"teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an "
-"office."
+"Finally, the product provides an 'organization' view to aggregate your teams: it "
+"gives an <em>upper</em> view, <em>e.g.</em> of a department or an office."
 msgstr ""
-"Enfin, le produit fournit une vue \"organisation\" qui agrège les équipes : "
-"cela donne une vue <em>d'ensemble</em>, par ex. un département ou "
-"l'entreprise."
+"Enfin, le produit fournit une vue \"organisation\" qui agrège les équipes : cela "
+"donne une vue <em>d'ensemble</em>, par ex. un département ou l'entreprise."
 
 #: /tmp/cache/i18n/guest.home.html.php:134
 msgid "See more:"
 msgstr "Pour aller plus loin :"
 
-#: /tmp/cache/i18n/guest.home.html.php:137
-#: /tmp/cache/i18n/guest.home.html.php:252
+#: /tmp/cache/i18n/guest.home.html.php:137 /tmp/cache/i18n/guest.home.html.php:252
 msgid "FAQ"
 msgstr "FAQ"
 
@@ -1196,52 +1148,48 @@ msgstr "Tes commentaires et retours d’expérience sont les bienvenus !"
 #: /tmp/cache/i18n/guest.home.html.php:291
 msgid ""
 "Besides a long lasting bug (preventing your team image to be kept after a "
-"deployment, WIP!), I covered my former teammates needs a well as mine, "
-"including: implementing HTTPS, teams dashboard, morale chart combining "
-"multiple teams and even sharing teams, so you can enjoy some time off."
+"deployment, WIP!), I covered my former teammates needs a well as mine, including: "
+"implementing HTTPS, teams dashboard, morale chart combining multiple teams and even "
+"sharing teams, so you can enjoy some time off."
 msgstr ""
-"Il me reste un bug de longue durée (empêchant de conserver l’image de ton "
-"équipe après un déploiement, résolution en cours !), j’ai couvert les "
-"besoins de mes anciens et actuels collègues, dont : HTTPS est implémenté, "
-"tableau de bord des équipes, graphique du moral combinant plusieurs équipes "
-"et même partage d’équipes, tu peux désormais t’octroyer un peu de temps "
-"libre."
+"Il me reste un bug de longue durée (empêchant de conserver l’image de ton équipe "
+"après un déploiement, résolution en cours !), j’ai couvert les besoins de mes "
+"anciens et actuels collègues, dont : HTTPS est implémenté, tableau de bord des "
+"équipes, graphique du moral combinant plusieurs équipes et même partage d’équipes, "
+"tu peux désormais t’octroyer un peu de temps libre."
 
 #: /tmp/cache/i18n/guest.home.html.php:297
 msgid ""
-"UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the "
-"product, especially the morale chart!"
+"UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, "
+"especially the morale chart!"
 msgstr ""
-"La UI/UX n’est pas mon point fort ! Tes idées et retours sont les bienvenus, "
-"en particulier le graphique !"
+"La UI/UX n’est pas mon point fort ! Tes idées et retours sont les bienvenus, en "
+"particulier le graphique !"
 
 #: /tmp/cache/i18n/guest.home.html.php:304
 msgid "Are the votes really anonymous?"
 msgstr "Les votes sont-ils vraiment anonymes ?"
 
 #: /tmp/cache/i18n/guest.home.html.php:309
-msgid ""
-"Absolutely! It's actually a strong requirement I don't want to debate on."
-msgstr ""
-"Absolument ! C’est d’ailleurs un pré-requis sur lequel je ne transigerai pas."
+msgid "Absolutely! It's actually a strong requirement I don't want to debate on."
+msgstr "Absolument ! C’est d’ailleurs un pré-requis sur lequel je ne transigerai pas."
 
 #: /tmp/cache/i18n/guest.home.html.php:312
 msgid ""
-"As a scrum master, you should guess who voted what anyway. The goal of this "
-"tool is to leverage the data via a relevant chart to speak to your "
-"management."
+"As a scrum master, you should guess who voted what anyway. The goal of this tool is "
+"to leverage the data via a relevant chart to speak to your management."
 msgstr ""
-"En tant que scrum master, tu as sans doute une bonne idée de qui a voté "
-"quoi. L’objectif de cet outil est de tirer parti des votes via à un "
-"graphique pertinent pour défendre ton équipe auprès de ton management."
+"En tant que scrum master, tu as sans doute une bonne idée de qui a voté quoi. "
+"L’objectif de cet outil est de tirer parti des votes via à un graphique pertinent "
+"pour défendre ton équipe auprès de ton management."
 
 #: /tmp/cache/i18n/guest.home.html.php:315
 msgid ""
-"The local storage is used to avoid voting twice. Only the survey UUID is "
-"stored, not even the actual vote neither the comment."
+"The local storage is used to avoid voting twice. Only the survey UUID is stored, not "
+"even the actual vote neither the comment."
 msgstr ""
-"Le stockage local est utilisé pour éviter de voter 2 fois. Seul le UUID du "
-"sondage est enregistré, ni le vote ni le commentaire le sont."
+"Le stockage local est utilisé pour éviter de voter 2 fois. Seul le UUID du sondage "
+"est enregistré, ni le vote ni le commentaire le sont."
 
 #: /tmp/cache/i18n/guest.home.html.php:320
 msgid "Completing the local storage topic: the cookies."
@@ -1249,8 +1197,7 @@ msgstr "Pour clôre le chapitre sur le stockage local : les cookies."
 
 #: /tmp/cache/i18n/guest.home.html.php:329
 msgid "Nevertheless, scrum masters can anonymously vote too!"
-msgstr ""
-"Cela dit, les scrum masters peuvent voter de manière anonyme également !"
+msgstr "Cela dit, les scrum masters peuvent voter de manière anonyme également !"
 
 #: /tmp/cache/i18n/guest.home.html.php:338
 msgid "More about the storage usage"
@@ -1278,20 +1225,18 @@ msgstr "Si le code est open source, AWS n’est pas gratuit pour autant !"
 
 #: /tmp/cache/i18n/guest.home.html.php:368
 msgid ""
-"I'm planning on proposing a cheap pricing, not to make tons of profit "
-"(well... I wouldn't be against it!), at least to balance my AWS bill."
+"I'm planning on proposing a cheap pricing, not to make tons of profit (well... I "
+"wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
-"Je réfléchis à une grille tarifaire avantageuse, non pas pour devenir "
-"millionnaire (même si je n’aurai rien contre !), mais juste pour équilibrer "
-"ma facture AWS."
+"Je réfléchis à une grille tarifaire avantageuse, non pas pour devenir millionnaire "
+"(même si je n’aurai rien contre !), mais juste pour équilibrer ma facture AWS."
 
 #: /tmp/cache/i18n/guest.home.html.php:371
 msgid ""
-"My Git repository is not public yet, I need to fix some code I'm ashamed of "
-"first!"
+"My Git repository is not public yet, I need to fix some code I'm ashamed of first!"
 msgstr ""
-"Mon repository Git n’est pas public, je dois d’abord des bouts de code dont "
-"j’ai honte !"
+"Mon repository Git n’est pas public, je dois d’abord des bouts de code dont j’ai "
+"honte !"
 
 #: /tmp/cache/i18n/guest.pricing.html.php:69
 msgid "No more pricing information!"
@@ -1299,11 +1244,11 @@ msgstr "Plus d'informations tarifaires !"
 
 #: /tmp/cache/i18n/guest.pricing.html.php:77
 msgid ""
-"The purpose of this tool is to be helpful and used by as many team leads as "
-"possible to get extra insight on their teams."
+"The purpose of this tool is to be helpful and used by as many team leads as possible "
+"to get extra insight on their teams."
 msgstr ""
-"L'objectif de cet outil est d’être utile et utilisé par autant de managers "
-"que possible pour leur donner une nouvelle perspective."
+"L'objectif de cet outil est d’être utile et utilisé par autant de managers que "
+"possible pour leur donner une nouvelle perspective."
 
 #: /tmp/cache/i18n/guest.pricing.html.php:80
 msgid "Requesting a payment was contradicting this vision."
@@ -1315,15 +1260,14 @@ msgstr "Pourquoi les managers auraient à payer pour aider leur entreprise ?"
 
 #: /tmp/cache/i18n/guest.pricing.html.php:90
 msgid ""
-"I'll create a 'Become a SmileAgile sponsor', so the companies can "
-"participate in the hosting of the service."
+"I'll create a 'Become a SmileAgile sponsor', so the companies can participate in the "
+"hosting of the service."
 msgstr ""
 "Je vais créer une page 'Devenez un sponsor SmileAgile ', à destination des "
 "entreprises, pour quelles puissent contribuer à l'hébergement du service."
 
 #: /tmp/cache/i18n/guest.pricing.html.php:95
-msgid ""
-"As usual, I'm more than happy to reply to any of your questions and feedback:"
+msgid "As usual, I'm more than happy to reply to any of your questions and feedback:"
 msgstr ""
 "Comme d'habitude, je suis à ta disposition pour répondre à tes questions et "
 "commentaires :"
@@ -1379,10 +1323,10 @@ msgid "My teams"
 msgstr "Mes équipes"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:132
-#: /tmp/cache/i18n/organization.html.php:278
-#: /tmp/cache/i18n/poker.cards.html.php:86 /tmp/cache/i18n/survey.html.php:258
-#: /tmp/cache/i18n/team.html.php:412 /tmp/cache/i18n/user.html.php:630
-#: /tmp/cache/i18n/user.html.php:681 /tmp/cache/i18n/users.auth.html.php:155
+#: /tmp/cache/i18n/organization.html.php:278 /tmp/cache/i18n/poker.cards.html.php:86
+#: /tmp/cache/i18n/survey.html.php:258 /tmp/cache/i18n/team.html.php:412
+#: /tmp/cache/i18n/user.html.php:630 /tmp/cache/i18n/user.html.php:681
+#: /tmp/cache/i18n/users.auth.html.php:155
 #: /tmp/cache/i18n/users.forgotten-password.html.php:112
 #: /tmp/cache/i18n/users.reset-password.html.php:221
 #: /tmp/cache/i18n/users.sub-auth.html.php:135
@@ -1399,8 +1343,7 @@ msgstr "Un seul clic pour lancer le processus"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:177
 msgid "First thing first: Click on the top right button: %signUpButton%"
-msgstr ""
-"Avant toute chose : clique sur le bouton en haut à droite : %signUpButton%"
+msgstr "Avant toute chose : clique sur le bouton en haut à droite : %signUpButton%"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:185
 msgid "Registration"
@@ -1444,23 +1387,23 @@ msgstr "Tu y es presque !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:233
 msgid "You'll receive an email shortly to validate your email."
-msgstr "Tu recevras un mél bientôt pour valider ton adresse mél."
+msgstr "Tu recevras un courriel bientôt pour valider ton adresse électronique."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:238
 msgid "Sign up: Email Sent"
-msgstr "Inscription : mél envoyé"
+msgstr "Inscription : courriel envoyé"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:261
 msgid "Let's make sure there is no typo in your email!"
-msgstr "Assurons-nous qu’il n’y a pas d’erreur dans ton adresse mél !"
+msgstr "Assurons-nous qu’il n’y a pas d’erreur dans ton adresse courriel !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:269
 msgid "Check your mailbox"
-msgstr "Vérifie ta boîte mél"
+msgstr "Vérifie ta boîte courriel"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:279
 msgid "You should have received this kind of email,"
-msgstr "Tu devrais recevoir un mél comme ci-dessous,"
+msgstr "Tu devrais recevoir un courriel comme ci-dessous,"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:282
 msgid "click on the button '%validateEmailText%':"
@@ -1468,25 +1411,23 @@ msgstr "Clique sur le bouton ‘%validateEmailText%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:287
 msgid "Sign up: Email received"
-msgstr "Inscription : Mél reçu"
+msgstr "Inscription : Courriel reçu"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:299
 msgid "Type again your credentials and click on '%SubmitText%':"
-msgstr ""
-"Remplis à nouveau tes identifiants de connexion et clique sur ‘%SubmitText"
-"%’ :"
+msgstr "Remplis à nouveau tes identifiants de connexion et clique sur ‘%SubmitText%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:304
 msgid "Sign up: Email validation submit"
-msgstr "Inscription : Confirmation de l’adresse mél"
+msgstr "Inscription : Confirmation de l’adresse courriel"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:309
 msgid "Your email has been confirmed!"
-msgstr "Ton mél a été confirmé !"
+msgstr "Ton courriel a été confirmé !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:314
 msgid "Sign up: Email validated"
-msgstr "Inscription : Adresse mél validé"
+msgstr "Inscription : Adresse courriel validé"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:321
 msgid "Wait for the administrator..."
@@ -1495,25 +1436,21 @@ msgstr "Attends l’administrateur..."
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:326
 msgid "A bit of patience so the administrator review your registration."
 msgstr ""
-"Patiente un peu pour laisser le temps à l’administrateur de vérifier ton "
-"inscription."
+"Patiente un peu pour laisser le temps à l’administrateur de vérifier ton inscription."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:329
-msgid ""
-"Once approved, your account is validated, you'll receive this kind of email:"
+msgid "Once approved, your account is validated, you'll receive this kind of email:"
 msgstr ""
 "Une fois vérifié, ton compte utilisateur est validé, tu recevras ce genre de "
-"mél :"
+"courriel :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
 msgid "Sign up: Activated account mail"
-msgstr "Inscription : mél confirmant l’activation du compte"
+msgstr "Inscription : courriel confirmant l’activation du compte"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
-msgid ""
-"Finally, you can start enjoying the product, just click on '%LogInText%'!"
-msgstr ""
-"Enfin, tu peux de donner aux joies du produit, clique sur ‘%LogInText%’ !"
+msgid "Finally, you can start enjoying the product, just click on '%LogInText%'!"
+msgstr "Enfin, tu peux de donner aux joies du produit, clique sur ‘%LogInText%’ !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:368
 msgid "Assumption: you are logged in."
@@ -1521,19 +1458,18 @@ msgstr "Pré-requis : tu es logué."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:371
 msgid ""
-"If you are logged in and still cannot see '%MyTeamsText%' in the menu, "
-"contact the administrator: you are missing the scrum master role!"
+"If you are logged in and still cannot see '%MyTeamsText%' in the menu, contact the "
+"administrator: you are missing the scrum master role!"
 msgstr ""
 "Si tu es logué mais tu ne vois pas le menu ‘%MyTeamsText%’, contacte "
 "l’administrateur : il te manque le rôle scrum master !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:377
 msgid ""
-"First thing first: click on the '%MyTeamsText%' from the menu to get the "
-"following form."
+"First thing first: click on the '%MyTeamsText%' from the menu to get the following "
+"form."
 msgstr ""
-"Premier pas : clique sur le menu ‘%MyTeamsText%’ pour voir le formulaire "
-"suivant."
+"Premier pas : clique sur le menu ‘%MyTeamsText%’ pour voir le formulaire suivant."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:383
 #: /tmp/cache/i18n/teams-mine.html.php:41
@@ -1549,11 +1485,10 @@ msgid "Create a team: Form"
 msgstr "Créer une équipe: le formulaire"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:397
-msgid ""
-"Put in the team name, you can adjust the pattern naming for the surveys:"
+msgid "Put in the team name, you can adjust the pattern naming for the surveys:"
 msgstr ""
-"Indique le nom de ton équipe, tu peux changer les valeurs par défaut pour le "
-"nommage des sondages :"
+"Indique le nom de ton équipe, tu peux changer les valeurs par défaut pour le nommage "
+"des sondages :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:402
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:422
@@ -1562,11 +1497,11 @@ msgstr "Créer une équipe : Indique le nom de ton équipe"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:412
 msgid ""
-"As of the version 0.41.x, the 'Picture for the team' feature is (still) "
-"iffy... better not using it yet!"
+"As of the version 0.41.x, the 'Picture for the team' feature is (still) iffy... "
+"better not using it yet!"
 msgstr ""
-"Avec la version 0.41.x, l'\"Image pour l'équipe\" est (encore) périlleuse... "
-"mieux vaut attendre avant de l'utiliser !"
+"Avec la version 0.41.x, l'\"Image pour l'équipe\" est (encore) périlleuse... mieux "
+"vaut attendre avant de l'utiliser !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:417
 msgid "You can customize the wording to better suit your habits:"
@@ -1576,57 +1511,52 @@ msgstr "Tu peux personnaliser le texte en fonction de l'usage :"
 msgid "As of the version 0.41.x, you can choose between 4 options:"
 msgstr "Avec la version 0.41.x, tu as le choix entre 4 options :"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:433
-#: /tmp/cache/i18n/team.html.php:285 /tmp/cache/i18n/vote.html.php:198
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:433 /tmp/cache/i18n/team.html.php:285
+#: /tmp/cache/i18n/vote.html.php:198
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
-"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction pendant le "
-"dernier sprint?"
+"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction pendant le dernier "
+"sprint?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:437
-#: /tmp/cache/i18n/team.html.php:289 /tmp/cache/i18n/vote.html.php:308
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:437 /tmp/cache/i18n/team.html.php:289
+#: /tmp/cache/i18n/vote.html.php:308
 msgid "2. What happened during this sprint that made you feel that way?"
-msgstr ""
-"2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
+msgstr "2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443
-#: /tmp/cache/i18n/team.html.php:303 /tmp/cache/i18n/vote.html.php:204
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443 /tmp/cache/i18n/team.html.php:303
+#: /tmp/cache/i18n/vote.html.php:204
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
-"1. Sur une échelle de 0 à 5, quel était ton niveau de satisfaction la "
-"semaine dernière ?"
+"1. Sur une échelle de 0 à 5, quel était ton niveau de satisfaction la semaine "
+"dernière ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:447
-#: /tmp/cache/i18n/team.html.php:307 /tmp/cache/i18n/vote.html.php:314
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:447 /tmp/cache/i18n/team.html.php:307
+#: /tmp/cache/i18n/vote.html.php:314
 msgid "2. What happened the previous week that made you feel that way?"
-msgstr ""
-"2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
+msgstr "2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:453
-#: /tmp/cache/i18n/team.html.php:321 /tmp/cache/i18n/vote.html.php:210
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:453 /tmp/cache/i18n/team.html.php:321
+#: /tmp/cache/i18n/vote.html.php:210
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
-"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction pour cette "
-"semaine ?"
+"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction pour cette semaine ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:457
-#: /tmp/cache/i18n/team.html.php:325 /tmp/cache/i18n/vote.html.php:320
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:457 /tmp/cache/i18n/team.html.php:325
+#: /tmp/cache/i18n/vote.html.php:320
 msgid "2. What happened this week that made you feel that way?"
-msgstr ""
-"2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
+msgstr "2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:463
-#: /tmp/cache/i18n/team.html.php:339 /tmp/cache/i18n/vote.html.php:216
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:463 /tmp/cache/i18n/team.html.php:339
+#: /tmp/cache/i18n/vote.html.php:216
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
-"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction depuis le "
-"dernier sondage ?"
+"1. Sur une échelle de 0 à 5, quel est ton niveau de satisfaction depuis le dernier "
+"sondage ?"
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:467
-#: /tmp/cache/i18n/team.html.php:343 /tmp/cache/i18n/vote.html.php:326
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:467 /tmp/cache/i18n/team.html.php:343
+#: /tmp/cache/i18n/vote.html.php:326
 msgid "2. What happened since the last survey that made you feel that way?"
-msgstr ""
-"2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
+msgstr "2. Quelles circonstances ont affecté ton vote (en positif ou en négatif) ?"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:473
 msgid "Finally click on '%SubmitText%'."
@@ -1693,11 +1623,11 @@ msgstr "Partager le sondage : lien"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:590
 msgid ""
-"That is opening a new window of the survey you just created with this kind "
-"of URL: %surveyURL%. Share it with your teammates:"
+"That is opening a new window of the survey you just created with this kind of URL: "
+"%surveyURL%. Share it with your teammates:"
 msgstr ""
-"Cela ouvre le sondage dans une nouvelle fenêtre avec une URL type : "
-"%surveyURL%. Partage la avec ton équipe :"
+"Cela ouvre le sondage dans une nouvelle fenêtre avec une URL type : %surveyURL%. "
+"Partage la avec ton équipe :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:595
 msgid "Share a survey: The survey"
@@ -1735,8 +1665,7 @@ msgstr "Pré-requis : tu as partagé le sondage avec ton équipe."
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:663
 #, php-format
 msgid ""
-"Once you reached the number of expected votes, click on the %stopButton"
-"% button:"
+"Once you reached the number of expected votes, click on the %stopButton% button:"
 msgstr ""
 "Dès lors que tu as atteint le nombre de votes voulus, clique sur le bouton "
 "%stopButton% :"
@@ -1749,8 +1678,8 @@ msgstr "Fermer le sondage : bouton"
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:678
 msgid "A confirmation modal appears, click on '%closeSurveyText%' to confirm:"
 msgstr ""
-"Une popup modale de confirmation apparait, clique sur ‘%closeSurveyText%’ "
-"pour confirmer :"
+"Une popup modale de confirmation apparait, clique sur ‘%closeSurveyText%’ pour "
+"confirmer :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:688
 msgid "The 'Operations' are back to the %plusButton% button:"
@@ -1779,11 +1708,11 @@ msgstr "Graphique du sondage"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:744
 msgid ""
-"You can save it, the file name is the one you put in your team's settings, e."
-"g. %chartFileName%:"
+"You can save it, the file name is the one you put in your team's settings, e.g. "
+"%chartFileName%:"
 msgstr ""
-"Tu peux l’enregistrer, le nom du fichier est celui indiqué dans les "
-"paramètres de ton équipe, par ex. %chartFileName% :"
+"Tu peux l’enregistrer, le nom du fichier est celui indiqué dans les paramètres de "
+"ton équipe, par ex. %chartFileName% :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:749
 msgid "Save As the chart"
@@ -1791,20 +1720,18 @@ msgstr "Enregistrer sous le graphique"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:754
 msgid ""
-"From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 "
-"vote 4 out of 5."
+"From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 vote 4 out "
+"of 5."
 msgstr ""
-"Sur le graphique à bulles, tu peux voir les votes : 2 votes à 5 sur 5 et 1 "
-"vote à 4 sur 5."
+"Sur le graphique à bulles, tu peux voir les votes : 2 votes à 5 sur 5 et 1 vote à 4 "
+"sur 5."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:757
 msgid "The average and trend will come as soon as you have more surveys."
-msgstr ""
-"La moyenne et la tendance sera affichée dès que tu auras plus de sondages."
+msgstr "La moyenne et la tendance sera affichée dès que tu auras plus de sondages."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:766
-#: /tmp/cache/i18n/teams-mine.html.php:105
-#: /tmp/cache/i18n/teams-mine.html.php:141
+#: /tmp/cache/i18n/teams-mine.html.php:105 /tmp/cache/i18n/teams-mine.html.php:141
 msgid "Comments"
 msgstr "Commentaires"
 
@@ -1818,8 +1745,7 @@ msgid "Survey comments"
 msgstr "Commentaires lors du sondage"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:781
-msgid ""
-"Inside the square brackets, the votes out of 5, followed by its comment."
+msgid "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr "Entre crochets, les votes sur 5, suivi du commentaire."
 
 #: /tmp/cache/i18n/layout.html.php:96
@@ -1828,15 +1754,12 @@ msgid "%s: %s"
 msgstr "%s : %s"
 
 #: /tmp/cache/i18n/layout.html.php:207
-msgid ""
-"This website requires a browser ES6 compatible, it's about time for an "
-"upgrade!"
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
 msgstr ""
-"Ce site nécessite un navigateur compatible avec ES6, il est grand temps de "
-"mettre à jour le tien !"
+"Ce site nécessite un navigateur compatible avec ES6, il est grand temps de mettre à "
+"jour le tien !"
 
-#: /tmp/cache/i18n/layout.html.php:280
-#: src/classes/Organizations/ViewsController.php:41
+#: /tmp/cache/i18n/layout.html.php:280 src/classes/Organizations/ViewsController.php:41
 msgid "My organizations"
 msgstr "Mes départements"
 
@@ -1852,8 +1775,7 @@ msgstr "Plus"
 msgid "Report an issue"
 msgstr "Signaler une anomalie"
 
-#: /tmp/cache/i18n/layout.html.php:362
-#: src/classes/Users/ViewsController.php:218
+#: /tmp/cache/i18n/layout.html.php:362 src/classes/Users/ViewsController.php:218
 msgid "My Profile"
 msgstr "Mon profil"
 
@@ -1867,11 +1789,11 @@ msgstr "Maintenance"
 
 #: /tmp/cache/i18n/layout.html.php:415
 msgid ""
-"A maintenance is on its way. The service is in read only mode so you should "
-"not loose any data."
+"A maintenance is on its way. The service is in read only mode so you should not "
+"loose any data."
 msgstr ""
-"Une mise à jour est en cours. Le service est en mode lecture seule pour ne "
-"pas perdre de données."
+"Une mise à jour est en cours. Le service est en mode lecture seule pour ne pas "
+"perdre de données."
 
 #: /tmp/cache/i18n/layout.html.php:487
 msgid "German"
@@ -1905,11 +1827,11 @@ msgstr "Serbe"
 
 #: /tmp/cache/i18n/organization.html.php:65
 msgid ""
-"An organization this name already exist. Please, choose another name and "
-"submit again."
+"An organization this name already exist. Please, choose another name and submit "
+"again."
 msgstr ""
-"Un département utilisant ce nom existe déjà. Merci de choisir un autre nom "
-"et soumettre à nouveau."
+"Un département utilisant ce nom existe déjà. Merci de choisir un autre nom et "
+"soumettre à nouveau."
 
 #: /tmp/cache/i18n/organization.html.php:71
 msgid "You are not allowed to update this organization!"
@@ -1917,20 +1839,16 @@ msgstr "Tu n'es pas autorisé à modifier cet département  !"
 
 #: /tmp/cache/i18n/organization.html.php:77
 msgid "Sorry, an error occurred when updating this organization."
-msgstr ""
-"Désolé, une erreur est survenue lors de la mise à jour de ce département."
+msgstr "Désolé, une erreur est survenue lors de la mise à jour de ce département."
 
 #: /tmp/cache/i18n/organization.html.php:80 /tmp/cache/i18n/survey.html.php:91
-#: /tmp/cache/i18n/team.export-import.html.php:80
-#: /tmp/cache/i18n/team.html.php:84 /tmp/cache/i18n/teams.html.php:201
-#: /tmp/cache/i18n/teams.html.php:244 /tmp/cache/i18n/user.html.php:97
-#: /tmp/cache/i18n/user.html.php:122
-msgid ""
-"Please, contact your admin for some investigation and/or try in a few "
-"minutes!"
+#: /tmp/cache/i18n/team.export-import.html.php:80 /tmp/cache/i18n/team.html.php:84
+#: /tmp/cache/i18n/teams.html.php:201 /tmp/cache/i18n/teams.html.php:244
+#: /tmp/cache/i18n/user.html.php:97 /tmp/cache/i18n/user.html.php:122
+msgid "Please, contact your admin for some investigation and/or try in a few minutes!"
 msgstr ""
-"Merci de contacter votre administrateur avec le contexte et/ou réessayer "
-"dans quelques minutes !"
+"Merci de contacter votre administrateur avec le contexte et/ou réessayer dans "
+"quelques minutes !"
 
 #: /tmp/cache/i18n/organization.html.php:88
 msgid "Organization's settings"
@@ -1961,8 +1879,7 @@ msgstr "Nombre de jours de décalage :"
 msgid "Number of days to apply for the shift"
 msgstr "Nombre de jours de décalage à appliquer"
 
-#: /tmp/cache/i18n/organization.html.php:140
-#: /tmp/cache/i18n/organization.html.php:181
+#: /tmp/cache/i18n/organization.html.php:140 /tmp/cache/i18n/organization.html.php:181
 msgid "The day shift for the chart is mandatory"
 msgstr "Le décalage en jours pour le graphique est requis"
 
@@ -1986,15 +1903,13 @@ msgstr "Équipes jointes"
 msgid "Teams"
 msgstr "Équipes"
 
-#: /tmp/cache/i18n/organization.html.php:260
-#: /tmp/cache/i18n/teams-mine.html.php:463
+#: /tmp/cache/i18n/organization.html.php:260 /tmp/cache/i18n/teams-mine.html.php:463
 msgid "You have no teams yet."
 msgstr "Tu n'as pas d'équipe."
 
-#: /tmp/cache/i18n/organization.html.php:272
-#: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:406
-#: /tmp/cache/i18n/teams.html.php:277 /tmp/cache/i18n/user.html.php:624
-#: /tmp/cache/i18n/user.html.php:639
+#: /tmp/cache/i18n/organization.html.php:272 /tmp/cache/i18n/survey.html.php:250
+#: /tmp/cache/i18n/team.html.php:406 /tmp/cache/i18n/teams.html.php:277
+#: /tmp/cache/i18n/user.html.php:624 /tmp/cache/i18n/user.html.php:639
 #: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "Cancel"
 msgstr "Annuler"
@@ -2007,21 +1922,17 @@ msgstr "Le département a été modifé."
 msgid "Add a new organization"
 msgstr "Créer un département"
 
-#: /tmp/cache/i18n/organizations.html.php:78
-#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:566
-#: /tmp/cache/i18n/user.html.php:593
+#: /tmp/cache/i18n/organizations.html.php:78 /tmp/cache/i18n/organizations.html.php:91
+#: /tmp/cache/i18n/user.html.php:566 /tmp/cache/i18n/user.html.php:593
 msgid "Organization"
 msgstr "Département"
 
-#: /tmp/cache/i18n/organizations.html.php:82
-#: /tmp/cache/i18n/organizations.html.php:95
-#: /tmp/cache/i18n/teams-mine.html.php:101
-#: /tmp/cache/i18n/teams-mine.html.php:137
+#: /tmp/cache/i18n/organizations.html.php:82 /tmp/cache/i18n/organizations.html.php:95
+#: /tmp/cache/i18n/teams-mine.html.php:101 /tmp/cache/i18n/teams-mine.html.php:137
 msgid "Chart"
 msgstr "Graphique"
 
-#: /tmp/cache/i18n/organizations.html.php:132
-#: /tmp/cache/i18n/teams-mine.html.php:441
+#: /tmp/cache/i18n/organizations.html.php:132 /tmp/cache/i18n/teams-mine.html.php:441
 msgid "View the chart"
 msgstr "Voir le graphique"
 
@@ -2067,14 +1978,13 @@ msgstr "Nb votes"
 #: /tmp/cache/i18n/survey.html.php:180 /tmp/cache/i18n/users.auth.html.php:65
 #: /tmp/cache/i18n/users.forgotten-password.html.php:65
 #: /tmp/cache/i18n/users.reset-password.html.php:115
-#: /tmp/cache/i18n/users.signup.html.php:345
-#: /tmp/cache/i18n/users.sub-auth.html.php:62
+#: /tmp/cache/i18n/users.signup.html.php:345 /tmp/cache/i18n/users.sub-auth.html.php:62
 msgid ""
-"Sorry, an error occurred. Please, contact your admin for some investigation "
-"and/or try in a few minutes!"
+"Sorry, an error occurred. Please, contact your admin for some investigation and/or "
+"try in a few minutes!"
 msgstr ""
-"Désolé, une erreur est survenue. Merci de contacter votre administrateur "
-"avec le contexte et/ou réessayer dans quelques minutes !"
+"Désolé, une erreur est survenue. Merci de contacter votre administrateur avec le "
+"contexte et/ou réessayer dans quelques minutes !"
 
 #: /tmp/cache/i18n/survey.html.php:187
 msgid "This survey already exist. Please, try another name."
@@ -2089,8 +1999,7 @@ msgid "The survey name is is required."
 msgstr "Le nom du sondage est requis."
 
 #: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams-mine.html.php:55
-#: /tmp/cache/i18n/teams-mine.html.php:115
-#: /tmp/cache/i18n/teams-shared.html.php:44
+#: /tmp/cache/i18n/teams-mine.html.php:115 /tmp/cache/i18n/teams-shared.html.php:44
 #: /tmp/cache/i18n/teams-shared.html.php:61 /tmp/cache/i18n/user.html.php:496
 #: /tmp/cache/i18n/user.html.php:523
 msgid "Team"
@@ -2100,25 +2009,22 @@ msgstr "Équipe"
 msgid "Survey's name"
 msgstr "Nom du sondage"
 
-#: /tmp/cache/i18n/team.export-import.html.php:65
-#: /tmp/cache/i18n/team.html.php:69
+#: /tmp/cache/i18n/team.export-import.html.php:65 /tmp/cache/i18n/team.html.php:69
 msgid ""
-"A team with this name already exist. Please, choose another name and submit "
-"again."
+"A team with this name already exist. Please, choose another name and submit again."
 msgstr ""
-"Une équipe utilisant ce nom existe déjà. Merci de choisir un autre nom et "
-"soumettre à nouveau."
+"Une équipe utilisant ce nom existe déjà. Merci de choisir un autre nom et soumettre "
+"à nouveau."
 
-#: /tmp/cache/i18n/team.export-import.html.php:71
-#: /tmp/cache/i18n/team.html.php:75 /tmp/cache/i18n/teams.html.php:235
+#: /tmp/cache/i18n/team.export-import.html.php:71 /tmp/cache/i18n/team.html.php:75
+#: /tmp/cache/i18n/teams.html.php:235
 msgid "You are not allowed to update this team!"
 msgstr "Tu n'es pas autorisé à modifier cette équipe !"
 
-#: /tmp/cache/i18n/team.export-import.html.php:77
-#: /tmp/cache/i18n/team.html.php:81 /tmp/cache/i18n/teams.html.php:241
+#: /tmp/cache/i18n/team.export-import.html.php:77 /tmp/cache/i18n/team.html.php:81
+#: /tmp/cache/i18n/teams.html.php:241
 msgid "Sorry, an error occurred when updating this team."
-msgstr ""
-"Désolé, une erreur est survenue lors de la mise à jour de cette équipe."
+msgstr "Désolé, une erreur est survenue lors de la mise à jour de cette équipe."
 
 #: /tmp/cache/i18n/team.export-import.html.php:89
 msgid "Original team name:"
@@ -2132,8 +2038,7 @@ msgstr "Le nom de l'équipe est requis."
 msgid "Cloned team name:"
 msgstr "Nom de l'équipe dupliquée :"
 
-#: /tmp/cache/i18n/team.export-import.html.php:123
-#: /tmp/cache/i18n/team.html.php:154
+#: /tmp/cache/i18n/team.export-import.html.php:123 /tmp/cache/i18n/team.html.php:154
 msgid "Team name here..."
 msgstr "Nom de l'équipe..."
 
@@ -2154,8 +2059,7 @@ msgid "Click on Export to get the JSON content"
 msgstr "Cliquer sur Exporter pour obtenir les contenu au format JSON"
 
 #: /tmp/cache/i18n/team.export-import.html.php:169
-#: /tmp/cache/i18n/teams.comments.html.php:206
-#: /tmp/cache/i18n/vote.html.php:364
+#: /tmp/cache/i18n/teams.comments.html.php:206 /tmp/cache/i18n/vote.html.php:364
 msgid "Back"
 msgstr "Retour"
 
@@ -2337,45 +2241,36 @@ msgstr "Es-tu sûr de vouloir fermer le sondage en cours pour cette équipe ?"
 msgid "Teams from my teammates"
 msgstr "Équipes de mes collègues"
 
-#: /tmp/cache/i18n/teams-mine.html.php:59
-#: /tmp/cache/i18n/teams-mine.html.php:119
+#: /tmp/cache/i18n/teams-mine.html.php:59 /tmp/cache/i18n/teams-mine.html.php:119
 msgid "No. of Surveys"
 msgstr "Nb. de Sondages"
 
-#: /tmp/cache/i18n/teams-mine.html.php:63
-#: /tmp/cache/i18n/teams-mine.html.php:68
-#: /tmp/cache/i18n/teams-mine.html.php:123
-#: /tmp/cache/i18n/teams-mine.html.php:127
+#: /tmp/cache/i18n/teams-mine.html.php:63 /tmp/cache/i18n/teams-mine.html.php:68
+#: /tmp/cache/i18n/teams-mine.html.php:123 /tmp/cache/i18n/teams-mine.html.php:127
 msgid "No. of Votes"
 msgstr "Nb. de Votes"
 
-#: /tmp/cache/i18n/teams-mine.html.php:75
-#: /tmp/cache/i18n/teams-mine.html.php:364
+#: /tmp/cache/i18n/teams-mine.html.php:75 /tmp/cache/i18n/teams-mine.html.php:364
 msgid "Stats"
 msgstr "Stats"
 
-#: /tmp/cache/i18n/teams-mine.html.php:79
-#: /tmp/cache/i18n/teams-mine.html.php:286
+#: /tmp/cache/i18n/teams-mine.html.php:79 /tmp/cache/i18n/teams-mine.html.php:286
 msgid "Min"
 msgstr "Min."
 
-#: /tmp/cache/i18n/teams-mine.html.php:83
-#: /tmp/cache/i18n/teams-mine.html.php:294
+#: /tmp/cache/i18n/teams-mine.html.php:83 /tmp/cache/i18n/teams-mine.html.php:294
 msgid "Avg"
 msgstr "Moy."
 
-#: /tmp/cache/i18n/teams-mine.html.php:87
-#: /tmp/cache/i18n/teams-mine.html.php:302
+#: /tmp/cache/i18n/teams-mine.html.php:87 /tmp/cache/i18n/teams-mine.html.php:302
 msgid "Max"
 msgstr "Max."
 
-#: /tmp/cache/i18n/teams-mine.html.php:95
-#: /tmp/cache/i18n/teams-mine.html.php:131
+#: /tmp/cache/i18n/teams-mine.html.php:95 /tmp/cache/i18n/teams-mine.html.php:131
 msgid "Operation/action on surveys"
 msgstr "Opération/action sur les sondages"
 
-#: /tmp/cache/i18n/teams-mine.html.php:97
-#: /tmp/cache/i18n/teams-mine.html.php:133
+#: /tmp/cache/i18n/teams-mine.html.php:97 /tmp/cache/i18n/teams-mine.html.php:133
 msgid "Op."
 msgstr "Op."
 
@@ -2395,18 +2290,15 @@ msgstr "Ouverts"
 msgid "Closed"
 msgstr "Fermés"
 
-#: /tmp/cache/i18n/teams-mine.html.php:246
-#: /tmp/cache/i18n/teams-mine.html.php:324
+#: /tmp/cache/i18n/teams-mine.html.php:246 /tmp/cache/i18n/teams-mine.html.php:324
 msgid "Current"
 msgstr "Courant"
 
-#: /tmp/cache/i18n/teams-mine.html.php:270
-#: /tmp/cache/i18n/teams-mine.html.php:348
+#: /tmp/cache/i18n/teams-mine.html.php:270 /tmp/cache/i18n/teams-mine.html.php:348
 msgid "Last"
 msgstr "Dernier"
 
-#: /tmp/cache/i18n/teams-mine.html.php:396
-#: /tmp/cache/i18n/teams-mine.html.php:417
+#: /tmp/cache/i18n/teams-mine.html.php:396 /tmp/cache/i18n/teams-mine.html.php:417
 msgid "Create a survey"
 msgstr "Créer un sondage"
 
@@ -2418,13 +2310,11 @@ msgstr "Réouvre le dernier sondage"
 msgid "View the comments"
 msgstr "Voir les commentaires"
 
-#: /tmp/cache/i18n/teams-shared.html.php:48
-#: /tmp/cache/i18n/teams-shared.html.php:65
+#: /tmp/cache/i18n/teams-shared.html.php:48 /tmp/cache/i18n/teams-shared.html.php:65
 msgid "Owner(s)"
 msgstr "Propriétaire(s) :"
 
-#: /tmp/cache/i18n/teams-shared.html.php:52
-#: /tmp/cache/i18n/teams-shared.html.php:69
+#: /tmp/cache/i18n/teams-shared.html.php:52 /tmp/cache/i18n/teams-shared.html.php:69
 #: /tmp/cache/i18n/teams-shared.html.php:128
 msgid "Add the team to your list"
 msgstr "Ajouter cette équipe"
@@ -2432,11 +2322,11 @@ msgstr "Ajouter cette équipe"
 #: /tmp/cache/i18n/teams-shared.html.php:149
 #, php-format
 msgid ""
-"Make sure your teammates check <em>'%s'</em> in their profiles and you are "
-"using the same domain name in your emails."
+"Make sure your teammates check <em>'%s'</em> in their profiles and you are using the "
+"same domain name in your emails."
 msgstr ""
-"Assure-toi que tes collègues aient cocher <em>'%s'</em> dans leur profil et "
-"que vous utilisez le même nom de domaine dans vos méls."
+"Assure-toi que tes collègues aient cocher <em>'%s'</em> dans leur profil et que vous "
+"utilisez le même nom de domaine dans vos méls."
 
 #: /tmp/cache/i18n/teams-shared.html.php:153 /tmp/cache/i18n/user.html.php:340
 msgid "I allow my peers to manage my teams"
@@ -2452,10 +2342,9 @@ msgstr "L’utilisateur a été modifé."
 
 #: /tmp/cache/i18n/user.html.php:82
 msgid ""
-"A user with this email already exist. Please, choose another email and "
-"submit again."
+"A user with this email already exist. Please, choose another email and submit again."
 msgstr ""
-"Un utilisateur utilisant ce mél existe déjà. Merci de choisir un autre mél "
+"Un utilisateur utilisant ce courriel existe déjà. Merci de choisir un autre courriel "
 "et soumettre à nouveau."
 
 #: /tmp/cache/i18n/user.html.php:88
@@ -2464,8 +2353,7 @@ msgstr "Tu n'es pas autorisé à modifier cet utilisateur !"
 
 #: /tmp/cache/i18n/user.html.php:94
 msgid "Sorry, an error occurred when updating this user."
-msgstr ""
-"Désolé, une erreur est survenue lors de la modification de cet utilisateur."
+msgstr "Désolé, une erreur est survenue lors de la modification de cet utilisateur."
 
 #: /tmp/cache/i18n/user.html.php:104
 msgid "You are not allowed to delete this user!"
@@ -2480,46 +2368,39 @@ msgid ""
 "A user has to be inactive, with no roles and no longer owning any teams nor "
 "organizations."
 msgstr ""
-"Un utilisateur doit être inactif, avec aucun rôles et propriétaire d'aucune "
-"équipe ni organisations."
+"Un utilisateur doit être inactif, avec aucun rôles et propriétaire d'aucune équipe "
+"ni organisations."
 
 #: /tmp/cache/i18n/user.html.php:119
 msgid "Sorry, an error occurred when deleting this user."
-msgstr ""
-"Désolé, une erreur est survenue lors de la suppression de cet utilisateur."
+msgstr "Désolé, une erreur est survenue lors de la suppression de cet utilisateur."
 
 #: /tmp/cache/i18n/user.html.php:133 /tmp/cache/i18n/user.html.php:145
-#: /tmp/cache/i18n/users.auth.html.php:114
-#: /tmp/cache/i18n/users.auth.html.php:122
+#: /tmp/cache/i18n/users.auth.html.php:114 /tmp/cache/i18n/users.auth.html.php:122
 #: /tmp/cache/i18n/users.forgotten-password.html.php:81
 #: /tmp/cache/i18n/users.html.php:106 /tmp/cache/i18n/users.html.php:153
 #: /tmp/cache/i18n/users.reset-password.html.php:140
 #: /tmp/cache/i18n/users.reset-password.html.php:148
-#: /tmp/cache/i18n/users.signup.html.php:117
-#: /tmp/cache/i18n/users.signup.html.php:158
+#: /tmp/cache/i18n/users.signup.html.php:117 /tmp/cache/i18n/users.signup.html.php:158
 #: /tmp/cache/i18n/users.sub-auth.html.php:82
 #: /tmp/cache/i18n/users.sub-auth.html.php:90
 msgid "Email"
-msgstr "Mél"
+msgstr "Courriel"
 
-#: /tmp/cache/i18n/user.html.php:153
-#: /tmp/cache/i18n/users.reset-password.html.php:154
-#: /tmp/cache/i18n/users.signup.html.php:164
-#: /tmp/cache/i18n/users.sub-auth.html.php:96
+#: /tmp/cache/i18n/user.html.php:153 /tmp/cache/i18n/users.reset-password.html.php:154
+#: /tmp/cache/i18n/users.signup.html.php:164 /tmp/cache/i18n/users.sub-auth.html.php:96
 msgid "This email is invalid"
-msgstr "Le mél est invalide"
+msgstr "Le courriel est invalide"
 
-#: /tmp/cache/i18n/user.html.php:157
-#: /tmp/cache/i18n/users.reset-password.html.php:158
+#: /tmp/cache/i18n/user.html.php:157 /tmp/cache/i18n/users.reset-password.html.php:158
 #: /tmp/cache/i18n/users.signup.html.php:168
 #: /tmp/cache/i18n/users.sub-auth.html.php:100
 msgid "The email is mandatory"
-msgstr "Le mél est requis"
+msgstr "Le courriel est requis"
 
 #: /tmp/cache/i18n/user.html.php:169 /tmp/cache/i18n/user.html.php:177
 #: /tmp/cache/i18n/users.html.php:94 /tmp/cache/i18n/users.html.php:141
-#: /tmp/cache/i18n/users.signup.html.php:234
-#: /tmp/cache/i18n/users.signup.html.php:242
+#: /tmp/cache/i18n/users.signup.html.php:234 /tmp/cache/i18n/users.signup.html.php:242
 msgid "First Name"
 msgstr "Prénom"
 
@@ -2529,21 +2410,18 @@ msgstr "Le prénom est requis"
 
 #: /tmp/cache/i18n/user.html.php:193 /tmp/cache/i18n/user.html.php:201
 #: /tmp/cache/i18n/users.html.php:98 /tmp/cache/i18n/users.html.php:145
-#: /tmp/cache/i18n/users.signup.html.php:256
-#: /tmp/cache/i18n/users.signup.html.php:264
+#: /tmp/cache/i18n/users.signup.html.php:256 /tmp/cache/i18n/users.signup.html.php:264
 msgid "Middle Name"
 msgstr "Deuxième nom"
 
 #: /tmp/cache/i18n/user.html.php:213 /tmp/cache/i18n/user.html.php:221
 #: /tmp/cache/i18n/users.html.php:102 /tmp/cache/i18n/users.html.php:149
-#: /tmp/cache/i18n/users.signup.html.php:274
-#: /tmp/cache/i18n/users.signup.html.php:282
+#: /tmp/cache/i18n/users.signup.html.php:274 /tmp/cache/i18n/users.signup.html.php:282
 msgid "Last Name"
 msgstr "Nom de famille"
 
 #: /tmp/cache/i18n/user.html.php:228 /tmp/cache/i18n/user.html.php:266
-#: /tmp/cache/i18n/users.signup.html.php:287
-#: /tmp/cache/i18n/users.signup.html.php:325
+#: /tmp/cache/i18n/users.signup.html.php:287 /tmp/cache/i18n/users.signup.html.php:325
 msgid "The last Name is mandatory"
 msgstr "Le nom de famille est requis"
 
@@ -2558,7 +2436,7 @@ msgstr "Sécurité"
 
 #: /tmp/cache/i18n/user.html.php:342 /tmp/cache/i18n/user.html.php:365
 msgid "(users must use the same email domain address)"
-msgstr "(les utilisateurs doivent avoir le même nom de domaine dans leurs mél)"
+msgstr "(les utilisateurs doivent avoir le même nom de domaine dans leurs courriels)"
 
 #: /tmp/cache/i18n/user.html.php:345
 msgid "Used for <em>'Teams from my teammates'</em>"
@@ -2566,8 +2444,7 @@ msgstr "Utilisé dans <em>'Équipes de mes collègues'</em>"
 
 #: /tmp/cache/i18n/user.html.php:363
 msgid "I allow my teams' votes to be seen within my organization"
-msgstr ""
-"J'autorise les votes de mes équipes à être vus au sein de mon organisation"
+msgstr "J'autorise les votes de mes équipes à être vus au sein de mon organisation"
 
 #: /tmp/cache/i18n/user.html.php:368
 msgid "Will be use in a future iteration"
@@ -2591,11 +2468,11 @@ msgstr "Validé le :"
 
 #: /tmp/cache/i18n/user.html.php:430
 msgid "Email has been confirmed."
-msgstr "Le mél a été confirmé."
+msgstr "Le courriel a été confirmé."
 
 #: /tmp/cache/i18n/user.html.php:436
 msgid "Email has NOT been confirmed."
-msgstr "Le mél n’a PAS été confirmé."
+msgstr "Le courriel n’a PAS été confirmé."
 
 #: /tmp/cache/i18n/user.html.php:450
 msgid "User is active."
@@ -2634,7 +2511,7 @@ msgstr "Active"
 
 #: /tmp/cache/i18n/user.html.php:672
 msgid "Send validation email"
-msgstr "Envoyer un mél"
+msgstr "Envoyer un courriel"
 
 #: /tmp/cache/i18n/user.html.php:687
 msgid "Delete"
@@ -2645,8 +2522,7 @@ msgid "There is no user yet... strange, isn't it?!"
 msgstr "Il n’y a aucun utilisateur… étrange, n’est-il pas ?!"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:85
-#: /tmp/cache/i18n/users.auth.html.php:77
-#: /tmp/cache/i18n/users.sub-auth.html.php:74
+#: /tmp/cache/i18n/users.auth.html.php:77 /tmp/cache/i18n/users.sub-auth.html.php:74
 msgid "Your authentication has passed, congrats!"
 msgstr "Ton authentication est confirmée, félicitations !"
 
@@ -2656,7 +2532,7 @@ msgstr "Compte créé"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:131
 msgid "Email Validation"
-msgstr "Vérification du mél"
+msgstr "Vérification du courriel"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:164
 #: /tmp/cache/i18n/users.signup.html.php:103
@@ -2664,21 +2540,18 @@ msgid "Activation"
 msgstr "Activation"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:210
-msgid ""
-"The token you have is no longer valid. Please check the link from the email."
-msgstr "Ton token n’est plus valide. Vérifie le lien depuis ton mél."
+msgid "The token you have is no longer valid. Please check the link from the email."
+msgstr "Ton token n’est plus valide. Vérifie le lien depuis ton courriel."
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:225
 msgid ""
-"The administrator will check your registration and proceed with the "
-"activation of your account."
+"The administrator will check your registration and proceed with the activation of "
+"your account."
 msgstr "L’administrateur vérifiera ton inscription et activera ton compte."
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:228
-msgid ""
-"You'll receive an email shortly to inform you when your account is active."
-msgstr ""
-"Tu recevras un mél bientôt pour t’informer de l’activation de ton compte."
+msgid "You'll receive an email shortly to inform you when your account is active."
+msgstr "Tu recevras un courriel bientôt pour t’informer de l’activation de ton compte."
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:242
 #, php-format
@@ -2689,11 +2562,11 @@ msgstr "Ton compte est déjà actif. Tu peux te loguer : %s."
 #: /tmp/cache/i18n/users.reset-password.html.php:121
 #: /tmp/cache/i18n/users.sub-auth.html.php:68
 msgid ""
-"Your credentials have failed: either your email or your password are "
-"incorrect. Please try again."
+"Your credentials have failed: either your email or your password are incorrect. "
+"Please try again."
 msgstr ""
-"Tes identifiants de connexion (l’email et/ou le mot de passe) sont "
-"incorrects. Merci de réessayer."
+"Tes identifiants de connexion (l’email et/ou le mot de passe) sont incorrects. Merci "
+"de réessayer."
 
 #: /tmp/cache/i18n/users.auth.html.php:85
 msgid "Don't remember your password?"
@@ -2707,18 +2580,16 @@ msgstr "Mot de passe oublié"
 
 #: /tmp/cache/i18n/users.auth.html.php:98
 msgid "Your email is required."
-msgstr "Ton mél est requis."
+msgstr "Ton courriel est requis."
 
 #: /tmp/cache/i18n/users.auth.html.php:106
 msgid "Your password is required."
 msgstr "Ton mot de passe est requis."
 
-#: /tmp/cache/i18n/users.auth.html.php:134
-#: /tmp/cache/i18n/users.auth.html.php:142
+#: /tmp/cache/i18n/users.auth.html.php:134 /tmp/cache/i18n/users.auth.html.php:142
 #: /tmp/cache/i18n/users.reset-password.html.php:168
 #: /tmp/cache/i18n/users.reset-password.html.php:176
-#: /tmp/cache/i18n/users.signup.html.php:178
-#: /tmp/cache/i18n/users.signup.html.php:186
+#: /tmp/cache/i18n/users.signup.html.php:178 /tmp/cache/i18n/users.signup.html.php:186
 #: /tmp/cache/i18n/users.sub-auth.html.php:110
 #: /tmp/cache/i18n/users.sub-auth.html.php:118
 msgid "Password"
@@ -2726,15 +2597,14 @@ msgstr "Mot de passe"
 
 #: /tmp/cache/i18n/users.forgotten-password.html.php:71
 msgid ""
-"If your email is registered, you'll receive soon an email to reset your "
-"password."
+"If your email is registered, you'll receive soon an email to reset your password."
 msgstr ""
-"Si une adresse mél correspond, tu recevras un mél pour changer ton mot de "
+"Si une adresse courriel correspond, tu recevras un courriel pour changer ton mot de "
 "passe."
 
 #: /tmp/cache/i18n/users.forgotten-password.html.php:89
 msgid "Your email..."
-msgstr "Ton mél...."
+msgstr "Ton courriel...."
 
 #: /tmp/cache/i18n/users.html.php:78
 msgid "The user has been deleted."
@@ -2767,11 +2637,10 @@ msgstr "Il n’y a aucun utilisateur… étrange, n’est-il pas ?!"
 #: /tmp/cache/i18n/users.reset-password.html.php:68
 #: /tmp/cache/i18n/users.reset-password.html.php:127
 msgid ""
-"Your token has expired. Please request a new one via the forgotten password "
-"link."
+"Your token has expired. Please request a new one via the forgotten password link."
 msgstr ""
-"Ton jeton est expiré. Merci de réitérer ta demande via le lien de mot de "
-"passe oublié."
+"Ton jeton est expiré. Merci de réitérer ta demande via le lien de mot de passe "
+"oublié."
 
 #: /tmp/cache/i18n/users.reset-password.html.php:87
 #, php-format
@@ -2786,8 +2655,7 @@ msgstr "Le mot de passe est requis"
 
 #: /tmp/cache/i18n/users.reset-password.html.php:192
 #: /tmp/cache/i18n/users.reset-password.html.php:200
-#: /tmp/cache/i18n/users.signup.html.php:202
-#: /tmp/cache/i18n/users.signup.html.php:210
+#: /tmp/cache/i18n/users.signup.html.php:202 /tmp/cache/i18n/users.signup.html.php:210
 msgid "Confirm password"
 msgstr "Saisie le mot de passe à nouveau"
 
@@ -2811,20 +2679,19 @@ msgstr "Profil"
 
 #: /tmp/cache/i18n/users.signup.html.php:127
 msgid "Note the email domain name is important."
-msgstr "Note importante à propos du nom de domaine utilisé pour l’adresse mél."
+msgstr "Note importante à propos du nom de domaine utilisé pour l’adresse courriel."
 
 #: /tmp/cache/i18n/users.signup.html.php:133
 msgid ""
-"I encourage you to use your corporate email, so you can share your teams "
-"across your company."
+"I encourage you to use your corporate email, so you can share your teams across your "
+"company."
 msgstr ""
-"Je te suggère d’utiliser ton adresse professionnel, tu pourras ensuite "
-"partager tes équipes au sein de ton entreprise."
+"Je te suggère d’utiliser ton courriel professionnel, tu pourras ensuite partager tes "
+"équipes au sein de ton entreprise."
 
 #: /tmp/cache/i18n/users.signup.html.php:136
 msgid "Any emails matching the following domain names won't be able to do so:"
-msgstr ""
-"Les adresses mél utilisant ces noms de domaines ne le permettront pas :"
+msgstr "Les adresses courriel utilisant ces noms de domaines ne le permettront pas :"
 
 #: /tmp/cache/i18n/users.signup.html.php:335
 msgid "Almost done!"
@@ -2835,28 +2702,24 @@ msgid ""
 "When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
 msgstr ""
-"Clique sur le bouton S’inscrire, un mél sera envoyé peu après : suis les "
-"instructions pour confirmer ton mél."
+"Clique sur le bouton S’inscrire, un courriel sera envoyé peu après : suis les "
+"instructions pour confirmer ton courriel."
 
 #: /tmp/cache/i18n/users.signup.html.php:351
 msgid ""
-"This email is already used. Please, go back and use another one. Then submit "
-"again."
+"This email is already used. Please, go back and use another one. Then submit again."
 msgstr ""
-"Ce mél est déjà utilisé. Retourne à la primère page pour en utiliser un "
-"autre avant de soumettre à nouveau."
+"Ce courriel est déjà utilisé. Retourne à la primère page pour en utiliser un autre "
+"avant de soumettre à nouveau."
 
 #: /tmp/cache/i18n/users.signup.html.php:357
-msgid ""
-"Once your email is confirmed, the administrator will proceed with your "
-"account."
+msgid "Once your email is confirmed, the administrator will proceed with your account."
 msgstr ""
-"Une fois ton mél confirmé, l’administrateur procédera à l’activation du "
-"compte."
+"Une fois ton courriel confirmé, l’administrateur procédera à l’activation du compte."
 
 #: /tmp/cache/i18n/users.signup.html.php:361
 msgid "You'll receive an email when your account is activated."
-msgstr "Tu recevra un mél dès que ton compte est activé."
+msgstr "Tu recevras un courriel dès que ton compte est activé."
 
 #: /tmp/cache/i18n/users.signup.html.php:370
 msgid "Sign Up"
@@ -2872,7 +2735,7 @@ msgstr "Suivant"
 
 #: /tmp/cache/i18n/users.sub-auth.html.php:40
 msgid "This step will confirm your email."
-msgstr "Cette étape confirmera ton mél."
+msgstr "Cette étape confirmera ton courriel."
 
 #: /tmp/cache/i18n/vote.html.php:63
 msgid "Extremely Unhappy"
@@ -2904,8 +2767,8 @@ msgstr "En cliquant sur “Voter”, ce vote remplacera le précédent."
 
 #: /tmp/cache/i18n/vote.html.php:122
 msgid ""
-"Sorry, an error occurred. Please, contact Wil for some investigation and... "
-"keep voting!!"
+"Sorry, an error occurred. Please, contact Wil for some investigation and... keep "
+"voting!!"
 msgstr ""
 "Désolé, une erreur est survenue. Merci de contacter ton administrateur pour "
 "investigation et... reviens voter !"
@@ -2920,11 +2783,10 @@ msgstr "Trophée"
 
 #: /tmp/cache/i18n/vote.html.php:139
 msgid ""
-"Congrats! You are the first one to vote. Spread the word about your well "
-"deserved trophy!"
+"Congrats! You are the first one to vote. Spread the word about your well deserved "
+"trophy!"
 msgstr ""
-"Félicitations ! Tu es le premier à voter. Passe le mot sur ton trophée bien "
-"mérité !"
+"Félicitations ! Tu es le premier à voter. Passe le mot sur ton trophée bien mérité !"
 
 #: /tmp/cache/i18n/vote.html.php:145 /tmp/cache/i18n/vote.html.php:147
 msgid "Medal"
@@ -2932,10 +2794,9 @@ msgstr "Médaille"
 
 #: /tmp/cache/i18n/vote.html.php:149
 msgid ""
-"Yahoo, you got the second place today, spread the word about your well "
-"deserved second place!"
-msgstr ""
-"Bravo, tu es deuxième aujourd'hui, passe le mot sur ta belle deuxième place !"
+"Yahoo, you got the second place today, spread the word about your well deserved "
+"second place!"
+msgstr "Bravo, tu es deuxième aujourd'hui, passe le mot sur ta belle deuxième place !"
 
 #: /tmp/cache/i18n/vote.html.php:155 /tmp/cache/i18n/vote.html.php:157
 msgid "Award"
@@ -2943,11 +2804,11 @@ msgstr "Récompense"
 
 #: /tmp/cache/i18n/vote.html.php:159
 msgid ""
-"That was close, you complete the podium today, congrats! Spread the word on "
-"how you were so close!"
+"That was close, you complete the podium today, congrats! Spread the word on how you "
+"were so close!"
 msgstr ""
-"C'était juste, mais tu complètes le podium du jour, bravo ! Partage ton "
-"expérience sur cette place obtenue à la derniere seconde !"
+"C'était juste, mais tu complètes le podium du jour, bravo ! Partage ton expérience "
+"sur cette place obtenue à la derniere seconde !"
 
 #: /tmp/cache/i18n/vote.html.php:167
 msgid "Have you misclicked? No worries, use this link: "
@@ -2958,20 +2819,17 @@ msgid "Re-vote"
 msgstr "Revoter"
 
 #: /tmp/cache/i18n/vote.html.php:178
-msgid ""
-"If you are a scrum master (officially or not!), I created this product for "
-"you."
+msgid "If you are a scrum master (officially or not!), I created this product for you."
 msgstr ""
-"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu "
-"pour toi."
+"Si tu es (officiellement ou non !) un scrum master, ce produit a été conçu pour toi."
 
 #: /tmp/cache/i18n/vote.html.php:182
 msgid ""
-"Either way... feel free to promote this great product to your teammates, "
-"friends and scrum masters!"
+"Either way... feel free to promote this great product to your teammates, friends and "
+"scrum masters!"
 msgstr ""
-"Quoiqu’il en soit, n’hésite pas à promouvoir ce produit exceptionnel auprès "
-"de tes collègues, amis et scrum masters !"
+"Quoiqu’il en soit, n’hésite pas à promouvoir ce produit exceptionnel auprès de tes "
+"collègues, amis et scrum masters !"
 
 #: /tmp/cache/i18n/vote.html.php:227
 msgid "Your happiness level is required :)."
@@ -3029,7 +2887,7 @@ msgstr "%s : Ton compte a été activaté"
 #: src/classes/Core/Message/EmailValidation.php:23
 #, php-format
 msgid "%s: Email validation"
-msgstr "%s : Vérification du mél"
+msgstr "%s : Vérification du courriel"
 
 #: src/classes/Core/Message/ForgottenPassword.php:23
 #, php-format
@@ -3071,10 +2929,9 @@ msgstr "Inscription"
 
 #: src/classes/Users/ViewsController.php:156
 msgid "Email validation"
-msgstr "Vérification du mél"
+msgstr "Vérification du courriel"
 
-#: src/classes/Users/ViewsController.php:178
-#: src/classes/Users/ViewsController.php:201
+#: src/classes/Users/ViewsController.php:178 src/classes/Users/ViewsController.php:201
 msgid "Users administration"
 msgstr "Administration des utilisateurs"
 
@@ -3093,12 +2950,10 @@ msgstr "Administration des utilisateurs"
 #~ msgid "Open the current survey"
 #~ msgstr "Ouvre le sondage en cours"
 
-#~ msgid ""
-#~ "That being said, though fully operational for my teams, it's still in "
-#~ "beta."
+#~ msgid "That being said, though fully operational for my teams, it's still in beta."
 #~ msgstr ""
-#~ "Cela dit, bien que complètement opérationnel pour mes équipes, c’est "
-#~ "encore une bêta."
+#~ "Cela dit, bien que complètement opérationnel pour mes équipes, c’est encore une "
+#~ "bêta."
 
 #~ msgid "What is missing to make it production ready?"
 #~ msgstr "Que manque t’il pour qu’il soit pleinement utilisable ?"
@@ -3107,25 +2962,25 @@ msgstr "Administration des utilisateurs"
 #~ msgstr "L’authentification et HTTPS sont implémentés, un pas de géant !"
 
 #~ msgid ""
-#~ "The team dashboard for the scrum master is complete, including the "
-#~ "comments visualization along with the votes."
+#~ "The team dashboard for the scrum master is complete, including the comments "
+#~ "visualization along with the votes."
 #~ msgstr ""
 #~ "Le tableau de bord des équipes du scrum master est complet, y compris la "
 #~ "visualisation des commentaires par votes."
 
 #~ msgid ""
-#~ "The user registration has been initiated, including the users "
-#~ "administration... sending emails is still in sandbox mode."
+#~ "The user registration has been initiated, including the users administration... "
+#~ "sending emails is still in sandbox mode."
 #~ msgstr ""
-#~ "L’inscription des utilisateurs est en bon chemin, y compris "
-#~ "l’administration… l’envoi des méls est encore en mode d’essais."
+#~ "L’inscription des utilisateurs est en bon chemin, y compris l’administration… "
+#~ "l’envoi des méls est encore en mode d’essais."
 
 #~ msgid ""
-#~ "Dedicated image per team to share it via the OG tags... is there but "
-#~ "crushed after each release, booh!"
+#~ "Dedicated image per team to share it via the OG tags... is there but crushed "
+#~ "after each release, booh!"
 #~ msgstr ""
-#~ "Une image par équipe utilisée lors du partage du lien… est présente mais "
-#~ "sera supprimée après chaque release, booh !"
+#~ "Une image par équipe utilisée lors du partage du lien… est présente mais sera "
+#~ "supprimée après chaque release, booh !"
 
 #~ msgid ";)"
 #~ msgstr ";)"
@@ -3133,11 +2988,10 @@ msgstr "Administration des utilisateurs"
 #~ msgid "Wink face"
 #~ msgstr "Clin d'œil"
 
-#~ msgid ""
-#~ "You missed the podium, try to vote a bit earlier next time %winkIcon%!"
+#~ msgid "You missed the podium, try to vote a bit earlier next time %winkIcon%!"
 #~ msgstr ""
-#~ "Tu as raté le podium, tente de voter un peu plus tôt la prochaine fois "
-#~ "%winkIcon% !"
+#~ "Tu as raté le podium, tente de voter un peu plus tôt la prochaine fois %winkIcon"
+#~ "% !"
 
 #~ msgid "Pricing information has been removed."
 #~ msgstr "Les informations tarifaires ont été retirées."
@@ -3146,15 +3000,15 @@ msgstr "Administration des utilisateurs"
 #~ msgstr "L'argent n'est pas la priorité du moment !"
 
 #~ msgid ""
-#~ "This product's goal is to gauge your team's happiness, which in these "
-#~ "troubling days, is even more critical!"
+#~ "This product's goal is to gauge your team's happiness, which in these troubling "
+#~ "days, is even more critical!"
 #~ msgstr ""
-#~ "L'objectif de ce produit est de mesurer l'humeur des équipes, ce qui en "
-#~ "cette période troublée, est d'autant plus nécessaire !"
+#~ "L'objectif de ce produit est de mesurer l'humeur des équipes, ce qui en cette "
+#~ "période troublée, est d'autant plus nécessaire !"
 
 #~ msgid ""
-#~ "Hence I'd love to see more and more scrum masters and teams to use it for "
-#~ "your own purpose."
+#~ "Hence I'd love to see more and more scrum masters and teams to use it for your "
+#~ "own purpose."
 #~ msgstr ""
 #~ "C'est pourquoi j'aimerai voir plus de scrum masters et équipes l'utiliser "
 #~ "département pour ton propre usage."
@@ -3230,8 +3084,7 @@ msgstr "Administration des utilisateurs"
 
 #~ msgid "<em>e.g.</em> Personalized style to fit your corporate UI?"
 #~ msgstr ""
-#~ "Par ex. : Un style personnalisé pour satisfaire ta charte graphique "
-#~ "entreprise ?"
+#~ "Par ex. : Un style personnalisé pour satisfaire ta charte graphique entreprise ?"
 
 #~ msgid "Plan"
 #~ msgstr "Plan"
@@ -3252,15 +3105,14 @@ msgstr "Administration des utilisateurs"
 #~ msgstr "Le plan est requis"
 
 #~ msgid ""
-#~ "When the beta phase is completed, a 50% discount will be offered to "
-#~ "reward your help on improving the product."
+#~ "When the beta phase is completed, a 50% discount will be offered to reward your "
+#~ "help on improving the product."
 #~ msgstr ""
 #~ "Lorsque la phase bêta sera terminée, une promotion de 50% sera offerte en "
 #~ "récompense de ton aide précieuse."
 
 #~ msgid "A trial period of 2 months before you decide to subscribe."
-#~ msgstr ""
-#~ "Une période d’essai de 2 mois avant de franchir le pas de la souscription."
+#~ msgstr "Une période d’essai de 2 mois avant de franchir le pas de la souscription."
 
 #~ msgid "Refer the plans to see what's included: "
 #~ msgstr "Réfère-toi aux plans pour plus de détail : "
@@ -3268,10 +3120,9 @@ msgstr "Administration des utilisateurs"
 #~ msgid "Watch Out!"
 #~ msgstr "Attention !"
 
-#~ msgid ""
-#~ "If you haven't already registered your email to AWS, please contact the"
+#~ msgid "If you haven't already registered your email to AWS, please contact the"
 #~ msgstr ""
-#~ "Si tu n'as pas déjà enregistré ton mél auprès d’AWS, merci de contacter le"
+#~ "Si tu n'as pas déjà enregistré ton courriel auprès d’AWS, merci de contacter le"
 
 #~ msgid "Opened Surveys"
 #~ msgstr "Sondages ouverts"
@@ -3316,11 +3167,10 @@ msgstr "Administration des utilisateurs"
 #~ msgstr "Aller au sondage"
 
 #~ msgid ""
-#~ "My MVP was a POST on /surveys/{survey_uuid}/votes and a GET on /teams/"
-#~ "{team_id}/chart."
-#~ msgstr ""
-#~ "My MVP was a POST /surveys/{survey_uuid}/votes et un GET /teams/{team_id}/"
+#~ "My MVP was a POST on /surveys/{survey_uuid}/votes and a GET on /teams/{team_id}/"
 #~ "chart."
+#~ msgstr ""
+#~ "My MVP was a POST /surveys/{survey_uuid}/votes et un GET /teams/{team_id}/chart."
 
 #~| msgid "Email validation"
 #~ msgid "validated_on"
@@ -3333,9 +3183,9 @@ msgstr "Administration des utilisateurs"
 #~ msgstr "Déconnecter"
 
 #~ msgid ""
-#~ "Sorry, an error occurred when updating this survey. Please, contact your "
-#~ "admin for some investigation and/or try in a few minutes!"
+#~ "Sorry, an error occurred when updating this survey. Please, contact your admin "
+#~ "for some investigation and/or try in a few minutes!"
 #~ msgstr ""
-#~ "Désolé, une erreur est survenue lors de la mise à jour de ce sondage. "
-#~ "Merci de contacter votre administrateur avec le contexte et/ou réessayer "
-#~ "dans quelques minutes !"
+#~ "Désolé, une erreur est survenue lors de la mise à jour de ce sondage. Merci de "
+#~ "contacter votre administrateur avec le contexte et/ou réessayer dans quelques "
+#~ "minutes !"
