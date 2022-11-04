@@ -186,7 +186,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:275
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:294
 msgid "Validate your email"
-msgstr "Valide ton mél"
+msgstr "Valide ton courriel"
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:59
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:144
@@ -197,13 +197,13 @@ msgstr "Tu y es presque !"
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:146
 msgid "Click on the button below to validate your email."
-msgstr "Clique sur le bouton ci-dessous pour valider ton mél."
+msgstr "Clique sur le bouton ci-dessous pour valider ton courriel."
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:63
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:148
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:47
 msgid "Then the administrator will be able to validate your account."
-msgstr "Une fois ton mél confirmé, l’administrateur pourra valider ton compte."
+msgstr "Une fois ton courriel confirmé, l’administrateur pourra valider ton compte."
 
 #: /tmp/cache/i18n/emails/users.activated-account.txt.php:47
 msgid "Copy the following URL into your favorite web browser to log in."
@@ -223,7 +223,7 @@ msgid ""
 "Copy the following URL into your favorite web browser to validate your email."
 msgstr ""
 "Copie cette URL dans le navigateur Internet de ton choix pour valider ton "
-"mél."
+"courriel."
 
 #: /tmp/cache/i18n/error.html.php:58
 msgid "Happiness is not Found!"
@@ -498,7 +498,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:69
 msgid "Feel free to contact me via Twitter, emails or LinkedIn: "
-msgstr "N’hésite pas à me contacter via Twitter, adresses mél ou LinkedIn : "
+msgstr "N’hésite pas à me contacter via Twitter, adresse courriel ou LinkedIn : "
 
 #: /tmp/cache/i18n/guest.contact.html.php:81
 msgid "Tweet to %twitterSmileAgile%"
@@ -1444,23 +1444,23 @@ msgstr "Tu y es presque !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:233
 msgid "You'll receive an email shortly to validate your email."
-msgstr "Tu recevras un mél bientôt pour valider ton adresse mél."
+msgstr "Tu recevras un courriel bientôt pour valider ton adresse électronique."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:238
 msgid "Sign up: Email Sent"
-msgstr "Inscription : mél envoyé"
+msgstr "Inscription : courriel envoyé"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:261
 msgid "Let's make sure there is no typo in your email!"
-msgstr "Assurons-nous qu’il n’y a pas d’erreur dans ton adresse mél !"
+msgstr "Assurons-nous qu’il n’y a pas d’erreur dans ton adresse courriel !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:269
 msgid "Check your mailbox"
-msgstr "Vérifie ta boîte mél"
+msgstr "Vérifie ta boîte courriel"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:279
 msgid "You should have received this kind of email,"
-msgstr "Tu devrais recevoir un mél comme ci-dessous,"
+msgstr "Tu devrais recevoir un courriel comme ci-dessous,"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:282
 msgid "click on the button '%validateEmailText%':"
@@ -1468,7 +1468,7 @@ msgstr "Clique sur le bouton ‘%validateEmailText%’ :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:287
 msgid "Sign up: Email received"
-msgstr "Inscription : Mél reçu"
+msgstr "Inscription : Courriel reçu"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:299
 msgid "Type again your credentials and click on '%SubmitText%':"
@@ -1478,15 +1478,15 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:304
 msgid "Sign up: Email validation submit"
-msgstr "Inscription : Confirmation de l’adresse mél"
+msgstr "Inscription : Confirmation de l’adresse courriel"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:309
 msgid "Your email has been confirmed!"
-msgstr "Ton mél a été confirmé !"
+msgstr "Ton courriel a été confirmé !"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:314
 msgid "Sign up: Email validated"
-msgstr "Inscription : Adresse mél validé"
+msgstr "Inscription : Adresse courriel validé"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:321
 msgid "Wait for the administrator..."
@@ -1503,11 +1503,11 @@ msgid ""
 "Once approved, your account is validated, you'll receive this kind of email:"
 msgstr ""
 "Une fois vérifié, ton compte utilisateur est validé, tu recevras ce genre de "
-"mél :"
+"courriel :"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
 msgid "Sign up: Activated account mail"
-msgstr "Inscription : mél confirmant l’activation du compte"
+msgstr "Inscription : courriel confirmant l’activation du compte"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
 msgid ""
@@ -2455,7 +2455,7 @@ msgid ""
 "A user with this email already exist. Please, choose another email and "
 "submit again."
 msgstr ""
-"Un utilisateur utilisant ce mél existe déjà. Merci de choisir un autre mél "
+"Un utilisateur utilisant ce courriel existe déjà. Merci de choisir un autre courriel "
 "et soumettre à nouveau."
 
 #: /tmp/cache/i18n/user.html.php:88
@@ -2500,21 +2500,21 @@ msgstr ""
 #: /tmp/cache/i18n/users.sub-auth.html.php:82
 #: /tmp/cache/i18n/users.sub-auth.html.php:90
 msgid "Email"
-msgstr "Mél"
+msgstr "Courriel"
 
 #: /tmp/cache/i18n/user.html.php:153
 #: /tmp/cache/i18n/users.reset-password.html.php:154
 #: /tmp/cache/i18n/users.signup.html.php:164
 #: /tmp/cache/i18n/users.sub-auth.html.php:96
 msgid "This email is invalid"
-msgstr "Le mél est invalide"
+msgstr "Le courriel est invalide"
 
 #: /tmp/cache/i18n/user.html.php:157
 #: /tmp/cache/i18n/users.reset-password.html.php:158
 #: /tmp/cache/i18n/users.signup.html.php:168
 #: /tmp/cache/i18n/users.sub-auth.html.php:100
 msgid "The email is mandatory"
-msgstr "Le mél est requis"
+msgstr "Le courriel est requis"
 
 #: /tmp/cache/i18n/user.html.php:169 /tmp/cache/i18n/user.html.php:177
 #: /tmp/cache/i18n/users.html.php:94 /tmp/cache/i18n/users.html.php:141
@@ -2558,7 +2558,7 @@ msgstr "Sécurité"
 
 #: /tmp/cache/i18n/user.html.php:342 /tmp/cache/i18n/user.html.php:365
 msgid "(users must use the same email domain address)"
-msgstr "(les utilisateurs doivent avoir le même nom de domaine dans leurs mél)"
+msgstr "(les utilisateurs doivent avoir le même nom de domaine dans leurs courriels)"
 
 #: /tmp/cache/i18n/user.html.php:345
 msgid "Used for <em>'Teams from my teammates'</em>"
@@ -2591,11 +2591,11 @@ msgstr "Validé le :"
 
 #: /tmp/cache/i18n/user.html.php:430
 msgid "Email has been confirmed."
-msgstr "Le mél a été confirmé."
+msgstr "Le courriel a été confirmé."
 
 #: /tmp/cache/i18n/user.html.php:436
 msgid "Email has NOT been confirmed."
-msgstr "Le mél n’a PAS été confirmé."
+msgstr "Le courriel n’a PAS été confirmé."
 
 #: /tmp/cache/i18n/user.html.php:450
 msgid "User is active."
@@ -2634,7 +2634,7 @@ msgstr "Active"
 
 #: /tmp/cache/i18n/user.html.php:672
 msgid "Send validation email"
-msgstr "Envoyer un mél"
+msgstr "Envoyer un courriel"
 
 #: /tmp/cache/i18n/user.html.php:687
 msgid "Delete"
@@ -2656,7 +2656,7 @@ msgstr "Compte créé"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:131
 msgid "Email Validation"
-msgstr "Vérification du mél"
+msgstr "Vérification du courriel"
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:164
 #: /tmp/cache/i18n/users.signup.html.php:103
@@ -2666,7 +2666,7 @@ msgstr "Activation"
 #: /tmp/cache/i18n/users.account-workflow.html.php:210
 msgid ""
 "The token you have is no longer valid. Please check the link from the email."
-msgstr "Ton token n’est plus valide. Vérifie le lien depuis ton mél."
+msgstr "Ton token n’est plus valide. Vérifie le lien depuis ton courriel."
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:225
 msgid ""
@@ -2678,7 +2678,7 @@ msgstr "L’administrateur vérifiera ton inscription et activera ton compte."
 msgid ""
 "You'll receive an email shortly to inform you when your account is active."
 msgstr ""
-"Tu recevras un mél bientôt pour t’informer de l’activation de ton compte."
+"Tu recevras un courriel bientôt pour t’informer de l’activation de ton compte."
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:242
 #, php-format
@@ -2707,7 +2707,7 @@ msgstr "Mot de passe oublié"
 
 #: /tmp/cache/i18n/users.auth.html.php:98
 msgid "Your email is required."
-msgstr "Ton mél est requis."
+msgstr "Ton courriel est requis."
 
 #: /tmp/cache/i18n/users.auth.html.php:106
 msgid "Your password is required."
@@ -2729,12 +2729,12 @@ msgid ""
 "If your email is registered, you'll receive soon an email to reset your "
 "password."
 msgstr ""
-"Si une adresse mél correspond, tu recevras un mél pour changer ton mot de "
+"Si une adresse courriel correspond, tu recevras un courriel pour changer ton mot de "
 "passe."
 
 #: /tmp/cache/i18n/users.forgotten-password.html.php:89
 msgid "Your email..."
-msgstr "Ton mél...."
+msgstr "Ton courriel...."
 
 #: /tmp/cache/i18n/users.html.php:78
 msgid "The user has been deleted."
@@ -2811,7 +2811,7 @@ msgstr "Profil"
 
 #: /tmp/cache/i18n/users.signup.html.php:127
 msgid "Note the email domain name is important."
-msgstr "Note importante à propos du nom de domaine utilisé pour l’adresse mél."
+msgstr "Note importante à propos du nom de domaine utilisé pour l’adresse courriel."
 
 #: /tmp/cache/i18n/users.signup.html.php:133
 msgid ""
@@ -2824,7 +2824,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.signup.html.php:136
 msgid "Any emails matching the following domain names won't be able to do so:"
 msgstr ""
-"Les adresses mél utilisant ces noms de domaines ne le permettront pas :"
+"Les adresses courriel utilisant ces noms de domaines ne le permettront pas :"
 
 #: /tmp/cache/i18n/users.signup.html.php:335
 msgid "Almost done!"
@@ -2835,15 +2835,15 @@ msgid ""
 "When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
 msgstr ""
-"Clique sur le bouton S’inscrire, un mél sera envoyé peu après : suis les "
-"instructions pour confirmer ton mél."
+"Clique sur le bouton S’inscrire, un courriel sera envoyé peu après : suis les "
+"instructions pour confirmer ton courriel."
 
 #: /tmp/cache/i18n/users.signup.html.php:351
 msgid ""
 "This email is already used. Please, go back and use another one. Then submit "
 "again."
 msgstr ""
-"Ce mél est déjà utilisé. Retourne à la primère page pour en utiliser un "
+"Ce courriel est déjà utilisé. Retourne à la primère page pour en utiliser un "
 "autre avant de soumettre à nouveau."
 
 #: /tmp/cache/i18n/users.signup.html.php:357
@@ -2851,12 +2851,12 @@ msgid ""
 "Once your email is confirmed, the administrator will proceed with your "
 "account."
 msgstr ""
-"Une fois ton mél confirmé, l’administrateur procédera à l’activation du "
+"Une fois ton courriel confirmé, l’administrateur procédera à l’activation du "
 "compte."
 
 #: /tmp/cache/i18n/users.signup.html.php:361
 msgid "You'll receive an email when your account is activated."
-msgstr "Tu recevra un mél dès que ton compte est activé."
+msgstr "Tu recevras un courriel dès que ton compte est activé."
 
 #: /tmp/cache/i18n/users.signup.html.php:370
 msgid "Sign Up"
@@ -2872,7 +2872,7 @@ msgstr "Suivant"
 
 #: /tmp/cache/i18n/users.sub-auth.html.php:40
 msgid "This step will confirm your email."
-msgstr "Cette étape confirmera ton mél."
+msgstr "Cette étape confirmera ton courriel."
 
 #: /tmp/cache/i18n/vote.html.php:63
 msgid "Extremely Unhappy"
@@ -3029,7 +3029,7 @@ msgstr "%s : Ton compte a été activaté"
 #: src/classes/Core/Message/EmailValidation.php:23
 #, php-format
 msgid "%s: Email validation"
-msgstr "%s : Vérification du mél"
+msgstr "%s : Vérification du courriel"
 
 #: src/classes/Core/Message/ForgottenPassword.php:23
 #, php-format
@@ -3071,7 +3071,7 @@ msgstr "Inscription"
 
 #: src/classes/Users/ViewsController.php:156
 msgid "Email validation"
-msgstr "Vérification du mél"
+msgstr "Vérification du courriel"
 
 #: src/classes/Users/ViewsController.php:178
 #: src/classes/Users/ViewsController.php:201
@@ -3271,7 +3271,7 @@ msgstr "Administration des utilisateurs"
 #~ msgid ""
 #~ "If you haven't already registered your email to AWS, please contact the"
 #~ msgstr ""
-#~ "Si tu n'as pas déjà enregistré ton mél auprès d’AWS, merci de contacter le"
+#~ "Si tu n'as pas déjà enregistré ton courriel auprès d’AWS, merci de contacter le"
 
 #~ msgid "Opened Surveys"
 #~ msgstr "Sondages ouverts"
