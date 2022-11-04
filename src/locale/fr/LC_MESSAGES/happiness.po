@@ -2686,7 +2686,7 @@ msgid ""
 "I encourage you to use your corporate email, so you can share your teams across your "
 "company."
 msgstr ""
-"Je te suggère d’utiliser ton adresse professionnel, tu pourras ensuite partager tes "
+"Je te suggère d’utiliser ton courriel professionnel, tu pourras ensuite partager tes "
 "équipes au sein de ton entreprise."
 
 #: /tmp/cache/i18n/users.signup.html.php:136
