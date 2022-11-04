@@ -7,7 +7,6 @@
 
 namespace Users;
 
-use Core\Env;
 use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
@@ -20,13 +19,6 @@ use Core\Exception\Runtime;
  */
 class Mapper extends \Core\Mapper
 {
-
-    /** @var array Updatable columns */
-//    private static $updatableCols = [
-//        'email', 'firstname', 'middlename', 'lastname',
-//        'plan', 'plan_expires',
-//        'is_email_validated', 'is_active'
-//    ];
 
     /**
      * Get all users
@@ -114,7 +106,7 @@ class Mapper extends \Core\Mapper
 
 
         $stmt = $this->db->prepare($sql);
-        $types = str_repeat('s', count($user_ids));
+//        $types = str_repeat('s', count($user_ids));
         $result = $stmt->execute($user_ids);
 
         if ($result === false) {
@@ -468,11 +460,7 @@ class Mapper extends \Core\Mapper
     public function delete(Entity $user)
     {
         //--- Check it exists => NotFound
-        $newUser = $this->getById($user->getId());
-
-        if (Env::isProd()) {
-            throw new Forbidden('Teams cannot be deleted in PROD');
-        }
+        $this->getById($user->getId());
 
         //--- Delete the team
         $sql = 'DELETE from user

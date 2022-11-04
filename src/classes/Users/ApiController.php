@@ -417,7 +417,7 @@ class ApiController extends \Core\Controller\Api
                 ->setToUSer($user)
                 ->send();
         } catch (\Core\Exception\Runtime $e) {
-            trigger_error('[' . $e->getCode() . ']: ' . $e->getMessage(), E_USER_WARNING);
+            trigger_error(__METHOD__ . ' [' . $e->getCode() . ']: ' . $e->getMessage(), E_USER_WARNING);
             if ($e->getMessage() !== 'Message could not be sent') {
                 throw $e;
             }
@@ -607,11 +607,18 @@ class ApiController extends \Core\Controller\Api
                 $mapper->setIsActive($user, (bool) $patch->getValue());
 
                 if ((bool) $patch->getValue()) {
-                    //--- Send activated email
-                    $message = new ActivatedAccount($request, ActivatedAccount::TRANSPORT_EMAIL);
-                    $message
-                        ->setToUSer($user)
-                        ->send();
+                    try {
+                        //--- Send activated email
+                        $message = new ActivatedAccount($request, ActivatedAccount::TRANSPORT_EMAIL);
+                        $message
+                            ->setToUSer($user)
+                            ->send();
+                    } catch (\Core\Exception\Runtime $e) {
+                        trigger_error(__METHOD__ . ' [' . $e->getCode() . '] /error/: ' . $e->getMessage(), E_USER_WARNING);
+                        if ($e->getMessage() !== 'Message could not be sent') {
+                            throw $e;
+                        }
+                    }
                 }
             }
         }
