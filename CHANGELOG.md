@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
+## [0.68.x] - 2022-11-07
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
+> - Bugfix on user deletion
+
+### Fixed
+- [#854] Cannot delete a user (PROD) @wloche | bug, users
+
 ## [0.67.x] - 2022-10-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
 > - Publish a chart publicly (via API only)
