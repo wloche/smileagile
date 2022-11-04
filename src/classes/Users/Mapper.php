@@ -470,10 +470,6 @@ class Mapper extends \Core\Mapper
         //--- Check it exists => NotFound
         $newUser = $this->getById($user->getId());
 
-        if (Env::isProd()) {
-            throw new Forbidden('Teams cannot be deleted in PROD');
-        }
-
         //--- Delete the team
         $sql = 'DELETE from user
             where user_id = :user_id
