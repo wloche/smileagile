@@ -319,9 +319,28 @@ git tag -f v0.56.0 26c9ef5
 git push --force origin v0.56.0
 ```
 
-# Cleanup Docker imagess and containers
+# Cleanup Docker images and containers
 Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes)
 - `docker system prune -a`
 - `docker images -a |  grep "smile"`
 - `docker rmi $(docker images -a -q)`
 - `docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
+
+# Troubleshooting
+## Got the error `Run composer install!`
+Docker compose is up, you happily go to http://localhost:8080/ and see the message `Run composer install!`!
+The `php_error.log` has these errors:
+```shell
+[30-Nov-2022 17:14:56 America/New_York] PHP Warning:  require(/var/www/src/public/../vendor/autoload.php): failed to open stream: No such file or directory in /var/www/src/public/index.php on line 12
+[30-Nov-2022 17:14:56 America/New_York] PHP Fatal error:  require(): Failed opening required '/var/www/src/public/../vendor/autoload.php' (include_path='.:/usr/local/lib/php') in /var/www/src/public/index.php 
+```
+
+You haven't ran `composer update` yet.
+```shell
+# In your host
+APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+# In the dev container
+composer update
+```
+
+The folder `vendor` has been created and a message confirms it went well: `Generating autoload files`.

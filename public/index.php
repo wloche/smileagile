@@ -9,7 +9,7 @@
 ini_set('display_errors', false);
 
 //$connector = PhpConsole\Connector::getInstance();
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../vendor/autoload.php' | die('Run composer update!');
 
 // Run application
 $app = (new Core\App())->get();
