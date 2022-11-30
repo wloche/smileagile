@@ -327,15 +327,38 @@ Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digit
 - `docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
 
 # Troubleshooting
+When browsing to http://localhost:8080/health, you should have this output:
+```json
+{
+   "app":{
+      "name":"Smile Agile",
+      "version":"0.68.0",
+      "message":"Application is running, v0.68.0",
+      "success":true
+   },
+   "database":{
+      "message":"Database is connected",
+      "version":"13",
+      "success":true
+   },
+   "environment":{
+      "type":"DEV",
+      "up_time":"23:28:44 up  3:44,  0 users,  load average: 0,00, 0,00, 0,00",
+      "is_under_maintenance":false
+   }
+}
+```
+But what if...
+
 ## Got the error `//ERROR// Run composer update!`
-Docker compose is up, you happily go to http://localhost:8080/ and see the message `//ERROR// Run composer update!`!
+Docker compose is up but the message `//ERROR// Run composer update!` pops up!
 The `php_error.log` has these errors:
 ```shell
 [30-Nov-2022 17:14:56 America/New_York] PHP Warning:  require(/var/www/src/public/../vendor/autoload.php): failed to open stream: No such file or directory in /var/www/src/public/index.php on line 12
 [30-Nov-2022 17:14:56 America/New_York] PHP Fatal error:  require(): Failed opening required '/var/www/src/public/../vendor/autoload.php' (include_path='.:/usr/local/lib/php') in /var/www/src/public/index.php 
 ```
 
-You haven't ran `composer update` yet.
+You haven't run `composer update` yet.
 ```shell
 # In your host
 APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
@@ -353,3 +376,27 @@ Are you running a local/dev environment?
     private const DEPLOYED_ENV = self::_DEV;
 ```
 - If not, make sure you set the `JWT_SECRET` environment variable
+
+## Got `DI\\NotFoundException: Internal Server Error`
+```json
+{
+  "error":"DI\\NotFoundException: Internal Server Error",
+  "backtrace":[],
+  "file":"/var/www/src/vendor/php-di/php-di/src/Container.php",
+  "line":136,
+  "message":"No entry or class found for 'db'"
+}
+```
+The `php_error.log` has these errors:
+```shell
+[30-Nov-2022 18:13:25 America/New_York] PHP Warning:  SQLSTATE[HY000] [1045] Access denied for user 'thUser'@'172.18.0.3' (using password: YES) in /var/www/src/src/classes/Health/Controller.php on line 121
+[30-Nov-2022 18:13:25 America/New_York] PHP Warning:  DI\NotFoundException: Internal Server Error.DI\NotFoundException: No entry or class found for 'db' in /var/www/src/src/classes/Core/Error.php on line 74
+```
+
+Solution:
+```shell
+# In your host
+APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+# In the dev container
+mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql
+```
