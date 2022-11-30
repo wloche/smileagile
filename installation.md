@@ -327,8 +327,8 @@ Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digit
 - `docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
 
 # Troubleshooting
-## Got the error `Run composer install!`
-Docker compose is up, you happily go to http://localhost:8080/ and see the message `Run composer install!`!
+## Got the error `//ERROR// Run composer update!`
+Docker compose is up, you happily go to http://localhost:8080/ and see the message `//ERROR// Run composer update!`!
 The `php_error.log` has these errors:
 ```shell
 [30-Nov-2022 17:14:56 America/New_York] PHP Warning:  require(/var/www/src/public/../vendor/autoload.php): failed to open stream: No such file or directory in /var/www/src/public/index.php on line 12
@@ -344,3 +344,12 @@ composer update
 ```
 
 The folder `vendor` has been created and a message confirms it went well: `Generating autoload files`.
+
+## Got the error `//ERROR// Run composer update!`
+Are you running a local/dev environment?
+- If so, update the configuration accordingly: file `src/classes/Core/Env.php`:
+```php
+    /** @var string _DEV, _UAT, _PROD */
+    private const DEPLOYED_ENV = self::_DEV;
+```
+- If not, make sure you set the `JWT_SECRET` environment variable
