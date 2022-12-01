@@ -400,3 +400,17 @@ APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
 # In the dev container
 mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql
 ```
+
+## Cannot log in
+```shell
+# In your host
+APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+# In the dev container
+PASSWORD='###'
+curl --location --request PATCH 'http://localhost/api/users/1/password' \
+--header 'Accept: application/json' \
+--header 'Content-Type: application/json' \
+--data-raw '[
+    { "op": "replace", "path": "/", "value": "'"$PASSWORD"'" }
+]'
+```
