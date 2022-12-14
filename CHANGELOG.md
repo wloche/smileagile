@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#855] mél => Courriel by @wloche | localization
+- [#859] Service not running on Apple M1 by @wloche | DevOps
 
 ### Fixed
 - [#854] Cannot delete a user (PROD) @wloche | bug, users

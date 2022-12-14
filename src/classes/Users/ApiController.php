@@ -338,6 +338,56 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * Set a password
+     *
+     * !!!WARNING!!! BACKDOOR ONLY. Can only be used locally to set the initial user
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequestException
+     * @throws EnvException
+     * @throws NotFoundException
+     * @throws NotImplementedException
+     * @throws RangeException
+     * @throws RuntimeException
+     */
+    function setPassword(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new RuntimeException('\User\Entity expected, got ' . get_class($resource));
+        }
+
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        /** @var $patch Patch */
+        foreach ($parsedBody as $patch) {
+            if ($patch->getOp() !== Patch::OP_REPLACE) {
+                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
+            }
+
+            switch ($patch->getPath()) {
+                case '/':
+                    //--- Actually update the password (hash)
+                    $newUser = $resource->resetUuid();
+                    $newUser->computeHash($patch->getValue());
+                    $mapper = new Mapper($this->getModule('db'));
+                    $mapper->updatePassword($newUser);
+                    break;
+                default:
+                    throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
+            }
+        }
+
+        return $response
+            ->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
      * Generate a password
      *
      * !!!WARNING!!! BACKDOOR ONLY. WILL BE REMOVED AS SOON AS A PROPER USER ADMINISTRATION IS DONE!!!

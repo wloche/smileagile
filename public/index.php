@@ -9,8 +9,12 @@
 ini_set('display_errors', false);
 
 //$connector = PhpConsole\Connector::getInstance();
-require __DIR__ . '/../vendor/autoload.php';
+(include __DIR__ . '/../vendor/autoload.php') or die('//ERROR// Run composer update!');
 
 // Run application
-$app = (new Core\App())->get();
-$app->run();
+try {
+    $app = (new Core\App())->get();
+    $app->run();
+} catch (\Core\Exception\Env $e) {
+    die('//ERROR// ' . $e->getMessage());
+}

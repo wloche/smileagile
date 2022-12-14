@@ -97,7 +97,7 @@ class Acl extends LaminasAcl
         //- Guest
         $this->allow(
             self::ROLE_GUEST,
-            self::RESOURCE_SETTINGS,
+            [ self::RESOURCE_SETTINGS, self::RESOURCE_USERS ],
             Acl::PRIVILEGE_GUEST_LOCAL,
             new LocalhostAssertion()
         );
