@@ -12,9 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
-## [0.68.x] - 2022-11-07
+## [0.68.x] - 2023-06-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
 > - Bugfix on user deletion + French localization
+> - Happy BDay to me!!
 
 ### Added
 - [#855] mél => Courriel by @wloche | localization
