@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#854] Cannot delete a user (PROD) @wloche | bug, users
+- [#862] User email validation: BE works but UI hangs @wloche | bug, users
 
 ## [0.67.x] - 2022-10-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
