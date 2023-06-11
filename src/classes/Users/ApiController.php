@@ -201,9 +201,7 @@ class ApiController extends \Core\Controller\Api
         $mapper = new Mapper($this->getModule('db'));
         $mapper->setIsEmailValidated($user, true);
 
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(200);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
