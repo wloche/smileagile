@@ -289,7 +289,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertEquals(204, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'No response body expected');
 
         $this->resetUserId();
