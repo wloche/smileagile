@@ -431,3 +431,5 @@ sudo apt-get install tasksel
 #sudo tasksel
 sudo apt-get install ubuntu-desktop
 ```
+
+I had the message "ubuntu no vm guests are running outdated hypervisor (qemu) binaries on this host", after rebooting the VM, I had the Desktop working!
