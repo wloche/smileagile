@@ -416,9 +416,13 @@ curl --location --request PATCH 'http://localhost/api/users/1/password' \
 ```
 
 # VMWare on Mac
+## Desktop Hypervisor
+[Desktop Hypervisor](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion). 
+You'll be redirected to [](https://support.broadcom.com/group/ecx/downloads), you need to create an account, and before proceeding with the download.
+
 ## Ubuntu
 [Ubuntu Server for ARM](https://ubuntu.com/download/server/arm)
-I used the `24.04 LTS`
+I used the `24.04 LTS`.
 
 ## Server to desktop (optional)
 ```shell
