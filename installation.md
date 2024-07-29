@@ -414,3 +414,16 @@ curl --location --request PATCH 'http://localhost/api/users/1/password' \
     { "op": "replace", "path": "/", "value": "'"$PASSWORD"'" }
 ]'
 ```
+
+# VMWare on Mac
+## Ubuntu
+[Ubuntu Server for ARM](https://ubuntu.com/download/server/arm)
+I used the `24.04 LTS`
+
+## Server to desktop (optional)
+```shell
+sudo apt-get update
+sudo apt-get install tasksel
+#sudo tasksel
+sudo apt-get install ubuntu-desktop
+```
