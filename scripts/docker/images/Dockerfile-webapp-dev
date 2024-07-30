@@ -30,7 +30,7 @@ CMD rm -f /root/.gitconfig; touch /root/.gitconfig
 #RUN apt install -y default-jre
 
 # install xdebug
-RUN pecl install xdebug
+RUN pecl install xdebug-3.1.5
 RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
 RUN docker-php-ext-enable xdebug
 
