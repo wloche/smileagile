@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
+## [0.69.x] - 2024-07-31
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
+> - Bugfixes
+
+### Fixed
+- [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
+- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections @wloche | bug
+
 ## [0.68.x] - 2023-06-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
 > - Bugfix on user deletion + French localization
