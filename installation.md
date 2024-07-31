@@ -401,6 +401,17 @@ APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
 mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql
 ```
 
+## Got `PDOException: SQLSTATE[08004] [1040] Too many connections`
+```shell
+make dev_db_shell
+echo "max_connections=500" >> /etc/mysql/mariadb.cnf
+```
+
+Quick check:
+```shell
+cat /etc/mysql/mariadb.cnf
+```
+
 ## Cannot log in
 ```shell
 # In your host
