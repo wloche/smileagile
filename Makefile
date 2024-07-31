@@ -41,6 +41,10 @@ dev_shell:
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	${DOCKER_COMPOSE} -p smileagile-dev -f docker-compose-dev.yml exec smileagile-web-dev bash;
 
+dev_db_shell:
+	cd "${ROOT_DIR}/scripts/docker/"; \
+	${DOCKER_COMPOSE} -p smileagile-dev -f docker-compose-dev.yml exec smileagile-db-dev bash;
+
 dev_image:
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \
