@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
 - [#870] PDOException: SQLSTATE[08004] [1040] Too many connections @wloche | bug
+- [#873] Investigate RDS drastic price increase @wloche | DevOps
 
 ## [0.68.x] - 2023-06-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)

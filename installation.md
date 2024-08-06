@@ -269,7 +269,7 @@ Build a specific flavor?
 make build -- -f uat
 ```
 
-> Check out `~/happy_zips` folder, it conttains `team_happiness-Major.minor.patch.zip`.
+> Check out `~/happy_zips` folder, it contains `team_happiness-Major.minor.patch.zip`.
 
 ## Cleaning!
 For building, 2 images have been created:
@@ -424,4 +424,88 @@ curl --location --request PATCH 'http://localhost/api/users/1/password' \
 --data-raw '[
     { "op": "replace", "path": "/", "value": "'"$PASSWORD"'" }
 ]'
+```
+
+# AWS CloudShell
+https://us-east-1.console.aws.amazon.com/cloudshell/home
+
+Use case: you put the service under maintenance...
+
+## Initiate eb and SSH
+```shell
+eb init
+```
+Select a default region:
+```text
+1) us-east-1 : US East (N. Virginia)
+...
+25) ap-northeast-3 : Asia Pacific (Osaka)
+(default is 3): 1
+
+Select an application to use
+1) smileagile-prod
+4) [ Create new Application ]
+(default is 4): 1
+```
+
+```shell
+eb ssh
+```
+
+```text
+Select an instance to ssh into
+1) i-****************
+2) i-****************
+(default is 1): 1
+
+ERROR: This environment is not set up for SSH. Use "eb ssh --setup" to set up SSH for the environment.
+```
+
+If you have this error, then enter the setup. AWS did some nagic, ~30s service interuption
+```shell
+eb ssh --setup
+```
+
+## SSH Connect to your instance
+
+```shell
+eb ssh
+```
+
+```text
+Select an instance to ssh into
+1) i-****************
+2) i-****************
+(default is 1): 1
+```
+```shell
+export RDS_USERNAME=`/opt/elasticbeanstalk/bin/get-config environment -k RDS_USERNAME`
+export RDS_DB_NAME=`/opt/elasticbeanstalk/bin/get-config environment -k RDS_DB_NAME`
+export RDS_HOSTNAME=`/opt/elasticbeanstalk/bin/get-config environment -k RDS_HOSTNAME`
+export RDS_PASSWORD=`/opt/elasticbeanstalk/bin/get-config environment -k RDS_PASSWORD`
+
+/usr/bin/mysql \
+    -u $RDS_USERNAME \
+    -p$RDS_PASSWORD \
+    -h $RDS_HOSTNAME \
+    $RDS_DB_NAME
+```
+
+```sql
+select * from team_happiness.setting;
+```
+```shell
++------------+----------+----------------------+-------+---------------------+---------------------+
+| setting_id | domain   | key                  | value | created_on          | updated_on          |
++------------+----------+----------------------+-------+---------------------+---------------------+
+|          1 | database | version              | 13    | 2022-05-20 21:15:05 | 2022-10-25 20:29:36 |
+|          2 | env      | is_under_maintenance | 0     | 2022-05-20 21:15:05 | 2024-08-05 22:42:33 |
++------------+----------+----------------------+-------+---------------------+---------------------+
+2 rows in set (0.00 sec)
+```
+
+```sql
+update setting set value = 0, updated_on = CURRENT_TIME
+       where domain = 'env' and `key` = 'is_under_maintenance';
+commit;
 ```

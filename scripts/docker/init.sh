@@ -15,7 +15,7 @@ docker container ps
 cd "$(dirname "$0")" || die "Cannot change dir"
 current_path=$PWD
 
-rm -rf ~/tmp; mkdir ~/tmp; mkdir ~/tmp/data;
+rm -rf ~/tmp; mkdir ~/tmp; mkdir ~/tmp/data; mkdir ~/tmp/data8;
 
 www_path="$( cd "../../" && pwd )"
 
