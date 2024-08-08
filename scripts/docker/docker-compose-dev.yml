@@ -36,7 +36,7 @@ services:
       - RDS_USERNAME=thUser
       - RDS_PASSWORD=MySDB4TH
     volumes:
-      - ${APP_ROOT:-$HOME}/team_happiness_service:/var/www/src
+      - ${ROOT_DIR}:/var/www/src
     command: >
       bash -c "apache2-foreground"
     ports:

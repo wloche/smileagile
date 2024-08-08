@@ -7,7 +7,7 @@
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 PHP_VERSION=7.4
 APP_VERSION=0.61.0
-
+export ROOT_DIR
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
 ifeq (build,$(firstword $(MAKECMDGOALS)))
