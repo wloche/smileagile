@@ -30,7 +30,7 @@ services:
     build:
       context: ./images
       dockerfile: Dockerfile-webapp-dev
-    image: smileagile/webapp-dev:7.4
+    image: smileagile/webapp-dev:8.3
     environment:
       - RDS_HOSTNAME=smileagile-db-dev
       - RDS_USERNAME=thUser

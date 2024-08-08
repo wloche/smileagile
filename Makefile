@@ -1,11 +1,11 @@
 # Do itt All, and Smile :)
 #
 # - make build: create ~/happy_zips /team_happiness-Major.minor.patch.zip
-# clean: discard smileagile/php-7.4-apache and smileagile/build images
+# clean: discard smileagile/php-8.3-apache and smileagile/build images
 
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-PHP_VERSION=7.4
+PHP_VERSION=8.3
 APP_VERSION=0.61.0
 export ROOT_DIR
 
