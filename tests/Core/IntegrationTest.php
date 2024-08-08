@@ -41,6 +41,15 @@ abstract class IntegrationTest extends TestCase
     private const DEFAULT_URI = 'http://localhost/';
 
     /**
+     * PHPUnit 9 compatibility :)
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name();
+    }
+
+    /**
      * Set the current User
      *
      * @return IntegrationTest
