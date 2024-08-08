@@ -34,7 +34,7 @@ class TokenTest extends UnitTest
      *
      * @return array
      */
-    public function resourcesProvider(): array
+    public static function resourcesProvider(): array
     {
         $provider = [];
         foreach (Acl::RESOURCES as $resource) {
