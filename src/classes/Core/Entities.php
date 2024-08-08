@@ -178,7 +178,7 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function current()
+    final public function current(): mixed
     {
         return current($this->_entities);
     }
@@ -186,15 +186,15 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function next()
+    final public function next(): void
     {
-        return next($this->_entities);
+        next($this->_entities);
     }
 
     /**
      * @inheritDoc
      */
-    final public function key()
+    final public function key(): mixed
     {
         return key($this->_entities);
     }
