@@ -8,10 +8,9 @@
         "php": "^8.3",
         "ext-PDO": "*",
         "nikic/php-parser": "^4.2",
-        "php-di/php-di": "^6.0",
-        "guzzlehttp/guzzle": "^6.3",
+        "php-di/php-di": "*",
+        "guzzlehttp/guzzle": "*",
         "slim/twig-view": "*",
-        "twig/extensions": "^1.5",
         "ext-gettext": "*",
         "tuupola/slim-jwt-auth": "^3.4",
         "tuupola/server-timing-middleware": "*",
@@ -23,7 +22,8 @@
         "laminas/laminas-permissions-acl": "^2.7",
         "ext-libxml": "*",
         "ext-simplexml": "*",
-        "meyfa/php-svg": "^0.11.3"
+        "meyfa/php-svg": "^0.11.3",
+        "twig/twig": "*"
     },
     "autoload": {
         "psr-4": {
