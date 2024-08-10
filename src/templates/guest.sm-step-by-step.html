@@ -7,17 +7,17 @@ Documentation
 {% set counter = 0 %}
 
 <article class="panel is-link">
-    <a class="panel-block" href="{{ url_for('guest.documentation') }}">
+    <a class="panel-block" href="{{ full_url_for('guest.documentation') }}">
         <span class="panel-icon"><i class="fas fa-arrow-circle-left" aria-hidden="true"></i></span>
-        {% trans "Back to the main documentation" %}
+        {% trans %}Back to the main documentation{% endtrans %}
     </a>
-    <a class="panel-block" href="#sign-up">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Sign up" %}</a>
-    <a class="panel-block" href="#email-validation">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Validate your email" %}</a>
-    <a class="panel-block" href="#add-team">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a team" %}</a>
-    <a class="panel-block" href="#add-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create the 1st Survey" %}</a>
-    <a class="panel-block" href="#share-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Share the survey" %}</a>
-    <a class="panel-block" href="#close-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Close the survey" %}</a>
-    <a class="panel-block" href="#charts-comments">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Enjoy the results" %}</a>
+    <a class="panel-block" href="#sign-up">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Sign up{% endtrans %}</a>
+    <a class="panel-block" href="#email-validation">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Validate your email{% endtrans %}</a>
+    <a class="panel-block" href="#add-team">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Create a team{% endtrans %}</a>
+    <a class="panel-block" href="#add-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Create the 1st Survey{% endtrans %}</a>
+    <a class="panel-block" href="#share-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Share the survey{% endtrans %}</a>
+    <a class="panel-block" href="#close-survey">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Close the survey{% endtrans %}</a>
+    <a class="panel-block" href="#charts-comments">{% set counter = counter + 1 %}{{ counter }}/ {% trans %}Enjoy the results{% endtrans %}</a>
 </article>
 
 {#
@@ -31,56 +31,56 @@ Documentation
 {#
     Texts
 #}
-{% set MyTeamsText %}{% trans "My teams" %}{% endset %}
-{% set SubmitText %}{% trans "Submit" %}{% endset %}
+{% set MyTeamsText %}{% trans %}My teams{% endtrans %}{% endset %}
+{% set SubmitText %}{% trans %}Submit{% endtrans %}{% endset %}
 {% set counter = 0 %}
 <div class="columns is-multiline is-desktop">
 
     <div class="column is-half">
         <article class="message is-info" id="sign-up">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Sign up" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Sign up{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <p>
-                        {% trans "Welcome Dear Scrum Master! It's time for you to sign up!" %}
+                        {% trans %}Welcome Dear Scrum Master! It's time for you to sign up!{% endtrans %}
                     </p>
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-4">{% trans "One click to initiate the process" %}</h2>
+                    <h2 class="subtitle is-4">{% trans %}One click to initiate the process{% endtrans %}</h2>
                     <p>
                         {% set signUpButton %}
-                        <a class="button is-primary"><strong>{% trans 'Sign up' %}</strong></a>
+                        <a class="button is-primary"><strong>{% trans %}Sign up{% endtrans %}</strong></a>
                         {% endset %}
                         {% trans %}First thing first: Click on the top right button: {{ signUpButton }}{% endtrans %}
                     </p>
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-4">{% trans "Registration" %}</h2>
+                    <h2 class="subtitle is-4">{% trans %}Registration{% endtrans %}</h2>
                     <p>
-                        {% trans "Fill-in your account information:" %}
+                        {% trans %}Fill-in your account information:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-02-account.png" height="802"
-                             width="1552" alt="{% trans 'Sign up: your account' %}"/></p>
+                             width="1552" alt="{% trans %}Sign up: your account{% endtrans %}"/></p>
                     <p>
-                        {% trans "Then your profile:" %}
+                        {% trans %}Then your profile:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-03-profile.png" height="868"
-                             width="1540" alt="{% trans 'Sign up: your profile' %}"/></p>
+                             width="1540" alt="{% trans %}Sign up: your profile{% endtrans %}"/></p>
                     <p>
-                        {% trans "Choose the only plan you can apply right now... the free one!" %}
+                        {% trans %}Choose the only plan you can apply right now... the free one!{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-04-plan.png" height="962"
-                             width="1498" alt="{% trans 'Sign up: your plan' %}"/></p>
+                             width="1498" alt="{% trans %}Sign up: your plan{% endtrans %}"/></p>
                     <p>
-                        {% trans "Almost there, click on the Sign up button:" %}
+                        {% trans %}Almost there, click on the Sign up button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-05-activation.png" height="782"
-                             width="1522" alt="{% trans 'Sign up: Sign up button' %}"/></p>
+                             width="1522" alt="{% trans %}Sign up: Sign up button{% endtrans %}"/></p>
                     <p>
-                        {% trans "Almost Done!" %}
-                        {% trans "You'll receive an email shortly to validate your email." %}
+                        {% trans %}Almost Done!{% endtrans %}
+                        {% trans %}You'll receive an email shortly to validate your email.{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-06-email_sent.png" height="900"
-                             width="1536" alt="{% trans 'Sign up: Email Sent' %}"/></p>
+                             width="1536" alt="{% trans %}Sign up: Email Sent{% endtrans %}"/></p>
                 </div>
             </div>
         </article>
@@ -89,46 +89,46 @@ Documentation
     <div class="column is-half">
         <article class="message is-info" id="email-validation">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Validate your email" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Validate your email{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <p>
-                        {% trans "Let's make sure there is no typo in your email!" %}
+                        {% trans %}Let's make sure there is no typo in your email!{% endtrans %}
                     </p>
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-4"><i class="fas fa-envelope"></i> {% trans "Check your mailbox" %}</h2>
+                    <h2 class="subtitle is-4"><i class="fas fa-envelope"></i> {% trans %}Check your mailbox{% endtrans %}</h2>
                     <p>
-                        {% set validateEmailText %}{% trans "Validate your email" %}{% endset %}
-                        {% trans "You should have received this kind of email," %}
+                        {% set validateEmailText %}{% trans %}Validate your email{% endtrans %}{% endset %}
+                        {% trans %}You should have received this kind of email,{% endtrans %}
                         {% trans %}click on the button '{{ validateEmailText }}':{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-10-email_received.png"
-                             height="833" width="563" alt="{% trans 'Sign up: Email received' %}"/></p>
+                             height="833" width="563" alt="{% trans %}Sign up: Email received{% endtrans %}"/></p>
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-4">{% trans "Validate your email" %}</h2>
+                    <h2 class="subtitle is-4">{% trans %}Validate your email{% endtrans %}</h2>
                     <p>
                         {% trans %}Type again your credentials and click on '{{ SubmitText }}':{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-11-email_validation.png"
-                             height="788" width="1538" alt="{% trans 'Sign up: Email validation submit' %}"/></p>
+                             height="788" width="1538" alt="{% trans %}Sign up: Email validation submit{% endtrans %}"/></p>
                     <p>
-                        {% trans "Your email has been confirmed!" %}
+                        {% trans %}Your email has been confirmed!{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-12-email_validated.png"
-                             height="656" width="1538" alt="{% trans 'Sign up: Email validated' %}"/></p>
+                             height="656" width="1538" alt="{% trans %}Sign up: Email validated{% endtrans %}"/></p>
                 </div>
 
                 <div class="content">
-                    <h2 class="subtitle is-4"><i class="fas fa-user-clock"></i> {% trans "Wait for the administrator..." %}</h2>
+                    <h2 class="subtitle is-4"><i class="fas fa-user-clock"></i> {% trans %}Wait for the administrator...{% endtrans %}</h2>
                     <p>
-                        {% trans "A bit of patience so the administrator review your registration." %}
-                        {% trans "Once approved, your account is validated, you'll receive this kind of email:" %}
+                        {% trans %}A bit of patience so the administrator review your registration.{% endtrans %}
+                        {% trans %}Once approved, your account is validated, you'll receive this kind of email:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-13-email_activated.png"
-                             height="849" width="563" alt="{% trans 'Sign up: Activated account mail' %}"/></p>
+                             height="849" width="563" alt="{% trans %}Sign up: Activated account mail{% endtrans %}"/></p>
                     <p>
-                        {% set LogInText %}{% trans "Log in" %}{% endset %}
+                        {% set LogInText %}{% trans %}Log in{% endtrans %}{% endset %}
                         {% trans %}Finally, you can start enjoying the product, just click on '{{ LogInText }}'!{% endtrans %}
                     </p>
                 </div>
@@ -139,57 +139,57 @@ Documentation
     <div class="column is-half">
         <article class="message is-info" id="add-team">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a team" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Create a team{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <blockquote class="is-warning">
-                        {% trans "Assumption: you are logged in." %}
+                        {% trans %}Assumption: you are logged in.{% endtrans %}
                         {% trans %}If you are logged in and still cannot see '{{ MyTeamsText }}' in the menu, contact the administrator: you are missing the scrum master role!{% endtrans %}
                     </blockquote>
                     <p>
                         {% trans %}First thing first: click on the '{{ MyTeamsText }}' from the menu to get the following form.{% endtrans %}
 
-                        {% set AddTeamText %}{% trans "Add a new team" %}{% endset %}
+                        {% set AddTeamText %}{% trans %}Add a new team{% endtrans %}{% endset %}
                         {% trans %}Then click on the link '{{ plusButton }}{{ AddTeamText }}'.{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-01-create_link.png"
-                             height="306" width="1536" alt="{% trans 'Create a team: Form' %}"/></p>
+                             height="306" width="1536" alt="{% trans %}Create a team: Form{% endtrans %}"/></p>
                     <p>
                         {% trans %}Put in the team name, you can adjust the pattern naming for the surveys:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form-main.png"
-                             height="413" width="1305" alt="{% trans 'Create a team: Fill in your team name' %}"/>
-                        <i class="fas fa-sticky-note" alt="{% trans 'Note' %}" title="{% trans 'Note' %}"></i>
-                        {% trans "As of the version 0.41.x, the 'Picture for the team' feature is (still) iffy... better not using it yet!" %}</p>
+                             height="413" width="1305" alt="{% trans %}Create a team: Fill in your team name{% endtrans %}"/>
+                        <i class="fas fa-sticky-note" alt="{% trans %}Note{% endtrans %}" title="{% trans %}Note{% endtrans %}"></i>
+                        {% trans %}As of the version 0.41.x, the 'Picture for the team' feature is (still) iffy... better not using it yet!{% endtrans %}</p>
                     <p>
                         {% trans %}You can customize the wording to better suit your habits:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-02-create_form-survey-settings.png"
-                             height="508" width="1039" alt="{% trans 'Create a team: Fill in your team name' %}"/>
+                             height="508" width="1039" alt="{% trans %}Create a team: Fill in your team name{% endtrans %}"/>
 
-                        {% trans "As of the version 0.41.x, you can choose between 4 options:" %}</p>
+                        {% trans %}As of the version 0.41.x, you can choose between 4 options:{% endtrans %}</p>
                         <article class="message is-small">
                             <ul>
-                                <li class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</li>
-                                <li class="panel-block mb-1">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</li>
+                                <li class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you with the last sprint?{% endtrans %}"</li>
+                                <li class="panel-block mb-1">"{% trans %}2. What happened during this sprint that made you feel that way?{% endtrans %}"</li>
                             </ul>
                             <ul>
-                                <li class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}"</li>
-                                <li class="panel-block mb-1">"{% trans "2. What happened the previous week that made you feel that way?" %}"</li>
+                                <li class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy were you the previous week?{% endtrans %}"</li>
+                                <li class="panel-block mb-1">"{% trans %}2. What happened the previous week that made you feel that way?{% endtrans %}"</li>
                             </ul>
                             <ul>
-                                <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</p>
-                                <p class="panel-block mb-1">"{% trans "2. What happened this week that made you feel that way?" %}"</p>
+                                <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you with this week?{% endtrans %}"</p>
+                                <p class="panel-block mb-1">"{% trans %}2. What happened this week that made you feel that way?{% endtrans %}"</p>
                             </ul>
                             <ul>
-                                <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</p>
-                                <p class="panel-block mb-1">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</p>
+                                <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you since the last survey?{% endtrans %}"</p>
+                                <p class="panel-block mb-1">"{% trans %}2. What happened since the last survey that made you feel that way?{% endtrans %}"</p>
                             </ul>
                         </article>
                         {% trans %}Finally click on '{{ SubmitText }}'.{% endtrans %}
                     </p>
                     <p>
-                        {% trans "Here is your team added to the list:" %}
+                        {% trans %}Here is your team added to the list:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-03-list.png"
-                             height="474" width="1356" alt="{% trans 'Create a team: Your team added' %}"/></p>
+                             height="474" width="1356" alt="{% trans %}Create a team: Your team added{% endtrans %}"/></p>
                 </div>
             </div>
         </article>
@@ -198,26 +198,26 @@ Documentation
     <div class="column is-half">
         <article class="message is-info" id="add-survey">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Create the 1st Survey" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Create the 1st Survey{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <blockquote class="is-warning">
-                        {% trans "Assumption: you have created your team." %}
-                        {% trans "If not, refer the previous chapter." %}
+                        {% trans %}Assumption: you have created your team.{% endtrans %}
+                        {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
                     <p>
                         {% trans %}From the '{{ MyTeamsText }}' list, click on the {{ plusButton }} button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-01-buttons_create.png"
-                             height="172" width="458" alt="{% trans 'Create a survey: Click on +' %}"/></p>
+                             height="172" width="458" alt="{% trans %}Create a survey: Click on +{% endtrans %}"/></p>
                     <p>
-                        {% trans "Thanks to the naming pattern, the survey name is filled in by default:" %}
+                        {% trans %}Thanks to the naming pattern, the survey name is filled in by default:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-02-create_form.png"
-                             height="612" width="1476" alt="{% trans 'Create a survey: Form' %}"/></p>
+                             height="612" width="1476" alt="{% trans %}Create a survey: Form{% endtrans %}"/></p>
                     <p>
-                        {% trans "The survey is created and you are invited to share its link:" %}
+                        {% trans %}The survey is created and you are invited to share its link:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-03-created.png" height="610"
-                             width="2284" alt="{% trans 'Create a survey: Created' %}"/></p>
+                             width="2284" alt="{% trans %}Create a survey: Created{% endtrans %}"/></p>
                 </div>
             </div>
         </article>
@@ -226,39 +226,39 @@ Documentation
     <div class="column is-half">
         <article class="message is-info" id="share-survey">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Share the survey" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Share the survey{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <blockquote class="is-warning">
-                        {% trans "Assumption: you have created a survey." %}
-                        {% trans "If not, refer the previous chapter." %}
+                        {% trans %}Assumption: you have created a survey.{% endtrans %}
+                        {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
-                    <h2 class="subtitle is-4"><i class="fas fa-external-link-alt"></i> {% trans "Sending the survey" %}</h2>
+                    <h2 class="subtitle is-4"><i class="fas fa-external-link-alt"></i> {% trans %}Sending the survey{% endtrans %}</h2>
                     <p>
                         {% trans %}Click on {{ linkButton }} button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-04-buttons_stop_open.png"
-                             height="258" width="506" alt="{% trans 'Share a survey: Link out' %}"/></p>
+                             height="258" width="506" alt="{% trans %}Share a survey: Link out{% endtrans %}"/></p>
                     <p>
                         {% set surveyURL %}<code>https://www.smileagile.io/views/surveys/%UUID%/votes</code>{% endset %}
                         {% trans %}That is opening a new window of the survey you just created with this kind of URL: {{ surveyURL }}. Share it with your teammates:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-10-survey.png" height="990"
-                             width="1508" alt="{% trans 'Share a survey: The survey' %}"/></p>
+                             width="1508" alt="{% trans %}Share a survey: The survey{% endtrans %}"/></p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-4">{% trans "Your teammates turn..." %}</h2>
+                    <h2 class="subtitle is-4">{% trans %}Your teammates turn...{% endtrans %}</h2>
                     <p>
-                        {% trans "Once one vote, a thank you message is shown:" %}
+                        {% trans %}Once one vote, a thank you message is shown:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-11-voted.png" height="596"
-                             width="851" alt="{% trans 'Survey: Voted' %}"/></p>
+                             width="851" alt="{% trans %}Survey: Voted{% endtrans %}"/></p>
                     <p>
-                        {% trans "In the meantime, you can follow the number of votes:" %}
+                        {% trans %}In the meantime, you can follow the number of votes:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-12-stats.png" height="84"
-                             width="730" alt="{% trans 'Survey: Statistics' %}"/></p>
+                             width="730" alt="{% trans %}Survey: Statistics{% endtrans %}"/></p>
                     <p>
-                        {% trans "Same view on mobile:" %}
+                        {% trans %}Same view on mobile:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-12-stats-mobile.png"
-                             height="108" width="427" alt="{% trans 'Survey: Statistics' %}"/></p>
+                             height="108" width="427" alt="{% trans %}Survey: Statistics{% endtrans %}"/></p>
                 </div>
             </div>
         </article>
@@ -267,27 +267,27 @@ Documentation
     <div class="column is-half">
         <article class="message is-info" id="close-survey">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Close the survey" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Close the survey{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <blockquote class="is-warning">
-                        {% trans "Assumption: you have shared the survey with your teammates." %}
-                        {% trans "If not, refer the previous chapter." %}
+                        {% trans %}Assumption: you have shared the survey with your teammates.{% endtrans %}
+                        {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
                     <p>
                         {% trans %}Once you reached the number of expected votes, click on the {{ stopButton }} button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-04-buttons_stop_open.png"
-                             height="258" width="506" alt="{% trans 'Close a Survey: Button' %}"/></p>
+                             height="258" width="506" alt="{% trans %}Close a Survey: Button{% endtrans %}"/></p>
                     <p>
-                        {% set closeSurveyText %}{% trans "Close the survey" %}{% endset %}
+                        {% set closeSurveyText %}{% trans %}Close the survey{% endtrans %}{% endset %}
                         {% trans %}A confirmation modal appears, click on '{{ closeSurveyText }}' to confirm:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-13-close.png" height="526"
-                             width="1308" alt="{% trans 'Close a Survey: Button' %}"/></p>
+                             width="1308" alt="{% trans %}Close a Survey: Button{% endtrans %}"/></p>
                     <p>
                         {% trans %}The 'Operations' are back to the {{ plusButton }} button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-14-closed.png" height="297"
-                             width="990" alt="{% trans 'Close a Survey: Closed' %}"/></p>
+                             width="990" alt="{% trans %}Close a Survey: Closed{% endtrans %}"/></p>
                 </div>
             </div>
         </article>
@@ -296,37 +296,37 @@ Documentation
     <div class="column is-full">
         <article class="message is-info" id="charts-comments">
             <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Enjoy the results" %}
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans %}Enjoy the results{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
                     <blockquote class="is-warning">
-                        {% trans "Assumption: you have closed one or more surveys." %}
-                        {% trans "If not, refer the previous chapter." %}
+                        {% trans %}Assumption: you have closed one or more surveys.{% endtrans %}
+                        {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
-                    <h2 class="subtitle is-4">{{ chartButton }} {% trans "Chart time!" %}</h2>
+                    <h2 class="subtitle is-4">{{ chartButton }} {% trans %}Chart time!{% endtrans %}</h2>
                     <p>
                         {% trans %}Click on the {{ chartButton }} button, it opens a new tab:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-chart-02-happiness.png" height="450"
-                             width="900" alt="{% trans 'Survey Chart' %}"/></p>
+                             width="900" alt="{% trans %}Survey Chart{% endtrans %}"/></p>
                     <p>
                         {% set chartFileName %}<code>Super Awesome Team Happiness.png</code>{% endset %}
                         {% trans %}You can save it, the file name is the one you put in your team's settings, e.g. {{ chartFileName }}:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-chart-01-save.png" height="466"
-                             width="938" alt="{% trans 'Save As the chart' %}"/></p>
+                             width="938" alt="{% trans %}Save As the chart{% endtrans %}"/></p>
                     <p>
-                        {% trans "From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 vote 4 out of 5." %}
-                        {% trans "The average and trend will come as soon as you have more surveys." %}
+                        {% trans %}From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 vote 4 out of 5.{% endtrans %}
+                        {% trans %}The average and trend will come as soon as you have more surveys.{% endtrans %}
                     </p>
                 </div>
                 <div class="content">
-                    <h2 class="subtitle is-4">{{ commentButton }} {% trans "Comments" %}</h2>
+                    <h2 class="subtitle is-4">{{ commentButton }} {% trans %}Comments{% endtrans %}</h2>
                     <p>
                         {% trans %}Click on the {{ commentButton }} button, it opens a new tab:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-comments-01-see.png" height="648"
-                            width="1432" alt="{% trans 'Survey comments' %}"/></p>
+                            width="1432" alt="{% trans %}Survey comments{% endtrans %}"/></p>
                     <p>
-                        {% trans "Inside the square brackets, the votes out of 5, followed by its comment." %}
+                        {% trans %}Inside the square brackets, the votes out of 5, followed by its comment.{% endtrans %}
                     </p>
                 </div>
             </div>

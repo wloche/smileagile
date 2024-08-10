@@ -9,53 +9,53 @@ Edit a organization
 
 {% block content %}
 <div id="update-409" class="notification is-danger is-hidden">
-    {% trans "An organization this name already exist. Please, choose another name and submit again." %}
+    {% trans %}An organization this name already exist. Please, choose another name and submit again.{% endtrans %}
 </div>
 <div id="update-403" class="notification is-danger is-hidden">
-    {% trans "You are not allowed to update this organization!" %}
+    {% trans %}You are not allowed to update this organization!{% endtrans %}
 </div>
 <div id="update-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred when updating this organization." %}
-    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred when updating this organization.{% endtrans %}
+    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 
 <form name="organization" id="organization" method="POST">
 
-    <p class="subtitle is-4">{% trans "Organization's settings" %}</p>
+    <p class="subtitle is-4">{% trans %}Organization's settings{% endtrans %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="name">{% trans "Organization name:" %}</label>
+            <label class="label" for="name">{% trans %}Organization name:{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Organization name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans %}Organization name here...{% endtrans %}" class="input is-primary" value="{{ organization.getName() }}" />
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The name is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The name is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
 
-    <p class="subtitle is-4">{% trans "Chart's settings" %}</p>
+    <p class="subtitle is-4">{% trans %}Chart's settings{% endtrans %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info"><i class="fas fa-info-circle"></i></span>{% trans 'Number of days shifting:' %}</label>
+            <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info"><i class="fas fa-info-circle"></i></span>{% trans %}Number of days shifting:{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
+                    <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans %}Number of days to apply for the shift{% endtrans %}" value="{{ organization.getDayShift() }}" />
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The day shift for the chart is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="aggregated_weeks">{% trans 'Number of weeks to aggregate:' %}</label>
+            <label class="label" for="aggregated_weeks">{% trans %}Number of weeks to aggregate:{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -68,31 +68,31 @@ Edit a organization
                         </select>
                     </div>
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The day shift for the chart is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="chart_filename">{% trans 'Filename for the chart:' %}</label>
+            <label class="label" for="chart_filename">{% trans %}Filename for the chart:{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ organization.getChartFilename() }}" />
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans %}Filename here...{% endtrans %}" value="{{ organization.getChartFilename() }}" />
                 </p>
             </div>
         </div>
     </div>
 
-    <p class="subtitle is-4">{% trans "Attached teams" %}</p>
+    <p class="subtitle is-4">{% trans %}Attached teams{% endtrans %}</p>
 
 
     {% if userTeams|length %}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Teams" %}</label>
+            <label class="label">{% trans %}Teams{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -106,17 +106,17 @@ Edit a organization
     </div>
     {% else %}
     <div class="notification is-information">
-        {% trans "You have no teams yet." %}
+        {% trans %}You have no teams yet.{% endtrans %}
     </div>
     {% endif %}
 
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans 'Cancel' %}
+                {% trans %}Cancel{% endtrans %}
             </button>
             <button id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans 'Submit' %}
+                {% trans %}Submit{% endtrans %}
             </button>
         </div>
     </div>

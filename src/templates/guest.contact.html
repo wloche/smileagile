@@ -12,23 +12,23 @@ Contact
     <div class="message-body">
         <div>
             <p class="is-spaced">
-                {% trans "Any question, request, recommendation, comment are more than welcome!" %}
-                {% trans "Feel free to contact me via Twitter, emails or LinkedIn: " %}
+                {% trans %}Any question, request, recommendation, comment are more than welcome!{% endtrans %}
+                {% trans %}Feel free to contact me via Twitter, emails or LinkedIn:{% endtrans %}
             </p>
 
             <div class="columns">
                 <div class="column">
                     <ul>
                         {% set twitterSmileAgile = "@SmileAgile" %}
-                        <li><a href="https://twitter.com/intent/tweet?screen_name=SmileAgile&ref_src=twsrc%5Etfw" class="twitter-mention-button" data-size="large" data-show-count="false">{% trans %}Tweet to {{ twitterSmileAgile }}{% endtrans %}</a></li>
+                        <li><a href="https://twitter.com/intent/tweet?screen_name=SmileAgile&ref_src=twsrc%5Etfw" class="twitter-mention-button" data-size="large" data-show-count="false">{% trans with {'%twitterSmileAgile%': twitterSmileAgile} %}Tweet to  %twitterSmileAgile%!{% endtrans %}</a></li>
 
                         <li><i class="fas fa-stethoscope"></i> <a href="mailto:{{ contact_webmaster.email }}?subject={{ contact_webmaster.subject | url_encode }}" class="is-link" rel="noreferrer" target="_blank">{{ contact_webmaster.name }}</a></li>
                         <li><i class="fas fa-envelope"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
-                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
+                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans %}LinkedIn profile{% endtrans %}</a></li>
                     </ul>
                 </div>
                 <div class="column">
-                    <a href="https://twitter.com/SmileAgile?ref_src=twsrc%5Etfw" class="twitter-follow-button" data-size="large" data-show-count="false">{% trans %}Follow {{ twitterSmileAgile }}{% endtrans %}</a>
+                    <a href="https://twitter.com/SmileAgile?ref_src=twsrc%5Etfw" class="twitter-follow-button" data-size="large" data-show-count="false">{% trans with {'%twitterSmileAgile%': twitterSmileAgile} %}Follow  %twitterSmileAgile%!{% endtrans %}</a>
                     <a class="twitter-timeline" data-lang="{{ currentLocale() }}" data-theme="light" href="https://twitter.com/SmileAgile?ref_src=twsrc%5Etfw">Tweets by SmileAgile</a>
                 </div>
         </div>

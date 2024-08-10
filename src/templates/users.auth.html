@@ -9,39 +9,39 @@ Authentication page
 
 {% block content %}
 <div id="submitted-error" class="notification is-danger">
-    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 <div id="submitted-error-404" class="notification is-danger">
-    {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
+    {% trans %}Your credentials have failed: either your email or your password are incorrect. Please try again.{% endtrans %}
 </div>
 <div id="submitted-complete" class="notification is-success">
-    {% trans "Your authentication has passed, congrats!" %}
+    {% trans %}Your authentication has passed, congrats!{% endtrans %}
 </div>
 
 <form name="auth">
     <div id="page-information" class="notification is-information">
-        {% trans "Don't remember your password?" %}
-        <a accesskey="f" class="is-link" href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
+        {% trans %}Don't remember your password?{% endtrans %}
+        <a accesskey="f" class="is-link" href="{{ full_url_for('users.forgotten-password') }}">{% trans %}Forgotten password{% endtrans %}</a>
     </div>
 
     <div id="missing-email" class="notification is-warning">
         <button class="delete" type="button"></button>
-        {% trans "Your email is required." %}
+        {% trans %}Your email is required.{% endtrans %}
     </div>
 
     <div id="missing-password" class="notification is-warning">
         <button class="delete" type="button"></button>
-        {% trans "Your password is required." %}
+        {% trans %}Your password is required.{% endtrans %}
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Email" %}</label>
+            <label class="label">{% trans %}Email{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autocomplete="email">
+                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans %}Email{% endtrans %}" autocomplete="email">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
             </div>
@@ -50,12 +50,12 @@ Authentication page
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Password" %}</label>
+            <label class="label">{% trans %}Password{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" autocomplete="current-password">
+                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans %}Password{% endtrans %}" autocomplete="current-password">
                     <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                 </p>
             </div>
@@ -65,7 +65,7 @@ Authentication page
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans "Submit" %}
+                {% trans %}Submit{% endtrans %}
             </button>
         </div>
     </div>

@@ -11,6 +11,7 @@ use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Fig\Http\Message\StatusCodeInterface;
+use Tests\Core\IntegrationTest;
 
 /**
  * Trait CheckPagesAreAccessibleTrait
@@ -43,13 +44,23 @@ trait CheckPagesAreAccessibleTrait
      *
      * @return array
      */
-    public function accessiblePagesProvider(): array
+    public static function accessiblePagesProvider(): array
     {
+//        trigger_error(static::class, E_USER_NOTICE);
+//
+//        $accessiblePagesConstant = new \ReflectionClassConstant(new \Tests\IntegrationTests\LocalesTest('name'), 'ACCESSIBLE_PAGES_PROVIDER');
+//        trigger_error($accessiblePagesConstant, E_USER_NOTICE);
+
+        $reflectionClass = new \ReflectionClass(static::class);
         try {
-            $accessiblePagesConstant = new \ReflectionClassConstant(get_class($this), 'ACCESSIBLE_PAGES_PROVIDER');
+            $test = $reflectionClass->newInstanceArgs(['name' => 'name']);
+
+            $accessiblePagesConstant = new \ReflectionClassConstant($test, 'ACCESSIBLE_PAGES_PROVIDER');
             return $accessiblePagesConstant->getValue();
         } catch (\ReflectionException $e) {
-            $this->markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
+            trigger_error($e->getMessage(), E_USER_NOTICE);
+            /** @var $reflectionClass IntegrationTest */
+            $reflectionClass->markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
         }
     }
 

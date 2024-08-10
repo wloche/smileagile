@@ -17,7 +17,7 @@ Create a survey for a team
 
 {% if authPassed and state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
 <div class="notification is-success">
-    {% trans "Your authentication has passed, congrats!" %}
+    {% trans %}Your authentication has passed, congrats!{% endtrans %}
 </div>
 {% endif %}
 
@@ -25,7 +25,7 @@ Create a survey for a team
     <div class="step-item is-completed">
         <div class="step-marker"><span class="icon"><i class="fa fa-check"></i></span></div>
         <div class="step-details">
-            <p class="step-title">{% trans "Account created" %}</p>
+            <p class="step-title">{% trans %}Account created{% endtrans %}</p>
         </div>
     </div>
     <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %} is-completed{% endif %}">
@@ -35,7 +35,7 @@ Create a survey for a team
             <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">2</div>
         {% endif %}
         <div class="step-details">
-            <p class="step-title">{% trans "Email Validation" %}</p>
+            <p class="step-title">{% trans %}Email Validation{% endtrans %}</p>
         </div>
     </div>
     <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %} is-completed{% endif %}">
@@ -45,7 +45,7 @@ Create a survey for a team
             <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">3</div>
         {% endif %}
         <div class="step-details">
-            <p class="step-title">{% trans "Activation" %}</p>
+            <p class="step-title">{% trans %}Activation{% endtrans %}</p>
         </div>
     </div>
     <div class="step-item{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% elseif state > constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-completed{% endif %}">
@@ -55,31 +55,31 @@ Create a survey for a team
             <div class="step-marker{% if state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %} is-active{% endif %}">4</div>
         {% endif %}
         <div class="step-details">
-            <p class="step-title">{% trans "Log in" %}</p>
+            <p class="step-title">{% trans %}Log in{% endtrans %}</p>
         </div>
     </div>
 </div>
 
 {% if state == constant('Users\\ViewsController::ACCOUNT_NOT_CREATED') %}
 <div class="notification is-danger">
-    {% trans "The token you have is no longer valid. Please check the link from the email." %}
+    {% trans %}The token you have is no longer valid. Please check the link from the email.{% endtrans %}
 </div>
 {% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %}
     {% include 'users.sub-auth.html' with {'uuid': user.getUuid()} %}
 {% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
     <div class="notification is-information">
-        {% trans "The administrator will check your registration and proceed with the activation of your account." %}
-        {% trans "You'll receive an email shortly to inform you when your account is active." %}
+        {% trans %}The administrator will check your registration and proceed with the activation of your account.{% endtrans %}
+        {% trans %}You'll receive an email shortly to inform you when your account is active.{% endtrans %}
     </div>
 {% elseif state == constant('Users\\ViewsController::ACCOUNT_ACTIVE') %}
     <div class="notification is-success">
 
         {% set followLoginLink %}
-            {% trans "Your account is already active. You can proceed and Log in: %s." %}
+            {% trans %}Your account is already active. You can proceed and Log in: %s.{% endtrans %}
         {% endset %}
 
         {% set loginLink %}
-            <a href="/views/users/auth" class="is-link">{% trans "Log in" %}</a>
+            <a href="/views/users/auth" class="is-link">{% trans %}Log in{% endtrans %}</a>
         {% endset %}
 
         {{ var|default(followLoginLink|trans|format(loginLink))|raw }}

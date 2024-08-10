@@ -13,11 +13,11 @@ Create a survey for a team
 
 {% if surveys|length %}
 <div id="survey-update-403" class="notification is-danger is-hidden">
-    {% trans "You are not allowed to update this survey!" %}
+    {% trans %}You are not allowed to update this survey!{% endtrans %}
 </div>
 <div id="survey-update-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred when updating this survey." %}
-    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred when updating this survey.{% endtrans %}
+    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 
 <article class="message is-warning">
@@ -30,21 +30,21 @@ Create a survey for a team
     </div>
 
     <div class="message-body">
-        <p>{% trans "Click to see the survey:" %}</p>
+        <p>{% trans %}Click to see the survey:{% endtrans %}</p>
 
         <table class="table is-hoverable is-striped is-clickable" id="surveys">
             <thead>
             <tr>
-                <th>{% trans 'Survey' %}</th>
-                <th>{% trans 'Votes #' %}</th>
+                <th>{% trans %}Survey{% endtrans %}</th>
+                <th>{% trans %}Votes #{% endtrans %}</th>
                 <th> </th>
             </tr>
             </thead>
 
             <tfoot>
             <tr>
-                <th>{% trans 'Survey' %}</th>
-                <th>{% trans 'Votes #' %}</th>
+                <th>{% trans %}Survey{% endtrans %}</th>
+                <th>{% trans %}Votes #{% endtrans %}</th>
                 <th> </th>
             </tr>
             </tfoot>
@@ -68,26 +68,26 @@ Create a survey for a team
 {% endif %}
 
 <div id="submitted-error" class="notification is-danger">
-    {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 
 <div id="submitted-conflict" class="notification is-danger">
-    {% trans "This survey already exist. Please, try another name." %}
+    {% trans %}This survey already exist. Please, try another name.{% endtrans %}
 </div>
 
 <form name="survey">
     <div id="page-information" class="notification is-information">
-        {% trans "Create a survey for this team." %}
+        {% trans %}Create a survey for this team.{% endtrans %}
     </div>
 
     <div id="missing-name" class="notification is-warning">
         <button class="delete" type="button"></button>
-        {% trans "The survey name is is required." %}
+        {% trans %}The survey name is is required.{% endtrans %}
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Team" %}</label>
+            <label class="label">{% trans %}Team{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -100,7 +100,7 @@ Create a survey for a team
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Survey's name" %}</label>
+            <label class="label">{% trans %}Survey's name{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -114,12 +114,12 @@ Create a survey for a team
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans 'Cancel' %}
+                {% trans %}Cancel{% endtrans %}
             </button>
         </div>
         <div class="control">
             <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans "Submit" %}
+                {% trans %}Submit{% endtrans %}
             </button>
         </div>
     </div>

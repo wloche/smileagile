@@ -17,19 +17,19 @@ Create a survey for a team
     <div class="step-item is-active is-completed">
         <div class="step-marker">1</div>
         <div class="step-details">
-            <p class="step-title">{% trans "Account" %}</p>
+            <p class="step-title">{% trans %}Account{% endtrans %}</p>
         </div>
     </div>
     <div class="step-item">
         <div class="step-marker">2</div>
         <div class="step-details">
-            <p class="step-title">{% trans "Profile" %}</p>
+            <p class="step-title">{% trans %}Profile{% endtrans %}</p>
         </div>
     </div>
     <div class="step-item">
         <div class="step-marker">3</div>
         <div class="step-details">
-            <p class="step-title">{% trans "Activation" %}</p>
+            <p class="step-title">{% trans %}Activation{% endtrans %}</p>
         </div>
     </div>
 
@@ -41,18 +41,18 @@ Create a survey for a team
             #}
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Email" %}</label>
+                    <label class="label">{% trans %}Email{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <div class="notification is-info is-light has-text-justified">
                             <p>
                                 <i class="fa-solid fa-note-sticky"></i>
-                                {% trans "Note the email domain name is important." %}
+                                {% trans %}Note the email domain name is important.{% endtrans %}
                             </p>
                             <p>
-                                {% trans "I encourage you to use your corporate email, so you can share your teams across your company." %}
-                                {% trans "Any emails matching the following domain names won't be able to do so:" %}
+                                {% trans %}I encourage you to use your corporate email, so you can share your teams across your company.{% endtrans %}
+                                {% trans %}Any emails matching the following domain names won't be able to do so:{% endtrans %}
                                 {% for domain in restricted_domain_names %}
                                     <span class="tag is-info">{{ domain }}*</span>
                                 {% endfor %}
@@ -63,39 +63,39 @@ Create a survey for a team
                             <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete="email">
                             <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                         </p>
-                        <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+                        <p class="help is-danger invalid is-hidden">{% trans %}This email is invalid{% endtrans %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The email is mandatory{% endtrans %}</p>
                     </div>
                 </div>
             </div>
 
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Password" %}</label>
+                    <label class="label">{% trans %}Password{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <p class="control has-icons-left">
-                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require" autocomplete="new-password">
+                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans %}Password{% endtrans %}" data-validate="require" autocomplete="new-password">
                             <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                         </p>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The password is mandatory{% endtrans %}</p>
                     </div>
                 </div>
             </div>
 
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Confirm password" %}</label>
+                    <label class="label">{% trans %}Confirm password{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <p class="control has-icons-left">
-                            <input class="input is-primary" type="password" name="password_confirm" id="password_confirm" placeholder="{% trans 'Confirm password' %}" data-validate="require" data-handler="passwordConfirm" autocomplete="new-password">
+                            <input class="input is-primary" type="password" name="password_confirm" id="password_confirm" placeholder="{% trans %}Confirm password{% endtrans %}" data-validate="require" data-handler="passwordConfirm" autocomplete="new-password">
                             <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                         </p>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The confirmed password is mandatory" %}</p>
-                        <p class="help is-danger invalid is-hidden">{% trans "The confirmed password is not identical to the password" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The confirmed password is mandatory{% endtrans %}</p>
+                        <p class="help is-danger invalid is-hidden">{% trans %}The confirmed password is not identical to the password{% endtrans %}</p>
                     </div>
                 </div>
             </div>
@@ -107,81 +107,81 @@ Create a survey for a team
             #}
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "First Name" %}</label>
+                    <label class="label">{% trans %}First Name{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <p class="control">
-                            <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'First Name' %}" autofocus data-validate="require" autocomplete="fname">
+                            <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans %}First Name{% endtrans %}" autofocus data-validate="require" autocomplete="fname">
                         </p>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The first name is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The first name is mandatory{% endtrans %}</p>
                     </div>
                 </div>
             </div>
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Middle Name" %}</label>
+                    <label class="label">{% trans %}Middle Name{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <p class="control has-icons-right">
-                            <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middle Name' %}" autofocus autocomplete="mname">
+                            <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans %}Middle Name{% endtrans %}" autofocus autocomplete="mname">
                         </p>
                     </div>
                 </div>
             </div>
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Last Name" %}</label>
+                    <label class="label">{% trans %}Last Name{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <p class="control">
-                            <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Last Name' %}" autofocus data-validate="require" autocomplete="lname">
+                            <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans %}Last Name{% endtrans %}" autofocus data-validate="require" autocomplete="lname">
                         </p>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The last Name is mandatory{% endtrans %}</p>
                     </div>
                 </div>
             </div>
             <div class="field is-horizontal">
                 <div class="field-label is-normal">
-                    <label class="label">{% trans "Language" %}</label>
+                    <label class="label">{% trans %}Language{% endtrans %}</label>
                 </div>
                 <div class="field-body">
                     <div class="field">
                         <div class="control">
                             <div class="select">
                                 <select name="language" id="language" type="se" autofocus autocomplete="language">
-                                    <option value="en-US" {% if currentLocale() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
-                                    <option value="fr-FR" {% if currentLocale() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
+                                    <option value="en-US" {% if currentLocale() == 'en-US' %} selected {% endif %}>{% trans %}English{% endtrans %}</option>
+                                    <option value="fr-FR" {% if currentLocale() == 'fr-FR' %} selected {% endif %}>{% trans %}French{% endtrans %}</option>
                                 </select>
                             </div>
                         </div>
-                        <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+                        <p class="help is-danger mandatory is-hidden">{% trans %}The last Name is mandatory{% endtrans %}</p>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="step-content has-text-centered">
-            <p class="subtitle is-4">{% trans "Almost done!" %}</p>
-            <p class="is-info">{% trans "When you click on the Sign Up button, an email is sent shortly: follow the instructions to confirm your email." %}</p>
+            <p class="subtitle is-4">{% trans %}Almost done!{% endtrans %}</p>
+            <p class="is-info">{% trans %}When you click on the Sign Up button, an email is sent shortly: follow the instructions to confirm your email.{% endtrans %}</p>
 
             <div id="submitted-error" class="notification is-danger is-hidden">
-                {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+                {% trans %}Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
             </div>
             <div id="submitted-error-409" class="notification is-danger is-hidden">
-                {% trans "This email is already used. Please, go back and use another one. Then submit again." %}
+                {% trans %}This email is already used. Please, go back and use another one. Then submit again.{% endtrans %}
             </div>
             <div id="submitted-complete" class="notification is-success is-hidden">
-                <p class="is-info">{% trans "Once your email is confirmed, the administrator will proceed with your account." %}</p>
-                <p class="is-info">{% trans "You'll receive an email when your account is activated." %}</p>
+                <p class="is-info">{% trans %}Once your email is confirmed, the administrator will proceed with your account.{% endtrans %}</p>
+                <p class="is-info">{% trans %}You'll receive an email when your account is activated.{% endtrans %}</p>
             </div>
 
             <div class="field is-grouped is-grouped-centered">
                 <div class="control">
                     <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
-                        {% trans "Sign Up" %}
+                        {% trans %}Sign Up{% endtrans %}
                     </button>
                 </div>
             </div>
@@ -191,10 +191,10 @@ Create a survey for a team
 
     <div class="steps-actions" content-step-id="3">
         <div class="steps-action">
-            <a href="#" data-nav="previous" class="button is-light">{% trans "Previous" %}</a>
+            <a href="#" data-nav="previous" class="button is-light">{% trans %}Previous{% endtrans %}</a>
         </div>
         <div class="steps-action">
-            <a href="#" data-nav="next" class="button is-light">{% trans "Next" %}</a>
+            <a href="#" data-nav="next" class="button is-light">{% trans %}Next{% endtrans %}</a>
         </div>
     </div>
 </div>

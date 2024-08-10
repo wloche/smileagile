@@ -26,7 +26,7 @@
 
     {% if page_title %}
         {% set titleTranslation %}
-        {% trans "%s: %s" %}
+        {% trans %}%s: %s{% endtrans %}
         {% endset %}
         <title>{{ var|default(titleTranslation|trans|format(serviceName(), page_title)) | escape }}</title>
     {% else %}
@@ -94,7 +94,7 @@ if (window.addEventListener) {
 }
 </script>
 <div id="es6-required" class="notification is-danger">
-    {% trans "This website requires a browser ES6 compatible, it's about time for an upgrade!" %}
+    {% trans %}This website requires a browser ES6 compatible, it's about time for an upgrade!{% endtrans %}
 </div>
 {% endif %}
 
@@ -118,52 +118,52 @@ if (window.addEventListener) {
     <div id="navbarBasicExample" class="navbar-menu">
         <div class="navbar-start">
             <a class="navbar-item" href="/">
-                {% trans 'Home' %}
+                {% trans %}Home{% endtrans %}
             </a>
 
             <a class="navbar-item" href="/views/guest/documentation">
-                {% trans 'Documentation' %}
+                {% trans %}Documentation{% endtrans %}
             </a>
 
             {% if hasRole('TEAMS.OWNER') %}
             <a class="navbar-item" href="/views/teams">
-                {% trans 'My teams' %}
+                {% trans %}My teams{% endtrans %}
             </a>
             {% endif %}
 
             {% if hasRole('ORGANIZATIONS.OWNER') %}
             <a class="navbar-item" href="/views/organizations">
-                {% trans 'My organizations' %}
+                {% trans %}My organizations{% endtrans %}
             </a>
             {% endif %}
 
             {% if hasRole('USERS.ADMIN') %}
             <a class="navbar-item" href="/views/users">
-                {% trans 'Users' %}
+                {% trans %}Users{% endtrans %}
             </a>
             {% endif %}
 
             <div class="navbar-item has-dropdown is-hoverable">
                 <a class="navbar-link">
-                    {% trans 'More' %}
+                    {% trans %}More{% endtrans %}
                 </a>
 
                 <div class="navbar-dropdown">
                     <a class="navbar-item" href="/views/guest/changelog">
-                        {% trans 'Changelog' %}
+                        {% trans %}Changelog{% endtrans %}
                     </a>
                     <a class="navbar-item" href="/views/guest/pricing">
-                        {% trans 'Pricing' %}
+                        {% trans %}Pricing{% endtrans %}
                     </a>
                     <a class="navbar-item" href="/views/guest/about">
-                        {% trans 'About' %}
+                        {% trans %}About{% endtrans %}
                     </a>
                     <a class="navbar-item" href="/views/guest/contact">
-                        {% trans 'Contact' %}
+                        {% trans %}Contact{% endtrans %}
                     </a>
                     <hr class="navbar-divider">
                     <a class="navbar-item" href="/views/guest/bugs">
-                        {% trans 'Report an issue' %}
+                        {% trans %}Report an issue{% endtrans %}
                     </a>
                 </div>
             </div>
@@ -178,17 +178,17 @@ if (window.addEventListener) {
                     </button>
                     {% if isLogged() %}
                     <button class="button is-info is-outlined" id="profile">
-                        {% trans 'My Profile' %}
+                        {% trans %}My Profile{% endtrans %}
                     </button>
                     <button class="button is-danger{% if not isLogged() %} is-hidden{% endif %}" id="logout">
-                        {% trans 'Log out' %}
+                        {% trans %}Log out{% endtrans %}
                     </button>
                     {% else %}
                     <a class="button is-primary" href="/views/users/signup" id="signup">
-                        <strong>{% trans 'Sign up' %}</strong>
+                        <strong>{% trans %}Sign up{% endtrans %}</strong>
                     </a>
                     <button class="button is-light" id="login">
-                        {% trans 'Log in' %}
+                        {% trans %}Log in{% endtrans %}
                     </button>
                     {% endif %}
                 </div>
@@ -201,10 +201,10 @@ if (window.addEventListener) {
     </div>
     <div class="hero-body">
         <p class="title">
-            <i class="fa-solid fa-link-slash"></i> {% trans 'Maintenance' %}
+            <i class="fa-solid fa-link-slash"></i> {% trans %}Maintenance{% endtrans %}
         </p>
         <p class="subtitle">
-            {% trans 'A maintenance is on its way. The service is in read only mode so you should not loose any data.' %}
+            {% trans %}A maintenance is on its way. The service is in read only mode so you should not loose any data.{% endtrans %}
         </p>
     </div>
 </section>
@@ -239,7 +239,7 @@ if (window.addEventListener) {
             <span class="tag is-small">
                 &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }},&nbsp;
                 <span>
-                    {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
+                    {% trans %}by{% endtrans %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
             </span>
 
@@ -248,17 +248,17 @@ if (window.addEventListener) {
     <div class="content has-text-left">
         <ul id="languages">
             {% if show_all_languages %}
-            <li value="de" title="{% trans 'German' %}">Deutsch</li>
+            <li value="de" title="{% trans %}German{% endtrans %}">Deutsch</li>
             {% endif %}
-            <li value="en" title="{% trans 'English' %}">English</li>
+            <li value="en" title="{% trans %}English{% endtrans %}">English</li>
             {% if show_all_languages %}
-            <li value="es" title="{% trans 'Spanish' %}">Español</li>
+            <li value="es" title="{% trans %}Spanish{% endtrans %}">Español</li>
             {% endif %}
-            <li value="fr" title="{% trans 'French' %}">Français</li>
+            <li value="fr" title="{% trans %}French{% endtrans %}">Français</li>
             {% if show_all_languages %}
-            <li value="hi" title="{% trans 'Hindi' %}">हिन्दी</li>
-            <li value="ru" title="{% trans 'Russian' %}">Pусский</li>
-            <li value="sr" title="{% trans 'Serbian' %}">Српски</li>
+            <li value="hi" title="{% trans %}Hindi{% endtrans %}">हिन्दी</li>
+            <li value="ru" title="{% trans %}Russian{% endtrans %}">Pусский</li>
+            <li value="sr" title="{% trans %}Serbian{% endtrans %}">Српски</li>
             {% endif %}
         </ul>
     </div>

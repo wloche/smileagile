@@ -23,7 +23,8 @@
         "ext-libxml": "*",
         "ext-simplexml": "*",
         "meyfa/php-svg": "^0.11.3",
-        "twig/twig": "*"
+        "twig/twig": "*",
+        "symfony/twig-bridge": "^7.1"
     },
     "autoload": {
         "psr-4": {

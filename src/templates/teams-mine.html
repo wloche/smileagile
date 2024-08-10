@@ -3,7 +3,7 @@ List my teams
 #}
 
 <p class="has-text-right">
-    <a href="/views/teams/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans "Add a new team" %}</a>
+    <a href="/views/teams/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans %}Add a new team{% endtrans %}</a>
 </p>
 
 {% if teams|length %}
@@ -11,38 +11,38 @@ List my teams
     <thead>
     <tr>
         <th>&nbsp;</th>
-        <th>{% trans 'Team' %}</th>
-        <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
-        <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
+        <th>{% trans %}Team{% endtrans %}</th>
+        <th class="info is-desktop">{% trans %}No. of Surveys{% endtrans %}</th>
+        <th class="info is-desktop">{% trans %}No. of Votes{% endtrans %}</th>
         <th class="info is-mobile">
-            {% trans 'No. of Votes' %}
+            {% trans %}No. of Votes{% endtrans %}
             <div class="field is-grouped is-grouped-multiline">
                 <div class="control">
                     <div class="tags has-addons">
-                        <span class="tag is-dark">{% trans 'Stats' %}</span>
-                        <span class="tag is-danger">{% trans 'Min' %}</span>
-                        <span class="tag is-warning">{% trans 'Avg' %}</span>
-                        <span class="tag is-success">{% trans 'Max' %}</span>
+                        <span class="tag is-dark">{% trans %}Stats{% endtrans %}</span>
+                        <span class="tag is-danger">{% trans %}Min{% endtrans %}</span>
+                        <span class="tag is-warning">{% trans %}Avg{% endtrans %}</span>
+                        <span class="tag is-success">{% trans %}Max{% endtrans %}</span>
                     </div>
                 </div>
             </div>
         </th>
-        <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
-        <th>{% trans 'Chart' %}</th>
-        <th>{% trans 'Comments' %}</th>
+        <th><abbr title="{% trans %}Operation/action on surveys{% endtrans %}">{% trans %}Op.{% endtrans %}</abbr></th>
+        <th>{% trans %}Chart{% endtrans %}</th>
+        <th>{% trans %}Comments{% endtrans %}</th>
     </tr>
     </thead>
 
     <tfoot>
     <tr>
         <th>&nbsp;</th>
-        <th>{% trans 'Team' %}</th>
-        <th class="info is-desktop">{% trans 'No. of Surveys' %}</th>
-        <th class="info is-desktop">{% trans 'No. of Votes' %}</th>
-        <th class="info is-mobile">{% trans 'No. of Votes' %}</th>
-        <th><abbr title="{% trans 'Operation/action on surveys' %}">{% trans 'Op.' %}</abbr></th>
-        <th>{% trans 'Chart' %}</th>
-        <th>{% trans 'Comments' %}</th>
+        <th>{% trans %}Team{% endtrans %}</th>
+        <th class="info is-desktop">{% trans %}No. of Surveys{% endtrans %}</th>
+        <th class="info is-desktop">{% trans %}No. of Votes{% endtrans %}</th>
+        <th class="info is-mobile">{% trans %}No. of Votes{% endtrans %}</th>
+        <th><abbr title="{% trans %}Operation/action on surveys{% endtrans %}">{% trans %}Op.{% endtrans %}</abbr></th>
+        <th>{% trans %}Chart{% endtrans %}</th>
+        <th>{% trans %}Comments{% endtrans %}</th>
     </tr>
     </tfoot>
 
@@ -55,9 +55,9 @@ List my teams
 
             <td>
                 {% if (team.getAttribute('ownership')['is_favorite']) %}
-                <button class="button is-small favorite" data-value="1" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star"></i></button>
+                <button class="button is-small favorite" data-value="1" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans %}Untag this team as a favorite{% endtrans %}"><i class="fas fa-star"></i></button>
                 {% else %}
-                <button class="button is-small favorite" data-value="0" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Tag this team as favorite' %}"><i class="far fa-star"></i></button>
+                <button class="button is-small favorite" data-value="0" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans %}Tag this team as favorite{% endtrans %}"><i class="far fa-star"></i></button>
                 {% endif %}
             </td>
 
@@ -66,9 +66,9 @@ List my teams
                 <div class="field is-grouped is-grouped-multiline">
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Opened' %}</span>
+                            <span class="tag is-dark">{% trans %}Opened{% endtrans %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['opened'] ?: 0 }}</span>
-                            <span class="tag is-dark">{% trans 'Closed' %}</span>
+                            <span class="tag is-dark">{% trans %}Closed{% endtrans %}</span>
                             <span class="tag is-info">{{ team.getAttribute('surveysInfo')['closed'] ?: 0 }}</span>
                         </div>
                     </div>
@@ -80,14 +80,14 @@ List my teams
                     {% if one_is_opened %}
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Current' %}</span>
+                            <span class="tag is-dark">{% trans %}Current{% endtrans %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     {% elseif team.getAttribute('surveysInfo')['votes_on_last'] is not empty %}
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Last' %}</span>
+                            <span class="tag is-dark">{% trans %}Last{% endtrans %}</span>
                             <span class="tag is-info">{{ team.getAttribute('surveysInfo')['votes_on_last'] ?: 0 }}</span>
                         </div>
                     </div>
@@ -95,11 +95,11 @@ List my teams
 
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Min' %}</span>
+                            <span class="tag is-dark">{% trans %}Min{% endtrans %}</span>
                             <span class="tag is-danger">{{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}</span>
-                            <span class="tag is-dark">{% trans 'Avg' %}</span>
+                            <span class="tag is-dark">{% trans %}Avg{% endtrans %}</span>
                             <span class="tag is-warning">{{ team.getAttribute('surveysInfo')['avg_on_closed'] ?: 0 }}</span>
-                            <span class="tag is-dark">{% trans 'Max' %}</span>
+                            <span class="tag is-dark">{% trans %}Max{% endtrans %}</span>
                             <span class="tag is-success">{{ team.getAttribute('surveysInfo')['max_on_closed'] ?: 0 }}</span>
                         </div>
                     </div>
@@ -112,14 +112,14 @@ List my teams
                     {% if one_is_opened %}
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Current' %}</span>
+                            <span class="tag is-dark">{% trans %}Current{% endtrans %}</span>
                             <span class="tag {% if too_many_opened %} is-danger {% elseif one_is_opened %} is-primary {% else %} is-light {% endif %}">{{ team.getAttribute('surveysInfo')['votes_on_opened'] ?: 0 }}</span>
                         </div>
                     </div>
                     {% elseif team.getAttribute('surveysInfo')['votes_on_last'] is not empty %}
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Last' %}</span>
+                            <span class="tag is-dark">{% trans %}Last{% endtrans %}</span>
                             <span class="tag is-info">{{ team.getAttribute('surveysInfo')['votes_on_last'] ?: 0 }}</span>
                         </div>
                     </div>
@@ -127,7 +127,7 @@ List my teams
 
                     <div class="control">
                         <div class="tags has-addons">
-                            <span class="tag is-dark">{% trans 'Stats' %}</span>
+                            <span class="tag is-dark">{% trans %}Stats{% endtrans %}</span>
                             <span class="tag is-danger">
                                 {{ team.getAttribute('surveysInfo')['min_on_closed'] ?: 0 }}
                             </span>
@@ -145,19 +145,19 @@ List my teams
 
             <td>
                 {% if too_many_opened %}
-                <button class="button is-small is-danger add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
+                <button class="button is-small is-danger add-survey" title="{% trans %}Create a survey{% endtrans %}"><i class="fas fa-plus"></i></button>
                 {% elseif one_is_opened %}
-                <button class="button is-small is-primary close-survey" title="{% trans 'Close the survey' %}" data-uuid="{{ team.getAttribute('openedSurveyUuid') }}"><i class="fas fa-stop"></i></button>
-                <button data-clipboard-text="https://www.smileagile.io/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="button clipboard is-small is-info" title="{% trans 'Copy the survey URL' %}"><i class="fa-solid fa-link"></i></button>
+                <button class="button is-small is-primary close-survey" title="{% trans %}Close the survey{% endtrans %}" data-uuid="{{ team.getAttribute('openedSurveyUuid') }}"><i class="fas fa-stop"></i></button>
+                <button data-clipboard-text="https://www.smileagile.io/views/surveys/{{ team.getAttribute('openedSurveyUuid') }}/votes" class="button clipboard is-small is-info" title="{% trans %}Copy the survey URL{% endtrans %}"><i class="fa-solid fa-link"></i></button>
                 {% else %}
-                <button class="button is-small is-link add-survey" title="{% trans 'Create a survey' %}"><i class="fas fa-plus"></i></button>
+                <button class="button is-small is-link add-survey" title="{% trans %}Create a survey{% endtrans %}"><i class="fas fa-plus"></i></button>
                     {% if team.getAttribute('surveysInfo')['closed'] %}
-                    <button class="button is-small is-warning revert-survey" title="{% trans 'Reopen the last survey' %}" data-uuid="{{ team.getAttribute('surveysInfo')['last_survey_uuid'] }}"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="button is-small is-warning revert-survey" title="{% trans %}Reopen the last survey{% endtrans %}" data-uuid="{{ team.getAttribute('surveysInfo')['last_survey_uuid'] }}"><i class="fa-solid fa-rotate-left"></i></button>
                     {% endif %}
                 {% endif %}
             </td>
-            <td><a class="button is-small is-info" href="/views/teams/{{ team.getId() }}/chart?filename={{ team.getChartFilename(false)|escape('html_attr') }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
-            <td><button class="button is-small is-info comments" title="{% trans 'View the comments' %}"><i class="fas fa-comment"></i></button></td>
+            <td><a class="button is-small is-info" href="/views/teams/{{ team.getId() }}/chart?filename={{ team.getChartFilename(false)|escape('html_attr') }}" target="_blank" title="{% trans %}View the chart{% endtrans %}"><i class="fas fa-chart-line"></i></a></td>
+            <td><button class="button is-small is-info comments" title="{% trans %}View the comments{% endtrans %}"><i class="fas fa-comment"></i></button></td>
         </tr>
     {% endfor %}
     </tbody>
@@ -165,6 +165,6 @@ List my teams
 
 {% else %}
 <div class="notification is-information">
-    {% trans "You have no teams yet." %}
+    {% trans %}You have no teams yet.{% endtrans %}
 </div>
 {% endif %}

@@ -9,24 +9,31 @@
 namespace Core;
 
 use Auth\Acl;
+use Core\Middleware\TwigMiddleware;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 
+use Slim\Views\TwigRuntimeExtension;
+
 use Charts;
 use Guest;
 use Health;
+use Slim\Views\TwigExtension;
 use Surveys;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Teams;
 use Votes;
 use Users;
+
+use Twig\Loader\FilesystemLoader;
+
 
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
-use Slim\Views\TwigMiddleware;
 use Slim\Psr7\Factory\UriFactory;
 
 use Tuupola\Middleware\JwtAuthentication;
@@ -91,11 +98,22 @@ class App
 
         // Add Twig-View Middleware
         $basePath = '/';
-        $routeParser = $app->getRouteCollector()->getRouteParser();
-        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
-        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
-        $app->addMiddleware($twigMiddleware);
+//        $routeParser = $app->getRouteCollector()->getRouteParser();
+        $routeParser = $app->getRouteCollector();
+        $twig = new Twig(new FilesystemLoader('../src/templates')); //, ['cache' => '/tmp' /*'../cache'*/]);
+
+
+        $twig->addExtension(new TranslationExtension());
+
+//        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+//        $twig->addExtension(new \Twig\Extensions\I18nExtension());
+
+        $app->addMiddleware(new TwigMiddleware($twig, $routeParser));
+//        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
+//        $app->addMiddleware($twigMiddleware);
+
+//        $twig->addExtension(new TwigExtension($routeParser, $basePath));
+
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);

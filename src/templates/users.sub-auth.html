@@ -1,5 +1,5 @@
 <div id="page-information" class="notification is-information">
-    {% trans "This step will confirm your email." %}
+    {% trans %}This step will confirm your email.{% endtrans %}
 </div>
 
 <form name="user" id="user">
@@ -10,18 +10,18 @@
     {% endif %}
 
     <div id="submitted-error" class="notification is-danger is-hidden">
-        {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
+        {% trans %}Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
     </div>
     <div id="submitted-error-404" class="notification is-danger is-hidden">
-        {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
+        {% trans %}Your credentials have failed: either your email or your password are incorrect. Please try again.{% endtrans %}
     </div>
     <div id="submitted-complete" class="notification is-success is-hidden">
-        {% trans "Your authentication has passed, congrats!" %}
+        {% trans %}Your authentication has passed, congrats!{% endtrans %}
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Email" %}</label>
+            <label class="label">{% trans %}Email{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -29,23 +29,23 @@
                     <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete="email">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
-                <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+                <p class="help is-danger invalid is-hidden">{% trans %}This email is invalid{% endtrans %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The email is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Password" %}</label>
+            <label class="label">{% trans %}Password{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require" autocomplete="password">
+                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans %}Password{% endtrans %}" data-validate="require" autocomplete="password">
                     <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The password is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
@@ -53,7 +53,7 @@
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button accesskey="s" id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans "Submit" %}
+                {% trans %}Submit{% endtrans %}
             </button>
         </div>
     </div>

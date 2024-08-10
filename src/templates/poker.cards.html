@@ -4,7 +4,7 @@ Poker: vote
 {% extends "layout.html" %}
 
 {% block content %}
-<h2 class="subtitle is-4">{% trans "Your estimate" %}</h2>
+<h2 class="subtitle is-4">{% trans %}Your estimate{% endtrans %}</h2>
 
 <article class="message is-success">
     <div class="message-header">
@@ -21,14 +21,14 @@ Poker: vote
         <div class="box has-text-centered {% if (size.isSpecial()) %} has-background-warning {% else %} has-background-info {% endif %}" style="width: 150px;">
             <p class="title">{{ size.getValue() | raw }}</p>
             <footer>
-                <button class="button is-fullwidth">{% trans 'Submit' %}</button>
+                <button class="button is-fullwidth">{% trans %}Submit{% endtrans %}</button>
             </footer>
         </div>
     </div>
     {% endfor %}
 </div>
 
-<h2 class="subtitle is-4">{% trans "Your team's estimates" %}</h2>
+<h2 class="subtitle is-4">{% trans %}Your team's estimates{% endtrans %}</h2>
 <ul id="estimates"></ul>
 
 {% endblock %}

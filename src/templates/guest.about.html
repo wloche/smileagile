@@ -5,8 +5,8 @@ About
 
 {% block content %}
 <article class="panel is-link toc">
-    <a class="panel-block" href="#about-product">{% trans "About this product" %}</a>
-    <a class="panel-block" href="#about-author">{% trans "About the author" %}</a>
+    <a class="panel-block" href="#about-product">{% trans %}About this product{% endtrans %}</a>
+    <a class="panel-block" href="#about-author">{% trans %}About the author{% endtrans %}</a>
 </article>
 
 <div class="columns is-desktop">
@@ -14,65 +14,65 @@ About
 
         <article class="message is-info" id="about-product">
             <div class="message-header">
-                {% trans "About this product" %}
+                {% trans %}About this product{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "Genesis" %}</p>
+                    <p class="subtitle is-4">{% trans %}Genesis{% endtrans %}</p>
                     <p>
-                        {% trans "Informally inquiring the mood of my teams, has always been one of my 'management' pillars." %}
-                        {% trans "That started with some~ish beers at the pubs then I had some official budget for the teams lunch: a revolution for some companies!" %}
-                        {% trans "Though I had a clear picture of the team and desiderata from each individuals, I had no data to back me up when debating with my managers." %}
+                        {% trans %}Informally inquiring the mood of my teams, has always been one of my 'management' pillars.{% endtrans %}
+                        {% trans %}That started with some~ish beers at the pubs then I had some official budget for the teams lunch: a revolution for some companies!{% endtrans %}
+                        {% trans %}Though I had a clear picture of the team and desiderata from each individuals, I had no data to back me up when debating with my managers.{% endtrans %}
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "Data requested" %}</p>
+                    <p class="subtitle is-4">{% trans %}Data requested{% endtrans %}</p>
                     <p>
                         {% set newCountryNewCompany %}
-                        {% trans "New country (the USA %s), new company (%s), I needed official data." %}
+                        {% trans %}New country (the USA %s), new company (%s), I needed official data.{% endtrans %}
                         {% endset %}
                         {{ var|default(newCountryNewCompany|trans|format('<i class="fas fa-flag-usa"></i>', '<i class="fas fa-car"></i> <a href="https://www.bmwgroup.com/" target="_blank">BMW</a>'))|raw }}
                     </p>
-                    <blockquote class="is-success">{% trans "Beyond the data, I was missing the trend on my teams' mood." %}</blockquote>
+                    <blockquote class="is-success">{% trans %}Beyond the data, I was missing the trend on my teams' mood.{% endtrans %}</blockquote>
                     <p>
                         {% set surveyMonkey %}
-                        {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
+                        {% trans %}I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet.{% endtrans %}
                         {% endset %}
                         {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
 
-                        {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
-                        {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
-                        {% trans "Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management." %}
+                        {% trans %}Patty helped me with the perfect wording! The happiness survey quickly became an happy routine.{% endtrans %}
+                        {% trans %}Discussing with the team of the trend and how to counter any downhill shifting has been fruitful.{% endtrans %}
+                        {% trans %}Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management.{% endtrans %}
                     </p>
                 </div>
 
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "This product" %}</p>
+                    <p class="subtitle is-4">{% trans %}This product{% endtrans %}</p>
                     <p>
                         {% set surveyMonkey %}
-                        {% trans "Why creating a product if %s and Excel work well, you might wonder..." %}
+                        {% trans %}Why creating a product if %s and Excel work well, you might wonder...{% endtrans %}
                         {% endset %}
                         {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
 
-                        {% trans "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend." %}
+                        {% trans %}Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend.{% endtrans %}
 
                         {% set strava %}
-                        {% trans "As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
+                        {% trans %}As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel.{% endtrans %}
                         {% endset %}
                         {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank" class="strava"><i class="fab fa-strava"></i> Strava</a>'))|raw }}
 
-                        {% trans "Eventually, I guess I missed coding!" %}
+                        {% trans %}Eventually, I guess I missed coding!{% endtrans %}
                     </p>
                 </div>
 
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "More about the product" %}</p>
+                    <p class="subtitle is-4">{% trans %}More about the product{% endtrans %}</p>
 
                     <a class="button is-link" href="/views/guest/documentation#product">
                         <span class="icon">
                           <i class="fas fa-images"></i>
                         </span>
-                        <span>{% trans "Here it is!" %}</span>
+                        <span>{% trans %}Here it is!{% endtrans %}</span>
                     </a>
                 </div>
             </div>
@@ -82,7 +82,7 @@ About
     <div class="column">
         <article class="message is-info" id="about-author">
             <div class="message-header">
-                {% trans "About the author" %}
+                {% trans %}About the author{% endtrans %}
             </div>
             <div class="message-body">
                 <div class="content">
@@ -97,34 +97,34 @@ About
                 <div>
                     <p class="subtitle is-4">Strengths</p>
                     <div class="tags">
-                        <span class="tag is-primary is-light">{% trans "Program Management" %}</span>
-                        <span class="tag is-primary">{% trans "Engineering Management" %}</span>
-                        <span class="tag is-primary">{% trans "Software Development" %}</span>
-                        <span class="tag is-info is-light">{% trans "iOS Apps" %}</span>
-                        <span class="tag is-info is-light">{% trans "Android Apps" %}</span>
-                        <span class="tag is-primary is-light">{% trans "Mobile Computing" %}</span>
-                        <span class="tag is-primary">{% trans "Cloud Computing/SaaS" %}</span>
-                        <span class="tag is-primary">{% trans "Risk Management" %}</span>
-                        <span class="tag is-primary">{% trans "DevOps Team Leadership" %}</span>
-                        <span class="tag is-primary">{% trans "Project Management Tools" %}</span>
-                        <span class="tag is-primary">{% trans "Multicultural Team Leadership" %}</span>
-                        <span class="tag is-primary">{% trans "Diversity" %}</span>
-                        <span class="tag is-info is-light">{% trans "QA, Testing & Documentation" %}</span>
-                        <span class="tag is-primary">{% trans "Product Vision & Roadmap" %}</span>
-                        <span class="tag is-primary">{% trans "Agile, Waterfall & Kanban Development Methodology" %}</span>
-                        <span class="tag is-info is-light">{% trans "Traffic Management & Analysis" %}</span>
-                        <span class="tag is-info is-light">{% trans "Service Oriented Architecture (SOA)" %}</span>
-                        <span class="tag is-primary">{% trans "Leading Onshore & Offshore Teams" %}</span>
-                        <span class="tag is-info is-light">{% trans "Development Standards" %}</span>
-                        <span class="tag is-primary">{% trans "Employee Engagement" %}</span>
-                        <span class="tag is-primary">{% trans "Employee Retention" %}</span>
+                        <span class="tag is-primary is-light">{% trans %}Program Management{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Engineering Management{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Software Development{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}iOS Apps{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}Android Apps{% endtrans %}</span>
+                        <span class="tag is-primary is-light">{% trans %}Mobile Computing{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Cloud Computing/SaaS{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Risk Management{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}DevOps Team Leadership{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Project Management Tools{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Multicultural Team Leadership{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Diversity{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}QA, Testing & Documentation{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Product Vision & Roadmap{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Agile, Waterfall & Kanban Development Methodology{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}Traffic Management & Analysis{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}Service Oriented Architecture (SOA){% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Leading Onshore & Offshore Teams{% endtrans %}</span>
+                        <span class="tag is-info is-light">{% trans %}Development Standards{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Employee Engagement{% endtrans %}</span>
+                        <span class="tag is-primary">{% trans %}Employee Retention{% endtrans %}</span>
                     </div>
                 </div>
                 <div>
-                    <p class="subtitle is-4">{% trans "More about me" %}</p>
-                    <p>{% trans "Feel free to contact me: " %}</p>
+                    <p class="subtitle is-4">{% trans %}More about me{% endtrans %}</p>
+                    <p>{% trans %}Feel free to contact me:{% endtrans %}</p>
                     <ul>
-                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
+                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans %}LinkedIn profile{% endtrans %}</a></li>
                         <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
                     </ul>
                 </div>

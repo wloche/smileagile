@@ -50,6 +50,15 @@ abstract class IntegrationTest extends TestCase
     }
 
     /**
+     * PHPUnit 9 compatibility :)
+     */
+    public function assertObjectHasAttribute(string $attribute, object $o, string $message = ''): void
+    {
+        $properties = get_object_vars($o);
+        $this->assertArrayHasKey($attribute, $properties, $message);
+    }
+
+    /**
      * Set the current User
      *
      * @return IntegrationTest
@@ -144,7 +153,7 @@ abstract class IntegrationTest extends TestCase
      */
     final public function getCookieJar(): CookieJar
     {
-        $this->_http->getCookieJar();
+        return $this->_http->getCookieJar();
     }
 
 }

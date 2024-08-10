@@ -18,7 +18,7 @@ Changelog template
     <div class="message-header">
         <p>
             <span class="icon">
-                <i class="fas fa-book-open" title="{% trans 'Changelog' %}"></i>
+                <i class="fas fa-book-open" title="{% trans %}Changelog{% endtrans %}"></i>
             </span>
             CHANGELOG.md
         </p>
@@ -30,9 +30,9 @@ Changelog template
     <div class="message-header">
         <p>
             <span class="icon">
-                <i class="fas fa-lightbulb" title="{% trans 'Ideas' %}" alt="{% trans 'Light bulb' %}"></i>
+                <i class="fas fa-lightbulb" title="{% trans %}Ideas{% endtrans %}" alt="{% trans %}Light bulb{% endtrans %}"></i>
             </span>
-            {% trans "Unreleased" %}
+            {% trans %}Unreleased{% endtrans %}
         </p>
     </div>
     <div class="message-body">{{ changelog.getUnreleased() |raw }}</div>
@@ -43,7 +43,7 @@ Changelog template
     <div class="message-header">
         <p>
             <span class="icon">
-                <i class="fas fa-book" title="{% trans 'Book' %}"></i>
+                <i class="fas fa-book" title="{% trans %}Book{% endtrans %}"></i>
             </span>
             [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
         </p>
@@ -59,9 +59,9 @@ Changelog template
             <p>
                 <span class="icon">
                 {% if release.getIsYanked() %}
-                    <i class="fas fa-book-dead" title="{% trans 'Book out of order' %}"></i>
+                    <i class="fas fa-book-dead" title="{% trans %}Book out of order{% endtrans %}"></i>
                 {% else %}
-                    <i class="fas fa-book" title="{% trans 'Book' %}"></i>
+                    <i class="fas fa-book" title="{% trans %}Book{% endtrans %}"></i>
                 {% endif %}
                 </span>
                 [{{ release.getVersion() }}] - {{ release.getLocaleDay() }}
@@ -75,7 +75,7 @@ Changelog template
 
                 {% if release.hasAdded() %}
                 <div class="content">
-                    <p class="subtitle is-5">{% trans "Added" %}</p>
+                    <p class="subtitle is-5">{% trans %}Added{% endtrans %}</p>
                     <p>
                         {{ release.getAdded()|raw }}
                     </p>
@@ -84,7 +84,7 @@ Changelog template
 
                 {% if release.hasFixed() %}
                 <div class="content">
-                    <p class="subtitle is-5">{% trans "Fixed" %}</p>
+                    <p class="subtitle is-5">{% trans %}Fixed{% endtrans %}</p>
                     <p>
                         {{ release.getFixed()|raw }}
                     </p>
@@ -93,7 +93,7 @@ Changelog template
 
                 {% if release.hasChanged() %}
                 <div class="content">
-                    <p class="subtitle is-5">{% trans "Changed" %}</p>
+                    <p class="subtitle is-5">{% trans %}Changed{% endtrans %}</p>
                     <p>
                         {{ release.getChanged()|raw }}
                     </p>

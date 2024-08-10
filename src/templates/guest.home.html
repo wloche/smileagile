@@ -6,19 +6,19 @@ Home template
 {% block content %}
 <article class="message is-info">
     <div class="message-header">
-        {% trans "Welcome to SmileAgile.io!" %}
+        {% trans %}Welcome to SmileAgile.io!{% endtrans %}
     </div>
     <div class="message-body">
-        <p><em>{% trans "The chemical equation for the happiness is there: " %}</em>
-            <img class="is-vbottom" src="/images/unhappy@0,25x.png" height="32" width="32" alt="{% trans 'Unhappy' %}" title="{% trans 'Unhappy' %}"/>
+        <p><em>{% trans %}The chemical equation for the happiness is there:{% endtrans %}</em>
+            <img class="is-vbottom" src="/images/unhappy@0,25x.png" height="32" width="32" alt="{% trans %}Unhappy{% endtrans %}" title="{% trans %}Unhappy{% endtrans %}"/>
             <i class="fas fa-plus" title="+"></i>
-            <img class="is-vbottom" src="/images/happy@0,25x.png" height="32" width="32" alt="{% trans 'Happy' %}" title="{% trans 'Happy' %}"/>
+            <img class="is-vbottom" src="/images/happy@0,25x.png" height="32" width="32" alt="{% trans %}Happy{% endtrans %}" title="{% trans %}Happy{% endtrans %}"/>
             <i class="fas fa-long-arrow-alt-right" title="=&gt;"></i>
             <img class="is-vbottom" src="/images/favicon-192.png" height="32" width="32" alt="{{ serviceName() }}" title="{{ serviceName() }}"/>!</p>
         <p>
-            {% trans "This product will help you to keep track of your teams' mood/happiness!" %}
-            {% trans "If you are a scrum master (officially or not!), I created this product for you: " %}
-            <a class="is-link" href="/views/guest/about#about-product">{% trans "Read more about this product" %}</a>.
+            {% trans %}This product will help you to keep track of your teams' mood/happiness!{% endtrans %}
+            {% trans %}If you are a scrum master (officially or not!), I created this product for you:{% endtrans %}
+            <a class="is-link" href="/views/guest/about#about-product">{% trans %}Read more about this product{% endtrans %}</a>.
         </p>
     </div>
 </article>
@@ -28,24 +28,24 @@ Home template
     <div class="column">
         <article class="message is-info" id="for-me">
             <div class="message-header">
-                {% trans "What's in it for me?" %} <i class="fas fa-lightbulb" title="{% trans 'Ideas' %}" alt="{% trans 'Light bulb' %}"></i>
+                {% trans %}What's in it for me?{% endtrans %} <i class="fas fa-lightbulb" title="{% trans %}Ideas{% endtrans %}" alt="{% trans %}Light bulb{% endtrans %}"></i>
             </div>
             <div class="message-body">
                 <div class="content">
                     <p>
-                        {% trans "An easy and straightforward tool to gather the happiness level of your team(s) and their comments." %}
+                        {% trans %}An easy and straightforward tool to gather the happiness level of your team(s) and their comments.{% endtrans %}
                     </p>
                     <p>
-                        {% trans "The votes are reflected by a bubble chart and the comments are easy to copy/paste into your favorite wiki or the tool of your choice." %}
-                        {% trans "You choose the wording which matches your team's habits for the survey: '<em>last sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last survey</em>'." %}
-                        {% trans "Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an office." %}
+                        {% trans %}The votes are reflected by a bubble chart and the comments are easy to copy/paste into your favorite wiki or the tool of your choice.{% endtrans %}
+                        {% trans %}You choose the wording which matches your team's habits for the survey: '<em>last sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last survey</em>'.{% endtrans %}
+                        {% trans %}Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an office.{% endtrans %}
                     </p>
                     <p class="has-text-right">
-                        {% trans "See more:" %}
-                        <a href="#faq" class="button is-link is-small">{% trans "FAQ" %}</a>
-                        <a href="{{ url_for('guest.documentation') }}" class="button is-link is-small">{% trans "Documentation" %}</a>
-                        <a href="{{ url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans "Scrum Master: Step by step" %}</a>
-                        <a href="{{ url_for('guest.changelog') }}" class="button is-link is-small">{% trans "Changelog" %}</a>
+                        {% trans %}See more:{% endtrans %}
+                        <a href="#faq" class="button is-link is-small">{% trans %}FAQ{% endtrans %}</a>
+                        <a href="{{ full_url_for('guest.documentation') }}" class="button is-link is-small">{% trans %}Documentation{% endtrans %}</a>
+                        <a href="{{ full_url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans %}Scrum Master: Step by step{% endtrans %}</a>
+                        <a href="{{ full_url_for('guest.changelog') }}" class="button is-link is-small">{% trans %}Changelog{% endtrans %}</a>
                     </p>
                 </div>
             </div>
@@ -53,15 +53,15 @@ Home template
 
         <article class="message is-info" id="tldr">
             <div class="message-header">
-                {% trans "TL;DR" %} <i class="fas fa-fast-forward" alt="{% trans 'Fast forward' %}"></i>
+                {% trans %}TL;DR{% endtrans %} <i class="fas fa-fast-forward" alt="{% trans %}Fast forward{% endtrans %}"></i>
             </div>
             <div class="message-body">
                 <div class="content">
                     <p>
-                        {% trans "You are a scrum master willing to start using this awesome product?" %}
+                        {% trans %}You are a scrum master willing to start using this awesome product?{% endtrans %}
                     </p>
                     <p>
-                        {% trans "Here you go: " %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>.
+                        {% trans %}Here you go:{% endtrans %}<a class="is-link" href="{{ full_url_for('guest.smStepByStep') }}">{% trans %}Scrum Master: Step by step{% endtrans %}</a>.
                     </p>
                 </div>
             </div>
@@ -69,26 +69,26 @@ Home template
 
         <article class="message" id="contact">
             <div class="message-header">
-                {% trans "Contact" %} <i class="fas fa-id-card" alt="{% trans 'ID Card' %}"></i>
+                {% trans %}Contact{% endtrans %} <i class="fas fa-id-card" alt="{% trans %}ID Card{% endtrans %}"></i>
             </div>
             <div class="message-body">
                 <div class="content">
-                    <p class="subtitle is-4"><i class="fas fa-id-card"></i> {% trans "Who am I?" %}</p>
+                    <p class="subtitle is-4"><i class="fas fa-id-card"></i> {% trans %}Who am I?{% endtrans %}</p>
                     <p>
-                        {% trans "Interested in knowing more about me? Here it is: " %}
-                        <a class="is-link" href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
+                        {% trans %}Interested in knowing more about me? Here it is:{% endtrans %}
+                        <a class="is-link" href="/views/guest/about#about-author">{% trans %}Read more about the author{% endtrans %}</a>.
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4"><i class="fas fa-at"></i> {% trans "Contact me" %}</p>
+                    <p class="subtitle is-4"><i class="fas fa-at"></i> {% trans %}Contact me{% endtrans %}</p>
                     <p>
-                        <a class="is-link" href="/views/guest/contact">{% trans "Go to the contact page" %}</a>.
+                        <a class="is-link" href="/views/guest/contact">{% trans %}Go to the contact page{% endtrans %}</a>.
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4"><i class="fas fa-tag"></i> {% trans "Pricing" %}</p>
+                    <p class="subtitle is-4"><i class="fas fa-tag"></i> {% trans %}Pricing{% endtrans %}</p>
                     <p>
-                        <a class="is-link" href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.
+                        <a class="is-link" href="/views/guest/pricing">{% trans %}Go to the pricing page{% endtrans %}</a>.
                     </p>
                 </div>
             </div>
@@ -99,59 +99,59 @@ Home template
 
         <article class="message" id="faq">
             <div class="message-header">
-                {% trans "FAQ" %} <i class="fas fa-question" alt="{% trans '?' %}"></i>
+                {% trans %}FAQ{% endtrans %} <i class="fas fa-question" alt="{% trans %}?{% endtrans %}"></i>
             </div>
             <div class="message-body">
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "Is-it a finalized product?" %}</p>
+                    <p class="subtitle is-4">{% trans %}Is-it a finalized product?{% endtrans %}</p>
                     <p>
-                        {% trans "Nope, as finalized might mean... its end of life!" %}
-                        {% trans "That being said, I use it for quite some time, along peers." %}
+                        {% trans %}Nope, as finalized might mean... its end of life!{% endtrans %}
+                        {% trans %}That being said, I use it for quite some time, along peers.{% endtrans %}
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "Any missing features?" %}</p>
+                    <p class="subtitle is-4">{% trans %}Any missing features?{% endtrans %}</p>
                     <p>
-                        <i class="fa-solid fa-bullhorn" alt="{% trans 'bull horn' %}" aria-hidden="true"></i>
-                        <em>{% trans "Your feedback is more than welcome!" %}</em>
+                        <i class="fa-solid fa-bullhorn" alt="{% trans %}bull horn{% endtrans %}" aria-hidden="true"></i>
+                        <em>{% trans %}Your feedback is more than welcome!{% endtrans %}</em>
                     </p>
                     <p>
-                        {% trans "Besides a long lasting bug (preventing your team image to be kept after a deployment, WIP!), I covered my former teammates needs a well as mine, including: implementing HTTPS, teams dashboard, morale chart combining multiple teams and even sharing teams, so you can enjoy some time off." %}
+                        {% trans %}Besides a long lasting bug (preventing your team image to be kept after a deployment, WIP!), I covered my former teammates needs a well as mine, including: implementing HTTPS, teams dashboard, morale chart combining multiple teams and even sharing teams, so you can enjoy some time off.{% endtrans %}
                     </p>
                     <p>
-                        {% trans "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, especially the morale chart!" %}
+                        {% trans %}UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, especially the morale chart!{% endtrans %}
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "Are the votes really anonymous?" %}</p>
+                    <p class="subtitle is-4">{% trans %}Are the votes really anonymous?{% endtrans %}</p>
                     <p>
-                        {% trans "Absolutely! It's actually a strong requirement I don't want to debate on." %}
-                        {% trans "As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
-                        {% trans "The local storage is used to avoid voting twice. Only the survey UUID is stored, not even the actual vote neither the comment." %}
+                        {% trans %}Absolutely! It's actually a strong requirement I don't want to debate on.{% endtrans %}
+                        {% trans %}As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management.{% endtrans %}
+                        {% trans %}The local storage is used to avoid voting twice. Only the survey UUID is stored, not even the actual vote neither the comment.{% endtrans %}
 
-                        {% trans "Completing the local storage topic: the cookies." %}
-                        {% trans "One cookie is used to store the authentication token when you are logged in." %}
-                        {% trans "Which applies to scrum masters only." %}
-                        {% trans "Nevertheless, scrum masters can anonymously vote too!" %}
-                        {% trans "Another cookie is used to store the language you select when clicking on the footer." %}
+                        {% trans %}Completing the local storage topic: the cookies.{% endtrans %}
+                        {% trans %}One cookie is used to store the authentication token when you are logged in.{% endtrans %}
+                        {% trans %}Which applies to scrum masters only.{% endtrans %}
+                        {% trans %}Nevertheless, scrum masters can anonymously vote too!{% endtrans %}
+                        {% trans %}Another cookie is used to store the language you select when clicking on the footer.{% endtrans %}
                     </p>
                     <p>
-                        <a class="is-link" href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a>.
-                    </p>
-                </div>
-                <div class="content">
-                    <p class="subtitle is-4">{% trans "What is the licence?" %}</p>
-                    <p>
-                        {% trans "The code is under the" %}
-                        <a class="is-link" rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
+                        <a class="is-link" href="/views/guest/documentation#storage">{% trans %}More about the storage usage{% endtrans %}</a>.
                     </p>
                 </div>
                 <div class="content">
-                    <p class="subtitle is-4">{% trans "So, is is free?" %}</p>
+                    <p class="subtitle is-4">{% trans %}What is the licence?{% endtrans %}</p>
                     <p>
-                        {% trans "The code is open source. Nevertheless AWS is not free!" %}
-                        {% trans "I'm planning on proposing a cheap pricing, not to make tons of profit (well... I wouldn't be against it!), at least to balance my AWS bill." %}
-                        {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
+                        {% trans %}The code is under the{% endtrans %}
+                        <a class="is-link" rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans %}ISC license{% endtrans %}</a>.
+                    </p>
+                </div>
+                <div class="content">
+                    <p class="subtitle is-4">{% trans %}So, is is free?{% endtrans %}</p>
+                    <p>
+                        {% trans %}The code is open source. Nevertheless AWS is not free!{% endtrans %}
+                        {% trans %}I'm planning on proposing a cheap pricing, not to make tons of profit (well... I wouldn't be against it!), at least to balance my AWS bill.{% endtrans %}
+                        {% trans %}My Git repository is not public yet, I need to fix some code I'm ashamed of first!{% endtrans %}
                     </p>
                 </div>
             </div>

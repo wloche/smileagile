@@ -10,12 +10,12 @@ List the users
 {% block content %}
 {% if updated_user %}
 <div id="update-200" class="notification is-success">
-    {% trans "The user has been updated." %}
+    {% trans %}The user has been updated.{% endtrans %}
 </div>
 {% endif %}
 {% if deleted_user %}
 <div id="delete-200" class="notification is-success">
-    {% trans "The user has been deleted." %}
+    {% trans %}The user has been deleted.{% endtrans %}
 </div>
 {% endif %}
 
@@ -23,35 +23,35 @@ List the users
 <table class="table is-hoverable is-striped is-clickable" id="users">
     <thead>
     <tr>
-        <th>{% trans 'First Name' %}</th>
-        <th>{% trans 'Middle Name' %}</th>
-        <th>{% trans 'Last Name' %}</th>
-        <th>{% trans 'Email' %}</th>
-        <th>{% trans 'Language' %}</th>
+        <th>{% trans %}First Name{% endtrans %}</th>
+        <th>{% trans %}Middle Name{% endtrans %}</th>
+        <th>{% trans %}Last Name{% endtrans %}</th>
+        <th>{% trans %}Email{% endtrans %}</th>
+        <th>{% trans %}Language{% endtrans %}</th>
 
-        <th>{% trans 'Active' %}</th>
+        <th>{% trans %}Active{% endtrans %}</th>
 
-        <th>{% trans 'Created on' %}</th>
-        <th>{% trans 'Updated on' %}</th>
-        <th>{% trans 'Validated on' %}</th>
-        <th>{% trans 'Connected on' %}</th>
+        <th>{% trans %}Created on{% endtrans %}</th>
+        <th>{% trans %}Updated on{% endtrans %}</th>
+        <th>{% trans %}Validated on{% endtrans %}</th>
+        <th>{% trans %}Connected on{% endtrans %}</th>
     </tr>
     </thead>
 
     <tfoot>
     <tr>
-        <th>{% trans 'First Name' %}</th>
-        <th>{% trans 'Middle Name' %}</th>
-        <th>{% trans 'Last Name' %}</th>
-        <th>{% trans 'Email' %}</th>
-        <th>{% trans 'Language' %}</th>
+        <th>{% trans %}First Name{% endtrans %}</th>
+        <th>{% trans %}Middle Name{% endtrans %}</th>
+        <th>{% trans %}Last Name{% endtrans %}</th>
+        <th>{% trans %}Email{% endtrans %}</th>
+        <th>{% trans %}Language{% endtrans %}</th>
 
-        <th>{% trans 'Active' %}</th>
+        <th>{% trans %}Active{% endtrans %}</th>
 
-        <th>{% trans 'Created on' %}</th>
-        <th>{% trans 'Updated on' %}</th>
-        <th>{% trans 'Validated on' %}</th>
-        <th>{% trans 'Connected on' %}</th>
+        <th>{% trans %}Created on{% endtrans %}</th>
+        <th>{% trans %}Updated on{% endtrans %}</th>
+        <th>{% trans %}Validated on{% endtrans %}</th>
+        <th>{% trans %}Connected on{% endtrans %}</th>
     </tr>
     </tfoot>
 
@@ -91,7 +91,7 @@ List the users
 
 {% else %}
 <div class="notification is-information">
-    {% trans "There is not user yet... strange, isn't-it?!" %}
+    {% trans %}There is not user yet... strange, isn't-it?!{% endtrans %}
 </div>
 {% endif %}
 

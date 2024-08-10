@@ -10,33 +10,33 @@ Edit a user
 {% block content %}
 {% if updated_user %}
 <div id="update-200" class="notification is-success">
-    {% trans "The user has been updated." %}
+    {% trans %}The user has been updated.{% endtrans %}
 </div>
 {% endif %}
 
 {% if user %}
 
 <div id="update-409" class="notification is-danger is-hidden">
-    {% trans "A user with this email already exist. Please, choose another email and submit again." %}
+    {% trans %}A user with this email already exist. Please, choose another email and submit again.{% endtrans %}
 </div>
 <div id="update-403" class="notification is-danger is-hidden">
-    {% trans "You are not allowed to update this user!" %}
+    {% trans %}You are not allowed to update this user!{% endtrans %}
 </div>
 <div id="update-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred when updating this user." %}
-    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred when updating this user.{% endtrans %}
+    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 
 <div id="delete-403" class="notification is-danger is-hidden">
-    {% trans "You are not allowed to delete this user!" %}
+    {% trans %}You are not allowed to delete this user!{% endtrans %}
 </div>
 <div id="delete-422" class="notification is-danger is-hidden">
-    {% trans "This user cannot be deleted!" %}
-    {% trans "A user has to be inactive, with no roles and no longer owning any teams nor organizations." %}
+    {% trans %}This user cannot be deleted!{% endtrans %}
+    {% trans %}A user has to be inactive, with no roles and no longer owning any teams nor organizations.{% endtrans %}
 </div>
 <div id="delete-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred when deleting this user." %}
-    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+    {% trans %}Sorry, an error occurred when deleting this user.{% endtrans %}
+    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
 </div>
 
 <form name="user" id="user">
@@ -45,16 +45,16 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Email" %}</label>
+            <label class="label">{% trans %}Email{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input {% if (current_user) %}disabled{% endif %} class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
+                    <input {% if (current_user) %}disabled{% endif %} class="input is-primary" type="email" name="email" id="email" placeholder="{% trans %}Email{% endtrans %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
-                <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+                <p class="help is-danger invalid is-hidden">{% trans %}This email is invalid{% endtrans %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The email is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
@@ -64,57 +64,57 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "First Name" %}</label>
+            <label class="label">{% trans %}First Name{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans 'First Name' %}" autofocus data-validate="require" autocomplete="fname" value="{{ user.getFirstName() }}">
+                    <input class="input is-primary" name="firstname" id="firstname" type="text" placeholder="{% trans %}First Name{% endtrans %}" autofocus data-validate="require" autocomplete="fname" value="{{ user.getFirstName() }}">
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The first name is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The first name is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Middle Name" %}</label>
+            <label class="label">{% trans %}Middle Name{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-right">
-                    <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans 'Middle Name' %}" autofocus autocomplete="mname" value="{{ user.getMiddleName() }}">
+                    <input class="input is-light" name="middlename" id="middlename" type="text" placeholder="{% trans %}Middle Name{% endtrans %}" autofocus autocomplete="mname" value="{{ user.getMiddleName() }}">
                 </p>
             </div>
         </div>
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Last Name" %}</label>
+            <label class="label">{% trans %}Last Name{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans 'Last Name' %}" autofocus data-validate="require" autocomplete="lname" value="{{ user.getLastName() }}">
+                    <input class="input is-primary" name="lastname" id="lastname" type="text" placeholder="{% trans %}Last Name{% endtrans %}" autofocus data-validate="require" autocomplete="lname" value="{{ user.getLastName() }}">
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The last Name is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Language" %}</label>
+            <label class="label">{% trans %}Language{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <div class="control">
                     <div class="select">
                         <select name="language" id="language" type="se" autofocus autocomplete="language">
-                            <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
-                            <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
+                            <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans %}English{% endtrans %}</option>
+                            <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans %}French{% endtrans %}</option>
                         </select>
                     </div>
                 </div>
-                <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans %}The last Name is mandatory{% endtrans %}</p>
             </div>
         </div>
     </div>
@@ -124,7 +124,7 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Roles" %}</label>
+            <label class="label">{% trans %}Roles{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -142,22 +142,22 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Security" %}</label>
+            <label class="label">{% trans %}Security{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
                     <label class="checkbox">
                         <input {% if (user.isRestrictedEmail()) %}disabled{% endif %} name="is_sharing_teams_with_peers" type="checkbox" value="1" {% if user.getIsSharingTeamsWithPeers() %} checked {% endif %}/>
-                        {% trans "I allow my peers to manage my teams" %} {% trans "(users must use the same email domain address)" %}
-                        <span class="tag is-info is-light">{% trans "Used for <em>'Teams from my teammates'</em>" %}</span>
+                        {% trans %}I allow my peers to manage my teams{% endtrans %} {% trans %}(users must use the same email domain address){% endtrans %}
+                        <span class="tag is-info is-light">{% trans %}Used for <em>'Teams from my teammates'</em>{% endtrans %}</span>
                     </label>
                 </p>
                 <p class="control">
                     <label class="checkbox">
                         <input {% if (user.isRestrictedEmail()) %}disabled{% endif %} name="is_sharing_teams_across_org" type="checkbox" value="1" {% if user.getIsSharingTeamsAcrossOrg() %} checked {% endif %}/>
-                        {% trans "I allow my teams' votes to be seen within my organization" %} {% trans "(users must use the same email domain address)" %}
-                        <span class="tag is-warning is-light">{% trans "Will be use in a future iteration" %}</span>
+                        {% trans %}I allow my teams' votes to be seen within my organization{% endtrans %} {% trans %}(users must use the same email domain address){% endtrans %}
+                        <span class="tag is-warning is-light">{% trans %}Will be use in a future iteration{% endtrans %}</span>
                     </label>
                 </p>
             </div>
@@ -169,37 +169,37 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Status" %}</label>
+            <label class="label">{% trans %}Status{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
                     <article class="panel">
                         <div class="panel-block">
-                            <span class="icon has-text-info"><i class="fas fa-calendar-plus"></i></span> {% trans "Added on:" %} {{ user.getCreatedOn() }}.
+                            <span class="icon has-text-info"><i class="fas fa-calendar-plus"></i></span> {% trans %}Added on:{% endtrans %} {{ user.getCreatedOn() }}.
                             {% if user.getCreatedOn() != user.getUpdatedOn() %}
-                            {% trans "Updated on:" %} {{ user.getUpdatedOn() }}.
+                            {% trans %}Updated on:{% endtrans %} {{ user.getUpdatedOn() }}.
                             {% endif %}
                         </div>
                         {% if user.getValidatedOn() %}
                         <div class="panel-block">
-                            <span class="icon has-text-success"><i class="fas fa-calendar-check"></i></span> {% trans "Validated on:" %} {{ user.getValidatedOn() }}.
+                            <span class="icon has-text-success"><i class="fas fa-calendar-check"></i></span> {% trans %}Validated on:{% endtrans %} {{ user.getValidatedOn() }}.
                         </div>
                         {% endif %}
                         <div class="panel-block">
                             {% if user.getIsEmailValidated() %}
-                            <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span> {% trans "Email has been confirmed." %}
+                            <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span> {% trans %}Email has been confirmed.{% endtrans %}
                             {% else %}
-                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "Email has NOT been confirmed." %}
+                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans %}Email has NOT been confirmed.{% endtrans %}
                             {% endif %}
                         </div>
                         <div class="panel-block">
                             {% if user.getIsActive() %}
                             <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
-                            {% trans "User is active." %}
-                            {% trans "Validated on:" %}{{ user.getValidatedOn() }}
+                            {% trans %}User is active.{% endtrans %}
+                            {% trans %}Validated on:{% endtrans %}{{ user.getValidatedOn() }}
                             {% else %}
-                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "User is NOT active." %}
+                            <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans %}User is NOT active.{% endtrans %}
                             {% endif %}
                         </div>
                     </article>
@@ -214,7 +214,7 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Teams" %}</label>
+            <label class="label">{% trans %}Teams{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -222,7 +222,7 @@ Edit a user
                     <article class="panel">
                         {% for team in teams %}
                         <div class="panel-block">
-                            <span class="icon has-text-info"><i class="fas fa-users" alt="{% trans 'Team' %}"></i></span>
+                            <span class="icon has-text-info"><i class="fas fa-users" alt="{% trans %}Team{% endtrans %}"></i></span>
                             {{ team.getName() }}&nbsp;<em>(#{{ team.getId() }})</em>:
 
                             {% set owners_count = team.getOwners()|length %}
@@ -234,8 +234,8 @@ Edit a user
                         </div>
                         {% else %}
                         <div class="panel-block">
-                            <span class="icon has-text-danger"><i class="fas fa-users" alt="{% trans 'Team' %}"></i></span>
-                            {% trans "No teams for this user." %}
+                            <span class="icon has-text-danger"><i class="fas fa-users" alt="{% trans %}Team{% endtrans %}"></i></span>
+                            {% trans %}No teams for this user.{% endtrans %}
                         </div>
                         {% endfor %}
                     </article>
@@ -250,7 +250,7 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Organizations" %}</label>
+            <label class="label">{% trans %}Organizations{% endtrans %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -258,7 +258,7 @@ Edit a user
                     <article class="panel">
                         {% for organization in organizations %}
                         <div class="panel-block">
-                            <span class="icon has-text-info"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
+                            <span class="icon has-text-info"><i class="fas fa-sitemap" alt="{% trans %}Organization{% endtrans %}"></i></span>
                             {{ organization.getName() }}&nbsp;<em>(#{{ organization.getId() }})</em>:
 
                             {% set owners_count = 1 %}
@@ -270,8 +270,8 @@ Edit a user
                         </div>
                         {% else %}
                         <div class="panel-block">
-                            <span class="icon has-text-danger"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
-                            {% trans "No organizations for this user." %}
+                            <span class="icon has-text-danger"><i class="fas fa-sitemap" alt="{% trans %}Organization{% endtrans %}"></i></span>
+                            {% trans %}No organizations for this user.{% endtrans %}
                         </div>
                         {% endfor %}
                     </article>
@@ -288,34 +288,34 @@ Edit a user
         <div class="control">
         {% if current_user %}
             <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans 'Cancel' %}
+                {% trans %}Cancel{% endtrans %}
             </button>
             <button id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans 'Submit' %}
+                {% trans %}Submit{% endtrans %}
             </button>
         {% else %}
             <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans 'Cancel' %}
+                {% trans %}Cancel{% endtrans %}
             </button>
             {% if user.getIsActive() %}
                 <button id="button-inactivate" class="button is-warning is-medium" type="button">
-                    {% trans 'Inactivate' %}
+                    {% trans %}Inactivate{% endtrans %}
                 </button>
             {% else %}
                 <button id="button-activate" class="button is-warning is-medium" type="button">
-                    {% trans 'Activate' %}
+                    {% trans %}Activate{% endtrans %}
                 </button>
             {% endif %}
             {% if user.getIsEmailValidated() == 0 %}
             <button id="button-email-validate" class="button is-link is-medium" type="button" data-uuid="{{ user.getUuid() }}">
-                {% trans 'Send validation email' %}
+                {% trans %}Send validation email{% endtrans %}
             </button>
             {% endif %}
             <button id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans 'Submit' %}
+                {% trans %}Submit{% endtrans %}
             </button>
             <button id="button-delete" class="button is-danger is-medium is-outlined" type="button">
-                {% trans 'Delete' %}
+                {% trans %}Delete{% endtrans %}
             </button>
         {% endif %}
         </div>
@@ -325,7 +325,7 @@ Edit a user
 
 {% else %}
 <div class="notification is-information">
-    {% trans "There is no user yet... strange, isn't it?!" %}
+    {% trans %}There is no user yet... strange, isn't it?!{% endtrans %}
 </div>
 {% endif %}
 
