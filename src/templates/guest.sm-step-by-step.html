@@ -54,7 +54,7 @@ Documentation
                         {% set signUpButton %}
                         <a class="button is-primary"><strong>{% trans %}Sign up{% endtrans %}</strong></a>
                         {% endset %}
-                        {% trans %}First thing first: Click on the top right button: {{ signUpButton }}{% endtrans %}
+                        {% trans with {'%signUpButton%': signUpButton} %}First thing first: Click on the top right button: %signUpButton% }}{% endtrans %}
                     </p>
                 </div>
 
@@ -103,7 +103,7 @@ Documentation
                     <p>
                         {% set validateEmailText %}{% trans %}Validate your email{% endtrans %}{% endset %}
                         {% trans %}You should have received this kind of email,{% endtrans %}
-                        {% trans %}click on the button '{{ validateEmailText }}':{% endtrans %}
+                        {% trans with {'%validateEmailText%': validateEmailText} %}click on the button '%validateEmailText%':{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-10-email_received.png"
                              height="833" width="563" alt="{% trans %}Sign up: Email received{% endtrans %}"/></p>
                 </div>
@@ -111,7 +111,7 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-4">{% trans %}Validate your email{% endtrans %}</h2>
                     <p>
-                        {% trans %}Type again your credentials and click on '{{ SubmitText }}':{% endtrans %}
+                        {% trans with {'%SubmitText%': SubmitText} %}Type again your credentials and click on '%SubmitText%':{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-01-signup-11-email_validation.png"
                              height="788" width="1538" alt="{% trans %}Sign up: Email validation submit{% endtrans %}"/></p>
                     <p>
@@ -129,7 +129,7 @@ Documentation
                              height="849" width="563" alt="{% trans %}Sign up: Activated account mail{% endtrans %}"/></p>
                     <p>
                         {% set LogInText %}{% trans %}Log in{% endtrans %}{% endset %}
-                        {% trans %}Finally, you can start enjoying the product, just click on '{{ LogInText }}'!{% endtrans %}
+                        {% trans with {'%LogInText%': LogInText} %}Finally, you can start enjoying the product, just click on '%LogInText%'!{% endtrans %}
                     </p>
                 </div>
             </div>
@@ -145,13 +145,13 @@ Documentation
                 <div class="content">
                     <blockquote class="is-warning">
                         {% trans %}Assumption: you are logged in.{% endtrans %}
-                        {% trans %}If you are logged in and still cannot see '{{ MyTeamsText }}' in the menu, contact the administrator: you are missing the scrum master role!{% endtrans %}
+                        {% trans with {'%MyTeamsText%': MyTeamsText} %}If you are logged in and still cannot see '%MyTeamsText%' in the menu, contact the administrator: you are missing the scrum master role!{% endtrans %}
                     </blockquote>
                     <p>
-                        {% trans %}First thing first: click on the '{{ MyTeamsText }}' from the menu to get the following form.{% endtrans %}
+                        {% trans with {'%MyTeamsText%': MyTeamsText} %}First thing first: click on the '%MyTeamsText%' from the menu to get the following form.{% endtrans %}
 
                         {% set AddTeamText %}{% trans %}Add a new team{% endtrans %}{% endset %}
-                        {% trans %}Then click on the link '{{ plusButton }}{{ AddTeamText }}'.{% endtrans %}
+                        {% trans with {'%plusButton%': plusButton, '%AddTeamText%': AddTeamText} %}Then click on the link '%plusButton%%AddTeamText%'.{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-10-team-01-create_link.png"
                              height="306" width="1536" alt="{% trans %}Create a team: Form{% endtrans %}"/></p>
                     <p>
@@ -184,7 +184,7 @@ Documentation
                                 <p class="panel-block mb-1">"{% trans %}2. What happened since the last survey that made you feel that way?{% endtrans %}"</p>
                             </ul>
                         </article>
-                        {% trans %}Finally click on '{{ SubmitText }}'.{% endtrans %}
+                        {% trans with {'%SubmitText%': SubmitText} %}Finally click on '%SubmitText%'.{% endtrans %}
                     </p>
                     <p>
                         {% trans %}Here is your team added to the list:{% endtrans %}
@@ -207,7 +207,7 @@ Documentation
                         {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
                     <p>
-                        {% trans %}From the '{{ MyTeamsText }}' list, click on the {{ plusButton }} button:{% endtrans %}
+                        {% trans with {'%plusButton%': plusButton, '%MyTeamsText%': MyTeamsText} %}From the '%MyTeamsText%' list, click on the %plusButton% button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-01-buttons_create.png"
                              height="172" width="458" alt="{% trans %}Create a survey: Click on +{% endtrans %}"/></p>
                     <p>
@@ -236,12 +236,12 @@ Documentation
                     </blockquote>
                     <h2 class="subtitle is-4"><i class="fas fa-external-link-alt"></i> {% trans %}Sending the survey{% endtrans %}</h2>
                     <p>
-                        {% trans %}Click on {{ linkButton }} button:{% endtrans %}
+                        {% trans with {'%linkButton%': linkButton} %}Click on %linkButton% button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-04-buttons_stop_open.png"
                              height="258" width="506" alt="{% trans %}Share a survey: Link out{% endtrans %}"/></p>
                     <p>
                         {% set surveyURL %}<code>https://www.smileagile.io/views/surveys/%UUID%/votes</code>{% endset %}
-                        {% trans %}That is opening a new window of the survey you just created with this kind of URL: {{ surveyURL }}. Share it with your teammates:{% endtrans %}
+                        {% trans with {'%surveyURL%': surveyURL} %}That is opening a new window of the survey you just created with this kind of URL: %surveyURL%. Share it with your teammates:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-10-survey.png" height="990"
                              width="1508" alt="{% trans %}Share a survey: The survey{% endtrans %}"/></p>
                 </div>
@@ -276,16 +276,16 @@ Documentation
                         {% trans %}If not, refer the previous chapter.{% endtrans %}
                     </blockquote>
                     <p>
-                        {% trans %}Once you reached the number of expected votes, click on the {{ stopButton }} button:{% endtrans %}
+                        {% trans with {'%stopButton%': stopButton} %}Once you reached the number of expected votes, click on the %stopButton% button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-04-buttons_stop_open.png"
                              height="258" width="506" alt="{% trans %}Close a Survey: Button{% endtrans %}"/></p>
                     <p>
                         {% set closeSurveyText %}{% trans %}Close the survey{% endtrans %}{% endset %}
-                        {% trans %}A confirmation modal appears, click on '{{ closeSurveyText }}' to confirm:{% endtrans %}
+                        {% trans with {'%closeSurveyText%': closeSurveyText} %}A confirmation modal appears, click on '%closeSurveyText%' to confirm:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-13-close.png" height="526"
                              width="1308" alt="{% trans %}Close a Survey: Button{% endtrans %}"/></p>
                     <p>
-                        {% trans %}The 'Operations' are back to the {{ plusButton }} button:{% endtrans %}
+                        {% trans with {'%plusButton%': plusButton} %}The 'Operations' are back to the %plusButton% button:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-20-survey-14-closed.png" height="297"
                              width="990" alt="{% trans %}Close a Survey: Closed{% endtrans %}"/></p>
                 </div>
@@ -306,12 +306,12 @@ Documentation
                     </blockquote>
                     <h2 class="subtitle is-4">{{ chartButton }} {% trans %}Chart time!{% endtrans %}</h2>
                     <p>
-                        {% trans %}Click on the {{ chartButton }} button, it opens a new tab:{% endtrans %}
+                        {% trans with {'%chartButton%': chartButton} %}Click on the %chartButton% button, it opens a new tab:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-chart-02-happiness.png" height="450"
                              width="900" alt="{% trans %}Survey Chart{% endtrans %}"/></p>
                     <p>
                         {% set chartFileName %}<code>Super Awesome Team Happiness.png</code>{% endset %}
-                        {% trans %}You can save it, the file name is the one you put in your team's settings, e.g. {{ chartFileName }}:{% endtrans %}
+                        {% trans with {'%chartFileName%': chartFileName} %}You can save it, the file name is the one you put in your team's settings, e.g. %chartFileName%:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-chart-01-save.png" height="466"
                              width="938" alt="{% trans %}Save As the chart{% endtrans %}"/></p>
                     <p>
@@ -322,7 +322,7 @@ Documentation
                 <div class="content">
                     <h2 class="subtitle is-4">{{ commentButton }} {% trans %}Comments{% endtrans %}</h2>
                     <p>
-                        {% trans %}Click on the {{ commentButton }} button, it opens a new tab:{% endtrans %}
+                        {% trans with {'%commentButton%': commentButton} %}Click on the %commentButton% button, it opens a new tab:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/sm-stepByStep-30-comments-01-see.png" height="648"
                             width="1432" alt="{% trans %}Survey comments{% endtrans %}"/></p>
                     <p>
