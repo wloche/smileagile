@@ -278,14 +278,14 @@ Documentation
                         {% set dotPot %}
                         {% trans %}Opening the tool, and choose the %s file.{% endtrans %}
                         {% endset %}
-                        {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
+                        {{ var|default(dotPot|trans|format("<code>.POT</code>"))|raw }}
                         {% trans %}Select the language you'd like to provide a translation:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans %}Language selection{% endtrans %}"/></p>
                     <p>
                         {% set dotPoMo %}
                         {% trans %}When saving the %s and %s files, the structure has to be followed:{% endtrans %}
                         {% endset %}
-                        {{ var|default(dotPoMo|trans|format('<code>.PO</code>', '<code>.MO</code>'))|raw }}
+                        {{ var|default(dotPoMo|trans|format("<code>.PO</code>", "<code>.MO</code>"))|raw }}
                         <code>~/src/locale/{language}[-{optional region}]/LC_MESSAGES</code>
                         {% trans %}And the filename has to be:{% endtrans %}
                         <code>happiness.po</code>
@@ -302,7 +302,7 @@ Documentation
                         {% set happyVotePot %}
                         {% trans %}You got it! Instead of the full %s file, just use the %s!{% endtrans %}
                         {% endset %}
-                        {{ var|default(happyVotePot|trans|format('<code>happiness.pot</code>', '<code>vote.pot</code>'))|raw }}
+                        {{ var|default(happyVotePot|trans|format("<code>happiness.pot</code>", "<code>vote.pot</code>"))|raw }}
                     </p>
                 </div>
             </div>

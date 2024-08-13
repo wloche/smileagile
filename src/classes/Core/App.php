@@ -14,7 +14,7 @@ use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
 
-use Slim\Views\TwigRuntimeExtension;
+//use Slim\Views\TwigRuntimeExtension;
 
 use Charts;
 use Guest;
@@ -112,7 +112,7 @@ class App
 //        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
 //        $app->addMiddleware($twigMiddleware);
 
-//        $twig->addExtension(new TwigExtension($routeParser, $basePath));
+//        $twig->addExtension(new TwigExtension());
 
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());

@@ -31,6 +31,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Slim\App;
 use Slim\Routing\RouteCollector;
 use Slim\Views\Twig;
+use Slim\Views\TwigRuntimeExtension;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -68,6 +69,8 @@ class TwigMiddleware implements MiddlewareInterface
 
             public function getFunctions(): array
             {
+                $twigRuntimeExtension = new TwigRuntimeExtension($this->router->getRouteParser(), $this->uri);
+//                $twigRuntimeExtension->urlFor()
                 return [
                     new TwigFunction('base_path', function () : string {
                         return $this->router->getBasePath();
@@ -75,6 +78,8 @@ class TwigMiddleware implements MiddlewareInterface
                     new TwigFunction('full_url_for', function (string $routeName, array $data = [], array $queryParams = []) : string {
                         return $this->router->getRouteParser()->fullUrlFor($this->uri, $routeName, $data, $queryParams);
                     }),
+                    new TwigFunction('current_url', [$twigRuntimeExtension, 'getCurrentUrl']),
+                    new TwigFunction('url_for', [$twigRuntimeExtension, 'urlFor']),
                 ];
             }
 

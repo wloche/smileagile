@@ -43,9 +43,9 @@ Home template
                     <p class="has-text-right">
                         {% trans %}See more:{% endtrans %}
                         <a href="#faq" class="button is-link is-small">{% trans %}FAQ{% endtrans %}</a>
-                        <a href="{{ full_url_for('guest.documentation') }}" class="button is-link is-small">{% trans %}Documentation{% endtrans %}</a>
-                        <a href="{{ full_url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans %}Scrum Master: Step by step{% endtrans %}</a>
-                        <a href="{{ full_url_for('guest.changelog') }}" class="button is-link is-small">{% trans %}Changelog{% endtrans %}</a>
+                        <a href="{{ url_for('guest.documentation') }}" class="button is-link is-small">{% trans %}Documentation{% endtrans %}</a>
+                        <a href="{{ url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans %}Scrum Master: Step by step{% endtrans %}</a>
+                        <a href="{{ url_for('guest.changelog') }}" class="button is-link is-small">{% trans %}Changelog{% endtrans %}</a>
                     </p>
                 </div>
             </div>
@@ -61,7 +61,7 @@ Home template
                         {% trans %}You are a scrum master willing to start using this awesome product?{% endtrans %}
                     </p>
                     <p>
-                        {% trans %}Here you go:{% endtrans %}<a class="is-link" href="{{ full_url_for('guest.smStepByStep') }}">{% trans %}Scrum Master: Step by step{% endtrans %}</a>.
+                        {% trans %}Here you go:{% endtrans %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans %}Scrum Master: Step by step{% endtrans %}</a>.
                     </p>
                 </div>
             </div>
