@@ -5,7 +5,7 @@ Documentation
 
 {% block content %}
 <article class="panel is-link">
-    <a class="panel-block" href="{{ full_url_for('guest.smStepByStep') }}">
+    <a class="panel-block" href="{{ url_for('guest.smStepByStep') }}">
         <span class="panel-icon"><i class="fas fa-arrow-circle-right" aria-hidden="true"></i></span>
         {% trans %}Scrum Master: Step by step{% endtrans %}</a>
     <a class="panel-block" href="#product">{% trans %}Product{% endtrans %}</a>
@@ -30,11 +30,11 @@ Documentation
                 <div class="content">
                     <p class="subtitle is-4">{% trans %}'Regular' user{% endtrans %}</p>
                     <p>
-                        {% trans %}The team member receive a URL from her/his scrum master, <em>e.g.</em>: 
+                        {% trans %}The team member receive a URL from her/his scrum master, <em>e.g.</em>:
                         <code>https://smileagile.io/views/surveys/38df06b0c39b5e13eb136383cf5167226261/votes</code>
                     </p>
                     <p>
-                         This basic web page invites the member to vote: 
+                        This basic web page invites the member to vote:
                         <img class=screenshot src=/images/documentation/product-vote.gif height=544 width=873 alt= 'Vote form' />
                     </p>
                 </div>
@@ -125,7 +125,7 @@ Documentation
                 <div class="content">
                     <p class="subtitle is-4">{% trans %}Swagger{% endtrans %}</p>
                     <p>
-                    {% trans %}It's an issue in GitHub!{% endtrans %}
+                        {% trans %}It's an issue in GitHub!{% endtrans %}
                     </p>
                 </div>
             </div>
@@ -235,31 +235,31 @@ Documentation
 
                     <p>
                         {% trans %}Opening the tool:{% endtrans %}
-                        <img class="screenshot" src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt="{% trans %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-01_poedit-home.png" height="696" width="625" alt=""/>
                     </p>
                     <p>
-                        {% set dotPo 
-                         Click the button Edit a Translation and choose the %s file of the language youd like to improve:{% endtrans 
-                        {% endset 
-                        {{ var|default(dotPo|trans|format(<code>.PO</code>))|raw }}
-                        <img class="screenshot" src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="{% endtrans %}"/>
+                        {% set dotPo %}
+                        {% trans %}Click the button 'Edit a Translation' and choose the %s file of the language you'd like to improve:{% endtrans %}
+                        {% endset %}
+                        {{ var|default(dotPo|trans|format('<code>.PO</code>'))|raw }}
+                        <img class="screenshot" src="/images/documentation/i18n-02_poedit-edit_PO.png" height="367" width="586" alt="""/>
                     </p>
                     <p>
                         {% set dotPot %}
                         {% trans %}Updating the translations using 'Catalog/Update from the %s file...':{% endtrans %}
                         {% endset %}
                         {{ var|default(dotPot|trans|format('<code>.POT</code>'))|raw }}
-                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="{% trans %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-POT.png" height="367" width="586" alt="""/>
                     </p>
                     <p>
-                         Correct/add a missing translation:{% endtrans 
-                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-edit.png" height="696" width="625" alt="{% endtrans %}"/>
+                        {% trans %}Correct/add a missing translation:{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/i18n-03_poedit-edit.png" height="696" width="625" alt="""/>
                     </p>
                     <p>
                         {% trans %}Once your translations are done, save your work via the 'Save' button:{% endtrans %}
-                        <img class="screenshot" src="/images/documentation/i18n-04_poedit-save.png" height="100" width="625" alt="{% trans %}"/>
-                         For a mysterious reason, you might have this error message, simply discard it:{% endtrans 
-                        <img class="screenshot" src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="{% endtrans %}"/>
+                        <img class="screenshot" src="/images/documentation/i18n-04_poedit-save.png" height="100" width="625" alt="""/>
+                        {% trans %}For a mysterious reason, you might have this error message, simply discard it:{% endtrans %}
+                        <img class="screenshot" src="/images/documentation/i18n-05_poedit-save_error.png" height="220" width="630" alt="""/>
                     </p>
                     <p>
                         {% set dotPoMo %}
@@ -279,7 +279,7 @@ Documentation
                         {% trans %}Opening the tool, and choose the %s file.{% endtrans %}
                         {% endset %}
                         {{ var|default(dotPot|trans|format("<code>.POT</code>"))|raw }}
-                        {% trans %}Select the language you'd like to provide a translation:{% endtrans %}
+                        {% trans %}Select the language you d like to provide a translation:{% endtrans %}
                         <img class="screenshot" src="/images/documentation/i18n-10_poedit-new_language.png" height="127" width="324" alt="{% trans %}Language selection{% endtrans %}"/></p>
                     <p>
                         {% set dotPoMo %}
@@ -293,7 +293,7 @@ Documentation
                     </p>
 
                     <p class="subtitle is-5">{% trans %}Eager for a quick win?{% endtrans %}</p>
-                    
+
                     <p>
                         {% trans %}The most used page is by far the vote one.{% endtrans %}
                         {% trans %}So, why not translate this page to quickly gain some popularity?{% endtrans %}
@@ -302,8 +302,9 @@ Documentation
                         {% set happyVotePot %}
                         {% trans %}You got it! Instead of the full %s file, just use the %s!{% endtrans %}
                         {% endset %}
-                        {{ var|default(happyVotePot|trans|format("<code>happiness.pot</code>", "<code>vote.pot</code>"))|raw }}
+                        {{ var|default(happyVotePot|trans|format('<code>happiness.pot</code>', '<code>vote.pot</code>'))|raw }}
                     </p>
+
                 </div>
             </div>
         </article>
