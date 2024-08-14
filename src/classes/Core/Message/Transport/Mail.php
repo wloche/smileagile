@@ -11,7 +11,13 @@ namespace Core\Message\Transport;
 use Core\Locale;
 use Core\Settings;
 use Core\Exception\Runtime;
+use Slim\Views\Twig;
 use Users\Entity as UsersEntity;
+
+use Core\Middleware\TwigMiddleware;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
+use Twig\Loader\FilesystemLoader;
+
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -105,7 +111,7 @@ class Mail
 
             $mail->send();
         } catch (\Twig\Error\Error $e) {
-            trigger_error($e->getMessage(), E_USER_WARNING);
+            trigger_error($e->getMessage() . ", template: '{$this->template}'", E_USER_WARNING);
             throw new Runtime('Templating error');
         } catch (Exception $e) {
             trigger_error($mail->ErrorInfo, E_USER_WARNING);
@@ -134,7 +140,7 @@ class Mail
         $twig = new \Twig\Environment($loader, array(
             'auto_reload' => true
         ));
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
+        $twig->addExtension(new TranslationExtension());
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 
