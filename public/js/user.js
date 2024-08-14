@@ -205,7 +205,7 @@ class User {
 
     // https://www.w3resource.com/javascript/form/email-validation.php
     isValidEmail(email) {
-        return (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
+        return (/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/.test(email));
     }
 
     toggleValidateElement(elt, handler) {
