@@ -1,5 +1,5 @@
 <mj-section background-color="#fafafa">
     <mj-column>
-        <mj-text font-style="italic" font-family="Helvetica Neue" color="#4a4a4a">&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminName() }}</a></mj-text>
+        <mj-text font-style="italic" font-family="Helvetica Neue" color="#4a4a4a">&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans %}by{% endtrans %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminName() }}</a></mj-text>
     </mj-column>
 </mj-section>

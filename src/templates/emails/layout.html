@@ -48,7 +48,7 @@
             <span class="tag is-small">
                 &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }},&nbsp;
                 <span>
-                    {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
+                    {% trans %}by{% endtrans %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
             </span>
 

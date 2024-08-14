@@ -1,6 +1,6 @@
-## SmileAgile.io: {% trans "Validate your email" %} ##
+## SmileAgile.io: {% trans %}Validate your email{% endtrans %} ##
 
-{% trans "You're almost there!" %} {% trans "Copy the following URL into your favorite web browser to validate your email." %} {% trans "Then the administrator will be able to validate your account." %}
+{% trans %}You're almost there!{% endtrans %} {% trans %}Copy the following URL into your favorite web browser to validate your email.{% endtrans %} {% trans %}Then the administrator will be able to validate your account.{% endtrans %}
 - {{ email_validation_link }}
 
-[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans %}by{% endtrans %} {{ adminEmail() }} ]

@@ -1,6 +1,6 @@
-## SmileAgile.io: {% trans "Your account has been activated" %} ##
+## SmileAgile.io: {% trans %}Your account has been activated{% endtrans %} ##
 
-{% trans "Great news!" %} {% trans "Your account has been activated by the administrator." %} {% trans "Copy the following URL into your favorite web browser to log in." %}
+{% trans %}Great news!" %} {% trans "Your account has been activated by the administrator.{% endtrans %} {% trans %}Copy the following URL into your favorite web browser to log in.{% endtrans %}
 - {{ login_link }}
 
-[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans %}by{% endtrans %} {{ adminEmail() }} ]
