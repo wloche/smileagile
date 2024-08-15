@@ -7,6 +7,7 @@
 
 namespace Tests\Core;
 
+use Core\Entity;
 use \Core\Env;
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
@@ -54,7 +55,11 @@ abstract class IntegrationTest extends TestCase
      */
     public function assertObjectHasAttribute(string $attribute, object $o, string $message = ''): void
     {
-        $properties = get_object_vars($o);
+        if ($o instanceof \ArrayAccess) {
+            $properties = $o;
+        } else {
+            $properties = get_object_vars($o);
+        }
         $this->assertArrayHasKey($attribute, $properties, $message);
     }
 
