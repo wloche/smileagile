@@ -9,20 +9,20 @@ Export/Import a team
 
 {% block content %}
 <div id="update-409" class="notification is-danger is-hidden">
-    {% trans %}A team with this name already exist. Please, choose another name and submit again.{% endtrans %}
+    {% trans "A team with this name already exist. Please, choose another name and submit again." %}
 </div>
 <div id="update-403" class="notification is-danger is-hidden">
-    {% trans %}You are not allowed to update this team!{% endtrans %}
+    {% trans "You are not allowed to update this team!" %}
 </div>
 <div id="update-error" class="notification is-danger is-hidden">
-    {% trans %}Sorry, an error occurred when updating this team.{% endtrans %}
-    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
 <form name="team" id="form-entity" method="POST" enctype="multipart/form-data">
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="org-name">{% trans %}Original team name:{% endtrans %}</label>
+            <label class="label" for="org-name">{% trans "Original team name:" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -35,16 +35,16 @@ Export/Import a team
 
     <div id="missing-name" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
-        {% trans %}The name of the team is required.{% endtrans %}
+        {% trans "The name of the team is required." %}
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="name">{% trans %}Cloned team name:{% endtrans %}</label>
+            <label class="label" for="name">{% trans "Cloned team name:" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" placeholder="{% trans %}Team name here...{% endtrans %}" class="input is-primary" value="{{ team.getName() }}{% trans %}-clone{% endtrans %}" />
+                    <input type="text" name="name" id="name" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}{% trans '-clone' %}" />
                 </p>
             </div>
         </div>
@@ -52,16 +52,16 @@ Export/Import a team
 
     <div id="missing-json" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
-        {% trans %}The JSON file.{% endtrans %}
+        {% trans "The JSON file." %}
     </div>
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="json">{% trans %}JSON content:{% endtrans %}</label>
+            <label class="label" for="json">{% trans 'JSON content:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <textarea id="json" name="json" class="textarea is-info is-family-code is-small" placeholder="{% trans %}Click on Export to get the JSON content{% endtrans %}" rows="10"></textarea>
+                    <textarea id="json" name="json" class="textarea is-info is-family-code is-small" placeholder="{% trans 'Click on Export to get the JSON content' %}" rows="10"></textarea>
                 </p>
             </div>
         </div>
@@ -75,13 +75,13 @@ Export/Import a team
                 <span class="icon is-small">
                     <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
                 </span>
-                <span>{% trans %}Back{% endtrans %}</span>
+                <span>{% trans 'Back' %}</span>
             </button>
             <button id="button-export" class="button is-primary is-medium" type="button">
-                {% trans %}Export{% endtrans %}
+                {% trans 'Export' %}
             </button>
             <button id="button-import" class="button is-danger is-medium" type="button">
-                {% trans %}Import{% endtrans %}
+                {% trans 'Import' %}
             </button>
         </div>
     </div>

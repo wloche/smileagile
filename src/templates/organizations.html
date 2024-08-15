@@ -6,27 +6,27 @@ List the organizations
 {% block content %}
 {% if updated_organization %}
 <div id="update-200" class="notification is-success">
-    {% trans %}The organization has been updated.{% endtrans %}
+    {% trans "The organization has been updated." %}
 </div>
 {% endif %}
 
 <p class="has-text-right">
-    <a href="/views/organizations/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans %}Add a new organization{% endtrans %}</a>
+    <a href="/views/organizations/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans "Add a new organization" %}</a>
 </p>
 
 {% if organizations|length %}
 <table class="table is-hoverable is-striped">
     <thead>
     <tr>
-        <th>{% trans %}Organization{% endtrans %}</th>
-        <th>{% trans %}Chart{% endtrans %}</th>
+        <th>{% trans 'Organization' %}</th>
+        <th>{% trans 'Chart' %}</th>
     </tr>
     </thead>
 
     <tfoot>
     <tr>
-        <th>{% trans %}Organization{% endtrans %}</th>
-        <th>{% trans %}Chart{% endtrans %}</th>
+        <th>{% trans 'Organization' %}</th>
+        <th>{% trans 'Chart' %}</th>
     </tr>
     </tfoot>
 
@@ -34,7 +34,7 @@ List the organizations
     {% for organization in organizations %}
         <tr {% if updated_organization == organization.getId() %} class="is-selected" {% endif %} id="organization-{{ organization.getId() }}">
             <td><a href="/views/organizations/{{ organization.getId() }}">{{ organization.getName() }}</a></td>
-            <td><a class="button is-small is-info" href="/views/organizations/{{ organization.getId() }}/chart?filename={{ organization.getChartFilename(false)|escape('html_attr') }}&day_shift={{ organization.getDayShift() }}" target="_blank" title="{% trans %}View the chart{% endtrans %}"><i class="fas fa-chart-line"></i></a></td>
+            <td><a class="button is-small is-info" href="/views/organizations/{{ organization.getId() }}/chart?filename={{ organization.getChartFilename(false)|escape('html_attr') }}&day_shift={{ organization.getDayShift() }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
         </tr>
     {% endfor %}
     </tbody>
@@ -42,7 +42,7 @@ List the organizations
 
 {% else %}
 <div class="notification is-information">
-    {% trans %}You have no organizations yet.{% endtrans %}
+    {% trans "You have no organizations yet." %}
 </div>
 {% endif %}
 

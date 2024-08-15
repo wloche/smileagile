@@ -10,31 +10,31 @@ Edit a team
 
 {% block content %}
 <div id="update-409" class="notification is-danger is-hidden">
-    {% trans %}A team with this name already exist. Please, choose another name and submit again.{% endtrans %}
+    {% trans "A team with this name already exist. Please, choose another name and submit again." %}
 </div>
 <div id="update-403" class="notification is-danger is-hidden">
-    {% trans %}You are not allowed to update this team!{% endtrans %}
+    {% trans "You are not allowed to update this team!" %}
 </div>
 <div id="update-error" class="notification is-danger is-hidden">
-    {% trans %}Sorry, an error occurred when updating this team.{% endtrans %}
-    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
 <div id="pattern-information" class="notification is-info is-hidden">
     <button class="delete" type="button"></button>
     <p>
-        {% trans %}The pattern can use one of the following:{% endtrans %}
+        {% trans "The pattern can use one of the following:" %}
         <ul>
-            <li><span>%%TEAM%%</span>{% trans %}: will be replaced by the team name{% endtrans %}</li>
-            <li><span>%%YEAR%%</span>{% trans %}: will be replaced by the current year{% endtrans %}</li>
-            <li><span>%%WEEK%%</span>{% trans %}: will be replaced by the current week number{% endtrans %}</li>
-            <li><span>%%WEEK-1%%</span>{% trans %}: will be replaced by the previous week number{% endtrans %}</li>
-            <li><span>%%LAST+1%%</span>{% trans %}: will be replaced by the last found index, incremented{% endtrans %}</li>
-            <li><span>%%LAST+n%%</span>{% trans %}: will be replaced by the last found index, incremented twice{% endtrans %}</li>
+            <li><span>%%TEAM%%</span>{% trans ": will be replaced by the team name" %}</li>
+            <li><span>%%YEAR%%</span>{% trans ": will be replaced by the current year" %}</li>
+            <li><span>%%WEEK%%</span>{% trans ": will be replaced by the current week number" %}</li>
+            <li><span>%%WEEK-1%%</span>{% trans ": will be replaced by the previous week number" %}</li>
+            <li><span>%%LAST+1%%</span>{% trans ": will be replaced by the last found index, incremented" %}</li>
+            <li><span>%%LAST+n%%</span>{% trans ": will be replaced by the last found index, incremented twice" %}</li>
         </ul>
     </p>
     <p>
-        {% trans %}Here are some examples:{% endtrans %}
+        {% trans "Here are some examples:" %}
         <ul>
             <li><span>Sprint %%YEAR%% WK%%WEEK-1%% %%TEAM%%</span></li>
             <li><span>Sprint %%YEAR%% WK%%LAST+2%% %%TEAM%%</span></li>
@@ -45,39 +45,39 @@ Edit a team
 
 <form name="team" class="validation-form" id="form-entity" method="POST" enctype="multipart/form-data">
 
-    <p class="subtitle is-4">{% trans %}Team's settings{% endtrans %}</p>
+    <p class="subtitle is-4">{% trans "Team's settings" %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="name">{% trans %}Team name:{% endtrans %}</label>
+            <label class="label" for="name">{% trans "Team name:" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans %}Team name here...{% endtrans %}" class="input is-primary" value="{{ team.getName() }}" />
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Team name here...' %}" class="input is-primary" value="{{ team.getName() }}" />
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans %}The team name is mandatory{% endtrans %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The team name is mandatory" %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="chart_filename">{% trans %}Filename for the chart:{% endtrans %}</label>
+            <label class="label" for="chart_filename">{% trans 'Filename for the chart:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans %}e.g. %%TEAM%% Happiness.svg{% endtrans %}" value="{{ team.getChartFilename() }}" data-handler="imageFilename" />
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'e.g. %%TEAM%% Happiness.svg' %}" value="{{ team.getChartFilename() }}" data-handler="imageFilename" />
                 </p>
-                <p class="help is-danger invalid is-hidden">{% trans %}This filename must use `.png` or `.svg` extension.{% endtrans %}</p>
+                <p class="help is-danger invalid is-hidden">{% trans "This filename must use `.png` or `.svg` extension." %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="picture">{% trans %}Picture for the team:{% endtrans %}</label>
+            <label class="label" for="picture">{% trans "Picture for the team:" %}</label>
         </div>
 
         <div class="field-body">
@@ -93,33 +93,33 @@ Edit a team
                     <input class="file-input" type="file" id="picture" name="picture" accept="image/jpeg" />
                     <span class="file-cta">
                         <span class="file-icon"><i class="fas fa-upload"></i></span>
-                        <span class="file-label">{% trans %}Choose a file...{% endtrans %}</span>
+                        <span class="file-label">{% trans "Choose a file..." %}</span>
                     </span>
-                    <span class="file-name">{% trans %}No file uploaded{% endtrans %}</span>
+                    <span class="file-name">{% trans "No file uploaded" %}</span>
                 </label>
             </div>
         </div>
     </div>
 
-    <p class="subtitle is-4">{% trans %}Surveys' settings{% endtrans %}</p>
+    <p class="subtitle is-4">{% trans "Surveys' settings" %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label has-icons-right" for="survey_pattern"><span class="icon info has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans %}Pattern of the surveys:{% endtrans %}</label>
+            <label class="label has-icons-right" for="survey_pattern"><span class="icon info has-text-info" id="survey_pattern-info"><i class="fas fa-info-circle"></i></span>{% trans 'Pattern of the surveys:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="survey_pattern" id="survey_pattern" data-validate="require" class="input is-info" placeholder="{% trans %}Pattern here...{% endtrans %}" value="{{ team.getSurveyPattern() }}" />
+                    <input type="text" name="survey_pattern" id="survey_pattern" data-validate="require" class="input is-info" placeholder="{% trans 'Pattern here...' %}" value="{{ team.getSurveyPattern() }}" />
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans %}The pattern of the surveys is mandatory{% endtrans %}</p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The pattern of the surveys is mandatory" %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans %}Wording{% endtrans %}</label>
+            <label class="label">{% trans "Wording" %}</label>
         </div>
         <div class="field-body">
             <div class="field ">
@@ -127,29 +127,29 @@ Edit a team
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 0 %}checked{% endif %} value="0">
                         <article class="panel">
-                            <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you with the last sprint?{% endtrans %}"</p>
-                            <p class="panel-block mb-0">"{% trans %}2. What happened during this sprint that made you feel that way?{% endtrans %}"</p>
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened during this sprint that made you feel that way?" %}"</p>
                         </article>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 1 %}checked{% endif %} value="1">
                         <article class="panel">
-                            <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy were you the previous week?{% endtrans %}"</p>
-                            <p class="panel-block mb-0">"{% trans %}2. What happened the previous week that made you feel that way?{% endtrans %}"</p>
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened the previous week that made you feel that way?" %}"</p>
                         </article>
                     </label>
                     <label class="radio is-fullwidth">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 2 %}checked{% endif %} value="2">
                         <article class="panel">
-                            <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you with this week?{% endtrans %}"</p>
-                            <p class="panel-block mb-0">"{% trans %}2. What happened this week that made you feel that way?{% endtrans %}"</p>
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened this week that made you feel that way?" %}"</p>
                         </article>
                     </label>
                     <label class="radio is-fullwidth is-selected">
                         <input type="radio" name="survey_wording" {% if team.getSurveyWording() == 3 %}checked{% endif %} value="3">
                         <article class="panel">
-                            <p class="panel-block mb-0">"{% trans %}1. On a scale of 0 to 5, how happy are you since the last survey?{% endtrans %}"</p>
-                            <p class="panel-block mb-0">"{% trans %}2. What happened since the last survey that made you feel that way?{% endtrans %}"</p>
+                            <p class="panel-block mb-0">"{% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}"</p>
+                            <p class="panel-block mb-0">"{% trans "2. What happened since the last survey that made you feel that way?" %}"</p>
                         </article>
                     </label>
                 </div>
@@ -157,16 +157,16 @@ Edit a team
         </div>
     </div>
 
-    <p class="subtitle is-4">{% trans %}Ownership{% endtrans %}</p>
+    <p class="subtitle is-4">{% trans "Ownership" %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label has-icons-right">{% trans %}Owners:{% endtrans %}</label>
+            <label class="label has-icons-right">{% trans 'Owners:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 {% if users is empty %}
-                <p class="is-danger">{% trans %}No owners? How's that even possible?!{% endtrans %}</p>
+                <p class="is-danger">{% trans "No owners? How's that even possible?!" %}</p>
                 {% endif %}
                 {% for user in users %}
                 <p class="control">
@@ -180,14 +180,14 @@ Edit a team
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
             <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans %}Cancel{% endtrans %}
+                {% trans 'Cancel' %}
             </button>
             <button id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans %}Submit{% endtrans %}
+                {% trans 'Submit' %}
             </button>
 
             <button id="button-export-import" class="button is-outlined is-medium is-link" type="button">
-                {% trans %}Export/Import{% endtrans %}
+                {% trans 'Export/Import' %}
             </button>
         </div>
     </div>

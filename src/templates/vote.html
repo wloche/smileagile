@@ -7,16 +7,16 @@
 class VotesTranslations {
     getLabel(vote) {
         const votes = [
-            '{% trans %}Extremely Unhappy{% endtrans %}',
-            '{% trans %}Very Unhappy{% endtrans %}',
-            '{% trans %}Unhappy{% endtrans %}',
-            '{% trans %}Happy{% endtrans %}',
-            '{% trans %}Very Happy{% endtrans %}',
-            '{% trans %}Extremely Happy{% endtrans %}'
+            '{% trans "Extremely Unhappy" %}',
+            '{% trans "Very Unhappy" %}',
+            '{% trans "Unhappy" %}',
+            '{% trans "Happy" %}',
+            '{% trans "Very Happy" %}',
+            '{% trans "Extremely Happy" %}'
         ];
 
         if (typeof votes[vote] === 'undefined') {
-            return '{% trans %}Out of boundary vote!{% endtrans %}';
+            return '{% trans "Out of boundary vote!" %}';
         }
         return votes[vote];
     }
@@ -26,60 +26,60 @@ class VotesTranslations {
 
 {% block content %}
 <div id="already-voted" class="notification is-danger is-hidden">
-    {% trans %}You already voted for this survey, thanks again!{% endtrans %}
+    {% trans "You already voted for this survey, thanks again!" %}
 </div>
 
 <div id="undo-vote" class="notification is-info is-hidden is-light">
-    <i class="fa-solid fa-rotate-left"></i> {% trans %}Once submitted, this vote will replace your prior vote.{% endtrans %}
+    <i class="fa-solid fa-rotate-left"></i> {% trans "Once submitted, this vote will replace your prior vote." %}
 </div>
 
 <div id="voting-error" class="notification is-danger is-hidden">
-    {% trans %}Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!{% endtrans %}
+    {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
 </div>
 
 <div id="voting-complete" class="notification is-success is-hidden">
-    {% trans %}Thank you for voting!{% endtrans %}
+    {% trans "Thank you for voting!" %}
 
     <div id="voted-nb_1" class="has-text-centered is-hidden">
-        <i class="fas fa-trophy" alt="{% trans %}Trophy{% endtrans %}" title="{% trans %}Trophy{% endtrans %}"></i> {% trans %}Congrats! You are the first one to vote. Spread the word about your well deserved trophy!{% endtrans %}
+        <i class="fas fa-trophy" alt="{% trans 'Trophy' %}" title="{% trans 'Trophy' %}"></i> {% trans "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!" %}
     </div>
     <div id="voted-nb_2" class="has-text-centered is-hidden">
-        <i class="fas fa-medal" alt="{% trans %}Medal{% endtrans %}" title="{% trans %}Medal{% endtrans %}"></i> {% trans %}Yahoo, you got the second place today, spread the word about your well deserved second place!{% endtrans %}
+        <i class="fas fa-medal" alt="{% trans 'Medal' %}" title="{% trans 'Medal' %}"></i> {% trans "Yahoo, you got the second place today, spread the word about your well deserved second place!" %}
     </div>
     <div id="voted-nb_3" class="has-text-centered is-hidden">
-        <i class="fas fa-award" alt="{% trans %}Award{% endtrans %}" title="{% trans %}Award{% endtrans %}"></i> {% trans %}That was close, you complete the podium today, congrats! Spread the word on how you were so close!{% endtrans %}
+        <i class="fas fa-award" alt="{% trans 'Award' %}" title="{% trans 'Award' %}"></i> {% trans "That was close, you complete the podium today, congrats! Spread the word on how you were so close!" %}
     </div>
 </div>
 
 <div id="undo-votes" class="notification is-info is-hidden">
-    {% trans %}Have you misclicked? No worries, use this link:{% endtrans %}
-    <a class="is-link" href="?undo=1"><i class="fa-solid fa-rotate-left"></i> {% trans %}Re-vote{% endtrans %}</a>.
+    {% trans "Have you misclicked? No worries, use this link: " %}
+    <a class="is-link" href="?undo=1"><i class="fa-solid fa-rotate-left"></i> {% trans "Re-vote" %}</a>.
 </div>
 
 <article class="message is-info is-hidden" id="self-promotion">
     <div class="message-body">
-        <p>{% trans %}If you are a scrum master (officially or not!), I created this product for you.{% endtrans %}</p>
-        <p>{% trans %}Either way... feel free to promote this great product to your teammates, friends and scrum masters!{% endtrans %}</p>
-        <p class="has-text-centered"><a class="is-link" href="/views/guest/about#about-product">{% trans %}Read more about this product{% endtrans %}</a>.</p>
+        <p>{% trans "If you are a scrum master (officially or not!), I created this product for you." %}</p>
+        <p>{% trans "Either way... feel free to promote this great product to your teammates, friends and scrum masters!" %}</p>
+        <p class="has-text-centered"><a class="is-link" href="/views/guest/about#about-product">{% trans "Read more about this product" %}</a>.</p>
     </div>
 </article>
 
 <form name="vote">
     <p class="subtitle is-4">
         {% if team.getSurveyWording() == 0 %}
-            {% trans %}1. On a scale of 0 to 5, how happy are you with the last sprint?{% endtrans %}
+            {% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}
         {% elseif team.getSurveyWording() == 1 %}
-            {% trans %}1. On a scale of 0 to 5, how happy were you the previous week?{% endtrans %}
+            {% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}
         {% elseif team.getSurveyWording() == 2 %}
-            {% trans %}1. On a scale of 0 to 5, how happy are you with this week?{% endtrans %}
+            {% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}
         {% elseif team.getSurveyWording() == 3 %}
-            {% trans %}1. On a scale of 0 to 5, how happy are you since the last survey?{% endtrans %}
+            {% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}
         {% endif %}
     </p>
 
     <div id="missing-happiness" class="notification is-warning is-hidden">
         <button class="delete" type="button"></button>
-        {% trans %}Your happiness level is required :).{% endtrans %}
+        {% trans "Your happiness level is required :)." %}
     </div>
 
     <div class="columns">
@@ -115,21 +115,21 @@ class VotesTranslations {
 
     <p class="subtitle is-4">
         {% if team.getSurveyWording() == 0 %}
-            {% trans %}2. What happened during this sprint that made you feel that way?{% endtrans %}
+            {% trans "2. What happened during this sprint that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 1 %}
-            {% trans %}2. What happened the previous week that made you feel that way?{% endtrans %}
+            {% trans "2. What happened the previous week that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 2 %}
-            {% trans %}2. What happened this week that made you feel that way?{% endtrans %}
+            {% trans "2. What happened this week that made you feel that way?" %}
         {% elseif team.getSurveyWording() == 3 %}
-            {% trans %}2. What happened since the last survey that made you feel that way?{% endtrans %}
+            {% trans "2. What happened since the last survey that made you feel that way?" %}
         {% endif %}
     </p>
 
     <div class="field">
         <div class="control">
-            <label for="comment">{% trans %}Comment:{% endtrans %}</label>
-            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans %}Add a comment...{% endtrans %}"></textarea>
-            <p class="help is-danger invalid is-hidden">{% trans %}The comment is too long: 500 chars max are permitted.{% endtrans %}</p>
+            <label for="comment">{% trans "Comment:" %}</label>
+            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans 'Add a comment...' %}"></textarea>
+            <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
         </div>
     </div>
 
@@ -140,11 +140,11 @@ class VotesTranslations {
                 <span class="icon is-small">
                     <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
                 </span>
-                <span>{% trans %}Back{% endtrans %}</span>
+                <span>{% trans 'Back' %}</span>
             </a>
             {% endif %}
             <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">
-                {% trans %}Vote{% endtrans %}
+                {% trans "Vote" %}
             </button>
         </div>
     </div>

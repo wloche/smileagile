@@ -1,6 +1,6 @@
 <mjml lang="{{ currentLocale() }}">
     <mj-head>
-        <mj-title>SmileAgile.io: {% trans %}Validate your email{% endtrans %}</mj-title>
+        <mj-title>SmileAgile.io: {% trans "Validate your email" %}</mj-title>
     </mj-head>
 
     <mj-body>
@@ -9,9 +9,9 @@
 
         <mj-section background-color="#eef6fc">
             <mj-column>
-                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans %}Validate your email{% endtrans %}</mj-text>
-                <mj-text color="#1d72aa">{% trans %}You're almost there!{% endtrans %} {% trans %}Click on the button below to validate your email.{% endtrans %} {% trans %}Then the administrator will be able to validate your account.{% endtrans %}</mj-text>
-                <mj-button background-color="#00d1b2" href="{{ email_validation_link }}">{% trans %}Validate your email{% endtrans %}</mj-button>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Validate your email" %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "You're almost there!" %} {% trans "Click on the button below to validate your email." %} {% trans "Then the administrator will be able to validate your account." %}</mj-text>
+                <mj-button background-color="#00d1b2" href="{{ email_validation_link }}">{% trans "Validate your email" %}</mj-button>
             </mj-column>
         </mj-section>
 

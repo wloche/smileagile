@@ -2,4 +2,4 @@
 
 {{ body }}
 
-[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans %}by{% endtrans %} {{ adminEmail() }} ]
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

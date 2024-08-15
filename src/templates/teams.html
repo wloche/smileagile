@@ -12,18 +12,18 @@ List the teams
 {% block content %}
 {% if updated_team and survey_op is empty %}
 <div id="update-200" class="notification is-success">
-    {% trans %}The team has been updated.{% endtrans %}
+    {% trans "The team has been updated." %}
 </div>
 {% endif %}
 
 {% if survey_op == 'created' %}
 <div id="survey-created" class="notification is-success">
-    {% trans %}The survey has been created.{% endtrans %}
+    {% trans "The survey has been created." %}
     {% set surveyInfo %}
-    {% trans %}Click on the %s icon to copy its URL.{% endtrans %}
+    {% trans "Click on the %s icon to copy its URL." %}
     {% endset %}
     {% set surveyLinkCopyButton %}
-        <button id="copy_survey_link" class="button is-small is-success is-light" title="{% trans %}Copy the survey URL{% endtrans %}"><i class="fa-solid fa-link"></i></button>
+        <button id="copy_survey_link" class="button is-small is-success is-light" title="{% trans 'Copy the survey URL' %}"><i class="fa-solid fa-link"></i></button>
     {% endset %}
     {{ var|default(surveyInfo|trans|format(surveyLinkCopyButton))|raw }}
 </div>
@@ -32,15 +32,15 @@ List the teams
 {% if survey_op == 'closed' %}
 <div id="survey-closed" class="notification is-success">
     <p>
-    {% trans %}The survey has been closed.{% endtrans %}
+    {% trans "The survey has been closed." %}
     {% set surveyInfo %}
-    {% trans %}Click on the %s button to see the chart.{% endtrans %}
+    {% trans "Click on the %s button to see the chart." %}
     {% endset %}
     {{ var|default(surveyInfo|trans|format('&nbsp;<i class="fas fa-chart-line"></i>&nbsp;'))|raw }}.
     </p>
     <p>
     {% set surveyClosed %}
-    {% trans %}If you misclicked, click on the %s button to reopen it.{% endtrans %}
+    {% trans "If you misclicked, click on the %s button to reopen it." %}
     {% endset %}
     {{ var|default(surveyClosed|trans|format('&nbsp;<i class="fa-solid fa-rotate-left"></i> '))|raw }}.
     </p>
@@ -49,10 +49,10 @@ List the teams
 
 {% if survey_op == 'reopened' %}
 <div id="survey-reopened" class="notification is-success">
-    <p>{% trans %}The survey has been reopened.{% endtrans %}</p>
+    <p>{% trans "The survey has been reopened." %}</p>
     <p>
         {% set surveyReopened %}
-        {% trans %}If you misclicked, click on the %s button to close it again.{% endtrans %}
+        {% trans "If you misclicked, click on the %s button to close it again." %}
         {% endset %}
         {{ var|default(surveyReopened|trans|format('&nbsp;<i class="fas fa-stop"></i> '))|raw }}.
     </p>
@@ -60,47 +60,47 @@ List the teams
 {% endif %}
 
 <div id="survey-update-403" class="notification is-danger is-hidden">
-    {% trans %}You are not allowed to update this survey!{% endtrans %}
+    {% trans "You are not allowed to update this survey!" %}
 </div>
 <div id="survey-update-error" class="notification is-danger is-hidden">
-    {% trans %}Sorry, an error occurred when updating this survey.{% endtrans %}
-    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
+    {% trans "Sorry, an error occurred when updating this survey." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 <div id="team-update-401" class="notification is-danger is-hidden">
     {% set followLoginLink %}
-    {% trans %}Your session has expired, please log in to try again: %s.{% endtrans %}
+    {% trans "Your session has expired, please log in to try again: %s." %}
     {% endset %}
 
     {% set loginLink %}
-    <a href="/views/users/auth" class="is-link">{% trans %}Log in{% endtrans %}</a>
+    <a href="/views/users/auth" class="is-link">{% trans "Log in" %}</a>
     {% endset %}
 
     {{ var|default(followLoginLink|trans|format(loginLink))|raw }}
 </div>
 <div id="team-update-403" class="notification is-danger is-hidden">
-    {% trans %}You are not allowed to update this team!{% endtrans %}
+    {% trans "You are not allowed to update this team!" %}
 </div>
 <div id="team-update-error" class="notification is-danger is-hidden">
-    {% trans %}Sorry, an error occurred when updating this team.{% endtrans %}
-    {% trans %}Please, contact your admin for some investigation and/or try in a few minutes!{% endtrans %}
+    {% trans "Sorry, an error occurred when updating this team." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
 <div class="modal" id="modal-close-survey">
     <div class="modal-background"></div>
     <div class="modal-card">
         <header class="modal-card-head">
-            <p class="modal-card-title">{% trans %}Close the survey{% endtrans %}</p>
-            <button class="delete" aria-label="{% trans %}close{% endtrans %}"></button>
+            <p class="modal-card-title">{% trans "Close the survey" %}</p>
+            <button class="delete" aria-label="{% trans 'close' %}"></button>
         </header>
         <section class="modal-card-body">
-            <p>{% trans %}Are you sure to close the current survey for the following team?{% endtrans %}</p>
+            <p>{% trans "Are you sure to close the current survey for the following team?" %}</p>
             <article class="panel">
                 <p class="panel-block" id="team-close-survey"></p>
             </article>
         </section>
         <footer class="modal-card-foot">
-            <button class="button close is-success">{% trans %}Close the survey{% endtrans %}</button>
-            <button class="button cancel">{% trans %}Cancel{% endtrans %}</button>
+            <button class="button close is-success">{% trans "Close the survey" %}</button>
+            <button class="button cancel">{% trans "Cancel" %}</button>
         </footer>
     </div>
 </div>
@@ -111,13 +111,13 @@ List the teams
         <li class="is-active" id="teams-mine">
             <a id="teams-mine2">
                 <span class="icon is-small"><i class="fas fa-users" aria-hidden="true"></i></span>
-                <span>{% trans %}My teams{% endtrans %}</span>
+                <span>{% trans 'My teams' %}</span>
             </a>
         </li>
         <li id="teams-shared">
             <a id="teams-shared2">
                 <span class="icon is-small"><i class="fas fa-share-alt" aria-hidden="true"></i></span>
-                <span>{% trans %}Teams from my teammates{% endtrans %}</span></a>
+                <span>{% trans 'Teams from my teammates' %}</span></a>
         </li>
     </ul>
 </div>

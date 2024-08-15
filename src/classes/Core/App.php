@@ -10,11 +10,10 @@ namespace Core;
 
 use Auth\Acl;
 use Core\Middleware\TwigMiddleware;
+use Core\Twig\I18nExtension;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
-
-//use Slim\Views\TwigRuntimeExtension;
 
 use Charts;
 use Guest;
@@ -97,22 +96,10 @@ class App
         $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Twig-View Middleware
-        $basePath = '/';
-//        $routeParser = $app->getRouteCollector()->getRouteParser();
         $routeParser = $app->getRouteCollector();
         $twig = new Twig(new FilesystemLoader('../src/templates')); //, ['cache' => '/tmp' /*'../cache'*/]);
-
-
-        $twig->addExtension(new TranslationExtension());
-
-//        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
-//        $twig->addExtension(new \Twig\Extensions\I18nExtension());
-
+        $twig->addExtension(new I18nExtension());
         $app->addMiddleware(new TwigMiddleware($twig, $routeParser));
-//        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
-//        $app->addMiddleware($twigMiddleware);
-
-//        $twig->addExtension(new TwigExtension());
 
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());

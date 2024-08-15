@@ -2,17 +2,17 @@
 <table class="table is-hoverable is-striped">
     <thead>
     <tr>
-        <th>{% trans %}Team{% endtrans %}</th>
-        <th>{% trans %}Owner(s){% endtrans %}</th>
-        <th>{% trans %}Add the team to your list{% endtrans %}</th>
+        <th>{% trans 'Team' %}</th>
+        <th>{% trans 'Owner(s)' %}</th>
+        <th>{% trans 'Add the team to your list' %}</th>
     </tr>
     </thead>
 
     <tfoot>
     <tr>
-        <th>{% trans %}Team{% endtrans %}</th>
-        <th>{% trans %}Owner(s){% endtrans %}</th>
-        <th>{% trans %}Add the team to your list{% endtrans %}</th>
+        <th>{% trans 'Team' %}</th>
+        <th>{% trans 'Owner(s)' %}</th>
+        <th>{% trans 'Add the team to your list' %}</th>
     </tr>
     </tfoot>
 
@@ -22,7 +22,7 @@
         <td>{{ team.getName() }}</td>
         <td>
         {% if team.getAttribute('owners') is empty %}
-            <p class="is-danger">{% trans %}No owners? How's that even possible?!{% endtrans %}</p>
+            <p class="is-danger">{% trans "No owners? How's that even possible?!" %}</p>
         {% else %}
             <ul class="mt-0">
             {% for user in team.getAttribute('owners') %}
@@ -34,7 +34,7 @@
         {% endif %}
         </td>
         <td>
-            <button class="button is-link add-team" title="{% trans %}Add the team to your list{% endtrans %}"><i class="fas fa-plus"></i></button>
+            <button class="button is-link add-team" title="{% trans 'Add the team to your list' %}"><i class="fas fa-plus"></i></button>
         </td>
     </tr>
     {% endfor %}
@@ -43,11 +43,11 @@
 
 {% else %}
 
-{% set makeSureCheckbox %} {% trans %}Make sure your teammates check <em>'%s'</em> in their profiles and you are using the same domain name in your emails.{% endtrans %}{% endset %}
-{% set allowMyPeers %}{% trans %}I allow my peers to manage my teams{% endtrans %}{% endset %}
+{% set makeSureCheckbox %} {% trans "Make sure your teammates check <em>'%s'</em> in their profiles and you are using the same domain name in your emails." %}{% endset %}
+{% set allowMyPeers %}{% trans "I allow my peers to manage my teams" %}{% endset %}
 
 <div class="notification is-information">
-    <p>{% trans %}There are no shared teams yet.{% endtrans %}</p>
+    <p>{% trans "There are no shared teams yet." %}</p>
     <p><i class="fas fa-info-circle"></i> {{ var|default(makeSureCheckbox|trans|format(allowMyPeers))|raw }}</p>
 </div>
 {% endif %}

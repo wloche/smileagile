@@ -8,13 +8,13 @@ Error template
     <div class="message-header">
         <p>
             {% if code == 404 %}
-            {% trans %}Happiness is not Found!{% endtrans %}
+            {% trans "Happiness is not Found!" %}
             {% elseif code == 409 %}
-            {% trans %}Happiness is conflicted{% endtrans %}
+            {% trans "Happiness is conflicted" %}
             {% elseif code == 500 %}
-            {% trans %}Internal Happiness Error{% endtrans %}
+            {% trans "Internal Happiness Error" %}
             {% else %}
-            {% trans %}Happiness error{% endtrans %}
+            {% trans "Happiness error" %}
             {% endif %}
             <span class="icon">
                 <i class="far fa-dizzy"></i>

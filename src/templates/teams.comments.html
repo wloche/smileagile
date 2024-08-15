@@ -21,7 +21,7 @@ See votes and comments of a team
         <div class="control">
             <label class="checkbox">
                 <input type="checkbox" id="check-comments">
-                {% trans %}Show the votes with no comments{% endtrans %}
+                {% trans 'Show the votes with no comments' %}
             </label>
         </div>
     </div>
@@ -32,7 +32,7 @@ See votes and comments of a team
             <header class="card-header">
                 <p class="card-header-title">
                     {{ survey['name'] }}
-                    <button class="copy-survey-comments button is-small" title="{% trans %}Copy the votes{% endtrans %}" data-clipboard-text="">
+                    <button class="copy-survey-comments button is-small" title="{% trans 'Copy the votes' %}" data-clipboard-text="">
                         <span class="icon is-small">
                           <i class="fas fa-clipboard"></i>
                         </span>
@@ -63,7 +63,7 @@ See votes and comments of a team
 
 {% else %}
 <div class="notification is-information">
-    {% trans %}You have no votes on this team.{% endtrans %}
+    {% trans "You have no votes on this team." %}
 </div>
 {% endif %}
 
@@ -73,7 +73,7 @@ See votes and comments of a team
             <span class="icon is-small">
                 <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
             </span>
-            <span>{% trans %}Back{% endtrans %}</span>
+            <span>{% trans 'Back' %}</span>
         </button>
     </div>
 </div>
