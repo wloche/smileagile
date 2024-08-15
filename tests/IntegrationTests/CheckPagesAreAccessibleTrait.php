@@ -105,15 +105,15 @@ trait CheckPagesAreAccessibleTrait
             $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
             //--- Checks the service name is in the title
-            $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertMatchesRegularExpression('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
             //--- Checks the service name is NOT TWICE in the title
-            $this->assertNotRegExp('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertDoesNotMatchRegularExpression('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
 
             if (strpos($url, '/auth') === false) {
-                $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertDoesNotMatchRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
             } else {
                 //--- Auth page requested!
-                $this->assertRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertMatchesRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
             }
         }
 
