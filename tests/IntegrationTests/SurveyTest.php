@@ -43,7 +43,7 @@ class SurveyTest extends IntegrationTest
      */
     public function initiate(): \Teams\Entity
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -468,7 +468,7 @@ class SurveyTest extends IntegrationTest
      */
     public function finalize($team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();

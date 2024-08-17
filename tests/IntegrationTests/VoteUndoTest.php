@@ -41,7 +41,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function initiateTeam(): \Teams\Entity
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -383,7 +383,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function finalizeTeam($team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();
