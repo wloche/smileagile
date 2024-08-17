@@ -506,12 +506,7 @@ class UserTest extends IntegrationTest
             );
             $this->assertEquals($status, $response->getStatusCode());
             $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
-
-            if ($value) {
-                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
-            } else {
-                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
-            }
+            $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
         } catch (BadResponseException $e) {
             $this->assertEquals($status, $e->getCode());
             $this->assertStringContainsString('{"error":"', $e->getMessage());
