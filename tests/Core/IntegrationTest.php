@@ -64,6 +64,19 @@ abstract class IntegrationTest extends TestCase
     }
 
     /**
+     * PHPUnit 9 compatibility :)
+     */
+    public function assertObjectNotHasAttribute(string $attribute, object $o, string $message = ''): void
+    {
+        if ($o instanceof \ArrayAccess) {
+            $properties = $o;
+        } else {
+            $properties = get_object_vars($o);
+        }
+        $this->assertArrayNotHasKey($attribute, $properties, $message);
+    }
+
+    /**
      * Set the current User
      *
      * @return IntegrationTest
