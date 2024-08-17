@@ -16,6 +16,8 @@ use \Core\Env;
  * Class CleanupTest
  *
  * @package Tests\IntegrationTests
+ *
+ * @todo Wil: Delete ownerships if any
  */
 class CleanupTest extends IntegrationTest
 {
@@ -157,7 +159,7 @@ class CleanupTest extends IntegrationTest
         }
 
         foreach ($surveys as $survey) {
-            $teamTest = new SurveyTest();
+            $teamTest = new SurveyTest($this->getName());
             $teamTest->setUp();
             $teamTest->deleteSurvey($survey, $team);
             $teamTest->tearDown();
@@ -179,7 +181,7 @@ class CleanupTest extends IntegrationTest
      */
     public function deleteTeam(\Teams\Entity $team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();
