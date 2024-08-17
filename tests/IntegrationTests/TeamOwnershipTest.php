@@ -246,7 +246,8 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertCount(2, $ownershipEntities, "Expected only 1 ownership");
 
         $this->checkOwnership($ownershipEntities->current(), $team, $this->_userId);
-        $this->checkOwnership($ownershipEntities->next(), $team, self::USER_2);
+        $ownershipEntities->next();
+        $this->checkOwnership($ownershipEntities->current(), $team, self::USER_2);
     }
 
     /**
