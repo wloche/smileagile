@@ -71,7 +71,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function initiateSurvey($team): \Surveys\Entity
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $survey = $teamTest->postSurvey($team);
         $teamTest->tearDown();
@@ -229,7 +229,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->closeSurvey($survey, $team);
         $teamTest->tearDown();
@@ -276,7 +276,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->reOpenSurvey($survey, $team);
         $teamTest->tearDown();
@@ -362,7 +362,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function finalizeSurvey($survey, $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteSurvey($survey, $team);
         $teamTest->tearDown();
