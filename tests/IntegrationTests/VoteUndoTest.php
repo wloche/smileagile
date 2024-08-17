@@ -446,7 +446,7 @@ class VoteUndoTest extends IntegrationTest
 
         $this->assertObjectHasAttribute('undo_token', $reVote);
         $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
-        $this->assertRegExp('/[a-z0-9]{36}/', $reVote->getUndoToken());
+        $this->assertMatchesRegularExpression('/[a-z0-9]{36}/', $reVote->getUndoToken());
 
         return $reVote;
     }

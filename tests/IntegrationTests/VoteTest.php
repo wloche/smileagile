@@ -164,7 +164,7 @@ class VoteTest extends IntegrationTest
         $this->assertEquals($comment, $vote->getComment());
 
         $this->assertObjectHasAttribute('undo_token', $vote);
-        $this->assertRegExp('/[a-z0-9]{36}/', $vote->getUndoToken());
+        $this->assertMatchesRegularExpression('/[a-z0-9]{36}/', $vote->getUndoToken());
 
         return $vote;
     }
