@@ -55,7 +55,9 @@ abstract class IntegrationTest extends TestCase
      */
     public function assertObjectHasAttribute(string $attribute, object $o, string $message = ''): void
     {
-        if ($o instanceof \ArrayAccess) {
+        if ($o instanceof \Core\Entity) {
+            $properties = $o->toArray();
+        } elseif ($o instanceof \ArrayAccess) {
             $properties = $o;
         } else {
             $properties = get_object_vars($o);
