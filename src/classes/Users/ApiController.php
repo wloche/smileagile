@@ -542,7 +542,7 @@ class ApiController extends \Core\Controller\Api
             switch ($patch->getPath()) {
                 case '/theme':
                     if (!in_array($patch->getValue(), ['', 'dark', 'light'])) {
-                        throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark oor light only");
+                        throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark or light only");
                     }
                     $cookie = self::setCookie('theme', $patch->getValue());
                     $response = $cookie->addToResponse($response);
