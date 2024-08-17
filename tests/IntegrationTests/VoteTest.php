@@ -87,7 +87,7 @@ class VoteTest extends IntegrationTest
      *
      * @return array
      */
-    public function validVotesProvider(): array
+    public static function validVotesProvider(): array
     {
         return [
             [4, 'Super duper happy!'],
@@ -174,7 +174,7 @@ class VoteTest extends IntegrationTest
      *
      * @return array
      */
-    public function invalidVotesProvider(): array
+    public static function invalidVotesProvider(): array
     {
         return [
             [-1, 'Cannot handle negative vote!', 416],
