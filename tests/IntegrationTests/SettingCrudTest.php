@@ -225,7 +225,9 @@ class SettingCrudTest extends IntegrationTest
      * @test
      * @depends postSettingTest1
      * @depends postSettingTest2
-     * @param Entity $setting
+     *
+     * @param Entity $setting1
+     * @param Entity $setting2
      *
      * @throws Range
      * @throws NotFound
@@ -236,7 +238,8 @@ class SettingCrudTest extends IntegrationTest
         $settings = $this->getSettingByDomain($setting1);
         $this->assertCount(2, $settings);
         $this->assertEquals($setting1, $settings->current());
-        $this->assertEquals($setting2, $settings->next());
+        $settings->next();
+        $this->assertEquals($setting2, $settings->current());
     }
 
     /**
