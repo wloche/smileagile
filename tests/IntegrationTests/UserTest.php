@@ -60,7 +60,7 @@ class UserTest extends IntegrationTest
      *
      * @return array
      */
-    public function patchThemeProvider(): array
+    public static function patchThemeProvider(): array
     {
         return [
             ['replace', '/theme', 'dark', StatusCodeInterface::STATUS_NO_CONTENT],          // valid theme
