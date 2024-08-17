@@ -66,6 +66,8 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception\Env
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
+     *
+     * @uses \Auth\Jwt::__toString()
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
