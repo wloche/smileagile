@@ -3,7 +3,7 @@
  * Class App
  *
  * @package Core
- * @OA\Info(title="Team Happiness", version="0.9")
+ * @OA\Info(title="Team Happiness", version="1.0.0")
  */
 
 namespace Core;
@@ -111,12 +111,13 @@ class App
 
         $this->_setRoutes($app);
 
-        $logger = new \Monolog\Logger("jwt");
-        $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
-        $logger->pushHandler($rotating);
+//        $logger = new \Monolog\Logger("jwt");
+//        $rotating = new \Monolog\Handler\RotatingFileHandler(dirname(__DIR__, 3) . '/logs/jwt.log', 0, \Monolog\Logger::DEBUG);
+//        $logger->pushHandler($rotating);
 
         $app->addMiddleware(new JwtAuthentication([
             'secure' => true,
+//            'logger' => $logger,
             'secret' => Env::getJwtSecret(),
             'relaxed' => Env::getRelaxedHosts(),
             'rules' => [ new \Auth\RequestAclRule() ],
