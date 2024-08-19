@@ -41,7 +41,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function initiateTeam(): \Teams\Entity
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -71,7 +71,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function initiateSurvey($team): \Surveys\Entity
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $survey = $teamTest->postSurvey($team);
         $teamTest->tearDown();
@@ -229,7 +229,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->closeSurvey($survey, $team);
         $teamTest->tearDown();
@@ -276,7 +276,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->reOpenSurvey($survey, $team);
         $teamTest->tearDown();
@@ -287,7 +287,7 @@ class VoteUndoTest extends IntegrationTest
      *
      * @return array
      */
-    public function invalidVotesProvider(): array
+    public static function invalidVotesProvider(): array
     {
         return [
             [-1, 'Cannot handle negative vote!', 416],
@@ -362,7 +362,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function finalizeSurvey($survey, $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteSurvey($survey, $team);
         $teamTest->tearDown();
@@ -383,7 +383,7 @@ class VoteUndoTest extends IntegrationTest
      */
     public function finalizeTeam($team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();
@@ -446,7 +446,7 @@ class VoteUndoTest extends IntegrationTest
 
         $this->assertObjectHasAttribute('undo_token', $reVote);
         $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
-        $this->assertRegExp('/[a-z0-9]{36}/', $reVote->getUndoToken());
+        $this->assertMatchesRegularExpression('/[a-z0-9]{36}/', $reVote->getUndoToken());
 
         return $reVote;
     }

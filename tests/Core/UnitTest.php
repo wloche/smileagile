@@ -22,6 +22,15 @@ abstract class UnitTest extends TestCase
     private $_xdebugPresent = false;
 
     /**
+     * PHPUnit 9 compatibility :)
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name();
+    }
+
+    /**
      * This method is called before each test.
      */
     final protected function setUp(): void

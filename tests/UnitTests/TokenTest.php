@@ -34,17 +34,15 @@ class TokenTest extends UnitTest
      *
      * @return array
      */
-    public function resourcesProvider(): array
+    public static function resourcesProvider(): array
     {
         $provider = [];
         foreach (Acl::RESOURCES as $resource) {
             $provider[] = [$resource, true];
         }
-
         return array_merge(
             $provider,
             [
-                ['null', false],
                 ['', false],
                 [self::INVALID_RESOURCE, false],
             ]

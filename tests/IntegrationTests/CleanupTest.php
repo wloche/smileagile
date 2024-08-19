@@ -71,6 +71,54 @@ class CleanupTest extends IntegrationTest
     }
 
     /**
+     * Get the UnitTest Ownerships
+     *
+     * @test
+     * @depends getTeam
+     *
+     * @param \Teams\Entity $team
+     * @return \Ownership\Entities
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function getOwnership(\Teams\Entity $team): \Ownership\Entities
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot run the tests when the environment is PROD');
+        }
+
+        try {
+            $response = $this->getHttp()->get('/api/teams/' . $team->getId() . '/ownership',
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                ]
+            );
+        } catch (ClientException $e) {
+            $this->fail('Cannot get the ownership: ' . $e->getMessage());
+        }
+
+        $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            echo $response->getBody();
+            $this->fail('Expected a valid JSON');
+        }
+
+
+        $ownerships = new \Ownership\Entities();
+        foreach ($json as $jsonOwnership) {
+            $ownership = new \Ownership\Entity($jsonOwnership);
+            $ownerships->addEntity($ownership);
+        }
+
+        return $ownerships;
+    }
+
+    /**
      * Get the UnitTest Survey
      *
      * @test
@@ -157,9 +205,38 @@ class CleanupTest extends IntegrationTest
         }
 
         foreach ($surveys as $survey) {
-            $teamTest = new SurveyTest();
+            $teamTest = new SurveyTest($this->getName());
             $teamTest->setUp();
             $teamTest->deleteSurvey($survey, $team);
+            $teamTest->tearDown();
+        }
+    }
+
+    /**
+     * Delete Ownerships
+     *
+     * @test
+     * @depends getTeam
+     * @depends getOwnership
+     *
+     * @param \Teams\Entity $team
+     * @param \Ownership\Entities $ownerships
+     *
+     * @throws \Core\Exception\NotFound
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception\Runtime
+     */
+    public function deleteOwnerships(\Teams\Entity $team, \Ownership\Entities $ownerships): void
+    {
+        if (count($ownerships) === 0) {
+            $this->markTestSkipped('There was no test ownerships');
+            return;
+        }
+
+        foreach ($ownerships as $ownership) {
+            $teamTest = new TeamOwnershipTest($this->getName());
+            $teamTest->setUp();
+            $teamTest->deleteOwnership($team, $ownership);
             $teamTest->tearDown();
         }
     }
@@ -179,7 +256,7 @@ class CleanupTest extends IntegrationTest
      */
     public function deleteTeam(\Teams\Entity $team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest($this->getName());
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();

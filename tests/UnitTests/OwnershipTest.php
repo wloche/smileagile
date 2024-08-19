@@ -56,7 +56,7 @@ class OwnershipTest extends UnitTest
      *
      * @return array
      */
-    public function validOwnershipProvider(): array
+    public static function validOwnershipProvider(): array
     {
         return [
             [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0]],
@@ -102,15 +102,9 @@ class OwnershipTest extends UnitTest
      *
      * @return array
      */
-    public function invalidOwnershipProvider(): array
+    public static function invalidOwnershipProvider(): array
     {
         return [
-            //- Null resource
-            [
-                ['ownership_id' => 453, 'user_id' => 156, 'resource' => Acl::RESOURCE_NULL, 'team_id' => 453, 'organization_id' => 38, 'is_favorite' => 0],
-                'Core\Exception\Range',
-                "Unknown resource 'null'"
-            ],
             //- Null ids
             [
                 ['ownership_id' => 1557, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0],

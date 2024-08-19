@@ -24,7 +24,7 @@ class VersionTest extends UnitTest
      *
      * @return array
      */
-    public function validVersionsProvider(): array
+    public static function validVersionsProvider(): array
     {
         return [
             ['1.2.3', [1, 2, 3]],
@@ -63,7 +63,7 @@ class VersionTest extends UnitTest
      *
      * @return array
      */
-    public function invalidVersionsProvider(): array
+    public static function invalidVersionsProvider(): array
     {
         return [
             [[]],

@@ -3,12 +3,14 @@
  * Class App
  *
  * @package Core
- * @OA\Info(title="Team Happiness", version="0.9")
+ * @OA\Info(title="Team Happiness", version="1.0.0")
  */
 
 namespace Core;
 
 use Auth\Acl;
+use Core\Middleware\TwigMiddleware;
+use Core\Twig\I18nExtension;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
@@ -16,17 +18,21 @@ use DI\Container;
 use Charts;
 use Guest;
 use Health;
+use Slim\Views\TwigExtension;
 use Surveys;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Teams;
 use Votes;
 use Users;
+
+use Twig\Loader\FilesystemLoader;
+
 
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
-use Slim\Views\TwigMiddleware;
 use Slim\Psr7\Factory\UriFactory;
 
 use Tuupola\Middleware\JwtAuthentication;
@@ -90,12 +96,11 @@ class App
         $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Twig-View Middleware
-        $basePath = '/';
-        $routeParser = $app->getRouteCollector()->getRouteParser();
-        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
-        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
-        $app->addMiddleware($twigMiddleware);
+        $routeParser = $app->getRouteCollector();
+        $twig = new Twig(new FilesystemLoader('../src/templates')); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $twig->addExtension(new I18nExtension());
+        $app->addMiddleware(new TwigMiddleware($twig, $routeParser));
+
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
@@ -106,12 +111,13 @@ class App
 
         $this->_setRoutes($app);
 
-        $logger = new \Monolog\Logger("jwt");
-        $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
-        $logger->pushHandler($rotating);
+//        $logger = new \Monolog\Logger("jwt");
+//        $rotating = new \Monolog\Handler\RotatingFileHandler(dirname(__DIR__, 3) . '/logs/jwt.log', 0, \Monolog\Logger::DEBUG);
+//        $logger->pushHandler($rotating);
 
         $app->addMiddleware(new JwtAuthentication([
             'secure' => true,
+//            'logger' => $logger,
             'secret' => Env::getJwtSecret(),
             'relaxed' => Env::getRelaxedHosts(),
             'rules' => [ new \Auth\RequestAclRule() ],

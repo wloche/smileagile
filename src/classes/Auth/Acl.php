@@ -38,6 +38,7 @@ class Acl extends LaminasAcl
         self::RESOURCE_USERS,
         self::RESOURCE_SETTINGS,
         self::RESOURCE_MESSAGES,
+        self::RESOURCE_NULL,
     ];
 
     /** @var string Role: GUEST */
@@ -92,6 +93,7 @@ class Acl extends LaminasAcl
         $this->addResource(self::RESOURCE_USERS);
         $this->addResource(self::RESOURCE_SETTINGS);
         $this->addResource(self::RESOURCE_MESSAGES);
+        $this->addResource(self::RESOURCE_NULL);
 
         //--- Permissions
         //- Guest
@@ -103,7 +105,7 @@ class Acl extends LaminasAcl
         );
         $this->allow(
             self::ROLE_GUEST,
-            null,
+            self::RESOURCE_NULL,
             self::PRIVILEGE_GUEST
         );
 

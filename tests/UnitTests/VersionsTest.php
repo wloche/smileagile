@@ -25,7 +25,7 @@ class VersionsTest extends UnitTest
      *
      * @return array
      */
-    public function versionsCompareProvider(): array
+    public static function versionsCompareProvider(): array
     {
         return [
             ['1.2.3', [1, 2, 3], 0],
@@ -70,7 +70,7 @@ class VersionsTest extends UnitTest
      *
      * @return array
      */
-    public function versionsNextProvider(): array
+    public static function versionsNextProvider(): array
     {
         return [
             ['1.2.3', '1.2.3', '1.2.4'],

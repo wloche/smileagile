@@ -24,7 +24,7 @@ class OwnershipRulesTest extends UnitTest
      *
      * @return array
      */
-    public function restrictedEmailsProvider(): array
+    public static function restrictedEmailsProvider(): array
     {
         return [
             ['will@me.fr'],
@@ -62,7 +62,7 @@ class OwnershipRulesTest extends UnitTest
      *
      * @return array
      */
-    public function unrestrictedEmailsProvider(): array
+    public static function unrestrictedEmailsProvider(): array
     {
         return [
             ['wilfried.loche@adp.com'],

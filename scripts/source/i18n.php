@@ -20,7 +20,7 @@ $twig = new \Twig\Environment($loader, array(
     'cache' => $cache,
     'auto_reload' => true
 ));
-$twig->addExtension(new \Twig\Extensions\I18nExtension());
+$twig->addExtension(new \Core\Twig\I18nExtension());
 $twig->addExtension(new \Core\Twig\AppExtension());
 $twig->addExtension(new \Core\Twig\AssetExtension());
 

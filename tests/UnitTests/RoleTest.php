@@ -33,7 +33,7 @@ class RoleTest extends UnitTest
      *
      * @return array
      */
-    public function rolesProvider(): array
+    public static function rolesProvider(): array
     {
         return [
             //--- Valid roles

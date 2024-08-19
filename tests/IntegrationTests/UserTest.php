@@ -60,7 +60,7 @@ class UserTest extends IntegrationTest
      *
      * @return array
      */
-    public function patchThemeProvider(): array
+    public static function patchThemeProvider(): array
     {
         return [
             ['replace', '/theme', 'dark', StatusCodeInterface::STATUS_NO_CONTENT],          // valid theme
@@ -506,12 +506,7 @@ class UserTest extends IntegrationTest
             );
             $this->assertEquals($status, $response->getStatusCode());
             $this->assertEmpty((string) $response->getBody(), 'Expected a response body');
-
-            if ($value) {
-                $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
-            } else {
-                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
-            }
+            $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
         } catch (BadResponseException $e) {
             $this->assertEquals($status, $e->getCode());
             $this->assertStringContainsString('{"error":"', $e->getMessage());

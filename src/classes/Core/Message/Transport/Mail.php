@@ -105,7 +105,7 @@ class Mail
 
             $mail->send();
         } catch (\Twig\Error\Error $e) {
-            trigger_error($e->getMessage(), E_USER_WARNING);
+            trigger_error($e->getMessage() . ", template: '{$this->template}'", E_USER_WARNING);
             throw new Runtime('Templating error');
         } catch (Exception $e) {
             trigger_error($mail->ErrorInfo, E_USER_WARNING);
@@ -134,7 +134,7 @@ class Mail
         $twig = new \Twig\Environment($loader, array(
             'auto_reload' => true
         ));
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
+        $twig->addExtension(new \Core\Twig\I18nExtension());
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 
