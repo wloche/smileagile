@@ -44,16 +44,21 @@ root@fac3eec00d3a:/var/www/src# composer test
 Expected result:
 ```shell
 > mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit
-PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+PHPUnit 10.5.29 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+Runtime:       PHP 8.3.10
+Configuration: /var/www/src/phpunit.xml
 
-Time: 47.83 seconds, Memory: 12.00 MB
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+Time: 00:17.076, Memory: 16.00 MB
+
+OK, but some tests were skipped!
+Tests: 277, Assertions: 1067, Skipped: 7.
 ```
 
 ### Cloc
@@ -69,69 +74,98 @@ root@19af8b5bfc22:/var/www/src# cat cloc.json
 
 Extract of generated `cloc.json`:
 ```json
-{
-  "header": {
-    "cloc_url": "github.com/AlDanial/cloc",
-    "cloc_version": "1.86",
-    "elapsed_seconds": 3.82402515411377,
-    "n_files": 285,
-    "n_lines": 64584,
-    "files_per_second": 74.5287984555765,
-    "lines_per_second": 16889.0102437016
-  },
-  "JavaScript": {
-    "nFiles": 29,
-    "blank": 2889,
-    "comment": 2541,
-    "code": 11320
-  },
-  "PHP": {
-    "nFiles": 145,
-    "blank": 2415,
-    "comment": 7075,
-    "code": 9747
-  },
-  "PO File": {
+{"header" : {
+  "cloc_url"           : "github.com/AlDanial/cloc",
+  "cloc_version"       : "1.96",
+  "elapsed_seconds"    : 0.420353174209595,
+  "n_files"            : 347,
+  "n_lines"            : 81280,
+  "files_per_second"   : 825.496323781726,
+  "lines_per_second"   : 193361.213824146},
+  "CSS" :{
+    "nFiles": 8,
+    "blank": 1387,
+    "comment": 60,
+    "code": 16397},
+  "PHP" :{
+    "nFiles": 182,
+    "blank": 3247,
+    "comment": 9772,
+    "code": 13476},
+  "JavaScript" :{
+    "nFiles": 30,
+    "blank": 2992,
+    "comment": 2630,
+    "code": 11589},
+  "PO File" :{
     "nFiles": 7,
-    "blank": 1646,
-    "comment": 2132,
-    "code": 4070
-  }
+    "blank": 1678,
+    "comment": 2135,
+    "code": 4043},
+  "HTML" :{
+    "nFiles": 42,
+    "blank": 423,
+    "comment": 55,
+    "code": 3978},
+  "SQL" :{
+    "nFiles": 28,
+    "blank": 110,
+    "comment": 9,
+    "code": 787},
+  "SCSS" :{
+    "nFiles": 5,
+    "blank": 94,
+    "comment": 46,
+    "code": 430},
+  "Sass" :{
+    "nFiles": 2,
+    "blank": 13,
+    "comment": 14,
+    "code": 147},
+  "SUM": {
+    "blank": 10323,
+    "comment": 14863,
+    "code": 56094,
+    "nFiles": 347}
 }
 ```
 
 ## Tests Coverage
 ```shell
-root@15e28dc69410:/var/www/src# composer coverage
-> ./scripts/source/coverage.sh
+> ./scripts/source/coverage.sh# composer coverage
 Erasing any previous reports and logs
 PHPUnit in action!
-PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+PHPUnit 10.5.29 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+Runtime:       PHP 8.3.10
+Configuration: /var/www/src/phpunit.xml
 
-Time: 32.42 seconds, Memory: 12.00 MB
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+Time: 00:18.109, Memory: 16.00 MB
+
+OK, but some tests were skipped!
+Tests: 277, Assertions: 1067, Skipped: 7.
 Generating the doc
 /var/www/src/scripts/source
-Processing coverage (1/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1644977360.9306.json
-Processing coverage (1/104) from IntegrationTests_CleanupTest_getTeam-1644977360.9306
-Processing coverage (2/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1644977361.8185.json
+Processing coverage (1/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1724111473.8177.json
+Processing coverage (1/271) from IntegrationTests_CleanupTest_getTeam-1724111473.8177
+Processing coverage (2/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1724111474.0394.json
 ...
-Processing coverage (103/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #4-1644977392.2143
-Processing coverage (104/104) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368.json
-Processing coverage (104/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368
+Processing coverage (270/271) from UnitTests_VersionsTest_validVersionFromString-1724111491.7852
+Processing coverage (271/271) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString-1724111491.789.json
+Processing coverage (271/271) from UnitTests_VersionsTest_validVersionFromString-1724111491.789
 Generating final report...
 Report generated successfully
 Check out ~/docs/coverage-report
 ```
 
 Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
-![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
+![Tests coverage as of 1.0.0](public/images/documentation/code-coverage-1.0.0.png)
 
 ## Generating the emails templates
 ```shell
