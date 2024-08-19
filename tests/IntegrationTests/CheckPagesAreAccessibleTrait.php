@@ -46,11 +46,6 @@ trait CheckPagesAreAccessibleTrait
      */
     public static function accessiblePagesProvider(): array
     {
-//        trigger_error(static::class, E_USER_NOTICE);
-//
-//        $accessiblePagesConstant = new \ReflectionClassConstant(new \Tests\IntegrationTests\LocalesTest('name'), 'ACCESSIBLE_PAGES_PROVIDER');
-//        trigger_error($accessiblePagesConstant, E_USER_NOTICE);
-
         $reflectionClass = new \ReflectionClass(static::class);
         try {
             $test = $reflectionClass->newInstanceArgs(['name' => 'name']);
