@@ -14,13 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.x] - 2024-08-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
-> - Bugfixes
+> - Bugfixes on emails
+> - MySQL 5.7 to MySQL 8.0 upgrade
+> - PHP 7.4 to PHP 8.3
+> - PHPUnit 8 to 10.5
+> - twig/extensions: replaced by symfony/twig-bridge
+
+[ 4/14] RUN pecl install xdebug: install failed bug
+#867 by wloche was closed 3 weeks ago
+
+### Added
+- [#873] Investigate RDS drastic price increase by @wloche | DevOps
+- [#784] Supporting (AWS Graviton) PHP 8.3 by @wloche | DevOps
+- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections by @wloche | bug
+- [#879] `make build` is failing by @wloche | DevOps
 
 ### Fixed
+- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps by @wloche | DevOps
 - [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
-- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections @wloche | bug
-- [#873] Investigate RDS drastic price increase @wloche | DevOps
-- [#784] Supporting (AWS Graviton) PHP 8.3 @wloche | DevOps
+- [#875] Email validation bug users by @wloche | bug users
 
 ## [0.68.x] - 2023-06-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
@@ -32,8 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#859] Service not running on Apple M1 by @wloche | DevOps
 
 ### Fixed
-- [#854] Cannot delete a user (PROD) @wloche | bug, users
-- [#862] User email validation: BE works but UI hangs @wloche | bug, users
+- [#854] Cannot delete a user (PROD) by @wloche | bug, users
+- [#862] User email validation: BE works but UI hangs ny @wloche | bug, users
 
 ## [0.67.x] - 2022-10-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
