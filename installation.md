@@ -181,11 +181,11 @@ root@0a5792ec1f2c:/var/www/src# composer i18n
 > ./scripts/source/i18n.sh
 Erasing any previous cache
 Generating PHP files based from TWIG templates
-> changelog-og.html
-> changelog.html
-> emails/layout.html
-[../..]
 > vote.html
+> vote-og.html
+> users.sub-auth.html
+[../..]
+> changelog-og.html
 Generating .pot file based on TWIG templates files
 Generating vote.pot only
 Generating .pot file based on ViewsController.php files

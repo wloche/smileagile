@@ -18,7 +18,7 @@ class FilesystemLoader extends \Twig\Loader\FilesystemLoader
     /** @inheritDoc */
     public function getSourceContext($name): Source
     {
-        if (null === ($path = $this->findTemplate($name)) || false === $path) {
+        if (null === $path = $this->findTemplate($name)) {
             return new Source('', $name, '');
         }
 
