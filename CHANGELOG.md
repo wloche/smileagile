@@ -20,9 +20,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > - PHPUnit 8 to 10.5
 > - twig/extensions: replaced by symfony/twig-bridge
 
-[ 4/14] RUN pecl install xdebug: install failed bug
-#867 by wloche was closed 3 weeks ago
-
 ### Added
 - [#873] Investigate RDS drastic price increase by @wloche | DevOps
 - [#784] Supporting (AWS Graviton) PHP 8.3 by @wloche | DevOps
