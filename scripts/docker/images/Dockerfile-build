@@ -1,21 +1,21 @@
 # Image to build the app
 #
 # Usage:
-# docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
-# DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
+# docker build -t smileagile/php-8.3-apache:8.3 - < Dockerfile-php-8.3-apache
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build:8.3 - < Dockerfile-build
 #
-# docker build -t smileagile/php-7.4-apache:7.4 -f Dockerfile-php-7.4-apache .
-# DOCKER_BUILDKIT=1 docker build -t smileagile/build:7.4 - < Dockerfile-build
-# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4 arg1 arg2
-# docker run --env-file ~/.docker-build.env -v ${HOME}/PhpstormProjects/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4 arg1 arg2
+# docker build -t smileagile/php-8.3-apache:8.3 -f Dockerfile-php-8.3-apache .
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build:8.3 - < Dockerfile-build
+# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.3 arg1 arg2
+# docker run --env-file ~/.docker-build.env -v ${HOME}/PhpstormProjects/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.3 arg1 arg2
 
-FROM smileagile/php-7.4-apache:7.4
+FROM smileagile/php-8.3-apache:8.3
 
 RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
 RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
 RUN apt update
 RUN apt install gh
-RUN apt install -y python
+RUN apt install -y python-is-python3
 RUN apt install -y python3-yaml
 
 CMD rm -f /root/.gitconfig; touch /root/.gitconfig
