@@ -12,6 +12,7 @@ cd "$(dirname "$0")" || die "Cannot change dir"
 
 echo "Erasing any previous cache"
 rm -rf '/tmp/cache/i18n/'
+mkdir -p '/tmp/cache/i18n/'
 
 echo "Generating PHP files based from TWIG templates"
 php "./i18n.php" || die "i18n.php in error"

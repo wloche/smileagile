@@ -18,7 +18,7 @@ $loader = new Scripts\FilesystemLoader($tplDir);
 // force auto-reload to always have the latest version of the template
 $twig = new \Twig\Environment($loader, array(
     'cache' => $cache,
-    'auto_reload' => true
+    'auto_reload' => false
 ));
 $twig->addExtension(new \Core\Twig\I18nExtension());
 $twig->addExtension(new \Core\Twig\AppExtension());
@@ -33,6 +33,11 @@ foreach (new \Scripts\SortedFileIterator(new RecursiveIteratorIterator(new Recur
     if ($file->isFile()) {
         $tplName = str_replace($tplDir.'/', '', $file);
         echo "> $tplName\n";
-        $twig->loadTemplate($tplName);
+        try {
+            $twig->load($tplName);
+        } catch (\Twig\Error\Error $e) {
+            trigger_error(get_class($e) . ': ' . $e->getMessage(), E_USER_WARNING);
+            echo '  # ERROR: ' . get_class($e) . ': ' . $e->getMessage() . "\n";
+        }
     }
 }
