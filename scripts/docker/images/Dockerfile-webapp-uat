@@ -14,7 +14,7 @@
 
 
 
-FROM smileagile/php-7.4-apache:7.4
+FROM smileagile/php-8.3-apache:8.3
 
 #RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
 #RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
@@ -45,7 +45,7 @@ ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
 RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
 RUN cd /var/www/src/; composer update
 
-RUN cd /var/www/src/; composer require -W phpunit/phpunit:7.5
+RUN cd /var/www/src/; composer require -W phpunit/phpunit
 
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
