@@ -1,5 +1,3 @@
-version: "3.7"
-
 # cd scripts/docker; docker compose -p smileagile-uat -f docker-compose-uat.yml up -d
 
 # docker compose -p smileagile-uat ps
