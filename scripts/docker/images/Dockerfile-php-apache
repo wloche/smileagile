@@ -1,5 +1,5 @@
 # PHP + Apache
-FROM php:7.2-apache
+FROM php:8.4-apache
 
 # Dev env
 RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini

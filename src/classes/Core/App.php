@@ -28,7 +28,6 @@ use Throwable;
 
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
-use Slim\Psr7\Factory\UriFactory;
 
 use JimTools\JwtAuth\Decoder\FirebaseDecoder;
 use JimTools\JwtAuth\Exceptions\AuthorizationException;
