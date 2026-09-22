@@ -61,7 +61,7 @@ class ViewsController extends \Core\Controller\Views
                     }
                     $team->setAttribute('surveysInfo', $stats);
                 } catch (NotFound $e) {
-                    $this->getModule('logger')->addError("No surveys info for team #" . $team->getId());
+                    $this->getModule('logger')->error("No surveys info for team #" . $team->getId());
                 }
             }
         } else {

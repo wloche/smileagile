@@ -48,7 +48,7 @@ class ViewsController extends \Core\Controller\Views
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $this->getModule('logger')->addError("GET form for survey #{$args['survey_uuid']} is closed");
+            $this->getModule('logger')->error("GET form for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }
 

@@ -40,13 +40,13 @@ class ViewsController extends Views
     {
         $team_id = (int) $args['team_id'];
 
-        $this->getModule('logger')->addInfo("POST team #$team_id a new survey");
+        $this->getModule('logger')->info("POST team #$team_id a new survey");
 
         try {
             $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
         } catch (NotFound $e) {
-            $this->getModule('logger')->addError("POST team #$team_id a new survey, team does not exist");
+            $this->getModule('logger')->error("POST team #$team_id a new survey, team does not exist");
             throw new NotFound( "Team does not exist");
         }
 
@@ -62,7 +62,7 @@ class ViewsController extends Views
             $surveyPattern = new SurveyPattern($team, $lastSurvey);
             $surveyName = $surveyPattern->getProcessed();
         } catch (Runtime $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             $surveyName = '';
         }
 
