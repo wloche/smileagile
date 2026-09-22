@@ -95,7 +95,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $this->getModule('logger')->addInfo("POST team");
+        $this->getModule('logger')->info("POST team");
         $resource = $request->getAttribute('resource');
 
         /* @var $parsedBody \Core\Patches */
@@ -141,7 +141,7 @@ class ApiController extends \Core\Controller\Api
     public function delete(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
-        $this->getModule('logger')->addInfo("DELETE team#$team_id");
+        $this->getModule('logger')->info("DELETE team#$team_id");
 
         if (Env::isProd()) {
             throw new Forbidden('Teams cannot be deleted in PROD');
