@@ -134,7 +134,7 @@ class Mail
         $twig = new \Twig\Environment($loader, array(
             'auto_reload' => true
         ));
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
+        $twig->addExtension(new \PhpMyAdmin\Twig\Extensions\I18nExtension());
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 

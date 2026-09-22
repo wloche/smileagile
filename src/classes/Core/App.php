@@ -9,6 +9,7 @@
 namespace Core;
 
 use Auth\Acl;
+use PhpMyAdmin\Twig\Extensions\I18nExtension;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
@@ -92,8 +93,8 @@ class App
         // Add Twig-View Middleware
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
-        $twig = new Twig('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
-        $twig->addExtension(new \Twig\Extensions\I18nExtension());
+        $twig = Twig::create('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $twig->addExtension(new I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->addMiddleware($twigMiddleware);
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
