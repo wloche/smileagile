@@ -18,7 +18,6 @@ use SVG\Nodes\Shapes\SVGLine;
 use SVG\Nodes\Shapes\SVGPolyline;
 use SVG\Nodes\Shapes\SVGRect;
 use SVG\Nodes\Structures\SVGDefs;
-use SVG\Nodes\Structures\SVGFont;
 use SVG\Nodes\Texts\SVGText;
 use SVG\SVG;
 
@@ -165,13 +164,10 @@ class SvgGrid extends FormatterGrid
               ? 10
               : 15;
 
-        $font = new SVGFont('Arial, Helvetica, sans-serif', '');
-        $this->_doc->addChild($font);
-
         $this->_doc->addChild(
             (new SVGText($string, $x, $y))
-            ->setFont($font)
-            ->setSize($size . 'px')
+            ->setFontFamily('Arial, Helvetica, sans-serif')
+            ->setFontSize($size . 'px')
             ->setStyle('stroke', sprintf("#%'.08x\n", $color))
             ->setStyle('stroke-width', 1)
             ->setStyle('fill', sprintf("#%'.08x\n", $color))
