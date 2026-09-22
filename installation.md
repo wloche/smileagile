@@ -396,10 +396,18 @@ The `php_error.log` has these errors:
 Solution:
 ```shell
 # In your host
-APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+APP_ROOT=$(dirname `pwd`) make dev_shell
 # In the dev container
-mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql
+mysql --host=smileagile-db-dev --skip-ssl-verify-server-cert -pmegaDbPass < /var/www/src/scripts/database/database.sql
 ```
+
+This error may show up:
+```shell
+ERROR 2026 (HY000): TLS/SSL error: Certificate verification failure: The certificate is NOT trusted.
+```
+Since MariaDB 11.4 (Debian trixie, used by `php:8.4-apache`), the `mysql` client verifies the server certificate by default,
+and the MySQL dev container only has a self-signed one. The dev image disables this check in `/etc/mysql/conf.d/zz-dev-ssl.cnf`;
+on an older image, add `--skip-ssl-verify-server-cert` to the command (the connection stays encrypted).
 
 ## Got `PDOException: SQLSTATE[08004] [1040] Too many connections`
 ```shell
