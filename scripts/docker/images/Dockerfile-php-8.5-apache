@@ -1,0 +1,51 @@
+# PHP + Apache
+# docker build -t smileagile/php-8.5-apache:8.5 - < Dockerfile-php-8.5-apache
+
+FROM php:8.5-apache
+
+#LABEL "io.smileagile.vendor"="SmileAgile"
+#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
+#LABEL version="8.5"
+#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+
+# Dev env
+RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
+
+# Update OS and install common dev tools
+RUN apt-get update
+RUN apt-get install -y wget vim git zip unzip zlib1g-dev libzip-dev libpng-dev
+
+# locales
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y locales \
+    && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
+    && sed -i -e 's/# fr_FR.UTF-8 UTF-8/fr_FR.UTF-8 UTF-8/' /etc/locale.gen \
+    && dpkg-reconfigure --frontend=noninteractive locales \
+    && update-locale LANG=en_US.UTF-8
+ENV LANG en_US.UTF-8
+ENV LC_ALL en_US.UTF-8
+RUN update-locale
+
+# Install PHP extensions needed
+RUN docker-php-ext-install -j$(nproc) mysqli pdo_mysql gd zip pcntl gettext
+
+# Enable common Apache modules
+RUN a2enmod headers expires rewrite
+
+# install xdebug
+#RUN pecl install xdebug
+#RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
+#RUN docker-php-ext-enable xdebug
+
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+# Set working directory to web files
+WORKDIR /var/www/src/
+
+
+
+#LABEL "io.smileagile.vendor"="SmileAgile"
+#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
+#LABEL version="8.5"
+#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+
