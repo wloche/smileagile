@@ -14,7 +14,7 @@ namespace Auth;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Routing\Route;
 use Slim\Routing\RouteContext;
-use Tuupola\Middleware\JwtAuthentication\RuleInterface;
+use JimTools\JwtAuth\Rules\RuleInterface;
 
 /**
  * Class RequestAclRule
