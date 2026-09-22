@@ -23,7 +23,9 @@
         "laminas/laminas-permissions-acl": "^2.7",
         "ext-libxml": "*",
         "ext-simplexml": "*",
-        "meyfa/php-svg": "^0.11.3"
+        "phpmyadmin/twig-i18n-extension": "^5.0",
+        "jimtools/jwt-auth": "^3.0",
+        "meyfa/php-svg": "^0.16.1"
     },
     "autoload": {
         "psr-4": {

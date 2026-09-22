@@ -157,12 +157,12 @@ class Jwt
             ->expiresAt(new DateTimeImmutable('@' . ($time + $this->expiration)));
 
         if (null !== $this->_user) {
-            $builder->withClaim('user-id', $this->_user->getUserId());
+            $builder = $builder->withClaim('user-id', $this->_user->getUserId());
         }
 
         if (null !== $this->_resource) {
-            $builder->withClaim('resource', $this->_resource->getResourceId());
-            $builder->withClaim('resource-id', $this->_resource->getId());
+            $builder = $builder->withClaim('resource', $this->_resource->getResourceId());
+            $builder = $builder->withClaim('resource-id', $this->_resource->getId());
         }
 
         return $builder->getToken($config->signer(), $config->signingKey());

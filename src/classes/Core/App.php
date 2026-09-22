@@ -30,7 +30,12 @@ use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
 use Slim\Psr7\Factory\UriFactory;
 
-use Tuupola\Middleware\JwtAuthentication;
+use JimTools\JwtAuth\Decoder\FirebaseDecoder;
+use JimTools\JwtAuth\Exceptions\AuthorizationException;
+use JimTools\JwtAuth\Middleware\JwtAuthentication;
+use JimTools\JwtAuth\Options;
+use JimTools\JwtAuth\Secret;
+use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * Class App
@@ -111,28 +116,33 @@ class App
         $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
         $logger->pushHandler($rotating);
 
-        $app->addMiddleware(new JwtAuthentication([
-            'secure' => true,
-            'secret' => Env::getJwtSecret(),
-            'relaxed' => Env::getRelaxedHosts(),
-            'rules' => [ new \Auth\RequestAclRule() ],
-            'error' => function ($response, $arguments) use ($app) {
-                if (array_key_exists('uri', $arguments) && strpos($arguments['uri'], '/api/') !== false) {
+        $app->addMiddleware(new JwtAuthentication(
+            new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
+            new FirebaseDecoder(new Secret(Env::getJwtSecret(), 'HS256')),
+            [ new \Auth\RequestAclRule() ]
+        ));
+
+        //--- JWT missing or invalid: JSON for the API, login page for the views
+        $app->add(function (ServerRequestInterface $request, RequestHandlerInterface $handler) use ($app) {
+            try {
+                return $handler->handle($request);
+            } catch (AuthorizationException $e) {
+                $response = $app->getResponseFactory()->createResponse(401);
+                $uri = $request->getUri();
+
+                if (strpos((string) $uri, '/api/') !== false) {
                     //--- API request => JSON
-                    /* @var $response \Slim\Psr7\Response */
                     return $response->withHeader('Content-Type', 'application/json');
                 }
 
                 $routeParser = $app->getRouteCollector()->getRouteParser();
-
-                $uri = (new UriFactory())->createUri($arguments['uri']);
                 $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $uri->getPath()]);
 
                 return $response
                     ->withHeader('Location', $loginUrl)
                     ->withStatus(302);
             }
-        ]));
+        });
 
         //--- Set localization
         $app->addMiddleware(new \Core\Middleware\Localization($container));
