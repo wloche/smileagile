@@ -183,6 +183,15 @@ With PHPUnit 13, `phpunit tests/IntegrationTests/CleanupTest.php` failed with
   - A cookie with an empty value (`theme=`) is now kept instead of dropped: `UserTest::patchTheme` accepts
     no cookie or an empty one.
 
+- **Coverage report** (`composer coverage`), `scripts/source/xdebug_code_coverage_merge.php` ported to
+  `phpunit/php-code-coverage` 14:
+  - `new CodeCoverage()` → `new CodeCoverage((new Selector())->select($filter), $filter)` (needs `XDEBUG_MODE=coverage`,
+    exported by `coverage.sh`)
+  - `filter()->addDirectoryToWhitelist()` → `Filter::includeFiles()` with the files listed by
+    `SebastianBergmann\FileIterator\Facade::getFilesAsArray()`
+  - `append($array, $id)` → `append(RawCodeCoverageData::fromLineCoverage($array), $id)`
+  - `Report\Clover` / `Report\Html\Facade` → `Report\Facade::fromObject($coverage)->renderClover()` / `->renderHtml()`
+
 Result: `composer test` → 276 tests, all passing. `CleanupTest` (5 tests) is skipped on a clean run:
 it only removes leftovers from failed runs.
 
