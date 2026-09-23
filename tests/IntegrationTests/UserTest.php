@@ -16,6 +16,9 @@ use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
 use Users\Entity;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class UserTest
@@ -60,7 +63,7 @@ class UserTest extends IntegrationTest
      *
      * @return array
      */
-    public function patchThemeProvider(): array
+    public static function patchThemeProvider(): array
     {
         return [
             ['replace', '/theme', 'dark', StatusCodeInterface::STATUS_NO_CONTENT],          // valid theme
@@ -76,13 +79,13 @@ class UserTest extends IntegrationTest
     /**
      * Create a User
      *
-     * @test
      * @return Entity
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
     public function createUser(): Entity
     {
         return $this->postUser(new Entity(self::$user));
@@ -91,14 +94,14 @@ class UserTest extends IntegrationTest
     /**
      * Test POST /teams (again, expected to work just fine!!)
      *
-     * @test
-     * @depends createUser
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
     public function createUserAgain(Entity $user)
     {
         try {
@@ -114,15 +117,14 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::auth()
      *
-     * @test
-     * @depends createUser
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
     public function unsuccessfulAuthDueToEmail(Entity $user)
     {
         $this->unsetUserId();
@@ -152,11 +154,10 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::emailValidation()
      *
-     * @test
-     * @depends createUser
-     *
      * @param Entity $user
      */
+    #[Test]
+    #[Depends('createUser')]
     public function validateEmailWrongEmail(Entity $user)
     {
         $this->unsetUserId();
@@ -186,11 +187,10 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::emailValidation()
      *
-     * @test
-     * @depends createUser
-     *
      * @param Entity $user
      */
+    #[Test]
+    #[Depends('createUser')]
     public function validateEmailWrongPassword(Entity $user)
     {
         $this->unsetUserId();
@@ -220,15 +220,14 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::emailValidation()
      *
-     * @test
-     * @depends createUser
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
     public function validateEmailWrongUuid(Entity $user)
     {
         $this->unsetUserId();
@@ -258,15 +257,14 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::emailValidation()
      *
-     * @test
-     * @depends createUser
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
     public function validateEmail(Entity $user)
     {
         $this->unsetUserId();
@@ -300,16 +298,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::auth()
      *
-     * @test
-     * @depends createUser
-     * @depends validateEmail
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('validateEmail')]
     public function unsuccessfulAuthDueToInactive(Entity $user)
     {
         $this->unsetUserId();
@@ -339,16 +336,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::patch()
      *
-     * @test
-     * @depends createUser
-     * @depends validateEmail
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('validateEmail')]
     public function activateUserFailDueToMissingPermissions(Entity $user)
     {
         $this->unsetUserId();
@@ -376,16 +372,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::patch()
      *
-     * @test
-     * @depends createUser
-     * @depends validateEmail
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('validateEmail')]
     public function activateUser(Entity $user)
     {
         $client = $this->getHttp();
@@ -419,7 +414,7 @@ class UserTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertObjectHasProperty('user_id', $entity);
         $this->assertEquals($user->getId(), $entity->getId());
         $this->assertEquals($user->getUuid(), $entity->getUuid());
         $this->assertEquals(1, $entity->getIsActive());
@@ -430,16 +425,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::auth()
      *
-     * @test
-     * @depends createUser
-     * @depends activateUser
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('activateUser')]
     public function successfulAuth(Entity $user)
     {
         $this->unsetUserId();
@@ -473,11 +467,6 @@ class UserTest extends IntegrationTest
     /**
      * Serial test PATCH /api/users/current: valid and invalid cases
      *
-     * @test
-     * @dataProvider patchThemeProvider
-     * @depends createUser
-     * @depends successfulAuth
-     *
      * @param string $op
      * @param string $path
      * @param string $value
@@ -488,6 +477,10 @@ class UserTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[DataProvider('patchThemeProvider')]
+    #[Depends('createUser')]
+    #[Depends('successfulAuth')]
     public function patchTheme(string $op, string $path, string $value, int $status, Entity $user)
     {
         $this->unsetUserId();
@@ -510,7 +503,8 @@ class UserTest extends IntegrationTest
             if ($value) {
                 $this->assertEquals($value, $client->getCookieJar()->getCookieByName('theme')->getValue());
             } else {
-                $this->assertNull($client->getCookieJar()->getCookieByName('theme'));
+                //--- No cookie, or an empty one (Guzzle >= 7 keeps cookies with an empty value)
+                $this->assertEmpty($client->getCookieJar()->getCookieByName('theme')?->getValue());
             }
         } catch (BadResponseException $e) {
             $this->assertEquals($status, $e->getCode());
@@ -525,16 +519,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::logout()
      *
-     * @test
-     * @depends createUser
-     * @depends successfulAuth
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('successfulAuth')]
     public function logout(Entity $user)
     {
         $this->unsetUserId();
@@ -569,9 +562,7 @@ class UserTest extends IntegrationTest
     /**
      * Test DELETE /users/{user_id}: Fails due to missing permissions
      *
-     * @test
      * @covers \Users\ApiController::delete()
-     * @depends createUser
      *
      * @param Entity $user
      *
@@ -579,6 +570,8 @@ class UserTest extends IntegrationTest
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
     public function deleteUserFailsDueToPermissions(Entity $user): void
     {
         $this->unsetUserId();
@@ -597,17 +590,16 @@ class UserTest extends IntegrationTest
     /**
      * Test DELETE /users/{user_id}: fail on active user
      *
-     * @test
      * @covers \Users\ApiController::delete()
-     * @depends createUser
      *
      * @param Entity $user
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
+    #[Test]
+    #[Depends('createUser')]
     public function deleteActiveUser(Entity $user): void
     {
         try {
@@ -623,16 +615,15 @@ class UserTest extends IntegrationTest
      *
      * @covers \Users\ApiController::patch()
      *
-     * @test
-     * @depends createUser
-     * @depends validateEmail
-     *
      * @param Entity $user
      *
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('validateEmail')]
     public function inactivateUser(Entity $user)
     {
         $client = $this->getHttp();
@@ -666,7 +657,7 @@ class UserTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertObjectHasProperty('user_id', $entity);
         $this->assertEquals($user->getId(), $entity->getId());
         $this->assertEquals($user->getUuid(), $entity->getUuid());
         $this->assertEquals(0, $entity->getIsActive());
@@ -675,17 +666,16 @@ class UserTest extends IntegrationTest
     /**
      * Test DELETE /users/{user_id}
      *
-     * @test
      * @covers \Users\ApiController::delete()
-     * @depends createUser
      *
      * @param Entity $user
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
+    #[Test]
+    #[Depends('createUser')]
     public function deleteUser(Entity $user): void
     {
         $response = $this->getHttp()->delete('/api/users/' . $user->getId());
@@ -740,10 +730,10 @@ class UserTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('user_id', $entity);
+        $this->assertObjectHasProperty('user_id', $entity);
         $this->assertIsInt($entity->getId(), 'user_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('uuid', $entity);
+        $this->assertObjectHasProperty('uuid', $entity);
         $this->assertNotEmpty($entity->getUuid());
 
         $this->assertEquals($user->getEmail(), $entity->getEmail());

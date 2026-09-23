@@ -15,6 +15,8 @@ use Tokens\Entity as TokensEntity;
 use Core\Exception\Range;
 use Core\Env;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class TeamTokenTest
@@ -39,14 +41,13 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test POST /teams
      *
-     * @test
-     *
      * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function postTeam(): Entity
     {
         return $this->postOneTeam(self::getTeamName());
@@ -55,9 +56,6 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test that the team chart is protected
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @return void
@@ -65,6 +63,8 @@ class TeamTokenTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function checkProtectedPath(Entity $team)
     {
         $this->unsetUserId();
@@ -79,12 +79,11 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test POST /teams/token
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      * @return TokensEntity
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function postTeamToken(Entity $team): TokensEntity
     {
         return $this->createToken($team);
@@ -95,16 +94,15 @@ class TeamTokenTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postTeam
-     * @depends postTeamToken
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
     public function deleteTeamFail(Entity $team, TokensEntity $token): void
     {
         if (Env::isProd()) {
@@ -124,10 +122,6 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test GET /teams/token
      *
-     * @test
-     * @depends postTeam
-     * @depends postTeamToken
-     *
      * @param Entity       $team
      * @param TokensEntity $token
      *
@@ -135,6 +129,9 @@ class TeamTokenTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
     public function getTeamToken(Entity $team, TokensEntity $token): void
     {
         $this->getToken($team);
@@ -142,10 +139,6 @@ class TeamTokenTest extends IntegrationTest
 
     /**
      * Test that the team chart is protected by a token
-     *
-     * @test
-     * @depends postTeam
-     * @depends postTeamToken
      *
      * @param Entity       $team
      * @param TokensEntity $token
@@ -155,6 +148,9 @@ class TeamTokenTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
     public function checkJwtPath(Entity $team, TokensEntity $token): void
     {
         $this->unsetUserId();
@@ -172,9 +168,6 @@ class TeamTokenTest extends IntegrationTest
      * Test an invalid token raises a 403
      *
      * @anonymous To user unsetUserId() and resetUserId()
-     * @test
-     * @depends postTeam
-     * @depends postTeamToken
      *
      * @param Entity       $team
      * @param TokensEntity $token
@@ -184,6 +177,9 @@ class TeamTokenTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
     public function checkWrongJwtPath(Entity $team, TokensEntity $token): void
     {
         $this->unsetUserId();
@@ -201,12 +197,11 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test DELETE /teams/token
      *
-     * @test
-     * @depends postTeam
-     * @depends postTeamToken
-     *
      * @param Entity $team
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
     public function revokeTeamToken(Entity $team, TokensEntity $token): void
     {
         $this->deleteToken($team);
@@ -217,15 +212,14 @@ class TeamTokenTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function deleteTeam(Entity $team): void
     {
         if (Env::isProd()) {

@@ -61,16 +61,16 @@ trait TokenTrait
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('token_id', $token);
+        $this->assertObjectHasProperty('token_id', $token);
         $this->assertIsInt($token->getId(), 'token_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('resource', $token);
+        $this->assertObjectHasProperty('resource', $token);
         $this->assertEquals($entity->getResourceId(), $token->getResource());
 
-        $this->assertObjectHasAttribute('resource_id', $token);
+        $this->assertObjectHasProperty('resource_id', $token);
         $this->assertEquals($entity->getId(), $token->getResourceId());
 
-        $this->assertObjectHasAttribute('jwt', $token);
+        $this->assertObjectHasProperty('jwt', $token);
         $this->assertNotEmpty($token->getJwt());
 
         return $token;
@@ -114,16 +114,16 @@ trait TokenTrait
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('token_id', $token);
+        $this->assertObjectHasProperty('token_id', $token);
         $this->assertIsInt($token->getId(), 'token_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('resource', $token);
+        $this->assertObjectHasProperty('resource', $token);
         $this->assertEquals($entity->getResourceId(), $token->getResource());
 
-        $this->assertObjectHasAttribute('resource_id', $token);
+        $this->assertObjectHasProperty('resource_id', $token);
         $this->assertEquals($entity->getId(), $token->getResourceId());
 
-        $this->assertObjectHasAttribute('jwt', $token);
+        $this->assertObjectHasProperty('jwt', $token);
         $this->assertNotEmpty($token->getJwt());
 
         return $token;

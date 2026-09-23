@@ -19,6 +19,8 @@ use \Core\Exception\Range;
 use \Core\Env;
 
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class TeamOwnershipTest
@@ -44,14 +46,13 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Test POST /teams
      *
-     * @test
-     *
      * @return TeamsEntity
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
     public function postTeam(): TeamsEntity
     {
         return $this->postOneTeam(self::getTeamName());
@@ -60,14 +61,13 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Check only the initial owner
      *
-     * @test
-     * @depends postTeam
-     *
      * @param TeamsEntity $team
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function getOwnership1(TeamsEntity $team)
     {
         $ownershipEntities = $this->getOwnership($team);
@@ -82,15 +82,14 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Test POST /api/teams/{team_id}/ownership
      *
-     * @test
-     * @depends postTeam
-     *
      * @param TeamsEntity $team
      * @return OwnershipEntity
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function addOwnership(TeamsEntity $team): OwnershipEntity
     {
         try {
@@ -139,17 +138,15 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Unset owner #2 (using User #1 => should fail)
      *
-     * @test
-     * @depends postTeam
-     *
-     * @depends addOwnership
-     *
      * @param TeamsEntity $team
      * @param OwnershipEntity $ownership
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function unsetOwnershipFavoriteWrongOwner(TeamsEntity $team, OwnershipEntity $ownership)
     {
         try {
@@ -172,16 +169,15 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Unset owner #2 (using User #2 => should pass)
      *
-     * @test
-     * @depends postTeam
-     * @depends addOwnership
-     *
      * @param TeamsEntity $team
      * @param OwnershipEntity $ownership
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership)
     {
 
@@ -231,36 +227,36 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Check there are 2 owners
      *
-     * @test
-     * @depends postTeam
-     * @depends addOwnership
-     *
      * @param TeamsEntity $team
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function getOwnership2(TeamsEntity $team)
     {
         $ownershipEntities = $this->getOwnership($team);
         $this->assertCount(2, $ownershipEntities, "Expected only 1 ownership");
 
         $this->checkOwnership($ownershipEntities->current(), $team, $this->_userId);
-        $this->checkOwnership($ownershipEntities->next(), $team, self::USER_2);
+        $ownershipEntities->next();
+        $this->checkOwnership($ownershipEntities->current(), $team, self::USER_2);
     }
 
     /**
      * Test GET /api/teams/{$team->getTeamId()}/ownership/{ownership_id}
      *
-     * @test
-     * @depends postTeam
-     * @depends addOwnership
      * @param TeamsEntity $team
      * @param OwnershipEntity $ownership
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function checkOneOwnership(TeamsEntity $team, OwnershipEntity $ownership)
     {
         try {
@@ -298,15 +294,15 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Test GET /api/teams/{$team->getTeamId()}/ownership/{ownership_id}, negative ownership_id
      *
-     * @test
-     * @depends postTeam
-     * @depends addOwnership
      * @param TeamsEntity $team
      * @param OwnershipEntity $ownership
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function checkInvalidOwnership(TeamsEntity $team, OwnershipEntity $ownership)
     {
         try {
@@ -322,15 +318,15 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Test DELETE /api/teams/{team_id}/ownership
      *
-     * @test
-     * @depends postTeam
-     * @depends addOwnership
      * @param TeamsEntity $team
      * @param OwnershipEntity $ownership
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('addOwnership')]
     public function deleteOwnership(TeamsEntity $team, OwnershipEntity $ownership)
     {
         try {
@@ -349,14 +345,13 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Check only the initial owner is alone again
      *
-     * @test
-     * @depends postTeam
-     *
      * @param TeamsEntity $team
      * @throws Range
      * @throws Runtime
      * @throws \Core\Exception\NotFound
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function getOwnership3(TeamsEntity $team)
     {
         $ownershipEntities = $this->getOwnership($team);
@@ -373,16 +368,14 @@ class TeamOwnershipTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postTeam
-     *
      * @param TeamsEntity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
-     *
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function deleteTeam(TeamsEntity $team): void
     {
         if (Env::isProd()) {
@@ -455,16 +448,16 @@ class TeamOwnershipTest extends IntegrationTest
      */
     private function checkOwnership(OwnershipEntity $ownership, TeamsEntity $team, $user_id)
     {
-        $this->assertObjectHasAttribute('user_id', $ownership);
+        $this->assertObjectHasProperty('user_id', $ownership);
         $this->assertEquals($user_id, $ownership->getUserId(), 'user_id is not matching');
 
-        $this->assertObjectHasAttribute('team_id', $ownership);
+        $this->assertObjectHasProperty('team_id', $ownership);
         $this->assertEquals($team->getId(), $ownership->getTeamId(), 'team_id is not matching');
 
-        $this->assertObjectHasAttribute('resource', $ownership);
+        $this->assertObjectHasProperty('resource', $ownership);
         $this->assertEquals(self::RESOURCE, $ownership->getResource(), 'resource is not matching');
 
-        $this->assertObjectHasAttribute('organization_id', $ownership);
+        $this->assertObjectHasProperty('organization_id', $ownership);
         $this->assertNull($ownership->getOrganizationId(), 'organization_id is expected to be null');
     }
 

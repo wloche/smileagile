@@ -12,6 +12,9 @@ use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\BadResponseException;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class VoteUndoTest
@@ -29,8 +32,6 @@ class VoteUndoTest extends IntegrationTest
      *
      * @use \Tests\IntegrationTests\TeamTest::postTeam()
      *
-     * @test
-     *
      * @return \Teams\Entity
      *
      * @throws \Core\Exception\NotFound
@@ -39,9 +40,10 @@ class VoteUndoTest extends IntegrationTest
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
+    #[Test]
     public function initiateTeam(): \Teams\Entity
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest('postTeam');
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -56,9 +58,6 @@ class VoteUndoTest extends IntegrationTest
      *
      * @use \Tests\IntegrationTests\TeamTest::postTeam()
      *
-     * @test
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @return \Surveys\Entity
@@ -69,9 +68,11 @@ class VoteUndoTest extends IntegrationTest
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function initiateSurvey($team): \Surveys\Entity
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('postSurvey');
         $teamTest->setUp();
         $survey = $teamTest->postSurvey($team);
         $teamTest->tearDown();
@@ -84,9 +85,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * POST a valid vote
      *
-     * @test
-     * @depends initiateSurvey
-     *
      * @param \Surveys\Entity $survey Survey
      *
      * @return \Votes\Entity
@@ -95,6 +93,8 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
     public function postValidVote($survey): \Votes\Entity
     {
         list($happiness, $comment) = [4, 'POST: Super duper happy!'];
@@ -126,22 +126,22 @@ class VoteUndoTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('vote_id', $vote);
+        $this->assertObjectHasProperty('vote_id', $vote);
         $this->assertIsInt($vote->getVoteId(), 'vote_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('survey_id', $vote);
+        $this->assertObjectHasProperty('survey_id', $vote);
         $this->assertEquals($survey->getSurveyId(), $vote->getSurveyId());
 
-        $this->assertObjectHasAttribute('teammate_id', $vote);
+        $this->assertObjectHasProperty('teammate_id', $vote);
         $this->assertNull($vote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
 
-        $this->assertObjectHasAttribute('happiness', $vote);
+        $this->assertObjectHasProperty('happiness', $vote);
         $this->assertEquals($happiness, $vote->getHappiness());
 
-        $this->assertObjectHasAttribute('comment', $vote);
+        $this->assertObjectHasProperty('comment', $vote);
         $this->assertEquals($comment, $vote->getComment());
 
-        $this->assertObjectHasAttribute('undo_token', $vote);
+        $this->assertObjectHasProperty('undo_token', $vote);
 
         return $vote;
     }
@@ -150,10 +150,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * PUT (re-vote) a valid vote
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends postValidVote
-     *
      * @param \Surveys\Entity $survey Survey
      * @param \Votes\Entity   $vote   Vote
      *
@@ -163,6 +159,9 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('postValidVote')]
     public function undoPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
     {
         return $this->putVote($survey, $vote, [5, 'PUT: Incredibly super happy!']);
@@ -171,10 +170,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * PUT (re-vote) again a valid vote
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends undoPostValidVote
-     *
      * @param \Surveys\Entity $survey Survey
      * @param \Votes\Entity   $vote   Vote
      *
@@ -184,6 +179,9 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('undoPostValidVote')]
     public function undoAgainPostValidVote(\Surveys\Entity $survey, \Votes\Entity $vote): \Votes\Entity
     {
         return $this->putVote($survey, $vote, [5, 'PUT 2: Incredibly super happy!']);
@@ -192,10 +190,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * PUT (re-vote) again a prior token
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends undoPostValidVote
-     *
      * @param \Surveys\Entity $survey Survey
      * @param \Votes\Entity   $vote  s Vote
      *
@@ -203,6 +197,9 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('undoPostValidVote')]
     public function undoAgainPostUsedToken(\Surveys\Entity $survey, \Votes\Entity $vote)
     {
         try {
@@ -216,10 +213,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity $team
      *
@@ -227,9 +220,12 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('closeSurvey');
         $teamTest->setUp();
         $teamTest->closeSurvey($survey, $team);
         $teamTest->tearDown();
@@ -238,10 +234,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * POST a valid vote
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends undoAgainPostValidVote
-     *
      * @param \Surveys\Entity $survey Survey
      * @param \Votes\Entity $vote Vote
      *
@@ -249,6 +241,9 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('undoAgainPostValidVote')]
     public function undoPostClosedSurvey(\Surveys\Entity $survey, \Votes\Entity $vote)
     {
         try {
@@ -263,10 +258,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity $team
      *
@@ -274,9 +265,12 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('reOpenSurvey');
         $teamTest->setUp();
         $teamTest->reOpenSurvey($survey, $team);
         $teamTest->tearDown();
@@ -287,7 +281,7 @@ class VoteUndoTest extends IntegrationTest
      *
      * @return array
      */
-    public function invalidVotesProvider(): array
+    public static function invalidVotesProvider(): array
     {
         return [
             [-1, 'Cannot handle negative vote!', 416],
@@ -302,17 +296,16 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Serial invalid vote poster :)
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends undoAgainPostValidVote
-     * @dataProvider invalidVotesProvider
-     *
      * @param int             $happiness Happiness (from invalidVotesProvider())
      * @param string          $comment   Comment (from invalidVotesProvider())
      * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
      * @param \Surveys\Entity $survey    Survey
      * @param \Votes\Entity   $vote      Vote
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('undoAgainPostValidVote')]
+    #[DataProvider('invalidVotesProvider')]
     public function undoPostInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
     {
         try {
@@ -326,15 +319,14 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Delete Votes
      *
-     * @test
-     * @depends initiateSurvey
-     *
      * @param \Surveys\Entity $survey
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
     public function deleteVotes($survey): void
     {
         if (Env::isProd()) {
@@ -348,11 +340,6 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
-     *
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity   $team
      *
@@ -360,9 +347,12 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function finalizeSurvey($survey, $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('deleteSurvey');
         $teamTest->setUp();
         $teamTest->deleteSurvey($survey, $team);
         $teamTest->tearDown();
@@ -371,19 +361,17 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function finalizeTeam($team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();
@@ -428,25 +416,25 @@ class VoteUndoTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-//        $this->assertObjectHasAttribute('vote_id', $reVote);
+//        $this->assertObjectHasProperty('vote_id', $reVote);
 //        $this->assertIsInt($reVote->getVoteId(), 'vote_id is supposed to be an INT');
 //        $this->assertEquals($vote->getVoteId(), $reVote->getVoteId());
 
-        $this->assertObjectHasAttribute('survey_id', $reVote);
+        $this->assertObjectHasProperty('survey_id', $reVote);
         $this->assertEquals($survey->getSurveyId(), $reVote->getSurveyId());
 
-        $this->assertObjectHasAttribute('teammate_id', $reVote);
+        $this->assertObjectHasProperty('teammate_id', $reVote);
         $this->assertNull($reVote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
 
-        $this->assertObjectHasAttribute('happiness', $reVote);
+        $this->assertObjectHasProperty('happiness', $reVote);
         $this->assertEquals($happiness, $reVote->getHappiness());
 
-        $this->assertObjectHasAttribute('comment', $reVote);
+        $this->assertObjectHasProperty('comment', $reVote);
         $this->assertEquals($comment, $reVote->getComment());
 
-        $this->assertObjectHasAttribute('undo_token', $reVote);
+        $this->assertObjectHasProperty('undo_token', $reVote);
         $this->assertNotEquals($vote->getUndoToken(), $reVote->getUndoToken());
-        $this->assertRegExp('/[a-z0-9]{36}/', $reVote->getUndoToken());
+        $this->assertMatchesRegularExpression('/[a-z0-9]{36}/', $reVote->getUndoToken());
 
         return $reVote;
     }

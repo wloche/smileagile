@@ -14,6 +14,8 @@ use Settings\Entity;
 use \Core\Exception\Range;
 use \Core\Env;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class SettingTest
@@ -31,13 +33,13 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings
      *
-     * @test
      * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function getSettings(): Entity
     {
         $response = $this->getHttp()->get('/api/settings');
@@ -56,11 +58,11 @@ class SettingTest extends IntegrationTest
         foreach ($json as $item) {
             $setting = new \Settings\Entity($item);
             $this->assertIsInt($setting->getId());
-            $this->assertObjectHasAttribute('domain', $setting);
+            $this->assertObjectHasProperty('domain', $setting);
             $this->assertIsString($setting->getDomain());
-            $this->assertObjectHasAttribute('key', $setting);
+            $this->assertObjectHasProperty('key', $setting);
             $this->assertIsString($setting->getKey());
-            $this->assertObjectHasAttribute('value', $setting);
+            $this->assertObjectHasProperty('value', $setting);
         }
 
         return $setting;
@@ -70,14 +72,14 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @test
-     * @depends getSettings
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('getSettings')]
     public function getOneSetting(Entity $setting): void
     {
         $this->getSettingById($setting);
@@ -86,14 +88,14 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings/:domain
      *
-     * @test
-     * @depends getSettings
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('getSettings')]
     public function getSettingsByDomain(Entity $setting): void
     {
         $settings = $this->getSettingByDomain($setting);
@@ -104,14 +106,14 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings/:domain/:key
      *
-     * @test
-     * @depends getSettings
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('getSettings')]
     public function getSettingsByDomainAndKey(Entity $setting): void
     {
         $this->getSettingByDomainAndKey($setting);
@@ -120,12 +122,11 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings/env/is_under_maintenance with no token => should work
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function getSettingsByEnvAndIsUnderMaintenance(): void
     {
         $this->unsetUserId();
@@ -143,11 +144,10 @@ class SettingTest extends IntegrationTest
     /**
      * Test GET /api/settings/database/version with no token => should work
      *
-     * @test
-     *
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
     public function getSettingsByDatabaseAndVersion(): void
     {
         $this->unsetUserId();
@@ -164,11 +164,10 @@ class SettingTest extends IntegrationTest
     /**
      * Test PATCH /api/settings/env/is_under_maintenance with no token => should work
      *
-     * @test
-     *
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
     public function updateSettingByEnvAndIsUnderMaintenance1(): void
     {
         $this->unsetUserId();
@@ -186,11 +185,10 @@ class SettingTest extends IntegrationTest
     /**
      * Test PATCH /api/settings/env/is_under_maintenance with no token => should work
      *
-     * @test
-     *
      * @throws Range
      * @throws Runtime
      */
+    #[Test]
     public function updateSettingByEnvAndIsUnderMaintenance0(): void
     {
         $this->unsetUserId();

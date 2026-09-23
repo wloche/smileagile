@@ -12,6 +12,8 @@ use Core\Exception;
 use Core\Exception\Range;
 use Tests\Core\UnitTest;
 use Tokens\Entity;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class TokenTest
@@ -34,7 +36,7 @@ class TokenTest extends UnitTest
      *
      * @return array
      */
-    public function resourcesProvider(): array
+    public static function resourcesProvider(): array
     {
         $provider = [];
         foreach (Acl::RESOURCES as $resource) {
@@ -53,9 +55,8 @@ class TokenTest extends UnitTest
 
     /**
      * Test missing `resource` attribute
-     *
-     * @test
      */
+    #[Test]
     public function missingResource(): void
     {
         try {
@@ -68,9 +69,8 @@ class TokenTest extends UnitTest
 
     /**
      * Test empty token
-     *
-     * @test
      */
+    #[Test]
     public function emptyResources(): void
     {
         $entity = new Entity([], true);
@@ -83,12 +83,11 @@ class TokenTest extends UnitTest
     /**
      * Test Valid and Invalid Resources
      *
-     * @test
-     * @dataProvider resourcesProvider
-     *
      * @param ?string $resource  Tested resource
      * @param bool $valid Is the tested role valid?
      */
+    #[Test]
+    #[DataProvider('resourcesProvider')]
     public function validAndInvalidResources(?string $resource, bool $valid): void
     {
         try {

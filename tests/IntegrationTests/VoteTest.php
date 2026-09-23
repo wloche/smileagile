@@ -13,6 +13,9 @@ use GuzzleHttp\Exception\BadResponseException;
 use PHPUnit\Framework\TestCase;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class VoteTest
@@ -30,8 +33,6 @@ class VoteTest extends IntegrationTest
      *
      * @use \Tests\IntegrationTests\TeamTest::postTeam()
      *
-     * @test
-     *
      * @return \Teams\Entity
      *
      * @throws \Core\Exception\NotFound
@@ -40,9 +41,10 @@ class VoteTest extends IntegrationTest
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
+    #[Test]
     public function initiateTeam(): \Teams\Entity
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest('postTeam');
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -57,9 +59,6 @@ class VoteTest extends IntegrationTest
      *
      * @use \Tests\IntegrationTests\TeamTest::postTeam()
      *
-     * @test
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @return \Surveys\Entity
@@ -70,9 +69,11 @@ class VoteTest extends IntegrationTest
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function initiateSurvey($team): \Surveys\Entity
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('postSurvey');
         $teamTest->setUp();
         $survey = $teamTest->postSurvey($team);
         $teamTest->tearDown();
@@ -87,7 +88,7 @@ class VoteTest extends IntegrationTest
      *
      * @return array
      */
-    public function validVotesProvider(): array
+    public static function validVotesProvider(): array
     {
         return [
             [4, 'Super duper happy!'],
@@ -104,10 +105,6 @@ class VoteTest extends IntegrationTest
     /**
      * Serial valid vote poster :)
      *
-     * @test
-     * @depends      initiateSurvey
-     * @dataProvider validVotesProvider
-     *
      * @param int $happiness Happiness (from invalidVotesProvider())
      * @param string $comment Comment (from invalidVotesProvider())
      * @param \Surveys\Entity $survey Survey
@@ -118,6 +115,9 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[DataProvider('validVotesProvider')]
     public function postValidVotes($happiness, $comment, $survey): \Votes\Entity
     {
         try {
@@ -148,23 +148,23 @@ class VoteTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('vote_id', $vote);
+        $this->assertObjectHasProperty('vote_id', $vote);
         $this->assertIsInt($vote->getVoteId(), 'vote_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('survey_id', $vote);
+        $this->assertObjectHasProperty('survey_id', $vote);
         $this->assertEquals($survey->getSurveyId(), $vote->getSurveyId());
 
-        $this->assertObjectHasAttribute('teammate_id', $vote);
+        $this->assertObjectHasProperty('teammate_id', $vote);
         $this->assertNull($vote->getTeammateId(), 'teammate_id must be null as votes are anonymous');
 
-        $this->assertObjectHasAttribute('happiness', $vote);
+        $this->assertObjectHasProperty('happiness', $vote);
         $this->assertEquals($happiness, $vote->getHappiness());
 
-        $this->assertObjectHasAttribute('comment', $vote);
+        $this->assertObjectHasProperty('comment', $vote);
         $this->assertEquals($comment, $vote->getComment());
 
-        $this->assertObjectHasAttribute('undo_token', $vote);
-        $this->assertRegExp('/[a-z0-9]{36}/', $vote->getUndoToken());
+        $this->assertObjectHasProperty('undo_token', $vote);
+        $this->assertMatchesRegularExpression('/[a-z0-9]{36}/', $vote->getUndoToken());
 
         return $vote;
     }
@@ -174,7 +174,7 @@ class VoteTest extends IntegrationTest
      *
      * @return array
      */
-    public function invalidVotesProvider(): array
+    public static function invalidVotesProvider(): array
     {
         return [
             [-1, 'Cannot handle negative vote!', 416],
@@ -189,15 +189,14 @@ class VoteTest extends IntegrationTest
     /**
      * Serial invalid vote poster :)
      *
-     * @test
-     * @depends initiateSurvey
-     * @dataProvider invalidVotesProvider
-     *
      * @param int             $happiness Happiness (from invalidVotesProvider())
      * @param string          $comment   Comment (from invalidVotesProvider())
      * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
      * @param \Surveys\Entity $survey    Survey
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[DataProvider('invalidVotesProvider')]
     public function postInvalidVotes($happiness, $comment, $errorCode, $survey): void
     {
         try {
@@ -217,9 +216,8 @@ class VoteTest extends IntegrationTest
 
     /**
      * Invalid survey UUID vote
-     *
-     * @test
      */
+    #[Test]
     public function postInvalidSurveyUuid(): void
     {
         try {
@@ -239,16 +237,14 @@ class VoteTest extends IntegrationTest
     /**
      * Get the morale chart for the team (no closed survey)
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function getEmptyChart(\Teams\Entity $team): void
     {
         $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=just-be-happy.png");
@@ -266,16 +262,14 @@ class VoteTest extends IntegrationTest
     /**
      * Get no comments for the team (no closed survey)
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      * s
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function getNoComments(\Teams\Entity $team): void
     {
         $response = $this->getHttp()->get("/views/teams/{$team->getId()}/comments");
@@ -290,10 +284,6 @@ class VoteTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity $team
      *
@@ -301,9 +291,12 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function closeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('closeSurvey');
         $teamTest->setUp();
         $teamTest->closeSurvey($survey, $team);
         $teamTest->tearDown();
@@ -311,10 +304,6 @@ class VoteTest extends IntegrationTest
 
     /**
      * Serial valid vote poster... but on closed survey
-     *
-     * @test
-     * @depends      initiateSurvey
-     * @dataProvider validVotesProvider
      *
      * @param int $happiness Happiness (from invalidVotesProvider())
      * @param string $comment Comment (from invalidVotesProvider())
@@ -324,6 +313,9 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[DataProvider('validVotesProvider')]
     public function postValidVotesOnClosedSurvey($happiness, $comment, \Surveys\Entity $survey): void
     {
         try {
@@ -342,16 +334,14 @@ class VoteTest extends IntegrationTest
     /**
      * Get the morale chart for the team
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function getChart(\Teams\Entity $team): void
     {
         $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=just-be-happy.png");
@@ -369,16 +359,14 @@ class VoteTest extends IntegrationTest
     /**
      * Get the comments for the team
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      * s
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function getComments(\Teams\Entity $team): void
     {
         $response = $this->getHttp()->get("/views/teams/{$team->getId()}/comments");
@@ -393,10 +381,6 @@ class VoteTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity $team
      *
@@ -404,9 +388,12 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function reOpenSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('reOpenSurvey');
         $teamTest->setUp();
         $teamTest->reOpenSurvey($survey, $team);
         $teamTest->tearDown();
@@ -415,15 +402,14 @@ class VoteTest extends IntegrationTest
     /**
      * Delete Votes
      *
-     * @test
-     * @depends initiateSurvey
-     *
      * @param \Surveys\Entity $survey
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
     public function deleteVotes($survey): void
     {
         if (Env::isProd()) {
@@ -437,11 +423,6 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
-     *
-     * @depends initiateSurvey
-     * @depends initiateTeam
-     *
      * @param \Surveys\Entity $survey
      * @param \Teams\Entity   $team
      *
@@ -449,9 +430,12 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    #[Depends('initiateTeam')]
     public function finalizeSurvey($survey, $team): void
     {
-        $teamTest = new SurveyTest();
+        $teamTest = new SurveyTest('deleteSurvey');
         $teamTest->setUp();
         $teamTest->deleteSurvey($survey, $team);
         $teamTest->tearDown();
@@ -460,19 +444,17 @@ class VoteTest extends IntegrationTest
     /**
      * Finishing Votes testing by deleting a team
      *
-     * @test
-     *
-     * @depends initiateTeam
-     *
      * @param \Teams\Entity $team
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiateTeam')]
     public function finalizeTeam($team): void
     {
-        $teamTest = new TeamTest();
+        $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();

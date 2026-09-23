@@ -61,16 +61,16 @@ trait SettingTrait
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('setting_id', $setting);
+        $this->assertObjectHasProperty('setting_id', $setting);
         $this->assertIsInt($setting->getSettingId(), 'setting_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('domain', $setting);
+        $this->assertObjectHasProperty('domain', $setting);
         $this->assertEquals($data['domain'], $setting->getDomain());
 
-        $this->assertObjectHasAttribute('key', $setting);
+        $this->assertObjectHasProperty('key', $setting);
         $this->assertEquals($data['key'], $setting->getKey());
 
-        $this->assertObjectHasAttribute('value', $setting);
+        $this->assertObjectHasProperty('value', $setting);
         $this->assertEquals($data['value'], $setting->getValue());
 
         return $setting;
@@ -117,13 +117,13 @@ trait SettingTrait
             $this->assertEquals($setting->getId(), $retSetting->getId());
         }
 
-        $this->assertObjectHasAttribute('domain', $retSetting);
+        $this->assertObjectHasProperty('domain', $retSetting);
         $this->assertEquals($setting->getDomain(), $retSetting->getDomain());
 
-        $this->assertObjectHasAttribute('key', $retSetting);
+        $this->assertObjectHasProperty('key', $retSetting);
         $this->assertEquals($setting->getKey(), $retSetting->getKey());
 
-        $this->assertObjectHasAttribute('value', $retSetting);
+        $this->assertObjectHasProperty('value', $retSetting);
         $this->assertEquals($setting->getValue(), $retSetting->getValue());
     }
 
@@ -160,15 +160,15 @@ trait SettingTrait
             $this->assertEquals($setting->getId(), $retSetting->getId());
         }
 
-        $this->assertObjectHasAttribute('domain', $retSetting);
+        $this->assertObjectHasProperty('domain', $retSetting);
         $this->assertIsString($retSetting->getDomain());
         $this->assertEquals($domain, $retSetting->getDomain());
 
-        $this->assertObjectHasAttribute('key', $retSetting);
+        $this->assertObjectHasProperty('key', $retSetting);
         $this->assertIsString($retSetting->getKey());
         $this->assertEquals($key, $retSetting->getKey());
 
-        $this->assertObjectHasAttribute('value', $retSetting);
+        $this->assertObjectHasProperty('value', $retSetting);
         $this->assertIsString($retSetting->getValue());
         if ($assertValue) {
             $this->assertEquals($setting->getValue(), $retSetting->getValue());
@@ -207,7 +207,7 @@ trait SettingTrait
         foreach ($json as $data) {
             $entity = Entity::factory()->fromArray($data);
 
-            $this->assertObjectHasAttribute('domain', $entity);
+            $this->assertObjectHasProperty('domain', $entity);
             $this->assertIsString($entity->getDomain());
             $this->assertEquals($domain, $entity->getDomain());
 
