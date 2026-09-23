@@ -332,13 +332,13 @@ When browsing to http://localhost:8080/health, you should have this output:
 {
    "app":{
       "name":"Smile Agile",
-      "version":"0.68.0",
-      "message":"Application is running, v0.68.0",
+      "version":"0.70.0",
+      "message":"Application is running, v0.70.0",
       "success":true
    },
    "database":{
       "message":"Database is connected",
-      "version":"13",
+      "version":"14",
       "success":true
    },
    "environment":{
