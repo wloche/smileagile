@@ -11,6 +11,8 @@ use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Fig\Http\Message\StatusCodeInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Trait CheckPagesAreAccessibleTrait
@@ -43,21 +45,18 @@ trait CheckPagesAreAccessibleTrait
      *
      * @return array
      */
-    public function accessiblePagesProvider(): array
+    public static function accessiblePagesProvider(): array
     {
         try {
-            $accessiblePagesConstant = new \ReflectionClassConstant(get_class($this), 'ACCESSIBLE_PAGES_PROVIDER');
+            $accessiblePagesConstant = new \ReflectionClassConstant(static::class, 'ACCESSIBLE_PAGES_PROVIDER');
             return $accessiblePagesConstant->getValue();
         } catch (\ReflectionException $e) {
-            $this->markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
+            self::markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
         }
     }
 
     /**
      * Check the Page/URI is NOT accessible
-     *
-     * @test
-     * @dataProvider accessiblePagesProvider
      *
      * @param string $url      URL to be tested from @see accessiblePagesProvider()
      * @param bool $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
@@ -68,6 +67,8 @@ trait CheckPagesAreAccessibleTrait
      * @throws Runtime
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
+    #[Test]
+    #[DataProvider('accessiblePagesProvider')]
     public function checkPageIsAccessible(string $url, bool $isAuth = false, bool $keepUser = false): void
     {
         try {
@@ -94,15 +95,15 @@ trait CheckPagesAreAccessibleTrait
             $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
             //--- Checks the service name is in the title
-            $this->assertRegExp('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertMatchesRegularExpression('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
             //--- Checks the service name is NOT TWICE in the title
-            $this->assertNotRegExp('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertDoesNotMatchRegularExpression('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
 
             if (strpos($url, '/auth') === false) {
-                $this->assertNotRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertDoesNotMatchRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
             } else {
                 //--- Auth page requested!
-                $this->assertRegExp('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertMatchesRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
             }
         }
 

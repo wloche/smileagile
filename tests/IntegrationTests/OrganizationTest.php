@@ -16,6 +16,8 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Core\Exception\Runtime;
 use \Core\Exception\Range;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class OrganizationTest
@@ -49,14 +51,13 @@ class OrganizationTest extends IntegrationTest
     /**
      * Test POST /organizations
      *
-     * @test
-     *
      * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function postOrganization(): Entity
     {
         return $this->postOneOrganization(self::getOrganizationName());
@@ -67,16 +68,14 @@ class OrganizationTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postOrganization
-     *
      * @param Entity $organization
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
+    #[Test]
+    #[Depends('postOrganization')]
     public function deleteOrganization(Entity $organization): void
     {
         if (Env::isProd()) {

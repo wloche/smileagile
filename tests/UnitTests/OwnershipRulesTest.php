@@ -10,6 +10,8 @@ namespace Tests\UnitTests;
 use Ownership\Rules;
 use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class OwnershipRulesTest
@@ -24,7 +26,7 @@ class OwnershipRulesTest extends UnitTest
      *
      * @return array
      */
-    public function restrictedEmailsProvider(): array
+    public static function restrictedEmailsProvider(): array
     {
         return [
             ['will@me.fr'],
@@ -45,13 +47,12 @@ class OwnershipRulesTest extends UnitTest
     /**
      * Test restricted emails
      *
-     * @test
-     * @dataProvider restrictedEmailsProvider
-     *
      * @param string $email Tested email
      *
      * @throws Runtime
      */
+    #[Test]
+    #[DataProvider('restrictedEmailsProvider')]
     public function validVersionFromString(string $email): void
     {
         $this->assertTrue(Rules::isRestrictedDomainNames($email));
@@ -62,7 +63,7 @@ class OwnershipRulesTest extends UnitTest
      *
      * @return array
      */
-    public function unrestrictedEmailsProvider(): array
+    public static function unrestrictedEmailsProvider(): array
     {
         return [
             ['wilfried.loche@adp.com'],
@@ -76,11 +77,10 @@ class OwnershipRulesTest extends UnitTest
     /**
      * Test unrestricted emails
      *
-     * @test
-     * @dataProvider unrestrictedEmailsProvider
-     *
      * @param string $email Tested email
      */
+    #[Test]
+    #[DataProvider('unrestrictedEmailsProvider')]
     public function invalidVersionFromString(string $email): void
     {
         $this->assertFalse(Rules::isRestrictedDomainNames($email));
@@ -88,9 +88,8 @@ class OwnershipRulesTest extends UnitTest
 
     /**
      * Test Rules::getRestrictedDomainNames()
-     *
-     * @test
      */
+    #[Test]
     public function getRestrictedDomainNames(): void
     {
         $this->assertIsArray(Rules::getRestrictedDomainNames());

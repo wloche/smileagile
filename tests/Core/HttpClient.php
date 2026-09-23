@@ -12,6 +12,7 @@ namespace Tests\Core;
 use PDO;
 use Auth\Jwt;
 use GuzzleHttp\Cookie\CookieJar;
+use GuzzleHttp\Cookie\SetCookie;
 use GuzzleHttp\Psr7;
 use \GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\TestCase;
@@ -125,7 +126,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withTest(TestCase $testCase): self
     {
-        $this->_testName = str_replace('\\', '_', get_class($testCase)) . '_' . $testCase->getName();
+        $this->_testName = str_replace('\\', '_', get_class($testCase)) . '_' . $testCase->nameWithDataSet();
         return $this;
     }
 
@@ -149,10 +150,17 @@ class HttpClient extends \GuzzleHttp\Client
             ->withUser($this->_user)
             ->withDb($this->_db);
 
-        return CookieJar::fromArray(
-            ['token' => (string) $jwt],
-            $this->_domainName
-        );
+        //--- Host-only, as set by the app (no Domain attribute), so the app's Set-Cookie replaces it (f.e. on logout)
+        $cookieJar = new CookieJar();
+        $cookieJar->setCookie(new SetCookie([
+            'Domain'   => $this->_domainName,
+            'Name'     => 'token',
+            'Value'    => (string) $jwt,
+            'Discard'  => true,
+            'HostOnly' => true,
+        ]));
+
+        return $cookieJar;
     }
 
 }

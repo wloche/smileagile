@@ -13,6 +13,8 @@ use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
 use Ownership\Entity;
 use Ownership\Entities;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class OwnershipTest
@@ -24,9 +26,8 @@ class OwnershipTest extends UnitTest
 
     /**
      * Test Empty Ownership
-     *
-     * @test
      */
+    #[Test]
     public function emptyOwnership(): void
     {
         try {
@@ -56,7 +57,7 @@ class OwnershipTest extends UnitTest
      *
      * @return array
      */
-    public function validOwnershipProvider(): array
+    public static function validOwnershipProvider(): array
     {
         return [
             [['ownership_id' => 15, 'user_id' => 156, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 453, 'organization_id' => null, 'is_favorite' => 0]],
@@ -69,11 +70,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test Valid ownerships
      *
-     * @test
-     * @dataProvider validOwnershipProvider
-     *
      * @param array $data Comes from @see validOwnershipProvider()
      */
+    #[Test]
+    #[DataProvider('validOwnershipProvider')]
     public function validAndInvalidRoles($data): void
     {
         try {
@@ -102,7 +102,7 @@ class OwnershipTest extends UnitTest
      *
      * @return array
      */
-    public function invalidOwnershipProvider(): array
+    public static function invalidOwnershipProvider(): array
     {
         return [
             //- Null resource
@@ -160,13 +160,12 @@ class OwnershipTest extends UnitTest
     /**
      * Test Invalid ownerships
      *
-     * @test
-     * @dataProvider invalidOwnershipProvider
-     *
      * @param array  $data             Comes from @see invalidOwnershipProvider()
      * @param array  $exceptionClass   Comes from @see invalidOwnershipProvider()
      * @param string $exceptionMessage Comes from @see invalidOwnershipProvider()
      */
+    #[Test]
+    #[DataProvider('invalidOwnershipProvider')]
     public function invalidAndInvalidRoles($data, $exceptionClass, $exceptionMessage): void
     {
         try {
@@ -181,11 +180,11 @@ class OwnershipTest extends UnitTest
     /**
      * Test an empty Entities
      *
-     * @test
      * @throws Exception\NotImplemented
      * @throws Runtime
      * @throws \ReflectionException
      */
+    #[Test]
     public function emptyEntities(): void
     {
         $entities = new Entities();
@@ -236,10 +235,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test teams owners
      *
-     * @test
      * @throws Runtime
      * @throws Exception\Range
      */
+    #[Test]
     public function checkTeamsOwners()
     {
         $entities = $this->getEntities();
@@ -256,10 +255,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test organizations owners
      *
-     * @test
      * @throws Runtime
      * @throws Exception\Range
      */
+    #[Test]
     public function checkOrganizationsOwners()
     {
         $entities = $this->getEntities();

@@ -33,10 +33,10 @@
         }
     },
     "require-dev": {
-        "phpunit/phpunit": "*",
-        "zircote/swagger-php": "^3.0",
+        "phpunit/phpunit": "^13.3",
+        "zircote/swagger-php": "^6.10",
         "ext-curl": "*",
-        "aws/aws-sdk-php": "*",
+        "aws/aws-sdk-php": "^3.397",
         "ext-xdebug": "*"
     },
     "scripts": {

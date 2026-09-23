@@ -93,7 +93,7 @@ abstract class Sequence implements \Iterator, \Countable
 //        return $s;
 //    }
 
-    public function current()
+    public function current(): mixed
     {
         if ($this->seq[$this->index] instanceof SequenceItem) {
             return $this->seq[$this->index];
@@ -102,7 +102,7 @@ abstract class Sequence implements \Iterator, \Countable
         return new SequenceItem($this->seq[$this->index]);
     }
 
-    public function next()
+    public function next(): void
     {
         ++$this->index;
     }
@@ -112,12 +112,12 @@ abstract class Sequence implements \Iterator, \Countable
         return $this->index;
     }
 
-    public function valid()
+    public function valid(): bool
     {
         return isset($this->seq[$this->index]);
     }
 
-    public function rewind()
+    public function rewind(): void
     {
         $this->init();
         $this->index = 0;

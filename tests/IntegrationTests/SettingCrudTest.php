@@ -14,6 +14,8 @@ use GuzzleHttp\Exception\ClientException;
 use Settings\Entity;
 use \Core\Exception\Range;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class SettingCrudTest
@@ -45,12 +47,11 @@ class SettingCrudTest extends IntegrationTest
      *
      * Expected 200, []
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function getSettingsByEmptyDomain()
     {
         $response = $this->getHttp()->get('/api/settings/' . self::TEST_DOMAIN);
@@ -73,12 +74,11 @@ class SettingCrudTest extends IntegrationTest
      *
      * Expected 404
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function getSettingsByEmptyDomainKey()
     {
         try {
@@ -94,12 +94,11 @@ class SettingCrudTest extends IntegrationTest
      *
      * Expected 404
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function postSettingTest1(): Entity
     {
         try {
@@ -120,12 +119,11 @@ class SettingCrudTest extends IntegrationTest
      *
      * Expected 404
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function rePostSettingTest1()
     {
         try {
@@ -145,14 +143,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function getOneSetting1(Entity $setting): void
     {
         $this->getSettingById($setting);
@@ -161,14 +159,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function getOneSettingByDomain(Entity $setting): void
     {
         $settings = $this->getSettingByDomain($setting);
@@ -181,12 +179,11 @@ class SettingCrudTest extends IntegrationTest
      *
      * Expected 404
      *
-     * @test
-     *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function postSettingTest2(): Entity
     {
         try {
@@ -205,14 +202,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest2
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest2')]
     public function getOneSetting2(Entity $setting): void
     {
         $this->getSettingById($setting);
@@ -222,34 +219,35 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
-     * @depends postSettingTest2
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
+    #[Depends('postSettingTest2')]
     public function getTwoSettingByDomain(Entity $setting1, Entity $setting2): void
     {
         $settings = $this->getSettingByDomain($setting1);
         $this->assertCount(2, $settings);
         $this->assertEquals($setting1, $settings->current());
-        $this->assertEquals($setting2, $settings->next());
+        $settings->next();
+        $this->assertEquals($setting2, $settings->current());
     }
 
     /**
      * Test PUT /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function updateSetting1(Entity $setting): void
     {
         $setting = clone $setting;
@@ -260,14 +258,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test PUT /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function updateSetting1NokId(Entity $setting): void
     {
         try {
@@ -283,14 +281,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test PUT /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function updateSetting1NokDomain(Entity $setting): void
     {
         try {
@@ -305,14 +303,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test PUT /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function updateSetting1NokKey(Entity $setting): void
     {
         try {
@@ -328,14 +326,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test DELETE /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function deleteSetting1(Entity $setting): void
     {
         $this->deleteOneSetting($setting);
@@ -344,14 +342,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test DELETE /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest2
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest2')]
     public function deleteSetting2(Entity $setting): void
     {
         $this->deleteOneSetting($setting);
@@ -360,14 +358,14 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test (again) DELETE /api/settings/:id
      *
-     * @test
-     * @depends postSettingTest1
      * @param Entity $setting
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postSettingTest1')]
     public function reDeleteSetting1(Entity $setting): void
     {
         try {

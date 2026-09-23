@@ -48,7 +48,7 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @throws Runtime
      */
-    final public function __construct($options = self::KEEP_INDEXES, \PDO $database = null)
+    final public function __construct($options = self::KEEP_INDEXES, ?\PDO $database = null)
     {
         $this->setOptions($options);
         if (null !== $database) {
@@ -178,7 +178,7 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function current()
+    final public function current(): mixed
     {
         return current($this->_entities);
     }
@@ -186,15 +186,15 @@ abstract class Entities implements \Iterator, \Countable
     /**
      * @inheritDoc
      */
-    final public function next()
+    final public function next(): void
     {
-        return next($this->_entities);
+        next($this->_entities);
     }
 
     /**
      * @inheritDoc
      */
-    final public function key()
+    final public function key(): mixed
     {
         return key($this->_entities);
     }
@@ -226,7 +226,7 @@ abstract class Entities implements \Iterator, \Countable
      * @throws Exception\NotImplemented
      * @throws \ReflectionException
      */
-    final public function toArray(string $col = null): array
+    final public function toArray(?string $col = null): array
     {
          $res = [];
         /** @var $entity \Roles\Entity */

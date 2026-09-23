@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<phpunit bootstrap="vendor/autoload.php" colors="true" convertWarningsToExceptions="false" convertNoticesToExceptions="false">
-   <php>
-        <ini name="error_reporting" value="-1" />
-        <ini name="xdebug.mode" value="coverage" />
-        <env name="XDEBUG_MODE" value="coverage" />
-    </php>
-
-    <testsuites>
-        <testsuite name="REST API Integration Tests Suite">
-            <directory suffix="Test.php">./tests/IntegrationTests/</directory>
-        </testsuite>
-
-        <testsuite name="REST API Unit Tests Suite">
-            <directory suffix="Test.php">./tests/UnitTests/</directory>
-        </testsuite>
-    </testsuites>
-
-    <filter>
-        <whitelist processUncoveredFilesFromWhitelist="true">
-            <directory suffix=".php">./src/</directory>
-        </whitelist>
-    </filter>
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
+  <php>
+    <ini name="error_reporting" value="-1"/>
+    <env name="XDEBUG_MODE" value="coverage"/>
+  </php>
+  <testsuites>
+    <testsuite name="REST API Integration Tests Suite">
+      <directory suffix="Test.php">./tests/IntegrationTests/</directory>
+    </testsuite>
+    <testsuite name="REST API Unit Tests Suite">
+      <directory suffix="Test.php">./tests/UnitTests/</directory>
+    </testsuite>
+  </testsuites>
+  <source>
+    <include>
+      <directory suffix=".php">./src/</directory>
+    </include>
+  </source>
 </phpunit>

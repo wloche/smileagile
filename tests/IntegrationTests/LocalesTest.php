@@ -8,6 +8,7 @@
 namespace Tests\IntegrationTests;
 
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class LocalesTest
@@ -30,9 +31,8 @@ class LocalesTest extends IntegrationTest
 
     /**
      * Test GET /api/locales
-     *
-     * @test
      */
+    #[Test]
     public function getLocales(): void
     {
         $response = $this->getHttp()->get('/api/locales');

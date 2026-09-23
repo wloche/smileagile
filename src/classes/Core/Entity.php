@@ -59,7 +59,7 @@ abstract class Entity implements \ArrayAccess
      * @param mixed $offset
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet($offset): mixed
     {
         return $this->toArray()[$offset];
     }
@@ -161,8 +161,8 @@ abstract class Entity implements \ArrayAccess
 
         $reflect = new \ReflectionClass($this);
 
+        $getter = 'get' . self::toSnakeCase($attribute);
         try {
-            $getter = 'get' . self::toSnakeCase($attribute);
             $method = $reflect->getMethod($getter);
             return $method->invoke($this);
         } catch (\ReflectionException $e) {

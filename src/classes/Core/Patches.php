@@ -37,7 +37,7 @@ class Patches implements \Iterator
     /**
      * @inheritDoc
      */
-    public function current()
+    public function current(): mixed
     {
         return current($this->_collection);
     }
@@ -45,15 +45,15 @@ class Patches implements \Iterator
     /**
      * @inheritDoc
      */
-    public function next()
+    public function next(): void
     {
-        return next($this->_collection);
+        next($this->_collection);
     }
 
     /**
      * @inheritDoc
      */
-    public function key()
+    public function key(): mixed
     {
         return key($this->_collection);
     }
@@ -61,7 +61,7 @@ class Patches implements \Iterator
     /**
      * @inheritDoc
      */
-    public function valid()
+    public function valid(): bool
     {
         $key = $this->key();
         return ($key !== null && $key !== false);
@@ -70,7 +70,7 @@ class Patches implements \Iterator
     /**
      * @inheritDoc
      */
-    public function rewind()
+    public function rewind(): void
     {
         reset($this->_collection);
     }

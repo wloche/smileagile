@@ -33,3 +33,7 @@ logs/
 # My Bulma :)
 /scripts/mybulma/package-lock.json
 /scripts/mybulma/node_modules/
+
+# PHPUnit cache
+.phpunit.cache/
+.phpunit.result.cache
