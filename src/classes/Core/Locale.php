@@ -144,7 +144,7 @@ class Locale
             throw new Runtime("locale -a error: $res");
         }
 
-        self::$_installed = array_map('utf8_encode', $output);
+        self::$_installed = $output;
         return $output;
     }
 
@@ -288,14 +288,17 @@ class Locale
     /**
      * Get the default region of a given language
      *
-     * @param $language Language f.e. fr
+     * @param string $language Language f.e. fr
      *
      * @return string f.e. FR
      */
-    private static function _getDefaultRegion($language): string
+    private static function _getDefaultRegion(string $language): string
     {
         switch ($language) {
             case 'en': return 'US';
+            case 'hi':
+            case 'te': return 'IN';
+            case 'sr': return 'RS';
             default: return strtoupper($language);
         }
     }

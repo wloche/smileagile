@@ -18,6 +18,17 @@ docker build -t smileagile/php-8.4-apache:8.4 -f scripts/docker/images/Dockerfil
 make dev_image
 ```
 
+### System locales: only English and French were translated
+gettext needs the system locale to be installed, and the base image only generated `en_US` and `fr_FR`.
+Other languages fell back to the closest installed locale, which is English.
+The `Dockerfile-php-*-apache` images now generate all the languages in `src/locale/`:
+```script
+&& for l in en_US fr_FR de_DE es_ES hi_IN ru_RU sr_RS te_IN; do echo "$l.UTF-8 UTF-8" >> /etc/locale.gen; done \
+```
+They are generated as `xx_YY.UTF-8` so `locale -a` lists them as `xx_YY.utf8`, the format `Core\Locale` looks for
+(Debian lists `hi_IN`, `sr_RS` and `te_IN` without a `.UTF-8` suffix by default).
+When adding a new language, add its locale to this list too.
+
 ### MySQL client: `ERROR 2026 (HY000): TLS/SSL error: Certificate verification failure`
 `php:8.4-apache` is based on Debian 13 (trixie), which ships `mariadb-client` 11.8.
 Since MariaDB 11.4, the `mysql` CLI verifies the server certificate by default, and the dev `mysql:8.0`
@@ -132,6 +143,11 @@ $logger->addError(...)  →  $logger->error(...)
 $logger->addInfo(...)   →  $logger->info(...)
 ```
 
+### 3.6 Locales (`src/classes/Core/Locale.php`)
+- `_getDefaultRegion()`: `?lang=hi` was expanded to `hi_HI`, which doesn't exist. It now maps `hi` and `te` → `IN`
+  and `sr` → `RS`. Before this, Telugu fell back to `de_DE`.
+- `getInstalled()`: removed `utf8_encode()`, deprecated since PHP 8.2 (the `locale -a` output is plain ASCII).
+
 ## 4. Checks done (dev container, PHP 8.4.25)
 
 | Check | Result |
@@ -141,6 +157,7 @@ $logger->addInfo(...)   →  $logger->info(...)
 | `GET /api/teams` without token | 401 |
 | `GET /views/users/current` without token or with a tampered token | 302 to `/views/users/auth?back_uri=…` |
 | `GET /views/users/current`, `/views/teams`, `/api/teams` with a valid token | 200 |
+| `?lang=` `en`, `fr`, `de`, `es`, `hi`, `ru`, `sr`, `te` on a survey vote page | Right `<html lang>`, translated text (Hindi and Telugu checked) |
 | `SvgGrid`: every drawing method | Valid SVG output |
 | `php -l` on every changed file | No errors |
 
