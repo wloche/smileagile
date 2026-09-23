@@ -64,10 +64,10 @@ root@19af8b5bfc22:/var/www/src# ls -lrt
 total 2436
 ...
 -rw-r--r--  1 root root    1432 Feb 15 18:08 cloc.json
-root@19af8b5bfc22:/var/www/src# cat cloc.json 
+root@19af8b5bfc22:/var/www/src# cat docs/cloc.json 
 ```
 
-Extract of generated `cloc.json`:
+Extract of generated `docs/cloc.json`:
 ```json
 {
   "header": {
@@ -103,28 +103,32 @@ Extract of generated `cloc.json`:
 ## Tests Coverage
 ```shell
 root@15e28dc69410:/var/www/src# composer coverage
-> ./scripts/source/coverage.sh
 Erasing any previous reports and logs
 PHPUnit in action!
-PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+Runtime:       PHP 8.4.25
+Configuration: /var/www/src/phpunit.xml
 
-Time: 32.42 seconds, Memory: 12.00 MB
+SSSSS..........................................................  63 / 276 ( 22%)
+............................................................... 126 / 276 ( 45%)
+............................................................... 189 / 276 ( 68%)
+............................................................... 252 / 276 ( 91%)
+........................                                        276 / 276 (100%)
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+Time: 00:10.492, Memory: 32.00 MB
+
+OK, but some tests were skipped!
+Tests: 276, Assertions: 1066, Skipped: 5.
 Generating the doc
 /var/www/src/scripts/source
-Processing coverage (1/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1644977360.9306.json
-Processing coverage (1/104) from IntegrationTests_CleanupTest_getTeam-1644977360.9306
-Processing coverage (2/104) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1644977361.8185.json
+Processing coverage (1/272) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1790197003.389.json
+Processing coverage (1/272) from IntegrationTests_CleanupTest_getTeam-1790197003.389
+Processing coverage (2/272) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1790197003.5051.json
 ...
-Processing coverage (103/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #4-1644977392.2143
-Processing coverage (104/104) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368.json
-Processing coverage (104/104) from UnitTests_RoleTest_validAndInvalidRoles with data set #5-1644977392.2368
+PProcessing coverage (271/272) from UnitTests_VersionsTest_validVersionFromString with data set #8-1790197013.9049
+Processing coverage (272/272) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString with data set #9-1790197013.9137.json
+Processing coverage (272/272) from UnitTests_VersionsTest_validVersionFromString with data set #9-1790197013.9137
 Generating final report...
 Report generated successfully
 Check out ~/docs/coverage-report

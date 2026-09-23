@@ -11,6 +11,7 @@ logs/
 /cache/*
 /docs/coverage-report/*
 /docs/php/*
+/docs/cloc.json
 
 # Ignore CDN CSS
 /public/css/bulma.css
@@ -22,9 +23,6 @@ logs/
 .elasticbeanstalk/*
 !.elasticbeanstalk/*.cfg.yml
 !.elasticbeanstalk/*.global.yml
-
-# Documentation related
-/cloc.json
 
 # node
 /npm-debug.log

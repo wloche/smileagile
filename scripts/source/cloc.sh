@@ -14,4 +14,4 @@ cd "$(dirname "$0")" || die "Cannot change dir"
 command -v cloc >/dev/null 2>&1 || die "missing cloc tool. use 'sudo sudo apt install cloc'"
 
 cd ../..
-cloc --json public/ scripts/ src/ tests/ composer.json CHANGELOG.md README.md > cloc.json
+cloc --json public/ scripts/ src/ tests/ composer.json CHANGELOG.md README.md > docs/cloc.json
