@@ -202,6 +202,16 @@ The only one was `Coverage` in `scripts/source/xdebug_code_coverage.php`; it is 
 (like `scripts/source/classes/*`), with `\Exception` in its `catch` blocks.
 Keep every class in a namespace, or the diagram fails again.
 
+### 3.10 Emails (`composer emails`, mjml)
+- mjml > 4.15 can't build the emails: it copies `<mj-title>` into an `aria-label` attribute, and the double quotes of
+  `{% trans "…" %}` break it (`Parse Error` from the minifier). mjml is pinned to **4.12.0**, which reproduces the
+  committed HTML.
+- `Dockerfile-webapp-dev`: `npm install -g mjml@4.12.0` (was `npm install mjml`, installed in `/var/www/src`,
+  hidden by the app volume, so `mjml` wasn't found).
+- `src/templates/emails/mjml/mjml.sh`: falls back to Docker (`node:current` + `npx mjml@4.12.0`) when mjml isn't
+  installed; `MJML_DOCKER_IMAGE` and `MJML_VERSION` can override the defaults.
+- `generic-message.html` is out of date with its `.mjml` (title `{{ subject }}`): run `composer emails` and commit it.
+
 ## 4. Checks done (dev container, PHP 8.4.25)
 
 | Check | Result |
