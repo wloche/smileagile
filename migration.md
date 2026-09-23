@@ -195,6 +195,13 @@ With PHPUnit 13, `phpunit tests/IntegrationTests/CleanupTest.php` failed with
 Result: `composer test` → 276 tests, all passing. `CleanupTest` (5 tests) is skipped on a clean run:
 it only removes leftovers from failed runs.
 
+### 3.9 PHP documentation (`composer doc`, `phpdoc/phpdoc:3` image, now phpDocumentor 3.9)
+`Generating the class diagram failed: Error line 15 in file: /tmp/phpdocumentor/pu_…`: phpDocumentor writes an
+empty `namespace  {` block in the PlantUML file for classes in the global namespace, which PlantUML rejects.
+The only one was `Coverage` in `scripts/source/xdebug_code_coverage.php`; it is now in `namespace Scripts;`
+(like `scripts/source/classes/*`), with `\Exception` in its `catch` blocks.
+Keep every class in a namespace, or the diagram fails again.
+
 ## 4. Checks done (dev container, PHP 8.4.25)
 
 | Check | Result |
