@@ -1,191 +1,196 @@
-#: /tmp/cache/i18n/vote.html.php:63
+#: /tmp/cache/i18n/vote.html.php:72
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:67
+#: /tmp/cache/i18n/vote.html.php:76
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:71
+#: /tmp/cache/i18n/vote.html.php:80
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:75
+#: /tmp/cache/i18n/vote.html.php:84
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:79
+#: /tmp/cache/i18n/vote.html.php:88
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:83
+#: /tmp/cache/i18n/vote.html.php:92
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:90
+#: /tmp/cache/i18n/vote.html.php:99
 msgid "Out of boundary vote!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:108
+#: /tmp/cache/i18n/vote.html.php:121
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:115
+#: /tmp/cache/i18n/vote.html.php:127
 msgid "Once submitted, this vote will replace your prior vote."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:122
+#: /tmp/cache/i18n/vote.html.php:133
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:129
+#: /tmp/cache/i18n/vote.html.php:139
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:135 /tmp/cache/i18n/vote.html.php:137
+#: /tmp/cache/i18n/vote.html.php:144 /tmp/cache/i18n/vote.html.php:147
 msgid "Trophy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:139
+#: /tmp/cache/i18n/vote.html.php:149
 msgid ""
 "Congrats! You are the first one to vote. Spread the word about your well "
 "deserved trophy!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:145 /tmp/cache/i18n/vote.html.php:147
+#: /tmp/cache/i18n/vote.html.php:154 /tmp/cache/i18n/vote.html.php:157
 msgid "Medal"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:149
+#: /tmp/cache/i18n/vote.html.php:159
 msgid ""
 "Yahoo, you got the second place today, spread the word about your well "
 "deserved second place!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:155 /tmp/cache/i18n/vote.html.php:157
+#: /tmp/cache/i18n/vote.html.php:164 /tmp/cache/i18n/vote.html.php:167
 msgid "Award"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:159
+#: /tmp/cache/i18n/vote.html.php:169
 msgid ""
 "That was close, you complete the podium today, congrats! Spread the word on "
 "how you were so close!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:167
+#: /tmp/cache/i18n/vote.html.php:176
 msgid "Have you misclicked? No worries, use this link: "
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:170
+#: /tmp/cache/i18n/vote.html.php:179
 msgid "Re-vote"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:178
+#: /tmp/cache/i18n/vote.html.php:186
 msgid ""
 "If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:182
+#: /tmp/cache/i18n/vote.html.php:190
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
 "friends and scrum masters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:186
+#: /tmp/cache/i18n/vote.html.php:194
 msgid "Read more about this product"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:198
+#: /tmp/cache/i18n/vote.html.php:207
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:204
+#: /tmp/cache/i18n/vote.html.php:213
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:210
+#: /tmp/cache/i18n/vote.html.php:219
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:216
+#: /tmp/cache/i18n/vote.html.php:225
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:227
+#: /tmp/cache/i18n/vote.html.php:235
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:308
+#: /tmp/cache/i18n/vote.html.php:318
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:314
+#: /tmp/cache/i18n/vote.html.php:324
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:320
+#: /tmp/cache/i18n/vote.html.php:330
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:326
+#: /tmp/cache/i18n/vote.html.php:336
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:337
+#: /tmp/cache/i18n/vote.html.php:346
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:341
+#: /tmp/cache/i18n/vote.html.php:350
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:345
+#: /tmp/cache/i18n/vote.html.php:354
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:364
+#: /tmp/cache/i18n/vote.html.php:373
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:373
+#: /tmp/cache/i18n/vote.html.php:382
 msgid "Vote"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:96
+#: /tmp/cache/i18n/emails/layout.html.php:117
+#: /tmp/cache/i18n/layout.html.php:457
+msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:103
 #, php-format
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:207
+#: /tmp/cache/i18n/layout.html.php:214
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:248
+#: /tmp/cache/i18n/layout.html.php:254
 msgid "Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:255
+#: /tmp/cache/i18n/layout.html.php:260
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:266
+#: /tmp/cache/i18n/layout.html.php:270
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:280
+#: /tmp/cache/i18n/layout.html.php:283
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:294
+#: /tmp/cache/i18n/layout.html.php:296
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:305
+#: /tmp/cache/i18n/layout.html.php:306
 msgid "More"
 msgstr ""
 
@@ -193,77 +198,72 @@ msgstr ""
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:319
+#: /tmp/cache/i18n/layout.html.php:318
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:325
+#: /tmp/cache/i18n/layout.html.php:323
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:331
+#: /tmp/cache/i18n/layout.html.php:328
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:338
+#: /tmp/cache/i18n/layout.html.php:334
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:362
+#: /tmp/cache/i18n/layout.html.php:357
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:373
+#: /tmp/cache/i18n/layout.html.php:367
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:382
+#: /tmp/cache/i18n/layout.html.php:375
 msgid "Sign up"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:388
+#: /tmp/cache/i18n/layout.html.php:381
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:409
+#: /tmp/cache/i18n/layout.html.php:401
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:415
+#: /tmp/cache/i18n/layout.html.php:406
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:467
-#: /tmp/cache/i18n/emails/layout.html.php:111
-msgid "by"
-msgstr ""
-
-#: /tmp/cache/i18n/layout.html.php:487
+#: /tmp/cache/i18n/layout.html.php:478
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:493
+#: /tmp/cache/i18n/layout.html.php:484
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:500
+#: /tmp/cache/i18n/layout.html.php:491
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:506
+#: /tmp/cache/i18n/layout.html.php:497
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:513
+#: /tmp/cache/i18n/layout.html.php:504
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:517
+#: /tmp/cache/i18n/layout.html.php:507
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:521
+#: /tmp/cache/i18n/layout.html.php:511
 msgid "Serbian"
 msgstr ""

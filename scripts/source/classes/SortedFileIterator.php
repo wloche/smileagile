@@ -42,12 +42,14 @@ class SortedFileIterator extends SplHeap
     /**
      * Compare the paths
      *
-     * @param \SplFileInfo $b
-     * @param \SplFileInfo $a
+     * @param mixed $value1
+     * @param mixed $value2
      * @return int Positive number if $a >= $b
      */
-    public function compare(\SplFileInfo $b, \SplFileInfo $a): int
+    public function compare(mixed $value1, mixed $value2): int
     {
-        return strcmp($a->getRealpath(), $b->getRealpath());
+        /* @var $value1 \SplFileInfo */
+        /* @var $value2 \SplFileInfo */
+        return strcmp($value2->getRealpath(), $value1->getRealpath());
     }
 }

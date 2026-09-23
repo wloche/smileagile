@@ -33,6 +33,6 @@ foreach (new \Scripts\SortedFileIterator(new RecursiveIteratorIterator(new Recur
     if ($file->isFile()) {
         $tplName = str_replace($tplDir.'/', '', $file);
         echo "> $tplName\n";
-        $twig->loadTemplate($tplName);
+        $twig->loadTemplate($twig->getTemplateClass($tplName), $tplName);
     }
 }

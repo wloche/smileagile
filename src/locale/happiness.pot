@@ -1,603 +1,603 @@
-#: /tmp/cache/i18n/changelog.html.php:83
-#: /tmp/cache/i18n/guest.home.html.php:155 /tmp/cache/i18n/layout.html.php:313
+#: /tmp/cache/i18n/changelog-og.html.php:57
+msgid "The SmileAgile.io Changelog"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:100
+#: /tmp/cache/i18n/guest.home.html.php:160 /tmp/cache/i18n/layout.html.php:313
 #: src/classes/Guest/ViewsController.php:174
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:101
-#: /tmp/cache/i18n/guest.home.html.php:106
+#: /tmp/cache/i18n/changelog.html.php:118
+#: /tmp/cache/i18n/guest.home.html.php:114
 msgid "Ideas"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:103
-#: /tmp/cache/i18n/guest.home.html.php:108
+#: /tmp/cache/i18n/changelog.html.php:121
+#: /tmp/cache/i18n/guest.home.html.php:116
 msgid "Light bulb"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:108
+#: /tmp/cache/i18n/changelog.html.php:125
 msgid "Unreleased"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:144
+#: /tmp/cache/i18n/changelog.html.php:161
 msgid "Book out of order"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:150
+#: /tmp/cache/i18n/changelog.html.php:167
 msgid "Book"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:184
+#: /tmp/cache/i18n/changelog.html.php:200
 msgid "Added"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:204
+#: /tmp/cache/i18n/changelog.html.php:220
 msgid "Fixed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:224
+#: /tmp/cache/i18n/changelog.html.php:240
 msgid "Changed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog-og.html.php:51
-msgid "The SmileAgile.io Changelog"
-msgstr ""
-
-#: /tmp/cache/i18n/emails/generic-message.html.php:40
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:43
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:55
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:40
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:142
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:38
+#: /tmp/cache/i18n/emails/generic-message.html.php:47
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:49
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:61
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:47
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:149
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:45
 msgid "Your account has been activated"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:129
-#: /tmp/cache/i18n/emails/mjml/header.mjml.php:48
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:134
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:134
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:134
-#: /tmp/cache/i18n/layout.html.php:248
+#: /tmp/cache/i18n/emails/generic-message.html.php:135
+#: /tmp/cache/i18n/emails/mjml/header.mjml.php:54
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:140
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:140
+#: /tmp/cache/i18n/layout.html.php:254
 msgid "Home"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:131
-#: /tmp/cache/i18n/emails/mjml/header.mjml.php:52
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:136
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:136
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:136
-#: /tmp/cache/i18n/guest.home.html.php:143 /tmp/cache/i18n/layout.html.php:255
+#: /tmp/cache/i18n/emails/generic-message.html.php:138
+#: /tmp/cache/i18n/emails/mjml/header.mjml.php:58
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:143
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:143
+#: /tmp/cache/i18n/guest.home.html.php:148 /tmp/cache/i18n/layout.html.php:260
 #: src/classes/Guest/ViewsController.php:76
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:133
-#: /tmp/cache/i18n/emails/mjml/header.mjml.php:56
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:138
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:138
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:138
-#: /tmp/cache/i18n/layout.html.php:325
+#: /tmp/cache/i18n/emails/generic-message.html.php:140
+#: /tmp/cache/i18n/emails/mjml/header.mjml.php:62
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:145
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:145
+#: /tmp/cache/i18n/layout.html.php:323
 #: src/classes/Guest/ViewsController.php:149
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:135
-#: /tmp/cache/i18n/emails/mjml/header.mjml.php:60
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:140
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:140
-#: /tmp/cache/i18n/guest.home.html.php:197 /tmp/cache/i18n/layout.html.php:331
+#: /tmp/cache/i18n/emails/generic-message.html.php:142
+#: /tmp/cache/i18n/emails/mjml/header.mjml.php:66
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:147
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:147
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:147
+#: /tmp/cache/i18n/guest.home.html.php:200 /tmp/cache/i18n/layout.html.php:328
 #: src/classes/Guest/ViewsController.php:112
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:145
-#: /tmp/cache/i18n/emails/generic-message.txt.php:52
-#: /tmp/cache/i18n/emails/layout.html.php:111
-#: /tmp/cache/i18n/emails/mjml/footer.mjml.php:45
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:158
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:59
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:156
-#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:58
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:158
-#: /tmp/cache/i18n/emails/users.validate-email.txt.php:59
-#: /tmp/cache/i18n/layout.html.php:467 src/classes/Admin/ApiController.php:43
+#: /tmp/cache/i18n/emails/generic-message.html.php:152
+#: /tmp/cache/i18n/emails/generic-message.txt.php:59
+#: /tmp/cache/i18n/emails/layout.html.php:117
+#: /tmp/cache/i18n/emails/mjml/footer.mjml.php:52
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:165
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:66
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:163
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:65
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:165
+#: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
+#: /tmp/cache/i18n/layout.html.php:457 src/classes/Admin/ApiController.php:43
 #: src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:59
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:144
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:43
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:65
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:151
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:49
 msgid "Great news!"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:61
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:146
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:45
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:68
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:153
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:52
 msgid "Your account has been activated by the administrator."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:63
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:148
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:70
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:155
 msgid "Click on the button below to log in."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:69
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:152
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:340
-#: /tmp/cache/i18n/layout.html.php:388 /tmp/cache/i18n/teams.html.php:221
-#: /tmp/cache/i18n/users.account-workflow.html.php:197
-#: /tmp/cache/i18n/users.account-workflow.html.php:253
-#: /tmp/cache/i18n/users.reset-password.html.php:98
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:159
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
+#: /tmp/cache/i18n/layout.html.php:381 /tmp/cache/i18n/teams.html.php:236
+#: /tmp/cache/i18n/users.account-workflow.html.php:213
+#: /tmp/cache/i18n/users.account-workflow.html.php:269
+#: /tmp/cache/i18n/users.reset-password.html.php:112
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:43
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:40
-#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:38
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:49
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:47
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:45
 #: src/classes/Users/ViewsController.php:63
 msgid "Forgotten Password"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:55
-#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:67
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:142
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:150
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:61
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:74
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:149
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:157
 msgid "Reset your password"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:59
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:144
-#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:43
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:65
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:151
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:49
 msgid "You have requested a new password for your account."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:61
-#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:146
+#: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:68
+#: /tmp/cache/i18n/emails/users.forgotten-password.html.php:153
 msgid ""
 "Click on the button below to confirm your request and choose a new password."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:43
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:55
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:69
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:40
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:142
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:152
-#: /tmp/cache/i18n/emails/users.validate-email.txt.php:38
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:76
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:253
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:275
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:294
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:49
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:76
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:47
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:149
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:159
+#: /tmp/cache/i18n/emails/users.validate-email.txt.php:45
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:85
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:259
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:280
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:299
 msgid "Validate your email"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:59
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:144
-#: /tmp/cache/i18n/emails/users.validate-email.txt.php:43
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:65
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:151
+#: /tmp/cache/i18n/emails/users.validate-email.txt.php:49
 msgid "You're almost there!"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:61
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:146
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:68
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:153
 msgid "Click on the button below to validate your email."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:63
-#: /tmp/cache/i18n/emails/users.validate-email.html.php:148
-#: /tmp/cache/i18n/emails/users.validate-email.txt.php:47
+#: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:70
+#: /tmp/cache/i18n/emails/users.validate-email.html.php:155
+#: /tmp/cache/i18n/emails/users.validate-email.txt.php:54
 msgid "Then the administrator will be able to validate your account."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:47
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:54
 msgid "Copy the following URL into your favorite web browser to log in."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:45
+#: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:52
 msgid ""
 "Copy the following URL into your favorite web browser to confirm your reset "
 "and choose a new password."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/users.validate-email.txt.php:45
+#: /tmp/cache/i18n/emails/users.validate-email.txt.php:52
 msgid ""
 "Copy the following URL into your favorite web browser to validate your email."
 msgstr ""
 
-#: /tmp/cache/i18n/error.html.php:58
+#: /tmp/cache/i18n/error.html.php:68
 msgid "Happiness is not Found!"
 msgstr ""
 
-#: /tmp/cache/i18n/error.html.php:64
+#: /tmp/cache/i18n/error.html.php:74
 msgid "Happiness is conflicted"
 msgstr ""
 
-#: /tmp/cache/i18n/error.html.php:70
+#: /tmp/cache/i18n/error.html.php:80
 msgid "Internal Happiness Error"
 msgstr ""
 
-#: /tmp/cache/i18n/error.html.php:76
+#: /tmp/cache/i18n/error.html.php:86
 msgid "Happiness error"
 msgstr ""
 
-#: /tmp/cache/i18n/errors.401.html.php:54
+#: /tmp/cache/i18n/errors.401.html.php:63
 msgid ""
 "Hoping your happiness won't be much affected, it seems you are not "
 "authorized to go this path!"
 msgstr ""
 
-#: /tmp/cache/i18n/errors.wip.html.php:53
+#: /tmp/cache/i18n/errors.wip.html.php:62
 msgid ""
 "Hoping your happiness won't be much affected, this page is 'Work In "
 "Progress'!"
 msgstr ""
 
-#: /tmp/cache/i18n/errors.wip.html.php:61
+#: /tmp/cache/i18n/errors.wip.html.php:69
 msgid "And maybe to help you keeping the good mood..."
 msgstr ""
 
-#: /tmp/cache/i18n/errors.wip.html.php:65
+#: /tmp/cache/i18n/errors.wip.html.php:73
 #: src/classes/Guest/ViewsController.php:58
 msgid "Work In Progress"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:53
-#: /tmp/cache/i18n/guest.about.html.php:68
+#: /tmp/cache/i18n/guest.about.html.php:62
+#: /tmp/cache/i18n/guest.about.html.php:77
 msgid "About this product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:57
-#: /tmp/cache/i18n/guest.about.html.php:213
+#: /tmp/cache/i18n/guest.about.html.php:66
+#: /tmp/cache/i18n/guest.about.html.php:221
 msgid "About the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:75
+#: /tmp/cache/i18n/guest.about.html.php:83
 msgid "Genesis"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:80
+#: /tmp/cache/i18n/guest.about.html.php:88
 msgid ""
 "Informally inquiring the mood of my teams, has always been one of my "
 "'management' pillars."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:83
+#: /tmp/cache/i18n/guest.about.html.php:91
 msgid ""
 "That started with some~ish beers at the pubs then I had some official budget "
 "for the teams lunch: a revolution for some companies!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:86
+#: /tmp/cache/i18n/guest.about.html.php:94
 msgid ""
 "Though I had a clear picture of the team and desiderata from each "
 "individuals, I had no data to back me up when debating with my managers."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:93
+#: /tmp/cache/i18n/guest.about.html.php:100
 msgid "Data requested"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:101
+#: /tmp/cache/i18n/guest.about.html.php:109
 #, php-format
 msgid "New country (the USA %s), new company (%s), I needed official data."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:112
+#: /tmp/cache/i18n/guest.about.html.php:120
 msgid "Beyond the data, I was missing the trend on my teams' mood."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:120
+#: /tmp/cache/i18n/guest.about.html.php:129
 #, php-format
 msgid ""
 "I started officially asking my team via a biweekly survey via %s, then I was "
 "compiling the results on an Excel Sheet."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:131
+#: /tmp/cache/i18n/guest.about.html.php:140
 msgid ""
 "Patty helped me with the perfect wording! The happiness survey quickly "
 "became an happy routine."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:134
+#: /tmp/cache/i18n/guest.about.html.php:143
 msgid ""
 "Discussing with the team of the trend and how to counter any downhill "
 "shifting has been fruitful."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:137
+#: /tmp/cache/i18n/guest.about.html.php:146
 msgid ""
 "Furthermore, the chart pinpoint the team's frustration. It becomes a "
 "powerful tool to reach out the leadership management."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:145
+#: /tmp/cache/i18n/guest.about.html.php:153
 msgid "This product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:153
+#: /tmp/cache/i18n/guest.about.html.php:162
 #, php-format
 msgid "Why creating a product if %s and Excel work well, you might wonder..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:164
+#: /tmp/cache/i18n/guest.about.html.php:173
 msgid ""
 "Well, first of, for any reasons, I've never been able to get on the same "
 "Excel Sheet a bubble chart and the trend."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:172
+#: /tmp/cache/i18n/guest.about.html.php:181
 #, php-format
 msgid ""
 "As a user of %s, I love to see the trend with the 'width' of the spectrum, "
 "which also was difficult to get via Excel."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:183
+#: /tmp/cache/i18n/guest.about.html.php:192
 msgid "Eventually, I guess I missed coding!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:191
+#: /tmp/cache/i18n/guest.about.html.php:199
 msgid "More about the product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:200
+#: /tmp/cache/i18n/guest.about.html.php:208
 msgid "Here it is!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:231
+#: /tmp/cache/i18n/guest.about.html.php:238
 msgid "Program Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:235
+#: /tmp/cache/i18n/guest.about.html.php:242
 msgid "Engineering Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:239
+#: /tmp/cache/i18n/guest.about.html.php:246
 msgid "Software Development"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:243
+#: /tmp/cache/i18n/guest.about.html.php:250
 msgid "iOS Apps"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:247
+#: /tmp/cache/i18n/guest.about.html.php:254
 msgid "Android Apps"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:251
+#: /tmp/cache/i18n/guest.about.html.php:258
 msgid "Mobile Computing"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:255
+#: /tmp/cache/i18n/guest.about.html.php:262
 msgid "Cloud Computing/SaaS"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:259
+#: /tmp/cache/i18n/guest.about.html.php:266
 msgid "Risk Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:263
+#: /tmp/cache/i18n/guest.about.html.php:270
 msgid "DevOps Team Leadership"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:267
+#: /tmp/cache/i18n/guest.about.html.php:274
 msgid "Project Management Tools"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:271
+#: /tmp/cache/i18n/guest.about.html.php:278
 msgid "Multicultural Team Leadership"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:275
+#: /tmp/cache/i18n/guest.about.html.php:282
 msgid "Diversity"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:279
+#: /tmp/cache/i18n/guest.about.html.php:286
 msgid "QA, Testing & Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:283
+#: /tmp/cache/i18n/guest.about.html.php:290
 msgid "Product Vision & Roadmap"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:287
+#: /tmp/cache/i18n/guest.about.html.php:294
 msgid "Agile, Waterfall & Kanban Development Methodology"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:291
+#: /tmp/cache/i18n/guest.about.html.php:298
 msgid "Traffic Management & Analysis"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:295
+#: /tmp/cache/i18n/guest.about.html.php:302
 msgid "Service Oriented Architecture (SOA)"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:299
+#: /tmp/cache/i18n/guest.about.html.php:306
 msgid "Leading Onshore & Offshore Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:303
+#: /tmp/cache/i18n/guest.about.html.php:310
 msgid "Development Standards"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:307
+#: /tmp/cache/i18n/guest.about.html.php:314
 msgid "Employee Engagement"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:311
+#: /tmp/cache/i18n/guest.about.html.php:318
 msgid "Employee Retention"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:318
+#: /tmp/cache/i18n/guest.about.html.php:325
 msgid "More about me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:322
+#: /tmp/cache/i18n/guest.about.html.php:329
 msgid "Feel free to contact me: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:327
-#: /tmp/cache/i18n/guest.contact.html.php:95
+#: /tmp/cache/i18n/guest.about.html.php:334
+#: /tmp/cache/i18n/guest.contact.html.php:107
 msgid "LinkedIn profile"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:66
+#: /tmp/cache/i18n/guest.contact.html.php:79
 msgid "Any question, request, recommendation, comment are more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:69
+#: /tmp/cache/i18n/guest.contact.html.php:82
 msgid "Feel free to contact me via Twitter, emails or LinkedIn: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:81
+#: /tmp/cache/i18n/guest.contact.html.php:94
 msgid "Tweet to %twitterSmileAgile%"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:102
+#: /tmp/cache/i18n/guest.contact.html.php:114
 msgid "Follow %twitterSmileAgile%"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:58
-#: /tmp/cache/i18n/guest.home.html.php:149
-#: /tmp/cache/i18n/guest.home.html.php:186
+#: /tmp/cache/i18n/guest.documentation.html.php:67
+#: /tmp/cache/i18n/guest.home.html.php:154
+#: /tmp/cache/i18n/guest.home.html.php:190
 msgid "Scrum Master: Step by step"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:62
-#: /tmp/cache/i18n/guest.documentation.html.php:89
+#: /tmp/cache/i18n/guest.documentation.html.php:71
+#: /tmp/cache/i18n/guest.documentation.html.php:98
 msgid "Product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:66
-#: /tmp/cache/i18n/guest.documentation.html.php:178
+#: /tmp/cache/i18n/guest.documentation.html.php:75
+#: /tmp/cache/i18n/guest.documentation.html.php:180
 msgid "Storage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:70
-#: /tmp/cache/i18n/guest.documentation.html.php:234
+#: /tmp/cache/i18n/guest.documentation.html.php:79
+#: /tmp/cache/i18n/guest.documentation.html.php:233
 msgid "Coding"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:74
-#: /tmp/cache/i18n/guest.documentation.html.php:332
-#: /tmp/cache/i18n/user.html.php:278
+#: /tmp/cache/i18n/guest.documentation.html.php:83
+#: /tmp/cache/i18n/guest.documentation.html.php:327
+#: /tmp/cache/i18n/user.html.php:284
 msgid "Roles"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:78
+#: /tmp/cache/i18n/guest.documentation.html.php:87
 msgid "Translations"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:96
+#: /tmp/cache/i18n/guest.documentation.html.php:104
 msgid ""
 "Motto: must provide the confidence to the users their input is anonymous and "
 "useful for their scrum master."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:103
+#: /tmp/cache/i18n/guest.documentation.html.php:111
 msgid "'Regular' user"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:108
+#: /tmp/cache/i18n/guest.documentation.html.php:116
 msgid ""
 "The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:115
+#: /tmp/cache/i18n/guest.documentation.html.php:122
 msgid "This basic web page invites the member to vote: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:118
+#: /tmp/cache/i18n/guest.documentation.html.php:125
 msgid "Vote form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:126
+#: /tmp/cache/i18n/guest.documentation.html.php:132
 #: src/classes/Auth/Acl.php:208
 msgid "Scrum Master"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:131
+#: /tmp/cache/i18n/guest.documentation.html.php:137
 msgid ""
 "As a scrum master, you have a dashboard of your teams to manage them and "
 "their surveys, desktop view:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:134
+#: /tmp/cache/i18n/guest.documentation.html.php:140
 msgid "My teams dashboard, desktop version"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:139
+#: /tmp/cache/i18n/guest.documentation.html.php:144
 msgid "Mobile view:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:142
+#: /tmp/cache/i18n/guest.documentation.html.php:147
 msgid "My teams dashboard, mobile version"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:147
+#: /tmp/cache/i18n/guest.documentation.html.php:151
 msgid "You can have an overview of the votes and comments:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:150
+#: /tmp/cache/i18n/guest.documentation.html.php:154
 msgid "Carousel on all votes and comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:154
-#: /tmp/cache/i18n/guest.documentation.html.php:156
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:406
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:408
+#: /tmp/cache/i18n/guest.documentation.html.php:157
+#: /tmp/cache/i18n/guest.documentation.html.php:160
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:409
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:412
 msgid "Note"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:158
+#: /tmp/cache/i18n/guest.documentation.html.php:162
 msgid ""
 "The clipboard icon copies the comments and votes. The checkbox emphasis the "
 "comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:164
+#: /tmp/cache/i18n/guest.documentation.html.php:167
 msgid "And of course you can follow the trend of your team's happiness:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:167
+#: /tmp/cache/i18n/guest.documentation.html.php:170
 msgid "Happiness chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:185
+#: /tmp/cache/i18n/guest.documentation.html.php:186
 msgid ""
 "Data Privacy and anonymous votes are the key of getting actual feedback."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:191
+#: /tmp/cache/i18n/guest.documentation.html.php:192
 msgid "Cookie"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:196
-#: /tmp/cache/i18n/guest.home.html.php:323
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/guest.home.html.php:321
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:199
-#: /tmp/cache/i18n/guest.home.html.php:326
+#: /tmp/cache/i18n/guest.documentation.html.php:200
+#: /tmp/cache/i18n/guest.home.html.php:324
 msgid "Which applies to scrum masters only."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:202
-#: /tmp/cache/i18n/guest.home.html.php:332
+#: /tmp/cache/i18n/guest.documentation.html.php:203
+#: /tmp/cache/i18n/guest.home.html.php:330
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:205
+#: /tmp/cache/i18n/guest.documentation.html.php:206
 msgid ""
 "In short, if you do not change the default language and are not a scrum "
 "master, no cookies is set!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:208
+#: /tmp/cache/i18n/guest.documentation.html.php:209
 msgid "Hence, cookies are absolutely not required to vote."
 msgstr ""
 
@@ -613,464 +613,464 @@ msgstr ""
 msgid "Only the UUID of the survey is put, no data entered by the user is set."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:241
+#: /tmp/cache/i18n/guest.documentation.html.php:239
 msgid "PHP is a controversial language... even better!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:247
+#: /tmp/cache/i18n/guest.documentation.html.php:245
 msgid "PHP"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:252
+#: /tmp/cache/i18n/guest.documentation.html.php:250
 msgid "I chose PHP because it's by far the language I know the best."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:255
+#: /tmp/cache/i18n/guest.documentation.html.php:253
 msgid "That being said, it's been a while since I coded for real!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:258
+#: /tmp/cache/i18n/guest.documentation.html.php:256
 msgid "I wanted a quick win with a REST implementation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:265
+#: /tmp/cache/i18n/guest.documentation.html.php:263
 #, php-format
 msgid "My MVP was these 2 end points: %s and %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:274
+#: /tmp/cache/i18n/guest.documentation.html.php:272
 msgid "Slim was like an easy choice."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:280
+#: /tmp/cache/i18n/guest.documentation.html.php:277
 msgid "Weeks in, weeks out, I asked my teams to use a cURL command to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:283
+#: /tmp/cache/i18n/guest.documentation.html.php:280
 msgid "That was a great success with my developers, not really for my POs!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:286
+#: /tmp/cache/i18n/guest.documentation.html.php:283
 msgid "It was time to create a user friendly web page for them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:293
+#: /tmp/cache/i18n/guest.documentation.html.php:290
 #, php-format
 msgid "I chose %s for the CSS framework and %s for the templating."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:303
+#: /tmp/cache/i18n/guest.documentation.html.php:300
 msgid "PHP is still often taken has a second (or 3rd!) class language."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:306
+#: /tmp/cache/i18n/guest.documentation.html.php:303
 msgid ""
 "I did my best as a PHP architect within ADP to elevate the best practices."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:309
+#: /tmp/cache/i18n/guest.documentation.html.php:306
 msgid ""
 "We were not ashamed at all when comparing the code base of the other "
 "legitimate 'Java' teams, especially when comparing the performance and "
 "scaling!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:316
+#: /tmp/cache/i18n/guest.documentation.html.php:312
 msgid "Swagger"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:321
+#: /tmp/cache/i18n/guest.documentation.html.php:317
 msgid "It's an issue in GitHub!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:339
+#: /tmp/cache/i18n/guest.documentation.html.php:333
 msgid "In short: keep it simple!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:345
+#: /tmp/cache/i18n/guest.documentation.html.php:339
 msgid "GUEST"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:350
+#: /tmp/cache/i18n/guest.documentation.html.php:344
 msgid "That's the default role, obviously with no need to log in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:353
+#: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid ""
 "Guests can see the information (including this page!), but above all: can "
 "vote via the link created by the scrum master."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:360
+#: /tmp/cache/i18n/guest.documentation.html.php:353
 msgid "TEAMS.OWNER"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:365
+#: /tmp/cache/i18n/guest.documentation.html.php:358
 msgid ""
 "Basically the Scrum Master. This role allows the scrum master to manage her/"
 "his teams, manage the surveys and get the charts."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:372
+#: /tmp/cache/i18n/guest.documentation.html.php:364
 msgid "TEAMS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:377
+#: /tmp/cache/i18n/guest.documentation.html.php:369
 msgid ""
 "This role allows the logged user to edit any teams, even if this user is not "
 "the owner."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:384
+#: /tmp/cache/i18n/guest.documentation.html.php:375
 msgid "ORGANIZATIONS.OWNER"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:389
+#: /tmp/cache/i18n/guest.documentation.html.php:380
 msgid ""
 "A Scrum Master of multiple teams or a director level. This role enables the "
 "organization view and an access to the aggregated chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:396
+#: /tmp/cache/i18n/guest.documentation.html.php:386
 msgid "ORGANIZATIONS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:401
+#: /tmp/cache/i18n/guest.documentation.html.php:391
 msgid ""
 "This role allows the logged user to edit any organizations, even if this "
 "user is not the owner."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:408
+#: /tmp/cache/i18n/guest.documentation.html.php:397
 msgid "USERS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:413
+#: /tmp/cache/i18n/guest.documentation.html.php:402
 msgid "This role allows the logged user to approve the self-registered users."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:426
+#: /tmp/cache/i18n/guest.documentation.html.php:414
 msgid "Translation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:433
+#: /tmp/cache/i18n/guest.documentation.html.php:420
 msgid "Willing to help and support a new language? You are more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:439
+#: /tmp/cache/i18n/guest.documentation.html.php:426
 msgid "Format"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:447
+#: /tmp/cache/i18n/guest.documentation.html.php:435
 #, php-format
 msgid ""
 "Not a big fan of re-inventing the wheel. I've been using %s for years and it "
 "helped me so greatly that I haven't tried to challenge it!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:460
+#: /tmp/cache/i18n/guest.documentation.html.php:448
 msgid "Tooling"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:468
+#: /tmp/cache/i18n/guest.documentation.html.php:457
 #, php-format
 msgid ""
 "Of course you can edit the %s files manually but I personally like the help "
 "of tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:482
+#: /tmp/cache/i18n/guest.documentation.html.php:472
 #, php-format
 msgid "In this case, I'm using %s: so useful that I highly suggest it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:495
+#: /tmp/cache/i18n/guest.documentation.html.php:485
 msgid "How To"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:503
+#: /tmp/cache/i18n/guest.documentation.html.php:494
 #, php-format
 msgid ""
 "Because the Git repository is not public yet, contact the author to get the "
 "updated %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:514
+#: /tmp/cache/i18n/guest.documentation.html.php:505
 msgid "The process will be using the regular pull request."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:517
+#: /tmp/cache/i18n/guest.documentation.html.php:508
 msgid ""
 "If you are not a developer, requesting and sending the update to the author "
 "can still be used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:527
+#: /tmp/cache/i18n/guest.documentation.html.php:518
 #, php-format
 msgid "This how to is based on the previous suggested tool %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:539
+#: /tmp/cache/i18n/guest.documentation.html.php:530
 msgid "Improving an existing translation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:545
+#: /tmp/cache/i18n/guest.documentation.html.php:536
 msgid "Opening the tool:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:548
-#: /tmp/cache/i18n/guest.documentation.html.php:567
-#: /tmp/cache/i18n/guest.documentation.html.php:586
+#: /tmp/cache/i18n/guest.documentation.html.php:539
+#: /tmp/cache/i18n/guest.documentation.html.php:558
+#: /tmp/cache/i18n/guest.documentation.html.php:578
+#: /tmp/cache/i18n/guest.documentation.html.php:587
 #: /tmp/cache/i18n/guest.documentation.html.php:595
-#: /tmp/cache/i18n/guest.documentation.html.php:604
-#: /tmp/cache/i18n/guest.documentation.html.php:611
+#: /tmp/cache/i18n/guest.documentation.html.php:601
 msgid ""
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:557
+#: /tmp/cache/i18n/guest.documentation.html.php:548
 #, php-format
 msgid ""
 "Click the button 'Edit a Translation' and choose the %s file of the language "
 "you'd like to improve:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:576
+#: /tmp/cache/i18n/guest.documentation.html.php:568
 #, php-format
 msgid "Updating the translations using 'Catalog/Update from the %s file...':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:592
+#: /tmp/cache/i18n/guest.documentation.html.php:584
 msgid "Correct/add a missing translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:601
+#: /tmp/cache/i18n/guest.documentation.html.php:592
 msgid "Once your translations are done, save your work via the 'Save' button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:608
+#: /tmp/cache/i18n/guest.documentation.html.php:598
 msgid ""
 "For a mysterious reason, you might have this error message, simply discard "
 "it:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:620
+#: /tmp/cache/i18n/guest.documentation.html.php:610
 #, php-format
 msgid ""
 "The %s file contains your updates. The tool automatically compile it to a %s "
 "file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:630
+#: /tmp/cache/i18n/guest.documentation.html.php:620
 msgid ""
 "If you can create a PR, create a translation issue, then a PR referencing it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:633
+#: /tmp/cache/i18n/guest.documentation.html.php:623
 msgid ""
 "In case you can not (let's say, the Git Repo is not public yet!), simply "
 "send the author the 2 files."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:636
+#: /tmp/cache/i18n/guest.documentation.html.php:626
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:642
+#: /tmp/cache/i18n/guest.documentation.html.php:631
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:652
+#: /tmp/cache/i18n/guest.documentation.html.php:642
 #, php-format
 msgid "Opening the tool, and choose the %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:662
+#: /tmp/cache/i18n/guest.documentation.html.php:652
 msgid "Select the language you'd like to provide a translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:665
+#: /tmp/cache/i18n/guest.documentation.html.php:655
 msgid "Language selection"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:673
+#: /tmp/cache/i18n/guest.documentation.html.php:663
 #, php-format
 msgid "When saving the %s and %s files, the structure has to be followed:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:684
+#: /tmp/cache/i18n/guest.documentation.html.php:674
 msgid "And the filename has to be:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:689
+#: /tmp/cache/i18n/guest.documentation.html.php:678
 msgid "Save as..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:695
+#: /tmp/cache/i18n/guest.documentation.html.php:684
 msgid "Eager for a quick win?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:701
+#: /tmp/cache/i18n/guest.documentation.html.php:690
 msgid "The most used page is by far the vote one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:704
+#: /tmp/cache/i18n/guest.documentation.html.php:693
 msgid "So, why not translate this page to quickly gain some popularity?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:713
+#: /tmp/cache/i18n/guest.documentation.html.php:702
 #, php-format
 msgid "You got it! Instead of the full %s file, just use the %s!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:54
+#: /tmp/cache/i18n/guest.home.html.php:63
 msgid "Welcome to SmileAgile.io!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:60
+#: /tmp/cache/i18n/guest.home.html.php:68
 msgid "The chemical equation for the happiness is there: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:64
-#: /tmp/cache/i18n/guest.home.html.php:66 /tmp/cache/i18n/vote.html.php:71
+#: /tmp/cache/i18n/guest.home.html.php:72
+#: /tmp/cache/i18n/guest.home.html.php:75 /tmp/cache/i18n/vote.html.php:80
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:71
-#: /tmp/cache/i18n/guest.home.html.php:73 /tmp/cache/i18n/vote.html.php:75
+#: /tmp/cache/i18n/guest.home.html.php:79
+#: /tmp/cache/i18n/guest.home.html.php:82 /tmp/cache/i18n/vote.html.php:84
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:85
+#: /tmp/cache/i18n/guest.home.html.php:93
 msgid "This product will help you to keep track of your teams' mood/happiness!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:88
+#: /tmp/cache/i18n/guest.home.html.php:96
 msgid ""
 "If you are a scrum master (officially or not!), I created this product for "
 "you: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:91 /tmp/cache/i18n/vote.html.php:186
+#: /tmp/cache/i18n/guest.home.html.php:99 /tmp/cache/i18n/vote.html.php:194
 msgid "Read more about this product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:104
+#: /tmp/cache/i18n/guest.home.html.php:111
 msgid "What's in it for me?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:116
+#: /tmp/cache/i18n/guest.home.html.php:123
 msgid ""
 "An easy and straightforward tool to gather the happiness level of your "
 "team(s) and their comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:122
+#: /tmp/cache/i18n/guest.home.html.php:128
 msgid ""
 "The votes are reflected by a bubble chart and the comments are easy to copy/"
 "paste into your favorite wiki or the tool of your choice."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:125
+#: /tmp/cache/i18n/guest.home.html.php:131
 msgid ""
 "You choose the wording which matches your team's habits for the survey: "
 "'<em>last sprint</em>', a generic '<em>previous/this week</em>', or an "
 "agnostic '<em>last survey</em>'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:128
+#: /tmp/cache/i18n/guest.home.html.php:134
 msgid ""
 "Finally, the product provides an 'organization' view to aggregate your "
 "teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an "
 "office."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:134
+#: /tmp/cache/i18n/guest.home.html.php:139
 msgid "See more:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:137
-#: /tmp/cache/i18n/guest.home.html.php:252
+#: /tmp/cache/i18n/guest.home.html.php:142
+#: /tmp/cache/i18n/guest.home.html.php:254
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:166
+#: /tmp/cache/i18n/guest.home.html.php:170
 msgid "TL;DR"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:168
+#: /tmp/cache/i18n/guest.home.html.php:173
 msgid "Fast forward"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:176
+#: /tmp/cache/i18n/guest.home.html.php:180
 msgid "You are a scrum master willing to start using this awesome product?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:182
+#: /tmp/cache/i18n/guest.home.html.php:185
 msgid "Here you go: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:199
+#: /tmp/cache/i18n/guest.home.html.php:203
 msgid "ID Card"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:206
+#: /tmp/cache/i18n/guest.home.html.php:209
 msgid "Who am I?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:211
+#: /tmp/cache/i18n/guest.home.html.php:214
 msgid "Interested in knowing more about me? Here it is: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:214
+#: /tmp/cache/i18n/guest.home.html.php:217
 msgid "Read more about the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:221
+#: /tmp/cache/i18n/guest.home.html.php:223
 msgid "Contact me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:226
+#: /tmp/cache/i18n/guest.home.html.php:228
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:233 /tmp/cache/i18n/layout.html.php:319
+#: /tmp/cache/i18n/guest.home.html.php:235 /tmp/cache/i18n/layout.html.php:318
 #: src/classes/Guest/ViewsController.php:131
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:238
+#: /tmp/cache/i18n/guest.home.html.php:240
 msgid "Go to the pricing page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:254
+#: /tmp/cache/i18n/guest.home.html.php:257
 msgid "?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:261
+#: /tmp/cache/i18n/guest.home.html.php:263
 msgid "Is-it a finalized product?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:266
+#: /tmp/cache/i18n/guest.home.html.php:268
 msgid "Nope, as finalized might mean... its end of life!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:269
+#: /tmp/cache/i18n/guest.home.html.php:271
 msgid "That being said, I use it for quite some time, along peers."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:276
+#: /tmp/cache/i18n/guest.home.html.php:277
 msgid "Any missing features?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:281
+#: /tmp/cache/i18n/guest.home.html.php:282
 msgid "bull horn"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:285
+#: /tmp/cache/i18n/guest.home.html.php:286
 msgid "Your feedback is more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:291
+#: /tmp/cache/i18n/guest.home.html.php:292
 msgid ""
 "Besides a long lasting bug (preventing your team image to be kept after a "
 "deployment, WIP!), I covered my former teammates needs a well as mine, "
@@ -1084,393 +1084,393 @@ msgid ""
 "product, especially the morale chart!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:304
+#: /tmp/cache/i18n/guest.home.html.php:303
 msgid "Are the votes really anonymous?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:309
+#: /tmp/cache/i18n/guest.home.html.php:308
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:312
+#: /tmp/cache/i18n/guest.home.html.php:311
 msgid ""
 "As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:315
+#: /tmp/cache/i18n/guest.home.html.php:314
 msgid ""
 "The local storage is used to avoid voting twice. Only the survey UUID is "
 "stored, not even the actual vote neither the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:320
+#: /tmp/cache/i18n/guest.home.html.php:318
 msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:329
+#: /tmp/cache/i18n/guest.home.html.php:327
 msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:338
+#: /tmp/cache/i18n/guest.home.html.php:335
 msgid "More about the storage usage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:345
+#: /tmp/cache/i18n/guest.home.html.php:342
 msgid "What is the licence?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:350
+#: /tmp/cache/i18n/guest.home.html.php:347
 msgid "The code is under the"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:353
+#: /tmp/cache/i18n/guest.home.html.php:350
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:360
+#: /tmp/cache/i18n/guest.home.html.php:356
 msgid "So, is is free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:365
+#: /tmp/cache/i18n/guest.home.html.php:361
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:368
+#: /tmp/cache/i18n/guest.home.html.php:364
 msgid ""
 "I'm planning on proposing a cheap pricing, not to make tons of profit "
 "(well... I wouldn't be against it!), at least to balance my AWS bill."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:371
+#: /tmp/cache/i18n/guest.home.html.php:367
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:69
+#: /tmp/cache/i18n/guest.pricing.html.php:86
 msgid "No more pricing information!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:77
+#: /tmp/cache/i18n/guest.pricing.html.php:93
 msgid ""
 "The purpose of this tool is to be helpful and used by as many team leads as "
 "possible to get extra insight on their teams."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:80
+#: /tmp/cache/i18n/guest.pricing.html.php:96
 msgid "Requesting a payment was contradicting this vision."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:83
+#: /tmp/cache/i18n/guest.pricing.html.php:99
 msgid "The team leads/managers shouldn't have to pay to help their company!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:90
+#: /tmp/cache/i18n/guest.pricing.html.php:105
 msgid ""
 "I'll create a 'Become a SmileAgile sponsor', so the companies can "
 "participate in the hosting of the service."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:95
+#: /tmp/cache/i18n/guest.pricing.html.php:109
 msgid ""
 "As usual, I'm more than happy to reply to any of your questions and feedback:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:98
+#: /tmp/cache/i18n/guest.pricing.html.php:112
 msgid "contact me."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:61
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:70
 msgid "Back to the main documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:69
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:147
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:171
-#: /tmp/cache/i18n/layout.html.php:382
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:78
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:158
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
+#: /tmp/cache/i18n/layout.html.php:375
 msgid "Sign up"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:83
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:360
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:92
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
 #: src/classes/Teams/ViewsController.php:115
 msgid "Create a team"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:90
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:499
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:99
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:501
 msgid "Create the 1st Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:97
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:556
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:106
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:555
 msgid "Share the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:104
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:646
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:674
-#: /tmp/cache/i18n/teams.html.php:254 /tmp/cache/i18n/teams.html.php:273
-#: /tmp/cache/i18n/teams-mine.html.php:403
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:113
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:641
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
+#: /tmp/cache/i18n/teams-mine.html.php:405 /tmp/cache/i18n/teams.html.php:267
+#: /tmp/cache/i18n/teams.html.php:286
 msgid "Close the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:111
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:708
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:120
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:703
 msgid "Enjoy the results"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:128
-#: /tmp/cache/i18n/layout.html.php:266 /tmp/cache/i18n/teams.html.php:291
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
+#: /tmp/cache/i18n/layout.html.php:270 /tmp/cache/i18n/teams.html.php:304
 #: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:132
-#: /tmp/cache/i18n/organization.html.php:278
-#: /tmp/cache/i18n/poker.cards.html.php:86 /tmp/cache/i18n/survey.html.php:258
-#: /tmp/cache/i18n/team.html.php:412 /tmp/cache/i18n/user.html.php:630
-#: /tmp/cache/i18n/user.html.php:681 /tmp/cache/i18n/users.auth.html.php:155
-#: /tmp/cache/i18n/users.forgotten-password.html.php:112
-#: /tmp/cache/i18n/users.reset-password.html.php:221
-#: /tmp/cache/i18n/users.sub-auth.html.php:135
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:142
+#: /tmp/cache/i18n/organization.html.php:287
+#: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/survey.html.php:268
+#: /tmp/cache/i18n/team.html.php:420 /tmp/cache/i18n/user.html.php:637
+#: /tmp/cache/i18n/user.html.php:683 /tmp/cache/i18n/users.auth.html.php:162
+#: /tmp/cache/i18n/users.forgotten-password.html.php:122
+#: /tmp/cache/i18n/users.reset-password.html.php:232
+#: /tmp/cache/i18n/users.sub-auth.html.php:137
 msgid "Submit"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:155
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
 msgid "Welcome Dear Scrum Master! It's time for you to sign up!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:163
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:172
 msgid "One click to initiate the process"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:177
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:188
 msgid "First thing first: Click on the top right button: %signUpButton%"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:185
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:195
 msgid "Registration"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:190
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:200
 msgid "Fill-in your account information:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:195
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:204
 msgid "Sign up: your account"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:200
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:209
 msgid "Then your profile:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:205
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:213
 msgid "Sign up: your profile"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:210
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:218
 msgid "Choose the only plan you can apply right now... the free one!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:215
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:222
 msgid "Sign up: your plan"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:220
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:227
 msgid "Almost there, click on the Sign up button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:225
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:231
 msgid "Sign up: Sign up button"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:230
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:236
 msgid "Almost Done!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:233
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:239
 msgid "You'll receive an email shortly to validate your email."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:238
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:243
 msgid "Sign up: Email Sent"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:261
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:266
 msgid "Let's make sure there is no typo in your email!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:269
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:273
 msgid "Check your mailbox"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:279
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:285
 msgid "You should have received this kind of email,"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:282
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:288
 msgid "click on the button '%validateEmailText%':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:287
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:292
 msgid "Sign up: Email received"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:299
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:304
 msgid "Type again your credentials and click on '%SubmitText%':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:304
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:309
 msgid "Sign up: Email validation submit"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:309
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:314
 msgid "Your email has been confirmed!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:314
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:318
 msgid "Sign up: Email validated"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:321
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:325
 msgid "Wait for the administrator..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:326
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:330
 msgid "A bit of patience so the administrator review your registration."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:329
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:333
 msgid ""
 "Once approved, your account is validated, you'll receive this kind of email:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:334
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:337
 msgid "Sign up: Activated account mail"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:349
 msgid ""
 "Finally, you can start enjoying the product, just click on '%LogInText%'!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:368
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:372
 msgid "Assumption: you are logged in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:371
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:375
 msgid ""
 "If you are logged in and still cannot see '%MyTeamsText%' in the menu, "
 "contact the administrator: you are missing the scrum master role!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:377
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:380
 msgid ""
 "First thing first: click on the '%MyTeamsText%' from the menu to get the "
 "following form."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:383
-#: /tmp/cache/i18n/teams-mine.html.php:41
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:387
+#: /tmp/cache/i18n/teams-mine.html.php:47
 msgid "Add a new team"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:387
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:392
 msgid "Then click on the link '%plusButton%%AddTeamText%'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:392
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:396
 msgid "Create a team: Form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:397
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:401
 msgid ""
 "Put in the team name, you can adjust the pattern naming for the surveys:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:402
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:422
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:405
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:424
 msgid "Create a team: Fill in your team name"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:412
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:415
 msgid ""
 "As of the version 0.41.x, the 'Picture for the team' feature is (still) "
 "iffy... better not using it yet!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:417
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:420
 msgid "You can customize the wording to better suit your habits:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:427
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:429
 msgid "As of the version 0.41.x, you can choose between 4 options:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:433
-#: /tmp/cache/i18n/team.html.php:285 /tmp/cache/i18n/vote.html.php:198
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:435
+#: /tmp/cache/i18n/team.html.php:293 /tmp/cache/i18n/vote.html.php:207
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:437
-#: /tmp/cache/i18n/team.html.php:289 /tmp/cache/i18n/vote.html.php:308
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:439
+#: /tmp/cache/i18n/team.html.php:297 /tmp/cache/i18n/vote.html.php:318
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:443
-#: /tmp/cache/i18n/team.html.php:303 /tmp/cache/i18n/vote.html.php:204
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:445
+#: /tmp/cache/i18n/team.html.php:311 /tmp/cache/i18n/vote.html.php:213
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:447
-#: /tmp/cache/i18n/team.html.php:307 /tmp/cache/i18n/vote.html.php:314
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:449
+#: /tmp/cache/i18n/team.html.php:315 /tmp/cache/i18n/vote.html.php:324
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:453
-#: /tmp/cache/i18n/team.html.php:321 /tmp/cache/i18n/vote.html.php:210
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:455
+#: /tmp/cache/i18n/team.html.php:329 /tmp/cache/i18n/vote.html.php:219
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:457
-#: /tmp/cache/i18n/team.html.php:325 /tmp/cache/i18n/vote.html.php:320
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:459
+#: /tmp/cache/i18n/team.html.php:333 /tmp/cache/i18n/vote.html.php:330
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:463
-#: /tmp/cache/i18n/team.html.php:339 /tmp/cache/i18n/vote.html.php:216
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:465
+#: /tmp/cache/i18n/team.html.php:347 /tmp/cache/i18n/vote.html.php:225
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:467
-#: /tmp/cache/i18n/team.html.php:343 /tmp/cache/i18n/vote.html.php:326
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:469
+#: /tmp/cache/i18n/team.html.php:351 /tmp/cache/i18n/vote.html.php:336
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:473
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:475
 msgid "Finally click on '%SubmitText%'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:479
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:481
 msgid "Here is your team added to the list:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:484
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:485
 msgid "Create a team: Your team added"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:507
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:508
 msgid "Assumption: you have created your team."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:510
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:567
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:657
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:719
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:511
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:565
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:651
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:713
 msgid "If not, refer the previous chapter."
 msgstr ""
 
@@ -1486,946 +1486,946 @@ msgstr ""
 msgid "Thanks to the naming pattern, the survey name is filled in by default:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:531
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:530
 msgid "Create a survey: Form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:536
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:535
 msgid "The survey is created and you are invited to share its link:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:541
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:539
 msgid "Create a survey: Created"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:564
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:562
 msgid "Assumption: you have created a survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:572
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:569
 msgid "Sending the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:577
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:574
 msgid "Click on %linkButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:582
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:579
 msgid "Share a survey: Link out"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:590
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:588
 msgid ""
 "That is opening a new window of the survey you just created with this kind "
 "of URL: %surveyURL%. Share it with your teammates:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:595
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:592
 msgid "Share a survey: The survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:601
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:598
 msgid "Your teammates turn..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:606
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:603
 msgid "Once one vote, a thank you message is shown:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:611
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:607
 msgid "Survey: Voted"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:616
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:612
 msgid "In the meantime, you can follow the number of votes:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:621
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:631
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:616
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:625
 msgid "Survey: Statistics"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:626
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:621
 msgid "Same view on mobile:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:654
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:648
 msgid "Assumption: you have shared the survey with your teammates."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:663
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:656
 #, php-format
 msgid ""
-"Once you reached the number of expected votes, click on the %stopButton"
-"% button:"
+"Once you reached the number of expected votes, click on the "
+"%stopButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:683
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:661
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:677
 msgid "Close a Survey: Button"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:678
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:673
 msgid "A confirmation modal appears, click on '%closeSurveyText%' to confirm:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:688
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:682
 msgid "The 'Operations' are back to the %plusButton% button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:693
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:687
 msgid "Close a Survey: Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:716
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:710
 msgid "Assumption: you have closed one or more surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:726
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:720
 msgid "Chart time!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:731
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:724
 #, php-format
 msgid "Click on the %chartButton% button, it opens a new tab:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:736
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:729
 msgid "Survey Chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:744
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:738
 msgid ""
-"You can save it, the file name is the one you put in your team's settings, e."
-"g. %chartFileName%:"
+"You can save it, the file name is the one you put in your team's settings, "
+"e.g. %chartFileName%:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:749
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:742
 msgid "Save As the chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:754
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:747
 msgid ""
 "From the bubble chart, you can see the votes: 2 votes at 5 out of 5 and 1 "
 "vote 4 out of 5."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:757
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:750
 msgid "The average and trend will come as soon as you have more surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:766
-#: /tmp/cache/i18n/teams-mine.html.php:105
-#: /tmp/cache/i18n/teams-mine.html.php:141
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:759
+#: /tmp/cache/i18n/teams-mine.html.php:110
+#: /tmp/cache/i18n/teams-mine.html.php:146
 msgid "Comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:771
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:763
 #, php-format
 msgid "Click on the %commentButton% button, it opens a new tab:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:776
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:768
 msgid "Survey comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:781
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:773
 msgid ""
 "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:96
+#: /tmp/cache/i18n/layout.html.php:103
 #, php-format
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:207
+#: /tmp/cache/i18n/layout.html.php:214
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:280
+#: /tmp/cache/i18n/layout.html.php:283
 #: src/classes/Organizations/ViewsController.php:41
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:294
+#: /tmp/cache/i18n/layout.html.php:296
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:305
+#: /tmp/cache/i18n/layout.html.php:306
 msgid "More"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:338
+#: /tmp/cache/i18n/layout.html.php:334
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:362
+#: /tmp/cache/i18n/layout.html.php:357
 #: src/classes/Users/ViewsController.php:218
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:373
+#: /tmp/cache/i18n/layout.html.php:367
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:409
+#: /tmp/cache/i18n/layout.html.php:401
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:415
+#: /tmp/cache/i18n/layout.html.php:406
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:487
+#: /tmp/cache/i18n/layout.html.php:478
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:493 /tmp/cache/i18n/user.html.php:251
-#: /tmp/cache/i18n/users.signup.html.php:310
+#: /tmp/cache/i18n/layout.html.php:484 /tmp/cache/i18n/user.html.php:258
+#: /tmp/cache/i18n/users.signup.html.php:327
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:500
+#: /tmp/cache/i18n/layout.html.php:491
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:506 /tmp/cache/i18n/user.html.php:259
-#: /tmp/cache/i18n/users.signup.html.php:318
+#: /tmp/cache/i18n/layout.html.php:497 /tmp/cache/i18n/user.html.php:266
+#: /tmp/cache/i18n/users.signup.html.php:335
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:513
+#: /tmp/cache/i18n/layout.html.php:504
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:517
+#: /tmp/cache/i18n/layout.html.php:507
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:521
+#: /tmp/cache/i18n/layout.html.php:511
 msgid "Serbian"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:65
+#: /tmp/cache/i18n/organization.html.php:78
 msgid ""
 "An organization this name already exist. Please, choose another name and "
 "submit again."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:71
+#: /tmp/cache/i18n/organization.html.php:83
 msgid "You are not allowed to update this organization!"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:77
+#: /tmp/cache/i18n/organization.html.php:88
 msgid "Sorry, an error occurred when updating this organization."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:80 /tmp/cache/i18n/survey.html.php:91
-#: /tmp/cache/i18n/team.export-import.html.php:80
-#: /tmp/cache/i18n/team.html.php:84 /tmp/cache/i18n/teams.html.php:201
-#: /tmp/cache/i18n/teams.html.php:244 /tmp/cache/i18n/user.html.php:97
-#: /tmp/cache/i18n/user.html.php:122
+#: /tmp/cache/i18n/organization.html.php:91 /tmp/cache/i18n/survey.html.php:107
+#: /tmp/cache/i18n/team.export-import.html.php:91
+#: /tmp/cache/i18n/team.html.php:95 /tmp/cache/i18n/teams.html.php:215
+#: /tmp/cache/i18n/teams.html.php:258 /tmp/cache/i18n/user.html.php:107
+#: /tmp/cache/i18n/user.html.php:129
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
 "minutes!"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:88
+#: /tmp/cache/i18n/organization.html.php:98
 msgid "Organization's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:95
+#: /tmp/cache/i18n/organization.html.php:105
 msgid "Organization name:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:103
+#: /tmp/cache/i18n/organization.html.php:113
 msgid "Organization name here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:110
-#: /tmp/cache/i18n/users.forgotten-password.html.php:95
+#: /tmp/cache/i18n/organization.html.php:120
+#: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "The name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:118
+#: /tmp/cache/i18n/organization.html.php:128
 msgid "Chart's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:125
+#: /tmp/cache/i18n/organization.html.php:135
 msgid "Number of days shifting:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:133
+#: /tmp/cache/i18n/organization.html.php:143
 msgid "Number of days to apply for the shift"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:140
-#: /tmp/cache/i18n/organization.html.php:181
+#: /tmp/cache/i18n/organization.html.php:150
+#: /tmp/cache/i18n/organization.html.php:191
 msgid "The day shift for the chart is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:150
+#: /tmp/cache/i18n/organization.html.php:160
 msgid "Number of weeks to aggregate:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:191 /tmp/cache/i18n/team.html.php:171
+#: /tmp/cache/i18n/organization.html.php:201 /tmp/cache/i18n/team.html.php:179
 msgid "Filename for the chart:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:199
+#: /tmp/cache/i18n/organization.html.php:209
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:210
+#: /tmp/cache/i18n/organization.html.php:220
 msgid "Attached teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:222 /tmp/cache/i18n/user.html.php:479
+#: /tmp/cache/i18n/organization.html.php:232 /tmp/cache/i18n/user.html.php:485
 msgid "Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:260
-#: /tmp/cache/i18n/teams-mine.html.php:463
+#: /tmp/cache/i18n/organization.html.php:271
+#: /tmp/cache/i18n/teams-mine.html.php:465
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:272
-#: /tmp/cache/i18n/survey.html.php:250 /tmp/cache/i18n/team.html.php:406
-#: /tmp/cache/i18n/teams.html.php:277 /tmp/cache/i18n/user.html.php:624
-#: /tmp/cache/i18n/user.html.php:639
-#: /tmp/cache/i18n/users.forgotten-password.html.php:106
+#: /tmp/cache/i18n/organization.html.php:282
+#: /tmp/cache/i18n/survey.html.php:261 /tmp/cache/i18n/team.html.php:415
+#: /tmp/cache/i18n/teams.html.php:290 /tmp/cache/i18n/user.html.php:632
+#: /tmp/cache/i18n/user.html.php:645
+#: /tmp/cache/i18n/users.forgotten-password.html.php:117
 msgid "Cancel"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:55
+#: /tmp/cache/i18n/organizations.html.php:64
 msgid "The organization has been updated."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:65
+#: /tmp/cache/i18n/organizations.html.php:73
 msgid "Add a new organization"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:78
-#: /tmp/cache/i18n/organizations.html.php:91 /tmp/cache/i18n/user.html.php:566
-#: /tmp/cache/i18n/user.html.php:593
+#: /tmp/cache/i18n/organizations.html.php:86
+#: /tmp/cache/i18n/organizations.html.php:99 /tmp/cache/i18n/user.html.php:573
+#: /tmp/cache/i18n/user.html.php:601
 msgid "Organization"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:82
-#: /tmp/cache/i18n/organizations.html.php:95
-#: /tmp/cache/i18n/teams-mine.html.php:101
-#: /tmp/cache/i18n/teams-mine.html.php:137
+#: /tmp/cache/i18n/organizations.html.php:90
+#: /tmp/cache/i18n/organizations.html.php:103
+#: /tmp/cache/i18n/teams-mine.html.php:106
+#: /tmp/cache/i18n/teams-mine.html.php:142
 msgid "Chart"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:132
-#: /tmp/cache/i18n/teams-mine.html.php:441
+#: /tmp/cache/i18n/organizations.html.php:137
+#: /tmp/cache/i18n/teams-mine.html.php:443
 msgid "View the chart"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:150
+#: /tmp/cache/i18n/organizations.html.php:155
 msgid "You have no organizations yet."
 msgstr ""
 
-#: /tmp/cache/i18n/poker.cards.html.php:51
+#: /tmp/cache/i18n/poker.cards.html.php:61
 msgid "Your estimate"
 msgstr ""
 
-#: /tmp/cache/i18n/poker.cards.html.php:101
+#: /tmp/cache/i18n/poker.cards.html.php:111
 msgid "Your team's estimates"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:192
+#: /tmp/cache/i18n/survey.html.php:99 /tmp/cache/i18n/teams.html.php:207
 msgid "You are not allowed to update this survey!"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:88 /tmp/cache/i18n/teams.html.php:198
+#: /tmp/cache/i18n/survey.html.php:104 /tmp/cache/i18n/teams.html.php:212
 msgid "Sorry, an error occurred when updating this survey."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:99
+#: /tmp/cache/i18n/survey.html.php:114
 #, php-format
 msgid "There is already one opened survey."
 msgid_plural "There are already %count% opened surveys."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /tmp/cache/i18n/survey.html.php:107
+#: /tmp/cache/i18n/survey.html.php:121
 msgid "Click to see the survey:"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:115 /tmp/cache/i18n/survey.html.php:129
+#: /tmp/cache/i18n/survey.html.php:129 /tmp/cache/i18n/survey.html.php:143
 msgid "Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:119 /tmp/cache/i18n/survey.html.php:133
+#: /tmp/cache/i18n/survey.html.php:133 /tmp/cache/i18n/survey.html.php:147
 msgid "Votes #"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:180 /tmp/cache/i18n/users.auth.html.php:65
-#: /tmp/cache/i18n/users.forgotten-password.html.php:65
-#: /tmp/cache/i18n/users.reset-password.html.php:115
-#: /tmp/cache/i18n/users.signup.html.php:345
-#: /tmp/cache/i18n/users.sub-auth.html.php:62
+#: /tmp/cache/i18n/survey.html.php:195 /tmp/cache/i18n/users.auth.html.php:78
+#: /tmp/cache/i18n/users.forgotten-password.html.php:78
+#: /tmp/cache/i18n/users.reset-password.html.php:129
+#: /tmp/cache/i18n/users.signup.html.php:361
+#: /tmp/cache/i18n/users.sub-auth.html.php:67
 msgid ""
 "Sorry, an error occurred. Please, contact your admin for some investigation "
 "and/or try in a few minutes!"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:187
+#: /tmp/cache/i18n/survey.html.php:201
 msgid "This survey already exist. Please, try another name."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:195
+#: /tmp/cache/i18n/survey.html.php:208
 msgid "Create a survey for this team."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:203
+#: /tmp/cache/i18n/survey.html.php:215
 msgid "The survey name is is required."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:211 /tmp/cache/i18n/teams-mine.html.php:55
-#: /tmp/cache/i18n/teams-mine.html.php:115
-#: /tmp/cache/i18n/teams-shared.html.php:44
-#: /tmp/cache/i18n/teams-shared.html.php:61 /tmp/cache/i18n/user.html.php:496
-#: /tmp/cache/i18n/user.html.php:523
+#: /tmp/cache/i18n/survey.html.php:222 /tmp/cache/i18n/teams-mine.html.php:61
+#: /tmp/cache/i18n/teams-mine.html.php:120
+#: /tmp/cache/i18n/teams-shared.html.php:50
+#: /tmp/cache/i18n/teams-shared.html.php:67 /tmp/cache/i18n/user.html.php:502
+#: /tmp/cache/i18n/user.html.php:530
 msgid "Team"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:230
+#: /tmp/cache/i18n/survey.html.php:241
 msgid "Survey's name"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:65
-#: /tmp/cache/i18n/team.html.php:69
+#: /tmp/cache/i18n/team.export-import.html.php:78
+#: /tmp/cache/i18n/team.html.php:82
 msgid ""
 "A team with this name already exist. Please, choose another name and submit "
 "again."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:71
-#: /tmp/cache/i18n/team.html.php:75 /tmp/cache/i18n/teams.html.php:235
+#: /tmp/cache/i18n/team.export-import.html.php:83
+#: /tmp/cache/i18n/team.html.php:87 /tmp/cache/i18n/teams.html.php:250
 msgid "You are not allowed to update this team!"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:77
-#: /tmp/cache/i18n/team.html.php:81 /tmp/cache/i18n/teams.html.php:241
+#: /tmp/cache/i18n/team.export-import.html.php:88
+#: /tmp/cache/i18n/team.html.php:92 /tmp/cache/i18n/teams.html.php:255
 msgid "Sorry, an error occurred when updating this team."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:89
+#: /tmp/cache/i18n/team.export-import.html.php:99
 msgid "Original team name:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:108
+#: /tmp/cache/i18n/team.export-import.html.php:118
 msgid "The name of the team is required."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:115
+#: /tmp/cache/i18n/team.export-import.html.php:124
 msgid "Cloned team name:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:123
-#: /tmp/cache/i18n/team.html.php:154
+#: /tmp/cache/i18n/team.export-import.html.php:132
+#: /tmp/cache/i18n/team.html.php:162
 msgid "Team name here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:126
+#: /tmp/cache/i18n/team.export-import.html.php:136
 msgid "-clone"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:137
+#: /tmp/cache/i18n/team.export-import.html.php:146
 msgid "The JSON file."
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:144
+#: /tmp/cache/i18n/team.export-import.html.php:152
 msgid "JSON content:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:152
+#: /tmp/cache/i18n/team.export-import.html.php:160
 msgid "Click on Export to get the JSON content"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:169
-#: /tmp/cache/i18n/teams.comments.html.php:206
-#: /tmp/cache/i18n/vote.html.php:364
+#: /tmp/cache/i18n/team.export-import.html.php:177
+#: /tmp/cache/i18n/teams.comments.html.php:223
+#: /tmp/cache/i18n/vote.html.php:373
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:175
+#: /tmp/cache/i18n/team.export-import.html.php:183
 msgid "Export"
 msgstr ""
 
-#: /tmp/cache/i18n/team.export-import.html.php:181
+#: /tmp/cache/i18n/team.export-import.html.php:188
 msgid "Import"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:93
+#: /tmp/cache/i18n/team.html.php:103
 msgid "The pattern can use one of the following:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:98
+#: /tmp/cache/i18n/team.html.php:107
 msgid ": will be replaced by the team name"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:102
+#: /tmp/cache/i18n/team.html.php:111
 msgid ": will be replaced by the current year"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:106
+#: /tmp/cache/i18n/team.html.php:115
 msgid ": will be replaced by the current week number"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:110
+#: /tmp/cache/i18n/team.html.php:119
 msgid ": will be replaced by the previous week number"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:114
+#: /tmp/cache/i18n/team.html.php:123
 msgid ": will be replaced by the last found index, incremented"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:118
+#: /tmp/cache/i18n/team.html.php:127
 msgid ": will be replaced by the last found index, incremented twice"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:125
+#: /tmp/cache/i18n/team.html.php:134
 msgid "Here are some examples:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:139
+#: /tmp/cache/i18n/team.html.php:147
 msgid "Team's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:146
+#: /tmp/cache/i18n/team.html.php:154
 msgid "Team name:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:161
+#: /tmp/cache/i18n/team.html.php:169
 msgid "The team name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:179
+#: /tmp/cache/i18n/team.html.php:187
 #, php-format
 msgid "e.g. %%TEAM%% Happiness.svg"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:186
+#: /tmp/cache/i18n/team.html.php:194
 msgid "This filename must use `.png` or `.svg` extension."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:196
+#: /tmp/cache/i18n/team.html.php:204
 msgid "Picture for the team:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:223
+#: /tmp/cache/i18n/team.html.php:231
 msgid "Choose a file..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:228
+#: /tmp/cache/i18n/team.html.php:236
 msgid "No file uploaded"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:237
+#: /tmp/cache/i18n/team.html.php:245
 msgid "Surveys' settings"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:244
+#: /tmp/cache/i18n/team.html.php:252
 msgid "Pattern of the surveys:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:252
+#: /tmp/cache/i18n/team.html.php:260
 msgid "Pattern here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:259
+#: /tmp/cache/i18n/team.html.php:267
 msgid "The pattern of the surveys is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:269
+#: /tmp/cache/i18n/team.html.php:277
 msgid "Wording"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:354
+#: /tmp/cache/i18n/team.html.php:362
 msgid "Ownership"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:361
+#: /tmp/cache/i18n/team.html.php:369
 msgid "Owners:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:371 /tmp/cache/i18n/teams-shared.html.php:94
+#: /tmp/cache/i18n/team.html.php:380 /tmp/cache/i18n/teams-shared.html.php:101
 msgid "No owners? How's that even possible?!"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:419
+#: /tmp/cache/i18n/team.html.php:426
 msgid "Export/Import"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:95
-msgid "Show the votes with no comments"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:119
-msgid "Copy the votes"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:191
-msgid "You have no votes on this team."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:75
-msgid "The team has been updated."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:89
-msgid "The survey has been created."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:95
-#, php-format
-msgid "Click on the %s icon to copy its URL."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:104 /tmp/cache/i18n/teams-mine.html.php:411
-msgid "Copy the survey URL"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:125
-msgid "The survey has been closed."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:131
-#, php-format
-msgid "Click on the %s button to see the chart."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:146
-#, php-format
-msgid "If you misclicked, click on the %s button to reopen it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:167
-msgid "The survey has been reopened."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:175
-#, php-format
-msgid "If you misclicked, click on the %s button to close it again."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:210
-#, php-format
-msgid "Your session has expired, please log in to try again: %s."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:258
-msgid "close"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:264
-msgid "Are you sure to close the current survey for the following team?"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:300
-msgid "Teams from my teammates"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:59
-#: /tmp/cache/i18n/teams-mine.html.php:119
+#: /tmp/cache/i18n/teams-mine.html.php:65
+#: /tmp/cache/i18n/teams-mine.html.php:124
 msgid "No. of Surveys"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:63
-#: /tmp/cache/i18n/teams-mine.html.php:68
-#: /tmp/cache/i18n/teams-mine.html.php:123
-#: /tmp/cache/i18n/teams-mine.html.php:127
+#: /tmp/cache/i18n/teams-mine.html.php:69
+#: /tmp/cache/i18n/teams-mine.html.php:74
+#: /tmp/cache/i18n/teams-mine.html.php:128
+#: /tmp/cache/i18n/teams-mine.html.php:132
 msgid "No. of Votes"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:75
-#: /tmp/cache/i18n/teams-mine.html.php:364
+#: /tmp/cache/i18n/teams-mine.html.php:80
+#: /tmp/cache/i18n/teams-mine.html.php:365
 msgid "Stats"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:79
-#: /tmp/cache/i18n/teams-mine.html.php:286
+#: /tmp/cache/i18n/teams-mine.html.php:84
+#: /tmp/cache/i18n/teams-mine.html.php:287
 msgid "Min"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:83
-#: /tmp/cache/i18n/teams-mine.html.php:294
+#: /tmp/cache/i18n/teams-mine.html.php:88
+#: /tmp/cache/i18n/teams-mine.html.php:295
 msgid "Avg"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:87
-#: /tmp/cache/i18n/teams-mine.html.php:302
+#: /tmp/cache/i18n/teams-mine.html.php:92
+#: /tmp/cache/i18n/teams-mine.html.php:303
 msgid "Max"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:95
-#: /tmp/cache/i18n/teams-mine.html.php:131
+#: /tmp/cache/i18n/teams-mine.html.php:100
+#: /tmp/cache/i18n/teams-mine.html.php:136
 msgid "Operation/action on surveys"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:97
-#: /tmp/cache/i18n/teams-mine.html.php:133
+#: /tmp/cache/i18n/teams-mine.html.php:103
+#: /tmp/cache/i18n/teams-mine.html.php:139
 msgid "Op."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:178
+#: /tmp/cache/i18n/teams-mine.html.php:184
 msgid "Untag this team as a favorite"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:186
+#: /tmp/cache/i18n/teams-mine.html.php:192
 msgid "Tag this team as favorite"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:209
+#: /tmp/cache/i18n/teams-mine.html.php:210
 msgid "Opened"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:225
+#: /tmp/cache/i18n/teams-mine.html.php:226
 msgid "Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:246
-#: /tmp/cache/i18n/teams-mine.html.php:324
+#: /tmp/cache/i18n/teams-mine.html.php:247
+#: /tmp/cache/i18n/teams-mine.html.php:325
 msgid "Current"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:270
-#: /tmp/cache/i18n/teams-mine.html.php:348
+#: /tmp/cache/i18n/teams-mine.html.php:271
+#: /tmp/cache/i18n/teams-mine.html.php:349
 msgid "Last"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:396
-#: /tmp/cache/i18n/teams-mine.html.php:417
+#: /tmp/cache/i18n/teams-mine.html.php:398
+#: /tmp/cache/i18n/teams-mine.html.php:419
 msgid "Create a survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:424
+#: /tmp/cache/i18n/teams-mine.html.php:413 /tmp/cache/i18n/teams.html.php:117
+msgid "Copy the survey URL"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-mine.html.php:426
 msgid "Reopen the last survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:445
+#: /tmp/cache/i18n/teams-mine.html.php:446
 msgid "View the comments"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:48
-#: /tmp/cache/i18n/teams-shared.html.php:65
+#: /tmp/cache/i18n/teams-shared.html.php:54
+#: /tmp/cache/i18n/teams-shared.html.php:71
 msgid "Owner(s)"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:52
-#: /tmp/cache/i18n/teams-shared.html.php:69
-#: /tmp/cache/i18n/teams-shared.html.php:128
+#: /tmp/cache/i18n/teams-shared.html.php:58
+#: /tmp/cache/i18n/teams-shared.html.php:75
+#: /tmp/cache/i18n/teams-shared.html.php:135
 msgid "Add the team to your list"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:149
+#: /tmp/cache/i18n/teams-shared.html.php:158
 #, php-format
 msgid ""
 "Make sure your teammates check <em>'%s'</em> in their profiles and you are "
 "using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:153 /tmp/cache/i18n/user.html.php:340
+#: /tmp/cache/i18n/teams-shared.html.php:163 /tmp/cache/i18n/user.html.php:347
 msgid "I allow my peers to manage my teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-shared.html.php:160
+#: /tmp/cache/i18n/teams-shared.html.php:170
 msgid "There are no shared teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:67 /tmp/cache/i18n/users.html.php:67
+#: /tmp/cache/i18n/teams.comments.html.php:112
+msgid "Show the votes with no comments"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:135
+msgid "Copy the votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:209
+msgid "You have no votes on this team."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:88
+msgid "The team has been updated."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:101
+msgid "The survey has been created."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:107
+#, php-format
+msgid "Click on the %s icon to copy its URL."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:138
+msgid "The survey has been closed."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:144
+#, php-format
+msgid "Click on the %s button to see the chart."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:160
+#, php-format
+msgid "If you misclicked, click on the %s button to reopen it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:181
+msgid "The survey has been reopened."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:190
+#, php-format
+msgid "If you misclicked, click on the %s button to close it again."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:224
+#, php-format
+msgid "Your session has expired, please log in to try again: %s."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:271
+msgid "close"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:277
+msgid "Are you sure to close the current survey for the following team?"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:313
+msgid "Teams from my teammates"
+msgstr ""
+
+#: /tmp/cache/i18n/user.html.php:80 /tmp/cache/i18n/users.html.php:80
 msgid "The user has been updated."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:82
+#: /tmp/cache/i18n/user.html.php:94
 msgid ""
 "A user with this email already exist. Please, choose another email and "
 "submit again."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:88
+#: /tmp/cache/i18n/user.html.php:99
 msgid "You are not allowed to update this user!"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:94
+#: /tmp/cache/i18n/user.html.php:104
 msgid "Sorry, an error occurred when updating this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:104
+#: /tmp/cache/i18n/user.html.php:113
 msgid "You are not allowed to delete this user!"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:110
+#: /tmp/cache/i18n/user.html.php:118
 msgid "This user cannot be deleted!"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:113
+#: /tmp/cache/i18n/user.html.php:121
 msgid ""
 "A user has to be inactive, with no roles and no longer owning any teams nor "
 "organizations."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:119
+#: /tmp/cache/i18n/user.html.php:126
 msgid "Sorry, an error occurred when deleting this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:133 /tmp/cache/i18n/user.html.php:145
-#: /tmp/cache/i18n/users.auth.html.php:114
-#: /tmp/cache/i18n/users.auth.html.php:122
-#: /tmp/cache/i18n/users.forgotten-password.html.php:81
-#: /tmp/cache/i18n/users.html.php:106 /tmp/cache/i18n/users.html.php:153
-#: /tmp/cache/i18n/users.reset-password.html.php:140
-#: /tmp/cache/i18n/users.reset-password.html.php:148
-#: /tmp/cache/i18n/users.signup.html.php:117
-#: /tmp/cache/i18n/users.signup.html.php:158
-#: /tmp/cache/i18n/users.sub-auth.html.php:82
-#: /tmp/cache/i18n/users.sub-auth.html.php:90
+#: /tmp/cache/i18n/user.html.php:139 /tmp/cache/i18n/user.html.php:152
+#: /tmp/cache/i18n/users.auth.html.php:121
+#: /tmp/cache/i18n/users.auth.html.php:129
+#: /tmp/cache/i18n/users.forgotten-password.html.php:92
+#: /tmp/cache/i18n/users.html.php:117 /tmp/cache/i18n/users.html.php:164
+#: /tmp/cache/i18n/users.reset-password.html.php:151
+#: /tmp/cache/i18n/users.reset-password.html.php:159
+#: /tmp/cache/i18n/users.signup.html.php:134
+#: /tmp/cache/i18n/users.signup.html.php:174
+#: /tmp/cache/i18n/users.sub-auth.html.php:84
+#: /tmp/cache/i18n/users.sub-auth.html.php:92
 msgid "Email"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:153
-#: /tmp/cache/i18n/users.reset-password.html.php:154
-#: /tmp/cache/i18n/users.signup.html.php:164
-#: /tmp/cache/i18n/users.sub-auth.html.php:96
+#: /tmp/cache/i18n/user.html.php:159
+#: /tmp/cache/i18n/users.reset-password.html.php:165
+#: /tmp/cache/i18n/users.signup.html.php:180
+#: /tmp/cache/i18n/users.sub-auth.html.php:98
 msgid "This email is invalid"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:157
-#: /tmp/cache/i18n/users.reset-password.html.php:158
-#: /tmp/cache/i18n/users.signup.html.php:168
-#: /tmp/cache/i18n/users.sub-auth.html.php:100
+#: /tmp/cache/i18n/user.html.php:163
+#: /tmp/cache/i18n/users.reset-password.html.php:169
+#: /tmp/cache/i18n/users.signup.html.php:184
+#: /tmp/cache/i18n/users.sub-auth.html.php:102
 msgid "The email is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:169 /tmp/cache/i18n/user.html.php:177
-#: /tmp/cache/i18n/users.html.php:94 /tmp/cache/i18n/users.html.php:141
-#: /tmp/cache/i18n/users.signup.html.php:234
-#: /tmp/cache/i18n/users.signup.html.php:242
+#: /tmp/cache/i18n/user.html.php:175 /tmp/cache/i18n/user.html.php:183
+#: /tmp/cache/i18n/users.html.php:105 /tmp/cache/i18n/users.html.php:152
+#: /tmp/cache/i18n/users.signup.html.php:250
+#: /tmp/cache/i18n/users.signup.html.php:258
 msgid "First Name"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:184 /tmp/cache/i18n/users.signup.html.php:247
+#: /tmp/cache/i18n/user.html.php:190 /tmp/cache/i18n/users.signup.html.php:263
 msgid "The first name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:193 /tmp/cache/i18n/user.html.php:201
-#: /tmp/cache/i18n/users.html.php:98 /tmp/cache/i18n/users.html.php:145
-#: /tmp/cache/i18n/users.signup.html.php:256
-#: /tmp/cache/i18n/users.signup.html.php:264
+#: /tmp/cache/i18n/user.html.php:199 /tmp/cache/i18n/user.html.php:207
+#: /tmp/cache/i18n/users.html.php:109 /tmp/cache/i18n/users.html.php:156
+#: /tmp/cache/i18n/users.signup.html.php:272
+#: /tmp/cache/i18n/users.signup.html.php:280
 msgid "Middle Name"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:213 /tmp/cache/i18n/user.html.php:221
-#: /tmp/cache/i18n/users.html.php:102 /tmp/cache/i18n/users.html.php:149
-#: /tmp/cache/i18n/users.signup.html.php:274
-#: /tmp/cache/i18n/users.signup.html.php:282
+#: /tmp/cache/i18n/user.html.php:219 /tmp/cache/i18n/user.html.php:227
+#: /tmp/cache/i18n/users.html.php:113 /tmp/cache/i18n/users.html.php:160
+#: /tmp/cache/i18n/users.signup.html.php:290
+#: /tmp/cache/i18n/users.signup.html.php:298
 msgid "Last Name"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:228 /tmp/cache/i18n/user.html.php:266
-#: /tmp/cache/i18n/users.signup.html.php:287
-#: /tmp/cache/i18n/users.signup.html.php:325
+#: /tmp/cache/i18n/user.html.php:234 /tmp/cache/i18n/user.html.php:272
+#: /tmp/cache/i18n/users.signup.html.php:303
+#: /tmp/cache/i18n/users.signup.html.php:341
 msgid "The last Name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:237 /tmp/cache/i18n/users.html.php:110
-#: /tmp/cache/i18n/users.html.php:157 /tmp/cache/i18n/users.signup.html.php:296
+#: /tmp/cache/i18n/user.html.php:243 /tmp/cache/i18n/users.html.php:121
+#: /tmp/cache/i18n/users.html.php:168 /tmp/cache/i18n/users.signup.html.php:312
 msgid "Language"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:321
+#: /tmp/cache/i18n/user.html.php:328
 msgid "Security"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:342 /tmp/cache/i18n/user.html.php:365
+#: /tmp/cache/i18n/user.html.php:350 /tmp/cache/i18n/user.html.php:373
 msgid "(users must use the same email domain address)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:345
+#: /tmp/cache/i18n/user.html.php:353
 msgid "Used for <em>'Teams from my teammates'</em>"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:363
+#: /tmp/cache/i18n/user.html.php:370
 msgid "I allow my teams' votes to be seen within my organization"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:368
+#: /tmp/cache/i18n/user.html.php:376
 msgid "Will be use in a future iteration"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:382
+#: /tmp/cache/i18n/user.html.php:389
 msgid "Status"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:392
+#: /tmp/cache/i18n/user.html.php:399
 msgid "Added on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:401
+#: /tmp/cache/i18n/user.html.php:409
 msgid "Updated on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:416 /tmp/cache/i18n/user.html.php:453
+#: /tmp/cache/i18n/user.html.php:423 /tmp/cache/i18n/user.html.php:460
 msgid "Validated on:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:430
+#: /tmp/cache/i18n/user.html.php:438
 msgid "Email has been confirmed."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:436
+#: /tmp/cache/i18n/user.html.php:444
 msgid "Email has NOT been confirmed."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:450
+#: /tmp/cache/i18n/user.html.php:457
 msgid "User is active."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:460
+#: /tmp/cache/i18n/user.html.php:467
 msgid "User is NOT active."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:510 /tmp/cache/i18n/user.html.php:580
+#: /tmp/cache/i18n/user.html.php:517 /tmp/cache/i18n/user.html.php:588
 #, php-format
 msgid "Single owner."
 msgid_plural "%owners_count% co-owners."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /tmp/cache/i18n/user.html.php:527
+#: /tmp/cache/i18n/user.html.php:534
 msgid "No teams for this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:549
+#: /tmp/cache/i18n/user.html.php:556
 msgid "Organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:597
+#: /tmp/cache/i18n/user.html.php:605
 msgid "No organizations for this user."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:649
+#: /tmp/cache/i18n/user.html.php:654
 msgid "Inactivate"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:658
+#: /tmp/cache/i18n/user.html.php:662
 msgid "Activate"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:672
+#: /tmp/cache/i18n/user.html.php:675
 msgid "Send validation email"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:687
+#: /tmp/cache/i18n/user.html.php:688
 msgid "Delete"
 msgstr ""
 
@@ -2433,330 +2433,330 @@ msgstr ""
 msgid "There is no user yet... strange, isn't it?!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:85
-#: /tmp/cache/i18n/users.auth.html.php:77
-#: /tmp/cache/i18n/users.sub-auth.html.php:74
+#: /tmp/cache/i18n/users.account-workflow.html.php:102
+#: /tmp/cache/i18n/users.auth.html.php:88
+#: /tmp/cache/i18n/users.sub-auth.html.php:77
 msgid "Your authentication has passed, congrats!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:98
+#: /tmp/cache/i18n/users.account-workflow.html.php:114
 msgid "Account created"
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:131
+#: /tmp/cache/i18n/users.account-workflow.html.php:147
 msgid "Email Validation"
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:164
-#: /tmp/cache/i18n/users.signup.html.php:103
+#: /tmp/cache/i18n/users.account-workflow.html.php:180
+#: /tmp/cache/i18n/users.signup.html.php:120
 msgid "Activation"
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:210
+#: /tmp/cache/i18n/users.account-workflow.html.php:226
 msgid ""
 "The token you have is no longer valid. Please check the link from the email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:225
+#: /tmp/cache/i18n/users.account-workflow.html.php:240
 msgid ""
 "The administrator will check your registration and proceed with the "
 "activation of your account."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:228
+#: /tmp/cache/i18n/users.account-workflow.html.php:243
 msgid ""
 "You'll receive an email shortly to inform you when your account is active."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:242
+#: /tmp/cache/i18n/users.account-workflow.html.php:257
 #, php-format
 msgid "Your account is already active. You can proceed and Log in: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:71
-#: /tmp/cache/i18n/users.reset-password.html.php:121
-#: /tmp/cache/i18n/users.sub-auth.html.php:68
+#: /tmp/cache/i18n/users.auth.html.php:83
+#: /tmp/cache/i18n/users.reset-password.html.php:134
+#: /tmp/cache/i18n/users.sub-auth.html.php:72
 msgid ""
 "Your credentials have failed: either your email or your password are "
 "incorrect. Please try again."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:85
+#: /tmp/cache/i18n/users.auth.html.php:95
 msgid "Don't remember your password?"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:90
-#: /tmp/cache/i18n/users.reset-password.html.php:73
-#: /tmp/cache/i18n/users.reset-password.html.php:132
+#: /tmp/cache/i18n/users.auth.html.php:100
+#: /tmp/cache/i18n/users.reset-password.html.php:86
+#: /tmp/cache/i18n/users.reset-password.html.php:144
 msgid "Forgotten password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:98
+#: /tmp/cache/i18n/users.auth.html.php:107
 msgid "Your email is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:106
+#: /tmp/cache/i18n/users.auth.html.php:114
 msgid "Your password is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:134
-#: /tmp/cache/i18n/users.auth.html.php:142
-#: /tmp/cache/i18n/users.reset-password.html.php:168
-#: /tmp/cache/i18n/users.reset-password.html.php:176
-#: /tmp/cache/i18n/users.signup.html.php:178
-#: /tmp/cache/i18n/users.signup.html.php:186
-#: /tmp/cache/i18n/users.sub-auth.html.php:110
-#: /tmp/cache/i18n/users.sub-auth.html.php:118
+#: /tmp/cache/i18n/users.auth.html.php:141
+#: /tmp/cache/i18n/users.auth.html.php:149
+#: /tmp/cache/i18n/users.reset-password.html.php:179
+#: /tmp/cache/i18n/users.reset-password.html.php:187
+#: /tmp/cache/i18n/users.signup.html.php:194
+#: /tmp/cache/i18n/users.signup.html.php:202
+#: /tmp/cache/i18n/users.sub-auth.html.php:112
+#: /tmp/cache/i18n/users.sub-auth.html.php:120
 msgid "Password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.forgotten-password.html.php:71
+#: /tmp/cache/i18n/users.forgotten-password.html.php:83
 msgid ""
 "If your email is registered, you'll receive soon an email to reset your "
 "password."
 msgstr ""
 
-#: /tmp/cache/i18n/users.forgotten-password.html.php:89
+#: /tmp/cache/i18n/users.forgotten-password.html.php:100
 msgid "Your email..."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:78
+#: /tmp/cache/i18n/users.html.php:90
 msgid "The user has been deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:115 /tmp/cache/i18n/users.html.php:162
+#: /tmp/cache/i18n/users.html.php:126 /tmp/cache/i18n/users.html.php:173
 msgid "Active"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:120 /tmp/cache/i18n/users.html.php:167
+#: /tmp/cache/i18n/users.html.php:131 /tmp/cache/i18n/users.html.php:178
 msgid "Created on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:124 /tmp/cache/i18n/users.html.php:171
+#: /tmp/cache/i18n/users.html.php:135 /tmp/cache/i18n/users.html.php:182
 msgid "Updated on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:128 /tmp/cache/i18n/users.html.php:175
+#: /tmp/cache/i18n/users.html.php:139 /tmp/cache/i18n/users.html.php:186
 msgid "Validated on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:132 /tmp/cache/i18n/users.html.php:179
+#: /tmp/cache/i18n/users.html.php:143 /tmp/cache/i18n/users.html.php:190
 msgid "Connected on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:281
+#: /tmp/cache/i18n/users.html.php:293
 msgid "There is not user yet... strange, isn't-it?!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:68
-#: /tmp/cache/i18n/users.reset-password.html.php:127
+#: /tmp/cache/i18n/users.reset-password.html.php:81
+#: /tmp/cache/i18n/users.reset-password.html.php:139
 msgid ""
 "Your token has expired. Please request a new one via the forgotten password "
 "link."
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:87
+#: /tmp/cache/i18n/users.reset-password.html.php:100
 #, php-format
 msgid "Your password is reset! You can proceed and Log in: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:182
-#: /tmp/cache/i18n/users.signup.html.php:192
-#: /tmp/cache/i18n/users.sub-auth.html.php:124
+#: /tmp/cache/i18n/users.reset-password.html.php:193
+#: /tmp/cache/i18n/users.signup.html.php:208
+#: /tmp/cache/i18n/users.sub-auth.html.php:126
 msgid "The password is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:192
-#: /tmp/cache/i18n/users.reset-password.html.php:200
-#: /tmp/cache/i18n/users.signup.html.php:202
-#: /tmp/cache/i18n/users.signup.html.php:210
+#: /tmp/cache/i18n/users.reset-password.html.php:203
+#: /tmp/cache/i18n/users.reset-password.html.php:211
+#: /tmp/cache/i18n/users.signup.html.php:218
+#: /tmp/cache/i18n/users.signup.html.php:226
 msgid "Confirm password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:206
-#: /tmp/cache/i18n/users.signup.html.php:216
+#: /tmp/cache/i18n/users.reset-password.html.php:217
+#: /tmp/cache/i18n/users.signup.html.php:232
 msgid "The confirmed password is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:210
-#: /tmp/cache/i18n/users.signup.html.php:220
+#: /tmp/cache/i18n/users.reset-password.html.php:221
+#: /tmp/cache/i18n/users.signup.html.php:236
 msgid "The confirmed password is not identical to the password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:85
+#: /tmp/cache/i18n/users.signup.html.php:102
 msgid "Account"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:94
+#: /tmp/cache/i18n/users.signup.html.php:111
 msgid "Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:127
+#: /tmp/cache/i18n/users.signup.html.php:144
 msgid "Note the email domain name is important."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:133
+#: /tmp/cache/i18n/users.signup.html.php:149
 msgid ""
 "I encourage you to use your corporate email, so you can share your teams "
 "across your company."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:136
+#: /tmp/cache/i18n/users.signup.html.php:152
 msgid "Any emails matching the following domain names won't be able to do so:"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:335
+#: /tmp/cache/i18n/users.signup.html.php:351
 msgid "Almost done!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:339
+#: /tmp/cache/i18n/users.signup.html.php:355
 msgid ""
 "When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:351
+#: /tmp/cache/i18n/users.signup.html.php:366
 msgid ""
 "This email is already used. Please, go back and use another one. Then submit "
 "again."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:357
+#: /tmp/cache/i18n/users.signup.html.php:371
 msgid ""
 "Once your email is confirmed, the administrator will proceed with your "
 "account."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:361
+#: /tmp/cache/i18n/users.signup.html.php:375
 msgid "You'll receive an email when your account is activated."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:370
+#: /tmp/cache/i18n/users.signup.html.php:384
 msgid "Sign Up"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:383
+#: /tmp/cache/i18n/users.signup.html.php:396
 msgid "Previous"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:389
+#: /tmp/cache/i18n/users.signup.html.php:402
 msgid "Next"
 msgstr ""
 
-#: /tmp/cache/i18n/users.sub-auth.html.php:40
+#: /tmp/cache/i18n/users.sub-auth.html.php:46
 msgid "This step will confirm your email."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:63
+#: /tmp/cache/i18n/vote-og.html.php:53
+msgid "Time to go voting!"
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:72
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:67
+#: /tmp/cache/i18n/vote.html.php:76
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:79
+#: /tmp/cache/i18n/vote.html.php:88
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:83
+#: /tmp/cache/i18n/vote.html.php:92
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:90
+#: /tmp/cache/i18n/vote.html.php:99
 msgid "Out of boundary vote!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:108
+#: /tmp/cache/i18n/vote.html.php:121
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:115
+#: /tmp/cache/i18n/vote.html.php:127
 msgid "Once submitted, this vote will replace your prior vote."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:122
+#: /tmp/cache/i18n/vote.html.php:133
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:129
+#: /tmp/cache/i18n/vote.html.php:139
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:135 /tmp/cache/i18n/vote.html.php:137
+#: /tmp/cache/i18n/vote.html.php:144 /tmp/cache/i18n/vote.html.php:147
 msgid "Trophy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:139
+#: /tmp/cache/i18n/vote.html.php:149
 msgid ""
 "Congrats! You are the first one to vote. Spread the word about your well "
 "deserved trophy!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:145 /tmp/cache/i18n/vote.html.php:147
+#: /tmp/cache/i18n/vote.html.php:154 /tmp/cache/i18n/vote.html.php:157
 msgid "Medal"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:149
+#: /tmp/cache/i18n/vote.html.php:159
 msgid ""
 "Yahoo, you got the second place today, spread the word about your well "
 "deserved second place!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:155 /tmp/cache/i18n/vote.html.php:157
+#: /tmp/cache/i18n/vote.html.php:164 /tmp/cache/i18n/vote.html.php:167
 msgid "Award"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:159
+#: /tmp/cache/i18n/vote.html.php:169
 msgid ""
 "That was close, you complete the podium today, congrats! Spread the word on "
 "how you were so close!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:167
+#: /tmp/cache/i18n/vote.html.php:176
 msgid "Have you misclicked? No worries, use this link: "
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:170
+#: /tmp/cache/i18n/vote.html.php:179
 msgid "Re-vote"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:178
+#: /tmp/cache/i18n/vote.html.php:186
 msgid ""
 "If you are a scrum master (officially or not!), I created this product for "
 "you."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:182
+#: /tmp/cache/i18n/vote.html.php:190
 msgid ""
 "Either way... feel free to promote this great product to your teammates, "
 "friends and scrum masters!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:227
+#: /tmp/cache/i18n/vote.html.php:235
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:337
+#: /tmp/cache/i18n/vote.html.php:346
 msgid "Comment:"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:341
+#: /tmp/cache/i18n/vote.html.php:350
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:345
+#: /tmp/cache/i18n/vote.html.php:354
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:373
+#: /tmp/cache/i18n/vote.html.php:382
 msgid "Vote"
-msgstr ""
-
-#: /tmp/cache/i18n/vote-og.html.php:47
-msgid "Time to go voting!"
 msgstr ""
 
 #: src/classes/Auth/Acl.php:202
