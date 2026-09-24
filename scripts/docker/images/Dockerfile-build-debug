@@ -2,8 +2,13 @@
 #
 # Usage:
 # docker build -t smileagile/php-8.4-apache:8.4 - < Dockerfile-php-8.4-apache
+# DOCKER_BUILDKIT=1 docker build -t smileagile/build:8.4 - < Dockerfile-build
+#
+# ROOT_DIR=/Users/wilfriedloche/PhpstormProjects/team_happiness_service
+# cd scripts/docker/images/
+# docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug
-# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.5 bash
+# docker run --env-file ~/.docker-build.env -v ${ROOT_DIR}:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
 
 FROM smileagile/php-8.4-apache:8.4
 
@@ -14,9 +19,9 @@ RUN apt install gh
 RUN apt install -y python-is-python3
 RUN apt install -y python3-yaml
 
-RUN apt install -y default-jre
-
 CMD rm -f /root/.gitconfig; touch /root/.gitconfig
+
+RUN apt install -y default-jre
 
 #ENTRYPOINT ./scripts/source/release.sh
 CMD echo "Run ./scripts/source/release.sh"

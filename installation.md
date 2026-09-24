@@ -290,6 +290,15 @@ make build -- -f uat
 
 > Check out `~/happy_zips` folder, it contains `team_happiness-Major.minor.patch.zip`.
 
+### Debug the build!
+```shell
+ROOT_DIR=~/PhpstormProjects/team_happiness_service
+cd scripts/docker/images/
+docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
+DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug
+docker run --env-file ~/.docker-build.env -v ${ROOT_DIR}:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
+```
+
 ## Cleaning!
 For building, 2 images have been created:
 ```shell
