@@ -1,6 +1,7 @@
 # PHP 7.4 → PHP 8.4 migration
 
-Updates needed to run SmileAgile on PHP 8.4 (branch `784-php83`).
+Updates needed to run SmileAgile on PHP 8.4 (branch `784-php83`), version **1.1.0**
+(`Core\Env::VERSION_*`, `APP_VERSION` in the `Makefile`, `@OA\Info` in `Core\App`).
 
 ## 1. Docker images
 
