@@ -11,7 +11,7 @@ services:
 
   smileagile-db-uat:
     container_name: smileagile-db-uat
-    image: mysql:5.7
+    image: mysql:8.0
       #restart: always
     environment:
       #        MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
@@ -34,9 +34,9 @@ services:
       context: ./images
       dockerfile: Dockerfile-webapp-uat
       args:
-        - APP_VERSION=0.57.1
+        - APP_VERSION=1.1.0
 #    image: php:8.0-apache
-    image: smileagile/webapp-uat:0.57.1
+    image: smileagile/webapp-uat:1.1.0
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
       - RDS_USERNAME=thUser
