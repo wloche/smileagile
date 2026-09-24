@@ -2,8 +2,6 @@
 vendor/
 # Ignore Zips folder
 zips/
-# composer.lock file
-/composer.lock
 # .DS_Store files
 .DS_Store
 # Ignore temp or generated folder
@@ -35,3 +33,18 @@ logs/
 # PHPUnit cache
 .phpunit.cache/
 .phpunit.result.cache
+
+# IDE (PhpStorm)
+.idea/
+
+# phpDocumentor cache
+/.phpdoc/
+
+# Local Composer binary (the Docker images have Composer)
+/composer.phar
+
+# Team pictures uploaded via the app (<team_id>_<hash>.<ext>), the demo ones are tracked
+/public/images/teams/[0-9]*_*
+
+# AWS Elastic Beanstalk CLI installer (separate git clone)
+/scripts/aws-elastic-beanstalk-cli-setup/
