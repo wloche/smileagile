@@ -38,33 +38,35 @@ make dev_shell
 
 ### Tests
 ```shell
-root@fac3eec00d3a:/var/www/src# composer test
+root@35d54aa167fb:/var/www/src# composer test
 ```
 
 Expected result:
 ```shell
-> mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit
-PHPUnit 7.5.20 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 
-Time: 47.83 seconds, Memory: 12.00 MB
+Runtime:       PHP 8.4.25
+Configuration: /var/www/src/phpunit.xml
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
+
+Time: 00:10.188, Memory: 32.00 MB
+
+OK, but some tests were skipped!
+Tests: 277, Assertions: 1067, Skipped: 7.
 ```
 
 ### Cloc
 ```shell
-root@19af8b5bfc22:/var/www/src# composer cloc
-> ./scripts/source/cloc.sh
-root@19af8b5bfc22:/var/www/src# ls -lrt
-total 2436
-...
--rw-r--r--  1 root root    1432 Feb 15 18:08 cloc.json
-root@19af8b5bfc22:/var/www/src# cat docs/cloc.json 
+root@35d54aa167fb:/var/www/src# composer cloc
+root@35d54aa167fb:/var/www/src# ls -lrt ./docs/cloc.json 
+-rw-r--r-- 1 root root 1730 Sep 24 02:13 ./docs/cloc.json
+root@35d54aa167fb:/var/www/src# cat docs/cloc.json 
 ```
 
 Extract of generated `docs/cloc.json`:
@@ -110,7 +112,7 @@ Extract of generated `docs/cloc.json`:
 
 ## Tests Coverage
 ```shell
-root@15e28dc69410:/var/www/src# composer coverage
+root@35d54aa167fb:/var/www/src# composer coverage
 Erasing any previous reports and logs
 PHPUnit in action!
 PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
@@ -118,25 +120,25 @@ PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 Runtime:       PHP 8.4.25
 Configuration: /var/www/src/phpunit.xml
 
-SSSSS..........................................................  63 / 276 ( 22%)
-............................................................... 126 / 276 ( 45%)
-............................................................... 189 / 276 ( 68%)
-............................................................... 252 / 276 ( 91%)
-........................                                        276 / 276 (100%)
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
 
-Time: 00:10.492, Memory: 32.00 MB
+Time: 00:11.123, Memory: 32.00 MB
 
 OK, but some tests were skipped!
-Tests: 276, Assertions: 1066, Skipped: 5.
+Tests: 277, Assertions: 1067, Skipped: 7.
 Generating the doc
 /var/www/src/scripts/source
-Processing coverage (1/272) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1790197003.389.json
-Processing coverage (1/272) from IntegrationTests_CleanupTest_getTeam-1790197003.389
-Processing coverage (2/272) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1790197003.5051.json
+Processing coverage (1/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1790216076.0551.json
+Processing coverage (1/271) from IntegrationTests_CleanupTest_getTeam-1790216076.0551
+Processing coverage (2/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1790216076.1729.json
 ...
-PProcessing coverage (271/272) from UnitTests_VersionsTest_validVersionFromString with data set #8-1790197013.9049
-Processing coverage (272/272) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString with data set #9-1790197013.9137.json
-Processing coverage (272/272) from UnitTests_VersionsTest_validVersionFromString with data set #9-1790197013.9137
+Processing coverage (270/271) from UnitTests_VersionsTest_validVersionFromString with data set #8-1790216087.056
+Processing coverage (271/271) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648.json
+Processing coverage (271/271) from UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648
 Generating final report...
 Report generated successfully
 Check out ~/docs/coverage-report
@@ -155,15 +157,15 @@ root@15e28dc69410:/var/www/src# composer emails
 
 ## Generating the .POT files
 ```shell
-root@0a5792ec1f2c:/var/www/src# composer i18n
-> ./scripts/source/i18n.sh
+rooot@35d54aa167fb:/var/www/src# composer i18n
 Erasing any previous cache
 Generating PHP files based from TWIG templates
-> changelog-og.html
-> changelog.html
-> emails/layout.html
-[../..]
 > vote.html
+> vote-og.html
+> users.sub-auth.html
+[../..]
+> changelog.html
+> changelog-og.html
 Generating .pot file based on TWIG templates files
 Generating vote.pot only
 Generating .pot file based on ViewsController.php files
@@ -215,25 +217,29 @@ sudo apt-get install -y nodejs
 ## PHP Documentation
 > `composer doc` or `./scripts/source/phpdoc.sh`:
 ```shell
-phpDocumentor v3.3.1-rc@05fc413
+% ./scripts/source/phpdoc.sh
+phpDocumentor 3.9.0-v3.10.0+0cd9a39
 
-Parsing files
-
-   1/146 [>---------------------------]   0%
-  15/146 [==>-------------------------]  10%
-  30/146 [=====>----------------------]  20%
- [../..]
- 132/146 [=========================>--]  90%
- 146/146 [============================] 100%
+Parsing source files
+   0/182 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+  19/182 [▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%
+  37/182 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20%
+  73/182 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40%
+  91/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  50%
+ 110/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60%
+ 128/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░]  70%
+ 146/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  80%
+ 164/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░]  90%
+ 182/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
 Applying transformations (can take a while)
-
-  1/21 [=>--------------------------]   4%
-  2/21 [==>-------------------------]   9%
-  3/21 [====>-----------------------]  14%
- [../..]
- 19/21 [=========================>--]  90%
- 21/21 [============================] 100%
-All done in 1 minute 2 seconds!
+  0/23 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+  3/23 [▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░]  13%
+  5/23 [▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░]  21%
+  6/23 [▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░]  26%
+ 12/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  52%
+ 17/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░]  73%
+ 23/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+All done in 5 seconds!
 ```
 
 > Watch out the Class Diagram!
@@ -308,18 +314,22 @@ make uat
 
 ```shell
 make uat_shell
-root@2dee0858d927:/var/www/src# composer test
-> XDEBUG_MODE=coverage ./vendor/bin/phpunit
-PHPUnit 7.5.0 by Sebastian Bergmann and contributors.
+root@35d54aa167fb:/var/www/src# composer test
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+Runtime:       PHP 8.4.25
+Configuration: /var/www/src/phpunit.xml
 
-Time: 4.67 seconds, Memory: 12.00 MB
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+Time: 00:10.188, Memory: 32.00 MB
+
+OK, but some tests were skipped!
+Tests: 277, Assertions: 1067, Skipped: 7.
 ```
 
 ## HowTo... Git

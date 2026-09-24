@@ -1,7 +1,3 @@
-#: /tmp/cache/i18n/changelog-og.html.php:57
-msgid "The SmileAgile.io Changelog"
-msgstr ""
-
 #: /tmp/cache/i18n/changelog.html.php:100
 #: /tmp/cache/i18n/guest.home.html.php:160 /tmp/cache/i18n/layout.html.php:313
 #: src/classes/Guest/ViewsController.php:174
@@ -42,16 +38,11 @@ msgstr ""
 msgid "Changed"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:47
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:49
-#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:61
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:47
-#: /tmp/cache/i18n/emails/users.activated-account.html.php:149
-#: /tmp/cache/i18n/emails/users.activated-account.txt.php:45
-msgid "Your account has been activated"
+#: /tmp/cache/i18n/changelog-og.html.php:57
+msgid "The SmileAgile.io Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:135
+#: /tmp/cache/i18n/emails/generic-message.html.php:140
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:54
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:140
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
@@ -60,7 +51,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:138
+#: /tmp/cache/i18n/emails/generic-message.html.php:143
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:58
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:143
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
@@ -70,7 +61,7 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:140
+#: /tmp/cache/i18n/emails/generic-message.html.php:145
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:62
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:145
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
@@ -80,7 +71,7 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:142
+#: /tmp/cache/i18n/emails/generic-message.html.php:147
 #: /tmp/cache/i18n/emails/mjml/header.mjml.php:66
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:147
@@ -90,7 +81,7 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/generic-message.html.php:152
+#: /tmp/cache/i18n/emails/generic-message.html.php:157
 #: /tmp/cache/i18n/emails/generic-message.txt.php:59
 #: /tmp/cache/i18n/emails/layout.html.php:117
 #: /tmp/cache/i18n/emails/mjml/footer.mjml.php:52
@@ -103,6 +94,18 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:457 src/classes/Admin/ApiController.php:43
 #: src/classes/Core/Locale.php:242
 msgid "by"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/mjml.sh.php:52
+msgid "..."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:49
+#: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:61
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:47
+#: /tmp/cache/i18n/emails/users.activated-account.html.php:149
+#: /tmp/cache/i18n/emails/users.activated-account.txt.php:45
+msgid "Your account has been activated"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:65
@@ -513,7 +516,7 @@ msgid "Vote form"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:132
-#: src/classes/Auth/Acl.php:208
+#: src/classes/Auth/Acl.php:210
 msgid "Scrum Master"
 msgstr ""
 
@@ -1213,8 +1216,8 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:113
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:641
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
-#: /tmp/cache/i18n/teams-mine.html.php:405 /tmp/cache/i18n/teams.html.php:267
-#: /tmp/cache/i18n/teams.html.php:286
+#: /tmp/cache/i18n/teams.html.php:267 /tmp/cache/i18n/teams.html.php:286
+#: /tmp/cache/i18n/teams-mine.html.php:405
 msgid "Close the survey"
 msgstr ""
 
@@ -2066,6 +2069,75 @@ msgstr ""
 msgid "Export/Import"
 msgstr ""
 
+#: /tmp/cache/i18n/teams.comments.html.php:112
+msgid "Show the votes with no comments"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:135
+msgid "Copy the votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:209
+msgid "You have no votes on this team."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:88
+msgid "The team has been updated."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:101
+msgid "The survey has been created."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:107
+#, php-format
+msgid "Click on the %s icon to copy its URL."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:117 /tmp/cache/i18n/teams-mine.html.php:413
+msgid "Copy the survey URL"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:138
+msgid "The survey has been closed."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:144
+#, php-format
+msgid "Click on the %s button to see the chart."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:160
+#, php-format
+msgid "If you misclicked, click on the %s button to reopen it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:181
+msgid "The survey has been reopened."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:190
+#, php-format
+msgid "If you misclicked, click on the %s button to close it again."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:224
+#, php-format
+msgid "Your session has expired, please log in to try again: %s."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:271
+msgid "close"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:277
+msgid "Are you sure to close the current survey for the following team?"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:313
+msgid "Teams from my teammates"
+msgstr ""
+
 #: /tmp/cache/i18n/teams-mine.html.php:65
 #: /tmp/cache/i18n/teams-mine.html.php:124
 msgid "No. of Surveys"
@@ -2139,10 +2211,6 @@ msgstr ""
 msgid "Create a survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:413 /tmp/cache/i18n/teams.html.php:117
-msgid "Copy the survey URL"
-msgstr ""
-
 #: /tmp/cache/i18n/teams-mine.html.php:426
 msgid "Reopen the last survey"
 msgstr ""
@@ -2175,71 +2243,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/teams-shared.html.php:170
 msgid "There are no shared teams yet."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:112
-msgid "Show the votes with no comments"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:135
-msgid "Copy the votes"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:209
-msgid "You have no votes on this team."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:88
-msgid "The team has been updated."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:101
-msgid "The survey has been created."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:107
-#, php-format
-msgid "Click on the %s icon to copy its URL."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:138
-msgid "The survey has been closed."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:144
-#, php-format
-msgid "Click on the %s button to see the chart."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:160
-#, php-format
-msgid "If you misclicked, click on the %s button to reopen it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:181
-msgid "The survey has been reopened."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:190
-#, php-format
-msgid "If you misclicked, click on the %s button to close it again."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:224
-#, php-format
-msgid "Your session has expired, please log in to try again: %s."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:271
-msgid "close"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:277
-msgid "Are you sure to close the current survey for the following team?"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:313
-msgid "Teams from my teammates"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:80 /tmp/cache/i18n/users.html.php:80
@@ -2647,10 +2650,6 @@ msgstr ""
 msgid "This step will confirm your email."
 msgstr ""
 
-#: /tmp/cache/i18n/vote-og.html.php:53
-msgid "Time to go voting!"
-msgstr ""
-
 #: /tmp/cache/i18n/vote.html.php:72
 msgid "Extremely Unhappy"
 msgstr ""
@@ -2759,27 +2758,31 @@ msgstr ""
 msgid "Vote"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:202
-msgid "Guest"
+#: /tmp/cache/i18n/vote-og.html.php:53
+msgid "Time to go voting!"
 msgstr ""
 
 #: src/classes/Auth/Acl.php:204
-msgid "Site Administrator"
+msgid "Guest"
 msgstr ""
 
 #: src/classes/Auth/Acl.php:206
+msgid "Site Administrator"
+msgstr ""
+
+#: src/classes/Auth/Acl.php:208
 msgid "Users Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:209
+#: src/classes/Auth/Acl.php:211
 msgid "Teams Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:211
+#: src/classes/Auth/Acl.php:213
 msgid "Organization Owner"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:212
+#: src/classes/Auth/Acl.php:214
 msgid "Organizations Administrator"
 msgstr ""
 
