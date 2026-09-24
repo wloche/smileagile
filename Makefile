@@ -1,13 +1,13 @@
 # Do itt All, and Smile :)
 #
 # - make build: create ~/happy_zips /team_happiness-Major.minor.patch.zip
-# clean: discard smileagile/php-8.3-apache and smileagile/build images
+# clean: discard smileagile/php-8.4-apache and smileagile/build images
 
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-PHP_VERSION=8.3
-APP_VERSION=1.0.0
-export ROOT_DIR
+PHP_VERSION=8.4
+APP_VERSION=1.1.0
+
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
 ifeq (build,$(firstword $(MAKECMDGOALS)))

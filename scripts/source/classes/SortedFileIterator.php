@@ -42,12 +42,14 @@ class SortedFileIterator extends SplHeap
     /**
      * Compare the paths
      *
-     * @param \SplFileInfo $value1
-     * @param \SplFileInfo $value2
+     * @param mixed $value1
+     * @param mixed $value2
      * @return int Positive number if $a >= $b
      */
-    public function compare($value1, $value2): int
+    public function compare(mixed $value1, mixed $value2): int
     {
+        /* @var $value1 \SplFileInfo */
+        /* @var $value2 \SplFileInfo */
         if (!($value1 instanceof \SplFileInfo) || !($value2 instanceof \SplFileInfo)) {
             throw new \RuntimeException('At least an item is not a SplFileInfo');
         }

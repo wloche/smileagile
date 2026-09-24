@@ -273,14 +273,14 @@ class ApiController extends Api
             $mapper = new Mapper($this->getModule('db'));
             $setting = $mapper->getByDomainKey($args['domain'], $args['key']);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->addError("PATCH setting {$args['domain']}/{$args['key']} does not exist");
+            $this->getModule('logger')->error("PATCH setting {$args['domain']}/{$args['key']} does not exist");
             throw new NotFoundException('Setting does not exist');
         }
 
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $this->getModule('logger')->addInfo("UPDATE setting {$args['domain']}/{$args['key']} #{$setting->getId()}");
+        $this->getModule('logger')->info("UPDATE setting {$args['domain']}/{$args['key']} #{$setting->getId()}");
 
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {

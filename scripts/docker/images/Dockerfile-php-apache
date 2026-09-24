@@ -1,5 +1,5 @@
 # PHP + Apache
-FROM php:7.2-apache
+FROM php:8.4-apache
 
 # Dev env
 RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
@@ -11,8 +11,7 @@ RUN apt-get install -y wget vim git zip unzip zlib1g-dev libzip-dev libpng-dev
 # locales
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y locales \
-    && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
-    && sed -i -e 's/# fr_FR.UTF-8 UTF-8/fr_FR.UTF-8 UTF-8/' /etc/locale.gen \
+    && for l in en_US fr_FR de_DE es_ES hi_IN ru_RU sr_RS te_IN; do echo "$l.UTF-8 UTF-8" >> /etc/locale.gen; done \
     && dpkg-reconfigure --frontend=noninteractive locales \
     && update-locale LANG=en_US.UTF-8
 ENV LANG en_US.UTF-8

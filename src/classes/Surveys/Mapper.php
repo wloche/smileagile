@@ -22,7 +22,7 @@ class Mapper extends \Core\Mapper
 {
 
     /** @var int Default limit */
-    private const DEFAULT_LIMIT = 10;
+    public const int DEFAULT_LIMIT = 10;
 
     /**
      * Get last n closed surveys

@@ -7,10 +7,6 @@
 
 #  docker compose -p smileagile-uat -f docker-compose-uat.yml exec web-uat bash
 
-
-
-
-version: '3.8'
 services:
 
   smileagile-db-uat:

@@ -13,6 +13,8 @@ use Surveys\Entity;
 use Core\Exception\Range;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class SurveyTest
@@ -31,8 +33,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
-     * @test
-     *
      * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @param \Teams\Entity $team
@@ -41,9 +41,10 @@ class SurveyTest extends IntegrationTest
      *
      * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
+    #[Test]
     public function initiate(): \Teams\Entity
     {
-        $teamTest = new TeamTest($this->getName());
+        $teamTest = new TeamTest('postTeam');
         $teamTest->setUp();
         $team = $teamTest->postTeam();
         $teamTest->tearDown();
@@ -56,10 +57,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Test POST /api/teams/{team_id}/surveys
      *
-     * @test
-     *
-     * @depends initiate
-     *
      * @param \Teams\Entity $team
      *
      * @return Entity
@@ -68,6 +65,8 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('initiate')]
     public function postSurvey(\Teams\Entity $team): Entity
     {
         try {
@@ -98,22 +97,22 @@ class SurveyTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('survey_id', $survey);
+        $this->assertObjectHasProperty('survey_id', $survey);
         $this->assertIsInt($survey->getSurveyId(), 'survey_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('uuid', $survey);
+        $this->assertObjectHasProperty('uuid', $survey);
         $this->assertNotEmpty($survey->getUuid());
 
-        $this->assertObjectHasAttribute('name', $survey);
+        $this->assertObjectHasProperty('name', $survey);
         $this->assertEquals($survey->getName(), $this->surveyName);
 
-        $this->assertObjectHasAttribute('is_anonymous', $survey);
+        $this->assertObjectHasProperty('is_anonymous', $survey);
         $this->assertTrue($survey->getIsAnonymous());
 
-        $this->assertObjectHasAttribute('is_closed', $survey);
+        $this->assertObjectHasProperty('is_closed', $survey);
         $this->assertFalse($survey->getIsClosed());
 
-        $this->assertObjectHasAttribute('team_id', $survey);
+        $this->assertObjectHasProperty('team_id', $survey);
         $this->assertEquals($survey->getTeamId(), $team->getTeamId());
 
         return $survey;
@@ -122,10 +121,6 @@ class SurveyTest extends IntegrationTest
 
     /**
      * Test GET /views/surveys/{survey_uuid}
-     *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
      *
      * @param Entity $survey
      * @param \Teams\Entity $team
@@ -136,6 +131,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function getViewSurvey(Entity $survey, \Teams\Entity $team): Entity
     {
         try {
@@ -151,10 +149,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
@@ -162,6 +156,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function closeSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -193,7 +190,7 @@ class SurveyTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('is_closed', $newSurvey);
+        $this->assertObjectHasProperty('is_closed', $newSurvey);
         $this->assertTrue($newSurvey->getIsClosed());
 
         //# Set it back for comparison purpose
@@ -204,10 +201,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
@@ -215,6 +208,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function reOpenSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -247,17 +243,13 @@ class SurveyTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('is_closed', $newSurvey);
+        $this->assertObjectHasProperty('is_closed', $newSurvey);
         $this->assertFalse($newSurvey->getIsClosed());
         $this->assertEquals($survey, $newSurvey);
     }
 
     /**
      * Test PATCH /api/surveys/{survey_uuid}, idem
-     *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
      *
      * @param Entity $survey
      * @param \Teams\Entity $team
@@ -266,6 +258,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function noUpdateSurvey(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -296,16 +291,12 @@ class SurveyTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('is_closed', $newSurvey);
+        $this->assertObjectHasProperty('is_closed', $newSurvey);
         $this->assertEquals($survey, $newSurvey);
     }
 
     /**
      * Test PATCH /api/surveys/{survey_uuid}, nonexistent op
-     *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
      *
      * @param Entity $survey
      * @param \Teams\Entity $team
@@ -314,6 +305,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function updateNonexistentOp(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -335,10 +329,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}, unsupported op
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
@@ -346,6 +336,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function updateUnsupportedOp(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -367,10 +360,6 @@ class SurveyTest extends IntegrationTest
     /**
      * Test PATCH /api/surveys/{survey_uuid}, unsupported attribute
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
@@ -378,6 +367,9 @@ class SurveyTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function updateBadAttribute(Entity $survey, \Teams\Entity $team): void
     {
         try {
@@ -401,10 +393,6 @@ class SurveyTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
@@ -413,8 +401,10 @@ class SurveyTest extends IntegrationTest
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
-     *
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function deleteSurvey(Entity $survey, \Teams\Entity $team): Entity
     {
         if (Env::isProd()) {
@@ -431,18 +421,16 @@ class SurveyTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postSurvey
-     * @depends initiate
-     *
      * @param Entity $survey
      * @param \Teams\Entity $team
      *
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
-     *
      */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
     public function reDeleteSurvey(Entity $survey, \Teams\Entity $team): void
     {
         if (Env::isProd()) {
@@ -460,15 +448,13 @@ class SurveyTest extends IntegrationTest
     /**
      * Finishing Surveys testing by deleting a team
      *
-     * @test
-     *
-     * @depends initiate
-     *
      * @param \Teams\Entity $team
      */
+    #[Test]
+    #[Depends('initiate')]
     public function finalize($team): void
     {
-        $teamTest = new TeamTest($this->getName());
+        $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();
         $teamTest->deleteTeam($team);
         $teamTest->tearDown();

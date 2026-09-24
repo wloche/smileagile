@@ -13,6 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
 ## [1.0.x] - 2024-08-16
+## [1.1.x] - 2026-09-23
+> - PHP 8.3 to PHP 8.4
+> - PHPUnit 10.5 to 13: attributes instead of annotations
+> - twig/extensions (abandoned): replaced by phpmyadmin/twig-i18n-extension
+> - tuupola/slim-jwt-auth (abandoned): replaced by jimtools/jwt-auth
+> - All the languages are translated again, not only English and French
+
+### Changed
+- [#784] Supporting (AWS Graviton) PHP 8.4 by @wloche | DevOps
+- [#784] Dependencies upgraded: Slim 4.15, Twig 3, lcobucci/jwt 5, Monolog 3, Guzzle 8, PHPMailer 7, php-svg 0.16, PHPUnit 13 by @wloche | DevOps
+- [#784] `composer.lock` is committed and part of the release zip: the tested versions are deployed by @wloche | DevOps
+- [#784] mjml pinned to 4.12.0, with a Docker fallback when mjml isn't installed (`composer emails`) by @wloche | DevOps
+
+### Fixed
+- [#784] German, Spanish, Hindi, Russian, Serbian and Telugu pages were displayed in English (missing system locales) by @wloche | bug localization
+- [#784] PHP 8.4 deprecations: `ArrayAccess`/`Iterator` return types, implicitly nullable parameters by @wloche | bug
+- [#784] PHP documentation: the class diagram failed on a class without namespace by @wloche | bug
+- [#784] `mysql` client in the dev container: `ERROR 2026 (HY000): TLS/SSL error` by @wloche | DevOps
+
+## [1.0.x] - 2024-08-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
 > - Bugfixes on emails
 > - MySQL 5.7 to MySQL 8.0 upgrade
@@ -268,7 +288,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#626] Teams can be tagged as favorite by @wloche | enhancement, teams
- 
+
 ### Fixed
 - [#663] Be resilient on wrong JWT format by @wloche | bug, security
 

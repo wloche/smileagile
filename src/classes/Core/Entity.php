@@ -11,7 +11,6 @@ namespace Core;
 
 use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
-use ReturnTypeWillChange;
 
 /**
  * Class Entity
@@ -162,9 +161,8 @@ abstract class Entity implements \ArrayAccess
 
         $reflect = new \ReflectionClass($this);
 
-        $getter = '';
+        $getter = 'get' . self::toSnakeCase($attribute);
         try {
-            $getter = 'get' . self::toSnakeCase($attribute);
             $method = $reflect->getMethod($getter);
             return $method->invoke($this);
         } catch (\ReflectionException $e) {

@@ -66,7 +66,7 @@ class Versions
      *
      * @throws Exception\Runtime
      */
-    public static function next(Version $v1, Version $v2 = null): Version
+    public static function next(Version $v1, ?Version $v2 = null): Version
     {
         if ($v2 === null) {
             $v = $v1;

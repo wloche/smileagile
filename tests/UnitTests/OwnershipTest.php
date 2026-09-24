@@ -13,6 +13,8 @@ use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
 use Ownership\Entity;
 use Ownership\Entities;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class OwnershipTest
@@ -24,9 +26,8 @@ class OwnershipTest extends UnitTest
 
     /**
      * Test Empty Ownership
-     *
-     * @test
      */
+    #[Test]
     public function emptyOwnership(): void
     {
         try {
@@ -69,11 +70,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test Valid ownerships
      *
-     * @test
-     * @dataProvider validOwnershipProvider
-     *
      * @param array $data Comes from @see validOwnershipProvider()
      */
+    #[Test]
+    #[DataProvider('validOwnershipProvider')]
     public function validAndInvalidRoles($data): void
     {
         try {
@@ -154,13 +154,12 @@ class OwnershipTest extends UnitTest
     /**
      * Test Invalid ownerships
      *
-     * @test
-     * @dataProvider invalidOwnershipProvider
-     *
      * @param array  $data             Comes from @see invalidOwnershipProvider()
      * @param array  $exceptionClass   Comes from @see invalidOwnershipProvider()
      * @param string $exceptionMessage Comes from @see invalidOwnershipProvider()
      */
+    #[Test]
+    #[DataProvider('invalidOwnershipProvider')]
     public function invalidAndInvalidRoles($data, $exceptionClass, $exceptionMessage): void
     {
         try {
@@ -175,11 +174,11 @@ class OwnershipTest extends UnitTest
     /**
      * Test an empty Entities
      *
-     * @test
      * @throws Exception\NotImplemented
      * @throws Runtime
      * @throws \ReflectionException
      */
+    #[Test]
     public function emptyEntities(): void
     {
         $entities = new Entities();
@@ -230,10 +229,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test teams owners
      *
-     * @test
      * @throws Runtime
      * @throws Exception\Range
      */
+    #[Test]
     public function checkTeamsOwners()
     {
         $entities = $this->getEntities();
@@ -250,10 +249,10 @@ class OwnershipTest extends UnitTest
     /**
      * Test organizations owners
      *
-     * @test
      * @throws Runtime
      * @throws Exception\Range
      */
+    #[Test]
     public function checkOrganizationsOwners()
     {
         $entities = $this->getEntities();

@@ -61,16 +61,16 @@ trait OrganizationTrait
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('organization_id', $organization);
+        $this->assertObjectHasProperty('organization_id', $organization);
         $this->assertIsInt($organization->getId(), 'organization_id is supposed to be an INT');
 
-        $this->assertObjectHasAttribute('user_id', $organization);
+        $this->assertObjectHasProperty('user_id', $organization);
         $this->assertEquals($this->_userId, $organization->getUserId());
 
-        $this->assertObjectHasAttribute('uuid', $organization);
+        $this->assertObjectHasProperty('uuid', $organization);
         $this->assertNotEmpty($organization->getUuid());
 
-        $this->assertObjectHasAttribute('name', $organization);
+        $this->assertObjectHasProperty('name', $organization);
         $this->assertEquals(self::getOrganizationName(), $organization->getName());
 
         return $organization;

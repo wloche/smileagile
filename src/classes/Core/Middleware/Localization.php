@@ -73,7 +73,7 @@ class Localization implements MiddlewareInterface
         $locale = Locale::setLocale($locales);
 
         if ($setLanguage) {
-            $this->_container->get('logger')->addInfo('Set to ' . $locale);
+            $this->_container->get('logger')->info('Set to ' . $locale);
 
             //--- Set the lang cookie, server side
             $request = $request->withAttribute('userLanguage', $locale);
@@ -137,7 +137,7 @@ class Localization implements MiddlewareInterface
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-//            $this->_container->get('logger')->addError($e->getMessage());
+//            $this->_container->get('logger')->error($e->getMessage());
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Cannot set the lang cookie');
         }

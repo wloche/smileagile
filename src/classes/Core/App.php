@@ -3,14 +3,13 @@
  * Class App
  *
  * @package Core
- * @OA\Info(title="Team Happiness", version="1.0.0")
+ * @OA\Info(title="Team Happiness", version="1.1.0")
  */
 
 namespace Core;
 
 use Auth\Acl;
-use Core\Middleware\TwigMiddleware;
-use Core\Twig\I18nExtension;
+use PhpMyAdmin\Twig\Extensions\I18nExtension;
 use Slim\Middleware\ContentLengthMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
@@ -33,9 +32,14 @@ use Slim\Factory\AppFactory;
 use Throwable;
 
 use Slim\Views\Twig;
-use Slim\Psr7\Factory\UriFactory;
+use Slim\Views\TwigMiddleware;
 
-use Tuupola\Middleware\JwtAuthentication;
+use JimTools\JwtAuth\Decoder\FirebaseDecoder;
+use JimTools\JwtAuth\Exceptions\AuthorizationException;
+use JimTools\JwtAuth\Middleware\JwtAuthentication;
+use JimTools\JwtAuth\Options;
+use JimTools\JwtAuth\Secret;
+use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * Class App
@@ -96,11 +100,12 @@ class App
         $app->addMiddleware(new Middleware\UserProfile($container));
 
         // Add Twig-View Middleware
-        $routeParser = $app->getRouteCollector();
-        $twig = new Twig(new FilesystemLoader('../src/templates')); //, ['cache' => '/tmp' /*'../cache'*/]);
+        $basePath = '/';
+        $routeParser = $app->getRouteCollector()->getRouteParser();
+        $twig = Twig::create('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
         $twig->addExtension(new I18nExtension());
-        $app->addMiddleware(new TwigMiddleware($twig, $routeParser));
-
+        $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
+        $app->addMiddleware($twigMiddleware);
         $twig->addExtension(new \Core\Twig\AppExtension($authAclMiddleware));
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
@@ -115,29 +120,33 @@ class App
 //        $rotating = new \Monolog\Handler\RotatingFileHandler(dirname(__DIR__, 3) . '/logs/jwt.log', 0, \Monolog\Logger::DEBUG);
 //        $logger->pushHandler($rotating);
 
-        $app->addMiddleware(new JwtAuthentication([
-            'secure' => true,
-//            'logger' => $logger,
-            'secret' => Env::getJwtSecret(),
-            'relaxed' => Env::getRelaxedHosts(),
-            'rules' => [ new \Auth\RequestAclRule() ],
-            'error' => function ($response, $arguments) use ($app) {
-                if (array_key_exists('uri', $arguments) && strpos($arguments['uri'], '/api/') !== false) {
+        $app->addMiddleware(new JwtAuthentication(
+            new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
+            new FirebaseDecoder(new Secret(Env::getJwtSecret(), 'HS256')),
+            [ new \Auth\RequestAclRule() ]
+        ));
+
+        //--- JWT missing or invalid: JSON for the API, login page for the views
+        $app->add(function (ServerRequestInterface $request, RequestHandlerInterface $handler) use ($app) {
+            try {
+                return $handler->handle($request);
+            } catch (AuthorizationException $e) {
+                $response = $app->getResponseFactory()->createResponse(401);
+                $uri = $request->getUri();
+
+                if (strpos((string) $uri, '/api/') !== false) {
                     //--- API request => JSON
-                    /* @var $response \Slim\Psr7\Response */
                     return $response->withHeader('Content-Type', 'application/json');
                 }
 
                 $routeParser = $app->getRouteCollector()->getRouteParser();
-
-                $uri = (new UriFactory())->createUri($arguments['uri']);
                 $loginUrl = $routeParser->urlFor('users.login', [], ['back_uri' => $uri->getPath()]);
 
                 return $response
                     ->withHeader('Location', $loginUrl)
                     ->withStatus(302);
             }
-        ]));
+        });
 
         //--- Set localization
         $app->addMiddleware(new \Core\Middleware\Localization($container));

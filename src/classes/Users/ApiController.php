@@ -77,7 +77,7 @@ class ApiController extends \Core\Controller\Api
         $user = $this->getCheckUserEmailPassword($parsedBody);
 
         if (!$user->getIsEmailValidated()) {
-            $this->getModule('logger')->addError('User email not checked');
+            $this->getModule('logger')->error('User email not checked');
 
             $response->getBody()->write(json_encode([ 'location' => '/views/guest/bugs' ]));
             return $response
@@ -86,7 +86,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         if (!$user->getIsActive()) {
-            $this->getModule('logger')->addError('User is not active');
+            $this->getModule('logger')->error('User is not active');
 
             $response->getBody()->write(json_encode([ 'location' => '/views/users/account-workflow/' . $user->getUuid() ]));
             return $response
@@ -126,7 +126,7 @@ class ApiController extends \Core\Controller\Api
             $cookie = Localization::setCookie($user->getLanguage());
             $response = $cookie->addToResponse($response);
         } catch (InvalidArgumentException $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             throw new RuntimeException('Cannot set the cookie');
         }
 
@@ -163,7 +163,7 @@ class ApiController extends \Core\Controller\Api
             $response = Localization::unsetCookie()->addToResponse($response);
 
         } catch (InvalidArgumentException $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             throw new RuntimeException('Cannot delete the lang cookie');
         }
 
@@ -188,7 +188,7 @@ class ApiController extends \Core\Controller\Api
     public function emailValidation(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
-        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
+        $this->getModule('logger')->info(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
 
         //--- Check via email and credentials
@@ -196,7 +196,7 @@ class ApiController extends \Core\Controller\Api
 
         //-- Passed: check uuid/token
         if ($user->getUuid() !== $parsedBody['uuid']) {
-            $this->getModule('logger')->addError('Uuid not matching');
+            $this->getModule('logger')->error('Uuid not matching');
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #UUID' : ''));
         }
 
@@ -407,7 +407,7 @@ class ApiController extends \Core\Controller\Api
     public function password(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
-        $this->getModule('logger')->addInfo(__CLASS__ . '::' . __METHOD__);
+        $this->getModule('logger')->info(__CLASS__ . '::' . __METHOD__);
         $parsedBody = \Core\Request::getParsedBody($request);
 
         (new Entity(
@@ -629,17 +629,17 @@ class ApiController extends \Core\Controller\Api
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $this->getModule('logger')->addInfo("UPDATE user #$user_id");
+        $this->getModule('logger')->info("UPDATE user #$user_id");
 
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getById($user_id);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->addError("PATCH user #$user_id does not exist");
+            $this->getModule('logger')->error("PATCH user #$user_id does not exist");
             throw new NotFoundException('User does not exist');
         }
 
-        $this->getModule('logger')->addInfo("PATCH user #{$user->getUserId()}");
+        $this->getModule('logger')->info("PATCH user #{$user->getUserId()}");
 
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {
@@ -707,7 +707,7 @@ class ApiController extends \Core\Controller\Api
             throw new Unprocessable('User is active: cannot be deleted');
         }
 
-        $this->getModule('logger')->addInfo("DELETE user#" . $resource->getUserId());
+        $this->getModule('logger')->info("DELETE user#" . $resource->getUserId());
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
 
@@ -766,7 +766,7 @@ class ApiController extends \Core\Controller\Api
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-//            $this->_container->get('logger')->addError($e->getMessage());
+//            $this->_container->get('logger')->error($e->getMessage());
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new RuntimeException("Cannot set the $name cookie");
         }

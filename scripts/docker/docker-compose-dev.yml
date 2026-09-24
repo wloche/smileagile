@@ -5,7 +5,6 @@
 # set APP_ROOT to your own env, f.e. "$HOME/PhpstormProjects":
 # APP_ROOT="${HOME}/PhpstormProjects" make dev
 
-version: '3.8'
 services:
 
   smileagile-db-dev:
@@ -30,7 +29,7 @@ services:
     build:
       context: ./images
       dockerfile: Dockerfile-webapp-dev
-    image: smileagile/webapp-dev:8.3
+    image: smileagile/webapp-dev:8.4
     environment:
       - RDS_HOSTNAME=smileagile-db-dev
       - RDS_USERNAME=thUser

@@ -80,7 +80,7 @@ class UserProfile implements MiddlewareInterface
                 $user->setLanguage($request->getAttribute('userLanguage'));
                 $mapper->updateLanguage($user);
             } catch (\Exception $e) {
-                $this->_container->get('logger')->addError($e->getMessage());
+                $this->_container->get('logger')->error($e->getMessage());
                 throw new Runtime('Cannot update the lang for the user');
             }
         }

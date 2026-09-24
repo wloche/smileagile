@@ -10,6 +10,8 @@ namespace Tests\UnitTests;
 use Core\Version;
 use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class VersionTest
@@ -44,14 +46,13 @@ class VersionTest extends UnitTest
     /**
      * Test valid versions
      *
-     * @test
-     * @dataProvider validVersionsProvider
-     *
      * @param string|array $tested   Tested Version
      * @param string|array $expected Expected Version
      *
      * @throws Runtime
      */
+    #[Test]
+    #[DataProvider('validVersionsProvider')]
     public function validVersionFromString($tested, $expected): void
     {
         $version = new Version($tested);
@@ -80,11 +81,10 @@ class VersionTest extends UnitTest
     /**
      * Test invalid versions
      *
-     * @test
-     * @dataProvider invalidVersionsProvider
-     *
      * @param string|array $tested Tested Version
      */
+    #[Test]
+    #[DataProvider('invalidVersionsProvider')]
     public function invalidVersionFromString($tested): void
     {
         try {

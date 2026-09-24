@@ -236,7 +236,7 @@ class Votes
             $mapper = new \Surveys\Mapper($controller->getModule('db'));
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (NotFound $e) {
-            $controller->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
+            $controller->getModule('logger')->error("POST vote for survey #$survey_uuid does not exist");
             throw new NotFound('Survey does not exist');
         }
 

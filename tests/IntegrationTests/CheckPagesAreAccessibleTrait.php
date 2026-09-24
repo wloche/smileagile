@@ -11,7 +11,8 @@ use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Fig\Http\Message\StatusCodeInterface;
-use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Trait CheckPagesAreAccessibleTrait
@@ -48,22 +49,15 @@ trait CheckPagesAreAccessibleTrait
     {
         $reflectionClass = new \ReflectionClass(static::class);
         try {
-            $test = $reflectionClass->newInstanceArgs(['name' => 'name']);
-
-            $accessiblePagesConstant = new \ReflectionClassConstant($test, 'ACCESSIBLE_PAGES_PROVIDER');
+            $accessiblePagesConstant = new \ReflectionClassConstant(static::class, 'ACCESSIBLE_PAGES_PROVIDER');
             return $accessiblePagesConstant->getValue();
         } catch (\ReflectionException $e) {
-            trigger_error($e->getMessage(), E_USER_NOTICE);
-            /** @var $reflectionClass IntegrationTest */
-            $reflectionClass->markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
+            self::markTestSkipped("Constant 'ACCESSIBLE_PAGES_PROVIDER' is not provided, not proceeding with checkPageIsAccessible() test");
         }
     }
 
     /**
      * Check the Page/URI is NOT accessible
-     *
-     * @test
-     * @dataProvider accessiblePagesProvider
      *
      * @param string $url      URL to be tested from @see accessiblePagesProvider()
      * @param bool $isAuth   Is this URL the authentication page from @see accessiblePagesProvider()
@@ -74,6 +68,8 @@ trait CheckPagesAreAccessibleTrait
      * @throws Runtime
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
+    #[Test]
+    #[DataProvider('accessiblePagesProvider')]
     public function checkPageIsAccessible(string $url, bool $isAuth = false, bool $keepUser = false): void
     {
         try {

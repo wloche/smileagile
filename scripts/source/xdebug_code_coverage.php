@@ -5,6 +5,8 @@
  * @see https://tarunlalwani.com/post/php-code-coverage-web-selenium/
  */
 
+namespace Scripts;
+
 /**
  * Class Coverage
  */
@@ -32,7 +34,7 @@ class Coverage
             xdebug_stop_code_coverage(false);
             $codeCoverage = json_encode(xdebug_get_code_coverage());
             file_put_contents($coverageName . '.json', $codeCoverage);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             file_put_contents($coverageName . '.error', $e->getMessage());
         }
     }
@@ -41,7 +43,7 @@ class Coverage
     {
         try {
             $this->write();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             echo $e->getMessage();
         }
     }

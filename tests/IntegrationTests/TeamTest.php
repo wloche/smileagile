@@ -15,6 +15,8 @@ use Teams\Entity;
 use \Core\Exception\Range;
 use \Core\Env;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class TeamTest
@@ -48,14 +50,13 @@ class TeamTest extends IntegrationTest
     /**
      * Test POST /teams
      *
-     * @test
-     *
      * @return Entity
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
     public function postTeam(): Entity
     {
         return $this->postOneTeam(self::getTeamName());
@@ -64,8 +65,6 @@ class TeamTest extends IntegrationTest
     /**
      * Test POST /teams (again, expected to work just fine!!)
      *
-     * @test
-     * @depends postTeam
      * @param Entity $team
      * @return Entity
      *
@@ -73,6 +72,8 @@ class TeamTest extends IntegrationTest
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function postDupedTeam($team): Entity
     {
         return $this->postOneTeam(self::getTeamName());
@@ -83,16 +84,14 @@ class TeamTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postDupedTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
+    #[Test]
+    #[Depends('postDupedTeam')]
     public function deleteDupedTeam($team): void
     {
         if (Env::isProd()) {
@@ -105,15 +104,14 @@ class TeamTest extends IntegrationTest
     /**
      * Test GET /teams
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function getTeams($team): void
     {
         $response = $this->getHttp()->get('/api/teams');
@@ -147,15 +145,14 @@ class TeamTest extends IntegrationTest
     /**
      * Test GET /teams/{team_id}
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function getOneTeam($team): void
     {
         $response = $this->getHttp()->get('/api/teams/' . $team->getId());
@@ -183,15 +180,14 @@ class TeamTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function deleteTeam($team): void
     {
         if (Env::isProd()) {
@@ -206,16 +202,14 @@ class TeamTest extends IntegrationTest
      *
      * @use Env::isDev() to check whether the delete is authorized
      *
-     * @test
-     * @depends postTeam
-     *
      * @param Entity $team
      *
      * @throws Range
      * @throws NotFound
      * @throws Runtime
-     *
      */
+    #[Test]
+    #[Depends('postTeam')]
     public function reDeleteTeam($team): void
     {
         if (Env::isProd()) {

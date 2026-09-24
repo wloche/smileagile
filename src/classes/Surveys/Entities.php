@@ -40,7 +40,7 @@ class Entities extends \Core\Entities
      *
      * @return self
      */
-    public function getByTeamId($team_id, $is_closed = null, $limit)
+    public function getByTeamId($team_id, $is_closed = null, $limit = Mapper::DEFAULT_LIMIT)
     {
         $team = new \Teams\Mapper($this->_getDatabase());
         $this->_team = $team->getById($team_id);

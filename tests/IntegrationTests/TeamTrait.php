@@ -58,15 +58,15 @@ trait TeamTrait
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-        $this->assertObjectHasAttribute('team_id', $team);
+        $this->assertObjectHasProperty('team_id', $team);
         $this->assertIsInt($team->getId(), 'team_id is supposed to be an INT');
 
-        $this->assertObjectNotHasAttribute('user_id', $team);
+        $this->assertObjectNotHasProperty('user_id', $team);
 
-        $this->assertObjectHasAttribute('uuid', $team);
+        $this->assertObjectHasProperty('uuid', $team);
         $this->assertNotEmpty($team->getUuid());
 
-        $this->assertObjectHasAttribute('name', $team);
+        $this->assertObjectHasProperty('name', $team);
         $this->assertEquals(self::getTeamName(), $team->getName());
 
         return $team;

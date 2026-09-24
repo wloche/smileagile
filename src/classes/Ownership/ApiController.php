@@ -291,7 +291,7 @@ class ApiController extends Api
             $mapper = new Mapper($this->getModule('db'));
             $entity = $mapper->getById($ownership_id);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->addError("PATCH user #$ownership_id does not exist");
+            $this->getModule('logger')->error("PATCH user #$ownership_id does not exist");
             throw new NotFoundException('Ownership does not exist');
         }
 

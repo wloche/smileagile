@@ -38,15 +38,15 @@ make dev_shell
 
 ### Tests
 ```shell
-root@fac3eec00d3a:/var/www/src# composer test
+root@35d54aa167fb:/var/www/src# composer test
 ```
 
 Expected result:
 ```shell
-> mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit
-PHPUnit 10.5.29 by Sebastian Bergmann and contributors.
 
-Runtime:       PHP 8.3.10
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.25
 Configuration: /var/www/src/phpunit.xml
 
 SSSSSSS........................................................  63 / 277 ( 22%)
@@ -55,7 +55,7 @@ SSSSSSS........................................................  63 / 277 ( 22%)
 ............................................................... 252 / 277 ( 90%)
 .........................                                       277 / 277 (100%)
 
-Time: 00:17.076, Memory: 16.00 MB
+Time: 00:10.188, Memory: 32.00 MB
 
 OK, but some tests were skipped!
 Tests: 277, Assertions: 1067, Skipped: 7.
@@ -63,81 +63,61 @@ Tests: 277, Assertions: 1067, Skipped: 7.
 
 ### Cloc
 ```shell
-root@19af8b5bfc22:/var/www/src# composer cloc
-> ./scripts/source/cloc.sh
-root@19af8b5bfc22:/var/www/src# ls -lrt
-total 2436
-...
--rw-r--r--  1 root root    1432 Feb 15 18:08 cloc.json
-root@19af8b5bfc22:/var/www/src# cat cloc.json 
+root@35d54aa167fb:/var/www/src# composer cloc
+root@35d54aa167fb:/var/www/src# ls -lrt ./docs/cloc.json 
+-rw-r--r-- 1 root root 1730 Sep 24 02:13 ./docs/cloc.json
+root@35d54aa167fb:/var/www/src# cat docs/cloc.json 
 ```
 
-Extract of generated `cloc.json`:
+Extract of generated `docs/cloc.json`:
 ```json
-{"header" : {
-  "cloc_url"           : "github.com/AlDanial/cloc",
-  "cloc_version"       : "1.96",
-  "elapsed_seconds"    : 0.420353174209595,
-  "n_files"            : 347,
-  "n_lines"            : 81280,
-  "files_per_second"   : 825.496323781726,
-  "lines_per_second"   : 193361.213824146},
+{
+  "header" : {
+    "cloc_url"           : "github.com/AlDanial/cloc",
+    "cloc_version"       : "2.04",
+    "elapsed_seconds"    : 0.52787184715271,
+    "n_files"            : 354,
+    "n_lines"            : 82663,
+    "files_per_second"   : 670.617313481372,
+    "lines_per_second"   : 156596.720294663
+  },
   "CSS" :{
     "nFiles": 8,
     "blank": 1387,
     "comment": 60,
-    "code": 16397},
-  "PHP" :{
+    "code": 16397
+  },
+  "PHP" :
+  {
     "nFiles": 182,
-    "blank": 3247,
-    "comment": 9772,
-    "code": 13476},
-  "JavaScript" :{
+    "blank": 3250,
+    "comment": 9646,
+    "code": 13549
+  },
+  "JavaScript" :
+  {
     "nFiles": 30,
     "blank": 2992,
     "comment": 2630,
     "code": 11589},
-  "PO File" :{
+  "PO File" :
+  {
     "nFiles": 7,
     "blank": 1678,
     "comment": 2135,
-    "code": 4043},
-  "HTML" :{
-    "nFiles": 42,
-    "blank": 423,
-    "comment": 55,
-    "code": 3978},
-  "SQL" :{
-    "nFiles": 28,
-    "blank": 110,
-    "comment": 9,
-    "code": 787},
-  "SCSS" :{
-    "nFiles": 5,
-    "blank": 94,
-    "comment": 46,
-    "code": 430},
-  "Sass" :{
-    "nFiles": 2,
-    "blank": 13,
-    "comment": 14,
-    "code": 147},
-  "SUM": {
-    "blank": 10323,
-    "comment": 14863,
-    "code": 56094,
-    "nFiles": 347}
+    "code": 4043
+  }
 }
 ```
 
 ## Tests Coverage
 ```shell
-> ./scripts/source/coverage.sh# composer coverage
+root@35d54aa167fb:/var/www/src# composer coverage
 Erasing any previous reports and logs
 PHPUnit in action!
-PHPUnit 10.5.29 by Sebastian Bergmann and contributors.
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 
-Runtime:       PHP 8.3.10
+Runtime:       PHP 8.4.25
 Configuration: /var/www/src/phpunit.xml
 
 SSSSSSS........................................................  63 / 277 ( 22%)
@@ -146,26 +126,26 @@ SSSSSSS........................................................  63 / 277 ( 22%)
 ............................................................... 252 / 277 ( 90%)
 .........................                                       277 / 277 (100%)
 
-Time: 00:18.109, Memory: 16.00 MB
+Time: 00:11.123, Memory: 32.00 MB
 
 OK, but some tests were skipped!
 Tests: 277, Assertions: 1067, Skipped: 7.
 Generating the doc
 /var/www/src/scripts/source
-Processing coverage (1/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1724111473.8177.json
-Processing coverage (1/271) from IntegrationTests_CleanupTest_getTeam-1724111473.8177
-Processing coverage (2/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1724111474.0394.json
+Processing coverage (1/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1790216076.0551.json
+Processing coverage (1/271) from IntegrationTests_CleanupTest_getTeam-1790216076.0551
+Processing coverage (2/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1790216076.1729.json
 ...
-Processing coverage (270/271) from UnitTests_VersionsTest_validVersionFromString-1724111491.7852
-Processing coverage (271/271) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString-1724111491.789.json
-Processing coverage (271/271) from UnitTests_VersionsTest_validVersionFromString-1724111491.789
+Processing coverage (270/271) from UnitTests_VersionsTest_validVersionFromString with data set #8-1790216087.056
+Processing coverage (271/271) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648.json
+Processing coverage (271/271) from UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648
 Generating final report...
 Report generated successfully
 Check out ~/docs/coverage-report
 ```
 
 Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
-![Tests coverage as of 1.0.0](public/images/documentation/code-coverage-1.0.0.png)
+![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
 
 ## Generating the emails templates
 ```shell
@@ -177,14 +157,14 @@ root@15e28dc69410:/var/www/src# composer emails
 
 ## Generating the .POT files
 ```shell
-root@0a5792ec1f2c:/var/www/src# composer i18n
-> ./scripts/source/i18n.sh
+rooot@35d54aa167fb:/var/www/src# composer i18n
 Erasing any previous cache
 Generating PHP files based from TWIG templates
 > vote.html
 > vote-og.html
 > users.sub-auth.html
 [../..]
+> changelog.html
 > changelog-og.html
 Generating .pot file based on TWIG templates files
 Generating vote.pot only
@@ -237,25 +217,29 @@ sudo apt-get install -y nodejs
 ## PHP Documentation
 > `composer doc` or `./scripts/source/phpdoc.sh`:
 ```shell
-phpDocumentor v3.3.1-rc@05fc413
+% ./scripts/source/phpdoc.sh
+phpDocumentor 3.9.0-v3.10.0+0cd9a39
 
-Parsing files
-
-   1/146 [>---------------------------]   0%
-  15/146 [==>-------------------------]  10%
-  30/146 [=====>----------------------]  20%
- [../..]
- 132/146 [=========================>--]  90%
- 146/146 [============================] 100%
+Parsing source files
+   0/182 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+  19/182 [▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%
+  37/182 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20%
+  73/182 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40%
+  91/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  50%
+ 110/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60%
+ 128/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░]  70%
+ 146/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  80%
+ 164/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░]  90%
+ 182/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
 Applying transformations (can take a while)
-
-  1/21 [=>--------------------------]   4%
-  2/21 [==>-------------------------]   9%
-  3/21 [====>-----------------------]  14%
- [../..]
- 19/21 [=========================>--]  90%
- 21/21 [============================] 100%
-All done in 1 minute 2 seconds!
+  0/23 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+  3/23 [▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░]  13%
+  5/23 [▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░]  21%
+  6/23 [▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░]  26%
+ 12/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  52%
+ 17/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░]  73%
+ 23/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+All done in 5 seconds!
 ```
 
 > Watch out the Class Diagram!
@@ -286,7 +270,6 @@ Script ./scripts/source/phpdoc.sh handling the doc event returned with error cod
     - [Docker Desktop overview](https://docs.docker.com/desktop/)
     - [Install Docker Compose](https://docs.docker.com/compose/install/)
 - you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
-  - [New personal access token (classic)](https://github.com/settings/tokens/new), check `repo`: "Full control of private repositories"
 
 ## One single command!
 ```shell
@@ -331,18 +314,22 @@ make uat
 
 ```shell
 make uat_shell
-root@2dee0858d927:/var/www/src# composer test
-> XDEBUG_MODE=coverage ./vendor/bin/phpunit
-PHPUnit 7.5.0 by Sebastian Bergmann and contributors.
+root@35d54aa167fb:/var/www/src# composer test
+PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 
-SSSSS..........................................................  63 / 156 ( 40%)
-............................................................... 126 / 156 ( 80%)
-..............................                                  156 / 156 (100%)
+Runtime:       PHP 8.4.25
+Configuration: /var/www/src/phpunit.xml
 
-Time: 4.67 seconds, Memory: 12.00 MB
+SSSSSSS........................................................  63 / 277 ( 22%)
+............................................................... 126 / 277 ( 45%)
+............................................................... 189 / 277 ( 68%)
+............................................................... 252 / 277 ( 90%)
+.........................                                       277 / 277 (100%)
 
-OK, but incomplete, skipped, or risky tests!
-Tests: 156, Assertions: 569, Skipped: 5.
+Time: 00:10.188, Memory: 32.00 MB
+
+OK, but some tests were skipped!
+Tests: 277, Assertions: 1067, Skipped: 7.
 ```
 
 ## HowTo... Git
@@ -367,13 +354,13 @@ When browsing to http://localhost:8080/health, you should have this output:
 {
    "app":{
       "name":"Smile Agile",
-      "version":"0.68.0",
-      "message":"Application is running, v0.68.0",
+      "version":"1.1.0",
+      "message":"Application is running, v1.1.0",
       "success":true
    },
    "database":{
       "message":"Database is connected",
-      "version":"13",
+      "version":"14",
       "success":true
    },
    "environment":{
@@ -431,10 +418,18 @@ The `php_error.log` has these errors:
 Solution:
 ```shell
 # In your host
-APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+APP_ROOT=$(dirname `pwd`) make dev_shell
 # In the dev container
-mysql --host=smileagile-db-dev -pmegaDbPass < /var/www/src/scripts/database/database.sql
+mysql --host=smileagile-db-dev --skip-ssl-verify-server-cert -pmegaDbPass < /var/www/src/scripts/database/database.sql
 ```
+
+This error may show up:
+```shell
+ERROR 2026 (HY000): TLS/SSL error: Certificate verification failure: The certificate is NOT trusted.
+```
+Since MariaDB 11.4 (Debian trixie, used by `php:8.4-apache`), the `mysql` client verifies the server certificate by default,
+and the MySQL dev container only has a self-signed one. The dev image disables this check in `/etc/mysql/conf.d/zz-dev-ssl.cnf`;
+on an older image, add `--skip-ssl-verify-server-cert` to the command (the connection stays encrypted).
 
 ## Got `PDOException: SQLSTATE[08004] [1040] Too many connections`
 ```shell

@@ -15,6 +15,8 @@ use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
 use Roles\Entity;
 use Roles\Entities;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class RoleTest
@@ -50,12 +52,11 @@ class RoleTest extends UnitTest
     /**
      * Test Valid and Invalid Roles
      *
-     * @test
-     * @dataProvider rolesProvider
-     *
      * @param string $role Tested role
      * @param bool   $valid Is the tested role valid?
      */
+    #[Test]
+    #[DataProvider('rolesProvider')]
     public function validAndInvalidRoles($role, $valid): void
     {
         try {
@@ -72,12 +73,11 @@ class RoleTest extends UnitTest
     /**
      * Test Valid and Invalid Roles
      *
-     * @test
-     * @dataProvider rolesProvider
-     *
      * @param string $role Tested role
      * @param bool   $valid Is the tested role valid?
      */
+    #[Test]
+    #[DataProvider('rolesProvider')]
     public function runtimeRolesError($role, $valid): void
     {
         try {
@@ -98,10 +98,9 @@ class RoleTest extends UnitTest
     /**
      * Test Entities
      *
-     * @test
-     *
      * @throws Runtime
      */
+    #[Test]
     public function entities(): void
     {
         $entities = new Entities();
@@ -139,10 +138,9 @@ class RoleTest extends UnitTest
     /**
      * Test toArray
      *
-     * @test
-     *
      * @throws NotImplemented
      */
+    #[Test]
     public function toArray(): void
     {
         foreach ([Acl::ROLE_USERS_ADMIN, Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_TEAMS_OWNER] as $role) {
@@ -173,12 +171,11 @@ class RoleTest extends UnitTest
     /**
      * Test claim
      *
-     * @test
-     *
      * @throws NotImplemented
      * @throws Runtime
      * @throws \ReflectionException
      */
+    #[Test]
     public function claim(): void
     {
         $entities = new Entities();

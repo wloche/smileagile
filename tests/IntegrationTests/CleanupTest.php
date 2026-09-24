@@ -11,6 +11,8 @@ use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class CleanupTest
@@ -26,14 +28,13 @@ class CleanupTest extends IntegrationTest
     /**
      * Get the UnitTest Team
      *
-     * @test
-     *
      * @return \Teams\Entity
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
     public function getTeam(): \Teams\Entity
     {
         if (Env::isProd()) {
@@ -73,9 +74,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Get the UnitTest Ownerships
      *
-     * @test
-     * @depends getTeam
-     *
      * @param \Teams\Entity $team
      * @return \Ownership\Entities
      *
@@ -83,6 +81,8 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
     public function getOwnership(\Teams\Entity $team): \Ownership\Entities
     {
         if (Env::isProd()) {
@@ -121,9 +121,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Get the UnitTest Survey
      *
-     * @test
-     * @depends getTeam
-     *
      * @param \Teams\Entity $team
      *
      * @return \Surveys\Entities
@@ -132,6 +129,8 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
     public function getSurveys(\Teams\Entity $team): \Surveys\Entities
     {
         try {
@@ -161,15 +160,14 @@ class CleanupTest extends IntegrationTest
     /**
      * Delete Votes
      *
-     * @test
-     * @depends getSurveys
-     *
      * @param \Surveys\Entities $surveys
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getSurveys')]
     public function deleteVotes(\Surveys\Entities $surveys): void
     {
         if (count($surveys) === 0) {
@@ -186,10 +184,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Delete Votes
      *
-     * @test
-     * @depends getTeam
-     * @depends getSurveys
-     *
      * @param \Teams\Entity $team
      * @param \Surveys\Entities $surveys
      *
@@ -197,6 +191,9 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
+    #[Depends('getSurveys')]
     public function deleteSurveys(\Teams\Entity $team, \Surveys\Entities $surveys): void
     {
         if (count($surveys) === 0) {
@@ -215,10 +212,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Delete Ownerships
      *
-     * @test
-     * @depends getTeam
-     * @depends getOwnership
-     *
      * @param \Teams\Entity $team
      * @param \Ownership\Entities $ownerships
      *
@@ -226,6 +219,9 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
+    #[Depends('getOwnership')]
     public function deleteOwnerships(\Teams\Entity $team, \Ownership\Entities $ownerships): void
     {
         if (count($ownerships) === 0) {
@@ -234,7 +230,7 @@ class CleanupTest extends IntegrationTest
         }
 
         foreach ($ownerships as $ownership) {
-            $teamTest = new TeamOwnershipTest($this->getName());
+            $teamTest = new TeamOwnershipTest('deleteOwnership');
             $teamTest->setUp();
             $teamTest->deleteOwnership($team, $ownership);
             $teamTest->tearDown();
@@ -244,16 +240,14 @@ class CleanupTest extends IntegrationTest
     /**
      * Deleting the test team
      *
-     * @test
-     *
-     * @depends getTeam
-     *
      * @param \Teams\Entity $team
      *
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
     public function deleteTeam(\Teams\Entity $team): void
     {
         $teamTest = new TeamTest($this->getName());

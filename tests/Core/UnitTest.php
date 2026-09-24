@@ -35,7 +35,7 @@ abstract class UnitTest extends TestCase
      */
     final protected function setUp(): void
     {
-        $this->_testName = str_replace('\\', '_', get_class($this)) . '_' . $this->getName();
+        $this->_testName = str_replace('\\', '_', get_class($this)) . '_' . $this->nameWithDataSet();
 
         if (!function_exists('\xdebug_set_filter')) {
             return;

@@ -47,7 +47,7 @@ class Controller extends \Core\Controller
             $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
         } catch (NotFound $e) {
-            $this->getModule('logger')->addError("GET team #$team_id: team does not exist");
+            $this->getModule('logger')->error("GET team #$team_id: team does not exist");
             throw new NotFound( "Team does not exist");
         }
 
@@ -92,7 +92,7 @@ class Controller extends \Core\Controller
             $mapper = new \Teams\Mapper($this->getModule('db'));
             $team = $mapper->getById($team_id);
         } catch (NotFound $e) {
-            $this->getModule('logger')->addError("POST team #$team_id a new survey, team does not exist");
+            $this->getModule('logger')->error("POST team #$team_id a new survey, team does not exist");
             throw new NotFound( "Team does not exist");
         }
 
@@ -153,13 +153,13 @@ class Controller extends \Core\Controller
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $this->getModule('logger')->addInfo("UPDATE survey UUID #$survey_uuid");
+        $this->getModule('logger')->info("UPDATE survey UUID #$survey_uuid");
 
         try {
             $mapper = new Mapper($this->getModule('db'));
             $survey = $mapper->getByUuid($survey_uuid);
         } catch (NotFound $e) {
-            $this->getModule('logger')->addError("POST vote for survey #$survey_uuid does not exist");
+            $this->getModule('logger')->error("POST vote for survey #$survey_uuid does not exist");
             throw new NotFound("Survey does not exist");
         }
 
@@ -167,7 +167,7 @@ class Controller extends \Core\Controller
             throw new Conflict("Survey's team_id <> team_id");
         }
 
-        $this->getModule('logger')->addInfo("UPDATE survey #{$survey->getId()}");
+        $this->getModule('logger')->info("UPDATE survey #{$survey->getId()}");
 
         /** @var $patch Patch */
         foreach ($parsedBody as $patch) {
@@ -206,7 +206,7 @@ class Controller extends \Core\Controller
     public function delete(Request $request, Response $response, array $args): Response
     {
         $survey_uuid = $args['survey_uuid'];
-        $this->getModule('logger')->addInfo("DELETE survey#$survey_uuid");
+        $this->getModule('logger')->info("DELETE survey#$survey_uuid");
 
         $mapperSurveys = new Mapper($this->getModule('db'));
         $survey = $mapperSurveys->getByUuid($survey_uuid);

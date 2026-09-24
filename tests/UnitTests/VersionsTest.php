@@ -11,6 +11,8 @@ use Core\Version;
 use Core\Versions;
 use Core\Exception\Runtime;
 use Tests\Core\UnitTest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * Class VersionsTest
@@ -49,15 +51,14 @@ class VersionsTest extends UnitTest
     /**
      * Compare versions
      *
-     * @test
-     * @dataProvider versionsCompareProvider
-     *
      * @param string|array $v1  Version
      * @param string|array $v2  Version
      * @param int          $res Expected result
      *
      * @throws Runtime
      */
+    #[Test]
+    #[DataProvider('versionsCompareProvider')]
     public function compareVersion($v1, $v2, $res): void
     {
         $r = Versions::compare(new Version($v1), new Version($v2));
@@ -92,15 +93,14 @@ class VersionsTest extends UnitTest
     /**
      * Next versions
      *
-     * @test
-     * @dataProvider versionsNextProvider
-     *
      * @param string|array $v1 Version 1
      * @param string|array $v2 Version 2
      * @param string|array $vn Expected next version
      *
      * @throws Runtime
      */
+    #[Test]
+    #[DataProvider('versionsNextProvider')]
     public function validVersionFromString($v1, $v2, $vn): void
     {
         $v = Versions::next(new Version($v1), $v2 ? new Version($v2) : null);

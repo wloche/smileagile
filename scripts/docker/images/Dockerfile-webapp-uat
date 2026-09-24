@@ -1,7 +1,7 @@
 # Image to test the app
 #
 # Usage:
-# docker build -t smileagile/php-7.4-apache:7.4 - < Dockerfile-php-7.4-apache
+# docker build -t smileagile/php-8.4-apache:8.4 - < Dockerfile-php-8.4-apache
 # DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 - < Dockerfile-webapp-uat
 # DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat -t params . --build-arg HOME=$HOME
 # docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:0.56.0 bash
@@ -9,12 +9,12 @@
 
 # DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg APP_VERSION=0.56.0 .
 
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:7.4
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:7.4 bash
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
 
 
 
-FROM smileagile/php-7.4-apache:7.4
+FROM smileagile/php-8.4-apache:8.4
 
 #RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
 #RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null

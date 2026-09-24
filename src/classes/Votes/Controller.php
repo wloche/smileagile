@@ -45,7 +45,7 @@ class Controller extends \Core\Controller
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $this->getModule('logger')->addError("POST vote for survey #{$args['survey_uuid']} is closed");
+            $this->getModule('logger')->error("POST vote for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }
 
@@ -57,10 +57,10 @@ class Controller extends \Core\Controller
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
         } catch (\OutOfBoundsException $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             throw new Range('Vote cannot be inserted: ' . $e->getMessage());
         } catch (\Exception $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             throw new Range('Vote cannot be inserted');
         }
 
@@ -101,7 +101,7 @@ class Controller extends \Core\Controller
         if ($survey->getIsClosed()) {
             // @todo valid_from / valid_to not taken yet
             // 405 Method Not Allowed
-            $this->getModule('logger')->addError("PUT vote for survey #{$args['survey_uuid']} is closed");
+            $this->getModule('logger')->error("PUT vote for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }
 
@@ -123,7 +123,7 @@ class Controller extends \Core\Controller
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->update($vote);
         } catch (\Exception $e) {
-            $this->getModule('logger')->addError($e->getMessage());
+            $this->getModule('logger')->error($e->getMessage());
             throw new Range('Vote cannot be updated: ' . $e->getMessage());
         }
 
@@ -159,7 +159,7 @@ class Controller extends \Core\Controller
     public function count(Request $request, Response $response, array $args)
     {
         $survey = Votes::getSurveyByUuid($this, $args);
-        $this->getModule('logger')->addInfo("COUNT votes #{$args['survey_uuid']}");
+        $this->getModule('logger')->info("COUNT votes #{$args['survey_uuid']}");
 
         $mapper = new Mapper($this->getModule('db'));
         $count = $mapper->getCountBySurveyId($survey->getSurveyId());
@@ -187,7 +187,7 @@ class Controller extends \Core\Controller
     public function deleteAll(Request $request, Response $response, array $args): Response
     {
         $survey = Votes::getSurveyByUuid($this, $args);
-        $this->getModule('logger')->addInfo("DELETE votes #{$args['survey_uuid']}");
+        $this->getModule('logger')->info("DELETE votes #{$args['survey_uuid']}");
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteBySurveyId($survey);
