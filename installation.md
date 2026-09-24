@@ -270,6 +270,7 @@ Script ./scripts/source/phpdoc.sh handling the doc event returned with error cod
     - [Docker Desktop overview](https://docs.docker.com/desktop/)
     - [Install Docker Compose](https://docs.docker.com/compose/install/)
 - you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
+  - [New personal access token (classic)](https://github.com/settings/tokens/new), check `repo`: "Full control of private repositories"
 
 ## One single command!
 ```shell
