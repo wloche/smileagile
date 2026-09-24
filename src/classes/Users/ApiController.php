@@ -66,6 +66,8 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception\Env
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
+     *
+     * @uses \Auth\Jwt::__toString()
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -540,7 +542,7 @@ class ApiController extends \Core\Controller\Api
             switch ($patch->getPath()) {
                 case '/theme':
                     if (!in_array($patch->getValue(), ['', 'dark', 'light'])) {
-                        throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark oor light only");
+                        throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark or light only");
                     }
                     $cookie = self::setCookie('theme', $patch->getValue());
                     $response = $cookie->addToResponse($response);

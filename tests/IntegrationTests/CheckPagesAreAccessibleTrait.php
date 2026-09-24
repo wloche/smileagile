@@ -47,6 +47,7 @@ trait CheckPagesAreAccessibleTrait
      */
     public static function accessiblePagesProvider(): array
     {
+        $reflectionClass = new \ReflectionClass(static::class);
         try {
             $accessiblePagesConstant = new \ReflectionClassConstant(static::class, 'ACCESSIBLE_PAGES_PROVIDER');
             return $accessiblePagesConstant->getValue();

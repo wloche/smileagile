@@ -50,6 +50,9 @@ class SortedFileIterator extends SplHeap
     {
         /* @var $value1 \SplFileInfo */
         /* @var $value2 \SplFileInfo */
-        return strcmp($value2->getRealpath(), $value1->getRealpath());
+        if (!($value1 instanceof \SplFileInfo) || !($value2 instanceof \SplFileInfo)) {
+            throw new \RuntimeException('At least an item is not a SplFileInfo');
+        }
+        return strcmp($value1->getRealpath(), $value2->getRealpath());
     }
 }

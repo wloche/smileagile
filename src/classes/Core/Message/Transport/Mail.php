@@ -105,7 +105,7 @@ class Mail
 
             $mail->send();
         } catch (\Twig\Error\Error $e) {
-            trigger_error($e->getMessage(), E_USER_WARNING);
+            trigger_error($e->getMessage() . ", template: '{$this->template}'", E_USER_WARNING);
             throw new Runtime('Templating error');
         } catch (Exception $e) {
             trigger_error($mail->ErrorInfo, E_USER_WARNING);

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
+## [1.0.x] - 2024-08-16
 ## [1.1.x] - 2026-09-23
 > - PHP 8.3 to PHP 8.4
 > - PHPUnit 10.5 to 13: attributes instead of annotations

@@ -177,7 +177,7 @@ class Jwt
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
-    public function __toString()
+    public function __toString(): string
     {
         return $this->get()->toString();
     }

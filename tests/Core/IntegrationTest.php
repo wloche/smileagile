@@ -7,6 +7,7 @@
 
 namespace Tests\Core;
 
+use Core\Entity;
 use \Core\Env;
 use Core\Exception\Runtime;
 use Core\Exception\NotFound;
@@ -39,6 +40,43 @@ abstract class IntegrationTest extends TestCase
 
     /** @var string Default domain name */
     private const DEFAULT_URI = 'http://localhost/';
+
+    /**
+     * PHPUnit 9 compatibility :)
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name();
+    }
+
+    /**
+     * PHPUnit 9 compatibility :)
+     */
+    public function assertObjectHasAttribute(string $attribute, object $o, string $message = ''): void
+    {
+        if ($o instanceof \Core\Entity) {
+            $properties = $o->toArray();
+        } elseif ($o instanceof \ArrayAccess) {
+            $properties = $o;
+        } else {
+            $properties = get_object_vars($o);
+        }
+        $this->assertArrayHasKey($attribute, $properties, $message);
+    }
+
+    /**
+     * PHPUnit 9 compatibility :)
+     */
+    public function assertObjectNotHasAttribute(string $attribute, object $o, string $message = ''): void
+    {
+        if ($o instanceof \ArrayAccess) {
+            $properties = $o;
+        } else {
+            $properties = get_object_vars($o);
+        }
+        $this->assertArrayNotHasKey($attribute, $properties, $message);
+    }
 
     /**
      * Set the current User
@@ -135,7 +173,7 @@ abstract class IntegrationTest extends TestCase
      */
     final public function getCookieJar(): CookieJar
     {
-        $this->_http->getCookieJar();
+        return $this->_http->getCookieJar();
     }
 
 }

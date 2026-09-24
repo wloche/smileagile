@@ -17,10 +17,15 @@ use DI\Container;
 use Charts;
 use Guest;
 use Health;
+use Slim\Views\TwigExtension;
 use Surveys;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Teams;
 use Votes;
 use Users;
+
+use Twig\Loader\FilesystemLoader;
+
 
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Factory\AppFactory;
@@ -111,9 +116,9 @@ class App
 
         $this->_setRoutes($app);
 
-        $logger = new \Monolog\Logger("jwt");
-        $rotating = new \Monolog\Handler\RotatingFileHandler(__DIR__ . '/../../../logs/jwt.log', 0, \Monolog\Logger::DEBUG);
-        $logger->pushHandler($rotating);
+//        $logger = new \Monolog\Logger("jwt");
+//        $rotating = new \Monolog\Handler\RotatingFileHandler(dirname(__DIR__, 3) . '/logs/jwt.log', 0, \Monolog\Logger::DEBUG);
+//        $logger->pushHandler($rotating);
 
         $app->addMiddleware(new JwtAuthentication(
             new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
