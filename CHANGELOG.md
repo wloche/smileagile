@@ -12,8 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
-## [1.0.x] - 2024-08-16
-## [1.1.x] - 2026-09-23
+## [1.1.x] - 2026-09-25
 > - PHP 8.3 to PHP 8.4
 > - PHPUnit 10.5 to 13: attributes instead of annotations
 > - twig/extensions (abandoned): replaced by phpmyadmin/twig-i18n-extension
@@ -21,12 +20,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > - All the languages are translated again, not only English and French
 
 ### Changed
+- [#784] Supporting (AWS Graviton) PHP 8.3 by @wloche | DevOps
+- [#784] mjml pinned to 4.12.0, with a Docker fallback when mjml isn't installed (`composer emails`) by @wloche | DevOps
 - [#784] Supporting (AWS Graviton) PHP 8.4 by @wloche | DevOps
 - [#784] Dependencies upgraded: Slim 4.15, Twig 3, lcobucci/jwt 5, Monolog 3, Guzzle 8, PHPMailer 7, php-svg 0.16, PHPUnit 13 by @wloche | DevOps
 - [#784] `composer.lock` is committed and part of the release zip: the tested versions are deployed by @wloche | DevOps
-- [#784] mjml pinned to 4.12.0, with a Docker fallback when mjml isn't installed (`composer emails`) by @wloche | DevOps
+- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections by @wloche | bug
+- [#873] Investigate RDS drastic price increase by @wloche | DevOps
 
 ### Fixed
+- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps by @wloche | DevOps
+- [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
+- [#875] Email validation bug users by @wloche | bug users
+- [#879] `make build` is failing by @wloche | DevOps
 - [#784] German, Spanish, Hindi, Russian, Serbian and Telugu pages were displayed in English (missing system locales) by @wloche | bug localization
 - [#784] PHP 8.4 deprecations: `ArrayAccess`/`Iterator` return types, implicitly nullable parameters by @wloche | bug
 - [#784] PHP documentation: the class diagram failed on a class without namespace by @wloche | bug
