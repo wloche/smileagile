@@ -239,6 +239,7 @@ Not checked yet: sending a real email, and a chart page with real team data.
   major version so a future `composer update` doesn't pull in breaking changes.
 - [ ] `Dockerfile-webapp-dev`: `composer update … 2>/dev/null || … || true` hides Composer errors; consider removing
   the redirection and the `|| true`.
-- [ ] Commit `composer.lock` (it is currently untracked) so the build uses the tested versions.
+- [x] `composer.lock` is committed and added to the release zip (`scripts/source/release.sh`): Elastic Beanstalk
+  installs the tested versions instead of resolving them again from `composer.json`.
 - [ ] Elastic Beanstalk: choose a PHP 8.4 platform and check that `JWT_SECRET` is at least 32 characters
   (`lcobucci/jwt` 5 and `firebase/php-jwt` 7 reject shorter HS256 keys).
