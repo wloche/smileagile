@@ -70,32 +70,40 @@ root@19af8b5bfc22:/var/www/src# cat docs/cloc.json
 Extract of generated `docs/cloc.json`:
 ```json
 {
-  "header": {
-    "cloc_url": "github.com/AlDanial/cloc",
-    "cloc_version": "1.86",
-    "elapsed_seconds": 3.82402515411377,
-    "n_files": 285,
-    "n_lines": 64584,
-    "files_per_second": 74.5287984555765,
-    "lines_per_second": 16889.0102437016
+  "header" : {
+    "cloc_url"           : "github.com/AlDanial/cloc",
+    "cloc_version"       : "2.04",
+    "elapsed_seconds"    : 0.52787184715271,
+    "n_files"            : 354,
+    "n_lines"            : 82663,
+    "files_per_second"   : 670.617313481372,
+    "lines_per_second"   : 156596.720294663
   },
-  "JavaScript": {
-    "nFiles": 29,
-    "blank": 2889,
-    "comment": 2541,
-    "code": 11320
+  "CSS" :{
+    "nFiles": 8,
+    "blank": 1387,
+    "comment": 60,
+    "code": 16397
   },
-  "PHP": {
-    "nFiles": 145,
-    "blank": 2415,
-    "comment": 7075,
-    "code": 9747
+  "PHP" :
+  {
+    "nFiles": 182,
+    "blank": 3250,
+    "comment": 9646,
+    "code": 13549
   },
-  "PO File": {
+  "JavaScript" :
+  {
+    "nFiles": 30,
+    "blank": 2992,
+    "comment": 2630,
+    "code": 11589},
+  "PO File" :
+  {
     "nFiles": 7,
-    "blank": 1646,
-    "comment": 2132,
-    "code": 4070
+    "blank": 1678,
+    "comment": 2135,
+    "code": 4043
   }
 }
 ```
