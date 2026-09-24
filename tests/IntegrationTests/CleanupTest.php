@@ -74,9 +74,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Get the UnitTest Ownerships
      *
-     * @test
-     * @depends getTeam
-     *
      * @param \Teams\Entity $team
      * @return \Ownership\Entities
      *
@@ -84,6 +81,8 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
     public function getOwnership(\Teams\Entity $team): \Ownership\Entities
     {
         if (Env::isProd()) {
@@ -213,10 +212,6 @@ class CleanupTest extends IntegrationTest
     /**
      * Delete Ownerships
      *
-     * @test
-     * @depends getTeam
-     * @depends getOwnership
-     *
      * @param \Teams\Entity $team
      * @param \Ownership\Entities $ownerships
      *
@@ -224,6 +219,9 @@ class CleanupTest extends IntegrationTest
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[Test]
+    #[Depends('getTeam')]
+    #[Depends('getOwnership')]
     public function deleteOwnerships(\Teams\Entity $team, \Ownership\Entities $ownerships): void
     {
         if (count($ownerships) === 0) {
@@ -232,7 +230,7 @@ class CleanupTest extends IntegrationTest
         }
 
         foreach ($ownerships as $ownership) {
-            $teamTest = new TeamOwnershipTest($this->getName());
+            $teamTest = new TeamOwnershipTest('deleteOwnership');
             $teamTest->setUp();
             $teamTest->deleteOwnership($team, $ownership);
             $teamTest->tearDown();
