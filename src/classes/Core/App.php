@@ -3,7 +3,7 @@
  * Class App
  *
  * @package Core
- * @OA\Info(title="Team Happiness", version="0.9")
+ * @OA\Info(title="Team Happiness", version="1.1.0")
  */
 
 namespace Core;

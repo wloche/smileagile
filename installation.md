@@ -336,8 +336,8 @@ When browsing to http://localhost:8080/health, you should have this output:
 {
    "app":{
       "name":"Smile Agile",
-      "version":"0.70.0",
-      "message":"Application is running, v0.70.0",
+      "version":"1.1.0",
+      "message":"Application is running, v1.1.0",
       "success":true
    },
    "database":{
