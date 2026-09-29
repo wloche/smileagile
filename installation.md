@@ -9,20 +9,17 @@
 
 ## Create the docker image
 ```shell script
-cd ~/team_happiness_service
 make dev_image
 ```
 
 ## Spin up the environment
 ```shell script
-cd ~/team_happiness_service
-APP_ROOT=$(dirname `pwd`) make dev
+make dev
 ```
 
 ## Shell to apache-php
 ```shell script
-cd ~/team_happiness_service
-APP_ROOT=$(dirname `pwd`) make dev_shell
+make dev_shell
 ```
 
 ## Stop + remove containers
@@ -32,7 +29,6 @@ APP_ROOT=$(dirname `pwd`) make dev_shell
 
 Within the web dev container:
 ```shell script
-cd ~/team_happiness_service
 make dev_shell
 ```
 
@@ -274,7 +270,6 @@ Script ./scripts/source/phpdoc.sh handling the doc event returned with error cod
 
 ## One single command!
 ```shell
-cd ~/team_happiness_service
 make build
 ```
 
@@ -310,13 +305,11 @@ smileagile/php-7.4-apache   7.4       22a0d5d5e982   About an hour ago   584MB
 
 To remove them:
 ```shell
-cd ~/team_happiness_service
 make clean
 ```
 
 # Testing the app
 ```shell
-cd ~/team_happiness_service
 make build
 make uat_image
 make uat
@@ -393,7 +386,7 @@ The `php_error.log` has these errors:
 You haven't run `composer update` yet.
 ```shell
 # In your host
-APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+make dev_shell
 # In the dev container
 composer update
 ```
@@ -428,7 +421,7 @@ The `php_error.log` has these errors:
 Solution:
 ```shell
 # In your host
-APP_ROOT=$(dirname `pwd`) make dev_shell
+make dev_shell
 # In the dev container
 mysql --host=smileagile-db-dev --skip-ssl-verify-server-cert -pmegaDbPass < /var/www/src/scripts/database/database.sql
 ```
@@ -455,7 +448,7 @@ cat /etc/mysql/mariadb.cnf
 ## Cannot log in
 ```shell
 # In your host
-APP_ROOT="${HOME}/PhpstormProjects" make dev_shell
+make dev_shell
 # In the dev container
 PASSWORD='###'
 curl --location --request PATCH 'http://localhost/api/users/1/password' \
