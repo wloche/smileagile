@@ -5,6 +5,8 @@
 
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
+# Exported for docker compose, see `${ROOT_DIR}` in scripts/docker/docker-compose-dev.yml
+export ROOT_DIR
 PHP_VERSION=8.4
 APP_VERSION=1.1.0
 

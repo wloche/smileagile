@@ -2,15 +2,15 @@
 # MySQL: jdbc:mysql://localhost:3360/team_happiness
 # Web: http://localhost:8080/health
 
-# set APP_ROOT to your own env, f.e. "$HOME/PhpstormProjects":
-# APP_ROOT="${HOME}/PhpstormProjects" make dev
+# Start it with `make dev`: the Makefile exports ROOT_DIR (the project folder), mounted on /var/www/src.
+# Without make: ROOT_DIR="$(pwd)/../.." docker compose -f docker-compose-dev.yml up
 
 services:
 
   smileagile-db-dev:
     container_name: smileagile-db-dev
-    image: mysql:8.0
-    command: mysqld --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    image: mysql:8.4
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_pwd
       - MYSQL_USER=dbuser
