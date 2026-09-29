@@ -34,6 +34,8 @@ services:
       - RDS_HOSTNAME=smileagile-db-dev
       - RDS_USERNAME=thUser
       - RDS_PASSWORD=MySDB4TH
+      # Project folder on the host, for the Chrome DevTools workspace (/.well-known/appspecific/com.chrome.devtools.json)
+      - HOST_ROOT_DIR=${ROOT_DIR}
     volumes:
       - ${ROOT_DIR}:/var/www/src
     command: >
