@@ -8,6 +8,8 @@ declare(strict_types=1);
 namespace Core\Routes;
 
 use Auth\Acl;
+use Core\Env;
+use DevTools\Controller   as DevToolsController;
 use Guest\ViewsController as GuestViewsController;
 use Health\Controller     as HealthApiController;
 use Users\ApiController   as UsersApiController;
@@ -28,6 +30,13 @@ class Root extends Abstracts
         /* @uses GuestViewsController::home() */
         $group->get('/', GuestViewsController::class . ':home')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+        //--- Chrome DevTools workspace, DEV only
+        if (Env::isDev()) {
+            /* @uses DevToolsController::workspace() */
+            $group->get('/.well-known/appspecific/com.chrome.devtools.json', DevToolsController::class . ':workspace')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        }
     }
 
     /** @inheritDoc */
