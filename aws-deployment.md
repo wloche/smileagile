@@ -1,0 +1,607 @@
+# Deploying and restoring smileagile.io on AWS
+
+Step-by-step guide to bring www.smileagile.io back online with version **1.1.0** (PHP 8.4):
+1. Restore the MySQL database from a snapshot of DB instance `aa1e7qljyyev6nd` (MySQL 8.0.42)
+2. Deploy to the Elastic Beanstalk environment `e-6yiqqtfpgs` on the PHP 8.4 platform
+
+SmileAgile isn't a critical service, so every choice below favours **lowest cost** over high availability.
+
+> - Prices are approximate, for `us-east-1`, and change over time: check the AWS pricing pages before deciding.
+> - Commands run on your Mac unless stated otherwise. Replace `<…>` placeholders with your values.
+> - Each step gives the AWS CLI command and the matching console path.
+
+## Target architecture (cheapest reasonable setup)
+
+```
+Visitors ──HTTPS──> CloudFront (free tier) ──HTTP──> Elastic Beanstalk, single instance
+   (certificate: ACM, free)                          t4g.micro (Graviton), PHP 8.4, Amazon Linux 2023
+                                                                  │
+                                                                  ▼
+                                                     RDS MySQL 8.4, db.t4g.micro, Single-AZ
+```
+
+| Resource | Setting | Approx. cost / month |
+|---|---|---|
+| EC2 (Elastic Beanstalk) | 1 × `t4g.micro`, **single instance, no load balancer** | ~$6 |
+| Public IPv4 address | 1 (AWS charges every public IPv4 since 2024) | ~$3.65 |
+| RDS MySQL | `db.t4g.micro`, **Single-AZ**, gp3 20 GiB | ~$12 + ~$2.30 |
+| RDS backups | 1-day retention, up to the DB size | free |
+| CloudFront + ACM certificate | HTTPS in front of the instance | free at this traffic |
+| Route 53 | 1 hosted zone | $0.50 |
+| **Total** | | **~$25** |
+
+Traps that cost far more than the service itself (all covered below):
+
+| Trap | Extra cost / month |
+|---|---|
+| **MySQL 8.0 left running**: RDS Extended Support since 31 July 2026, billed per vCPU-hour (2 vCPUs for a `db.t4g.micro`) | **~$146** |
+| Application Load Balancer (+ its 2 public IPv4 addresses) | ~$16 + ~$7 |
+| Multi-AZ database | doubles the RDS price |
+| NAT Gateway left in the VPC | ~$33 |
+| Old DB instance kept "stopped" (still billed for storage, restarts by itself after 7 days) | ~$15+ |
+
+---
+
+## 0. Before you start
+
+### 0.1 Tools and sign-in
+Installed on this Mac:
+
+| Tool | Version | Update |
+|---|---|---|
+| AWS CLI v2 | 2.37.5 (`~/.local/bin/aws`) | Re-run the AWS CLI installer from the [AWS CLI install page](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
+| EB CLI | 3.27.3, **the latest release** (29 June 2026) | `~/.ebcli-virtual-env/bin/pip install --upgrade awsebcli` |
+
+Sign in with your AWS console account. `aws login` opens the browser, then stores **temporary** credentials that refresh automatically. No long-lived access keys are stored on the Mac, so there's nothing to leak.
+```bash
+aws login --region us-east-1
+```
+```bash
+aws configure set region us-east-1
+```
+Check which account you're using:
+```bash
+aws sts get-caller-identity
+```
+The EB CLI reads the same credentials: sign in once for both. When the session expires, run `aws login` again.
+
+Region `us-east-1` is the one used by the existing environment names (`smileagile-*.us-east-1.elasticbeanstalk.com`).
+
+For a shell on the instance without SSH keys (step 2.8), also install the Session Manager plugin:
+```bash
+brew install --cask session-manager-plugin
+```
+
+### 0.2 Budget alert (do this first, it's free)
+Create a $30 monthly budget with an email alert at 80%:
+```bash
+aws budgets create-budget --account-id "$(aws sts get-caller-identity --query Account --output text)" --budget '{"BudgetName":"smileagile-monthly","BudgetLimit":{"Amount":"30","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' --notifications-with-subscribers '[{"Notification":{"NotificationType":"ACTUAL","ComparisonOperator":"GREATER_THAN","Threshold":80,"ThresholdType":"PERCENTAGE"},"Subscribers":[{"SubscriptionType":"EMAIL","Address":"<your-email>"}]}]'
+```
+Console: Billing and Cost Management → **Budgets**.
+
+Also enable Billing and Cost Management → **Cost Anomaly Detection** (free, console): it emails you when a service suddenly costs more, like the MySQL Extended Support charge (issue #873).
+
+### 0.3 Collect the secrets
+The app reads these environment variables (`src/classes/Core/Env.php`):
+
+| Variable | Value | Warning |
+|---|---|---|
+| `RDS_HOSTNAME` | Endpoint of the restored database (step 1.4) | |
+| `RDS_PORT` | `3306` | |
+| `RDS_USERNAME` / `RDS_PASSWORD` | The app's MySQL user | The database name is hardcoded: `team_happiness` |
+| `JWT_SECRET` | At least **32 characters** | `lcobucci/jwt` 5 and `firebase/php-jwt` 7 reject shorter keys: nobody could log in |
+| `PWD_PEPPER` | **The same value as before** | A different pepper makes **every existing password invalid** |
+
+If the environment still exists, save its current values. First find its name and application (step 2.1 has more details):
+```bash
+aws elasticbeanstalk describe-environments --environment-ids e-6yiqqtfpgs --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status]" --output table
+```
+Then print its environment variables:
+```bash
+aws elasticbeanstalk describe-configuration-settings --application-name <application> --environment-name <environment> --query "ConfigurationSettings[0].OptionSettings[?Namespace=='aws:elasticbeanstalk:application:environment'].[OptionName,Value]" --output table
+```
+Keep them in your password manager. If the environment was terminated, look for a saved configuration:
+```bash
+aws elasticbeanstalk describe-applications --query "Applications[].[ApplicationName,ConfigurationTemplates]" --output json
+```
+Without the old `PWD_PEPPER`, users must reset their password.
+
+### 0.4 Build the release zip
+The release is built from the Git tag `v1.1.0`, which contains `DEPLOYED_ENV = self::_PROD` and version `1.1.0`.
+
+1. Make sure `~/.docker-build.env` exists and contains your `GITHUB_TOKEN`.
+2. Build:
+   ```bash
+   make build -- -t v1.1.0 -f prod
+   ```
+3. Check the zip `~/happy_zips/smileagile-1.1.0-prod.zip`:
+   ```bash
+   unzip -l ~/happy_zips/smileagile-1.1.0-prod.zip | grep -E "composer\.(json|lock)|\.ebextensions/" | head
+   ```
+   ```bash
+   unzip -p ~/happy_zips/smileagile-1.1.0-prod.zip src/classes/Core/Env.php | grep -E "DEPLOYED_ENV =|VERSION_"
+   ```
+   Expected: `composer.lock` is in the zip, `DEPLOYED_ENV = self::_PROD`, version constants `1`, `1`, `0`.
+
+### 0.5 Test MySQL 8.4 in dev
+The restore (step 1.4) upgrades the database to MySQL 8.4, so test the app on 8.4 first:
+1. In `scripts/docker/docker-compose-dev.yml`, set `image: mysql:8.4` and **remove** `--default-authentication-plugin=mysql_native_password` from `command:`. That option no longer exists in 8.4: MySQL won't start with it.
+2. Load a copy of the data (or `scripts/database/database.sql`), start the app, run `composer test`, log in.
+3. Watch for authentication errors: MySQL 8.4 disables the old `mysql_native_password` plugin by default. If the app user was created with it, switch it to `caching_sha2_password` and check that PHP (PDO / mysqlnd) still connects:
+   ```sql
+   ALTER USER '<RDS_USERNAME>'@'%' IDENTIFIED WITH caching_sha2_password BY '<password>';
+   ```
+
+### 0.6 Known issue to fix soon
+Some code reads the JWT without checking its signature (`Charts\Controller::drawByToken()`, `Core\Middleware\UserProfile`, `Auth\AclMiddleware`): anyone can forge a public chart link for any team. Plan a **1.1.1** with the fix shortly after this deployment.
+
+---
+
+## 1. Restore the MySQL database
+
+### 1.1 Find the snapshot
+Manual and automated snapshots of the old instance:
+```bash
+aws rds describe-db-snapshots --db-instance-identifier aa1e7qljyyev6nd --query "DBSnapshots[].[DBSnapshotIdentifier,SnapshotCreateTime,EngineVersion,AllocatedStorage,SnapshotType,VpcId]" --output table
+```
+Backups kept after the instance was deleted:
+```bash
+aws rds describe-db-instance-automated-backups --db-instance-identifier aa1e7qljyyev6nd --query "DBInstanceAutomatedBackups[].[DBInstanceAutomatedBackupsArn,Status,RestoreWindow.LatestTime]" --output table
+```
+Pick the most recent snapshot. Note its **allocated storage** (a restore can't be smaller) and **VPC**.
+
+Console: RDS → **Snapshots** (Manual, System, Backup service tabs) and **Automated backups → Retained**.
+
+Also check whether the old instance still exists:
+```bash
+aws rds describe-db-instances --db-instance-identifier aa1e7qljyyev6nd --query "DBInstances[].[DBInstanceStatus,DBInstanceClass,EngineVersion,MultiAZ,EngineLifecycleSupport]" --output table
+```
+If it exists (even **stopped**), it's still billed. It's cleaned up in step 5.
+
+### 1.2 Find the environment's network
+The database must be in the same VPC as the Elastic Beanstalk instance, and accept connections from its security group. Find the instance:
+```bash
+aws elasticbeanstalk describe-environment-resources --environment-id e-6yiqqtfpgs --query "EnvironmentResources.Instances[].Id" --output text
+```
+Then its VPC and security groups:
+```bash
+aws ec2 describe-instances --instance-ids <instance-id> --query "Reservations[].Instances[].[VpcId,SecurityGroups[].[GroupId,GroupName]]" --output json
+```
+The instance security group is named like `awseb-e-6yiqqtfpgs-stack-AWSEBSecurityGroup-…`.
+
+If the environment has no instance (terminated), do step 2.1 first, then come back.
+
+### 1.3 Security group for the database
+Create it in the environment's VPC:
+```bash
+aws ec2 create-security-group --group-name smileagile-db --description "SmileAgile MySQL" --vpc-id <vpc-id> --query GroupId --output text
+```
+Allow MySQL only from the instance security group:
+```bash
+aws ec2 authorize-security-group-ingress --group-id <smileagile-db-sg-id> --protocol tcp --port 3306 --source-group <instance-sg-id>
+```
+No rule open to `0.0.0.0/0`.
+
+Console: EC2 → **Security groups** → Create security group.
+
+### 1.4 Restore the snapshot (and upgrade to MySQL 8.4 at the same time)
+MySQL 8.0 is past its end of standard support on RDS. By default, a restore enrolls the instance in **RDS Extended Support** (~$146/month here). With `--engine-lifecycle-support open-source-rds-extended-support-disabled`, RDS instead **upgrades the restored instance automatically** to a supported version: no Extended Support charge. That's why step 0.5 tests the app on MySQL 8.4 first.
+
+```bash
+aws rds restore-db-instance-from-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier <snapshot-id> --db-instance-class db.t4g.micro --no-multi-az --storage-type gp3 --no-publicly-accessible --vpc-security-group-ids <smileagile-db-sg-id> --deletion-protection --auto-minor-version-upgrade --copy-tags-to-snapshot --engine-lifecycle-support open-source-rds-extended-support-disabled --tags Key=project,Value=smileagile
+```
+
+| Setting | Value | Why |
+|---|---|---|
+| Identifier | `smileagile-db` | A stable name, **not** tied to Elastic Beanstalk |
+| Class | **`db.t4g.micro`** (Graviton) | Cheapest class that runs MySQL well |
+| `--no-multi-az` | Single-AZ | Multi-AZ doubles the cost |
+| `--storage-type gp3` | gp3 | Same price as gp2, better baseline |
+| `--no-publicly-accessible` | Private | Only the app connects |
+| `--deletion-protection` | On | |
+| `--engine-lifecycle-support …-disabled` | No Extended Support | Automatic upgrade instead of ~$146/month |
+| `--tags project=smileagile` | Tag | Filter costs by project in Cost Explorer (activate the tag in Billing → Cost allocation tags) |
+
+Performance Insights, Enhanced Monitoring and log exports stay off (they're billed). If the snapshot isn't in the environment's VPC, add `--db-subnet-group-name <subnet-group>`.
+
+Console: RDS → Snapshots → select the snapshot → **Actions → Restore snapshot**, with the same settings; **uncheck RDS Extended Support**.
+
+Wait for the restore and the automatic upgrade (20–40 minutes):
+```bash
+aws rds wait db-instance-available --db-instance-identifier smileagile-db
+```
+Check the result, and note the **endpoint**: it becomes `RDS_HOSTNAME`.
+```bash
+aws rds describe-db-instances --db-instance-identifier smileagile-db --query "DBInstances[0].[DBInstanceStatus,EngineVersion,EngineLifecycleSupport,DBParameterGroups[0].DBParameterGroupName,Endpoint.Address]" --output table
+```
+Expected: `available`, engine version `8.4.x`, `open-source-rds-extended-support-disabled`.
+
+If the engine version is still `8.0.x`, the automatic upgrade didn't happen (its pre-checks may have failed): read the events, then do step 1.6.
+```bash
+aws rds describe-events --source-type db-instance --source-identifier smileagile-db --duration 180 --query "Events[].[Date,Message]" --output table
+```
+
+The master user and password are the ones from the snapshot. If the master user can't log in after the upgrade (old authentication plugin), set a new master password:
+```bash
+aws rds modify-db-instance --db-instance-identifier smileagile-db --master-user-password '<new-password>' --apply-immediately
+```
+
+### 1.5 Check the data
+Connect from inside the VPC, for example from the Elastic Beanstalk instance (step 2.8 shows how to open a shell there). On Amazon Linux 2023, the MySQL client is installed with `sudo dnf install -y mariadb105`. Then:
+```bash
+mysql -h <RDS endpoint> -u <RDS_USERNAME> -p team_happiness -e "select * from setting; select count(*) from user; select count(*) from vote;"
+```
+You should see the settings rows (including the database version, 14 or more) and your users and votes.
+
+Check the users' authentication plugins, and switch the app user as tested in step 0.5 if needed:
+```sql
+SELECT user, host, plugin FROM mysql.user;
+```
+
+### 1.6 Manual upgrade to MySQL 8.4 (only if step 1.4 left it on 8.0)
+Available upgrade targets:
+```bash
+aws rds describe-db-engine-versions --engine mysql --engine-version <current 8.0.x> --query "DBEngineVersions[0].ValidUpgradeTarget[?IsMajorVersionUpgrade].EngineVersion" --output text
+```
+Snapshot first (the upgrade can't be undone in place):
+```bash
+aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-db-before-84
+```
+```bash
+aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-db-before-84
+```
+Upgrade:
+```bash
+aws rds modify-db-instance --db-instance-identifier smileagile-db --engine-version <8.4.x> --allow-major-version-upgrade --db-parameter-group-name default.mysql8.4 --apply-immediately
+```
+```bash
+aws rds wait db-instance-available --db-instance-identifier smileagile-db
+```
+If the pre-upgrade checks fail, the reason is in the console: RDS → `smileagile-db` → Logs & events → `PrePatchCompatibility.log`. The instance stays on 8.0 (and on Extended Support) until it's fixed.
+
+### 1.7 Backup settings
+1-day retention: automated backups up to the DB size are free, and you keep point-in-time restore.
+```bash
+aws rds modify-db-instance --db-instance-identifier smileagile-db --backup-retention-period 1 --apply-immediately
+```
+Before every risky change (upgrade, DB migrations), take a **manual snapshot**, and delete old ones you don't need: manual snapshots are billed per GB-month.
+
+---
+
+## 2. Deploy version 1.1.0 on PHP 8.4
+
+### 2.1 Check the environment `e-6yiqqtfpgs`
+```bash
+aws elasticbeanstalk describe-environments --environment-ids e-6yiqqtfpgs --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status,Health,PlatformArn,CNAME,DateUpdated]" --output table
+```
+Its environment type, instance types and load balancer:
+```bash
+aws elasticbeanstalk describe-configuration-settings --application-name <application> --environment-name <environment> --query "ConfigurationSettings[0].OptionSettings[?OptionName=='EnvironmentType' || OptionName=='InstanceTypes' || OptionName=='LoadBalancerType' || OptionName=='SystemType'].[Namespace,OptionName,Value]" --output table
+```
+
+- **Ready**: continue with step 2.2.
+- **Terminated**: a terminated environment can be restored for about 6 weeks after termination:
+  ```bash
+  eb restore e-6yiqqtfpgs
+  ```
+  After that, create a new environment (step 2.4, option B).
+
+The platform ARN tells you the current PHP and Amazon Linux versions: it decides between options A and B in step 2.4.
+
+### 2.2 Connect the EB CLI
+In the project folder:
+```bash
+eb init
+```
+Choose region `us-east-1` and your SmileAgile application, no CodeCommit. Then select the environment:
+```bash
+eb use <environment>
+```
+Save the current configuration, to roll back if needed:
+```bash
+eb config save <environment> --cfg before-php84
+```
+
+### 2.3 Remove any database coupled to the environment
+A database created by Elastic Beanstalk is **deleted with the environment**. Check whether there's one:
+```bash
+aws elasticbeanstalk describe-configuration-settings --application-name <application> --environment-name <environment> --query "ConfigurationSettings[0].OptionSettings[?Namespace=='aws:rds:dbinstance'].[OptionName,Value]" --output table
+```
+If this lists settings (like `DBEngine`, `DBDeletionPolicy`), in the console: Configuration → **Database**:
+- Set **Database deletion policy** to *Create snapshot* (or *Retain*).
+- Then **Decouple database**, and keep only the standalone `smileagile-db` from step 1.
+
+From now on, the database is independent: you can rebuild or terminate the environment without losing data.
+
+### 2.4 Switch to the PHP 8.4 platform
+List the PHP 8.4 platform versions:
+```bash
+aws elasticbeanstalk list-platform-versions --filters '[{"Type":"PlatformBranchName","Operator":"=","Values":["PHP 8.4 running on 64bit Amazon Linux 2023"]},{"Type":"PlatformStatus","Operator":"=","Values":["Ready"]}]' --query "PlatformSummaryList[].[PlatformVersion,PlatformArn]" --output table
+```
+Take the ARN with the highest version.
+
+**Option A: in place** (the environment already runs Amazon Linux 2023, for example PHP 8.3):
+```bash
+aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --platform-arn <php-8.4-platform-arn>
+```
+```bash
+aws elasticbeanstalk wait environment-updated --environment-ids e-6yiqqtfpgs
+```
+
+**Option B: blue/green** (required if the environment runs Amazon Linux 2 or older, or if option A is refused). Create a new, cheap environment next to the old one:
+```bash
+eb create smileagile-php84 --single --instance_type t4g.micro --platform "PHP 8.4 running on 64bit Amazon Linux 2023"
+```
+Do steps 2.5 to 2.8 on it, test it on its own `*.elasticbeanstalk.com` URL, then swap the URLs:
+```bash
+eb swap smileagile-php84 --destination_name <old-environment>
+```
+Terminate the old environment after a few days (step 5). Both environments run in parallel for a short time only: a few cents per hour. Keep `e-6yiqqtfpgs` untouched until the new one works: it's your rollback.
+
+In the following steps, replace `--environment-id e-6yiqqtfpgs` with `--environment-name smileagile-php84` for option B.
+
+### 2.5 Capacity, monitoring and updates
+**Single instance, Graviton `t4g.micro`.** This removes the load balancer (~$23/month with its IP addresses) and its HTTPS listener: HTTPS moves to CloudFront (step 3). `t4g.nano` (512 MiB) is cheaper but too tight for Apache + PHP + Composer.
+```bash
+aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.micro Namespace=aws:ec2:instances,OptionName=SupportedArchitectures,Value=arm64
+```
+```bash
+aws elasticbeanstalk wait environment-updated --environment-ids e-6yiqqtfpgs
+```
+
+**Monitoring:** basic health (enhanced health's CloudWatch custom metrics are billed), no log streaming to CloudWatch.
+```bash
+aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
+```
+
+**Managed platform updates:** free weekly security updates of the platform (minor and patch versions).
+```bash
+aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
+```
+Managed updates need enhanced health: if the command is refused with basic health, keep enhanced health and only turn off its CloudWatch custom metrics (Configuration → Monitoring).
+
+Console: Configuration → **Capacity**, **Monitoring**, **Managed updates**.
+
+### 2.6 Environment properties
+Set the secrets from step 0.3 (this restarts the app). Start the command with a space so zsh doesn't save it in the history (with `setopt HIST_IGNORE_SPACE`):
+```bash
+ eb setenv RDS_HOSTNAME=<endpoint from step 1.4> RDS_PORT=3306 RDS_USERNAME=<user> RDS_PASSWORD=<password> JWT_SECRET=<32+ characters> PWD_PEPPER=<same value as before>
+```
+Console: Configuration → **Updates, monitoring, and logging** → Environment properties.
+
+With option B (new environment), the instance has a **new security group**: allow it on the database too (step 1.3, `authorize-security-group-ingress` with the new group).
+
+### 2.7 Deploy the zip
+Find the Elastic Beanstalk S3 bucket (created if needed):
+```bash
+aws elasticbeanstalk create-storage-location --query S3Bucket --output text
+```
+Upload the zip:
+```bash
+aws s3 cp ~/happy_zips/smileagile-1.1.0-prod.zip s3://<bucket>/smileagile/smileagile-1.1.0-prod.zip
+```
+Create the application version:
+```bash
+aws elasticbeanstalk create-application-version --application-name <application> --version-label v1.1.0 --source-bundle S3Bucket=<bucket>,S3Key=smileagile/smileagile-1.1.0-prod.zip --process
+```
+Deploy it:
+```bash
+aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --version-label v1.1.0
+```
+Follow the deployment:
+```bash
+eb events -f
+```
+
+EB CLI alternative: in `.elasticbeanstalk/config.yml`, add
+```yaml
+deploy:
+  artifact: ~/happy_zips/smileagile-1.1.0-prod.zip
+```
+then:
+```bash
+eb deploy --label v1.1.0
+```
+
+Console alternative: environment overview → **Upload and deploy**.
+
+What happens on the instance:
+- `.ebextensions/02_php-settings.config` sets `document_root: /public`, `memory_limit: 128M`, `display_errors: Off`.
+- The platform runs `composer install --no-dev` with the committed `composer.lock`: the exact tested versions are installed. A warning that the lock file "is not up to date" is expected (the release removes `require-dev` from `composer.json`).
+
+If the deployment fails, download the logs and read `eb-engine.log` (see step 7):
+```bash
+eb logs --all
+```
+
+### 2.8 Check the instance
+**Shell with Session Manager** (no SSH key needed). The instance role needs the Session Manager policy, once:
+```bash
+aws iam attach-role-policy --role-name aws-elasticbeanstalk-ec2-role --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+```
+Then, with the instance ID from step 1.2:
+```bash
+aws ssm start-session --target <instance-id>
+```
+(Alternative: `eb ssh`, if the environment has an EC2 key pair.)
+
+On the instance:
+```bash
+php -v
+```
+```bash
+php -m | grep -i -E "gettext|gd|pdo_mysql|mbstring"
+```
+```bash
+locale -a | grep -E "de_DE|es_ES|fr_FR|hi_IN|ru_RU|sr_RS|te_IN"
+```
+```bash
+curl -s http://localhost/health
+```
+```bash
+ls -l /usr/sbin/sendmail
+```
+
+| Check | Expected | If not |
+|---|---|---|
+| `php -v` | PHP 8.4.x | Wrong platform: step 2.4 |
+| `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
+| `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
+| `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
+| `/usr/sbin/sendmail` | exists | Emails (sign-up, password reset) fail (see below) |
+
+**Missing locales.** gettext only translates languages whose system locale is installed. On Amazon Linux 2023, add `.ebextensions/05_locales.config` to the project (then tag and build a new release):
+```yaml
+packages:
+  yum:
+    glibc-langpack-de: []
+    glibc-langpack-es: []
+    glibc-langpack-fr: []
+    glibc-langpack-hi: []
+    glibc-langpack-ru: []
+    glibc-langpack-sr: []
+    glibc-langpack-te: []
+```
+
+**No `sendmail`.** PHPMailer uses PHP's `mail()`, which needs a local mail transfer agent. Amazon Linux 2023 has none by default, and EC2 blocks outgoing port 25 by default anyway. The reliable and cheap option is **Amazon SES** (a few cents per 1,000 emails) with PHPMailer in SMTP mode: that's a code change for a next version.
+
+---
+
+## 3. HTTPS and DNS
+
+HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging in only works over HTTPS.
+
+### 3.1 Option A (recommended, free): CloudFront + ACM
+1. **Certificate** (must be in `us-east-1` for CloudFront, free):
+   ```bash
+   aws acm request-certificate --region us-east-1 --domain-name www.smileagile.io --subject-alternative-names smileagile.io --validation-method DNS --query CertificateArn --output text
+   ```
+   Console: Certificate Manager → the certificate → **Create records in Route 53** (one click for DNS validation). Wait for *Issued*:
+   ```bash
+   aws acm wait certificate-validated --region us-east-1 --certificate-arn <certificate-arn>
+   ```
+2. **CloudFront** (console, the settings are easier to review there) → Create distribution:
+   - Origin: the environment URL (`<env>.us-east-1.elasticbeanstalk.com`), protocol **HTTP only**
+   - Viewer protocol policy: **Redirect HTTP to HTTPS**
+   - Allowed HTTP methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE** (the API uses them)
+   - Cache policy: **CachingDisabled** (the pages are per-user)
+   - Origin request policy: **AllViewer**. It forwards the `Host` header, cookies and query strings. The `Host` header matters: the app redirects any other host name to `www.smileagile.io` (`Core\Middleware\Redirect`), which would loop; and the JWT middleware only accepts plain HTTP from the hosts in `Env::getRelaxedHosts()`, which include `www.smileagile.io`.
+   - Alternate domain names: `www.smileagile.io`, `smileagile.io`, with the ACM certificate
+   - Price class: **Use only North America and Europe** (cheapest)
+3. **Route 53** → hosted zone `smileagile.io`:
+   - `www` → A and AAAA records, **Alias** to the CloudFront distribution
+   - `smileagile.io` (apex) → the same aliases (the app redirects to `www`)
+
+CloudFront's always-free tier (1 TB and 10 million requests per month) covers this service.
+
+Optional hardening: only allow port 80 on the instance from CloudFront. Find the AWS-managed prefix list:
+```bash
+aws ec2 describe-managed-prefix-lists --filters Name=prefix-list-name,Values=com.amazonaws.global.cloudfront.origin-facing --query "PrefixLists[0].PrefixListId" --output text
+```
+then replace the instance security group's `0.0.0.0/0` rule on port 80 with that prefix list (EC2 console → Security groups).
+
+### 3.2 Option B: keep a load balancer
+Load-balanced environment with an HTTPS listener (port 443) using the ACM certificate. Simpler, but ~$23/month more for the load balancer and its IPv4 addresses.
+
+---
+
+## 4. Check the service
+
+| Check | Expected |
+|---|---|
+| `curl -s https://www.smileagile.io/health` | `"version":"1.1.0"`, `"Database is connected"`, database version |
+| `curl -sI http://smileagile.io` | Redirect to `https://www.smileagile.io` |
+| Log in with an existing account | Works: `PWD_PEPPER` and `JWT_SECRET` are right |
+| A survey vote page with `?lang=hi`, `?lang=de`, `?lang=te` | Translated (Hindi, German, Telugu) |
+| A team chart | The chart is displayed |
+| "Forgotten password" | The email arrives (see the `sendmail` check in step 2.8) |
+| `eb health` | Ok / green |
+
+No database still on MySQL 8.0 (Extended Support):
+```bash
+aws rds describe-db-instances --query "DBInstances[].[DBInstanceIdentifier,EngineVersion,EngineLifecycleSupport,DBInstanceClass,MultiAZ]" --output table
+```
+
+After 48 hours, check the daily cost by service. Each Cost Explorer API call costs $0.01; the console view is free.
+```bash
+aws ce get-cost-and-usage --time-period Start=<YYYY-MM-DD>,End=<YYYY-MM-DD> --granularity DAILY --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE --output table
+```
+Expected: around $0.80 per day in total.
+
+---
+
+## 5. Clean up (to stop paying for what you don't use)
+
+Only after step 4 is fully green.
+
+**Old DB instance `aa1e7qljyyev6nd`**: a *stopped* instance is still billed for storage and restarts by itself after 7 days. Delete it with a final snapshot (disable its deletion protection first if it's on):
+```bash
+aws rds modify-db-instance --db-instance-identifier aa1e7qljyyev6nd --no-deletion-protection --apply-immediately
+```
+```bash
+aws rds delete-db-instance --db-instance-identifier aa1e7qljyyev6nd --final-db-snapshot-identifier aa1e7qljyyev6nd-final
+```
+
+**Old environment (blue/green)**, a few days after the swap:
+```bash
+eb terminate <old-environment>
+```
+
+**Manual snapshots**: keep 1–2 recent ones, delete the rest with `aws rds delete-db-snapshot --db-snapshot-identifier <id>`.
+```bash
+aws rds describe-db-snapshots --snapshot-type manual --query "DBSnapshots[].[DBSnapshotIdentifier,SnapshotCreateTime,AllocatedStorage]" --output table
+```
+
+**Resources that cost money even when unused.** Each command lists them, delete what isn't needed:
+
+| Resource | List | Cost if left |
+|---|---|---|
+| Unassociated Elastic IPs | `aws ec2 describe-addresses --query "Addresses[?AssociationId==null].[PublicIp,AllocationId]" --output table` | ~$3.65/month each |
+| NAT gateways | `aws ec2 describe-nat-gateways --filter Name=state,Values=available --query "NatGateways[].[NatGatewayId,VpcId]" --output table` | ~$33/month each |
+| Load balancers | `aws elbv2 describe-load-balancers --query "LoadBalancers[].[LoadBalancerName,State.Code,DNSName]" --output table` | ~$16/month + IPs |
+| EFS file systems | `aws efs describe-file-systems --query "FileSystems[].[FileSystemId,Name,SizeInBytes.Value]" --output table` | per GB. `.ebextensions/03`/`04` are empty: EFS isn't used |
+| CloudWatch log groups | `aws logs describe-log-groups --log-group-name-prefix /aws/elasticbeanstalk --query "logGroups[].[logGroupName,retentionInDays,storedBytes]" --output table` | per GB stored |
+
+For the log groups you keep, set a 7-day retention:
+```bash
+aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
+```
+
+**Old application versions** (zips in S3): Elastic Beanstalk console → Application versions → **Settings** → lifecycle policy: keep the last 5, delete the source bundle from S3.
+
+**Later, if the service stays online for a year or more:** a 1-year **Reserved Instance** for `db.t4g.micro` (no upfront) and a **Compute Savings Plan** for the EC2 instance save about 30%.
+
+**Even cheaper, if you accept more maintenance:** run MySQL on the EC2 instance instead of RDS (saves ~$14/month), but you then handle backups, upgrades and disk space yourself, and replacing the instance loses the data unless it's backed up. For a service with user accounts, RDS Single-AZ is the better trade-off.
+
+---
+
+## 6. Rollback
+
+| Problem | Rollback |
+|---|---|
+| Version 1.1.0 doesn't work | Deploy the previous version: `aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].VersionLabel"`, then `aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --version-label <previous>` |
+| Platform change failed (option A) | Apply the saved configuration: `eb config <environment> --cfg before-php84` |
+| Blue/green | `eb swap` back to the old environment (keep it until everything is checked) |
+| MySQL 8.4 problem | Restore the last 8.0 snapshot to a new instance (Extended Support charges apply again), update `RDS_HOSTNAME` |
+
+---
+
+## 7. Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `aws`/`eb`: `Unable to locate credentials` or expired token | The `aws login` session ended | `aws login --region us-east-1` |
+| Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
+| Composer fails: `requires ext-gettext` (or another `ext-*`) | PHP extension missing on the platform | Install it with a `.ebextensions` file, then redeploy |
+| `/health`: `Database is not connected` / `SQLSTATE[HY000] [2002]` | Wrong `RDS_HOSTNAME`, or security group | Step 2.6 and step 1.3 (source = instance security group) |
+| `SQLSTATE[HY000] [1045] Access denied` | Wrong user/password, or `mysql_native_password` disabled on MySQL 8.4 | Steps 0.5 and 1.5 |
+| `SQLSTATE[08004] [1040] Too many connections` | `db.t4g.micro` allows few connections | Custom parameter group: raise `max_connections` (for example 150) |
+| `aws ssm start-session`: `TargetNotConnected` | Instance role without the Session Manager policy | Step 2.8: `attach-role-policy`, then wait a few minutes |
+| Login loops back to the login page | HTTP instead of HTTPS (`Secure` cookie), or `Host` header not forwarded | Step 3.1: HTTPS, origin request policy **AllViewer** |
+| Redirect loop | CloudFront sends the origin host name, the app redirects to `www.smileagile.io` | Origin request policy **AllViewer** |
+| `Insecure use of middleware over HTTP denied by configuration` | Plain HTTP with a host name not in `Env::getRelaxedHosts()` | Use `www.smileagile.io` through CloudFront; for a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
+| Nobody can log in, "invalid password" | `PWD_PEPPER` differs from the old value | Put back the old value (step 0.3) |
+| Pages stay in English | System locales missing | Step 2.8, `05_locales.config` |
+| No emails | No `sendmail` on the instance | Step 2.8, Amazon SES |
+| Uploaded team pictures disappear | Stored on the instance (`public/images/teams`), lost when it's replaced or redeployed | Known issue #383 (EFS); keep a copy of the pictures |
+| Cost suddenly high | MySQL still 8.0 (Extended Support), load balancer, NAT gateway | Step 4 (`describe-db-instances`), step 5 |
