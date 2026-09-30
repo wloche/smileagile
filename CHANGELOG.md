@@ -12,9 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
-## [1.1.x] - 2026-09-25
+## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
-> - MySQL 8 to 8.4
+> - MySQL 8.0.42 to 8.4.9
 > - PHPUnit 10.5 to 13: attributes instead of annotations
 > - twig/extensions (abandoned): replaced by phpmyadmin/twig-i18n-extension
 > - tuupola/slim-jwt-auth (abandoned): replaced by jimtools/jwt-auth
@@ -32,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#870] `PDOException: SQLSTATE[08004] [1040] Too many connections` by @wloche | bug
 - [#873] Investigate RDS drastic price increase by @wloche | DevOps
 - [#884] Supporting AWS PHP 8.4 by @wloche | DevOps
-- [#888] `MySQL 8.0` is past its end of standard support on RDS by @wloche | DevOps
+- [#888] `MySQL 8.0` is past its end of standard support on RDS (DEV) by @wloche | DevOps
+- [#897] `MySQL 8.0` is past its end of standard support on RDS (PROD) by @wloche | DevOps
 
 ### Fixed
 - [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps by @wloche | DevOps
