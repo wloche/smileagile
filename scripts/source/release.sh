@@ -131,7 +131,7 @@ ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "compose
 
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
-zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml
+zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml
 echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/${zip_file}; tput sgr0
 
 # Clean-up
