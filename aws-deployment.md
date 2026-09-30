@@ -486,7 +486,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
    - Viewer protocol policy: **Redirect HTTP to HTTPS**
    - Allowed HTTP methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE** (the API uses them)
    - Cache policy: **CachingDisabled** (the pages are per-user)
-   - Origin request policy: **AllViewer**. It forwards the `Host` header, cookies and query strings. The `Host` header matters: the app redirects any other host name to `www.smileagile.io` (`Core\Middleware\Redirect`), which would loop; and the JWT middleware only accepts plain HTTP from the hosts in `Env::getRelaxedHosts()`, which include `www.smileagile.io`.
+   - Origin request policy: **AllViewerAndCloudFrontHeaders-2022-06**. It forwards the `Host` header, cookies, query strings and the `CloudFront-*` headers. The `Host` header matters: the app redirects any other host name to `www.smileagile.io` (`Core\Middleware\Redirect`), which would loop; and the JWT middleware only accepts plain HTTP from the hosts in `Env::getRelaxedHosts()`, which include `www.smileagile.io`. `CloudFront-Forwarded-Proto` matters too: CloudFront never sends `X-Forwarded-Proto` to the origin (even as a custom origin header), so `.platform/httpd/conf.d/cloudfront.conf` (in the zip) translates it. Without it the app redirects `https` to `https` forever.
    - Alternate domain names: `www.smileagile.io`, `smileagile.io`, with the ACM certificate
    - Price class: **Use only North America and Europe** (cheapest)
 3. **Route 53** → hosted zone `smileagile.io`:
@@ -598,8 +598,9 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `SQLSTATE[HY000] [1045] Access denied` | Wrong user/password, or `mysql_native_password` disabled on MySQL 8.4 | Steps 0.5 and 1.5 |
 | `SQLSTATE[08004] [1040] Too many connections` | `db.t4g.micro` allows few connections | Custom parameter group: raise `max_connections` (for example 150) |
 | `aws ssm start-session`: `TargetNotConnected` | Instance role without the Session Manager policy | Step 2.8: `attach-role-policy`, then wait a few minutes |
-| Login loops back to the login page | HTTP instead of HTTPS (`Secure` cookie), or `Host` header not forwarded | Step 3.1: HTTPS, origin request policy **AllViewer** |
-| Redirect loop | CloudFront sends the origin host name, the app redirects to `www.smileagile.io` | Origin request policy **AllViewer** |
+| Login loops back to the login page | HTTP instead of HTTPS (`Secure` cookie), or `Host` header not forwarded | Step 3.1: HTTPS, origin request policy **AllViewerAndCloudFrontHeaders-2022-06** |
+| Redirect loop (`Location` = the URL requested) | The origin doesn't get `X-Forwarded-Proto: https` (`http => https` in `logs/app2.log`) | Origin request policy **AllViewerAndCloudFrontHeaders-2022-06** and `.platform/httpd/conf.d/cloudfront.conf` in the zip |
+| Redirect loop (to `www.smileagile.io`) | CloudFront sends the origin host name, the app redirects to `www.smileagile.io` | Origin request policy forwarding the `Host` header (AllViewer family) |
 | `Insecure use of middleware over HTTP denied by configuration` | Plain HTTP with a host name not in `Env::getRelaxedHosts()` | Use `www.smileagile.io` through CloudFront; for a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
 | Nobody can log in, "invalid password" | `PWD_PEPPER` differs from the old value | Put back the old value (step 0.3) |
 | Pages stay in English | System locales missing | Step 2.8, `05_locales.config` |
