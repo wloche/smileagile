@@ -188,7 +188,7 @@ Console: EC2 → **Security groups** → Create security group.
 MySQL 8.0 is past its end of standard support on RDS. By default, a restore enrolls the instance in **RDS Extended Support** (~$146/month here). With `--engine-lifecycle-support open-source-rds-extended-support-disabled`, RDS instead **upgrades the restored instance automatically** to a supported version: no Extended Support charge. That's why step 0.5 tests the app on MySQL 8.4 first.
 
 ```bash
-aws rds restore-db-instance-from-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier <snapshot-id> --db-instance-class db.t4g.micro --no-multi-az --storage-type gp3 --no-publicly-accessible --vpc-security-group-ids <smileagile-db-sg-id> --deletion-protection --auto-minor-version-upgrade --copy-tags-to-snapshot --engine-lifecycle-support open-source-rds-extended-support-disabled --tags Key=project,Value=smileagile
+aws rds restore-db-instance-from-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier <snapshot-id> --db-instance-class db.t4g.micro --no-multi-az --storage-type gp3 --allocated-storage 20 --no-publicly-accessible --vpc-security-group-ids <smileagile-db-sg-id> --deletion-protection --auto-minor-version-upgrade --copy-tags-to-snapshot --engine-lifecycle-support open-source-rds-extended-support-disabled --tags Key=project,Value=smileagile
 ```
 
 | Setting | Value | Why |
@@ -197,6 +197,7 @@ aws rds restore-db-instance-from-db-snapshot --db-instance-identifier smileagile
 | Class | **`db.t4g.micro`** (Graviton) | Cheapest class that runs MySQL well |
 | `--no-multi-az` | Single-AZ | Multi-AZ doubles the cost |
 | `--storage-type gp3` | gp3 | Same price as gp2, better baseline |
+| `--allocated-storage 20` | 20 GiB | The minimum for gp2 and gp3. Required when the snapshot is smaller (old 5 GiB volumes): without it, the restore fails with `Invalid storage size for engine name mysql and storage type gp3: 5` |
 | `--no-publicly-accessible` | Private | Only the app connects |
 | `--deletion-protection` | On | |
 | `--engine-lifecycle-support …-disabled` | No Extended Support | Automatic upgrade instead of ~$146/month |
