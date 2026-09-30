@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.1.x] - 2026-09-25
 > - PHP 8.3 to PHP 8.4
+> - MySQL 8 to 8.4
 > - PHPUnit 10.5 to 13: attributes instead of annotations
 > - twig/extensions (abandoned): replaced by phpmyadmin/twig-i18n-extension
 > - tuupola/slim-jwt-auth (abandoned): replaced by jimtools/jwt-auth
