@@ -337,11 +337,22 @@ Tests: 277, Assertions: 1067, Skipped: 7.
 
 ## HowTo... Git
 
-### Update a tag
+### Update a tag to a commit ID
 https://www.toolsqa.com/git/git-delete-tag/
 ```shell
 git tag -f v0.56.0 26c9ef5
 git push --force origin v0.56.0
+```
+
+### Update a tag to the LAST commit ID
+https://www.toolsqa.com/git/git-delete-tag/
+```shell
+git fetch --prune --prune-tags
+COMMIT_ID=$(git rev-parse --short HEAD) 
+LAST_TAG=`git tag --sort=committerdate | tail -1` || die "Cannot get the Git Tags"
+echo "Tag ${LAST_TAG} will be forced to #${COMMIT_ID}"
+git tag -f ${LAST_TAG} $COMMIT_ID
+git push --force origin ${LAST_TAG}
 ```
 
 # Cleanup Docker images and containers
