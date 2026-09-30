@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#784] PHP documentation: the class diagram failed on a class without namespace by @wloche | bug
 - [#784] `mysql` client in the dev container: `ERROR 2026 (HY000): TLS/SSL error` by @wloche | DevOps
 - [#887] Restoring the prod database by @wloche | DevOps
+- [#893] Make build: .elasticbeanstalk/config.yml used hardcoded path by @wloche | DevOps, bug
 
 ## [1.0.x] - 2024-08-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)

@@ -7,6 +7,7 @@
 # Interestingly, I haven't found the PHP library symfony/yaml...
 # Well, I guess I wanted to give it a try with Python :D
 
+import os
 import sys, getopt
 import yaml
 import json
@@ -27,7 +28,9 @@ def update_eb_config(eb_config_file, deploy_version):
    with open(eb_config_file) as f:
        eb_config = yaml.load(f, Loader=yaml.FullLoader)
 
-   eb_config["deploy"]["artifact"] = "/home/will/happy_zips/smileagile-" + deploy_version + ".zip"
+   # EB CLI uses the value as is (no '~' expansion, no project-root lookup): it must be an absolute path
+   zip_folder = os.path.realpath(os.path.expanduser("~/happy_zips"))
+   eb_config["deploy"]["artifact"] = os.path.join(zip_folder, "smileagile-" + deploy_version + ".zip")
 
    with open(eb_config_file, "w") as f:
        yaml.dump(eb_config, f)
