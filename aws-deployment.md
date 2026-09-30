@@ -408,7 +408,7 @@ Console alternative: environment overview → **Upload and deploy**.
 
 What happens on the instance:
 - `.ebextensions/02_php-settings.config` sets `document_root: /public`, `memory_limit: 128M`, `display_errors: Off`.
-- The platform runs `composer install --no-dev` with the committed `composer.lock`: the exact tested versions are installed. A warning that the lock file "is not up to date" is expected (the release removes `require-dev` from `composer.json`).
+- The platform runs `composer install` with the committed `composer.lock`: the exact tested versions are installed. `.ebextensions/02_php-settings.config` sets `composer_options: --no-dev`, otherwise Composer also checks the lock's `platform-dev` section and fails on `ext-xdebug` (the release removes `require-dev` from `composer.json`, but not from `composer.lock`). A warning that the lock file "is not up to date" is expected (the release removes `require-dev` from `composer.json`).
 
 If the deployment fails, download the logs and read `eb-engine.log` (see step 7):
 ```bash
