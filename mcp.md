@@ -59,10 +59,10 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 - **`McpServer\Controller`** builds the MCP server for each request and hands it the PSR-7 request (`StreamableHttpTransport`). The namespace isn't `Mcp`: it's the SDK's own.
 - **Sessions**: the `initialize` handshake keeps a session between requests, stored in files (`FileSessionStore`, in the system temp folder). Lost when the instance is replaced: the client then starts a new session.
 - **Tools** call the mappers directly and only return what the user may see: `list_teams` uses `Teams\Mapper::getByUserId()` (see [#929](https://github.com/wloche/team_happiness_service/issues/929)).
-- **Route**: `Core\Routes\Root`, permission `Acl::PRIVILEGE_MCP` (`mcp.canUse`).
+- **Route**: `Core\Routes\Root`, permission `mcp.canUse`.
 
 ## Security
-- **ACL**: the `mcp` resource (route level) and the `mcp.canUse` privilege, granted to `TEAMS.OWNER` and `ORGANIZATIONS.OWNER`. `Auth\AclMiddleware` gives `/mcp` this resource, as it does `null` for `/backdoor/*`. The tools then check the ownership of what they read.
+- **ACL**: the `mcp.canUse` privilege, granted to `TEAMS.OWNER` and `ORGANIZATIONS.OWNER` on the `null` resource (route level, as `locales.canRead`): a user without these roles gets a `403`. The tools then check the ownership of what they read.
 - **No valid token**: `401` JSON (not the redirect to the login page of the views).
 - **DNS rebinding / CORS**: the SDK middlewares, the allowed hosts are `Env::getRelaxedHosts()` (incl. `www.smileagile.io`; the SDK default is localhost only). A foreign `Origin` gets a `403`.
 - **Spike only**: `/mcp` accepts the login JWT (header or `token` cookie). Phase 1 ([#921](https://github.com/wloche/team_happiness_service/issues/921)) replaces it with personal access tokens, and `/mcp` should then accept them only.

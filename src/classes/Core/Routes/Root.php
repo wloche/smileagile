@@ -50,7 +50,7 @@ class Root extends Abstracts
         //*** MCP server (spike #920): JWT required, as for the other protected routes ***//
         /* @uses McpController::handle() */
         $group->map(['GET', 'POST', 'DELETE'], '/mcp', McpController::class . ':handle')
-            ->setArgument('permission', Acl::PRIVILEGE_MCP);
+            ->setArgument('permission', 'mcp.canUse');
 
         //*** Backdoor ***//
         /* @uses UsersApiController::password() */

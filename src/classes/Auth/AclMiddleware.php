@@ -123,9 +123,6 @@ class AclMiddleware implements MiddlewareInterface
         if ($resource === null && $permission === Acl::PRIVILEGE_GUEST_LOCAL) {
             //--- Not under /api or /views (f.e. /backdoor/*): no resource found from the URI
             $resource = new GenericResource(Acl::RESOURCE_NULL);
-        } elseif ($resource === null && $permission === Acl::PRIVILEGE_MCP) {
-            //--- /mcp: route level resource
-            $resource = new GenericResource(Acl::RESOURCE_MCP);
         }
         $bl = $this->_check($resource, $permission);
         if (!$bl) {
