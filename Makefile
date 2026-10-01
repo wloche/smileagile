@@ -108,6 +108,7 @@ endif
 	cd "${ROOT_DIR}/scripts/docker/images/"; \
 	mkdir -p ~/happy_zips; \
 	docker run --env-file ~/.docker-build.env \
+	-e HOST_ZIP_FOLDER="$(HOME)/happy_zips" \
 	-v ${ROOT_DIR}:/var/www/src -v ~/happy_zips:/root/happy_zips \
 	-ti --rm smileagile/build:${PHP_VERSION} \
 	$(MAKE_ARGS)
