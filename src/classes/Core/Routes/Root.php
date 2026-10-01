@@ -49,12 +49,12 @@ class Root extends Abstracts
         //*** Backdoor ***//
         /* @uses UsersApiController::password() */
         $group->post('/backdoor/password', UsersApiController::class . ':password')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST_LOCAL);
 
         //*** Backdoor#2 ***//
         /* @uses HealthApiController::info() */
         $group->get('/backdoor/info', HealthApiController::class . ':info')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST_LOCAL);
     }
 
 }

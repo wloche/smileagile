@@ -27,7 +27,7 @@ class MultiOwnershipAssertion implements AssertionInterface
     /**
      * @inheritDoc
      */
-    public function assert(Acl $acl, RoleInterface $role = null, ResourceInterface $resource = null, $privilege = null)
+    public function assert(Acl $acl, ?RoleInterface $role = null, ?ResourceInterface $resource = null, $privilege = null)
     {
         //Assert passes if role or resource is not proprietary
         if (!$role instanceof ProprietaryInterface || !$resource instanceof MultiProprietaryInterface) {

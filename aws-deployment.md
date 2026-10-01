@@ -518,7 +518,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
 
 CloudFront's always-free tier (1 TB and 10 million requests per month) covers this service.
 
-Optional hardening: only allow port 80 on the instance from CloudFront. Find the AWS-managed prefix list:
+Recommended hardening: only allow port 80 on the instance from CloudFront. Otherwise anybody can call the instance directly, skipping CloudFront (and its HTTPS). The routes reserved to the machine itself (`Acl::PRIVILEGE_GUEST_LOCAL`: `/backdoor/*`, maintenance mode, set a password) check the network peer (loopback), not the `Host` header, but a closed port is a second lock. Find the AWS-managed prefix list:
 ```bash
 aws ec2 describe-managed-prefix-lists --filters Name=prefix-list-name,Values=com.amazonaws.global.cloudfront.origin-facing --query "PrefixLists[0].PrefixListId" --output text
 ```
