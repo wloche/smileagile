@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int); the text around the placeholder is literal in the regular expression (`preg_quote()`) by @wloche | bug, UI
 - [#865] OG tags of the votes page: the image of a team without picture was empty (the site root), it is the default image of the site; `og:image` is an absolute URL; `og:site_name` by @wloche | bug, UI
 - [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
+- [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only by @wloche | bug, security
 
 ## [1.0.x] - 2024-08-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
