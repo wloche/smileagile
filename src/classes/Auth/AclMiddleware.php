@@ -17,6 +17,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Slim\Routing\Route;
 use Slim\Routing\RouteContext;
+use Laminas\Permissions\Acl\Resource\GenericResource;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Laminas\Permissions\Acl\Role\RoleInterface;
 
@@ -119,6 +120,10 @@ class AclMiddleware implements MiddlewareInterface
 
         $this->_container->set('loggedUserId', $this->userId);
         $resource = $request->getAttribute('resource');
+        if ($resource === null && $permission === Acl::PRIVILEGE_GUEST_LOCAL) {
+            //--- Not under /api or /views (f.e. /backdoor/*): no resource found from the URI
+            $resource = new GenericResource(Acl::RESOURCE_NULL);
+        }
         $bl = $this->_check($resource, $permission);
         if (!$bl) {
             $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
@@ -144,7 +149,7 @@ class AclMiddleware implements MiddlewareInterface
         $acl = new \Auth\Acl();
 
         if ($this->roles === null) {
-            trigger_error(__METHOD__ . "({$resource->getResourceId()}, $privilege): check for Guest", E_USER_NOTICE);
+            trigger_error(__METHOD__ . "({$resource?->getResourceId()}, $privilege): check for Guest", E_USER_NOTICE);
             return $acl->isAllowed(Acl::ROLE_GUEST, $resource, $privilege);
         }
 
