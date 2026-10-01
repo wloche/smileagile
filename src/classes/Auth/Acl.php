@@ -17,6 +17,8 @@ class Acl extends LaminasAcl
     public const PRIVILEGE_GUEST = 'guest';
     /** @var string No privileges required: scripts from localhost are welcome */
     public const PRIVILEGE_GUEST_LOCAL = 'localhost';
+    /** @var string Privilege: use the MCP server (/mcp), any logged in owner */
+    public const PRIVILEGE_MCP = 'mcp.canUse';
 
     /** @var string Resource: organizations */
     public const RESOURCE_ORGANIZATIONS = 'organizations';
@@ -30,6 +32,8 @@ class Acl extends LaminasAcl
     public const RESOURCE_MESSAGES = 'messages';
     /** @var string Resource: null */
     public const RESOURCE_NULL = 'null';
+    /** @var string Resource: the MCP server (route level, not an entity: not in RESOURCES) */
+    public const RESOURCE_MCP = 'mcp';
 
     /** @var string[] Resources */
     public const RESOURCES = [
@@ -94,6 +98,7 @@ class Acl extends LaminasAcl
         $this->addResource(self::RESOURCE_SETTINGS);
         $this->addResource(self::RESOURCE_MESSAGES);
         $this->addResource(self::RESOURCE_NULL);
+        $this->addResource(self::RESOURCE_MCP);
 
         //--- Permissions
         //- Guest
@@ -158,6 +163,13 @@ class Acl extends LaminasAcl
             [
                 'users.canReadOwn', 'users.canUpdateOwn'
             ]
+        );
+
+        //- MCP server: the tools then check the ownership of what they read
+        $this->allow(
+            [ self::ROLE_TEAMS_OWNER, self::ROLE_ORGANIZATIONS_OWNER ],
+            self::RESOURCE_MCP,
+            self::PRIVILEGE_MCP
         );
 
         //- USERS.ADMIN
