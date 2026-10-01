@@ -28,7 +28,7 @@ use Twig\Node\PrintNode;
  */
 class TransNode extends Node
 {
-    public function __construct(Node $body, Node $plural = null, AbstractExpression $count = null, Node $notes = null, $lineno, $tag = null)
+    public function __construct(Node $body, ?Node $plural, ?AbstractExpression $count, ?Node $notes, $lineno, $tag = null)
     {
         $nodes = ['body' => $body];
         if (null !== $count) {

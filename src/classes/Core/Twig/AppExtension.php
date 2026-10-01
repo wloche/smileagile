@@ -27,9 +27,9 @@ class AppExtension extends AbstractExtension
 
     /**
      * AppExtension constructor.
-     * @param AclMiddleware $aclMiddleware
+     * @param AclMiddleware|null $aclMiddleware
      */
-    public function __construct(AclMiddleware $aclMiddleware = null)
+    public function __construct(?AclMiddleware $aclMiddleware = null)
     {
         $this->aclMiddleware = $aclMiddleware;
     }
