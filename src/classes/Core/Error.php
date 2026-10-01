@@ -45,6 +45,7 @@ class Error
     {
         switch (true) {
             case $exception instanceof \Lcobucci\JWT\Token\InvalidTokenStructure:
+            case $exception instanceof \Lcobucci\JWT\Validation\RequiredConstraintsViolated:
                 // @todo wloche Use \HansOtt\PSR7Cookies\SetCookie;
                 setcookie('token', '');
                 $response = $app->getResponseFactory()->createResponse();

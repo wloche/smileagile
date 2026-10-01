@@ -12,8 +12,8 @@ namespace Core\Middleware;
 use Core\Exception\Runtime;
 use Users\Mapper;
 
-use Lcobucci\JWT\Encoding\JoseEncoder;
-use Lcobucci\JWT\Token\Parser;
+use Auth\Jwt;
+use Lcobucci\JWT\Validation\RequiredConstraintsViolated;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Psr\Http\Message\ResponseInterface;
@@ -72,13 +72,16 @@ class UserProfile implements MiddlewareInterface
             try {
                 $token = $request->getCookieParams()['token'];
 
-                $token = (new Parser(new JoseEncoder()))->parse($token);
+                $token = Jwt::parse($token);
                 $userId = $token->claims()->get('user-id');
 
                 $mapper = new Mapper($this->_container->get('db'));
                 $user = $mapper->getById($userId);
                 $user->setLanguage($request->getAttribute('userLanguage'));
                 $mapper->updateLanguage($user);
+            } catch (RequiredConstraintsViolated $e) {
+                //--- Not signed by us: nobody to update (Error::error() clears the cookie)
+                $this->_container->get('logger')->warning('Token with an invalid signature: ' . $e->getMessage());
             } catch (\Exception $e) {
                 $this->_container->get('logger')->error($e->getMessage());
                 throw new Runtime('Cannot update the lang for the user');
