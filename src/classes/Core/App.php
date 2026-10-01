@@ -134,8 +134,8 @@ class App
                 $response = $app->getResponseFactory()->createResponse(401);
                 $uri = $request->getUri();
 
-                if (strpos((string) $uri, '/api/') !== false) {
-                    //--- API request => JSON
+                if (strpos((string) $uri, '/api/') !== false || $uri->getPath() === '/mcp') {
+                    //--- API or MCP request => JSON (an MCP client expects a 401, not the login page)
                     return $response->withHeader('Content-Type', 'application/json');
                 }
 

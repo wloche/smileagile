@@ -142,6 +142,9 @@ Check out ~/docs/coverage-report
 Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
 ![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
 
+## Testing the MCP server
+See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
+
 ## Generating the emails templates
 ```shell
 root@15e28dc69410:/var/www/src# composer emails

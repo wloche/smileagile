@@ -23,7 +23,8 @@
         "ext-simplexml": "*",
         "phpmyadmin/twig-i18n-extension": "^5.0",
         "jimtools/jwt-auth": "^3.0",
-        "meyfa/php-svg": "^0.16.1"
+        "meyfa/php-svg": "^0.16.1",
+        "mcp/sdk": "^0.8.1"
     },
     "autoload": {
         "psr-4": {
