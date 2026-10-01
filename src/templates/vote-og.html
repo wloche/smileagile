@@ -2,9 +2,12 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="{{ page_title | escape }}" />
 <meta property="og:description" content="{% trans 'Time to go voting!' %}" />
-<meta property="og:image" content="{{ og_image.getUrl() }}" />
+{% if og_image %}
+{# The image tags have to be absolute URLs for the crawlers (Facebook, Discord, LinkedIn...) #}
+<meta property="og:image" content="https://www.smileagile.io{{ og_image.getUrl() }}" />
 <meta property="og:image:url" content="https://www.smileagile.io{{ og_image.getUrl() }}" />
 <meta property="og:image:secure_url" content="https://www.smileagile.io{{ og_image.getUrl() }}" />
 <meta property="og:image:type" content="{{ og_image.getMimeType() }}" />
 <meta property="og:image:width" content="{{ og_image.getWidth() }}" />
 <meta property="og:image:height" content="{{ og_image.getHeight() }}" />
+{% endif %}
