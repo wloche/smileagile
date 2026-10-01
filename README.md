@@ -30,3 +30,4 @@ Finally, especially when starting a team from scratch, the team is not stabilize
 
 # Installation
 * [Installation](installation.md)
+* [MCP server](mcp.md)
