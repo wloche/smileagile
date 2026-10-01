@@ -91,6 +91,8 @@ cd "$(dirname "$0")" || die "Cannot change dir"
 SCRIPT_FOLDER=`pwd`
 TMP_FOLDER=/tmp/happy
 ZIP_FOLDER=~/happy_zips
+# Same folder, as seen from the host when running in the build container (set by `make build`)
+HOST_ZIP_FOLDER="${HOST_ZIP_FOLDER:-${ZIP_FOLDER}}"
 
 # Extracting from Git tag
 tput bold; echo "Extracting from Git tag ${tag}"; tput sgr0
@@ -132,7 +134,7 @@ ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "compose
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
 zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml
-echo "ZIP available here: "; tput bold; echo ${ZIP_FOLDER}/${zip_file}; tput sgr0
+echo "ZIP available here: "; tput bold; echo "${HOST_ZIP_FOLDER}/${zip_file}"; tput sgr0
 
 # Clean-up
 echo "Clean-up and end";
@@ -142,12 +144,12 @@ rm -rf ${TMP_FOLDER}
 cd "${SCRIPT_FOLDER}"
 CONFIG_YML="../../.elasticbeanstalk/config.yml"
 if [ -f "${CONFIG_YML}" ]; then
-	"${SCRIPT_FOLDER}"/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version="$version"-"$flavor" || die "Cannot update eb_config_file"
+	"${SCRIPT_FOLDER}"/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version="$version"-"$flavor" --zip_folder="${HOST_ZIP_FOLDER}" || die "Cannot update eb_config_file"
 	echo "### Almost there! One last command to deploy ###"
 	tput bold; echo "eb deploy --label $ZIP_PREFIX-v$version-$flavor --staged --message \"xxx\""; tput sgr0
 else
 	tput bold; echo "Skipping ${CONFIG_YML} update (not present)"; tput sgr0
-	echo "Build is there '${ZIP_FOLDER}/${zip_file}'"
+	echo "Build is there '${HOST_ZIP_FOLDER}/${zip_file}'"
 fi
 
 # Back to original working directory
