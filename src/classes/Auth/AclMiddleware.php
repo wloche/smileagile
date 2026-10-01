@@ -139,12 +139,12 @@ class AclMiddleware implements MiddlewareInterface
     /**
      * Check for all the roles the user have, if at least one works
      *
-     * @param ResourceInterface $resource
+     * @param ResourceInterface|null $resource
      * @param string $privilege
      *
      * @return bool
      */
-    private function _check(ResourceInterface $resource = null, $privilege = ''): bool
+    private function _check(?ResourceInterface $resource = null, $privilege = ''): bool
     {
         $acl = new \Auth\Acl();
 
