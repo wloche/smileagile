@@ -617,7 +617,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `aws`/`eb`: `Unable to locate credentials` or expired token | The `aws login` session ended | `aws login --region us-east-1` |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
 | Composer fails: `requires ext-gettext` (or another `ext-*`) | PHP extension missing on the platform | Install it with a `.ebextensions` file, then redeploy |
-| `/health`: `Database is not connected` / `SQLSTATE[HY000] [2002]` | Wrong `RDS_HOSTNAME`, or security group | Step 2.6 and step 1.3 (source = instance security group) |
+| `/health`: HTTP 503, `Database is not connected` / `SQLSTATE[HY000] [2002]` | Wrong `RDS_HOSTNAME`, or security group | Step 2.6 and step 1.3 (source = instance security group) |
 | `SQLSTATE[HY000] [1045] Access denied` | Wrong user/password, or `mysql_native_password` disabled on MySQL 8.4 | Steps 0.5 and 1.5 |
 | `SQLSTATE[08004] [1040] Too many connections` | `db.t4g.micro` allows few connections | Custom parameter group: raise `max_connections` (for example 150) |
 | `aws ssm start-session`: `TargetNotConnected` | Instance role without the Session Manager policy | Step 2.8: `attach-role-policy`, then wait a few minutes |
