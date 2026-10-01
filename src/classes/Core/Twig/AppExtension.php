@@ -7,7 +7,9 @@
 
 namespace Core\Twig;
 
+use Core\Exception;
 use Core\Exception\Runtime;
+use Core\Image;
 use Core\Settings;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -60,6 +62,7 @@ class AppExtension extends AbstractExtension
      * - @uses isMSIE()
      * - @uses isUnderMaintenance()
      * - @uses getTheme()
+     * - @uses defaultOgImage()
      *
      * @return array
      */
@@ -78,6 +81,7 @@ class AppExtension extends AbstractExtension
             new TwigFunction('isMSIE',             [$this, 'isMSIE']),
             new TwigFunction('isUnderMaintenance', [$this, 'isUnderMaintenance']),
             new TwigFunction('getTheme',           [$this, 'getTheme']),
+            new TwigFunction('defaultOgImage',     [$this, 'defaultOgImage']),
         ];
     }
 
@@ -228,6 +232,21 @@ class AppExtension extends AbstractExtension
             $theme = '';
         }
         return $theme ?: 'light';
+    }
+
+    /**
+     * Get the default Open Graph image: the URL, the type and the size come from the file
+     *
+     * @return Image|null null when it can't be read: a page must not fail for a preview image
+     * @see Env::getDefaultOgImage()
+     */
+    public function defaultOgImage(): ?Image
+    {
+        try {
+            return Image::factory(Env::getDefaultOgImage());
+        } catch (Exception $e) {
+            return null;
+        }
     }
 
 }

@@ -27,6 +27,9 @@ class Env
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
+    /** @var string Default Open Graph image (web path from /public) of the pages without a specific one */
+    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-en-v4.png';
+
     /** @var string Internal environment tag: DEV */
     private const _DEV = 'dev';
     /** @var string Internal environment tag: UAT */
@@ -169,6 +172,15 @@ class Env
     public static function getCommonFolder(): string
     {
         return self::COMMON_FOLDER;
+    }
+
+    /**
+     * Get the default Open Graph image (web path from /public)
+     * @return string
+     */
+    public static function getDefaultOgImage(): string
+    {
+        return self::DEFAULT_OG_IMAGE;
     }
 
     /**

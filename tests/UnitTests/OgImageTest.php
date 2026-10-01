@@ -7,8 +7,10 @@
 
 namespace Tests\UnitTests;
 
+use Core\Env;
 use Core\Exception\NotFound;
 use Core\Image;
+use Core\Twig\AppExtension;
 use Core\Twig\I18nExtension;
 use PHPUnit\Framework\Attributes\Test;
 use Teams\Entity as Team;
@@ -26,8 +28,6 @@ use Twig\TwigFunction;
  */
 class OgImageTest extends UnitTest
 {
-    private const DEFAULT_IMAGE = '/images/og-SmileAgile-en-v4.png';
-
     /**
      * @param string $pictureName
      * @return Team
@@ -53,9 +53,9 @@ class OgImageTest extends UnitTest
     #[Test]
     public function aTeamWithoutPictureGetsTheDefaultImage(): void
     {
-        $image = Image::factoryOrDefault($this->team(''), self::DEFAULT_IMAGE);
+        $image = Image::factoryOrDefault($this->team(''), Env::getDefaultOgImage());
 
-        $this->assertSame(self::DEFAULT_IMAGE, $image->getUrl());
+        $this->assertSame(Env::getDefaultOgImage(), $image->getUrl());
         $this->assertSame('image/png', $image->getMimeType());
         $this->assertSame(1200, $image->getWidth());
         $this->assertSame(1200, $image->getHeight());
@@ -64,9 +64,9 @@ class OgImageTest extends UnitTest
     #[Test]
     public function aTeamWhosePictureIsMissingGetsTheDefaultImage(): void
     {
-        $image = Image::factoryOrDefault($this->team('does-not-exist.jpg'), self::DEFAULT_IMAGE);
+        $image = Image::factoryOrDefault($this->team('does-not-exist.jpg'), Env::getDefaultOgImage());
 
-        $this->assertSame(self::DEFAULT_IMAGE, $image->getUrl());
+        $this->assertSame(Env::getDefaultOgImage(), $image->getUrl());
     }
 
     #[Test]
@@ -78,7 +78,7 @@ class OgImageTest extends UnitTest
         }
         $name = basename($pictures[0]);
 
-        $image = Image::factoryOrDefault($this->team($name), self::DEFAULT_IMAGE);
+        $image = Image::factoryOrDefault($this->team($name), Env::getDefaultOgImage());
 
         $this->assertSame('/images/teams/' . $name, $image->getUrl());
     }
@@ -94,9 +94,9 @@ class OgImageTest extends UnitTest
     #[Test]
     public function allTheImageTagsAreAbsoluteUrls(): void
     {
-        $html = $this->render(Image::factoryOrDefault($this->team(''), self::DEFAULT_IMAGE));
+        $html = $this->render(Image::factoryOrDefault($this->team(''), Env::getDefaultOgImage()));
 
-        $url = 'https://www.smileagile.io' . self::DEFAULT_IMAGE;
+        $url = 'https://www.smileagile.io' . Env::getDefaultOgImage();
         foreach (['og:image', 'og:image:url', 'og:image:secure_url'] as $property) {
             $this->assertStringContainsString('<meta property="' . $property . '" content="' . $url . '" />', $html);
         }
@@ -114,5 +114,31 @@ class OgImageTest extends UnitTest
         $this->assertStringNotContainsString('og:image', $html);
         $this->assertStringNotContainsString('content=""', $html);
         $this->assertStringContainsString('<meta property="og:title" content="Sprint 12" />', $html);
+    }
+
+    #[Test]
+    public function theDefaultImageOfTheSiteExists(): void
+    {
+        // The only place of its path is Env: a renamed or removed file has to fail here, not in the previews
+        $image = Image::factory(Env::getDefaultOgImage());
+
+        $this->assertTrue($image->isValid());
+        $this->assertSame('image/png', $image->getMimeType());
+    }
+
+    #[Test]
+    public function theLayoutUsesTheDefaultImageOfTheSite(): void
+    {
+        $twig = new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/src/templates'));
+        $twig->addExtension(new AppExtension());
+
+        $html = $twig->render('layout-og.html');
+
+        $url = 'https://www.smileagile.io' . Env::getDefaultOgImage();
+        foreach (['og:image', 'og:image:url', 'og:image:secure_url'] as $property) {
+            $this->assertStringContainsString('<meta property="' . $property . '" content="' . $url . '" />', $html);
+        }
+        $this->assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);
+        $this->assertStringNotContainsString('content=""', $html);
     }
 }
