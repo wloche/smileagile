@@ -217,7 +217,7 @@ aws rds describe-db-instances --db-instance-identifier smileagile-db --query "DB
 ```
 Expected: `available`, engine version `8.4.x`, `open-source-rds-extended-support-disabled`.
 
-If the engine version is still `8.0.x`, the automatic upgrade didn't happen (its pre-checks may have failed): read the events, then do step 1.6.
+If the engine version is still `8.0.x`, the automatic upgrade didn't happen (its pre-checks may have failed): read the events, then do step 1.6. In the actual restore (2026-09-30) the instance stayed on 8.0.42 with Extended Support disabled, so expect to do step 1.6.
 ```bash
 aws rds describe-events --source-type db-instance --source-identifier smileagile-db --duration 180 --query "Events[].[Date,Message]" --output table
 ```
@@ -240,25 +240,32 @@ SELECT user, host, plugin FROM mysql.user;
 ```
 
 ### 1.6 Manual upgrade to MySQL 8.4 (only if step 1.4 left it on 8.0)
+Done on 2026-09-30: `8.0.42` to `8.4.9` (the default 8.4 version), about 10 minutes of downtime.
+
 Available upgrade targets:
 ```bash
 aws rds describe-db-engine-versions --engine mysql --engine-version <current 8.0.x> --query "DBEngineVersions[0].ValidUpgradeTarget[?IsMajorVersionUpgrade].EngineVersion" --output text
 ```
 Snapshot first (the upgrade can't be undone in place):
 ```bash
-aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-db-before-84
+aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-db-before-8-4
 ```
 ```bash
-aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-db-before-84
+aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-db-before-8-4
 ```
 Upgrade:
 ```bash
-aws rds modify-db-instance --db-instance-identifier smileagile-db --engine-version <8.4.x> --allow-major-version-upgrade --db-parameter-group-name default.mysql8.4 --apply-immediately
+aws rds modify-db-instance --db-instance-identifier smileagile-db --engine-version 8.4.9 --allow-major-version-upgrade --db-parameter-group-name default.mysql8.4 --apply-immediately
 ```
+The status stays `available` for a few seconds before it becomes `upgrading`, so `aws rds wait db-instance-available` can return immediately. Wait for the new version instead:
 ```bash
-aws rds wait db-instance-available --db-instance-identifier smileagile-db
+until [ "$(aws rds describe-db-instances --db-instance-identifier smileagile-db --query 'DBInstances[0].[EngineVersion,DBInstanceStatus]' --output text | tr '\t' ' ')" = "8.4.9 available" ]; do sleep 30; done
 ```
+Then check `/health` (`"Database is connected"`) and log in. RDS keeps `mysql_native_password` enabled on 8.4 (`mysql_native_password = ON`, not modifiable), so existing users keep working.
+
 If the pre-upgrade checks fail, the reason is in the console: RDS → `smileagile-db` → Logs & events → `PrePatchCompatibility.log`. The instance stays on 8.0 (and on Extended Support) until it's fixed.
+
+Once the site has run fine for a week or two, delete the safety snapshot: `aws rds delete-db-snapshot --db-snapshot-identifier smileagile-db-before-8-4`.
 
 ### 1.7 Backup settings
 1-day retention: automated backups up to the DB size are free, and you keep point-in-time restore.
