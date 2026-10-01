@@ -53,7 +53,7 @@ Installed on this Mac:
 | AWS CLI v2 | 2.37.5 (`~/.local/bin/aws`) | Re-run the AWS CLI installer from the [AWS CLI install page](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) |
 | EB CLI | 3.27.3, **the latest release** (29 June 2026) | `~/.ebcli-virtual-env/bin/pip install --upgrade awsebcli` |
 
-Sign in with your AWS console account. `aws login` opens the browser, then stores **temporary** credentials that refresh automatically. No long-lived access keys are stored on the Mac, so there's nothing to leak.
+Sign in with the restricted deploy user of step 0.1b (not the root user). `aws login` opens the browser, then stores **temporary** credentials that refresh automatically. No long-lived access keys are stored on the Mac, so there's nothing to leak.
 ```bash
 aws login --region us-east-1
 ```
@@ -72,6 +72,89 @@ For a shell on the instance without SSH keys (step 2.8), also install the Sessio
 ```bash
 brew install --cask session-manager-plugin
 ```
+
+### 0.1b A restricted user to deploy (do it once, then stop using the root user)
+Signing in as the account's root user works, but root can do everything (including closing the account). For `eb deploy` a user who can only deploy this application is enough. Do steps 1 and 2 once, signed in as the account owner.
+
+1. **Create the policy.** Replace `<account-id>` (12 digits: `aws sts get-caller-identity --query Account --output text`) and save it as `deploy-policy.json` outside the repository:
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "ElasticBeanstalkRead",
+         "Effect": "Allow",
+         "Action": [
+           "elasticbeanstalk:DescribeApplications",
+           "elasticbeanstalk:DescribeApplicationVersions",
+           "elasticbeanstalk:DescribeEnvironments",
+           "elasticbeanstalk:DescribeEnvironmentResources",
+           "elasticbeanstalk:DescribeEnvironmentHealth",
+           "elasticbeanstalk:DescribeInstancesHealth",
+           "elasticbeanstalk:DescribeConfigurationSettings",
+           "elasticbeanstalk:DescribeEvents",
+           "elasticbeanstalk:ListAvailableSolutionStacks",
+           "elasticbeanstalk:RequestEnvironmentInfo",
+           "elasticbeanstalk:RetrieveEnvironmentInfo",
+           "elasticbeanstalk:CreateStorageLocation"
+         ],
+         "Resource": "*"
+       },
+       {
+         "Sid": "DeployThisApplicationOnly",
+         "Effect": "Allow",
+         "Action": [
+           "elasticbeanstalk:CreateApplicationVersion",
+           "elasticbeanstalk:UpdateApplicationVersion",
+           "elasticbeanstalk:UpdateEnvironment"
+         ],
+         "Resource": [
+           "arn:aws:elasticbeanstalk:us-east-1:<account-id>:application/smileagile-prod",
+           "arn:aws:elasticbeanstalk:us-east-1:<account-id>:applicationversion/smileagile-prod/*",
+           "arn:aws:elasticbeanstalk:us-east-1:<account-id>:environment/smileagile-prod/Smileagile-prod-env"
+         ]
+       },
+       {
+         "Sid": "ReleaseBundles",
+         "Effect": "Allow",
+         "Action": ["s3:GetObject", "s3:PutObject"],
+         "Resource": "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>/*"
+       },
+       {
+         "Sid": "ReleaseBundlesBucket",
+         "Effect": "Allow",
+         "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+         "Resource": "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>"
+       }
+     ]
+   }
+   ```
+   ```bash
+   aws iam create-policy --policy-name SmileagileDeploy --policy-document file://deploy-policy.json
+   ```
+2. **Create the user** (console: IAM → Users → Create user), named `smileagile-deployer`:
+   - tick **Provide user access to the AWS Management Console** and choose a password in the console (never in a command line), with **User must create a new password at next sign-in**
+   - **Attach policies directly**: `SmileagileDeploy`
+   - **no access keys**: `aws login` uses temporary credentials
+   - then IAM → the user → **Security credentials** → **Assign MFA device**
+
+   CLI equivalent for the user and the policy (the password and the MFA device are set in the console):
+   ```bash
+   aws iam create-user --user-name smileagile-deployer
+   ```
+   ```bash
+   aws iam attach-user-policy --user-name smileagile-deployer --policy-arn arn:aws:iam::<account-id>:policy/SmileagileDeploy
+   ```
+3. **Sign in as that user** on the Mac: `aws login --region us-east-1`, and in the browser choose the IAM user sign-in (account ID or alias, user name, password, MFA code). Check it:
+   ```bash
+   aws sts get-caller-identity --query Arn --output text
+   ```
+   It must end with `user/smileagile-deployer`, not `:root`. Then `eb status`, and the deploy of step 2.
+4. **Lock the root user**: MFA on, no access keys, and use it only for what the deploy user can't do.
+
+What this user can do: `eb deploy`, `eb status`, `eb events`, `eb logs` and `eb setenv`, on this application and this environment only. What it can't do: the infrastructure steps of this guide (RDS, CloudFront, Route 53, security groups, IAM, Session Manager shells): use an administrator user for those.
+
+The policy is the set of calls the EB CLI makes for those commands. It was not run against every command: when an action is missing, the error names it (`... is not authorized to perform: <action> on resource: <arn>`): add it to the policy (a new version: `aws iam create-policy-version --policy-arn <arn> --policy-document file://deploy-policy.json --set-as-default`). The EB CLI error `LoginError ... refreshing a login session profile` is not a permission error: the session expired, run `aws login` again.
 
 ### 0.2 Budget alert (do this first, it's free)
 Create a $30 monthly budget with an email alert at 80%:
@@ -614,7 +697,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `aws`/`eb`: `Unable to locate credentials` or expired token | The `aws login` session ended | `aws login --region us-east-1` |
+| `aws`/`eb`: `Unable to locate credentials`, expired token, or `LoginError ... refreshing a login session profile` | The `aws login` session ended | `aws login --region us-east-1` |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
 | Composer fails: `requires ext-gettext` (or another `ext-*`) | PHP extension missing on the platform | Install it with a `.ebextensions` file, then redeploy |
 | `/health`: HTTP 503, `Database is not connected` / `SQLSTATE[HY000] [2002]` | Wrong `RDS_HOSTNAME`, or security group | Step 2.6 and step 1.3 (source = instance security group) |
