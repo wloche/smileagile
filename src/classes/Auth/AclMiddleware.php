@@ -102,15 +102,16 @@ class AclMiddleware implements MiddlewareInterface
             $this->_container->get('logger')->debug('Guest allowed on ' . $route->getPattern());
 
             if (!$this->isLogged) {
+                //--- The page differs once logged in (menu): the cache must know it depends on the cookies
                 return $handler->handle($request)
-                    ->withHeader('Cache-Control', 'public')
-                    ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
+                    ->withHeader('Cache-Control', CacheControl::public(Settings::getInstance()->http_cache->max_age))
+                    ->withHeader('Vary', 'Cookie');
             }
 
-            $exp = $token->claims()->get('exp', false);
+            //--- Logged in: the menu (teams, organizations...) is personalized, nothing is cached
             return $handler->handle($request)
-                ->withHeader('Cache-Control', 'public')
-                ->withHeader('max-age', $exp->getTimestamp() - (new \DateTime())->getTimestamp() - 10);
+                ->withHeader('Cache-Control', CacheControl::PRIVATE_NO_STORE)
+                ->withHeader('Vary', 'Cookie');
         }
 
         if (!$this->isLogged && $permission !== Acl::PRIVILEGE_GUEST_LOCAL) {
@@ -126,17 +127,10 @@ class AclMiddleware implements MiddlewareInterface
             throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
         }
 
-        if (is_array($token) && array_key_exists('exp', $token)) {
-            //--- Add a Cache-Control header, to make sure the page is not locally stored/cached
-            return $handler
-                ->handle($request->withAttribute('loggedUserId', $this->userId))
-                ->withHeader('Cache-Control', 'no-store');
-        }
-
+        //--- Protected page: make sure it is not stored/cached, wherever the token comes from (header or cookie)
         return $handler
             ->handle($request->withAttribute('loggedUserId', $this->userId))
-            ->withHeader('Cache-Control', 'public')
-            ->withHeader('max-age', Settings::getInstance()->http_cache->max_age);
+            ->withHeader('Cache-Control', CacheControl::PRIVATE_NO_STORE);
     }
 
     /**
@@ -166,7 +160,7 @@ class AclMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Return the whether the user is logged
+     * Return whether the user is logged
      *
      * @return bool
      */
