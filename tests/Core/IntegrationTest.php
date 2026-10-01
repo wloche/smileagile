@@ -112,6 +112,44 @@ abstract class IntegrationTest extends TestCase
     }
 
     /**
+     * Run a callback with temporary roles for a user: the added roles are always removed afterwards
+     *
+     * Roles the user already has are kept as they are. Lets a test check a role based behaviour (f.e. ROLE_TEAMS_ADMIN)
+     * without leaving the role behind, even if the test fails.
+     *
+     * @param int $userId
+     * @param string[] $roles f.e. [\Auth\Acl::ROLE_TEAMS_ADMIN]
+     * @param callable $callback Called without argument, its result is returned
+     *
+     * @return mixed
+     *
+     * @throws Range
+     */
+    final protected function withTemporaryRoles(int $userId, array $roles, callable $callback): mixed
+    {
+        $db = \Core\Env::getDb();
+        $current = (new \Roles\Mapper($db))->getByUserId($userId);
+
+        $added = [];
+        foreach ($roles as $role) {
+            if (!$current->has($role)) {
+                $db->prepare('INSERT INTO role (user_id, role) VALUES (:user_id, :role)')
+                    ->execute(['user_id' => $userId, 'role' => $role]);
+                $added[] = $role;
+            }
+        }
+
+        try {
+            return $callback();
+        } finally {
+            foreach ($added as $role) {
+                $db->prepare('DELETE FROM role WHERE user_id = :user_id AND role = :role')
+                    ->execute(['user_id' => $userId, 'role' => $role]);
+            }
+        }
+    }
+
+    /**
      * This method is called after each test
      */
     final public function tearDown(): void
