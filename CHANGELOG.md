@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#902] The JWT was decoded without verifying its signature (public chart link, `AclMiddleware`, `UserProfile`): `Auth\Jwt::parse()` verifies it; dead code removed from `Auth\Jwt` (`_getRoles()`, `withDb()`) by @wloche | bug, security
 - [#904] `GET /health` was a 500 when the database is not reachable: it answers `503` with the report, `is_under_maintenance` is `null` (unknown) by @wloche | bug, DevOps
 - [#908] PHP 8.4: implicitly nullable parameters are deprecated (`AppExtension`, `SurveyPattern`, `TransNode`) by @wloche | refactoring
+- [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int) by @wloche | bug, UI
 - [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
 
 ## [1.0.x] - 2024-08-16

@@ -81,7 +81,8 @@ class SurveyPattern
                 $lastName = $this->_lastSurvey->getName();
                 $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
                 $newIncr = $lastIncr + $incr;
-                $p = str_replace($match, $newIncr, $p);
+                //--- A string: strict_types, str_replace() does not accept an int since PHP 8
+                $p = str_replace($match, (string) $newIncr, $p);
             } else {
                 //--- Set the sequence
                 $p = str_replace($match, '1', $p);
