@@ -107,7 +107,9 @@ class SurveyPattern
      */
     private static function _getPreviousIncrement($prev, $new, $match): int
     {
-        $p = '/' . str_replace($match, '(\d+)', $new) . '/';
+        //--- Only the placeholder is a pattern: the text around it (a team name with '(', '.', '+', '/'...) is literal
+        $literals = array_map(static fn (string $text): string => preg_quote($text, '/'), explode($match, $new));
+        $p = '/' . implode('(\d+)', $literals) . '/';
         if (preg_match($p, $prev, $matches) === 1) {
             return (int) $matches[1];
         }

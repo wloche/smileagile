@@ -92,4 +92,43 @@ class SurveyPatternTest extends UnitTest
 
         (new SurveyPattern($this->team('Sprint %%UNKNOWN%%')))->getProcessed();
     }
+
+    #[Test]
+    public function theTextAroundThePlaceholderIsLiteral(): void
+    {
+        // '(', '+' and ')' of a team name are not a regular expression
+        $team = new Team(['name' => 'Team (A+B)', 'survey_pattern' => 'Sprint %%LAST+1%% %%TEAM%%']);
+        $pattern = new SurveyPattern($team, $this->survey('Sprint 41 Team (A+B)'));
+
+        $this->assertSame('Sprint 42 Team (A+B)', $pattern->getProcessed());
+    }
+
+    #[Test]
+    public function aDotIsNotAnyCharacter(): void
+    {
+        // 'Team.8' must not match 'TeamX8': the sequence starts again
+        $team = new Team(['name' => 'Team.8', 'survey_pattern' => 'Sprint %%LAST+1%% %%TEAM%%']);
+        $pattern = new SurveyPattern($team, $this->survey('Sprint 41 TeamX8'));
+
+        $this->assertSame('Sprint 1 Team.8', $pattern->getProcessed());
+    }
+
+    #[Test]
+    public function anUnbalancedParenthesisIsNotAnError(): void
+    {
+        // Was a warning: preg_match(): Compilation failed: missing closing parenthesis
+        $team = new Team(['name' => 'Team (A', 'survey_pattern' => 'Sprint %%LAST+1%% %%TEAM%%']);
+        $pattern = new SurveyPattern($team, $this->survey('Sprint 41 Team (A'));
+
+        $this->assertSame('Sprint 42 Team (A', $pattern->getProcessed());
+    }
+
+    #[Test]
+    public function aDelimiterInTheTextIsLiteral(): void
+    {
+        $team = new Team(['name' => 'R/D', 'survey_pattern' => 'Sprint %%LAST+1%% %%TEAM%%']);
+        $pattern = new SurveyPattern($team, $this->survey('Sprint 41 R/D'));
+
+        $this->assertSame('Sprint 42 R/D', $pattern->getProcessed());
+    }
 }
