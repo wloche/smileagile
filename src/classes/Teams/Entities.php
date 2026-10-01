@@ -21,21 +21,6 @@ class Entities extends \Core\Entities implements ResourceInterface, MultiProprie
 {
 
     /**
-     * Get the Surveys that belong to a team
-     *
-     * @return self
-     *
-     * @throws Range
-     */
-    public function get(): self
-    {
-        $teamMapper = new Mapper($this->_getDatabase());
-        $this->_setEntities($teamMapper->get());
-
-        return $this;
-    }
-
-    /**
      * @inheritDoc
      */
     public function getOwners()

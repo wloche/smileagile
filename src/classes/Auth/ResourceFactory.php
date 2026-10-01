@@ -20,6 +20,9 @@ class ResourceFactory
     /** @var \PDO Database */
     private $_db;
 
+    /** @var \Roles\Entities|null Roles of the user, loaded once (lists only) */
+    private $_roles = null;
+
     /**
      * ResourceFactory constructor
      *
@@ -61,7 +64,10 @@ class ResourceFactory
                 if ($id !== null) {
                     return $mapper->getById($id);
                 } elseif ($userId !== null) {
-                    $entities = $mapper->getByUserId($userId);
+                    //--- TEAMS.ADMIN can edit any team: lists them all; the others, their own teams only (#929)
+                    $entities = $this->_hasRole($userId, Acl::ROLE_TEAMS_ADMIN)
+                        ? $mapper->getAll($userId)
+                        : $mapper->getByUserId($userId);
                     if (count($entities)) {
                         return $entities;
                     }
@@ -85,7 +91,10 @@ class ResourceFactory
                 if ($id !== null) {
                     return $mapper->getById($id);
                 } elseif ($userId !== null) {
-                    $entities = $mapper->getByUserId($userId);
+                    //--- ORGANIZATIONS.ADMIN can edit any organization: lists them all; the others, their own only (#929)
+                    $entities = $this->_hasRole($userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
+                        ? $mapper->getAll()
+                        : $mapper->getByUserId($userId);
                     return $entities;
                 }
                 break;
@@ -134,4 +143,24 @@ class ResourceFactory
         //--- Default to null entity
         return \Core\NullEntity::factory();
     }
+
+    /**
+     * Has the user this role?
+     *
+     * @param int $userId
+     * @param string $role f.e. Acl::ROLE_TEAMS_ADMIN
+     *
+     * @return bool
+     *
+     * @throws Range
+     */
+    private function _hasRole($userId, string $role): bool
+    {
+        if ($this->_roles === null) {
+            $this->_roles = (new \Roles\Mapper($this->_db))->getByUserId($userId);
+        }
+
+        return $this->_roles->has($role);
+    }
+
 }

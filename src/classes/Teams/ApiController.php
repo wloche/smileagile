@@ -42,13 +42,16 @@ class ApiController extends \Core\Controller\Api
      */
     public function getAll(Request $request, Response $response): Response
     {
-        $mapper = new Mapper($this->getModule('db'));
-        $teams = $mapper->get();
+        //--- The user's own teams, as loaded and checked by the ACL (Auth\ResourceFactory), never all the teams (#929)
+        $resource = $request->getAttribute('resource');
 
         $res = [];
-        /* @var $team Entity */
-        foreach ($teams as $team) {
-            $res[] = $team->toArray();
+        //--- No team yet: Auth\ResourceFactory gives a new, empty team, not Entities
+        if ($resource instanceof Entities) {
+            /* @var $team Entity */
+            foreach ($resource as $team) {
+                $res[] = $team->toArray();
+            }
         }
         $response->getBody()->write(json_encode($res));
 

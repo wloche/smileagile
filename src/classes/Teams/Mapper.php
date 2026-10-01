@@ -22,26 +22,31 @@ use \Core\Exception as CoreException;
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get teams
+     * Get all the teams: ROLE_TEAMS_ADMIN only (see Auth\ResourceFactory), never for the other users (#929)
      *
-     * @return array of Entity
+     * The teams the admin owns come first, favorites first.
+     *
+     * @param int $user_id The admin
+     *
+     * @return Entities
      *
      * @throws Range
+     * @throws CoreException
      */
-    public function get(): array
+    public function getAll($user_id): Entities
     {
-        $sql = 'SELECT t.team_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
-            from team t';
-        $stmt = $this->db->query($sql);
-
-        $results = [];
-        if ($stmt) {
-            while ($row = $stmt->fetch()) {
-                $results[] = new Entity($row);
-            }
+        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
+            throw new Range('"user_id" must be an INT');
         }
 
-        return $results;
+        $sql = 'SELECT t.team_id, o.user_id, o.is_favorite, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
+            from team t
+            left join ownership o on o.team_id = t.team_id and o.resource = :resource and o.user_id = :user_id
+               order by o.user_id is null, o.is_favorite desc, t.name, t.team_id';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
+        return $this->_hydrate($stmt);
     }
 
     /**
