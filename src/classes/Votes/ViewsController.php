@@ -22,6 +22,9 @@ use Core\Image;
  */
 class ViewsController extends \Core\Controller\Views
 {
+    /** @var string Open Graph image (web path from /public) of a Team without picture: same as `layout-og.html` */
+    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-en-v4.png';
+
 
     /**
      * Show the webview to Vote on a given survey_uuid
@@ -56,9 +59,10 @@ class ViewsController extends \Core\Controller\Views
         $team = $mapper->getById($survey->getTeamId());
 
         try {
-            $ogImage = Image::factory($team);
+            //--- The picture of the team, or the default one of the site (the Open Graph image can't be empty)
+            $ogImage = Image::factoryOrDefault($team, self::DEFAULT_OG_IMAGE);
         } catch (\Core\Exception $e) {
-            //--- No image or corrupted
+            //--- Not even the default image
             $ogImage = null;
         }
 
