@@ -31,11 +31,15 @@ class LocalhostAssertionTest extends UnitTest
     public function saveServer(): void
     {
         $this->server = $_SERVER;
+
+        // The assertion traces each check with an E_USER_NOTICE (the audit line of the logs)
+        set_error_handler(static fn (int $errno): bool => $errno === E_USER_NOTICE, E_USER_NOTICE);
     }
 
     #[After]
     public function restoreServer(): void
     {
+        restore_error_handler();
         $_SERVER = $this->server;
     }
 
@@ -93,7 +97,7 @@ class LocalhostAssertionTest extends UnitTest
         return [
             'settings'    => [Acl::RESOURCE_SETTINGS],
             'users'       => [Acl::RESOURCE_USERS],
-            'null (/backdoor/*)' => [Acl::RESOURCE_NULL],
+            'null (backdoor)' => [Acl::RESOURCE_NULL],
         ];
     }
 

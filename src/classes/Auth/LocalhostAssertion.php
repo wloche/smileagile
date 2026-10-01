@@ -29,7 +29,7 @@ class LocalhostAssertion implements AssertionInterface
     /**
      * @inheritDoc
      */
-    public function assert(Acl $acl, RoleInterface $role = null, ResourceInterface $resource = null, $privilege = null)
+    public function assert(Acl $acl, ?RoleInterface $role = null, ?ResourceInterface $resource = null, $privilege = null)
     {
         $peer = $_SERVER['REMOTE_ADDR'] ?? '';
         trigger_error(__METHOD__ . "(): $peer, $privilege", E_USER_NOTICE);
