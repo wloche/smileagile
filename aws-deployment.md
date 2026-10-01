@@ -1,13 +1,14 @@
 # Deploying and restoring smileagile.io on AWS
 
 Step-by-step guide to bring www.smileagile.io back online with version **1.1.0** (PHP 8.4):
-1. Restore the MySQL database from a snapshot of DB instance `aa1e7qljyyev6nd` (MySQL 8.0.42)
-2. Deploy to the Elastic Beanstalk environment `e-6yiqqtfpgs` on the PHP 8.4 platform
+1. Restore the MySQL database from a snapshot of DB instance `<old-db-instance-id>` (MySQL 8.0.42)
+2. Deploy to the Elastic Beanstalk environment `<environment-id>` on the PHP 8.4 platform
 
 SmileAgile isn't a critical service, so every choice below favours **lowest cost** over high availability.
 
 > - Prices are approximate, for `us-east-1`, and change over time: check the AWS pricing pages before deciding.
 > - Commands run on your Mac unless stated otherwise. Replace `<…>` placeholders with your values.
+> - `<environment-id>` is the Elastic Beanstalk environment ID (`e-` followed by 10 characters): `aws elasticbeanstalk describe-environments --query "Environments[].[EnvironmentName,EnvironmentId]" --output table`. `<old-db-instance-id>` is the identifier of the database instance the snapshots come from (step 1.1).
 > - Each step gives the AWS CLI command and the matching console path.
 
 ## Target architecture (cheapest reasonable setup)
@@ -94,7 +95,7 @@ The app reads these environment variables (`src/classes/Core/Env.php`):
 
 If the environment still exists, save its current values. First find its name and application (step 2.1 has more details):
 ```bash
-aws elasticbeanstalk describe-environments --environment-ids e-6yiqqtfpgs --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status]" --output table
+aws elasticbeanstalk describe-environments --environment-ids <environment-id> --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status]" --output table
 ```
 Then print its environment variables:
 ```bash
@@ -142,11 +143,11 @@ Some code reads the JWT without checking its signature (`Charts\Controller::draw
 ### 1.1 Find the snapshot
 Manual and automated snapshots of the old instance:
 ```bash
-aws rds describe-db-snapshots --db-instance-identifier aa1e7qljyyev6nd --query "DBSnapshots[].[DBSnapshotIdentifier,SnapshotCreateTime,EngineVersion,AllocatedStorage,SnapshotType,VpcId]" --output table
+aws rds describe-db-snapshots --db-instance-identifier <old-db-instance-id> --query "DBSnapshots[].[DBSnapshotIdentifier,SnapshotCreateTime,EngineVersion,AllocatedStorage,SnapshotType,VpcId]" --output table
 ```
 Backups kept after the instance was deleted:
 ```bash
-aws rds describe-db-instance-automated-backups --db-instance-identifier aa1e7qljyyev6nd --query "DBInstanceAutomatedBackups[].[DBInstanceAutomatedBackupsArn,Status,RestoreWindow.LatestTime]" --output table
+aws rds describe-db-instance-automated-backups --db-instance-identifier <old-db-instance-id> --query "DBInstanceAutomatedBackups[].[DBInstanceAutomatedBackupsArn,Status,RestoreWindow.LatestTime]" --output table
 ```
 Pick the most recent snapshot. Note its **allocated storage** (a restore can't be smaller) and **VPC**.
 
@@ -154,20 +155,20 @@ Console: RDS → **Snapshots** (Manual, System, Backup service tabs) and **Autom
 
 Also check whether the old instance still exists:
 ```bash
-aws rds describe-db-instances --db-instance-identifier aa1e7qljyyev6nd --query "DBInstances[].[DBInstanceStatus,DBInstanceClass,EngineVersion,MultiAZ,EngineLifecycleSupport]" --output table
+aws rds describe-db-instances --db-instance-identifier <old-db-instance-id> --query "DBInstances[].[DBInstanceStatus,DBInstanceClass,EngineVersion,MultiAZ,EngineLifecycleSupport]" --output table
 ```
 If it exists (even **stopped**), it's still billed. It's cleaned up in step 5.
 
 ### 1.2 Find the environment's network
 The database must be in the same VPC as the Elastic Beanstalk instance, and accept connections from its security group. Find the instance:
 ```bash
-aws elasticbeanstalk describe-environment-resources --environment-id e-6yiqqtfpgs --query "EnvironmentResources.Instances[].Id" --output text
+aws elasticbeanstalk describe-environment-resources --environment-id <environment-id> --query "EnvironmentResources.Instances[].Id" --output text
 ```
 Then its VPC and security groups:
 ```bash
 aws ec2 describe-instances --instance-ids <instance-id> --query "Reservations[].Instances[].[VpcId,SecurityGroups[].[GroupId,GroupName]]" --output json
 ```
-The instance security group is named like `awseb-e-6yiqqtfpgs-stack-AWSEBSecurityGroup-…`.
+The instance security group is named like `awseb-<environment-id>-stack-AWSEBSecurityGroup-…`.
 
 If the environment has no instance (terminated), do step 2.1 first, then come back.
 
@@ -278,9 +279,9 @@ Before every risky change (upgrade, DB migrations), take a **manual snapshot**, 
 
 ## 2. Deploy version 1.1.0 on PHP 8.4
 
-### 2.1 Check the environment `e-6yiqqtfpgs`
+### 2.1 Check the environment `<environment-id>`
 ```bash
-aws elasticbeanstalk describe-environments --environment-ids e-6yiqqtfpgs --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status,Health,PlatformArn,CNAME,DateUpdated]" --output table
+aws elasticbeanstalk describe-environments --environment-ids <environment-id> --include-deleted --query "Environments[].[ApplicationName,EnvironmentName,Status,Health,PlatformArn,CNAME,DateUpdated]" --output table
 ```
 Its environment type, instance types and load balancer:
 ```bash
@@ -290,7 +291,7 @@ aws elasticbeanstalk describe-configuration-settings --application-name <applica
 - **Ready**: continue with step 2.2.
 - **Terminated**: a terminated environment can be restored for about 6 weeks after termination:
   ```bash
-  eb restore e-6yiqqtfpgs
+  eb restore <environment-id>
   ```
   After that, create a new environment (step 2.4, option B).
 
@@ -330,10 +331,10 @@ Take the ARN with the highest version.
 
 **Option A: in place** (the environment already runs Amazon Linux 2023, for example PHP 8.3):
 ```bash
-aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --platform-arn <php-8.4-platform-arn>
+aws elasticbeanstalk update-environment --environment-id <environment-id> --platform-arn <php-8.4-platform-arn>
 ```
 ```bash
-aws elasticbeanstalk wait environment-updated --environment-ids e-6yiqqtfpgs
+aws elasticbeanstalk wait environment-updated --environment-ids <environment-id>
 ```
 
 **Option B: blue/green** (required if the environment runs Amazon Linux 2 or older, or if option A is refused). Create a new, cheap environment next to the old one:
@@ -344,27 +345,27 @@ Do steps 2.5 to 2.8 on it, test it on its own `*.elasticbeanstalk.com` URL, then
 ```bash
 eb swap smileagile-php84 --destination_name <old-environment>
 ```
-Terminate the old environment after a few days (step 5). Both environments run in parallel for a short time only: a few cents per hour. Keep `e-6yiqqtfpgs` untouched until the new one works: it's your rollback.
+Terminate the old environment after a few days (step 5). Both environments run in parallel for a short time only: a few cents per hour. Keep `<environment-id>` untouched until the new one works: it's your rollback.
 
-In the following steps, replace `--environment-id e-6yiqqtfpgs` with `--environment-name smileagile-php84` for option B.
+In the following steps, replace `--environment-id <environment-id>` with `--environment-name smileagile-php84` for option B.
 
 ### 2.5 Capacity, monitoring and updates
 **Single instance, Graviton `t4g.micro`.** This removes the load balancer (~$23/month with its IP addresses) and its HTTPS listener: HTTPS moves to CloudFront (step 3). `t4g.nano` (512 MiB) is cheaper but too tight for Apache + PHP + Composer.
 ```bash
-aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.micro Namespace=aws:ec2:instances,OptionName=SupportedArchitectures,Value=arm64
+aws elasticbeanstalk update-environment --environment-id <environment-id> --option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.micro Namespace=aws:ec2:instances,OptionName=SupportedArchitectures,Value=arm64
 ```
 ```bash
-aws elasticbeanstalk wait environment-updated --environment-ids e-6yiqqtfpgs
+aws elasticbeanstalk wait environment-updated --environment-ids <environment-id>
 ```
 
 **Monitoring:** basic health (enhanced health's CloudWatch custom metrics are billed), no log streaming to CloudWatch.
 ```bash
-aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
+aws elasticbeanstalk update-environment --environment-id <environment-id> --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
 ```
 
 **Managed platform updates:** free weekly security updates of the platform (minor and patch versions).
 ```bash
-aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
+aws elasticbeanstalk update-environment --environment-id <environment-id> --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
 ```
 Managed updates need enhanced health: if the command is refused with basic health, keep enhanced health and only turn off its CloudWatch custom metrics (Configuration → Monitoring).
 
@@ -394,7 +395,7 @@ aws elasticbeanstalk create-application-version --application-name <application>
 ```
 Deploy it:
 ```bash
-aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --version-label v1.1.0
+aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label v1.1.0
 ```
 Follow the deployment:
 ```bash
@@ -557,12 +558,12 @@ Expected: around $0.80 per day in total.
 
 Only after step 4 is fully green.
 
-**Old DB instance `aa1e7qljyyev6nd`**: a *stopped* instance is still billed for storage and restarts by itself after 7 days. Delete it with a final snapshot (disable its deletion protection first if it's on):
+**Old DB instance `<old-db-instance-id>`**: a *stopped* instance is still billed for storage and restarts by itself after 7 days. Delete it with a final snapshot (disable its deletion protection first if it's on):
 ```bash
-aws rds modify-db-instance --db-instance-identifier aa1e7qljyyev6nd --no-deletion-protection --apply-immediately
+aws rds modify-db-instance --db-instance-identifier <old-db-instance-id> --no-deletion-protection --apply-immediately
 ```
 ```bash
-aws rds delete-db-instance --db-instance-identifier aa1e7qljyyev6nd --final-db-snapshot-identifier aa1e7qljyyev6nd-final
+aws rds delete-db-instance --db-instance-identifier <old-db-instance-id> --final-db-snapshot-identifier <old-db-instance-id>-final
 ```
 
 **Old environment (blue/green)**, a few days after the swap:
@@ -602,7 +603,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 
 | Problem | Rollback |
 |---|---|
-| Version 1.1.0 doesn't work | Deploy the previous version: `aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].VersionLabel"`, then `aws elasticbeanstalk update-environment --environment-id e-6yiqqtfpgs --version-label <previous>` |
+| Version 1.1.0 doesn't work | Deploy the previous version: `aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].VersionLabel"`, then `aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label <previous>` |
 | Platform change failed (option A) | Apply the saved configuration: `eb config <environment> --cfg before-php84` |
 | Blue/green | `eb swap` back to the old environment (keep it until everything is checked) |
 | MySQL 8.4 problem | Restore the last 8.0 snapshot to a new instance (Extended Support charges apply again), update `RDS_HOSTNAME` |
