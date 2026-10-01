@@ -496,7 +496,22 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
    - Origin request policy: **AllViewerAndCloudFrontHeaders-2022-06**. It forwards the `Host` header, cookies, query strings and the `CloudFront-*` headers. The `Host` header matters: the app redirects any other host name to `www.smileagile.io` (`Core\Middleware\Redirect`), which would loop; and the JWT middleware only accepts plain HTTP from the hosts in `Env::getRelaxedHosts()`, which include `www.smileagile.io`. `CloudFront-Forwarded-Proto` matters too: CloudFront never sends `X-Forwarded-Proto` to the origin (even as a custom origin header), so `.platform/httpd/conf.d/cloudfront.conf` (in the zip) translates it. Without it the app redirects `https` to `https` forever.
    - Alternate domain names: `www.smileagile.io`, `smileagile.io`, with the ACM certificate
    - Price class: **Use only North America and Europe** (cheapest)
-3. **Route 53** → hosted zone `smileagile.io`:
+3. **Cache the static files** (distribution → **Behaviors** → Create behavior), three times, for the path patterns `/css/*`, `/js/*` and `/images/*`. The default behavior (`*`, step 2) stays on **CachingDisabled**: the pages and the API are never cached.
+   - Origin: the same Elastic Beanstalk origin
+   - Viewer protocol policy: **Redirect HTTP to HTTPS**
+   - Allowed HTTP methods: **GET, HEAD**
+   - Cache policy: **CachingOptimized** (managed, `658327ea-f89d-4fab-a63d-7e88639e58f6`). It honors the `Cache-Control: max-age` sent by `public/{css,js,images}/.htaccess` (1 month for CSS and JS, 1 week for images)
+   - Origin request policy: **None**. Apache serves these files itself (no PHP, no redirect), so the `Host` header, the cookies and the other viewer headers aren't needed
+   - Compress objects automatically: **Yes**
+
+   Why it is safe: nothing is dynamic under these paths; the release puts the CSS and JS in a folder per version (`/css/1.1.3/...`, `/js/1.1.3/...`), so a new release means new URLs and there is nothing to invalidate; the team pictures (`/images/teams/`) have unique file names. The other images keep their name: after replacing one, invalidate its path (`aws cloudfront create-invalidation --distribution-id <id> --paths "/images/<file>"`), or browsers and CloudFront keep the old one for up to a week.
+
+   Check it (the first request is a `Miss`, the next ones are a `Hit` with a growing `age`):
+   ```bash
+   curl -sI https://www.smileagile.io/css/<version>/smileagile-light.min.css | grep -i -E "x-cache|^age:"
+   ```
+   The pages must never be a `Hit`: `curl -sI https://www.smileagile.io/health | grep -i x-cache`. `manifest.json`, `favicon.ico` and `robots.txt` are in the web root, not cached (tiny).
+4. **Route 53** → hosted zone `smileagile.io`:
    - `www` → A and AAAA records, **Alias** to the CloudFront distribution
    - `smileagile.io` (apex) → the same aliases (the app redirects to `www`)
 
