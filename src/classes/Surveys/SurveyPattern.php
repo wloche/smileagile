@@ -30,9 +30,9 @@ class SurveyPattern
      * Survey constructor
      *
      * @param \Teams\Entity $team       Team
-     * @param Entity        $lastSurvey Last survey
+     * @param Entity|null   $lastSurvey Last survey
      */
-    public function __construct(\Teams\Entity $team, Entity $lastSurvey = null)
+    public function __construct(\Teams\Entity $team, ?Entity $lastSurvey = null)
     {
         $this->_team       = $team;
         $this->_lastSurvey = $lastSurvey;
