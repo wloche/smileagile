@@ -13,13 +13,15 @@ namespace Auth;
 
 use DateTimeImmutable;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
-use PDO;
 use Psr\Http\Message\RequestInterface;
 
 use Lcobucci\JWT\Token\Builder;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
+use Lcobucci\JWT\UnencryptedToken;
+use Lcobucci\JWT\Validation\Constraint\SignedWith;
+use Lcobucci\JWT\Validation\RequiredConstraintsViolated;
 
 use Core\Settings;
 use Core\Env;
@@ -38,13 +40,8 @@ class Jwt
     private $_user;
     /** @var ResourceInterface|null */
     private $_resource;
-    /** @var PDO */
-    private $_db;
     /** @var  */
     private $expiration;
-
-    /** @var string Claim separator for the roles */
-    private const ROLES_CLAIM_SEPARATOR = '|';
 
     /**
      * Jwt constructor
@@ -85,35 +82,6 @@ class Jwt
     }
 
     /**
-     * Set the Database
-     *
-     * @param \PDO $db
-     *
-     * @return Jwt
-     *
-     * @todo Use the DI...
-     */
-    public function withDb(PDO $db): self
-    {
-        $this->_db = $db;
-        return $this;
-    }
-
-    /**
-     * Get the roles of the current user
-     *
-     * @return array|string
-     *
-     * @throws \Core\Exception\Range
-     * @throws \Core\Exception\Runtime
-     */
-    private function _getRoles()
-    {
-        $mapper = new \Roles\Mapper($this->_db);
-        return $mapper->getByUserId($this->_user->getUserId())->getRoles();
-    }
-
-    /**
      * Generate a UUID
      *
      * @return string
@@ -147,7 +115,7 @@ class Jwt
 
         $host = $this->_request->getUri()->getHost();
         $time = time();
-        $config = Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
+        $config = self::_getConfiguration();
 
         $builder = $config->builder()
             ->issuedBy($host)
@@ -166,6 +134,43 @@ class Jwt
         }
 
         return $builder->getToken($config->signer(), $config->signingKey());
+    }
+
+    /**
+     * Same signer and secret to issue and to verify the tokens
+     *
+     * @return Configuration
+     *
+     * @throws Exception\Env
+     */
+    private static function _getConfiguration(): Configuration
+    {
+        return Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
+    }
+
+    /**
+     * Parse a token AND verify its signature
+     *
+     * `\Lcobucci\JWT\Token\Parser::parse()` alone only decodes: the claims of a token nobody signed could be trusted.
+     * A token with another algorithm (including `none`) is rejected too.
+     *
+     * @param string $jwt
+     *
+     * @return UnencryptedToken
+     *
+     * @throws \Lcobucci\JWT\Token\InvalidTokenStructure Not a JWT
+     * @throws RequiredConstraintsViolated The signature is not valid
+     * @throws Exception\Env
+     */
+    public static function parse(string $jwt): UnencryptedToken
+    {
+        $config = self::_getConfiguration();
+
+        $token = $config->parser()->parse($jwt);
+        $config->validator()->assert($token, new SignedWith($config->signer(), $config->verificationKey()));
+
+        /** @var UnencryptedToken $token */
+        return $token;
     }
 
     /**

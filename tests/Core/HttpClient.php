@@ -147,8 +147,7 @@ class HttpClient extends \GuzzleHttp\Client
 
         //--- Generate the JWT
         $jwt = (new Jwt($request))
-            ->withUser($this->_user)
-            ->withDb($this->_db);
+            ->withUser($this->_user);
 
         //--- Host-only, as set by the app (no Domain attribute), so the app's Set-Cookie replaces it (f.e. on logout)
         $cookieJar = new CookieJar();

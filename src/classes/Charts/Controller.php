@@ -8,8 +8,6 @@ namespace Charts;
 
 use Core\Exception;
 
-use Lcobucci\JWT\Encoding\JoseEncoder;
-use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Settings;
@@ -48,7 +46,7 @@ class Controller extends \Core\Controller
         $jwt = $args['token'];
 
         try {
-            $token = (new Parser(new JoseEncoder()))->parse($jwt);
+            $token = \Auth\Jwt::parse($jwt);
         } catch (\Exception $e) {
             throw new Exception\Forbidden('Token is invalid');
         }

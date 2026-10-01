@@ -188,7 +188,7 @@ class Env
             $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
                 $db['user'], $db['pass']);
         } catch (\PDOException $e) {
-            trigger_error($e->getMessage(), E_USER_WARNING);
+            trigger_error($e->getMessage(). '. host=' . $db['host'], E_USER_WARNING);
             throw $e;
         }
 

@@ -100,8 +100,7 @@ class ApiController extends \Core\Controller\Api
 
         //--- Generate the JWT
         $jwt = (new Jwt($request))
-            ->withUser($user)
-            ->withDb($this->getModule('db'));
+            ->withUser($user);
 
         try {
             //--- Set the token cookie, server side

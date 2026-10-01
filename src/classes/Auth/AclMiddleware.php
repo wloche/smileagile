@@ -8,8 +8,6 @@
 namespace Auth;
 
 use Core\Settings;
-use Lcobucci\JWT\Encoding\JoseEncoder;
-use Lcobucci\JWT\Token\Parser;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
@@ -88,7 +86,7 @@ class AclMiddleware implements MiddlewareInterface
             if ($this->isLogged) {
                 $token = $request->getCookieParams()['token'];
 
-                $token = (new Parser(new JoseEncoder()))->parse($token); // Parses from a string
+                $token = Jwt::parse($token); // Parses from a string and verifies the signature
                 $this->userId = $token->claims()->get('user-id');
             }
         }
