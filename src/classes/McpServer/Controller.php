@@ -21,8 +21,8 @@ use Slim\Psr7\Factory\StreamFactory;
 /**
  * Class Controller
  *
- * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see Tools}, the resources in
- * {@see Resources}, the prompts in {@see Prompts}.
+ * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see Tools} and {@see WriteTools},
+ * the resources in {@see Resources}, the prompts in {@see Prompts}.
  *
  * @see https://github.com/wloche/team_happiness_service/issues/920
  *
@@ -55,6 +55,10 @@ class Controller extends \Core\Controller
         $db = $this->getModule('db');
         $access = new Access($db, $userId);
         (new Tools($db, $userId, $apiToken instanceof \ApiTokens\Entity ? $apiToken->getId() : null))->register($builder);
+        if ($apiToken instanceof \ApiTokens\Entity) {
+            // Only listed for a `write` token
+            (new WriteTools($db, $access, $apiToken->getId(), $apiToken->getScope()))->register($builder);
+        }
         (new Resources($db, $access, $this->getModule('view')))->register($builder);
         (new Prompts($access))->register($builder);
         $server = $builder->build();

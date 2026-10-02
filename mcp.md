@@ -57,6 +57,21 @@ The most recent first. Each entry: `created_on` (UTC), `tool`, `user` (ID, name,
 fetch('/api/mcp/access-logs?from=2026-10-01&limit=20').then(r => r.json()).then(console.table)
 ```
 
+### Write tools
+In `McpServer\WriteTools` ([#925](https://github.com/wloche/team_happiness_service/issues/925)), for a token with the **`write` scope** only (chosen when creating the token in My Profile).
+
+| Tool | Input | Action | Hints |
+|---|---|---|---|
+| `create_survey` | `team_id`, `name` (optional, 45 characters max) | Creates an open, anonymous survey; returns its `vote_url` to share with the team. Without a name: the team's naming pattern, as the app's form (f.e. `Sprint %%YEAR%% WK%%WEEK%%`) | additive |
+| `close_survey` | `survey_uuid` | Closes it: no more votes, its results and comments become available | `destructiveHint`, idempotent |
+| `reopen_survey` | `survey_uuid` | Reopens it, f.e. closed by mistake | `destructiveHint`, idempotent |
+
+- **Not listed for a `read` token**, and each tool checks the scope again: `This tool needs a personal access token with the "write" scope`.
+- **Same permissions as the app**: `teams.surveys.canCreateOwn` on the team to create, `teams.surveys.canUpdateOwn` on the survey's team to close or reopen. Not found and not allowed give the same error.
+- **MCP hints**: closing and reopening change a survey (`destructiveHint`), so AI clients ask the user before acting; creating only adds. Closing an already closed survey changes nothing (`changed: false`).
+- **Logged** in `mcp_access_log` (token, user, tool, survey), when something changes: see [Reading the access log](#reading-the-access-log).
+- **Not exposed**: voting, deleting a survey. The public chart link tools (`create_chart_link` / `revoke_chart_link`) wait for [#916](https://github.com/wloche/team_happiness_service/issues/916): revoked links keep working.
+
 ### Resources
 In `McpServer\Resources` ([#924](https://github.com/wloche/team_happiness_service/issues/924)):
 
@@ -172,7 +187,7 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 - **Only the SHA-256 hash** of a token is stored (`api_token.token_hash`), plus its first characters to recognize it. Tokens start with `sa_`.
 - **Checked on every request**: unknown, revoked or expired → `401`. The expiration is compared in the database (`NOW()`, UTC); the dates shown in the profile are UTC.
 - **Rate limit**: 120 requests per token and per minute, then `429` with `Retry-After: 60`.
-- **Scope**: `read` or `write`, on the request (`apiToken` attribute) for the write tools of phase 4 ([#925](https://github.com/wloche/team_happiness_service/issues/925)).
+- **Scope**: `read` or `write`, on the request (`apiToken` attribute): the [write tools](#write-tools) are only listed, and only work, for a `write` token.
 - At most 10 active tokens per user; a user's tokens are deleted with the user.
 - **Deliberately not exposed**: voting, account administration, settings, messages, deleting teams or organizations, who voted what (results are aggregated). See the epic [#919](https://github.com/wloche/team_happiness_service/issues/919).
 
@@ -184,6 +199,6 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 | 2. Read-only tools ✅ | [#922](https://github.com/wloche/team_happiness_service/issues/922) |
 | 2. Comments tool (untrusted text, access log) ✅ | [#923](https://github.com/wloche/team_happiness_service/issues/923) |
 | 3. Resources and prompts ✅ | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
-| 4. Write tools | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
+| 4. Write tools (surveys ✅, chart links after #916) | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
 | 5. OAuth 2.1 (on demand) | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
 | 6. Documentation and release | [#927](https://github.com/wloche/team_happiness_service/issues/927) |

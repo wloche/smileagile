@@ -26,12 +26,13 @@ trait McpClientTrait
      * Create a personal access token for the current user (via the API)
      *
      * @param string $name
+     * @param string $scope read (default) or write
      *
      * @return array The created token, with its value (`token`)
      */
-    private function createAccessToken(string $name): array
+    private function createAccessToken(string $name, string $scope = 'read'): array
     {
-        $response = $this->getHttp()->post('/api/users/current/tokens', ['json' => ['name' => $name]]);
+        $response = $this->getHttp()->post('/api/users/current/tokens', ['json' => ['name' => $name, 'scope' => $scope]]);
         $this->assertEquals(201, $response->getStatusCode());
 
         return json_decode($response->getBody(), true);

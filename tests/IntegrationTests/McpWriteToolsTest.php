@@ -1,0 +1,314 @@
+<?php
+/**
+ * Class McpWriteToolsTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Core\Env;
+use McpServer\Access;
+use McpServer\WriteTools;
+use Mcp\Exception\ToolCallException;
+use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
+
+/**
+ * Class McpWriteToolsTest
+ *
+ * The write tools of the MCP server (#925): only for a `write` token, MCP hints, same permissions as the app, logged.
+ *
+ * Fixtures, created in the database and deleted at the end: two teams of user #1, one with a naming pattern
+ * (`%%TEAM%% S%%LAST+1%%`) and one without; a `write` and a `read` token of user #1.
+ *
+ * @package Tests\IntegrationTests
+ */
+class McpWriteToolsTest extends IntegrationTest
+{
+    use McpClientTrait;
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /** @var int Another user, owner of nothing in the fixtures */
+    private const USER_2 = 2;
+
+    /** @var string Name of the fixtures */
+    private const NAME = 'McpWriteToolsTest';
+
+    /** @var string[] The write tools */
+    private const WRITE_TOOLS = ['create_survey', 'close_survey', 'reopen_survey'];
+
+    /**
+     * Create the fixtures, and a `write` and a `read` token for user #1
+     *
+     * @return array
+     */
+    #[Test]
+    public function createFixtures(): array
+    {
+        $db = Env::getDb();
+        self::deleteFixtures($db);
+
+        $teams = [];
+        foreach (['pattern' => '%%TEAM%% S%%LAST+1%%', 'no_pattern' => null] as $key => $pattern) {
+            $db->prepare('insert into team (uuid, name, survey_pattern) values (uuid(), :name, :pattern)')
+                ->execute(['name' => self::NAME . ($key === 'pattern' ? '' : ' no pattern'), 'pattern' => $pattern]);
+            $teams[$key] = (int) $db->lastInsertId();
+            $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+                ->execute(['user_id' => $this->_userId, 'team_id' => $teams[$key]]);
+        }
+
+        return [
+            'teams' => $teams,
+            'write' => $this->createAccessToken(self::NAME . ' write', 'write'),
+            'read'  => $this->createAccessToken(self::NAME . ' read'),
+        ];
+    }
+
+    /**
+     * A `read` token: the write tools are not listed, and can't be called; nothing is created
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function readToken(array $fixtures): void
+    {
+        $token = $fixtures['read']['token'];
+        $session = $this->mcpSession($token);
+
+        $tools = array_column($this->mcpRequest($token, $session, 'tools/list')['result']['tools'], 'name');
+        $this->assertContains('list_surveys', $tools);
+        $this->assertEquals([], array_values(array_intersect(self::WRITE_TOOLS, $tools)), 'No write tool listed');
+
+        $calls = [
+            ['create_survey', ['team_id' => $fixtures['teams']['pattern'], 'name' => self::NAME . ' read']],
+            ['close_survey', ['survey_uuid' => 'any']],
+            ['reopen_survey', ['survey_uuid' => 'any']],
+        ];
+        foreach ($calls as [$tool, $arguments]) {
+            $response = $this->mcpRequest($token, $session, 'tools/call', ['name' => $tool, 'arguments' => $arguments]);
+            $this->assertTrue(isset($response['error']) || ($response['result']['isError'] ?? false), "$tool should be refused");
+        }
+
+        $this->assertEquals(0, self::countSurveys($fixtures['teams']['pattern']), 'Nothing created');
+    }
+
+    /**
+     * Even if registered by mistake, a write tool refuses a `read` token
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function scopeCheckedAgain(array $fixtures): void
+    {
+        $tools = new WriteTools(Env::getDb(), new Access(Env::getDb(), $this->_userId), $fixtures['read']['api_token_id'], 'read');
+
+        try {
+            $tools->createSurvey($fixtures['teams']['pattern'], self::NAME . ' scope');
+            $this->fail('A read token should be refused');
+        } catch (ToolCallException $e) {
+            $this->assertEquals('This tool needs a personal access token with the "write" scope', $e->getMessage());
+        }
+        $this->assertEquals(0, self::countSurveys($fixtures['teams']['pattern']));
+    }
+
+    /**
+     * A `write` token: the write tools are listed, with the MCP hints, besides the read tools
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function writeToolsListed(array $fixtures): void
+    {
+        $token = $fixtures['write']['token'];
+        $tools = array_column($this->mcpRequest($token, $this->mcpSession($token), 'tools/list')['result']['tools'], null, 'name');
+        $this->assertArrayHasKey('list_surveys', $tools);
+
+        $hints = static fn (string $name): array => [
+            $tools[$name]['annotations']['readOnlyHint'],
+            $tools[$name]['annotations']['destructiveHint'],
+            $tools[$name]['annotations']['idempotentHint'],
+        ];
+        $this->assertEquals([false, false, false], $hints('create_survey'), 'create_survey: only adds');
+        $this->assertEquals([false, true, true], $hints('close_survey'), 'close_survey: changes a survey');
+        $this->assertEquals([false, true, true], $hints('reopen_survey'), 'reopen_survey: changes a survey');
+        $this->assertEquals(['team_id'], $tools['create_survey']['inputSchema']['required']);
+    }
+
+    /**
+     * create_survey: named with the team's pattern, or as given; duplicates and a missing pattern refused; logged
+     *
+     * @param array $fixtures
+     *
+     * @return string The UUID of the first survey
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function createSurvey(array $fixtures): string
+    {
+        $token = $fixtures['write']['token'];
+        $session = $this->mcpSession($token);
+        $teamId = $fixtures['teams']['pattern'];
+
+        $first = $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId]);
+        $this->assertFalse($first['isError'], $first['text']);
+        $this->assertEquals([self::NAME . ' S1', 'open', true], [$first['data']['name'], $first['data']['status'], $first['data']['is_anonymous']]);
+        $this->assertEquals("https://www.smileagile.io/views/surveys/{$first['data']['survey_uuid']}/votes", $first['data']['vote_url']);
+        $this->assertEquals(self::NAME . ' S2', $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId])['data']['name'], 'The pattern goes on');
+
+        $named = $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId, 'name' => '  ' . self::NAME . ' named  ']);
+        $this->assertEquals(self::NAME . ' named', $named['data']['name']);
+
+        $duplicate = $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId, 'name' => self::NAME . ' named']);
+        $this->assertTrue($duplicate['isError']);
+        $this->assertEquals('A survey named "' . self::NAME . ' named" already exists in this team', $duplicate['text']);
+
+        $noPattern = $this->callTool($token, $session, 'create_survey', ['team_id' => $fixtures['teams']['no_pattern']]);
+        $this->assertTrue($noPattern['isError']);
+        $this->assertEquals('This team has no survey naming pattern: give a name', $noPattern['text']);
+
+        //--- In the database: 3 open surveys, each creation logged
+        $this->assertEquals(3, self::countSurveys($teamId, false));
+        $this->assertEquals(['create_survey', 'create_survey', 'create_survey'], self::accessLog($fixtures['write']['api_token_id']));
+
+        return $first['data']['survey_uuid'];
+    }
+
+    /**
+     * close_survey / reopen_survey: change the status, idempotent, logged when changed
+     *
+     * @param array $fixtures
+     * @param string $surveyUuid
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    #[Depends('createSurvey')]
+    public function closeAndReopen(array $fixtures, string $surveyUuid): void
+    {
+        $token = $fixtures['write']['token'];
+        $session = $this->mcpSession($token);
+        $status = static fn (): array => Env::getDb()->query('select is_closed from survey where uuid = ' . Env::getDb()->quote($surveyUuid))->fetchAll(\PDO::FETCH_COLUMN);
+
+        $closed = $this->callTool($token, $session, 'close_survey', ['survey_uuid' => $surveyUuid]);
+        $this->assertFalse($closed['isError'], $closed['text']);
+        $this->assertEquals(['closed', true, 0], [$closed['data']['status'], $closed['data']['changed'], $closed['data']['votes']]);
+        $this->assertEquals([1], $status());
+        $this->assertFalse($this->callTool($token, $session, 'get_survey_results', ['survey_uuid' => $surveyUuid])['isError'], 'Results available once closed');
+
+        $again = $this->callTool($token, $session, 'close_survey', ['survey_uuid' => $surveyUuid]);
+        $this->assertEquals(['closed', false], [$again['data']['status'], $again['data']['changed']], 'Idempotent');
+
+        $reopened = $this->callTool($token, $session, 'reopen_survey', ['survey_uuid' => $surveyUuid]);
+        $this->assertEquals(['open', true], [$reopened['data']['status'], $reopened['data']['changed']]);
+        $this->assertEquals([0], $status());
+
+        $this->assertEquals(
+            ['create_survey', 'create_survey', 'create_survey', 'close_survey', 'reopen_survey'],
+            self::accessLog($fixtures['write']['api_token_id']),
+            'Logged when changed'
+        );
+    }
+
+    /**
+     * Another user, with a `write` token: the team and the survey are not found; nothing changes
+     *
+     * @param array $fixtures
+     * @param string $surveyUuid
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    #[Depends('createSurvey')]
+    public function anotherUser(array $fixtures, string $surveyUuid): void
+    {
+        $this->_userId = self::USER_2;
+        $token = $this->createAccessToken(self::NAME . ' user 2', 'write');
+
+        try {
+            $session = $this->mcpSession($token['token']);
+            $create = $this->callTool($token['token'], $session, 'create_survey', ['team_id' => $fixtures['teams']['pattern'], 'name' => self::NAME . ' user 2']);
+            $close = $this->callTool($token['token'], $session, 'close_survey', ['survey_uuid' => $surveyUuid]);
+        } finally {
+            $this->revokeAccessToken($token);
+        }
+
+        $this->assertEquals("Team #{$fixtures['teams']['pattern']} not found", $create['text']);
+        $this->assertEquals("Survey $surveyUuid not found", $close['text']);
+        $this->assertEquals(3, self::countSurveys($fixtures['teams']['pattern'], false), 'Nothing created nor closed');
+        $this->assertEquals([], self::accessLog($token['api_token_id']));
+    }
+
+    /**
+     * Delete the fixtures, revoke the tokens
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function deleteTheFixtures(array $fixtures): void
+    {
+        $this->revokeAccessToken($fixtures['write']);
+        $this->revokeAccessToken($fixtures['read']);
+        self::deleteFixtures(Env::getDb());
+
+        $stmt = Env::getDb()->prepare('select count(*) from team where name like :name');
+        $stmt->execute(['name' => self::NAME . '%']);
+        $this->assertEquals(0, (int) $stmt->fetchColumn());
+        $this->assertEquals([], self::accessLog($fixtures['write']['api_token_id']), 'Deleted with the surveys');
+    }
+
+    /**
+     * Number of surveys of a team
+     *
+     * @param int $teamId
+     * @param bool|null $closed Null: all
+     *
+     * @return int
+     */
+    private static function countSurveys(int $teamId, ?bool $closed = null): int
+    {
+        $stmt = Env::getDb()->prepare('select count(*) from survey where team_id = :team_id' . ($closed === null ? '' : ' and is_closed = ' . (int) $closed));
+        $stmt->execute(['team_id' => $teamId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * The tools logged for a token, the oldest first
+     *
+     * @param int $apiTokenId
+     *
+     * @return string[]
+     */
+    private static function accessLog(int $apiTokenId): array
+    {
+        $stmt = Env::getDb()->prepare('select tool from mcp_access_log where api_token_id = :id order by mcp_access_log_id');
+        $stmt->execute(['id' => $apiTokenId]);
+
+        return $stmt->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
+    /**
+     * Delete the fixtures, f.e. left by an interrupted run
+     *
+     * @param \PDO $db
+     */
+    private static function deleteFixtures(\PDO $db): void
+    {
+        $teamIds = 'select team_id from team where name like :name';
+        foreach ([
+            "delete from vote where survey_id in (select survey_id from survey where team_id in ($teamIds))",
+            "delete from survey where team_id in ($teamIds)",
+            "delete from ownership where team_id in ($teamIds)",
+            'delete from team where name like :name',
+        ] as $sql) {
+            $db->prepare($sql)->execute(['name' => self::NAME . '%']);
+        }
+    }
+
+}

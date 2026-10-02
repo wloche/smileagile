@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) by @wloche | MCP, enhancement
 - [#923]: MCP phase 2: comments tool (untrusted text, access log, API for the admins) by @wloche | MCP, enhancement, security
 - [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) by @wloche | MCP, enhancement
+- [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey) by @wloche | MCP, enhancement, security
 
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
