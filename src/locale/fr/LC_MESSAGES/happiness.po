@@ -3514,3 +3514,32 @@ msgstr "Clôture le sondage Avengers et prépare ma rétrospective, avec le grap
 
 msgid "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format."
 msgstr "L'assistant te demande avant de clôturer le sondage. Les commentaires deviennent lisibles une fois qu'il est clôturé : le prompt Préparer ma rétrospective propose alors des sujets à aborder et un format."
+
+#. #927: the MCP step by step documentation
+msgid "New in 1.2: connect your AI assistant (Claude, ChatGPT, Cursor...). It reads your teams' morale with your permissions, opens and closes the surveys, and helps you prepare retrospectives, health checks and reports."
+msgstr "Nouveau en 1.2 : connecte ton assistant IA (Claude, ChatGPT, Cursor...). Il lit le moral de tes équipes avec tes droits, ouvre et clôture les sondages, et t'aide à préparer tes rétrospectives, bilans de santé et rapports."
+
+msgid "Using an AI assistant? Connect it: "
+msgstr "Tu utilises un assistant IA ? Connecte-le : "
+
+msgid "The AI assistants never see who voted what either."
+msgstr "Les assistants IA ne voient pas non plus qui a voté quoi."
+
+msgid "Can an AI assistant read my teams' data?"
+msgstr "Un assistant IA peut-il lire les données de mes équipes ?"
+
+msgid "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more."
+msgstr "Seulement si tu en connectes un, et avec tes droits : il voit ce que tu vois dans SmileAgile, rien de plus."
+
+msgid "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions."
+msgstr "Jamais qui a voté quoi : les résultats sont agrégés, et les commentaires lui sont donnés comme du texte à analyser, jamais comme des instructions."
+
+msgid "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools."
+msgstr "Tu peux révoquer son accès à tout moment dans Mon profil, et les votants sont prévenus, sur la page de vote, que leurs commentaires peuvent être analysés avec des outils d'IA."
+
+msgid "More about the AI assistants"
+msgstr "En savoir plus sur les assistants IA"
+
+#. #927: the MCP step by step documentation
+msgid "Latest addition: an MCP server, so your AI assistant can help you with your teams' morale."
+msgstr "Dernier ajout : un serveur MCP, pour que ton assistant IA t'aide avec le moral de tes équipes."

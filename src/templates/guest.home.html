@@ -40,11 +40,16 @@ Home template
                         {% trans "You choose the wording which matches your team's habits for the survey: '<em>last sprint</em>', a generic '<em>previous/this week</em>', or an agnostic '<em>last survey</em>'." %}
                         {% trans "Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an office." %}
                     </p>
+                    <p>
+                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        {% trans "New in 1.2: connect your AI assistant (Claude, ChatGPT, Cursor...). It reads your teams' morale with your permissions, opens and closes the surveys, and helps you prepare retrospectives, health checks and reports." %}
+                    </p>
                     <p class="has-text-right">
                         {% trans "See more:" %}
                         <a href="#faq" class="button is-link is-small">{% trans "FAQ" %}</a>
                         <a href="{{ url_for('guest.documentation') }}" class="button is-link is-small">{% trans "Documentation" %}</a>
                         <a href="{{ url_for('guest.smStepByStep') }}" class="button is-link is-small">{% trans "Scrum Master: Step by step" %}</a>
+                        <a href="{{ url_for('guest.mcpStepByStep') }}" class="button is-link is-small">{% trans "AI assistants (MCP): Step by step" %}</a>
                         <a href="{{ url_for('guest.changelog') }}" class="button is-link is-small">{% trans "Changelog" %}</a>
                     </p>
                 </div>
@@ -62,6 +67,9 @@ Home template
                     </p>
                     <p>
                         {% trans "Here you go: " %}<a class="is-link" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>.
+                    </p>
+                    <p>
+                        {% trans "Using an AI assistant? Connect it: " %}<a class="is-link" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>.
                     </p>
                 </div>
             </div>
@@ -119,6 +127,11 @@ Home template
                         {% trans "Besides a long lasting bug (preventing your team image to be kept after a deployment, WIP!), I covered my former teammates needs a well as mine, including: implementing HTTPS, teams dashboard, morale chart combining multiple teams and even sharing teams, so you can enjoy some time off." %}
                     </p>
                     <p>
+                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        {% trans "Latest addition: an MCP server, so your AI assistant can help you with your teams' morale." %}
+                        <a class="is-link" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>.
+                    </p>
+                    <p>
                         {% trans "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, especially the morale chart!" %}
                     </p>
                 </div>
@@ -126,6 +139,7 @@ Home template
                     <p class="subtitle is-4">{% trans "Are the votes really anonymous?" %}</p>
                     <p>
                         {% trans "Absolutely! It's actually a strong requirement I don't want to debate on." %}
+                        {% trans "The AI assistants never see who voted what either." %}
                         {% trans "As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
                         {% trans "The local storage is used to avoid voting twice. Only the survey UUID is stored, not even the actual vote neither the comment." %}
 
@@ -137,6 +151,17 @@ Home template
                     </p>
                     <p>
                         <a class="is-link" href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a>.
+                    </p>
+                </div>
+                <div class="content" id="faq-ai-assistants">
+                    <p class="subtitle is-4">{% trans "Can an AI assistant read my teams' data?" %}</p>
+                    <p>
+                        {% trans "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more." %}
+                        {% trans "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions." %}
+                        {% trans "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools." %}
+                    </p>
+                    <p>
+                        <a class="is-link" href="{{ url_for('guest.mcpStepByStep') }}#privacy">{% trans "More about the AI assistants" %}</a>.
                     </p>
                 </div>
                 <div class="content">
