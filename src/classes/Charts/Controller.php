@@ -85,12 +85,39 @@ class Controller extends \Core\Controller
         $team = $mapper->getById($team_id);
 
         //--- Team exists
-        $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $this->getModule('db'));
-
         $nbSprints = \Core\Request::getQueryParam($request, 'nb_sprints')
             ?: Settings::getInstance()->sprints->num;
 
-        $voteMapper = new \Votes\Mapper($this->getModule('db'));
+        $grid = self::drawGrid($this->getModule('db'), $team, (int) $nbSprints, FormatterGrid::strategy($team));
+
+        $response->getBody()->write($grid->getImage());
+
+        $filename = \Core\Request::getQueryParam($request, 'filename')
+            ?: Settings::getInstance()->chart->filename;
+
+        return $response
+            ->withHeader('Content-Type', $grid->getContentType())
+            ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
+    }
+
+    /**
+     * Draw the chart of a team: its last closed surveys. Also used by the MCP server (#924).
+     *
+     * @param \PDO $db
+     * @param \Teams\Entity $team
+     * @param int $nbSprints
+     * @param FormatterGrid $formatterGrid PNG or SVG, f.e. {@see FormatterGrid::strategy()} for the team's format
+     *
+     * @return Grid
+     *
+     * @throws Exception\Runtime
+     * @throws Exception\Range
+     */
+    public static function drawGrid(\PDO $db, \Teams\Entity $team, int $nbSprints, FormatterGrid $formatterGrid): Grid
+    {
+        $surveys = new \Surveys\Entities(\Surveys\Entities::DEFAULT, $db);
+
+        $voteMapper = new \Votes\Mapper($db);
         $votes = new \Votes\Votes($nbSprints);
 
         /* @var $survey \Surveys\Entity */
@@ -101,7 +128,6 @@ class Controller extends \Core\Controller
             }
         }
 
-        $formatterGrid = FormatterGrid::strategy($team);
         $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
         $grid->drawVotes();
@@ -109,14 +135,7 @@ class Controller extends \Core\Controller
         $grid->drawAverage();
         $grid->drawLabels($surveys->getNames());
 
-        $response->getBody()->write($grid->getImage());
-
-        $filename = \Core\Request::getQueryParam($request, 'filename')
-            ?: Settings::getInstance()->chart->filename;
-
-        return $response
-            ->withHeader('Content-Type', $grid->getContentType())
-            ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
+        return $grid;
     }
 
 }
