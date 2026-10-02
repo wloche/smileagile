@@ -51,7 +51,7 @@ Rules ([#922](https://github.com/wloche/team_happiness_service/issues/922)):
 | `from`, `to` | `YYYY-MM-DD`, UTC, inclusive |
 | `limit` | 50 by default, 1 to 100 |
 
-The most recent first. Each entry: `created_on` (UTC), `tool`, `user` (ID, name, email), `token` (ID, name, first characters; never its hash), `survey` (UUID, name, team). Invalid filters: `400`.
+The most recent first. Each entry: `created_on` (UTC), `tool`, `user` (ID, name, email), `token` (ID, name, first characters; never its hash), `survey` (UUID, name, team; null for a chart link), `team` (ID, name). Invalid filters: `400`.
 ```js
 // In the browser's console, logged in as an ADMIN
 fetch('/api/mcp/access-logs?from=2026-10-01&limit=20').then(r => r.json()).then(console.table)
@@ -65,12 +65,15 @@ In `McpServer\WriteTools` ([#925](https://github.com/wloche/team_happiness_servi
 | `create_survey` | `team_id`, `name` (optional, 45 characters max) | Creates an open, anonymous survey; returns its `vote_url` to share with the team. Without a name: the team's naming pattern, as the app's form (f.e. `Sprint %%YEAR%% WK%%WEEK%%`) | additive |
 | `close_survey` | `survey_uuid` | Closes it: no more votes, its results and comments become available | `destructiveHint`, idempotent |
 | `reopen_survey` | `survey_uuid` | Reopens it, f.e. closed by mistake | `destructiveHint`, idempotent |
+| `create_chart_link` | `team_id` | The team's public chart link: anyone can open it without logging in, until it expires (about 6 months) or is revoked. Returns the existing one if any | additive, idempotent |
+| `revoke_chart_link` | `team_id` | Revokes it: the link no longer opens the chart ([#916](https://github.com/wloche/team_happiness_service/issues/916)) | `destructiveHint`, idempotent |
 
 - **Not listed for a `read` token**, and each tool checks the scope again: `This tool needs a personal access token with the "write" scope`.
-- **Same permissions as the app**: `teams.surveys.canCreateOwn` on the team to create, `teams.surveys.canUpdateOwn` on the survey's team to close or reopen. Not found and not allowed give the same error.
-- **MCP hints**: closing and reopening change a survey (`destructiveHint`), so AI clients ask the user before acting; creating only adds. Closing an already closed survey changes nothing (`changed: false`).
-- **Logged** in `mcp_access_log` (token, user, tool, survey), when something changes: see [Reading the access log](#reading-the-access-log).
-- **Not exposed**: voting, deleting a survey. The public chart link tools (`create_chart_link` / `revoke_chart_link`) wait for [#916](https://github.com/wloche/team_happiness_service/issues/916): revoked links keep working.
+- **Same permissions as the app**: `teams.surveys.canCreateOwn` on the team to create a survey, `teams.surveys.canUpdateOwn` on the survey's team to close or reopen it, `teams.canUpdateOwn` for the chart link (as `/api/teams/{id}/token`). Not found and not allowed give the same error.
+- **MCP hints**: closing, reopening and revoking change or remove (`destructiveHint`), so AI clients ask the user before acting; creating only adds. Closing an already closed survey changes nothing (`changed: false`), nor revoking a missing link (`revoked: false`).
+- **The chart link** is issued for the host of the MCP request, as the app does for its own requests: the chart checks the token's issuer. Its URL uses that host (`X-Forwarded-Proto` for the scheme, behind the load balancer).
+- **Logged** in `mcp_access_log` (token, user, tool, survey, team), when something changes: see [Reading the access log](#reading-the-access-log).
+- **Not exposed**: voting, deleting a survey.
 
 ### Resources
 In `McpServer\Resources` ([#924](https://github.com/wloche/team_happiness_service/issues/924)):
@@ -177,7 +180,7 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 - **Sessions**: the `initialize` handshake keeps a session between requests, stored in files (`FileSessionStore`, in the system temp folder). Lost when the instance is replaced: the client then starts a new session.
 - **Tools** (`McpServer\ReadOnlyTools`, `McpServer\WriteTools`) query the database directly; **resources** (`McpServer\Resources`) reuse the app's chart and pages; **prompts** (`McpServer\Prompts`) only build messages. All three check the access with `McpServer\Access`: the app's ACL and the user's roles, the lists with `Auth\ResourceFactory` as the app (see [#929](https://github.com/wloche/team_happiness_service/issues/929)).
 - **Route**: `Core\Routes\Root`, permission `mcp.canUse`.
-- **`Auth\McpAccessTokenMiddleware`** authenticates the `mcp.canUse` routes with a personal access token, before the JWT middleware (`Auth\RequestAclRule` then steps aside). It sets the request's `token` attribute as the JWT middleware does, so `Auth\AclMiddleware` applies the same ACL. Module `ApiTokens` (`Entity`, `Mapper`, `ApiController`, `Routes`), table `api_token` (database version 15). Table `mcp_access_log` (database version 16, [#923](https://github.com/wloche/team_happiness_service/issues/923)): `McpServer\AccessLog` (`Mapper`, `ApiController`), routes in `McpServer\Routes`.
+- **`Auth\McpAccessTokenMiddleware`** authenticates the `mcp.canUse` routes with a personal access token, before the JWT middleware (`Auth\RequestAclRule` then steps aside). It sets the request's `token` attribute as the JWT middleware does, so `Auth\AclMiddleware` applies the same ACL. Module `ApiTokens` (`Entity`, `Mapper`, `ApiController`, `Routes`), table `api_token` (database version 15). Table `mcp_access_log` (database version 16, [#923](https://github.com/wloche/team_happiness_service/issues/923); its `team_id`: version 17, [#925](https://github.com/wloche/team_happiness_service/issues/925)): `McpServer\AccessLog` (`Mapper`, `ApiController`), routes in `McpServer\Routes`.
 
 ## Security
 - **ACL**: the `mcp.canUse` privilege, granted to `TEAMS.OWNER` and `ORGANIZATIONS.OWNER` on the `null` resource (route level, as `locales.canRead`): a user without these roles gets a `403`. The tools then check the ownership of what they read.
@@ -199,6 +202,6 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 | 2. Read-only tools ✅ | [#922](https://github.com/wloche/team_happiness_service/issues/922) |
 | 2. Comments tool (untrusted text, access log) ✅ | [#923](https://github.com/wloche/team_happiness_service/issues/923) |
 | 3. Resources and prompts ✅ | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
-| 4. Write tools (surveys ✅, chart links after #916) | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
+| 4. Write tools ✅ | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
 | 5. OAuth 2.1 (on demand) | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
 | 6. Documentation and release | [#927](https://github.com/wloche/team_happiness_service/issues/927) |

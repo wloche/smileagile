@@ -40,7 +40,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '16');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '17');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -266,6 +266,7 @@ CREATE TABLE `team_happiness`.`mcp_access_log` (
                                               `user_id` INT NOT NULL,
                                               `tool` VARCHAR(64) NOT NULL,
                                               `survey_id` INT,
+                                              `team_id` INT,
 
                                               `created_on` DATETIME NOT NULL  DEFAULT NOW(),
 
@@ -277,7 +278,9 @@ CREATE TABLE `team_happiness`.`mcp_access_log` (
                                               constraint mcp_access_log_user_FK
                                                   FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE,
                                               constraint mcp_access_log_survey_FK
-                                                  FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`) ON DELETE CASCADE
+                                                  FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`) ON DELETE CASCADE,
+                                              constraint mcp_access_log_team_FK
+                                                  FOREIGN KEY (team_id) REFERENCES `team`(`team_id`) ON DELETE CASCADE
 );
 
 /* INSERT Initial User*/
