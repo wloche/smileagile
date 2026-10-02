@@ -8,8 +8,6 @@
 namespace McpServer;
 
 use Core\Env;
-use Core\Exception\NotFound;
-use Mcp\Schema\ToolAnnotations;
 use Mcp\Server;
 use Mcp\Server\Session\FileSessionStore;
 use Mcp\Server\Transport\Http\Middleware\CorsMiddleware;
@@ -23,7 +21,7 @@ use Slim\Psr7\Factory\StreamFactory;
 /**
  * Class Controller
  *
- * MCP server (Streamable HTTP), SPIKE #920: one read-only tool, authenticated with the existing JWT.
+ * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see Tools}.
  *
  * @see https://github.com/wloche/team_happiness_service/issues/920
  *
@@ -46,20 +44,13 @@ class Controller extends \Core\Controller
      */
     public function handle(Request $request, Response $response, array $args): Response
     {
-        // Set by Auth\AclMiddleware from the verified JWT
+        // Set by Auth\AclMiddleware, from the personal access token (Auth\McpAccessTokenMiddleware)
         $userId = (int) $request->getAttribute('loggedUserId');
 
-        $server = Server::builder()
+        $builder = Server::builder()
             ->setServerInfo(Env::getName(), Env::getVersion())
-            ->setSession(new FileSessionStore(sys_get_temp_dir() . DIRECTORY_SEPARATOR . self::SESSIONS_FOLDER))
-            ->addTool(
-                fn (): array => $this->listTeams($userId),
-                'list_teams',
-                'List my teams',
-                'Lists the teams the logged in user owns: team ID and name.',
-                new ToolAnnotations(readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false)
-            )
-            ->build();
+            ->setSession(new FileSessionStore(sys_get_temp_dir() . DIRECTORY_SEPARATOR . self::SESSIONS_FOLDER));
+        $server = (new Tools($this->getModule('db'), $userId))->register($builder)->build();
 
         $responseFactory = new ResponseFactory();
         $streamFactory = new StreamFactory();
@@ -78,30 +69,5 @@ class Controller extends \Core\Controller
         return $server->run($transport);
     }
 
-    /**
-     * Teams owned by the user (never Teams\Mapper::get(): it returns the teams of all users)
-     *
-     * @param int $userId
-     *
-     * @return array<int, array{team_id: int, name: string}>
-     */
-    private function listTeams(int $userId): array
-    {
-        $mapper = new \Teams\Mapper($this->getModule('db'));
-
-        try {
-            $teams = $mapper->getByUserId($userId);
-        } catch (NotFound $e) {
-            return [];
-        }
-
-        $result = [];
-        /* @var $team \Teams\Entity */
-        foreach ($teams as $team) {
-            $result[] = ['team_id' => $team->getId(), 'name' => $team->getName()];
-        }
-
-        return $result;
-    }
 
 }
