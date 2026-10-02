@@ -3195,3 +3195,127 @@ msgstr "Administration des utilisateurs"
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "Tes commentaires sont lus par les responsables de ton équipe, qui peuvent analyser les résultats et les commentaires avec des outils d'IA. Les votes anonymes restent anonymes."
+
+#. #935: My Profile, AI assistants (MCP); the OAuth consent page
+msgid "Your account can't connect AI assistants: it needs to own a team or an organization."
+msgstr "Ton compte ne peut pas connecter d'assistant IA : il doit posséder une équipe ou un département."
+
+msgid "Connect an AI assistant"
+msgstr "Connecter un assistant IA"
+
+msgid "asks to access your SmileAgile data on your behalf."
+msgstr "demande à accéder à tes données SmileAgile en ton nom."
+
+msgid "After your answer, you'll be sent back to:"
+msgstr "Après ta réponse, tu seras renvoyé vers :"
+
+msgid "Only continue if you started this connection from this AI assistant."
+msgstr "Ne continue que si tu as lancé cette connexion depuis cet assistant IA."
+
+msgid "It will be able to:"
+msgstr "Il pourra :"
+
+msgid "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile"
+msgstr "Lire tes équipes, sondages, résultats agrégés, commentaires et départements, comme tu les vois dans SmileAgile"
+
+msgid "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link"
+msgstr "Si tu l'autorises ci-dessous : créer, clôturer et rouvrir des sondages, et publier ou révoquer le lien du graphique d'une équipe"
+
+msgid "Never who voted what. You can revoke this access at any time in My Profile, AI assistants (MCP). It expires after %expiration_days% days."
+msgstr "Jamais qui a voté quoi. Tu peux révoquer cet accès à tout moment dans Mon profil, Assistants IA (MCP). Il expire après %expiration_days% jours."
+
+msgid "Also allow changes (surveys, chart links)"
+msgstr "Autoriser aussi les modifications (sondages, liens des graphiques)"
+
+msgid "Allow"
+msgstr "Autoriser"
+
+msgid "Deny"
+msgstr "Refuser"
+
+msgid "AI assistants (MCP)"
+msgstr "Assistants IA (MCP)"
+
+msgid "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions."
+msgstr "Les jetons d'accès personnels permettent à un assistant IA (Claude Code, Claude Desktop, Cursor...) de lire les données de tes équipes via le serveur MCP de SmileAgile, avec tes droits."
+
+msgid "Treat a token like a password: anyone who has it can read your teams' data."
+msgstr "Traite un jeton comme un mot de passe : quiconque l'a peut lire les données de tes équipes."
+
+msgid "Copy your token now: it won't be shown again."
+msgstr "Copie ton jeton maintenant : il ne sera plus affiché."
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "You have too many active tokens: revoke one first."
+msgstr "Tu as trop de jetons actifs : révoques-en un d'abord."
+
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr "Désolé, une erreur est survenue. Réessaie dans quelques minutes !"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "f.e. Claude Code on my laptop"
+msgstr "ex. Claude Code sur mon portable"
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Read only"
+msgstr "Lecture seule"
+
+msgid "Read and write"
+msgstr "Lecture et écriture"
+
+msgid "Expiration"
+msgstr "Expiration"
+
+msgid "Expires in 30 days"
+msgstr "Expire dans 30 jours"
+
+msgid "Expires in 90 days"
+msgstr "Expire dans 90 jours"
+
+msgid "Expires in 1 year"
+msgstr "Expire dans 1 an"
+
+msgid "Create a token"
+msgstr "Créer un jeton"
+
+msgid "Token"
+msgstr "Jeton"
+
+msgid "Created on (UTC)"
+msgstr "Créé le (UTC)"
+
+msgid "Expires on (UTC)"
+msgstr "Expire le (UTC)"
+
+msgid "Last used (UTC)"
+msgstr "Dernière utilisation (UTC)"
+
+msgid "No token yet."
+msgstr "Aucun jeton pour l'instant."
+
+msgid "Revoked"
+msgstr "Révoqué"
+
+msgid "Expired"
+msgstr "Expiré"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Connected (OAuth)"
+msgstr "Connecté (OAuth)"
+
+msgid "Revoke"
+msgstr "Révoquer"
+
+msgid "Revoke this token? The AI assistants using it will lose their access."
+msgstr "Révoquer ce jeton ? Les assistants IA qui l'utilisent perdront leur accès."

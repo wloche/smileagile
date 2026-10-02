@@ -1765,7 +1765,7 @@ msgstr ""
 #, php-format
 msgid ""
 "Never who voted what. You can revoke this access at any time in My Profile, "
-"AI assistants (MCP). Without use, it expires after %expiration_days% days."
+"AI assistants (MCP). It expires after %expiration_days% days."
 msgstr ""
 
 #: /tmp/cache/i18n/oauth.consent.html.php:153

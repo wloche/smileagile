@@ -1416,3 +1416,130 @@ msgstr ""
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "Ваши комментарии читают руководители вашей команды, которые могут анализировать результаты и комментарии с помощью инструментов ИИ. Анонимные голоса остаются анонимными."
+
+#. #935: My Profile, AI assistants (MCP); the OAuth consent page
+msgid "Your account can't connect AI assistants: it needs to own a team or an organization."
+msgstr "Ваша учётная запись не может подключать ИИ-ассистентов: ей должна принадлежать команда или организация."
+
+msgid "Connect an AI assistant"
+msgstr "Подключить ИИ-ассистента"
+
+msgid "asks to access your SmileAgile data on your behalf."
+msgstr "запрашивает доступ к вашим данным SmileAgile от вашего имени."
+
+msgid "After your answer, you'll be sent back to:"
+msgstr "После ответа вы вернётесь на:"
+
+msgid "Only continue if you started this connection from this AI assistant."
+msgstr "Продолжайте, только если вы сами начали это подключение из этого ИИ-ассистента."
+
+msgid "It will be able to:"
+msgstr "Он сможет:"
+
+msgid "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile"
+msgstr "Читать ваши команды, опросы, сводные результаты, комментарии и организации так, как вы видите их в SmileAgile"
+
+msgid "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link"
+msgstr "Если вы разрешите ниже: создавать, закрывать и снова открывать опросы, а также публиковать или отзывать ссылку на график команды"
+
+msgid "Never who voted what. You can revoke this access at any time in My Profile, AI assistants (MCP). It expires after %expiration_days% days."
+msgstr "Никогда — кто как проголосовал. Вы можете в любой момент отозвать этот доступ в разделе «Мой профиль», «ИИ-ассистенты (MCP)». Доступ истекает через %expiration_days% дней."
+
+msgid "Also allow changes (surveys, chart links)"
+msgstr "Также разрешить изменения (опросы, ссылки на графики)"
+
+msgid "Allow"
+msgstr "Разрешить"
+
+msgid "Deny"
+msgstr "Отклонить"
+
+msgid "AI assistants (MCP)"
+msgstr "ИИ-ассистенты (MCP)"
+
+msgid "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions."
+msgstr "Персональные токены доступа позволяют ИИ-ассистенту (Claude Code, Claude Desktop, Cursor...) читать данные ваших команд через MCP-сервер SmileAgile с вашими правами."
+
+msgid "Treat a token like a password: anyone who has it can read your teams' data."
+msgstr "Обращайтесь с токеном как с паролем: любой, у кого он есть, может читать данные ваших команд."
+
+msgid "Copy your token now: it won't be shown again."
+msgstr "Скопируйте токен сейчас: он больше не будет показан."
+
+msgid "Copied"
+msgstr "Скопировано"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "You have too many active tokens: revoke one first."
+msgstr "У вас слишком много активных токенов: сначала отзовите один."
+
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr "Извините, произошла ошибка. Попробуйте ещё раз через несколько минут!"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "f.e. Claude Code on my laptop"
+msgstr "напр. Claude Code на моём ноутбуке"
+
+msgid "Access"
+msgstr "Доступ"
+
+msgid "Read only"
+msgstr "Только чтение"
+
+msgid "Read and write"
+msgstr "Чтение и запись"
+
+msgid "Expiration"
+msgstr "Срок действия"
+
+msgid "Expires in 30 days"
+msgstr "Истекает через 30 дней"
+
+msgid "Expires in 90 days"
+msgstr "Истекает через 90 дней"
+
+msgid "Expires in 1 year"
+msgstr "Истекает через 1 год"
+
+msgid "Create a token"
+msgstr "Создать токен"
+
+msgid "Token"
+msgstr "Токен"
+
+msgid "Created on (UTC)"
+msgstr "Создан (UTC)"
+
+msgid "Expires on (UTC)"
+msgstr "Истекает (UTC)"
+
+msgid "Last used (UTC)"
+msgstr "Последнее использование (UTC)"
+
+msgid "No token yet."
+msgstr "Токенов пока нет."
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Revoked"
+msgstr "Отозван"
+
+msgid "Expired"
+msgstr "Истёк"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Connected (OAuth)"
+msgstr "Подключён (OAuth)"
+
+msgid "Revoke"
+msgstr "Отозвать"
+
+msgid "Revoke this token? The AI assistants using it will lose their access."
+msgstr "Отозвать этот токен? ИИ-ассистенты, которые его используют, потеряют доступ."
