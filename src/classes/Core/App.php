@@ -126,6 +126,9 @@ class App
             [ new \Auth\RequestAclRule() ]
         ));
 
+        //--- MCP server (/mcp): personal access tokens only, checked before the JWT middleware (#921)
+        $app->addMiddleware(new \Auth\McpAccessTokenMiddleware($container));
+
         //--- JWT missing or invalid: JSON for the API, login page for the views
         $app->add(function (ServerRequestInterface $request, RequestHandlerInterface $handler) use ($app) {
             try {
@@ -215,6 +218,7 @@ class App
         $app->group('/api', \Settings\Routes::class . ':api');
         $app->group('/api', \Messages\Routes::class . ':api');
         $app->group('/api', \Tokens\Routes::class . ':api');
+        $app->group('/api', \ApiTokens\Routes::class . ':api');
     }
 
     /**

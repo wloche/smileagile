@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
+- [#919](https://github.com/wloche/team_happiness_service/issues/919): MCP server for SmileAgile (WIP)
+
+## [1.2.x] - 2026-10-xx
+> - MCP server for SmileAgile
+
+### Added
+- [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
+- [#921]: MCP phase 1: personal access tokens by @wloche | MCP, enhancement, security
 
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4

@@ -1,0 +1,382 @@
+<?php
+/**
+ * Class ApiTokenTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Auth\McpAccessTokenMiddleware;
+use Core\Env;
+use Fig\Http\Message\StatusCodeInterface;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ClientException;
+use Psr\Http\Message\ResponseInterface;
+use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
+
+/**
+ * Class ApiTokenTest
+ *
+ * Personal access tokens (#921): the API to manage them, and the authentication of the MCP server (/mcp) with them.
+ *
+ * @package Tests\IntegrationTests
+ */
+class ApiTokenTest extends IntegrationTest
+{
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /** @var int Another user */
+    private const USER_2 = 2;
+
+    /** @var string Tokens of the logged in user */
+    private const URI = '/api/users/current/tokens';
+
+    /** @var string MCP protocol version of the tests */
+    private const MCP_PROTOCOL_VERSION = '2025-11-25';
+
+    /**
+     * Test POST /users/current/tokens: the token value is in the response, and only there
+     *
+     * @return array The created token, with its value
+     */
+    #[Test]
+    public function createToken(): array
+    {
+        $token = $this->createOneToken('ApiTokenTest');
+
+        $this->assertStringStartsWith(\ApiTokens\Entity::PREFIX, $token['token']);
+        $this->assertEquals('read', $token['scope'], 'read by default');
+        $this->assertEquals('active', $token['status']);
+        $this->assertStringStartsWith($token['token_prefix'], $token['token']);
+        $this->assertArrayNotHasKey('token_hash', $token);
+
+        return $token;
+    }
+
+    /**
+     * Invalid bodies
+     *
+     * @return array
+     */
+    public static function invalidTokensProvider(): array
+    {
+        return [
+            'no name'           => [[]],
+            'empty name'        => [['name' => '  ']],
+            'name too long'     => [['name' => str_repeat('x', 101)]],
+            'unknown scope'     => [['name' => 'x', 'scope' => 'admin']],
+            'expires in 0 day'  => [['name' => 'x', 'expires_in_days' => 0]],
+            'expires in 1 year+' => [['name' => 'x', 'expires_in_days' => 366]],
+            'expires not an int' => [['name' => 'x', 'expires_in_days' => '90']],
+        ];
+    }
+
+    /**
+     * Test POST /users/current/tokens: invalid bodies are refused
+     *
+     * @param array $body
+     */
+    #[Test]
+    #[DataProvider('invalidTokensProvider')]
+    public function createInvalidToken(array $body): void
+    {
+        try {
+            $this->getHttp()->post(self::URI, ['json' => $body]);
+            $this->fail('Expected a 400');
+        } catch (ClientException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $e->getCode());
+        }
+    }
+
+    /**
+     * Test GET /users/current/tokens: the token is listed, never its value
+     *
+     * @param array $token
+     */
+    #[Test]
+    #[Depends('createToken')]
+    public function listTokens(array $token): void
+    {
+        $response = $this->getHttp()->get(self::URI);
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        $tokens = json_decode($response->getBody(), true);
+        $listed = array_values(array_filter($tokens, static fn (array $t): bool => $t['api_token_id'] === $token['api_token_id']));
+        $this->assertCount(1, $listed);
+        $this->assertArrayNotHasKey('token', $listed[0], 'The value is only sent on creation');
+        $this->assertArrayNotHasKey('token_hash', $listed[0]);
+        $this->assertStringNotContainsString($token['token'], (string) $response->getBody());
+    }
+
+    /**
+     * Only the SHA-256 hash of the token is stored
+     *
+     * @param array $token
+     */
+    #[Test]
+    #[Depends('createToken')]
+    public function onlyTheHashIsStored(array $token): void
+    {
+        $stmt = Env::getDb()->prepare('select * from api_token where api_token_id = :id');
+        $stmt->execute(['id' => $token['api_token_id']]);
+        $row = $stmt->fetch();
+
+        $this->assertEquals(hash('sha256', $token['token']), $row['token_hash']);
+        foreach ($row as $column => $value) {
+            $this->assertNotEquals($token['token'], $value, "The token is stored in '$column'");
+        }
+    }
+
+    /**
+     * /mcp with the token: the user's own teams only, and last_used_on is updated
+     *
+     * @param array $token
+     */
+    #[Test]
+    #[Depends('createToken')]
+    public function mcpWithToken(array $token): void
+    {
+        $teamIds = $this->callListTeams($token['token']);
+
+        $expected = [];
+        try {
+            foreach ((new \Teams\Mapper(Env::getDb()))->getByUserId($this->_userId) as $team) {
+                $expected[] = $team->getId();
+            }
+        } catch (\Core\Exception\NotFound $e) {
+        }
+        sort($teamIds);
+        sort($expected);
+        $this->assertEquals($expected, $teamIds, 'Only the teams of the token owner');
+
+        $stmt = Env::getDb()->prepare('select last_used_on from api_token where api_token_id = :id');
+        $stmt->execute(['id' => $token['api_token_id']]);
+        $this->assertNotNull($stmt->fetchColumn(), 'last_used_on should be updated');
+    }
+
+    /**
+     * /mcp refuses anything but a valid personal access token
+     */
+    #[Test]
+    public function mcpWithoutValidToken(): void
+    {
+        //--- No token
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp(null, $this->initializeMessage())->getStatusCode());
+
+        //--- Unknown token
+        $response = $this->mcp(\ApiTokens\Entity::PREFIX . str_repeat('x', 40), $this->initializeMessage());
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $response->getStatusCode());
+
+        //--- The login JWT, as a Bearer token or as the cookie
+        $jwt = $this->loginJwt($this->_userId);
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($jwt, $this->initializeMessage())->getStatusCode());
+
+        $response = $this->client()->post('/mcp', [
+            'headers' => $this->mcpHeaders() + ['Cookie' => 'token=' . $jwt],
+            'body'    => json_encode($this->initializeMessage()),
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $response->getStatusCode());
+    }
+
+    /**
+     * /mcp refuses an expired token
+     */
+    #[Test]
+    public function mcpWithExpiredToken(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest expired');
+        Env::getDb()->prepare('update api_token set expires_on = NOW() - INTERVAL 1 MINUTE where api_token_id = :id')
+            ->execute(['id' => $token['api_token_id']]);
+
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($token['token'], $this->initializeMessage())->getStatusCode());
+
+        $listed = $this->getHttp()->get(self::URI);
+        $statuses = array_column(json_decode($listed->getBody(), true), 'status', 'api_token_id');
+        $this->assertEquals('expired', $statuses[$token['api_token_id']]);
+    }
+
+    /**
+     * /mcp limits the requests per token and per minute
+     */
+    #[Test]
+    public function mcpRateLimit(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest rate limit');
+        Env::getDb()->prepare('update api_token set rate_window_start = NOW(), rate_window_count = :count where api_token_id = :id')
+            ->execute(['id' => $token['api_token_id'], 'count' => McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE]);
+
+        try {
+            $response = $this->mcp($token['token'], $this->initializeMessage());
+            $this->assertEquals(429, $response->getStatusCode());
+            $this->assertEquals('60', $response->getHeaderLine('Retry-After'));
+        } finally {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        }
+    }
+
+    /**
+     * Another user can't revoke the token, nor see it
+     *
+     * @param array $token
+     */
+    #[Test]
+    #[Depends('createToken')]
+    public function revokeTokenOfAnotherUser(array $token): void
+    {
+        $this->_userId = self::USER_2;
+
+        try {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+            $this->fail('Expected a 404');
+        } catch (ClientException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_NOT_FOUND, $e->getCode());
+        }
+
+        $ids = array_column(json_decode($this->getHttp()->get(self::URI)->getBody(), true), 'api_token_id');
+        $this->assertNotContains($token['api_token_id'], $ids);
+    }
+
+    /**
+     * Test DELETE /users/current/tokens/{id}: then refused by /mcp, and can't be revoked twice
+     *
+     * @param array $token
+     */
+    #[Test]
+    #[Depends('createToken')]
+    public function revokeToken(array $token): void
+    {
+        $response = $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($token['token'], $this->initializeMessage())->getStatusCode());
+
+        try {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+            $this->fail('Expected a 404');
+        } catch (ClientException $e) {
+            $this->assertEquals(StatusCodeInterface::STATUS_NOT_FOUND, $e->getCode());
+        }
+    }
+
+    /**
+     * Create a token for the current user
+     *
+     * @param string $name
+     *
+     * @return array
+     */
+    private function createOneToken(string $name): array
+    {
+        $response = $this->getHttp()->post(self::URI, ['json' => ['name' => $name]]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $this->assertStringContainsString('no-store', $response->getHeaderLine('Cache-Control'));
+
+        return json_decode($response->getBody(), true);
+    }
+
+    /**
+     * initialize, initialized, then tools/call list_teams
+     *
+     * @param string $token
+     *
+     * @return int[] Team IDs
+     */
+    private function callListTeams(string $token): array
+    {
+        $response = $this->mcp($token, $this->initializeMessage());
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+        $sessionId = $response->getHeaderLine('Mcp-Session-Id');
+        $this->assertNotEmpty($sessionId);
+
+        $this->mcp($token, ['jsonrpc' => '2.0', 'method' => 'notifications/initialized'], $sessionId);
+
+        $response = $this->mcp($token, [
+            'jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/call',
+            'params'  => ['name' => 'list_teams', 'arguments' => new \stdClass()],
+        ], $sessionId);
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        $result = json_decode($response->getBody(), true)['result'];
+        $this->assertFalse($result['isError']);
+
+        return array_column(json_decode($result['content'][0]['text'], true), 'team_id');
+    }
+
+    /**
+     * POST /mcp, without the login cookie
+     *
+     * @param string|null $token
+     * @param array $message JSON-RPC message
+     * @param string|null $sessionId
+     *
+     * @return ResponseInterface
+     */
+    private function mcp(?string $token, array $message, ?string $sessionId = null): ResponseInterface
+    {
+        $headers = $this->mcpHeaders();
+        if ($token !== null) {
+            $headers['Authorization'] = 'Bearer ' . $token;
+        }
+        if ($sessionId !== null) {
+            $headers['Mcp-Session-Id'] = $sessionId;
+            $headers['Mcp-Protocol-Version'] = self::MCP_PROTOCOL_VERSION;
+        }
+
+        return $this->client()->post('/mcp', ['headers' => $headers, 'body' => json_encode($message)]);
+    }
+
+    /**
+     * @return array
+     */
+    private function mcpHeaders(): array
+    {
+        return ['Accept' => 'application/json, text/event-stream', 'Content-Type' => 'application/json'];
+    }
+
+    /**
+     * @return array
+     */
+    private function initializeMessage(): array
+    {
+        return [
+            'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize',
+            'params'  => [
+                'protocolVersion' => self::MCP_PROTOCOL_VERSION,
+                'capabilities'    => new \stdClass(),
+                'clientInfo'      => ['name' => 'ApiTokenTest', 'version' => '0'],
+            ],
+        ];
+    }
+
+    /**
+     * HTTP client without the login cookie, nor exceptions on 4xx
+     *
+     * @return Client
+     */
+    private function client(): Client
+    {
+        return new Client(['base_uri' => 'http://localhost/', 'http_errors' => false, 'allow_redirects' => false]);
+    }
+
+    /**
+     * A login JWT, as Auth\Jwt builds it for the login
+     *
+     * @param int $userId
+     *
+     * @return string
+     */
+    private function loginJwt(int $userId): string
+    {
+        $user = (new \Users\Mapper(Env::getDb()))->getById($userId);
+        $request = (new \Slim\Psr7\Factory\ServerRequestFactory())->createServerRequest('POST', 'http://localhost/api/users/auth');
+
+        return (string) (new \Auth\Jwt($request))->withUser($user);
+    }
+
+}

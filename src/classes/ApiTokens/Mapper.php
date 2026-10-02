@@ -1,0 +1,195 @@
+<?php
+/**
+ * Class Mapper
+ *
+ * @package ApiTokens
+ */
+
+namespace ApiTokens;
+
+use Core\Exception\NotFound;
+use Core\Exception\Range;
+use Core\Exception\Runtime;
+
+/**
+ * Class Mapper
+ *
+ * Personal access tokens (#921). The dates are compared in the database (`NOW()`), never in PHP.
+ *
+ * @package ApiTokens
+ */
+class Mapper extends \Core\Mapper
+{
+
+    /** @var string Columns returned to build an {@see Entity}: never the hash. Expired: compared in the database */
+    private const COLUMNS = 'api_token_id, user_id, name, token_prefix, scope, expires_on, last_used_on, revoked_on, created_on,
+        expires_on <= NOW() as is_expired';
+
+    /**
+     * Create a token
+     *
+     * @param int $userId
+     * @param string $name
+     * @param string $scope One of {@see Entity::SCOPES}
+     * @param int $expiresInDays 1 to {@see Entity::MAX_EXPIRATION_DAYS}
+     *
+     * @return array{entity: Entity, token: string} The token is only available here, it isn't stored
+     *
+     * @throws Range
+     * @throws Runtime
+     * @throws \Random\RandomException
+     */
+    public function create(int $userId, string $name, string $scope, int $expiresInDays): array
+    {
+        $generated = Entity::generate();
+
+        $sql = 'insert into api_token (user_id, name, token_hash, token_prefix, scope, expires_on)
+            values (:user_id, :name, :token_hash, :token_prefix, :scope, NOW() + INTERVAL :days DAY)';
+
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute([
+            'user_id'      => $userId,
+            'name'         => $name,
+            'token_hash'   => $generated['hash'],
+            'token_prefix' => $generated['prefix'],
+            'scope'        => $scope,
+            'days'         => $expiresInDays,
+        ]);
+        if (!$result) {
+            throw new Runtime('Cannot create the token');
+        }
+
+        return [
+            'entity' => $this->getByIdForUser((int) $this->db->lastInsertId(), $userId),
+            'token'  => $generated['token'],
+        ];
+    }
+
+    /**
+     * Tokens of a user, the most recent first
+     *
+     * @param int $userId
+     *
+     * @return Entity[]
+     *
+     * @throws Range
+     */
+    public function getByUserId(int $userId): array
+    {
+        $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
+            where user_id = :user_id
+            order by created_on desc, api_token_id desc');
+        $stmt->execute(['user_id' => $userId]);
+
+        $entities = [];
+        while ($row = $stmt->fetch()) {
+            $entities[] = new Entity($row);
+        }
+
+        return $entities;
+    }
+
+    /**
+     * One token of a user
+     *
+     * @param int $id
+     * @param int $userId
+     *
+     * @return Entity
+     *
+     * @throws NotFound Unknown, or belongs to another user
+     * @throws Range
+     */
+    public function getByIdForUser(int $id, int $userId): Entity
+    {
+        $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
+            where api_token_id = :id and user_id = :user_id');
+        $stmt->execute(['id' => $id, 'user_id' => $userId]);
+
+        $row = $stmt->fetch();
+        if ($row === false) {
+            throw new NotFound("Token #$id not found");
+        }
+
+        return new Entity($row);
+    }
+
+    /**
+     * The token matching a plain value, if it can be used: not revoked, not expired
+     *
+     * @param string $token Plain value, as sent by the client
+     *
+     * @return Entity|null null if unknown, revoked or expired
+     *
+     * @throws Range
+     */
+    public function getActiveByToken(string $token): ?Entity
+    {
+        $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
+            where token_hash = :token_hash and revoked_on is null and expires_on > NOW()');
+        $stmt->execute(['token_hash' => Entity::hash($token)]);
+
+        $row = $stmt->fetch();
+
+        return ($row === false) ? null : new Entity($row);
+    }
+
+    /**
+     * Number of tokens a user can still use (not revoked, not expired)
+     *
+     * @param int $userId
+     *
+     * @return int
+     */
+    public function countActiveByUserId(int $userId): int
+    {
+        $stmt = $this->db->prepare('select count(*) from api_token
+            where user_id = :user_id and revoked_on is null and expires_on > NOW()');
+        $stmt->execute(['user_id' => $userId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Record a use of the token: `last_used_on`, and the number of requests in the current 1 minute window
+     *
+     * @param int $id
+     *
+     * @return int Number of requests in the current window, this one included
+     */
+    public function recordUse(int $id): int
+    {
+        // MySQL evaluates the assignments left to right: rate_window_start is reset last
+        $stmt = $this->db->prepare('update api_token set
+                rate_window_count = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL 1 MINUTE, 1, rate_window_count + 1),
+                rate_window_start = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL 1 MINUTE, NOW(), rate_window_start),
+                last_used_on = NOW()
+            where api_token_id = :id');
+        $stmt->execute(['id' => $id]);
+
+        $stmt = $this->db->prepare('select rate_window_count from api_token where api_token_id = :id');
+        $stmt->execute(['id' => $id]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Revoke a token of a user
+     *
+     * @param int $id
+     * @param int $userId
+     *
+     * @throws NotFound Unknown, already revoked, or belongs to another user
+     */
+    public function revoke(int $id, int $userId): void
+    {
+        $stmt = $this->db->prepare('update api_token set revoked_on = NOW(), updated_on = NOW()
+            where api_token_id = :id and user_id = :user_id and revoked_on is null');
+        $stmt->execute(['id' => $id, 'user_id' => $userId]);
+
+        if ($stmt->rowCount() !== 1) {
+            throw new NotFound("Token #$id not found or already revoked");
+        }
+    }
+
+}
