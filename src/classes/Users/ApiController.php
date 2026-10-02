@@ -262,19 +262,18 @@ class ApiController extends \Core\Controller\Api
                 ->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
         }
 
-        $newUser = $user->resetUuid();
-        $response->getBody()->write($newUser->toJson());
-        $user = $mapper->update($newUser);
+        $user = $mapper->update($user->resetUuid());
 
-        //--- Send validation email
-        $message = new ForgottenPassword($request, EmailValidation::TRANSPORT_EMAIL);
-        $message
-            ->setToUSer($user)
-            ->send();
+        //--- The reset link only goes by email: the response never says anything about the user, nor whether it exists
+        try {
+            (new ForgottenPassword($request, EmailValidation::TRANSPORT_EMAIL))
+                ->setToUSer($user)
+                ->send();
+        } catch (RuntimeException $e) {
+            trigger_error(__METHOD__ . "(user #{$user->getId()}): " . $e->getMessage(), E_USER_WARNING);
+        }
 
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(200); //StatusCodeInterface::STATUS_NO_CONTENT);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -472,7 +471,7 @@ class ApiController extends \Core\Controller\Api
             }
         }
 
-        $response->getBody()->write($newUser->toJson());
+        $response->getBody()->write($newUser->toPublicJson());
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(StatusCodeInterface::STATUS_CREATED);
@@ -509,7 +508,7 @@ class ApiController extends \Core\Controller\Api
 
         unset($parsedBody['email']);
         $newUser = $this->_update($resource, $parsedBody);
-        $response->getBody()->write($newUser->toJson());
+        $response->getBody()->write($newUser->toPublicJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
@@ -600,7 +599,7 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
 
-        $response->getBody()->write($newUser->toJson());
+        $response->getBody()->write($newUser->toPublicJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
@@ -673,7 +672,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         $mapper->update($user);
-        $response->getBody()->write($user->toJson());
+        $response->getBody()->write($user->toPublicJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
