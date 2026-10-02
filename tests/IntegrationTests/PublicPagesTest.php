@@ -24,6 +24,7 @@ class PublicPagesTest extends IntegrationTest
     private const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/guest/documentation'],
         ['/views/guest/documentation/ScrumMaster-StepByStep'],
+        ['/views/guest/documentation/MCP-StepByStep'],
         ['/views/guest/changelog'],
         ['/views/guest/pricing'],
         ['/views/guest/about'],

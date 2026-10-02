@@ -3,6 +3,8 @@ SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI as
 
 > Status: dev only, released with 1.2. Done: phases 0 to 5 (personal access tokens, read-only and write tools, comments, resources, prompts, OAuth). The plan, phase by phase, is in the epic [#919](https://github.com/wloche/team_happiness_service/issues/919).
 
+**For the users**: the public page [`/views/guest/documentation/MCP-StepByStep`](https://www.smileagile.io/views/guest/documentation/MCP-StepByStep) (create a token, connect Claude Code, Cursor, claude.ai, what to ask, privacy, troubleshooting). This file is for the developers. Deploying 1.2: `aws-deployment.md`, section 8.
+
 ## Overview
 | | |
 |---|---|
@@ -83,6 +85,7 @@ In `McpServer\Resources` ([#924](https://github.com/wloche/team_happiness_servic
 | `smileagile://teams/{team_id}/chart.png` | `image/png` (template) | The team's morale chart, as in the app: its last 10 closed surveys |
 | `smileagile://docs/documentation` | `text/markdown` | The documentation (`/views/guest/documentation`) |
 | `smileagile://docs/scrum-master-step-by-step` | `text/markdown` | The Scrum Master guide (`/views/guest/documentation/ScrumMaster-StepByStep`) |
+| `smileagile://docs/mcp-step-by-step` | `text/markdown` | Connecting an AI assistant (`/views/guest/documentation/MCP-StepByStep`) |
 
 - **The chart** is drawn by the app's code (`Charts\Controller::drawGrid()`): the same image as `/views/teams/{id}/chart`, with the same access (`teams.canReadOwn`). Always **PNG**, the format AI clients display, also for a team whose chart is SVG in the app. Another user's team: the same "Resource not found" error as an unknown team.
 - **The documentation** is the content of the app's pages, rendered by Twig (English, the default locale) and converted to Markdown (`league/html-to-markdown`): no layout nor navigation, icons by their name (f.e. `[stop]`), absolute URLs for the screenshots.
@@ -240,4 +243,4 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 | 3. Resources and prompts ✅ | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
 | 4. Write tools ✅ | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
 | 5. OAuth 2.1 (web connectors) ✅ | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
-| 6. Documentation and release | [#927](https://github.com/wloche/team_happiness_service/issues/927) |
+| 6. Documentation and release ✅ | [#927](https://github.com/wloche/team_happiness_service/issues/927) |

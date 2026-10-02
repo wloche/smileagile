@@ -630,3 +630,55 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | No emails | No `sendmail` on the instance | Step 2.8, Amazon SES |
 | Uploaded team pictures disappear | Stored on the instance (`public/images/teams`), lost when it's replaced or redeployed | Known issue #383 (EFS); keep a copy of the pictures |
 | Cost suddenly high | MySQL still 8.0 (Extended Support), load balancer, NAT gateway | Step 4 (`describe-db-instances`), step 5 |
+
+---
+
+## 8. Release 1.2: the MCP server
+Version 1.2 adds the MCP server: AI assistants (Claude Code, Cursor, claude.ai…) read the teams' data with the user's permissions (`mcp.md`, and the public page `/views/guest/documentation/MCP-StepByStep`). Same instance, same database, same CloudFront distribution; three things change: the database schema, two secrets, one CloudFront behavior.
+
+### 8.1 Before the deploy
+A manual snapshot: the deploy upgrades the database from version **14 to 18** (`.ebextensions/24_update_database.sh` applies `scripts/database/upgrades/upgrade-00015.sql` to `upgrade-00018.sql`: the personal access tokens, the MCP access log, OAuth).
+```bash
+aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-before-1-2
+aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-before-1-2
+```
+
+### 8.2 The OAuth secrets
+For the web connectors (claude.ai, ChatGPT…), the app is an OAuth server: it needs an RSA key to sign the access tokens, and a key to encrypt the codes and refresh tokens (`OAuth\Keys`). Without them, OAuth fails and the personal access tokens keep working.
+
+Generate them, the private key on one line (`\n` for the line breaks, which the app turns back into line breaks):
+```bash
+openssl genrsa 2048 2>/dev/null | awk '{printf "%s\\n", $0}' > ~/smileagile-oauth-private-key.txt
+openssl rand -base64 32 > ~/smileagile-oauth-encryption-key.txt
+```
+Set them (a leading space keeps the command out of the zsh history), then delete the files once they're in your password manager:
+```bash
+ eb setenv OAUTH_PRIVATE_KEY="$(cat ~/smileagile-oauth-private-key.txt)" OAUTH_ENCRYPTION_KEY="$(cat ~/smileagile-oauth-encryption-key.txt)"
+```
+- Elastic Beanstalk limits **all the environment properties together to 4,096 bytes**: the private key takes about 1,700, the other secrets about 300.
+- Changing a key logs every web connector out (its tokens can't be checked anymore): the users connect again from their AI assistant. The personal access tokens are not affected.
+
+### 8.3 CloudFront: a behavior for `/mcp`
+The default behavior (step 3.1) already fits `/oauth/*` and `/.well-known/*`: no cache, `Host`, cookies and query strings forwarded. But **CloudFront removes the `Authorization` header of `GET` and `HEAD` requests unless it's part of the cache key** (it keeps it for `POST` and `DELETE`). The MCP clients mostly `POST`, but a `GET /mcp` would arrive without its token and get a `401`. So `/mcp` gets its own behavior, with the header in the cache key:
+
+1. **Cache policy** (CloudFront → Policies → Cache → Create): name `smileagile-mcp`, TTL minimum **0**, maximum **1**, default **0**; cache key: headers **Include the following headers** → `Authorization`; query strings and cookies: none. With a default TTL of 0, nothing is cached (the app sends no `max-age`); and with the token in the cache key, two users would never share a response anyway.
+2. **Behavior** (distribution → Behaviors → Create): path pattern `/mcp`, origin: the Elastic Beanstalk instance, viewer protocol: Redirect HTTP to HTTPS, allowed methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE**, cache policy: `smileagile-mcp`, origin request policy: **AllViewerAndCloudFrontHeaders-2022-06** (as the default behavior).
+
+### 8.4 Deploy
+As step 2.7, with the 1.2 zip (`composer deploy`). The deploy runs `composer install` (new: `mcp/sdk`, `league/oauth2-server`, `league/html-to-markdown`) and the database upgrade.
+
+### 8.5 Check
+| Check | Expected |
+|---|---|
+| `curl -s https://www.smileagile.io/health` | `"version":"1.2.0"`, database version `18` |
+| `curl -s https://www.smileagile.io/.well-known/oauth-protected-resource/mcp` | `"resource":"https://www.smileagile.io/mcp"` (`https`: `X-Forwarded-Proto` is right) |
+| `curl -si -X POST https://www.smileagile.io/mcp` | `401`, `WWW-Authenticate: Bearer resource_metadata="https://www.smileagile.io/.well-known/oauth-protected-resource/mcp"` |
+| `curl -si https://www.smileagile.io/mcp -H "Authorization: Bearer sa_<a token>"` | `405` (the server opens no stream), **not** `401`: the `GET` keeps its token (step 8.3) |
+| Claude Code with a personal access token (`mcp.md`, Testing) | `List my SmileAgile teams` answers |
+| claude.ai → Settings → Connectors → Add custom connector, `https://www.smileagile.io/mcp` | Login, consent page, then the tools; the access listed in My Profile as "Connected (OAuth)" |
+| `GET /api/mcp/access-logs` as an ADMIN (`mcp.md`) | The reads of comments and the changes made by the AI assistants |
+
+Then watch the instance for a few days (CloudWatch, `CPUUtilization` and, with the CloudWatch agent, memory): an MCP request is a short PHP request, the `t4g.micro` should be enough.
+
+### 8.6 Rollback
+Deploy the previous version (step 6). The database can stay on version 18: the new tables are ignored by 1.1, and the new `api_token` column is nullable. Restore the snapshot of step 8.1 only if the upgrade itself failed.
