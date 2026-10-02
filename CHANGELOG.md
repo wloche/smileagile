@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
-## [1.2.x] - 2026-10-xx
+## [1.2.x] - 2026-10-02
 > - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
 
