@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) by @wloche | documentation, DevOps, MCP
 - [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
 - [#949]: MCP page: a real-world scenario, a sprint with your AI assistant (open the survey, check the participation, close it and prepare the retrospective) by @wloche | documentation, MCP
+- [#951]: Homepage: the AI assistants (MCP) of 1.2, a link to their step by step page, and an FAQ on what they can read by @wloche | documentation, UX, MCP, SEO
 
 ### Fixed
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
