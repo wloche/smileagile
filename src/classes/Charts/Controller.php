@@ -65,6 +65,16 @@ class Controller extends \Core\Controller
             throw new Exception\Forbidden('Resource not allowed via this token');
         }
 
+        //--- Revoked or replaced (#916): only the team's stored token opens its chart
+        try {
+            $stored = (new \Tokens\Mapper($this->getModule('db')))->getByTeam($resource->getId());
+        } catch (Exception\NotFound $e) {
+            throw new Exception\Forbidden('Token has been revoked');
+        }
+        if (!hash_equals((string) $stored->getJwt(), $jwt)) {
+            throw new Exception\Forbidden('Token has been revoked');
+        }
+
         return $this->draw($request, $response, $args);
     }
 
