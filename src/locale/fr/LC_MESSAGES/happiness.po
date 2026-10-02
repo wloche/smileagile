@@ -3474,3 +3474,43 @@ msgstr "Assistants IA (MCP) pas à pas"
 #. #927: the MCP step by step documentation
 msgid "Claude Code already has a server with this name, f.e. with an older token: remove it first, then add it again. Use the name given to claude mcp add, f.e. smileagile-dev for a test server."
 msgstr "Claude Code a déjà un serveur avec ce nom, ex. avec un ancien jeton : supprime-le d'abord, puis ajoute-le à nouveau. Utilise le nom donné à claude mcp add, ex. smileagile-dev pour un serveur de test."
+
+#. #927: the MCP step by step documentation
+msgid "A sprint with your AI assistant"
+msgstr "Un sprint avec ton assistant IA"
+
+msgid "From the survey to the retrospective, f.e. for the team Avengers, with a Read and write access:"
+msgstr "Du sondage à la rétrospective, ex. pour l'équipe Avengers, avec un accès Lecture et écriture :"
+
+msgid "Before the end of the sprint, check that no survey is open yet:"
+msgstr "Avant la fin du sprint, vérifie qu'aucun sondage n'est encore ouvert :"
+
+msgid "Is there an open survey for my teams?"
+msgstr "Y a-t-il un sondage ouvert pour mes équipes ?"
+
+msgid "Open the survey and invite the team:"
+msgstr "Ouvre le sondage et invite l'équipe :"
+
+msgid "Open the survey of this sprint for Avengers, and write an email inviting the team to vote."
+msgstr "Ouvre le sondage de ce sprint pour Avengers, et écris un email qui invite l'équipe à voter."
+
+msgid "SmileAgile doesn't send the email: your teammates' addresses are not shared with the assistant. It writes the email for you to send, or sends it with its own email connector (Gmail, Outlook...) if you connected one."
+msgstr "SmileAgile n'envoie pas l'email : les adresses de tes coéquipiers ne sont pas partagées avec l'assistant. Il écrit l'email pour que tu l'envoies, ou l'envoie avec son propre connecteur email (Gmail, Outlook...) si tu en as connecté un."
+
+msgid "Two days, then one day before the retrospective, check the participation:"
+msgstr "Deux jours, puis un jour avant la rétrospective, vérifie la participation :"
+
+msgid "Our retrospective is on Thursday: how many people have voted for Avengers? If it's below usual, write a reminder."
+msgstr "Notre rétrospective est jeudi : combien de personnes ont voté pour Avengers ? Si c'est moins que d'habitude, écris un rappel."
+
+msgid "The assistant doesn't act by itself: ask it on those days, or schedule it if your assistant can, f.e. a scheduled task in Claude Code. The Sprint health check prompt does this check too."
+msgstr "L'assistant n'agit pas tout seul : demande-lui ces jours-là, ou planifie-le si ton assistant le permet, ex. une tâche planifiée dans Claude Code. Le prompt Bilan de santé du sprint fait aussi cette vérification."
+
+msgid "On the day, close the survey and prepare the retrospective:"
+msgstr "Le jour même, clôture le sondage et prépare la rétrospective :"
+
+msgid "Close the Avengers survey and prepare my retrospective, with the chart."
+msgstr "Clôture le sondage Avengers et prépare ma rétrospective, avec le graphique."
+
+msgid "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format."
+msgstr "L'assistant te demande avant de clôturer le sondage. Les commentaires deviennent lisibles une fois qu'il est clôturé : le prompt Préparer ma rétrospective propose alors des sujets à aborder et un format."
