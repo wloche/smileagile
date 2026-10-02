@@ -134,7 +134,7 @@ Signing in as the account's root user works, but root can do everything (includi
    ```
 2. **Create the user** (console: IAM → Users → Create user), named `smileagile-deployer`:
    - tick **Provide user access to the AWS Management Console** and choose a password in the console (never in a command line), with **User must create a new password at next sign-in**
-   - **Attach policies directly**: `SmileagileDeploy`
+   - **Attach policies directly**: `SmileagileDeploy`, and the AWS managed policy **`SignInLocalDevelopmentAccess`**: `aws login` needs it to turn the browser sign-in into CLI credentials (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`). Without it, the console sign-in works but `aws login` ends on a `400 Bad Request` page. The root user doesn't need it
    - **no access keys**: `aws login` uses temporary credentials
    - then IAM → the user → **Security credentials** → **Assign MFA device**
 
@@ -144,6 +144,9 @@ Signing in as the account's root user works, but root can do everything (includi
    ```
    ```bash
    aws iam attach-user-policy --user-name smileagile-deployer --policy-arn arn:aws:iam::<account-id>:policy/SmileagileDeploy
+   ```
+   ```bash
+   aws iam attach-user-policy --user-name smileagile-deployer --policy-arn arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess
    ```
 3. **Sign in as that user** on the Mac: `aws login --region us-east-1`, and in the browser choose the IAM user sign-in (account ID or alias, user name, password, MFA code). Check it:
    ```bash
@@ -715,6 +718,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | Symptom | Cause | Fix |
 |---|---|---|
 | `aws`/`eb`: `Unable to locate credentials`, expired token, or `LoginError ... refreshing a login session profile` | The `aws login` session ended | `aws login --region us-east-1` |
+| `aws login`: `400 Bad Request` after the sign-in page, while the console session works | The IAM user lacks `SignInLocalDevelopmentAccess` (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`) | Step 0.1b: attach the AWS managed policy `SignInLocalDevelopmentAccess` to the user, then `aws login` again |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
 | Composer fails: `requires ext-gettext` (or another `ext-*`) | PHP extension missing on the platform | Install it with a `.ebextensions` file, then redeploy |
 | `/health`: HTTP 503, `Database is not connected` / `SQLSTATE[HY000] [2002]` | Wrong `RDS_HOSTNAME`, or security group | Step 2.6 and step 1.3 (source = instance security group) |
