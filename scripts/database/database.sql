@@ -13,6 +13,8 @@ GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`mcp_access_log`;
+DROP TABLE IF EXISTS `team_happiness`.`api_token`;
 DROP TABLE IF EXISTS `team_happiness`.`message_user`;
 DROP TABLE IF EXISTS `team_happiness`.`message`;
 DROP TABLE IF EXISTS `team_happiness`.`ownership`;
@@ -38,7 +40,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '15');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '16');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -256,6 +258,26 @@ CREATE TABLE `team_happiness`.`api_token` (
 
                                               constraint api_token_user_FK
                                                   FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`mcp_access_log` (
+                                              `mcp_access_log_id` INT NOT NULL AUTO_INCREMENT,
+                                              `api_token_id` INT NOT NULL,
+                                              `user_id` INT NOT NULL,
+                                              `tool` VARCHAR(64) NOT NULL,
+                                              `survey_id` INT,
+
+                                              `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+
+                                              PRIMARY KEY (`mcp_access_log_id`),
+                                              INDEX `mcp_access_log_user_IDX` (`user_id` ASC, `created_on` ASC),
+
+                                              constraint mcp_access_log_api_token_FK
+                                                  FOREIGN KEY (api_token_id) REFERENCES `api_token`(`api_token_id`) ON DELETE CASCADE,
+                                              constraint mcp_access_log_user_FK
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE,
+                                              constraint mcp_access_log_survey_FK
+                                                  FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`) ON DELETE CASCADE
 );
 
 /* INSERT Initial User*/

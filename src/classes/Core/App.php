@@ -219,6 +219,7 @@ class App
         $app->group('/api', \Messages\Routes::class . ':api');
         $app->group('/api', \Tokens\Routes::class . ':api');
         $app->group('/api', \ApiTokens\Routes::class . ':api');
+        $app->group('/api', \McpServer\Routes::class . ':api');
     }
 
     /**

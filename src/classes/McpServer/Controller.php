@@ -46,11 +46,12 @@ class Controller extends \Core\Controller
     {
         // Set by Auth\AclMiddleware, from the personal access token (Auth\McpAccessTokenMiddleware)
         $userId = (int) $request->getAttribute('loggedUserId');
+        $apiToken = $request->getAttribute(\Auth\McpAccessTokenMiddleware::ATTRIBUTE);
 
         $builder = Server::builder()
             ->setServerInfo(Env::getName(), Env::getVersion())
             ->setSession(new FileSessionStore(sys_get_temp_dir() . DIRECTORY_SEPARATOR . self::SESSIONS_FOLDER));
-        $server = (new Tools($this->getModule('db'), $userId))->register($builder)->build();
+        $server = (new Tools($this->getModule('db'), $userId, $apiToken instanceof \ApiTokens\Entity ? $apiToken->getId() : null))->register($builder)->build();
 
         $responseFactory = new ResponseFactory();
         $streamFactory = new StreamFactory();
