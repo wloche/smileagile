@@ -21,6 +21,12 @@ abstract class Entity implements \ArrayAccess
 {
 
     /**
+     * @var string[] Fields never sent to a client, f.e. a password hash: left out by {@see self::toPublicArray()}.
+     * Each entity with secrets declares its own; {@see self::toArray()} keeps them (the mappers save with it).
+     */
+    public const SECRET_FIELDS = [];
+
+    /**
      * For Debug purpose only!
      *
      * @return string
@@ -41,6 +47,26 @@ abstract class Entity implements \ArrayAccess
     public function toJson(): string
     {
         return json_encode($this->toArray());
+    }
+
+    /**
+     * As sent to a client: without the {@see self::SECRET_FIELDS}
+     *
+     * @return array
+     */
+    final public function toPublicArray(): array
+    {
+        return array_diff_key($this->toArray(), array_flip(static::SECRET_FIELDS));
+    }
+
+    /**
+     * As sent to a client, in JSON: without the {@see self::SECRET_FIELDS}
+     *
+     * @return string
+     */
+    final public function toPublicJson(): string
+    {
+        return json_encode($this->toPublicArray());
     }
 
     /**
