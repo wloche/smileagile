@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) by @wloche | MCP, enhancement
 - [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey) by @wloche | MCP, enhancement, security
 
+### Fixed
+- [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
+
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
 > - MySQL 8.0.42 to 8.4.9
