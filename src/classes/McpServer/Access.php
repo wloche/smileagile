@@ -69,13 +69,14 @@ class Access
     }
 
     /**
-     * A survey the user may read (teams.surveys.canViewOwn on its team)
+     * A survey the user may read, or change (this privilege on its team)
      *
      * @param string $surveyUuid
+     * @param string $privilege teams.surveys.canViewOwn by default, f.e. teams.surveys.canUpdateOwn to close it
      *
      * @return \Surveys\Entity|null Null: not found, or not allowed
      */
-    public function survey(string $surveyUuid): ?\Surveys\Entity
+    public function survey(string $surveyUuid, string $privilege = 'teams.surveys.canViewOwn'): ?\Surveys\Entity
     {
         try {
             $survey = (new \Surveys\Mapper($this->db))->getByUuid($surveyUuid);
@@ -83,7 +84,7 @@ class Access
             return null;
         }
 
-        return $this->team($survey->getTeamId(), 'teams.surveys.canViewOwn') ? $survey : null;
+        return $this->team($survey->getTeamId(), $privilege) ? $survey : null;
     }
 
     /**

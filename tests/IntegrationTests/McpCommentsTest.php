@@ -9,7 +9,7 @@ namespace Tests\IntegrationTests;
 
 use Auth\Acl;
 use Core\Env;
-use McpServer\Tools;
+use McpServer\ReadOnlyTools;
 use Mcp\Exception\ToolCallException;
 use Tests\Core\IntegrationTest;
 use PHPUnit\Framework\Attributes\Depends;
@@ -112,7 +112,7 @@ class McpCommentsTest extends IntegrationTest
 
         $this->assertArrayHasKey('get_survey_comments', $tools);
         $this->assertTrue($tools['get_survey_comments']['annotations']['readOnlyHint']);
-        $this->assertStringContainsString(Tools::UNTRUSTED_NOTE, $tools['get_survey_comments']['description']);
+        $this->assertStringContainsString(ReadOnlyTools::UNTRUSTED_NOTE, $tools['get_survey_comments']['description']);
         $this->assertEquals(['survey_uuid'], $tools['get_survey_comments']['inputSchema']['required']);
     }
 
@@ -134,7 +134,7 @@ class McpCommentsTest extends IntegrationTest
         //--- Untrusted data, in its own field, with the note
         $this->assertEquals(['note', 'count', 'comments'], array_keys($result['data']['untrusted_voter_comments']));
         $untrusted = $result['data']['untrusted_voter_comments'];
-        $this->assertEquals(Tools::UNTRUSTED_NOTE, $untrusted['note']);
+        $this->assertEquals(ReadOnlyTools::UNTRUSTED_NOTE, $untrusted['note']);
 
         //--- Without the empty and blank comments, sorted by happiness; the injection is returned as plain text
         $this->assertEquals(2, $untrusted['count']);
@@ -318,7 +318,7 @@ class McpCommentsTest extends IntegrationTest
         $logged = count(self::accessLog($fixtures['closed']['survey_id']));
 
         try {
-            (new Tools(Env::getDb(), $this->_userId))->getSurveyComments($fixtures['closed']['uuid']);
+            (new ReadOnlyTools(Env::getDb(), $this->_userId))->getSurveyComments($fixtures['closed']['uuid']);
             $this->fail('The comments should be refused without a token');
         } catch (ToolCallException $e) {
             $this->assertEquals('This tool needs a personal access token', $e->getMessage());

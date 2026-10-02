@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Tools
+ * Class ReadOnlyTools
  *
  * @package McpServer
  */
@@ -14,7 +14,7 @@ use Mcp\Server\Builder;
 use PDO;
 
 /**
- * Class Tools
+ * Class ReadOnlyTools
  *
  * The read-only tools of the MCP server (#922), and the comments tool (#923).
  *
@@ -27,7 +27,7 @@ use PDO;
  *
  * @package McpServer
  */
-class Tools
+class ReadOnlyTools
 {
 
     /** @var int Maximum number of surveys or periods returned */
