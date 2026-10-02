@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) by @wloche | MCP, enhancement
 - [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey; create, revoke a public chart link) by @wloche | MCP, enhancement, security
 - [#926]: MCP phase 5: OAuth 2.1 for the web connectors (discovery, dynamic client registration, consent, PKCE) by @wloche | MCP, enhancement, security
+- [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) by @wloche | localization, UX, MCP
 
 ### Fixed
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart

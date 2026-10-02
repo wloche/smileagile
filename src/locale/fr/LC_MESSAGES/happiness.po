@@ -3189,3 +3189,9 @@ msgstr "Administration des utilisateurs"
 #~ "Désolé, une erreur est survenue lors de la mise à jour de ce sondage. Merci de "
 #~ "contacter votre administrateur avec le contexte et/ou réessayer dans quelques "
 #~ "minutes !"
+
+#. #928: who reads the comments, near the comment field of the vote page and in the documentation
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/vote.html.php:362
+msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
+msgstr "Tes commentaires sont lus par les responsables de ton équipe, qui peuvent analyser les résultats et les commentaires avec des outils d'IA. Les votes anonymes restent anonymes."

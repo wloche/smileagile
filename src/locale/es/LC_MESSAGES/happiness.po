@@ -1072,7 +1072,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:90 /tmp/cache/i18n/teams.html.php:111
 msgid "Comments"
-msgstr ""
+msgstr "Comentarios"
 
 #: /tmp/cache/i18n/teams.html.php:152
 msgid "Opened"
@@ -1407,3 +1407,9 @@ msgstr ""
 #: src/classes/Users/ViewsController.php:111
 msgid "Email validation"
 msgstr ""
+
+#. #928: who reads the comments, near the comment field of the vote page and in the documentation
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/vote.html.php:362
+msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
+msgstr "Tus comentarios los leen los responsables de tu equipo, que pueden analizar los resultados y los comentarios con herramientas de IA. Los votos anónimos siguen siendo anónimos."
