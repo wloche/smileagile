@@ -1,6 +1,6 @@
 <?php
 /**
- * Class McpToolsTest
+ * Class McpReadOnlyToolsTest
  *
  * @package Tests\IntegrationTests
  */
@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
- * Class McpToolsTest
+ * Class McpReadOnlyToolsTest
  *
  * The read-only tools of the MCP server (#922): data, access rules (another user, admin roles), no per-person data.
  *
@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
  *
  * @package Tests\IntegrationTests
  */
-class McpToolsTest extends IntegrationTest
+class McpReadOnlyToolsTest extends IntegrationTest
 {
     use McpClientTrait;
 
@@ -34,10 +34,10 @@ class McpToolsTest extends IntegrationTest
     private const USER_2 = 2;
 
     /** @var string Name of the fixtures */
-    private const NAME = 'McpToolsTest';
+    private const NAME = 'McpReadOnlyToolsTest';
 
     /** @var string A comment of a vote: must never be returned by these tools */
-    private const COMMENT = 'McpToolsTest secret comment';
+    private const COMMENT = 'McpReadOnlyToolsTest secret comment';
 
     /** @var string[] The tools of phase 2 */
     private const TOOLS = [

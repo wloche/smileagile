@@ -151,8 +151,8 @@ class Prompts
      */
     public function organizationReport(string $organization, int $periods = self::DEFAULT_PERIODS): array
     {
-        if ($periods < 1 || $periods > Tools::MAX_LIMIT) {
-            throw new PromptGetException('"periods" must be from 1 to ' . Tools::MAX_LIMIT);
+        if ($periods < 1 || $periods > ReadOnlyTools::MAX_LIMIT) {
+            throw new PromptGetException('"periods" must be from 1 to ' . ReadOnlyTools::MAX_LIMIT);
         }
 
         $entity = $this->organization($organization);
