@@ -22,8 +22,14 @@ class Mapper extends \Core\Mapper
 {
 
     /** @var string Columns returned to build an {@see Entity}: never the hash. Expired: compared in the database */
-    private const COLUMNS = 'api_token_id, user_id, name, token_prefix, scope, expires_on, last_used_on, revoked_on, created_on,
-        expires_on <= NOW() as is_expired';
+    private const COLUMNS = 'api_token_id, user_id, name, token_prefix, scope, oauth_client_id, expires_on, last_used_on, revoked_on,
+        created_on, expires_on <= NOW() as is_expired';
+
+    /** @var string Prefix shown for an OAuth consent: it has no usable token value */
+    public const OAUTH_PREFIX = 'OAuth';
+
+    /** @var int Days an OAuth consent lasts: the user consents again after */
+    public const OAUTH_EXPIRATION_DAYS = 90;
 
     /**
      * Create a token
@@ -126,7 +132,7 @@ class Mapper extends \Core\Mapper
     public function getActiveByToken(string $token): ?Entity
     {
         $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
-            where token_hash = :token_hash and revoked_on is null and expires_on > NOW()');
+            where token_hash = :token_hash and oauth_client_id is null and revoked_on is null and expires_on > NOW()');
         $stmt->execute(['token_hash' => Entity::hash($token)]);
 
         $row = $stmt->fetch();
@@ -135,7 +141,72 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Number of tokens a user can still use (not revoked, not expired)
+     * An OAuth consent that can be used (not revoked, not expired) (#926)
+     *
+     * @param int $id
+     * @param string $clientId The client of the access token: must be the consent's one
+     *
+     * @return Entity|null
+     *
+     * @throws Range
+     */
+    public function getActiveConsent(int $id, string $clientId): ?Entity
+    {
+        $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
+            where api_token_id = :id and oauth_client_id = :client_id and revoked_on is null and expires_on > NOW()');
+        $stmt->execute(['id' => $id, 'client_id' => $clientId]);
+
+        $row = $stmt->fetch();
+
+        return ($row === false) ? null : new Entity($row);
+    }
+
+    /**
+     * The user's consent to a client (#926): the active one, updated, or a new one
+     *
+     * Its token value is random and never shown: only the OAuth tokens issued for it are usable.
+     *
+     * @param int $userId
+     * @param string $clientId
+     * @param string $name The client's name
+     * @param string $scope
+     *
+     * @return int api_token_id
+     *
+     * @throws \Random\RandomException
+     */
+    public function consent(int $userId, string $clientId, string $name, string $scope): int
+    {
+        $stmt = $this->db->prepare('select api_token_id from api_token
+            where user_id = :user_id and oauth_client_id = :client_id and revoked_on is null and expires_on > NOW()
+            order by api_token_id desc limit 1');
+        $stmt->execute(['user_id' => $userId, 'client_id' => $clientId]);
+        $id = $stmt->fetchColumn();
+
+        if ($id !== false) {
+            $this->db->prepare('update api_token set scope = :scope, name = :name, updated_on = NOW() where api_token_id = :id')
+                ->execute(['scope' => $scope, 'name' => $name, 'id' => $id]);
+
+            return (int) $id;
+        }
+
+        $this->db->prepare('insert into api_token (user_id, name, token_hash, token_prefix, scope, oauth_client_id, expires_on)
+                values (:user_id, :name, :token_hash, :token_prefix, :scope, :client_id, NOW() + INTERVAL :days DAY)')
+            ->execute([
+                'user_id'      => $userId,
+                'name'         => $name,
+                'token_hash'   => Entity::generate()['hash'],
+                'token_prefix' => self::OAUTH_PREFIX,
+                'scope'        => $scope,
+                'client_id'    => $clientId,
+                'days'         => self::OAUTH_EXPIRATION_DAYS,
+            ]);
+
+        return (int) $this->db->lastInsertId();
+    }
+
+    /**
+     * Number of personal access tokens a user can still use (not revoked, not expired); not the OAuth consents
      *
      * @param int $userId
      *
@@ -144,7 +215,7 @@ class Mapper extends \Core\Mapper
     public function countActiveByUserId(int $userId): int
     {
         $stmt = $this->db->prepare('select count(*) from api_token
-            where user_id = :user_id and revoked_on is null and expires_on > NOW()');
+            where user_id = :user_id and oauth_client_id is null and revoked_on is null and expires_on > NOW()');
         $stmt->execute(['user_id' => $userId]);
 
         return (int) $stmt->fetchColumn();

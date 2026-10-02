@@ -67,7 +67,9 @@ class ApiTokens {
             //--- .text(): the names come from the users, never as HTML
             $("<tr>")
                 .append($("<td>").text(token.name))
-                .append($("<td>").append($("<code>").text(token.token_prefix + "…")))
+                .append($("<td>").append(token.is_oauth
+                    ? $("<span>").text(that.label("oauth")) // An OAuth consent (#926): no token value
+                    : $("<code>").text(token.token_prefix + "…")))
                 .append($("<td>").text(that.label(token.scope)))
                 .append($("<td>").append(status))
                 .append($("<td>").text(token.created_on || ""))

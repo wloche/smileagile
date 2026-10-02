@@ -14,7 +14,11 @@ USE `team_happiness` ;
 
 /* DROP THEM ALL */
 DROP TABLE IF EXISTS `team_happiness`.`mcp_access_log`;
+DROP TABLE IF EXISTS `team_happiness`.`oauth_refresh_token`;
+DROP TABLE IF EXISTS `team_happiness`.`oauth_access_token`;
+DROP TABLE IF EXISTS `team_happiness`.`oauth_auth_code`;
 DROP TABLE IF EXISTS `team_happiness`.`api_token`;
+DROP TABLE IF EXISTS `team_happiness`.`oauth_client`;
 DROP TABLE IF EXISTS `team_happiness`.`message_user`;
 DROP TABLE IF EXISTS `team_happiness`.`message`;
 DROP TABLE IF EXISTS `team_happiness`.`ownership`;
@@ -40,7 +44,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '17');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '18');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -234,6 +238,18 @@ CREATE TABLE `team_happiness`.`token` (
                                               unique (resource, organization_id)
 );
 
+CREATE TABLE `team_happiness`.`oauth_client` (
+                                              `client_id` VARCHAR(64) NOT NULL,
+                                              `name` VARCHAR(100) NOT NULL,
+                                              `redirect_uris` TEXT NOT NULL,
+                                              `created_ip` VARCHAR(45),
+
+                                              `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+
+                                              PRIMARY KEY (`client_id`),
+                                              INDEX `oauth_client_created_IDX` (`created_ip` ASC, `created_on` ASC)
+);
+
 CREATE TABLE `team_happiness`.`api_token` (
                                               `api_token_id` INT NOT NULL AUTO_INCREMENT,
                                               `user_id` INT NOT NULL,
@@ -241,6 +257,7 @@ CREATE TABLE `team_happiness`.`api_token` (
                                               `token_hash` CHAR(64) NOT NULL,
                                               `token_prefix` VARCHAR(16) NOT NULL,
                                               `scope` ENUM('read', 'write') NOT NULL DEFAULT 'read',
+                                              `oauth_client_id` VARCHAR(64),
 
                                               `expires_on` DATETIME NOT NULL,
                                               `last_used_on` DATETIME,
@@ -257,7 +274,40 @@ CREATE TABLE `team_happiness`.`api_token` (
                                               INDEX `api_token_user_IDX` (`user_id` ASC),
 
                                               constraint api_token_user_FK
-                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE,
+                                              constraint api_token_oauth_client_FK
+                                                  FOREIGN KEY (oauth_client_id) REFERENCES `oauth_client`(`client_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`oauth_auth_code` (
+                                              `identifier` VARCHAR(100) NOT NULL,
+                                              `api_token_id` INT NOT NULL,
+                                              `expires_on` DATETIME NOT NULL,
+                                              `revoked` BOOLEAN NOT NULL DEFAULT false,
+                                              PRIMARY KEY (`identifier`),
+                                              constraint oauth_auth_code_api_token_FK
+                                                  FOREIGN KEY (api_token_id) REFERENCES `api_token`(`api_token_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`oauth_access_token` (
+                                              `identifier` VARCHAR(100) NOT NULL,
+                                              `api_token_id` INT NOT NULL,
+                                              `expires_on` DATETIME NOT NULL,
+                                              `revoked` BOOLEAN NOT NULL DEFAULT false,
+                                              PRIMARY KEY (`identifier`),
+                                              constraint oauth_access_token_api_token_FK
+                                                  FOREIGN KEY (api_token_id) REFERENCES `api_token`(`api_token_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`oauth_refresh_token` (
+                                              `identifier` VARCHAR(100) NOT NULL,
+                                              `access_token_identifier` VARCHAR(100) NOT NULL,
+                                              `api_token_id` INT NOT NULL,
+                                              `expires_on` DATETIME NOT NULL,
+                                              `revoked` BOOLEAN NOT NULL DEFAULT false,
+                                              PRIMARY KEY (`identifier`),
+                                              constraint oauth_refresh_token_api_token_FK
+                                                  FOREIGN KEY (api_token_id) REFERENCES `api_token`(`api_token_id`) ON DELETE CASCADE
 );
 
 CREATE TABLE `team_happiness`.`mcp_access_log` (
