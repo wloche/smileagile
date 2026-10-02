@@ -183,7 +183,8 @@ class Acl extends LaminasAcl
             self::ROLE_ADMIN,
             null,
             [
-                'locales.canRead'
+                'locales.canRead',
+                'mcp.accessLogs.canRead', // MCP access log (#923)
             ]
         );
         $this->allow(
