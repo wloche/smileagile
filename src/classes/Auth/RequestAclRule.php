@@ -27,6 +27,11 @@ final class RequestAclRule implements RuleInterface
 {
     public function __invoke(ServerRequestInterface $request): bool
     {
+        //--- Already authenticated by a personal access token (/mcp): not by the JWT
+        if ($request->getAttribute(McpAccessTokenMiddleware::ATTRIBUTE) !== null) {
+            return false;
+        }
+
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
