@@ -765,10 +765,15 @@ Set them (a leading space keeps the command out of the zsh history), then delete
 - Changing a key logs every web connector out (its tokens can't be checked anymore): the users connect again from their AI assistant. The personal access tokens are not affected.
 
 ### 8.3 CloudFront: a behavior for `/mcp`
-The default behavior (step 3.1) already fits `/oauth/*` and `/.well-known/*`: no cache, `Host`, cookies and query strings forwarded. But **CloudFront removes the `Authorization` header of `GET` and `HEAD` requests unless it's part of the cache key** (it keeps it for `POST` and `DELETE`). The MCP clients mostly `POST`, but a `GET /mcp` would arrive without its token and get a `401`. So `/mcp` gets its own behavior, with the header in the cache key:
+The default behavior (step 3.1) already fits `/oauth/*` and `/.well-known/*`: no cache, `Host`, cookies and query strings forwarded. But **CloudFront removes the `Authorization` header of `GET` and `HEAD` requests unless it's part of the cache key** (it keeps it for `POST` and `DELETE`). The MCP clients mostly `POST`, but a `GET /mcp` (a client opening a stream) would arrive without its token and get a `401`, which a client may take for a rejected token, instead of the `405` it understands. So `/mcp` gets its own behavior, with a cache policy that has `Authorization` in its cache key.
 
-1. **Cache policy** (CloudFront → Policies → Cache → Create): name `smileagile-mcp`, TTL minimum **0**, maximum **1**, default **0**; cache key: headers **Include the following headers** → `Authorization`; query strings and cookies: none. With a default TTL of 0, nothing is cached (the app sends no `max-age`); and with the token in the cache key, two users would never share a response anyway.
-2. **Behavior** (distribution → Behaviors → Create): path pattern `/mcp`, origin: the Elastic Beanstalk instance, viewer protocol: Redirect HTTP to HTTPS, allowed methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE**, cache policy: `smileagile-mcp`, origin request policy: **AllViewerAndCloudFrontHeaders-2022-06** (as the default behavior).
+The distribution's CloudFront plan doesn't allow custom cache policies: use the AWS **managed** policy **`Amplify`** (`Managed-Amplify`). Its cache key has `Authorization`, `Host`, all the cookies and all the query strings (check it: CloudFront → Policies → Cache → Managed → Amplify).
+
+**Behavior** (distribution → Behaviors → Create): path pattern `/mcp`, origin: the Elastic Beanstalk instance, viewer protocol: Redirect HTTP to HTTPS, allowed methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE**, cache policy: **`Amplify`**, origin request policy: **AllViewerAndCloudFrontHeaders-2022-06** (as the default behavior).
+
+Why caching is not a concern: `Amplify` keeps a response 2 seconds by default, but CloudFront only caches `GET` and `HEAD`, never the MCP `POST` requests; the only cached answer is the `405` of a `GET /mcp`, for 2 seconds, and per token (it's in the cache key): two users never share a response.
+
+With a plan that allows custom cache policies, a tighter equivalent: a cache policy with TTL minimum **0**, maximum **1**, default **0**, and only `Authorization` in the cache key (no query strings nor cookies).
 
 ### 8.4 Deploy
 As step 2.7, with the 1.2 zip (`composer deploy`). The deploy runs `composer install` (new: `mcp/sdk`, `league/oauth2-server`, `league/html-to-markdown`) and the database upgrade.
