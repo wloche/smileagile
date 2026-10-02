@@ -8,8 +8,6 @@
 namespace McpServer;
 
 use Auth\Acl;
-use Core\Exception as CoreException;
-use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Mcp\Exception\ToolCallException;
 use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Builder;
@@ -20,8 +18,7 @@ use PDO;
  *
  * The read-only tools of the MCP server (#922), and the comments tool (#923).
  *
- * - Same access rules as the app: each tool loads the team, survey or organization, then checks it with Auth\Acl
- *   and the user's roles (incl. TEAMS.ADMIN / ORGANIZATIONS.ADMIN). Not found and not allowed give the same error.
+ * - Same access rules as the app ({@see Access}): not found and not allowed give the same error.
  * - Aggregated results only, computed by the database (COUNT, AVG): never a vote, nor who voted (`vote.teammate_id`).
  * - Comments only through get_survey_comments (#923): never who wrote them, returned as untrusted data, and each read
  *   is logged (`mcp_access_log`).
@@ -47,8 +44,8 @@ class Tools
     private $userId;
     /** @var int|null The personal access token, for the access log */
     private $apiTokenId;
-    /** @var \Roles\Entities|null Roles of the user, loaded once */
-    private $roles = null;
+    /** @var Access What the user may read */
+    private $access;
 
     /**
      * @param PDO $db
@@ -60,6 +57,7 @@ class Tools
         $this->db = $db;
         $this->userId = $userId;
         $this->apiTokenId = $apiTokenId;
+        $this->access = new Access($db, $userId);
     }
 
     /**
@@ -171,17 +169,10 @@ class Tools
      */
     public function listTeams(): array
     {
-        $teams = (new \Auth\ResourceFactory($this->db))->factory(Acl::RESOURCE_TEAMS, null, $this->userId);
-
-        $result = [];
-        if ($teams instanceof \Teams\Entities) {
-            /* @var $team \Teams\Entity */
-            foreach ($teams as $team) {
-                $result[] = ['team_id' => $team->getId(), 'name' => $team->getName()];
-            }
-        }
-
-        return $result;
+        return array_map(
+            static fn (\Teams\Entity $team): array => ['team_id' => $team->getId(), 'name' => $team->getName()],
+            $this->access->teams()
+        );
     }
 
     /**
@@ -400,22 +391,16 @@ class Tools
      */
     public function listOrganizations(): array
     {
-        $organizations = (new \Auth\ResourceFactory($this->db))->factory(Acl::RESOURCE_ORGANIZATIONS, null, $this->userId);
+        $teamsMapper = new \OrganizationsTeams\Mapper($this->db);
 
-        $result = [];
-        if ($organizations instanceof \Organizations\Entities) {
-            $teamsMapper = new \OrganizationsTeams\Mapper($this->db);
-            /* @var $organization \Organizations\Entity */
-            foreach ($organizations as $organization) {
-                $result[] = [
-                    'organization_id' => $organization->getId(),
-                    'name'            => $organization->getName(),
-                    'teams'           => count($teamsMapper->getTeamsByOrganization($organization)),
-                ];
-            }
-        }
-
-        return $result;
+        return array_map(
+            static fn (\Organizations\Entity $organization): array => [
+                'organization_id' => $organization->getId(),
+                'name'            => $organization->getName(),
+                'teams'           => count($teamsMapper->getTeamsByOrganization($organization)),
+            ],
+            $this->access->organizations()
+        );
     }
 
     /**
@@ -489,17 +474,7 @@ class Tools
      */
     private function readableTeam(int $teamId, string $privilege): \Teams\Entity
     {
-        try {
-            $team = (new \Teams\Mapper($this->db))->getById($teamId);
-        } catch (CoreException $e) {
-            $team = null;
-        }
-
-        if ($team === null || !$this->isAllowed($team, $privilege)) {
-            throw new ToolCallException("Team #$teamId not found");
-        }
-
-        return $team;
+        return $this->access->team($teamId, $privilege) ?? throw new ToolCallException("Team #$teamId not found");
     }
 
     /**
@@ -513,14 +488,7 @@ class Tools
      */
     private function readableSurvey(string $surveyUuid): \Surveys\Entity
     {
-        try {
-            $survey = (new \Surveys\Mapper($this->db))->getByUuid($surveyUuid);
-            $this->readableTeam($survey->getTeamId(), 'teams.surveys.canViewOwn');
-        } catch (CoreException | ToolCallException $e) {
-            throw new ToolCallException("Survey $surveyUuid not found");
-        }
-
-        return $survey;
+        return $this->access->survey($surveyUuid) ?? throw new ToolCallException("Survey $surveyUuid not found");
     }
 
     /**
@@ -534,41 +502,7 @@ class Tools
      */
     private function readableOrganization(int $organizationId): \Organizations\Entity
     {
-        try {
-            $organization = (new \Organizations\Mapper($this->db))->getById($organizationId);
-        } catch (CoreException $e) {
-            $organization = null;
-        }
-
-        if ($organization === null || !$this->isAllowed($organization, 'organizations.canReadOwn')) {
-            throw new ToolCallException("Organization #$organizationId not found");
-        }
-
-        return $organization;
-    }
-
-    /**
-     * Same check as Auth\AclMiddleware: one of the user's roles allows the privilege on the resource
-     *
-     * @param ResourceInterface $resource
-     * @param string $privilege
-     *
-     * @return bool
-     */
-    private function isAllowed(ResourceInterface $resource, string $privilege): bool
-    {
-        if ($this->roles === null) {
-            $this->roles = (new \Roles\Mapper($this->db))->getByUserId($this->userId);
-        }
-
-        $acl = new Acl();
-        foreach ($this->roles as $role) {
-            if ($acl->isAllowed($role, $resource, $privilege)) {
-                return true;
-            }
-        }
-
-        return false;
+        return $this->access->organization($organizationId) ?? throw new ToolCallException("Organization #$organizationId not found");
     }
 
     /**

@@ -57,6 +57,32 @@ The most recent first. Each entry: `created_on` (UTC), `tool`, `user` (ID, name,
 fetch('/api/mcp/access-logs?from=2026-10-01&limit=20').then(r => r.json()).then(console.table)
 ```
 
+### Resources
+In `McpServer\Resources` ([#924](https://github.com/wloche/team_happiness_service/issues/924)):
+
+| URI | Type | Content |
+|---|---|---|
+| `smileagile://teams/{team_id}/chart.png` | `image/png` (template) | The team's morale chart, as in the app: its last 10 closed surveys |
+| `smileagile://docs/documentation` | `text/markdown` | The documentation (`/views/guest/documentation`) |
+| `smileagile://docs/scrum-master-step-by-step` | `text/markdown` | The Scrum Master guide (`/views/guest/documentation/ScrumMaster-StepByStep`) |
+
+- **The chart** is drawn by the app's code (`Charts\Controller::drawGrid()`): the same image as `/views/teams/{id}/chart`, with the same access (`teams.canReadOwn`). Always **PNG**, the format AI clients display, also for a team whose chart is SVG in the app. Another user's team: the same "Resource not found" error as an unknown team.
+- **The documentation** is the content of the app's pages, rendered by Twig (English, the default locale) and converted to Markdown (`league/html-to-markdown`): no layout nor navigation, icons by their name (f.e. `[stop]`), absolute URLs for the screenshots.
+
+In Claude Code, mention a resource with `@`, f.e. `@smileagile-dev:smileagile://docs/scrum-master-step-by-step`.
+
+### Prompts
+In `McpServer\Prompts` ([#924](https://github.com/wloche/team_happiness_service/issues/924)): ready-made requests, in Claude Code as slash commands, f.e. `/mcp__smileagile-dev__prepare_retrospective Avengers`.
+
+| Prompt | Arguments | Asks the assistant for |
+|---|---|---|
+| `prepare_retrospective` | `team` | The trend, the results and comments of the last closed survey, the chart; then the morale, themes from the comments, 3 to 5 topics to raise and a retrospective format |
+| `sprint_health_check` | `team` | The participation of the open survey and the last sprints' morale: a short green / amber / red report. No comments |
+| `organization_report` | `organization`, `periods` (1–52, 8 by default) | The organization's trend and each team's: a report for management. No comments |
+
+- **`team` / `organization`: an ID or a name** (case insensitive), among the ones the user can read. Several with this name: an error listing their IDs.
+- **A prompt fetches no data**: it checks the team or organization can be read (same access as the tools), then tells the assistant which tools to call, so the tools' rules apply. The prompts reading comments repeat that they're untrusted data; the others say not to read them unless asked.
+
 ## Personal access tokens
 A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/current`): name, access (read only, or read and write), expiration (30 days, 90 days by default, 1 year). The token is shown **once**, right after its creation; the list then shows its first characters only (f.e. `sa_AbCd…`), its status, and when it was last used. A token can be revoked at any time.
 
@@ -129,12 +155,12 @@ Without Claude Code, with the [MCP Inspector](https://github.com/modelcontextpro
 # $token: a personal access token, created as above
 docker run --rm --network container:smileagile-web-dev node:current npx -y @modelcontextprotocol/inspector --cli http://localhost/mcp --transport http --header "Authorization: Bearer $token" --method tools/list
 ```
-`--method tools/call --tool-name list_teams` calls the tool.
+`--method tools/call --tool-name list_teams` calls the tool; `--method prompts/list`, `--method resources/list` and `--method resources/templates/list` list the prompts and resources.
 
 ## How it works
 - **`McpServer\Controller`** builds the MCP server for each request and hands it the PSR-7 request (`StreamableHttpTransport`). The namespace isn't `Mcp`: it's the SDK's own.
 - **Sessions**: the `initialize` handshake keeps a session between requests, stored in files (`FileSessionStore`, in the system temp folder). Lost when the instance is replaced: the client then starts a new session.
-- **Tools** (`McpServer\Tools`) query the database directly, with the app's ACL for the access (see [Tools](#tools)); the lists use `Auth\ResourceFactory`, as the app (see [#929](https://github.com/wloche/team_happiness_service/issues/929)).
+- **Tools** (`McpServer\Tools`) query the database directly; **resources** (`McpServer\Resources`) reuse the app's chart and pages; **prompts** (`McpServer\Prompts`) only build messages. All three check the access with `McpServer\Access`: the app's ACL and the user's roles, the lists with `Auth\ResourceFactory` as the app (see [#929](https://github.com/wloche/team_happiness_service/issues/929)).
 - **Route**: `Core\Routes\Root`, permission `mcp.canUse`.
 - **`Auth\McpAccessTokenMiddleware`** authenticates the `mcp.canUse` routes with a personal access token, before the JWT middleware (`Auth\RequestAclRule` then steps aside). It sets the request's `token` attribute as the JWT middleware does, so `Auth\AclMiddleware` applies the same ACL. Module `ApiTokens` (`Entity`, `Mapper`, `ApiController`, `Routes`), table `api_token` (database version 15). Table `mcp_access_log` (database version 16, [#923](https://github.com/wloche/team_happiness_service/issues/923)): `McpServer\AccessLog` (`Mapper`, `ApiController`), routes in `McpServer\Routes`.
 
@@ -157,7 +183,7 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 | 1. Personal access tokens ✅ | [#921](https://github.com/wloche/team_happiness_service/issues/921) |
 | 2. Read-only tools ✅ | [#922](https://github.com/wloche/team_happiness_service/issues/922) |
 | 2. Comments tool (untrusted text, access log) ✅ | [#923](https://github.com/wloche/team_happiness_service/issues/923) |
-| 3. Resources and prompts | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
+| 3. Resources and prompts ✅ | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
 | 4. Write tools | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
 | 5. OAuth 2.1 (on demand) | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
 | 6. Documentation and release | [#927](https://github.com/wloche/team_happiness_service/issues/927) |

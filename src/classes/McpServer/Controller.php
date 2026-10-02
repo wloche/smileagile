@@ -21,7 +21,8 @@ use Slim\Psr7\Factory\StreamFactory;
 /**
  * Class Controller
  *
- * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see Tools}.
+ * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see Tools}, the resources in
+ * {@see Resources}, the prompts in {@see Prompts}.
  *
  * @see https://github.com/wloche/team_happiness_service/issues/920
  *
@@ -51,7 +52,12 @@ class Controller extends \Core\Controller
         $builder = Server::builder()
             ->setServerInfo(Env::getName(), Env::getVersion())
             ->setSession(new FileSessionStore(sys_get_temp_dir() . DIRECTORY_SEPARATOR . self::SESSIONS_FOLDER));
-        $server = (new Tools($this->getModule('db'), $userId, $apiToken instanceof \ApiTokens\Entity ? $apiToken->getId() : null))->register($builder)->build();
+        $db = $this->getModule('db');
+        $access = new Access($db, $userId);
+        (new Tools($db, $userId, $apiToken instanceof \ApiTokens\Entity ? $apiToken->getId() : null))->register($builder);
+        (new Resources($db, $access, $this->getModule('view')))->register($builder);
+        (new Prompts($access))->register($builder);
+        $server = $builder->build();
 
         $responseFactory = new ResponseFactory();
         $streamFactory = new StreamFactory();
