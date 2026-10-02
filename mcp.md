@@ -1,7 +1,7 @@
 # MCP server
 SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI assistant (Claude Code, Claude Desktop, Cursor…) can read the morale data of the user's teams.
 
-> Status: dev only. Done: the spike ([#920](https://github.com/wloche/team_happiness_service/issues/920)), the personal access tokens ([#921](https://github.com/wloche/team_happiness_service/issues/921)) and the read-only tools ([#922](https://github.com/wloche/team_happiness_service/issues/922)). The plan, phase by phase, is in the epic [#919](https://github.com/wloche/team_happiness_service/issues/919).
+> Status: dev only, released with 1.2. Done: phases 0 to 5 (personal access tokens, read-only and write tools, comments, resources, prompts, OAuth). The plan, phase by phase, is in the epic [#919](https://github.com/wloche/team_happiness_service/issues/919).
 
 ## Overview
 | | |
@@ -9,7 +9,7 @@ SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI as
 | Endpoint | `/mcp` (`POST`, `GET`, `DELETE`), f.e. `http://localhost:8080/mcp` in dev |
 | Transport | Streamable HTTP, plain JSON responses (no long-lived streams) |
 | Protocol | `2025-11-25` (`initialize` handshake) and the stateless `2026-07-28` revision |
-| Authentication | `Authorization: Bearer sa_…`: a [personal access token](#personal-access-tokens), and only that (not the login JWT, nor the `token` cookie) |
+| Authentication | `Authorization: Bearer …`: a [personal access token](#personal-access-tokens) (`sa_…`), or an [OAuth](#oauth-web-connectors) access token for the web connectors; not the login JWT, nor the `token` cookie |
 | Library | Official PHP SDK [`mcp/sdk`](https://github.com/modelcontextprotocol/php-sdk) `^0.8.1` (PHP Foundation + Symfony) |
 
 ### Read-only tools
@@ -110,6 +110,42 @@ A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/cur
 | `POST /api/users/current/tokens` | Create one: `{"name": "…", "scope": "read"\|"write", "expires_in_days": 1…365}`; the value is in the response (`token`), and only there. `422` with 10 active tokens already |
 | `DELETE /api/users/current/tokens/{id}` | Revoke it (`404` if unknown, already revoked, or another user's) |
 
+## OAuth (web connectors)
+For the clients that can't take a personal access token, f.e. the web connectors of claude.ai or ChatGPT ([#926](https://github.com/wloche/team_happiness_service/issues/926)), per the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization). Built with [`league/oauth2-server`](https://oauth2.thephpleague.com) `^9.4`, in `OAuth\` (`Controller`, `Server`, `Keys`, `Repositories`, `Entities`).
+
+| Endpoint | |
+|---|---|
+| `GET /.well-known/oauth-protected-resource[/mcp]` | Protected resource metadata (RFC 9728): the resource `…/mcp`, its authorization server, the scopes `read` and `write` |
+| `GET /.well-known/oauth-authorization-server` | Authorization server metadata (RFC 8414) |
+| `POST /oauth/register` | Dynamic client registration (RFC 7591): public clients only (`token_endpoint_auth_method: none`), 1 to 5 redirect URIs, https or http on the loopback, no fragment. 20 per IP and per hour |
+| `GET /oauth/authorize` | Login, then the consent page; `POST`: the user's answer |
+| `POST /oauth/token` | The authorization code (with its PKCE verifier) or a refresh token, for tokens |
+
+`/mcp` without a valid token answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`: that's how a client discovers the rest.
+
+**The flow**: the client registers, sends the user to `/oauth/authorize` (authorization code, PKCE **S256** only), the user logs in and allows the access on the consent page, the client exchanges the code for an access token (1 hour) and a refresh token (30 days, rotated: single use), then calls `/mcp` with the access token.
+
+**A consent is an `api_token` row** (`oauth_client_id` set, prefix `OAuth`, no usable token value): the user, the scope chosen on the consent page (`write` only if the client asks for it **and** the user ticks "Also allow changes"), 90 days. The codes and tokens are issued for it (league's "user" is the consent's `api_token_id`), so an OAuth access has everything a personal token has: the same tools and permissions, the rate limit, the access log, and **the revocation in My Profile** (listed as "Connected (OAuth)"), which also stops its access and refresh tokens. Consenting again to the same client updates the consent. Database version 18 (`upgrade-00018.sql`): `oauth_client`, `oauth_auth_code`, `oauth_access_token`, `oauth_refresh_token`, `api_token.oauth_client_id`.
+
+**The login cookie is `SameSite=strict`**: the browser doesn't send it when coming from the client's site. `/oauth/authorize` then reloads itself once from SmileAgile (`_bounce=1`), and only if the user still isn't logged in, sends them to the login page, back after (`back_uri`).
+
+**Secrets**, environment variables mandatory in production (`OAuth\Keys`); without them, the OAuth endpoints and OAuth access tokens fail, the personal access tokens keep working:
+- `OAUTH_PRIVATE_KEY`: RSA private key (PEM, `\n` accepted for the line breaks), signs the access tokens. `openssl genrsa 2048`
+- `OAUTH_ENCRYPTION_KEY`: 32 characters at least, encrypts the codes and refresh tokens. `openssl rand -base64 32`
+
+Outside production, without them: a key generated once in the system temp folder (`smileagile-oauth-dev.key`) and a fixed encryption key.
+
+**Security review** (acceptance criteria of #926):
+- Public clients only, no secret to leak; PKCE required, `S256` only (league's default `plain` refused); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252); an unknown client or redirect URI gets an error page, never a redirect.
+- Anyone can register a client, with any name: the consent page shows the **host it redirects to**, and the name is escaped (outside the `trans` tag, which doesn't escape).
+- Consent: the answer is a `POST` with a token binding the user, the request's parameters and the time (HMAC, 10 minutes), on top of the `SameSite=strict` cookie (CSRF); the page can't be framed (`X-Frame-Options: DENY`). The user needs the same roles as for `/mcp` (`TEAMS.OWNER` or `ORGANIZATIONS.OWNER`).
+- The login cookie is checked as the JWT middleware does (signature, expiry), plus its issuer.
+- Unknown scopes (f.e. `offline_access`) are ignored, not granted; the scope comes from the consent, whatever the token says. The `resource` parameter (RFC 8707), if sent, must be this server's `/mcp`.
+- Access tokens: JWT signed RS256, checked on every request (signature, expiry, revoked), then their consent (active, same client).
+- Not done: client ID metadata documents (the newest spec's preferred registration), the token revocation endpoint (RFC 7009; the user revokes in My Profile), the cleanup of expired codes and tokens.
+
+**To test it**: the web connectors need a public HTTPS server, so on UAT or production: in claude.ai, Settings → Connectors → Add custom connector, URL `https://www.smileagile.io/mcp`. In dev, `OAuthTest` plays the whole flow as a client does.
+
 ## Testing
 ### With Claude Code
 Against the dev environment (`make dev`).
@@ -186,7 +222,7 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 - **ACL**: the `mcp.canUse` privilege, granted to `TEAMS.OWNER` and `ORGANIZATIONS.OWNER` on the `null` resource (route level, as `locales.canRead`): a user without these roles gets a `403`. The tools then check the ownership of what they read.
 - **No valid token**: `401` JSON (not the redirect to the login page of the views).
 - **DNS rebinding / CORS**: the SDK middlewares, the allowed hosts are `Env::getRelaxedHosts()` (incl. `www.smileagile.io`; the SDK default is localhost only). A foreign `Origin` gets a `403`.
-- **Personal access tokens only** on `/mcp`: the login JWT and the `token` cookie get a `401`.
+- **Personal access tokens or OAuth access tokens** on `/mcp` (see [OAuth](#oauth-web-connectors)): the login JWT and the `token` cookie get a `401`.
 - **Only the SHA-256 hash** of a token is stored (`api_token.token_hash`), plus its first characters to recognize it. Tokens start with `sa_`.
 - **Checked on every request**: unknown, revoked or expired → `401`. The expiration is compared in the database (`NOW()`, UTC); the dates shown in the profile are UTC.
 - **Rate limit**: 120 requests per token and per minute, then `429` with `Retry-After: 60`.
@@ -203,5 +239,5 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 | 2. Comments tool (untrusted text, access log) ✅ | [#923](https://github.com/wloche/team_happiness_service/issues/923) |
 | 3. Resources and prompts ✅ | [#924](https://github.com/wloche/team_happiness_service/issues/924) |
 | 4. Write tools ✅ | [#925](https://github.com/wloche/team_happiness_service/issues/925) |
-| 5. OAuth 2.1 (on demand) | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
+| 5. OAuth 2.1 (web connectors) ✅ | [#926](https://github.com/wloche/team_happiness_service/issues/926) |
 | 6. Documentation and release | [#927](https://github.com/wloche/team_happiness_service/issues/927) |

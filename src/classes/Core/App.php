@@ -137,8 +137,15 @@ class App
                 $response = $app->getResponseFactory()->createResponse(401);
                 $uri = $request->getUri();
 
-                if (strpos((string) $uri, '/api/') !== false || $uri->getPath() === '/mcp') {
-                    //--- API or MCP request => JSON (an MCP client expects a 401, not the login page)
+                if ($uri->getPath() === '/mcp') {
+                    //--- MCP request => JSON, and where to get a token: OAuth discovery (#926)
+                    return $response
+                        ->withHeader('Content-Type', 'application/json')
+                        ->withHeader('WWW-Authenticate', 'Bearer resource_metadata="'
+                            . \OAuth\Controller::baseUrl($request) . '/.well-known/oauth-protected-resource/mcp"');
+                }
+                if (strpos((string) $uri, '/api/') !== false) {
+                    //--- API request => JSON
                     return $response->withHeader('Content-Type', 'application/json');
                 }
 
@@ -198,6 +205,7 @@ class App
     private function _setRoutes(\Slim\App $app): void
     {
         $app->group('', Routes\Root::class . ':views');
+        $app->group('', \OAuth\Routes::class . ':views');
         $app->group('/views', Routes\Guest::class . ':views');
         $app->group('/views', \Teams\Routes::class . ':views');
         $app->group('/views', Routes\Users::class . ':views');

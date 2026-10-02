@@ -66,6 +66,8 @@ class Entity extends DatabaseEntity
     protected $created_on;
     /** @var bool Expired, as computed by the database (never compared in PHP: time zones) */
     protected $is_expired = false;
+    /** @var string|null The OAuth client of a consent (#926); null for a personal access token */
+    protected $oauth_client_id = null;
 
     /**
      * Entity constructor
@@ -86,6 +88,7 @@ class Entity extends DatabaseEntity
         $this->revoked_on = $data['revoked_on'] ?? null;
         $this->created_on = $data['created_on'] ?? null;
         $this->is_expired = (bool) ($data['is_expired'] ?? false);
+        $this->oauth_client_id = $data['oauth_client_id'] ?? null;
     }
 
     /**
@@ -163,6 +166,16 @@ class Entity extends DatabaseEntity
     }
 
     /**
+     * The OAuth client of a consent (#926)
+     *
+     * @return string|null Null for a personal access token
+     */
+    public function getOAuthClientId(): ?string
+    {
+        return $this->oauth_client_id;
+    }
+
+    /**
      * Can the token be used for the write tools?
      *
      * @return bool
@@ -199,6 +212,7 @@ class Entity extends DatabaseEntity
                     'name'         => $this->getName(),
                     'token_prefix' => $this->token_prefix,
                     'scope'        => $this->getScope(),
+                    'is_oauth'     => $this->oauth_client_id !== null,
                     'status'       => $this->getStatus(),
                     'expires_on'   => $this->expires_on,
                     'last_used_on' => $this->last_used_on,
