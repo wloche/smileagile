@@ -126,6 +126,9 @@ class App
             [ new \Auth\RequestAclRule() ]
         ));
 
+        //--- MCP server (/mcp): personal access tokens only, checked before the JWT middleware (#921)
+        $app->addMiddleware(new \Auth\McpAccessTokenMiddleware($container));
+
         //--- JWT missing or invalid: JSON for the API, login page for the views
         $app->add(function (ServerRequestInterface $request, RequestHandlerInterface $handler) use ($app) {
             try {
@@ -134,6 +137,13 @@ class App
                 $response = $app->getResponseFactory()->createResponse(401);
                 $uri = $request->getUri();
 
+                if ($uri->getPath() === '/mcp') {
+                    //--- MCP request => JSON, and where to get a token: OAuth discovery (#926)
+                    return $response
+                        ->withHeader('Content-Type', 'application/json')
+                        ->withHeader('WWW-Authenticate', 'Bearer resource_metadata="'
+                            . \Core\Request::baseUrl($request) . '/.well-known/oauth-protected-resource/mcp"');
+                }
                 if (strpos((string) $uri, '/api/') !== false) {
                     //--- API request => JSON
                     return $response->withHeader('Content-Type', 'application/json');
@@ -195,6 +205,7 @@ class App
     private function _setRoutes(\Slim\App $app): void
     {
         $app->group('', Routes\Root::class . ':views');
+        $app->group('', \OAuth\Routes::class . ':views');
         $app->group('/views', Routes\Guest::class . ':views');
         $app->group('/views', \Teams\Routes::class . ':views');
         $app->group('/views', Routes\Users::class . ':views');
@@ -215,6 +226,8 @@ class App
         $app->group('/api', \Settings\Routes::class . ':api');
         $app->group('/api', \Messages\Routes::class . ':api');
         $app->group('/api', \Tokens\Routes::class . ':api');
+        $app->group('/api', \ApiTokens\Routes::class . ':api');
+        $app->group('/api', \McpServer\Routes::class . ':api');
     }
 
     /**

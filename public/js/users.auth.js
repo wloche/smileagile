@@ -89,7 +89,37 @@ class UsersAuth {
         $("form[name=survey]").hide();
 
         //--- Back to the requested URI
-        window.location.href = this.getUrlParam('back_uri', '/views/teams');
+        window.location.href = this.getBackUri('/views/teams');
+    }
+
+    /**
+     * back_uri, only when it is a path on this site (no open redirect, #942), defaultValue otherwise.
+     * The query string is kept (OAuth authorize flow).
+     */
+    getBackUri(defaultValue) {
+        let backUri;
+        try {
+            backUri = this.getUrlParam('back_uri', defaultValue);
+        } catch (e) {
+            return defaultValue; // Malformed URI sequence
+        }
+
+        if (typeof backUri !== 'string' || !backUri.startsWith('/')
+            || backUri.startsWith('//') || backUri.startsWith('/\\')) {
+            return defaultValue;
+        }
+
+        let url;
+        try {
+            url = new URL(backUri, window.location.origin);
+        } catch (e) {
+            return defaultValue;
+        }
+        if (url.origin !== window.location.origin) {
+            return defaultValue;
+        }
+
+        return url.pathname + url.search + url.hash;
     }
 
     init() {

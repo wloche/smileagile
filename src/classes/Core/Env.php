@@ -21,11 +21,14 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 1;
     /** @var int Minor version */
-    private const VERSION_MINOR = 1;
+    private const VERSION_MINOR = 2;
     /** @var int Patch version */
-    private const VERSION_PATCH = 5;
+    private const VERSION_PATCH = 0;
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
+
+    /** @var string Default Open Graph image (web path from /public) of the pages without a specific one */
+    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-en-v4.png';
 
     /** @var string Internal environment tag: DEV */
     private const _DEV = 'dev';
@@ -114,7 +117,12 @@ class Env
      */
     public static function getRelaxedHosts(): array
     {
-        return [ 'localhost', '127.0.0.1', Settings::getInstance()->host->domain_name, 'smileagile-prod-php7.us-east-1.elasticbeanstalk.com', 'smileagile-graviton-prod.us-east-1.elasticbeanstalk.com' ];
+        return [
+            'localhost',
+            '127.0.0.1',
+            Settings::getInstance()->host->domain_name,
+            'Smileagile-prod-env.eba-afu9wgkr.us-east-1.elasticbeanstalk.com'
+        ];
     }
 
     /**
@@ -169,6 +177,15 @@ class Env
     public static function getCommonFolder(): string
     {
         return self::COMMON_FOLDER;
+    }
+
+    /**
+     * Get the default Open Graph image (web path from /public)
+     * @return string
+     */
+    public static function getDefaultOgImage(): string
+    {
+        return self::DEFAULT_OG_IMAGE;
     }
 
     /**

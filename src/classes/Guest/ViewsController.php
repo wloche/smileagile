@@ -98,6 +98,25 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the MCP step by step doc: connect an AI assistant (#927)
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function mcpStepByStep(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.mcp-step-by-step.html', [
+            'page_title' => _('AI assistants (MCP) step by step'),
+            'mcp_url'    => \Core\Request::baseUrl($request) . '/mcp',
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the contact
      *
      * @param Request  $request

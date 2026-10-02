@@ -175,6 +175,7 @@ The app reads these environment variables (`src/classes/Core/Env.php`):
 | `RDS_USERNAME` / `RDS_PASSWORD` | The app's MySQL user | The database name is hardcoded: `team_happiness` |
 | `JWT_SECRET` | At least **32 characters** | `lcobucci/jwt` 5 and `firebase/php-jwt` 7 reject shorter keys: nobody could log in |
 | `PWD_PEPPER` | **The same value as before** | A different pepper makes **every existing password invalid** |
+| `SMTP_USERNAME` / `SMTP_PASSWORD` | The **Amazon SES SMTP credentials** (not an AWS access key) | Missing or wrong: no email (sign-up, email validation, password reset); see step 2.8, *Emails* |
 
 If the environment still exists, save its current values. First find its name and application (step 2.1 has more details):
 ```bash
@@ -457,7 +458,7 @@ Console: Configuration → **Capacity**, **Monitoring**, **Managed updates**.
 ### 2.6 Environment properties
 Set the secrets from step 0.3 (this restarts the app). Start the command with a space so zsh doesn't save it in the history (with `setopt HIST_IGNORE_SPACE`):
 ```bash
- eb setenv RDS_HOSTNAME=<endpoint from step 1.4> RDS_PORT=3306 RDS_USERNAME=<user> RDS_PASSWORD=<password> JWT_SECRET=<32+ characters> PWD_PEPPER=<same value as before>
+ eb setenv RDS_HOSTNAME=<endpoint from step 1.4> RDS_PORT=3306 RDS_USERNAME=<user> RDS_PASSWORD=<password> JWT_SECRET=<32+ characters> PWD_PEPPER=<same value as before> SMTP_USERNAME=<SES SMTP user> SMTP_PASSWORD=<SES SMTP password>
 ```
 Console: Configuration → **Updates, monitoring, and logging** → Environment properties.
 
@@ -530,9 +531,6 @@ locale -a | grep -E "de_DE|es_ES|fr_FR|hi_IN|ru_RU|sr_RS|te_IN"
 ```bash
 curl -s http://localhost/health
 ```
-```bash
-ls -l /usr/sbin/sendmail
-```
 
 | Check | Expected | If not |
 |---|---|---|
@@ -540,7 +538,7 @@ ls -l /usr/sbin/sendmail
 | `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
 | `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
 | `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
-| `/usr/sbin/sendmail` | exists | Emails (sign-up, password reset) fail (see below) |
+| Emails | A "Forgotten password" email arrives | See *Emails* below |
 
 **Missing locales.** gettext only translates languages whose system locale is installed. On Amazon Linux 2023, add `.ebextensions/05_locales.config` to the project (then tag and build a new release):
 ```yaml
@@ -555,7 +553,26 @@ packages:
     glibc-langpack-te: []
 ```
 
-**No `sendmail`.** PHPMailer uses PHP's `mail()`, which needs a local mail transfer agent. Amazon Linux 2023 has none by default, and EC2 blocks outgoing port 25 by default anyway. The reliable and cheap option is **Amazon SES** (a few cents per 1,000 emails) with PHPMailer in SMTP mode: that's a code change for a next version.
+**Emails.** The app sends them through **Amazon SES over SMTP** (`Core\Settings::setMailServer()`): `email-smtp.us-east-1.amazonaws.com`, port 587, STARTTLS, logged in with `SMTP_USERNAME` / `SMTP_PASSWORD`, from `no-reply@smileagile.io`. No `sendmail` on the instance is needed. SES needs:
+- **Production access** (out of the sandbox, which only delivers to verified addresses), sending enabled:
+  ```bash
+  aws sesv2 get-account --region us-east-1 --query "{SendingEnabled:SendingEnabled,ProductionAccess:ProductionAccessEnabled,Sent24h:SendQuota.SentLast24Hours}" --output table
+  ```
+- **The `smileagile.io` domain verified**: Easy DKIM, three `CNAME` records `<token>._domainkey.smileagile.io` in Route 53; and the custom MAIL FROM domain `no-reply.smileagile.io` (an `MX` to `feedback-smtp.us-east-1.amazonses.com` and an SPF `TXT` `v=spf1 include:amazonses.com ~all`):
+  ```bash
+  aws sesv2 get-email-identity --email-identity smileagile.io --region us-east-1 --query "{Verification:VerificationStatus,Dkim:DkimAttributes.Status,MailFrom:MailFromAttributes.MailFromDomainStatus,OnMxFailure:MailFromAttributes.BehaviorOnMxFailure,LastChecked:VerificationInfo.LastCheckedTimestamp,Error:VerificationInfo.ErrorType}" --output table
+  ```
+  Expected: `SUCCESS` everywhere.
+- **SMTP credentials**: SES console → SMTP settings → Create SMTP credentials (an IAM user allowed to send; its SMTP password is derived from its secret key, not the secret key itself).
+
+**SES marked the domain `FAILED`** (what stopped the emails until 2026-10-02, #954): on 2026-01-28, SES got a DNS error (`DNS_SERVER_ERROR`) while rechecking the DKIM records, marked the domain and its MAIL FROM `FAILED`, and **stopped checking**, even once the DNS was right again. Every email was then rejected: `554 Message rejected: Email address is not verified … no-reply@smileagile.io` in `/var/log/php-fpm/www-error.log` (the app's own log only says `Message could not be sent`). Check that the records are in DNS, then restart both checks:
+```bash
+dig +short CNAME <token>._domainkey.smileagile.io
+dig +short MX no-reply.smileagile.io
+aws ses verify-domain-dkim --domain smileagile.io --region us-east-1
+aws ses set-identity-mail-from-domain --identity smileagile.io --mail-from-domain no-reply.smileagile.io --behavior-on-mx-failure UseDefaultValue --region us-east-1
+```
+The tokens come from the `get-email-identity` command above (`DkimAttributes.Tokens`); the statuses go `PENDING`, then `SUCCESS` within minutes. `UseDefaultValue`: if the MAIL FROM check fails again, SES sends from its own `amazonses.com` domain instead of rejecting every email.
 
 ---
 
@@ -621,7 +638,7 @@ Load-balanced environment with an HTTPS listener (port 443) using the ACM certif
 | Log in with an existing account | Works: `PWD_PEPPER` and `JWT_SECRET` are right |
 | A survey vote page with `?lang=hi`, `?lang=de`, `?lang=te` | Translated (Hindi, German, Telugu) |
 | A team chart | The chart is displayed |
-| "Forgotten password" | The email arrives (see the `sendmail` check in step 2.8) |
+| "Forgotten password" | The email arrives (step 2.8, *Emails*) |
 | `eb health` | Ok / green |
 
 No database still on MySQL 8.0 (Extended Support):
@@ -710,6 +727,60 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `Insecure use of middleware over HTTP denied by configuration` | Plain HTTP with a host name not in `Env::getRelaxedHosts()` | Use `www.smileagile.io` through CloudFront; for a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
 | Nobody can log in, "invalid password" | `PWD_PEPPER` differs from the old value | Put back the old value (step 0.3) |
 | Pages stay in English | System locales missing | Step 2.8, `05_locales.config` |
-| No emails | No `sendmail` on the instance | Step 2.8, Amazon SES |
+| No emails; `554 Message rejected: Email address is not verified` in `/var/log/php-fpm/www-error.log` | The SES identity `smileagile.io` is `FAILED` (f.e. after a DNS error, SES stops checking) | Step 2.8, *Emails*: restart the DKIM and MAIL FROM checks |
+| No emails; `Could not authenticate` (`535`) in the same log | Wrong or missing `SMTP_USERNAME` / `SMTP_PASSWORD` | Step 0.3; new SES SMTP credentials if lost |
+| No emails, only to some addresses | They're on the SES suppression list (earlier bounces or complaints) | `aws sesv2 list-suppressed-destinations --region us-east-1`; remove an address with `delete-suppressed-destination` |
 | Uploaded team pictures disappear | Stored on the instance (`public/images/teams`), lost when it's replaced or redeployed | Known issue #383 (EFS); keep a copy of the pictures |
 | Cost suddenly high | MySQL still 8.0 (Extended Support), load balancer, NAT gateway | Step 4 (`describe-db-instances`), step 5 |
+
+---
+
+## 8. Release 1.2: the MCP server
+Version 1.2 adds the MCP server: AI assistants (Claude Code, Cursor, claude.ai…) read the teams' data with the user's permissions (`mcp.md`, and the public page `/views/guest/documentation/MCP-StepByStep`). Same instance, same database, same CloudFront distribution; three things change: the database schema, two secrets, one CloudFront behavior.
+
+### 8.1 Before the deploy
+A manual snapshot: the deploy upgrades the database from version **14 to 18** (`.ebextensions/24_update_database.sh` applies `scripts/database/upgrades/upgrade-00015.sql` to `upgrade-00018.sql`: the personal access tokens, the MCP access log, OAuth).
+```bash
+aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-before-1-2
+aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-before-1-2
+```
+
+### 8.2 The OAuth secrets
+For the web connectors (claude.ai, ChatGPT…), the app is an OAuth server: it needs an RSA key to sign the access tokens, and a key to encrypt the codes and refresh tokens (`OAuth\Keys`). Without them, OAuth fails and the personal access tokens keep working.
+
+Generate them, the private key on one line (`\n` for the line breaks, which the app turns back into line breaks):
+```bash
+openssl genrsa 2048 2>/dev/null | awk '{printf "%s\\n", $0}' > ~/smileagile-oauth-private-key.txt
+openssl rand -base64 32 > ~/smileagile-oauth-encryption-key.txt
+```
+Set them (a leading space keeps the command out of the zsh history), then delete the files once they're in your password manager:
+```bash
+ eb setenv OAUTH_PRIVATE_KEY="$(cat ~/smileagile-oauth-private-key.txt)" OAUTH_ENCRYPTION_KEY="$(cat ~/smileagile-oauth-encryption-key.txt)"
+```
+- Elastic Beanstalk limits **all the environment properties together to 4,096 bytes**: the private key takes about 1,700, the other secrets about 300.
+- Changing a key logs every web connector out (its tokens can't be checked anymore): the users connect again from their AI assistant. The personal access tokens are not affected.
+
+### 8.3 CloudFront: a behavior for `/mcp`
+The default behavior (step 3.1) already fits `/oauth/*` and `/.well-known/*`: no cache, `Host`, cookies and query strings forwarded. But **CloudFront removes the `Authorization` header of `GET` and `HEAD` requests unless it's part of the cache key** (it keeps it for `POST` and `DELETE`). The MCP clients mostly `POST`, but a `GET /mcp` would arrive without its token and get a `401`. So `/mcp` gets its own behavior, with the header in the cache key:
+
+1. **Cache policy** (CloudFront → Policies → Cache → Create): name `smileagile-mcp`, TTL minimum **0**, maximum **1**, default **0**; cache key: headers **Include the following headers** → `Authorization`; query strings and cookies: none. With a default TTL of 0, nothing is cached (the app sends no `max-age`); and with the token in the cache key, two users would never share a response anyway.
+2. **Behavior** (distribution → Behaviors → Create): path pattern `/mcp`, origin: the Elastic Beanstalk instance, viewer protocol: Redirect HTTP to HTTPS, allowed methods: **GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE**, cache policy: `smileagile-mcp`, origin request policy: **AllViewerAndCloudFrontHeaders-2022-06** (as the default behavior).
+
+### 8.4 Deploy
+As step 2.7, with the 1.2 zip (`composer deploy`). The deploy runs `composer install` (new: `mcp/sdk`, `league/oauth2-server`, `league/html-to-markdown`) and the database upgrade.
+
+### 8.5 Check
+| Check | Expected |
+|---|---|
+| `curl -s https://www.smileagile.io/health` | `"version":"1.2.0"`, database version `18` |
+| `curl -s https://www.smileagile.io/.well-known/oauth-protected-resource/mcp` | `"resource":"https://www.smileagile.io/mcp"` (`https`: `X-Forwarded-Proto` is right) |
+| `curl -si -X POST https://www.smileagile.io/mcp` | `401`, `WWW-Authenticate: Bearer resource_metadata="https://www.smileagile.io/.well-known/oauth-protected-resource/mcp"` |
+| `curl -si https://www.smileagile.io/mcp -H "Authorization: Bearer sa_<a token>"` | `405` (the server opens no stream), **not** `401`: the `GET` keeps its token (step 8.3) |
+| Claude Code with a personal access token (`mcp.md`, Testing) | `List my SmileAgile teams` answers |
+| claude.ai → Settings → Connectors → Add custom connector, `https://www.smileagile.io/mcp` | Login, consent page, then the tools; the access listed in My Profile as "Connected (OAuth)" |
+| `GET /api/mcp/access-logs` as an ADMIN (`mcp.md`) | The reads of comments and the changes made by the AI assistants |
+
+Then watch the instance for a few days (CloudWatch, `CPUUtilization` and, with the CloudWatch agent, memory): an MCP request is a short PHP request, the `t4g.micro` should be enough.
+
+### 8.6 Rollback
+Deploy the previous version (step 6). The database can stay on version 18: the new tables are ignored by 1.1, and the new `api_token` column is nullable. Restore the snapshot of step 8.1 only if the upgrade itself failed.

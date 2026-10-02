@@ -130,6 +130,11 @@ class VotesTranslations {
             <label for="comment">{% trans "Comment:" %}</label>
             <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans 'Add a comment...' %}"></textarea>
             <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
+            {# Transparency for the voters (#928): who reads the comments, and with which tools. Not .help: vote.js hides them #}
+            <p class="is-size-7 has-text-grey mt-2">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                {% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}
+            </p>
         </div>
     </div>
 

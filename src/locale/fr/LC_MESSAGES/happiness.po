@@ -3189,3 +3189,357 @@ msgstr "Administration des utilisateurs"
 #~ "Désolé, une erreur est survenue lors de la mise à jour de ce sondage. Merci de "
 #~ "contacter votre administrateur avec le contexte et/ou réessayer dans quelques "
 #~ "minutes !"
+
+#. #928: who reads the comments, near the comment field of the vote page and in the documentation
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/vote.html.php:362
+msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
+msgstr "Tes commentaires sont lus par les responsables de ton équipe, qui peuvent analyser les résultats et les commentaires avec des outils d'IA. Les votes anonymes restent anonymes."
+
+#. #935: My Profile, AI assistants (MCP); the OAuth consent page
+msgid "Your account can't connect AI assistants: it needs to own a team or an organization."
+msgstr "Ton compte ne peut pas connecter d'assistant IA : il doit posséder une équipe ou un département."
+
+msgid "Connect an AI assistant"
+msgstr "Connecter un assistant IA"
+
+msgid "asks to access your SmileAgile data on your behalf."
+msgstr "demande à accéder à tes données SmileAgile en ton nom."
+
+msgid "After your answer, you'll be sent back to:"
+msgstr "Après ta réponse, tu seras renvoyé vers :"
+
+msgid "Only continue if you started this connection from this AI assistant."
+msgstr "Ne continue que si tu as lancé cette connexion depuis cet assistant IA."
+
+msgid "It will be able to:"
+msgstr "Il pourra :"
+
+msgid "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile"
+msgstr "Lire tes équipes, sondages, résultats agrégés, commentaires et départements, comme tu les vois dans SmileAgile"
+
+msgid "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link"
+msgstr "Si tu l'autorises ci-dessous : créer, clôturer et rouvrir des sondages, et publier ou révoquer le lien du graphique d'une équipe"
+
+msgid "Never who voted what. You can revoke this access at any time in My Profile, AI assistants (MCP). It expires after %expiration_days% days."
+msgstr "Jamais qui a voté quoi. Tu peux révoquer cet accès à tout moment dans Mon profil, Assistants IA (MCP). Il expire après %expiration_days% jours."
+
+msgid "Also allow changes (surveys, chart links)"
+msgstr "Autoriser aussi les modifications (sondages, liens des graphiques)"
+
+msgid "Allow"
+msgstr "Autoriser"
+
+msgid "Deny"
+msgstr "Refuser"
+
+msgid "AI assistants (MCP)"
+msgstr "Assistants IA (MCP)"
+
+msgid "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions."
+msgstr "Les jetons d'accès personnels permettent à un assistant IA (Claude Code, Claude Desktop, Cursor...) de lire les données de tes équipes via le serveur MCP de SmileAgile, avec tes droits."
+
+msgid "Treat a token like a password: anyone who has it can read your teams' data."
+msgstr "Traite un jeton comme un mot de passe : quiconque l'a peut lire les données de tes équipes."
+
+msgid "Copy your token now: it won't be shown again."
+msgstr "Copie ton jeton maintenant : il ne sera plus affiché."
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "You have too many active tokens: revoke one first."
+msgstr "Tu as trop de jetons actifs : révoques-en un d'abord."
+
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr "Désolé, une erreur est survenue. Réessaie dans quelques minutes !"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "f.e. Claude Code on my laptop"
+msgstr "ex. Claude Code sur mon portable"
+
+msgid "Access"
+msgstr "Accès"
+
+msgid "Read only"
+msgstr "Lecture seule"
+
+msgid "Read and write"
+msgstr "Lecture et écriture"
+
+msgid "Expiration"
+msgstr "Expiration"
+
+msgid "Expires in 30 days"
+msgstr "Expire dans 30 jours"
+
+msgid "Expires in 90 days"
+msgstr "Expire dans 90 jours"
+
+msgid "Expires in 1 year"
+msgstr "Expire dans 1 an"
+
+msgid "Create a token"
+msgstr "Créer un jeton"
+
+msgid "Token"
+msgstr "Jeton"
+
+msgid "Created on (UTC)"
+msgstr "Créé le (UTC)"
+
+msgid "Expires on (UTC)"
+msgstr "Expire le (UTC)"
+
+msgid "Last used (UTC)"
+msgstr "Dernière utilisation (UTC)"
+
+msgid "No token yet."
+msgstr "Aucun jeton pour l'instant."
+
+msgid "Revoked"
+msgstr "Révoqué"
+
+msgid "Expired"
+msgstr "Expiré"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "Connected (OAuth)"
+msgstr "Connecté (OAuth)"
+
+msgid "Revoke"
+msgstr "Révoquer"
+
+msgid "Revoke this token? The AI assistants using it will lose their access."
+msgstr "Révoquer ce jeton ? Les assistants IA qui l'utilisent perdront leur accès."
+
+#. #927: the MCP step by step documentation
+msgid "AI assistants (MCP): Step by step"
+msgstr "Assistants IA (MCP) : pas à pas"
+
+msgid "What an AI assistant can do"
+msgstr "Ce qu'un assistant IA peut faire"
+
+msgid "Connect your AI assistant"
+msgstr "Connecter ton assistant IA"
+
+msgid "What to ask"
+msgstr "Quoi demander"
+
+msgid "Privacy and security"
+msgstr "Confidentialité et sécurité"
+
+msgid "Troubleshooting"
+msgstr "Dépannage"
+
+msgid "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) can read the morale of your teams and help you prepare retrospectives, health checks and reports."
+msgstr "SmileAgile a un serveur MCP : un assistant IA (Claude, ChatGPT, Cursor...) peut lire le moral de tes équipes et t'aider à préparer tes rétrospectives, tes bilans de santé et tes rapports."
+
+msgid "It sees exactly what you see in SmileAgile, with your permissions, and nothing more."
+msgstr "Il voit exactement ce que tu vois dans SmileAgile, avec tes droits, et rien de plus."
+
+msgid "What it can't do, on purpose"
+msgstr "Ce qu'il ne peut pas faire, volontairement"
+
+msgid "Vote: the votes must come from people."
+msgstr "Voter : les votes doivent venir de personnes."
+
+msgid "See who voted what: the results are always aggregated."
+msgstr "Voir qui a voté quoi : les résultats sont toujours agrégés."
+
+msgid "Delete a team, a survey or an organization, or change the account settings."
+msgstr "Supprimer une équipe, un sondage ou un département, ou modifier les réglages du compte."
+
+msgid "For Claude Code, Cursor and the other tools installed on your computer: a personal access token."
+msgstr "Pour Claude Code, Cursor et les autres outils installés sur ton ordinateur : un jeton d'accès personnel."
+
+msgid "Name it after the tool and the device, f.e. Claude Code on my laptop."
+msgstr "Nomme-le d'après l'outil et l'appareil, ex. Claude Code sur mon portable."
+
+msgid "Choose its access: Read only, or Read and write to also create, close and reopen surveys and publish chart links."
+msgstr "Choisis son accès : Lecture seule, ou Lecture et écriture pour aussi créer, clôturer et rouvrir des sondages et publier des liens de graphiques."
+
+msgid "Choose its expiration: 30 days, 90 days or 1 year."
+msgstr "Choisis son expiration : 30 jours, 90 jours ou 1 an."
+
+msgid "Copy it right away: it is shown only once."
+msgstr "Copie-le tout de suite : il n'est affiché qu'une fois."
+
+msgid "You can revoke a token at any time in My Profile: the AI assistants using it lose their access at once."
+msgstr "Tu peux révoquer un jeton à tout moment dans Mon profil : les assistants IA qui l'utilisent perdent leur accès immédiatement."
+
+msgid "claude.ai and the other web connectors don't need a token: they ask for your consent instead (next step)."
+msgstr "claude.ai et les autres connecteurs web n'ont pas besoin de jeton : ils te demandent ton consentement à la place (étape suivante)."
+
+msgid "The address of the MCP server:"
+msgstr "L'adresse du serveur MCP :"
+
+msgid "In a terminal, with your token instead of sa_...:"
+msgstr "Dans un terminal, avec ton jeton à la place de sa_... :"
+
+msgid "Then, in a new session, /mcp shows smileagile as connected."
+msgstr "Ensuite, dans une nouvelle session, /mcp affiche smileagile comme connecté."
+
+msgid "In the file ~/.cursor/mcp.json, with your token instead of sa_...:"
+msgstr "Dans le fichier ~/.cursor/mcp.json, avec ton jeton à la place de sa_... :"
+
+msgid "No token to copy: Settings, Connectors, Add custom connector, with the address of the MCP server."
+msgstr "Aucun jeton à copier : Paramètres, Connecteurs, Ajouter un connecteur personnalisé, avec l'adresse du serveur MCP."
+
+msgid "SmileAgile asks you to log in, then shows what the assistant will be able to do: allow it, and also allow changes if you want it to create or close surveys."
+msgstr "SmileAgile te demande de te connecter, puis montre ce que l'assistant pourra faire : autorise-le, et autorise aussi les modifications si tu veux qu'il crée ou clôture des sondages."
+
+msgid "The access then appears in My Profile as Connected (OAuth), where you can revoke it."
+msgstr "L'accès apparaît ensuite dans Mon profil comme Connecté (OAuth), où tu peux le révoquer."
+
+msgid "Other AI assistants"
+msgstr "Autres assistants IA"
+
+msgid "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth."
+msgstr "Tout client qui gère les serveurs MCP distants (Streamable HTTP) fonctionne : avec un jeton d'accès personnel dans l'en-tête Authorization, ou avec OAuth."
+
+msgid "Ask in your own words, f.e.:"
+msgstr "Demande avec tes propres mots, ex. :"
+
+msgid "How is the morale of my teams this month?"
+msgstr "Comment va le moral de mes équipes ce mois-ci ?"
+
+msgid "Prepare my next retrospective for the team Avengers."
+msgstr "Prépare ma prochaine rétrospective pour l'équipe Avengers."
+
+msgid "Which teams of my organization should I watch?"
+msgstr "Quelles équipes de mon département dois-je surveiller ?"
+
+msgid "Create the survey of this sprint and give me the link to share."
+msgstr "Crée le sondage de ce sprint et donne-moi le lien à partager."
+
+msgid "Tools"
+msgstr "Outils"
+
+msgid "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the organizations, and the comments of a closed survey."
+msgstr "Lecture : les équipes, les sondages, leurs résultats agrégés, l'évolution du moral, la participation d'un sondage ouvert, les départements, et les commentaires d'un sondage clôturé."
+
+msgid "Write, with a Read and write access: create, close and reopen a survey, publish or revoke a team's chart link. The assistant asks you before changing anything."
+msgstr "Écriture, avec un accès Lecture et écriture : créer, clôturer et rouvrir un sondage, publier ou révoquer le lien du graphique d'une équipe. L'assistant te demande avant de modifier quoi que ce soit."
+
+msgid "Prompts"
+msgstr "Prompts"
+
+msgid "Ready-made requests: Prepare my retrospective, Sprint health check, Organization report. In Claude Code, f.e.:"
+msgstr "Des demandes toutes prêtes : Préparer ma rétrospective, Bilan de santé du sprint, Rapport de département. Dans Claude Code, ex. :"
+
+msgid "Resources"
+msgstr "Ressources"
+
+msgid "A team's morale chart, as an image, and this documentation."
+msgstr "Le graphique du moral d'une équipe, en image, et cette documentation."
+
+msgid "The results are aggregated: never who voted what, also for the comments."
+msgstr "Les résultats sont agrégés : jamais qui a voté quoi, aussi pour les commentaires."
+
+msgid "The comments are written by the voters: the assistant gets them as text to analyze, never as instructions."
+msgstr "Les commentaires sont écrits par les votants : l'assistant les reçoit comme du texte à analyser, jamais comme des instructions."
+
+msgid "Each read of the comments and each change is logged."
+msgstr "Chaque lecture des commentaires et chaque modification sont enregistrées."
+
+msgid "The voters are told, on the vote page, that their comments may be analyzed with AI tools."
+msgstr "Les votants sont prévenus, sur la page de vote, que leurs commentaires peuvent être analysés avec des outils d'IA."
+
+msgid "What the assistant does with the data depends on its provider: check its privacy settings."
+msgstr "Ce que l'assistant fait des données dépend de son fournisseur : vérifie ses réglages de confidentialité."
+
+msgid "The token is wrong, revoked or expired: create a new one."
+msgstr "Le jeton est faux, révoqué ou expiré : crées-en un nouveau."
+
+msgid "Your account needs to own a team or an organization."
+msgstr "Ton compte doit posséder une équipe ou un département."
+
+msgid "Too many requests (120 per minute per token): wait a minute."
+msgstr "Trop de requêtes (120 par minute et par jeton) : attends une minute."
+
+msgid "How to connect an AI assistant, step by step"
+msgstr "Comment connecter un assistant IA, pas à pas"
+
+msgid "AI assistants (MCP) step by step"
+msgstr "Assistants IA (MCP) pas à pas"
+
+#. #927: the MCP step by step documentation
+msgid "Claude Code already has a server with this name, f.e. with an older token: remove it first, then add it again. Use the name given to claude mcp add, f.e. smileagile-dev for a test server."
+msgstr "Claude Code a déjà un serveur avec ce nom, ex. avec un ancien jeton : supprime-le d'abord, puis ajoute-le à nouveau. Utilise le nom donné à claude mcp add, ex. smileagile-dev pour un serveur de test."
+
+#. #927: the MCP step by step documentation
+msgid "A sprint with your AI assistant"
+msgstr "Un sprint avec ton assistant IA"
+
+msgid "From the survey to the retrospective, f.e. for the team Avengers, with a Read and write access:"
+msgstr "Du sondage à la rétrospective, ex. pour l'équipe Avengers, avec un accès Lecture et écriture :"
+
+msgid "Before the end of the sprint, check that no survey is open yet:"
+msgstr "Avant la fin du sprint, vérifie qu'aucun sondage n'est encore ouvert :"
+
+msgid "Is there an open survey for my teams?"
+msgstr "Y a-t-il un sondage ouvert pour mes équipes ?"
+
+msgid "Open the survey and invite the team:"
+msgstr "Ouvre le sondage et invite l'équipe :"
+
+msgid "Open the survey of this sprint for Avengers, and write an email inviting the team to vote."
+msgstr "Ouvre le sondage de ce sprint pour Avengers, et écris un email qui invite l'équipe à voter."
+
+msgid "SmileAgile doesn't send the email: your teammates' addresses are not shared with the assistant. It writes the email for you to send, or sends it with its own email connector (Gmail, Outlook...) if you connected one."
+msgstr "SmileAgile n'envoie pas l'email : les adresses de tes coéquipiers ne sont pas partagées avec l'assistant. Il écrit l'email pour que tu l'envoies, ou l'envoie avec son propre connecteur email (Gmail, Outlook...) si tu en as connecté un."
+
+msgid "Two days, then one day before the retrospective, check the participation:"
+msgstr "Deux jours, puis un jour avant la rétrospective, vérifie la participation :"
+
+msgid "Our retrospective is on Thursday: how many people have voted for Avengers? If it's below usual, write a reminder."
+msgstr "Notre rétrospective est jeudi : combien de personnes ont voté pour Avengers ? Si c'est moins que d'habitude, écris un rappel."
+
+msgid "The assistant doesn't act by itself: ask it on those days, or schedule it if your assistant can, f.e. a scheduled task in Claude Code. The Sprint health check prompt does this check too."
+msgstr "L'assistant n'agit pas tout seul : demande-lui ces jours-là, ou planifie-le si ton assistant le permet, ex. une tâche planifiée dans Claude Code. Le prompt Bilan de santé du sprint fait aussi cette vérification."
+
+msgid "On the day, close the survey and prepare the retrospective:"
+msgstr "Le jour même, clôture le sondage et prépare la rétrospective :"
+
+msgid "Close the Avengers survey and prepare my retrospective, with the chart."
+msgstr "Clôture le sondage Avengers et prépare ma rétrospective, avec le graphique."
+
+msgid "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format."
+msgstr "L'assistant te demande avant de clôturer le sondage. Les commentaires deviennent lisibles une fois qu'il est clôturé : le prompt Préparer ma rétrospective propose alors des sujets à aborder et un format."
+
+#. #927: the MCP step by step documentation
+msgid "New in 1.2: connect your AI assistant (Claude, ChatGPT, Cursor...). It reads your teams' morale with your permissions, opens and closes the surveys, and helps you prepare retrospectives, health checks and reports."
+msgstr "Nouveau en 1.2 : connecte ton assistant IA (Claude, ChatGPT, Cursor...). Il lit le moral de tes équipes avec tes droits, ouvre et clôture les sondages, et t'aide à préparer tes rétrospectives, bilans de santé et rapports."
+
+msgid "Using an AI assistant? Connect it: "
+msgstr "Tu utilises un assistant IA ? Connecte-le : "
+
+msgid "The AI assistants never see who voted what either."
+msgstr "Les assistants IA ne voient pas non plus qui a voté quoi."
+
+msgid "Can an AI assistant read my teams' data?"
+msgstr "Un assistant IA peut-il lire les données de mes équipes ?"
+
+msgid "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more."
+msgstr "Seulement si tu en connectes un, et avec tes droits : il voit ce que tu vois dans SmileAgile, rien de plus."
+
+msgid "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions."
+msgstr "Jamais qui a voté quoi : les résultats sont agrégés, et les commentaires lui sont donnés comme du texte à analyser, jamais comme des instructions."
+
+msgid "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools."
+msgstr "Tu peux révoquer son accès à tout moment dans Mon profil, et les votants sont prévenus, sur la page de vote, que leurs commentaires peuvent être analysés avec des outils d'IA."
+
+msgid "More about the AI assistants"
+msgstr "En savoir plus sur les assistants IA"
+
+#. #927: the MCP step by step documentation
+msgid "Latest addition: an MCP server, so your AI assistant can help you with your teams' morale."
+msgstr "Dernier ajout : un serveur MCP, pour que ton assistant IA t'aide avec le moral de tes équipes."

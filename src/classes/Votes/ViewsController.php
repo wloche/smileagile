@@ -13,6 +13,7 @@ use Core\Exception\Runtime;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Teams\Mapper as TeamsMapper;
+use Core\Env;
 use Core\Image;
 
 /**
@@ -56,9 +57,10 @@ class ViewsController extends \Core\Controller\Views
         $team = $mapper->getById($survey->getTeamId());
 
         try {
-            $ogImage = Image::factory($team);
+            //--- The picture of the team, or the default one of the site (the Open Graph image can't be empty)
+            $ogImage = Image::factoryOrDefault($team, Env::getDefaultOgImage());
         } catch (\Core\Exception $e) {
-            //--- No image or corrupted
+            //--- Not even the default image
             $ogImage = null;
         }
 

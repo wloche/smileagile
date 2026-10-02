@@ -208,6 +208,43 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
+     * A revoked link no longer opens the chart (#916)
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token The revoked one
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
+    public function revokedLinkIsForbidden(Entity $team, TokensEntity $token): void
+    {
+        $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $this->getChartStatus($team, $token->getJwt()));
+    }
+
+    /**
+     * After a revoke and a new link, only the new one opens the chart (#916)
+     *
+     * @param Entity       $team
+     * @param TokensEntity $old The revoked one
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
+    public function replacedLinkIsForbidden(Entity $team, TokensEntity $old): void
+    {
+        $new = $this->createToken($team);
+
+        try {
+            $this->assertNotEquals($old->getJwt(), $new->getJwt());
+            $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $this->getChartStatus($team, $old->getJwt()), 'The old link');
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $this->getChartStatus($team, $new->getJwt()), 'The new link');
+        } finally {
+            //--- The team can't be deleted with a token
+            $this->deleteToken($team);
+        }
+    }
+
+    /**
      * Test DELETE /teams/{team_id}
      *
      * @use Env::isDev() to check whether the delete is authorized
@@ -228,6 +265,25 @@ class TeamTokenTest extends IntegrationTest
 
         $response = $this->getHttp()->delete('/api/teams/' . $team->getId());
         $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+    }
+
+    /**
+     * Open the public chart link, without being logged in
+     *
+     * @param Entity $team
+     * @param string $jwt
+     *
+     * @return int HTTP status
+     */
+    private function getChartStatus(Entity $team, string $jwt): int
+    {
+        $this->unsetUserId();
+
+        try {
+            return $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/$jwt", ['http_errors' => false])->getStatusCode();
+        } finally {
+            $this->resetUserId();
+        }
     }
 
     /**

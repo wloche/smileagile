@@ -12,6 +12,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
+## [1.2.x] - 2026-10-02
+> - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
+> - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
+
+### Added
+- [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
+- [#921]: MCP phase 1: personal access tokens by @wloche | MCP, enhancement, security
+- [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) by @wloche | MCP, enhancement
+- [#923]: MCP phase 2: comments tool (untrusted text, access log, API for the admins) by @wloche | MCP, enhancement, security
+- [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) by @wloche | MCP, enhancement
+- [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey; create, revoke a public chart link) by @wloche | MCP, enhancement, security
+- [#926]: MCP phase 5: OAuth 2.1 for the web connectors (discovery, dynamic client registration, consent, PKCE) by @wloche | MCP, enhancement, security
+- [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) by @wloche | localization, UX, MCP
+- [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) by @wloche | documentation, DevOps, MCP
+- [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
+- [#949]: MCP page: a real-world scenario, a sprint with your AI assistant (open the survey, check the participation, close it and prepare the retrospective) by @wloche | documentation, MCP
+- [#951]: Homepage: the AI assistants (MCP) of 1.2, a link to their step by step page, and an FAQ on what they can read by @wloche | documentation, UX, MCP, SEO
+
+### Fixed
+- [#932]: Fixed a leak on forgotten password feature by @wloche | bug, security, users
+- [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
+- [#948]: The link to vote was hard-coded to www.smileagile.io (My teams, the MCP create_survey tool): it now points to the environment serving the request, f.e. localhost in dev by @wloche | bug, Surveys, MCP
+- [#954]: Emails not sent in production: the SES domain identity was `FAILED` since a DNS error (fixed in SES); `aws-deployment.md` describes the emails through SES, the checks and the fix by @wloche | bug, documentation, DevOps
+- [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) by @wloche | bug, security
+
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
 > - MySQL 8.0.42 to 8.4.9
@@ -51,7 +76,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#904] `GET /health` was a 500 when the database is not reachable: it answers `503` with the report, `is_under_maintenance` is `null` (unknown) by @wloche | bug, DevOps
 - [#908] PHP 8.4: implicitly nullable parameters are deprecated (`AppExtension`, `SurveyPattern`, `TransNode`) by @wloche | refactoring
 - [#910] `aws-deployment.md`: a restricted IAM user to deploy, instead of the root user by @wloche | documentation, DevOps
+- [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int); the text around the placeholder is literal in the regular expression (`preg_quote()`) by @wloche | bug, UI
+- [#865] OG tags of the votes page: the image of a team without picture was empty (the site root), it is the default image of the site; `og:image` is an absolute URL; `og:site_name` by @wloche | bug, UI
 - [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
+- [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only by @wloche | bug, security
 
 ## [1.0.x] - 2024-08-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)

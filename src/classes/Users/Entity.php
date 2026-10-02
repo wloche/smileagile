@@ -28,6 +28,12 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
 
+    /**
+     * @var string[] Never sent to a client ({@see \Core\Entity::toPublicJson()}): the password hash; the uuid, token of
+     * the email validation and password reset links; the api_key
+     */
+    public const SECRET_FIELDS = ['hash', 'uuid', 'api_key'];
+
     /** @var string Hashing algorithm */
     private const HASHING_ALGORITHM = 'sha256';
 

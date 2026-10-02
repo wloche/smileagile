@@ -416,7 +416,7 @@ class UserTest extends IntegrationTest
 
         $this->assertObjectHasProperty('user_id', $entity);
         $this->assertEquals($user->getId(), $entity->getId());
-        $this->assertEquals($user->getUuid(), $entity->getUuid());
+        self::assertNoSecrets($json);
         $this->assertEquals(1, $entity->getIsActive());
     }
 
@@ -560,6 +560,30 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * POST /api/users/forgotten-password: 204 without any body, for a known email as for an unknown one; the reset uuid
+     * only goes by email
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    public function forgottenPassword(Entity $user): void
+    {
+        $mapper = new \Users\Mapper(\Core\Env::getDb());
+        $uuidBefore = $mapper->getById($user->getId())->getUuid();
+        $client = new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'http_errors' => false]);
+
+        foreach ([$user->getEmail(), 'nobody-' . bin2hex(random_bytes(4)) . '@example.com'] as $email) {
+            $response = $client->post('/api/users/forgotten-password', ['json' => ['email' => $email]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode(), $email);
+            $this->assertEquals('', (string) $response->getBody(), "$email: no body");
+        }
+
+        $uuidAfter = $mapper->getById($user->getId())->getUuid();
+        $this->assertNotEquals($uuidBefore, $uuidAfter, 'A new reset uuid, sent by email only');
+    }
+
+    /**
      * Test DELETE /users/{user_id}: Fails due to missing permissions
      *
      * @covers \Users\ApiController::delete()
@@ -659,7 +683,7 @@ class UserTest extends IntegrationTest
 
         $this->assertObjectHasProperty('user_id', $entity);
         $this->assertEquals($user->getId(), $entity->getId());
-        $this->assertEquals($user->getUuid(), $entity->getUuid());
+        self::assertNoSecrets($json);
         $this->assertEquals(0, $entity->getIsActive());
     }
 
@@ -724,16 +748,12 @@ class UserTest extends IntegrationTest
             }
         }
 
-        try {
-            $entity = new Entity($json);
-        } catch (Range $e) {
-            $this->fail('Not a valid JSON: ' . $e->getMessage());
-        }
+        //--- Never the secrets: the uuid only goes by email (to validate it), the hash and the api_key never leave
+        self::assertNoSecrets($json);
+        $this->assertIsInt($json['user_id'] ?? null, 'user_id is supposed to be an INT');
 
-        $this->assertObjectHasProperty('user_id', $entity);
-        $this->assertIsInt($entity->getId(), 'user_id is supposed to be an INT');
-
-        $this->assertObjectHasProperty('uuid', $entity);
+        //--- The user as saved, f.e. its uuid, as the validation email gives it
+        $entity = (new \Users\Mapper(\Core\Env::getDb()))->getById($json['user_id']);
         $this->assertNotEmpty($entity->getUuid());
 
         $this->assertEquals($user->getEmail(), $entity->getEmail());
@@ -754,6 +774,18 @@ class UserTest extends IntegrationTest
         $this->assertEquals($user->getIsSharingTeamsAcrossOrg(), $entity->getIsSharingTeamsAcrossOrg());
 
         return $entity;
+    }
+
+    /**
+     * A user sent to a client never contains the secrets
+     *
+     * @param array $json
+     */
+    private static function assertNoSecrets(array $json): void
+    {
+        foreach (Entity::SECRET_FIELDS as $secret) {
+            self::assertArrayNotHasKey($secret, $json, "No \"$secret\" in a user sent to a client");
+        }
     }
 
 }

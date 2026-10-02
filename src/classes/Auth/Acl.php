@@ -160,6 +160,15 @@ class Acl extends LaminasAcl
             ]
         );
 
+        //- MCP server (/mcp, route level as 'locales.canRead'): the tools then check the ownership of what they read
+        $this->allow(
+            [ self::ROLE_TEAMS_OWNER, self::ROLE_ORGANIZATIONS_OWNER ],
+            null,
+            [
+                'mcp.canUse'
+            ]
+        );
+
         //- USERS.ADMIN
         $this->allow(
             self::ROLE_USERS_ADMIN,
@@ -174,7 +183,8 @@ class Acl extends LaminasAcl
             self::ROLE_ADMIN,
             null,
             [
-                'locales.canRead'
+                'locales.canRead',
+                'mcp.accessLogs.canRead', // MCP access log (#923)
             ]
         );
         $this->allow(

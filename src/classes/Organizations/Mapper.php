@@ -22,26 +22,28 @@ use \Core\Exception\Range;
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get organizations
+     * Get all the organizations: ROLE_ORGANIZATIONS_ADMIN only (see Auth\ResourceFactory), never for the other users (#929)
      *
-     * @return array of Entity
+     * @return Entities
      *
      * @throws Range
      */
-    public function get(): array
+    public function getAll(): Entities
     {
         $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
-            from organization';
+            from organization
+            order by name, organization_id';
+
         $stmt = $this->db->query($sql);
 
-        $results = [];
-        if ($stmt) {
+        $entities = new Entities();
+        if ($stmt !== false) {
             while ($row = $stmt->fetch()) {
-                $results[] = new Entity($row);
+                $entities->addEntity(new Entity($row));
             }
         }
 
-        return $results;
+        return $entities;
     }
 
     /**

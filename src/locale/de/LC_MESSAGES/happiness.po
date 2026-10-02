@@ -203,3 +203,9 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:390
 msgid "Serbian"
 msgstr ""
+
+#. #928: who reads the comments, near the comment field of the vote page and in the documentation
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/vote.html.php:362
+msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
+msgstr "Ihre Kommentare werden von den Verantwortlichen Ihres Teams gelesen, die Ergebnisse und Kommentare mit KI-Tools analysieren können. Anonyme Stimmen bleiben anonym."

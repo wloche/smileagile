@@ -98,3 +98,9 @@ msgstr "అభిప్రాయం రాయండి…"
 #: /tmp/cache/i18n/vote.html.php:246
 msgid "Vote"
 msgstr "ఓటు"
+
+#. #928: who reads the comments, near the comment field of the vote page and in the documentation
+#: /tmp/cache/i18n/guest.documentation.html.php:197
+#: /tmp/cache/i18n/vote.html.php:362
+msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
+msgstr "మీ అభిప్రాయాలను మీ బృందం నిర్వాహకులు చదువుతారు, వారు ఫలితాలను మరియు అభిప్రాయాలను AI సాధనాలతో విశ్లేషించవచ్చు. అనామక ఓట్లు అనామకంగానే ఉంటాయి."

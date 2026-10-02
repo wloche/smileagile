@@ -85,6 +85,26 @@ class Image
     }
 
     /**
+     * Factory with a default image: the one of the object, or $default when it has no image (or a corrupted one)
+     *
+     * @param object|string $obj Can be {@see \Teams\Entity}
+     * @param string $default Web path (from /public) of the default image
+     * @return static
+     * @throws NotFound The default image does not exist
+     * @throws NotImplemented
+     * @throws Range The default image is not valid
+     */
+    public static function factoryOrDefault($obj, string $default): self
+    {
+        try {
+            return self::factory($obj);
+        } catch (NotFound | Range $e) {
+            //--- No image (f.e. a Team without picture) or corrupted
+            return self::factory($default);
+        }
+    }
+
+    /**
      * Is it a valid image?
      * @return bool
      */

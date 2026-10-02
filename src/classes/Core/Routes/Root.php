@@ -12,6 +12,7 @@ use Core\Env;
 use DevTools\Controller   as DevToolsController;
 use Guest\ViewsController as GuestViewsController;
 use Health\Controller     as HealthApiController;
+use McpServer\Controller  as McpController;
 use Users\ApiController   as UsersApiController;
 
 use Slim\Routing\RouteCollectorProxy;
@@ -45,6 +46,11 @@ class Root extends Abstracts
         /* @uses HealthApiController::health() */
         $group->get('/health', HealthApiController::class . ':health')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+        //*** MCP server (spike #920): JWT required, as for the other protected routes ***//
+        /* @uses McpController::handle() */
+        $group->map(['GET', 'POST', 'DELETE'], '/mcp', McpController::class . ':handle')
+            ->setArgument('permission', 'mcp.canUse');
 
         //*** Backdoor ***//
         /* @uses UsersApiController::password() */

@@ -5,6 +5,9 @@ Edit a user
 
 {% block javascript %}
 <script defer src="{{ asset('/js/user.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+{% if current_user %}
+<script defer src="{{ asset('/js/user.api-tokens.min.js') }}"></script>
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -322,6 +325,116 @@ Edit a user
     </div>
 
 </form>
+
+{% if current_user %}
+{#
+AI assistants (MCP): personal access tokens (#921)
+#}
+<section class="section px-0" id="api-tokens">
+    <h2 class="title is-4">{% trans "AI assistants (MCP)" %}</h2>
+    <p class="mb-4">
+        {% trans "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions." %}
+        {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
+        <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "How to connect an AI assistant, step by step" %}</a>
+    </p>
+
+    <div class="notification is-success is-hidden" id="api-token-created">
+        <p><strong>{% trans "Copy your token now: it won't be shown again." %}</strong></p>
+        <div class="field has-addons mt-2">
+            <div class="control is-expanded">
+                <input class="input is-family-monospace" type="text" id="api-token-value" readonly>
+            </div>
+            <div class="control">
+                <button class="button is-dark" type="button" id="api-token-copy" data-copied="{% trans 'Copied' %}">{% trans "Copy" %}</button>
+            </div>
+        </div>
+    </div>
+    <div class="notification is-danger is-hidden" id="api-token-error-422">
+        {% trans "You have too many active tokens: revoke one first." %}
+    </div>
+    <div class="notification is-danger is-hidden" id="api-token-error">
+        {% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}
+    </div>
+
+    <form id="api-token-form" class="box">
+        <div class="field is-horizontal">
+            <div class="field-label is-normal">
+                <label class="label" for="api-token-name">{% trans "Name" %}</label>
+            </div>
+            <div class="field-body">
+                <div class="field">
+                    <div class="control">
+                        <input class="input" type="text" id="api-token-name" maxlength="100" placeholder="{% trans 'f.e. Claude Code on my laptop' %}">
+                    </div>
+                    <p class="help is-danger is-hidden" id="api-token-name-mandatory">{% trans "The name is mandatory" %}</p>
+                </div>
+            </div>
+        </div>
+        <div class="field is-horizontal">
+            <div class="field-label is-normal">
+                <label class="label" for="api-token-scope">{% trans "Access" %}</label>
+            </div>
+            <div class="field-body">
+                <div class="field is-narrow">
+                    <div class="control">
+                        <div class="select">
+                            <select id="api-token-scope">
+                                <option value="read" selected>{% trans "Read only" %}</option>
+                                <option value="write">{% trans "Read and write" %}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field is-narrow">
+                    <div class="control">
+                        <div class="select">
+                            <select id="api-token-expiration" aria-label="{% trans 'Expiration' %}">
+                                <option value="30">{% trans "Expires in 30 days" %}</option>
+                                <option value="90" selected>{% trans "Expires in 90 days" %}</option>
+                                <option value="365">{% trans "Expires in 1 year" %}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <button class="button is-primary" type="button" id="api-token-create">{% trans "Create a token" %}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
+        <thead>
+        <tr>
+            <th>{% trans "Name" %}</th>
+            <th>{% trans "Token" %}</th>
+            <th>{% trans "Access" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Created on (UTC)" %}</th>
+            <th>{% trans "Expires on (UTC)" %}</th>
+            <th>{% trans "Last used (UTC)" %}</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <p class="is-hidden" id="api-tokens-empty">{% trans "No token yet." %}</p>
+
+    {#- Labels used by user.api-tokens.js -#}
+    <span class="is-hidden" id="api-token-labels"
+          data-read="{% trans 'Read only' %}"
+          data-write="{% trans 'Read and write' %}"
+          data-active="{% trans 'Active' %}"
+          data-revoked="{% trans 'Revoked' %}"
+          data-expired="{% trans 'Expired' %}"
+          data-never="{% trans 'Never' %}"
+          data-oauth="{% trans 'Connected (OAuth)' %}"
+          data-revoke="{% trans 'Revoke' %}"
+          data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"></span>
+</section>
+{% endif %}
 
 {% else %}
 <div class="notification is-information">

@@ -38,6 +38,9 @@ class TeamTest extends IntegrationTest
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
 
+    /** @var int Another user, not an owner of the test team */
+    private const USER_2 = 2;
+
     /** @var \string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/teams', true],            // Protected page
@@ -140,6 +143,69 @@ class TeamTest extends IntegrationTest
         }
 
         $this->assertTrue($matchFound, 'Could not find the created team');
+    }
+
+    /**
+     * Test GET /teams: only the teams of the logged in user (#929)
+     *
+     * @param Entity $team Created by user #1: user #2 is not an owner
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    public function getTeamsOfAnotherUser(Entity $team): void
+    {
+        $this->_userId = self::USER_2;
+
+        $response = $this->getHttp()->get('/api/teams');
+
+        //--- Basic
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        //--- Check the body is valid
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
+            $this->fail('Expected a valid JSON list');
+        }
+
+        $teamIds = array_column($json, 'team_id');
+        $this->assertNotContains($team->getTeamId(), $teamIds, 'The team of another user is returned');
+    }
+
+    /**
+     * Test GET /teams: TEAMS.ADMIN gets all the teams, not only the ones (s)he owns (#929)
+     *
+     * The role is given to user #2 for this test only, and always removed.
+     *
+     * @param Entity $team Created by user #1: user #2 is not an owner
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    public function getTeamsAsTeamsAdmin(Entity $team): void
+    {
+        $this->_userId = self::USER_2;
+        $response = $this->withTemporaryRoles(
+            self::USER_2,
+            [\Auth\Acl::ROLE_TEAMS_ADMIN],
+            fn () => $this->getHttp()->get('/api/teams')
+        );
+
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+
+        $json = @json_decode($response->getBody(), true);
+        if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
+            $this->fail('Expected a valid JSON list');
+        }
+
+        $teamIds = array_column($json, 'team_id');
+        $this->assertContains($team->getTeamId(), $teamIds, 'TEAMS.ADMIN should get the teams (s)he does not own');
     }
 
     /**
