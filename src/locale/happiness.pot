@@ -1177,260 +1177,329 @@ msgid "Back to the main documentation"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:78
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:131
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:138
 msgid "What an AI assistant can do"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:85
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:175
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:182
 #: /tmp/cache/i18n/user.html.php:833
 msgid "Create a token"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:92
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:235
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:242
 msgid "Connect your AI assistant"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:99
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:313
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:320
 msgid "What to ask"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:106
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:381
-msgid "Privacy and security"
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:388
+msgid "A sprint with your AI assistant"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:113
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:421
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:456
+msgid "Privacy and security"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:120
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:496
 msgid "Troubleshooting"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:137
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:144
 msgid ""
 "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) "
 "can read the morale of your teams and help you prepare retrospectives, "
 "health checks and reports."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:141
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:148
 msgid ""
 "It sees exactly what you see in SmileAgile, with your permissions, and "
 "nothing more."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:145
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:152
 msgid "What it can't do, on purpose"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:150
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:157
 msgid "Vote: the votes must come from people."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:154
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:161
 msgid "See who voted what: the results are always aggregated."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:158
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:165
 msgid ""
 "Delete a team, a survey or an organization, or change the account settings."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:182
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:189
 msgid ""
 "For Claude Code, Cursor and the other tools installed on your computer: a "
 "personal access token."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:185
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:192
 #: /tmp/cache/i18n/layout.html.php:359
 #: src/classes/Users/ViewsController.php:218
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:187
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:194
 #: /tmp/cache/i18n/user.html.php:713
 msgid "AI assistants (MCP)"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:192
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:199
 msgid "Name it after the tool and the device, f.e. Claude Code on my laptop."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:196
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:203
 msgid ""
 "Choose its access: Read only, or Read and write to also create, close and "
 "reopen surveys and publish chart links."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:200
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:207
 msgid "Choose its expiration: 30 days, 90 days or 1 year."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:204
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:211
 msgid "Copy it right away: it is shown only once."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:211
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:218
 #: /tmp/cache/i18n/user.html.php:721
 msgid ""
 "Treat a token like a password: anyone who has it can read your teams' data."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:215
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:222
 msgid ""
 "You can revoke a token at any time in My Profile: the AI assistants using it "
 "lose their access at once."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:219
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:226
 msgid ""
 "claude.ai and the other web connectors don't need a token: they ask for your "
 "consent instead (next step)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:241
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:248
 msgid "The address of the MCP server:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:249
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:256
 msgid "In a terminal, with your token instead of sa_...:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:257
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:264
 msgid "Then, in a new session, /mcp shows smileagile as connected."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:263
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:270
 msgid "In the file ~/.cursor/mcp.json, with your token instead of sa_...:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:280
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:287
 msgid ""
 "No token to copy: Settings, Connectors, Add custom connector, with the "
 "address of the MCP server."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:284
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:291
 msgid ""
 "SmileAgile asks you to log in, then shows what the assistant will be able to "
 "do: allow it, and also allow changes if you want it to create or close "
 "surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:288
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:295
 msgid ""
 "The access then appears in My Profile as Connected (OAuth), where you can "
 "revoke it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:293
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:300
 msgid "Other AI assistants"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:297
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:304
 msgid ""
 "Any client supporting remote MCP servers (Streamable HTTP) works: with a "
 "personal access token in the Authorization header, or with OAuth."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:319
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:326
 msgid "Ask in your own words, f.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:324
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:331
 msgid "How is the morale of my teams this month?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:328
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:335
 msgid "Prepare my next retrospective for the team Avengers."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:332
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:339
 msgid "Which teams of my organization should I watch?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:336
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:343
 msgid "Create the survey of this sprint and give me the link to share."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:341
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:348
 msgid "Tools"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:345
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:352
 msgid ""
 "Read: the teams, the surveys, their aggregated results, the morale trend, "
 "the participation of an open survey, the organizations, and the comments of "
 "a closed survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:349
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:356
 msgid ""
 "Write, with a Read and write access: create, close and reopen a survey, "
 "publish or revoke a team's chart link. The assistant asks you before "
 "changing anything."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:353
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:360
 msgid "Prompts"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:357
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:364
 msgid ""
 "Ready-made requests: Prepare my retrospective, Sprint health check, "
 "Organization report. In Claude Code, f.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:361
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:368
 msgid "Resources"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:365
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:372
 msgid "A team's morale chart, as an image, and this documentation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:388
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:394
+msgid ""
+"From the survey to the retrospective, f.e. for the team Avengers, with a "
+"Read and write access:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:400
+msgid "Before the end of the sprint, check that no survey is open yet:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:403
+msgid "Is there an open survey for my teams?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:408
+msgid "Open the survey and invite the team:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:411
+msgid ""
+"Open the survey of this sprint for Avengers, and write an email inviting the "
+"team to vote."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:414
+msgid ""
+"SmileAgile doesn't send the email: your teammates' addresses are not shared "
+"with the assistant. It writes the email for you to send, or sends it with "
+"its own email connector (Gmail, Outlook...) if you connected one."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:420
+msgid ""
+"Two days, then one day before the retrospective, check the participation:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:423
+msgid ""
+"Our retrospective is on Thursday: how many people have voted for Avengers? "
+"If it's below usual, write a reminder."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:426
+msgid ""
+"The assistant doesn't act by itself: ask it on those days, or schedule it if "
+"your assistant can, f.e. a scheduled task in Claude Code. The Sprint health "
+"check prompt does this check too."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:432
+msgid "On the day, close the survey and prepare the retrospective:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:435
+msgid "Close the Avengers survey and prepare my retrospective, with the chart."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:438
+msgid ""
+"The assistant asks you before closing the survey. The comments become "
+"readable once it is closed: the Prepare my retrospective prompt then "
+"suggests topics to raise and a format."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:463
 msgid ""
 "The results are aggregated: never who voted what, also for the comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:392
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:467
 msgid ""
 "The comments are written by the voters: the assistant gets them as text to "
 "analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:396
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:471
 msgid "Each read of the comments and each change is logged."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:400
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:475
 msgid ""
 "The voters are told, on the vote page, that their comments may be analyzed "
 "with AI tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:404
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:479
 msgid ""
 "What the assistant does with the data depends on its provider: check its "
 "privacy settings."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:428
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:503
 msgid "The token is wrong, revoked or expired: create a new one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:432
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:507
 msgid "Your account needs to own a team or an organization."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:436
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:511
 msgid "Too many requests (120 per minute per token): wait a minute."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:444
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:519
 msgid ""
 "Claude Code already has a server with this name, f.e. with an older token: "
 "remove it first, then add it again. Use the name given to claude mcp add, "

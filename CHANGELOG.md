@@ -15,9 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.x] - 2026-10-xx
 > - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
-> - Read-only and write tools, comments as untrusted text with an access log, resources and prompts
-> - Public documentation: AI assistants (MCP) step by step; the voters are told comments may be analyzed with AI tools
-> - Deploy: database version 18 (applied automatically), the `OAUTH_PRIVATE_KEY` and `OAUTH_ENCRYPTION_KEY` environment properties, a CloudFront behavior for `/mcp` (`aws-deployment.md`, section 8)
 
 ### Added
 - [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
@@ -30,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) by @wloche | localization, UX, MCP
 - [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) by @wloche | documentation, DevOps, MCP
 - [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
+- [#949]: MCP page: a real-world scenario, a sprint with your AI assistant (open the survey, check the participation, close it and prepare the retrospective) by @wloche | documentation, MCP
 
 ### Fixed
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart

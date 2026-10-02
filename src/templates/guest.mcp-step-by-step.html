@@ -15,6 +15,7 @@ Documentation: connect an AI assistant to SmileAgile with MCP (#927), as the Scr
     <a class="panel-block" href="#create-token">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a token" %}</a>
     <a class="panel-block" href="#connect">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Connect your AI assistant" %}</a>
     <a class="panel-block" href="#what-to-ask">{% set counter = counter + 1 %}{{ counter }}/ {% trans "What to ask" %}</a>
+    <a class="panel-block" href="#scenario">{% set counter = counter + 1 %}{{ counter }}/ {% trans "A sprint with your AI assistant" %}</a>
     <a class="panel-block" href="#privacy">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Privacy and security" %}</a>
     <a class="panel-block" href="#troubleshooting">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Troubleshooting" %}</a>
 </article>
@@ -128,6 +129,40 @@ Documentation: connect an AI assistant to SmileAgile with MCP (#927), as the Scr
                     <p>{% trans "Ready-made requests: Prepare my retrospective, Sprint health check, Organization report. In Claude Code, f.e.:" %} <code>/mcp__smileagile__prepare_retrospective Avengers</code></p>
                     <h2 class="subtitle is-4">{% trans "Resources" %}</h2>
                     <p>{% trans "A team's morale chart, as an image, and this documentation." %}</p>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="column is-half">
+        <article class="message is-info" id="scenario">
+            <div class="message-header">
+                {% set counter = counter + 1 %}{{ counter }}/ {% trans "A sprint with your AI assistant" %}
+            </div>
+            <div class="message-body">
+                <div class="content">
+                    <p>{% trans "From the survey to the retrospective, f.e. for the team Avengers, with a Read and write access:" %}</p>
+                    <ol>
+                        <li>
+                            {% trans "Before the end of the sprint, check that no survey is open yet:" %}
+                            <br><em>{% trans "Is there an open survey for my teams?" %}</em>
+                        </li>
+                        <li>
+                            {% trans "Open the survey and invite the team:" %}
+                            <br><em>{% trans "Open the survey of this sprint for Avengers, and write an email inviting the team to vote." %}</em>
+                            <br><small>{% trans "SmileAgile doesn't send the email: your teammates' addresses are not shared with the assistant. It writes the email for you to send, or sends it with its own email connector (Gmail, Outlook...) if you connected one." %}</small>
+                        </li>
+                        <li>
+                            {% trans "Two days, then one day before the retrospective, check the participation:" %}
+                            <br><em>{% trans "Our retrospective is on Thursday: how many people have voted for Avengers? If it's below usual, write a reminder." %}</em>
+                            <br><small>{% trans "The assistant doesn't act by itself: ask it on those days, or schedule it if your assistant can, f.e. a scheduled task in Claude Code. The Sprint health check prompt does this check too." %}</small>
+                        </li>
+                        <li>
+                            {% trans "On the day, close the survey and prepare the retrospective:" %}
+                            <br><em>{% trans "Close the Avengers survey and prepare my retrospective, with the chart." %}</em>
+                            <br><small>{% trans "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format." %}</small>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </article>
