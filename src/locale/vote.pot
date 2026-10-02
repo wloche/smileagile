@@ -146,124 +146,130 @@ msgstr ""
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:373
+#: /tmp/cache/i18n/vote.html.php:362
+msgid ""
+"Your comments are read by your team's managers, who may analyze results and "
+"comments with AI tools. Anonymous votes stay anonymous."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:381
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:382
+#: /tmp/cache/i18n/vote.html.php:390
 msgid "Vote"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/layout.html.php:117
-#: /tmp/cache/i18n/layout.html.php:457
+#: /tmp/cache/i18n/layout.html.php:459
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:103
+#: /tmp/cache/i18n/layout.html.php:105
 #, php-format
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:214
+#: /tmp/cache/i18n/layout.html.php:216
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:254
+#: /tmp/cache/i18n/layout.html.php:256
 msgid "Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:260
+#: /tmp/cache/i18n/layout.html.php:262
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:270
+#: /tmp/cache/i18n/layout.html.php:272
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:283
+#: /tmp/cache/i18n/layout.html.php:285
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:296
+#: /tmp/cache/i18n/layout.html.php:298
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:306
+#: /tmp/cache/i18n/layout.html.php:308
 msgid "More"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:313
+#: /tmp/cache/i18n/layout.html.php:315
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:318
+#: /tmp/cache/i18n/layout.html.php:320
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:323
+#: /tmp/cache/i18n/layout.html.php:325
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:328
+#: /tmp/cache/i18n/layout.html.php:330
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:334
+#: /tmp/cache/i18n/layout.html.php:336
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:357
+#: /tmp/cache/i18n/layout.html.php:359
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:367
+#: /tmp/cache/i18n/layout.html.php:369
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:375
+#: /tmp/cache/i18n/layout.html.php:377
 msgid "Sign up"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:381
+#: /tmp/cache/i18n/layout.html.php:383
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:401
+#: /tmp/cache/i18n/layout.html.php:403
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:406
+#: /tmp/cache/i18n/layout.html.php:408
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:478
+#: /tmp/cache/i18n/layout.html.php:480
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:484
+#: /tmp/cache/i18n/layout.html.php:486
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:491
+#: /tmp/cache/i18n/layout.html.php:493
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:497
+#: /tmp/cache/i18n/layout.html.php:499
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:504
+#: /tmp/cache/i18n/layout.html.php:506
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:507
+#: /tmp/cache/i18n/layout.html.php:509
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:511
+#: /tmp/cache/i18n/layout.html.php:513
 msgid "Serbian"
 msgstr ""
