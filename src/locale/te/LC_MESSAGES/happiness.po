@@ -109,3 +109,130 @@ msgstr "అభిప్రాయాలు"
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "మీ అభిప్రాయాలను మీ బృందం నిర్వాహకులు చదువుతారు, వారు ఫలితాలను మరియు అభిప్రాయాలను AI సాధనాలతో విశ్లేషించవచ్చు. అనామక ఓట్లు అనామకంగానే ఉంటాయి."
+
+#. #935: My Profile, AI assistants (MCP); the OAuth consent page
+msgid "Your account can't connect AI assistants: it needs to own a team or an organization."
+msgstr "మీ ఖాతా AI సహాయకులను కనెక్ట్ చేయలేదు: దానికి ఒక బృందం లేదా సంస్థ ఉండాలి."
+
+msgid "Connect an AI assistant"
+msgstr "AI సహాయకుడిని కనెక్ట్ చేయండి"
+
+msgid "asks to access your SmileAgile data on your behalf."
+msgstr "మీ తరఫున మీ SmileAgile డేటాను యాక్సెస్ చేయడానికి అనుమతి కోరుతోంది."
+
+msgid "After your answer, you'll be sent back to:"
+msgstr "మీ సమాధానం తర్వాత, మిమ్మల్ని ఇక్కడికి తిరిగి పంపుతారు:"
+
+msgid "Only continue if you started this connection from this AI assistant."
+msgstr "ఈ కనెక్షన్‌ను మీరు ఈ AI సహాయకుడి నుంచే ప్రారంభించినట్లయితే మాత్రమే కొనసాగండి."
+
+msgid "It will be able to:"
+msgstr "ఇది చేయగలదు:"
+
+msgid "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile"
+msgstr "SmileAgile లో మీరు చూసే విధంగానే మీ బృందాలు, సర్వేలు, సమగ్ర ఫలితాలు, అభిప్రాయాలు మరియు సంస్థలను చదవడం"
+
+msgid "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link"
+msgstr "మీరు క్రింద అనుమతిస్తే: సర్వేలను సృష్టించడం, మూసివేయడం మరియు మళ్లీ తెరవడం, మరియు ఒక బృందం చార్ట్ లింక్‌ను ప్రచురించడం లేదా రద్దు చేయడం"
+
+msgid "Never who voted what. You can revoke this access at any time in My Profile, AI assistants (MCP). It expires after %expiration_days% days."
+msgstr "ఎవరు ఏమి ఓటు వేశారో ఎప్పుడూ కాదు. మీరు ఈ యాక్సెస్‌ను ఎప్పుడైనా నా ప్రొఫైల్, AI సహాయకులు (MCP) లో రద్దు చేయవచ్చు. ఇది %expiration_days% రోజుల తర్వాత గడువు ముగుస్తుంది."
+
+msgid "Also allow changes (surveys, chart links)"
+msgstr "మార్పులను కూడా అనుమతించండి (సర్వేలు, చార్ట్ లింక్‌లు)"
+
+msgid "Allow"
+msgstr "అనుమతించండి"
+
+msgid "Deny"
+msgstr "తిరస్కరించండి"
+
+msgid "AI assistants (MCP)"
+msgstr "AI సహాయకులు (MCP)"
+
+msgid "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions."
+msgstr "వ్యక్తిగత యాక్సెస్ టోకెన్లు ఒక AI సహాయకుడికి (Claude Code, Claude Desktop, Cursor...) SmileAgile MCP సర్వర్ ద్వారా, మీ అనుమతులతో, మీ బృందాల డేటాను చదవడానికి అనుమతిస్తాయి."
+
+msgid "Treat a token like a password: anyone who has it can read your teams' data."
+msgstr "టోకెన్‌ను పాస్‌వర్డ్ లాగా చూసుకోండి: అది ఉన్న ఎవరైనా మీ బృందాల డేటాను చదవగలరు."
+
+msgid "Copy your token now: it won't be shown again."
+msgstr "మీ టోకెన్‌ను ఇప్పుడే కాపీ చేయండి: అది మళ్లీ చూపబడదు."
+
+msgid "Copied"
+msgstr "కాపీ అయింది"
+
+msgid "Copy"
+msgstr "కాపీ చేయండి"
+
+msgid "You have too many active tokens: revoke one first."
+msgstr "మీకు చాలా ఎక్కువ యాక్టివ్ టోకెన్లు ఉన్నాయి: ముందుగా ఒకదాన్ని రద్దు చేయండి."
+
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr "క్షమించండి, ఒక లోపం జరిగింది. దయచేసి కొన్ని నిమిషాల్లో మళ్లీ ప్రయత్నించండి!"
+
+msgid "Name"
+msgstr "పేరు"
+
+msgid "f.e. Claude Code on my laptop"
+msgstr "ఉదా. నా ల్యాప్‌టాప్‌లో Claude Code"
+
+msgid "Access"
+msgstr "యాక్సెస్"
+
+msgid "Read only"
+msgstr "చదవడం మాత్రమే"
+
+msgid "Read and write"
+msgstr "చదవడం మరియు రాయడం"
+
+msgid "Expiration"
+msgstr "గడువు"
+
+msgid "Expires in 30 days"
+msgstr "30 రోజుల్లో గడువు ముగుస్తుంది"
+
+msgid "Expires in 90 days"
+msgstr "90 రోజుల్లో గడువు ముగుస్తుంది"
+
+msgid "Expires in 1 year"
+msgstr "1 సంవత్సరంలో గడువు ముగుస్తుంది"
+
+msgid "Create a token"
+msgstr "టోకెన్ సృష్టించండి"
+
+msgid "Token"
+msgstr "టోకెన్"
+
+msgid "Created on (UTC)"
+msgstr "సృష్టించిన తేదీ (UTC)"
+
+msgid "Expires on (UTC)"
+msgstr "గడువు తేదీ (UTC)"
+
+msgid "Last used (UTC)"
+msgstr "చివరి ఉపయోగం (UTC)"
+
+msgid "No token yet."
+msgstr "ఇంకా టోకెన్ లేదు."
+
+msgid "Active"
+msgstr "యాక్టివ్"
+
+msgid "Revoked"
+msgstr "రద్దు చేయబడింది"
+
+msgid "Expired"
+msgstr "గడువు ముగిసింది"
+
+msgid "Never"
+msgstr "ఎప్పుడూ కాదు"
+
+msgid "Connected (OAuth)"
+msgstr "కనెక్ట్ అయింది (OAuth)"
+
+msgid "Revoke"
+msgstr "రద్దు చేయండి"
+
+msgid "Revoke this token? The AI assistants using it will lose their access."
+msgstr "ఈ టోకెన్‌ను రద్దు చేయాలా? దీన్ని ఉపయోగిస్తున్న AI సహాయకులు తమ యాక్సెస్‌ను కోల్పోతారు."
