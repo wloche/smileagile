@@ -57,7 +57,7 @@ class Controller extends \Core\Controller
         (new ReadOnlyTools($db, $userId, $apiToken instanceof \ApiTokens\Entity ? $apiToken->getId() : null))->register($builder);
         if ($apiToken instanceof \ApiTokens\Entity) {
             // Only listed for a `write` token
-            (new WriteTools($db, $access, $apiToken->getId(), $apiToken->getScope()))->register($builder);
+            (new WriteTools($db, $access, $apiToken->getId(), $apiToken->getScope(), $request))->register($builder);
         }
         (new Resources($db, $access, $this->getModule('view')))->register($builder);
         (new Prompts($access))->register($builder);

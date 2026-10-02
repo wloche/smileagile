@@ -18,7 +18,8 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpWriteToolsTest
  *
- * The write tools of the MCP server (#925): only for a `write` token, MCP hints, same permissions as the app, logged.
+ * The write tools of the MCP server (#925): only for a `write` token, MCP hints, same permissions as the app, logged;
+ * the surveys and the public chart link.
  *
  * Fixtures, created in the database and deleted at the end: two teams of user #1, one with a naming pattern
  * (`%%TEAM%% S%%LAST+1%%`) and one without; a `write` and a `read` token of user #1.
@@ -39,7 +40,7 @@ class McpWriteToolsTest extends IntegrationTest
     private const NAME = 'McpWriteToolsTest';
 
     /** @var string[] The write tools */
-    private const WRITE_TOOLS = ['create_survey', 'close_survey', 'reopen_survey'];
+    private const WRITE_TOOLS = ['create_survey', 'close_survey', 'reopen_survey', 'create_chart_link', 'revoke_chart_link'];
 
     /**
      * Create the fixtures, and a `write` and a `read` token for user #1
@@ -88,6 +89,8 @@ class McpWriteToolsTest extends IntegrationTest
             ['create_survey', ['team_id' => $fixtures['teams']['pattern'], 'name' => self::NAME . ' read']],
             ['close_survey', ['survey_uuid' => 'any']],
             ['reopen_survey', ['survey_uuid' => 'any']],
+            ['create_chart_link', ['team_id' => $fixtures['teams']['pattern']]],
+            ['revoke_chart_link', ['team_id' => $fixtures['teams']['pattern']]],
         ];
         foreach ($calls as [$tool, $arguments]) {
             $response = $this->mcpRequest($token, $session, 'tools/call', ['name' => $tool, 'arguments' => $arguments]);
@@ -95,6 +98,7 @@ class McpWriteToolsTest extends IntegrationTest
         }
 
         $this->assertEquals(0, self::countSurveys($fixtures['teams']['pattern']), 'Nothing created');
+        $this->assertNull(self::chartToken($fixtures['teams']['pattern']), 'No chart link');
     }
 
     /**
@@ -138,6 +142,8 @@ class McpWriteToolsTest extends IntegrationTest
         $this->assertEquals([false, false, false], $hints('create_survey'), 'create_survey: only adds');
         $this->assertEquals([false, true, true], $hints('close_survey'), 'close_survey: changes a survey');
         $this->assertEquals([false, true, true], $hints('reopen_survey'), 'reopen_survey: changes a survey');
+        $this->assertEquals([false, false, true], $hints('create_chart_link'), 'create_chart_link: only adds, returns the existing one');
+        $this->assertEquals([false, true, true], $hints('revoke_chart_link'), 'revoke_chart_link: removes');
         $this->assertEquals(['team_id'], $tools['create_survey']['inputSchema']['required']);
     }
 
@@ -216,6 +222,49 @@ class McpWriteToolsTest extends IntegrationTest
     }
 
     /**
+     * The public chart link: created once, opens the chart without logging in; revoked, it no longer does (#916); logged
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function chartLink(array $fixtures): void
+    {
+        $token = $fixtures['write']['token'];
+        $session = $this->mcpSession($token);
+        $teamId = $fixtures['teams']['pattern'];
+
+        $created = $this->callTool($token, $session, 'create_chart_link', ['team_id' => $teamId]);
+        $this->assertFalse($created['isError'], $created['text']);
+        $this->assertTrue($created['data']['created']);
+        $url = $created['data']['url'];
+        $this->assertStringStartsWith("http://localhost/views/teams/$teamId/chart/token/", $url, 'The host of the MCP request');
+        $this->assertEquals(self::chartToken($teamId), substr($url, strrpos($url, '/') + 1), 'The stored token');
+        $expires = new \DateTimeImmutable($created['data']['expires_on']);
+        $this->assertGreaterThan(new \DateTimeImmutable('+5 months'), $expires);
+        $this->assertLessThan(new \DateTimeImmutable('+7 months'), $expires);
+
+        $this->assertEquals([200, 'image/png'], self::open($url), 'Opens the chart, without logging in');
+
+        $again = $this->callTool($token, $session, 'create_chart_link', ['team_id' => $teamId]);
+        $this->assertEquals([false, $url], [$again['data']['created'], $again['data']['url']], 'The existing link');
+
+        $revoked = $this->callTool($token, $session, 'revoke_chart_link', ['team_id' => $teamId]);
+        $this->assertTrue($revoked['data']['revoked']);
+        $this->assertNull(self::chartToken($teamId));
+        $this->assertEquals(403, self::open($url)[0], 'Revoked (#916)');
+        $this->assertFalse($this->callTool($token, $session, 'revoke_chart_link', ['team_id' => $teamId])['data']['revoked'], 'Idempotent');
+
+        //--- Logged when changed, with the team
+        $stmt = Env::getDb()->prepare("select tool, team_id, survey_id from mcp_access_log where api_token_id = :id and tool like '%chart_link' order by mcp_access_log_id");
+        $stmt->execute(['id' => $fixtures['write']['api_token_id']]);
+        $this->assertEquals([
+            ['tool' => 'create_chart_link', 'team_id' => $teamId, 'survey_id' => null],
+            ['tool' => 'revoke_chart_link', 'team_id' => $teamId, 'survey_id' => null],
+        ], array_map(static fn (array $row): array => ['tool' => $row['tool'], 'team_id' => (int) $row['team_id'], 'survey_id' => $row['survey_id']], $stmt->fetchAll(\PDO::FETCH_ASSOC)));
+    }
+
+    /**
      * Another user, with a `write` token: the team and the survey are not found; nothing changes
      *
      * @param array $fixtures
@@ -233,12 +282,15 @@ class McpWriteToolsTest extends IntegrationTest
             $session = $this->mcpSession($token['token']);
             $create = $this->callTool($token['token'], $session, 'create_survey', ['team_id' => $fixtures['teams']['pattern'], 'name' => self::NAME . ' user 2']);
             $close = $this->callTool($token['token'], $session, 'close_survey', ['survey_uuid' => $surveyUuid]);
+            $chart = $this->callTool($token['token'], $session, 'create_chart_link', ['team_id' => $fixtures['teams']['pattern']]);
         } finally {
             $this->revokeAccessToken($token);
         }
 
         $this->assertEquals("Team #{$fixtures['teams']['pattern']} not found", $create['text']);
         $this->assertEquals("Survey $surveyUuid not found", $close['text']);
+        $this->assertEquals("Team #{$fixtures['teams']['pattern']} not found", $chart['text']);
+        $this->assertNull(self::chartToken($fixtures['teams']['pattern']), 'No chart link');
         $this->assertEquals(3, self::countSurveys($fixtures['teams']['pattern'], false), 'Nothing created nor closed');
         $this->assertEquals([], self::accessLog($token['api_token_id']));
     }
@@ -279,6 +331,35 @@ class McpWriteToolsTest extends IntegrationTest
     }
 
     /**
+     * The team's stored chart token
+     *
+     * @param int $teamId
+     *
+     * @return string|null
+     */
+    private static function chartToken(int $teamId): ?string
+    {
+        $stmt = Env::getDb()->prepare("select jwt from token where resource = 'teams' and team_id = :team_id");
+        $stmt->execute(['team_id' => $teamId]);
+
+        return $stmt->fetchColumn() ?: null;
+    }
+
+    /**
+     * Open a URL without logging in
+     *
+     * @param string $url
+     *
+     * @return array{0: int, 1: string} HTTP status, content type
+     */
+    private static function open(string $url): array
+    {
+        $response = (new \GuzzleHttp\Client(['http_errors' => false, 'allow_redirects' => false]))->get($url);
+
+        return [$response->getStatusCode(), $response->getHeaderLine('Content-Type')];
+    }
+
+    /**
      * The tools logged for a token, the oldest first
      *
      * @param int $apiTokenId
@@ -304,6 +385,7 @@ class McpWriteToolsTest extends IntegrationTest
         foreach ([
             "delete from vote where survey_id in (select survey_id from survey where team_id in ($teamIds))",
             "delete from survey where team_id in ($teamIds)",
+            "delete from token where team_id in ($teamIds)",
             "delete from ownership where team_id in ($teamIds)",
             'delete from team where name like :name',
         ] as $sql) {

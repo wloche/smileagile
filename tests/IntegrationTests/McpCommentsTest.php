@@ -252,6 +252,7 @@ class McpCommentsTest extends IntegrationTest
         $this->assertEquals(self::NAME, $entry['token']['name']);
         $this->assertEquals($fixtures['token']['token_prefix'], $entry['token']['token_prefix']);
         $this->assertEquals(['survey_uuid' => $survey, 'name' => self::NAME . ' closed', 'team_id' => $fixtures['team_id'], 'team_name' => self::NAME], $entry['survey']);
+        $this->assertEquals(['team_id' => $fixtures['team_id'], 'name' => self::NAME], $entry['team'], 'The survey\'s team');
         $user = (new \Users\Mapper(Env::getDb()))->getById($this->_userId);
         $this->assertEquals($user->getEmail(), $entry['user']['email']);
         $this->assertStringNotContainsString('hash', json_encode($entries), 'Never the hash of a token');

@@ -29,20 +29,22 @@ class Mapper extends \Core\Mapper
      * @param int $userId
      * @param string $tool
      * @param int|null $surveyId
+     * @param int|null $teamId Without a survey, f.e. a public chart link (#925)
      */
-    public function log(int $apiTokenId, int $userId, string $tool, ?int $surveyId = null): void
+    public function log(int $apiTokenId, int $userId, string $tool, ?int $surveyId = null, ?int $teamId = null): void
     {
-        $this->db->prepare('insert into mcp_access_log (api_token_id, user_id, tool, survey_id) values (:api_token_id, :user_id, :tool, :survey_id)')
+        $this->db->prepare('insert into mcp_access_log (api_token_id, user_id, tool, survey_id, team_id) values (:api_token_id, :user_id, :tool, :survey_id, :team_id)')
             ->execute([
                 'api_token_id' => $apiTokenId,
                 'user_id'      => $userId,
                 'tool'         => $tool,
                 'survey_id'    => $surveyId,
+                'team_id'      => $teamId,
             ]);
     }
 
     /**
-     * The entries, the most recent first, with the user, the token (never its hash) and the survey
+     * The entries, the most recent first, with the user, the token (never its hash), the survey and the team
      *
      * @param array{user_id?: int, survey_uuid?: string, from?: string, to?: string} $filters Dates: YYYY-MM-DD, UTC, inclusive
      * @param int $limit 1 to {@see MAX_LIMIT}
@@ -78,7 +80,7 @@ class Mapper extends \Core\Mapper
                 join user u on u.user_id = l.user_id
                 join api_token t on t.api_token_id = l.api_token_id
                 left join survey s on s.survey_id = l.survey_id
-                left join team tm on tm.team_id = s.team_id
+                left join team tm on tm.team_id = coalesce(s.team_id, l.team_id)
             ' . ($where ? 'where ' . implode(' and ', $where) : '') . '
             order by l.created_on desc, l.mcp_access_log_id desc
             limit ' . max(1, min(self::MAX_LIMIT, $limit)));
@@ -105,6 +107,10 @@ class Mapper extends \Core\Mapper
                     'name'        => $row['survey_name'],
                     'team_id'     => (int) $row['team_id'],
                     'team_name'   => $row['team_name'],
+                ],
+                'team'              => $row['team_id'] === null ? null : [
+                    'team_id' => (int) $row['team_id'],
+                    'name'    => $row['team_name'],
                 ],
             ];
         }
