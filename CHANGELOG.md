@@ -11,10 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
-- [#919](https://github.com/wloche/team_happiness_service/issues/919): MCP server for SmileAgile (WIP)
 
 ## [1.2.x] - 2026-10-xx
-> - MCP server for SmileAgile
+> - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
+> - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
+> - Read-only and write tools, comments as untrusted text with an access log, resources and prompts
+> - Public documentation: AI assistants (MCP) step by step; the voters are told comments may be analyzed with AI tools
+> - Deploy: database version 18 (applied automatically), the `OAUTH_PRIVATE_KEY` and `OAUTH_ENCRYPTION_KEY` environment properties, a CloudFront behavior for `/mcp` (`aws-deployment.md`, section 8)
 
 ### Added
 - [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
@@ -25,7 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey; create, revoke a public chart link) by @wloche | MCP, enhancement, security
 - [#926]: MCP phase 5: OAuth 2.1 for the web connectors (discovery, dynamic client registration, consent, PKCE) by @wloche | MCP, enhancement, security
 - [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) by @wloche | localization, UX, MCP
-- [#935]: The MCP texts in all the languages: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
+- [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) by @wloche | documentation, DevOps, MCP
+- [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
 
 ### Fixed
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart

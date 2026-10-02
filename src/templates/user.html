@@ -335,6 +335,7 @@ AI assistants (MCP): personal access tokens (#921)
     <p class="mb-4">
         {% trans "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions." %}
         {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
+        <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "How to connect an AI assistant, step by step" %}</a>
     </p>
 
     <div class="notification is-success is-hidden" id="api-token-created">

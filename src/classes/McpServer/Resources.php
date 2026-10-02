@@ -46,6 +46,12 @@ class Resources
             'title'       => 'Scrum Master step by step',
             'description' => 'The Scrum Master guide, step by step: sign up, create a team, create, share and close a survey, read the results.',
         ],
+        'smileagile://docs/mcp-step-by-step' => [
+            'template'    => 'guest.mcp-step-by-step.html',
+            'path'        => '/views/guest/documentation/MCP-StepByStep',
+            'title'       => 'AI assistants (MCP) step by step',
+            'description' => 'Connecting an AI assistant to SmileAgile: tokens, Claude Code, Cursor, claude.ai, what to ask, privacy, troubleshooting.',
+        ],
     ];
 
     /** @var PDO */
@@ -138,8 +144,8 @@ class Resources
     public function documentation(string $uri): array
     {
         $page = self::DOCUMENTATION[$uri];
-        $html = $this->view->fetchBlock($page['template'], 'content', ['page_title' => $page['title']]);
         $host = 'https://' . Settings::getInstance()->host->domain_name;
+        $html = $this->view->fetchBlock($page['template'], 'content', ['page_title' => $page['title'], 'mcp_url' => $host . '/mcp']);
 
         $html = preg_replace(
             [
