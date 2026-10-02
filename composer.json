@@ -55,5 +55,10 @@
         "emails": "./src/templates/emails/mjml/mjml.sh",
         "deploy": "./scripts/source/deploy.sh",
         "cloc": "./scripts/source/cloc.sh"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
     }
 }
