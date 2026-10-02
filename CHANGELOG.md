@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
+- [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) by @wloche | bug, security
 
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
