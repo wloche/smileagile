@@ -90,7 +90,8 @@ class ViewsController extends \Core\Controller\Views
             'teams'        => $resource,
             'shared_teams' => $sharedTeams,
             'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
-            'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING)
+            'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING),
+            'base_url'     => CoreRequest::baseUrl($request),
         ]);
 
         return $response;
