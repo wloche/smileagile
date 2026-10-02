@@ -1,0 +1,328 @@
+<?php
+/**
+ * Class McpToolsTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Auth\Acl;
+use Core\Env;
+use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
+
+/**
+ * Class McpToolsTest
+ *
+ * The read-only tools of the MCP server (#922): data, access rules (another user, admin roles), no per-person data.
+ *
+ * Fixtures, created in the database and deleted at the end: a team of user #1 with a closed survey (3 votes, with
+ * comments) and an open survey (2 votes), and an organization of user #1 with this team.
+ *
+ * @package Tests\IntegrationTests
+ */
+class McpToolsTest extends IntegrationTest
+{
+    use McpClientTrait;
+
+    /** @var int User Id to be used for the tests */
+    protected $_userId = 1;
+
+    /** @var int Another user, owner of nothing in the fixtures */
+    private const USER_2 = 2;
+
+    /** @var string Name of the fixtures */
+    private const NAME = 'McpToolsTest';
+
+    /** @var string A comment of a vote: must never be returned by these tools */
+    private const COMMENT = 'McpToolsTest secret comment';
+
+    /** @var string[] The tools of phase 2 */
+    private const TOOLS = [
+        'list_teams', 'get_team', 'list_surveys', 'get_survey_results', 'get_morale_trend',
+        'get_open_survey_participation', 'list_organizations', 'get_organization_overview',
+    ];
+
+    /**
+     * Create the fixtures, and a personal access token for user #1
+     *
+     * @return array
+     */
+    #[Test]
+    public function createFixtures(): array
+    {
+        $db = Env::getDb();
+        self::deleteFixtures($db);
+
+        $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
+        $teamId = (int) $db->lastInsertId();
+        $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+            ->execute(['user_id' => $this->_userId, 'team_id' => $teamId]);
+
+        $surveys = [];
+        foreach (['closed' => [4, 4, 5], 'open' => [1, 2]] as $status => $votes) {
+            $uuid = bin2hex(random_bytes(18)); // as Core\DatabaseEntity::generateUuid()
+            $db->prepare('insert into survey (uuid, name, is_anonymous, is_closed, team_id, valid_from) values (:uuid, :name, 1, :closed, :team_id, CURDATE())')
+                ->execute(['uuid' => $uuid, 'name' => self::NAME . " $status", 'closed' => (int) ($status === 'closed'), 'team_id' => $teamId]);
+            $surveyId = (int) $db->lastInsertId();
+            foreach ($votes as $happiness) {
+                $db->prepare('insert into vote (survey_id, happiness, comment) values (:survey_id, :happiness, :comment)')
+                    ->execute(['survey_id' => $surveyId, 'happiness' => $happiness, 'comment' => self::COMMENT]);
+            }
+            $surveys[$status] = $uuid;
+        }
+
+        $db->prepare('insert into organization (user_id, uuid, name, day_shift, aggregated_weeks) values (:user_id, uuid(), :name, 0, 1)')
+            ->execute(['user_id' => $this->_userId, 'name' => self::NAME]);
+        $organizationId = (int) $db->lastInsertId();
+        $db->prepare('insert into organization_team (organization_id, team_id) values (:organization_id, :team_id)')
+            ->execute(['organization_id' => $organizationId, 'team_id' => $teamId]);
+
+        $token = $this->createAccessToken(self::NAME);
+
+        return [
+            'team_id'         => $teamId,
+            'closed'          => $surveys['closed'],
+            'open'            => $surveys['open'],
+            'organization_id' => $organizationId,
+            'token'           => $token,
+        ];
+    }
+
+    /**
+     * The tools: described, with an input schema, read-only
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function listTools(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $tools = $this->mcpRequest($token, $this->mcpSession($token), 'tools/list')['result']['tools'];
+        $byName = array_column($tools, null, 'name');
+
+        foreach (self::TOOLS as $name) {
+            $this->assertArrayHasKey($name, $byName, "Tool $name is missing");
+            $this->assertNotEmpty($byName[$name]['description'], "$name: description");
+            $this->assertEquals('object', $byName[$name]['inputSchema']['type'], "$name: input schema");
+            $this->assertTrue($byName[$name]['annotations']['readOnlyHint'], "$name: readOnlyHint");
+        }
+    }
+
+    /**
+     * The owner's view of the team and its surveys
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function teamAndSurveys(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+
+        $teams = $this->callTool($token, $session, 'list_teams');
+        $this->assertContains($fixtures['team_id'], array_column($teams['data'], 'team_id'));
+
+        $team = $this->callTool($token, $session, 'get_team', ['team_id' => $fixtures['team_id']]);
+        $this->assertFalse($team['isError'], $team['text']);
+        $this->assertEquals(self::NAME, $team['data']['name']);
+        $this->assertEquals(['open' => 1, 'closed' => 1], $team['data']['surveys']);
+        $user = (new \Users\Mapper(Env::getDb()))->getById($this->_userId);
+        $this->assertContains(trim($user->getFirstname() . ' ' . $user->getLastname()), $team['data']['owners']);
+        $this->assertStringNotContainsString($user->getEmail(), $team['text'], 'No email of the owners');
+
+        $surveys = $this->callTool($token, $session, 'list_surveys', ['team_id' => $fixtures['team_id']]);
+        $votes = array_column($surveys['data'], 'votes', 'survey_uuid');
+        $this->assertEquals([$fixtures['closed'] => 3, $fixtures['open'] => 2], $votes);
+
+        $open = $this->callTool($token, $session, 'list_surveys', ['team_id' => $fixtures['team_id'], 'status' => 'open']);
+        $this->assertEquals([$fixtures['open']], array_column($open['data'], 'survey_uuid'));
+    }
+
+    /**
+     * Results: aggregated, of a closed survey only; no comment, no per-person data
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function surveyResults(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+
+        $results = $this->callTool($token, $session, 'get_survey_results', ['survey_uuid' => $fixtures['closed']]);
+        $this->assertFalse($results['isError'], $results['text']);
+        $this->assertEquals(3, $results['data']['votes']);
+        $this->assertEquals(4.33, $results['data']['average']);
+        $this->assertEquals([0, 0, 0, 0, 2, 1], array_column($results['data']['distribution'], 'votes', 'happiness'));
+        $this->assertStringNotContainsString(self::COMMENT, $results['text'], 'No comments (#923)');
+        $this->assertStringNotContainsString('teammate', $results['text'], 'No per-person data');
+
+        //--- Open survey: no results, only the participation
+        $open = $this->callTool($token, $session, 'get_survey_results', ['survey_uuid' => $fixtures['open']]);
+        $this->assertTrue($open['isError']);
+        $this->assertStringContainsString('still open', $open['text']);
+
+        $participation = $this->callTool($token, $session, 'get_open_survey_participation', ['survey_uuid' => $fixtures['open']]);
+        $this->assertEquals(['open', 2], [$participation['data']['status'], $participation['data']['votes']]);
+        $this->assertArrayNotHasKey('average', $participation['data']);
+    }
+
+    /**
+     * The morale trend: the closed surveys only
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function moraleTrend(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $trend = $this->callTool($token, $this->mcpSession($token), 'get_morale_trend', ['team_id' => $fixtures['team_id']]);
+
+        $this->assertFalse($trend['isError'], $trend['text']);
+        $this->assertEquals([$fixtures['closed']], array_column($trend['data']['trend'], 'survey_uuid'), 'Closed surveys only');
+        $this->assertEquals(4.33, $trend['data']['trend'][0]['average']);
+        $this->assertStringNotContainsString(self::COMMENT, $trend['text']);
+    }
+
+    /**
+     * The organization: its teams and its trend
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function organization(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+
+        $organizations = $this->callTool($token, $session, 'list_organizations');
+        $listed = array_column($organizations['data'], 'teams', 'organization_id');
+        $this->assertEquals(1, $listed[$fixtures['organization_id']] ?? null, 'The organization, with 1 team');
+
+        $overview = $this->callTool($token, $session, 'get_organization_overview', ['organization_id' => $fixtures['organization_id']]);
+        $this->assertFalse($overview['isError'], $overview['text']);
+        $this->assertEquals([$fixtures['team_id']], array_column($overview['data']['teams'], 'team_id'));
+        $this->assertEquals(3, array_sum(array_column($overview['data']['trend'], 'votes')), 'The votes of the closed survey');
+    }
+
+    /**
+     * Another user: the team, its surveys and the organization are not found, as for an unknown ID
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function anotherUser(array $fixtures): void
+    {
+        $this->_userId = self::USER_2;
+        $token = $this->createAccessToken(self::NAME . ' user 2');
+
+        try {
+            $session = $this->mcpSession($token['token']);
+
+            $teams = $this->callTool($token['token'], $session, 'list_teams');
+            $this->assertNotContains($fixtures['team_id'], array_column($teams['data'], 'team_id'));
+
+            $calls = [
+                ['get_team', ['team_id' => $fixtures['team_id']]],
+                ['list_surveys', ['team_id' => $fixtures['team_id']]],
+                ['get_morale_trend', ['team_id' => $fixtures['team_id']]],
+                ['get_survey_results', ['survey_uuid' => $fixtures['closed']]],
+                ['get_open_survey_participation', ['survey_uuid' => $fixtures['open']]],
+                ['get_organization_overview', ['organization_id' => $fixtures['organization_id']]],
+            ];
+            foreach ($calls as [$tool, $arguments]) {
+                $result = $this->callTool($token['token'], $session, $tool, $arguments);
+                $this->assertTrue($result['isError'], "$tool should be refused");
+                $this->assertStringContainsString('not found', $result['text'], $tool);
+            }
+
+            //--- Same message as an unknown team
+            $unknown = $this->callTool($token['token'], $session, 'get_team', ['team_id' => 999999999]);
+            $this->assertEquals('Team #999999999 not found', $unknown['text']);
+        } finally {
+            $this->revokeAccessToken($token);
+        }
+    }
+
+    /**
+     * TEAMS.ADMIN and ORGANIZATIONS.ADMIN read what they don't own, as in the app (#929)
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function adminRoles(array $fixtures): void
+    {
+        $this->_userId = self::USER_2;
+        $token = $this->createAccessToken(self::NAME . ' admin');
+
+        try {
+            $results = $this->withTemporaryRoles(
+                self::USER_2,
+                [Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_ORGANIZATIONS_ADMIN],
+                function () use ($token, $fixtures): array {
+                    $session = $this->mcpSession($token['token']);
+
+                    return [
+                        'teams'    => $this->callTool($token['token'], $session, 'list_teams'),
+                        'team'     => $this->callTool($token['token'], $session, 'get_team', ['team_id' => $fixtures['team_id']]),
+                        'overview' => $this->callTool($token['token'], $session, 'get_organization_overview', ['organization_id' => $fixtures['organization_id']]),
+                    ];
+                }
+            );
+        } finally {
+            $this->revokeAccessToken($token);
+        }
+
+        $this->assertContains($fixtures['team_id'], array_column($results['teams']['data'], 'team_id'));
+        $this->assertFalse($results['team']['isError'], $results['team']['text']);
+        $this->assertFalse($results['overview']['isError'], $results['overview']['text']);
+    }
+
+    /**
+     * Delete the fixtures, revoke the token
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function deleteTheFixtures(array $fixtures): void
+    {
+        $this->revokeAccessToken($fixtures['token']);
+        self::deleteFixtures(Env::getDb());
+
+        $stmt = Env::getDb()->prepare('select count(*) from team where name = :name');
+        $stmt->execute(['name' => self::NAME]);
+        $this->assertEquals(0, (int) $stmt->fetchColumn());
+    }
+
+    /**
+     * Delete the fixtures, f.e. left by an interrupted run
+     *
+     * @param \PDO $db
+     */
+    private static function deleteFixtures(\PDO $db): void
+    {
+        $teamIds = 'select team_id from team where name = :name';
+        foreach ([
+            "delete from vote where survey_id in (select survey_id from survey where team_id in ($teamIds))",
+            "delete from survey where team_id in ($teamIds)",
+            "delete from organization_team where team_id in ($teamIds)",
+            "delete from ownership where team_id in ($teamIds)",
+            'delete from organization where name = :name',
+            'delete from team where name = :name',
+        ] as $sql) {
+            $db->prepare($sql)->execute(['name' => self::NAME]);
+        }
+    }
+
+}

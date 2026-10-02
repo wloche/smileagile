@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
 - [#921]: MCP phase 1: personal access tokens by @wloche | MCP, enhancement, security
+- [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) by @wloche | MCP, enhancement
 
 ## [1.1.x] - 2026-09-30
 > - PHP 8.3 to PHP 8.4
