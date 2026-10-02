@@ -57,7 +57,7 @@ class Controller extends \Core\Controller
      */
     public function protectedResource(Request $request, Response $response, array $args): Response
     {
-        $base = self::baseUrl($request);
+        $base = \Core\Request::baseUrl($request);
 
         return self::json($response, [
             'resource'                 => $base . '/mcp',
@@ -79,7 +79,7 @@ class Controller extends \Core\Controller
      */
     public function authorizationServer(Request $request, Response $response, array $args): Response
     {
-        $base = self::baseUrl($request);
+        $base = \Core\Request::baseUrl($request);
 
         return self::json($response, [
             'issuer'                                => $base,
@@ -191,7 +191,7 @@ class Controller extends \Core\Controller
         }
         $resource = $request->getQueryParams()['resource'] ?? null;
         if ($resource !== null && !self::isThisResource($request, $resource)) {
-            return self::errorRedirect($response, $authRequest, 'invalid_target', 'The resource must be ' . self::baseUrl($request) . '/mcp');
+            return self::errorRedirect($response, $authRequest, 'invalid_target', 'The resource must be ' . \Core\Request::baseUrl($request) . '/mcp');
         }
 
         //--- Logged in? The SameSite=strict cookie isn't sent when coming from the client's site: reload from here once
@@ -259,7 +259,7 @@ class Controller extends \Core\Controller
     {
         $resource = ((array) $request->getParsedBody())['resource'] ?? null;
         if ($resource !== null && !self::isThisResource($request, $resource)) {
-            return self::cors(self::json($response, ['error' => 'invalid_target', 'error_description' => 'The resource must be ' . self::baseUrl($request) . '/mcp'], 400));
+            return self::cors(self::json($response, ['error' => 'invalid_target', 'error_description' => 'The resource must be ' . \Core\Request::baseUrl($request) . '/mcp'], 400));
         }
 
         try {
@@ -286,21 +286,6 @@ class Controller extends \Core\Controller
             ->withHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
             ->withHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, MCP-Protocol-Version')
             ->withHeader('Access-Control-Max-Age', '86400');
-    }
-
-    /**
-     * Scheme, host and port of the request: the issuer and the resource (X-Forwarded-Proto behind the load balancer)
-     *
-     * @param Request $request
-     *
-     * @return string f.e. https://www.smileagile.io
-     */
-    public static function baseUrl(Request $request): string
-    {
-        $uri = $request->getUri();
-        $scheme = $request->getHeaderLine('X-Forwarded-Proto') ?: $uri->getScheme();
-
-        return $scheme . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '');
     }
 
     /**
@@ -434,7 +419,7 @@ class Controller extends \Core\Controller
      */
     private static function isThisResource(Request $request, $resource): bool
     {
-        return is_string($resource) && rtrim($resource, '/') === self::baseUrl($request) . '/mcp';
+        return is_string($resource) && rtrim($resource, '/') === \Core\Request::baseUrl($request) . '/mcp';
     }
 
     /**

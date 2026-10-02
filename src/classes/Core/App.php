@@ -142,7 +142,7 @@ class App
                     return $response
                         ->withHeader('Content-Type', 'application/json')
                         ->withHeader('WWW-Authenticate', 'Bearer resource_metadata="'
-                            . \OAuth\Controller::baseUrl($request) . '/.well-known/oauth-protected-resource/mcp"');
+                            . \Core\Request::baseUrl($request) . '/.well-known/oauth-protected-resource/mcp"');
                 }
                 if (strpos((string) $uri, '/api/') !== false) {
                     //--- API request => JSON

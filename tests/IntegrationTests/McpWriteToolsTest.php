@@ -165,7 +165,10 @@ class McpWriteToolsTest extends IntegrationTest
         $first = $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId]);
         $this->assertFalse($first['isError'], $first['text']);
         $this->assertEquals([self::NAME . ' S1', 'open', true], [$first['data']['name'], $first['data']['status'], $first['data']['is_anonymous']]);
-        $this->assertEquals("https://www.smileagile.io/views/surveys/{$first['data']['survey_uuid']}/votes", $first['data']['vote_url']);
+        //--- The link to vote points to this environment
+        $voteUrl = "http://localhost/views/surveys/{$first['data']['survey_uuid']}/votes";
+        $this->assertEquals($voteUrl, $first['data']['vote_url']);
+        $this->assertStringContainsString('data-clipboard-text="' . $voteUrl . '"', (string) $this->getHttp()->get('/views/teams')->getBody(), 'My teams: the same link to copy');
         $this->assertEquals(self::NAME . ' S2', $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId])['data']['name'], 'The pattern goes on');
 
         $named = $this->callTool($token, $session, 'create_survey', ['team_id' => $teamId, 'name' => '  ' . self::NAME . ' named  ']);

@@ -167,7 +167,7 @@ class WriteTools
             'team_id'      => $teamId,
             'status'       => 'open',
             'is_anonymous' => (bool) $survey->getIsAnonymous(),
-            'vote_url'     => 'https://' . Settings::getInstance()->host->domain_name . '/views/surveys/' . $survey->getUuid() . '/votes',
+            'vote_url'     => $this->baseUrl() . '/views/surveys/' . $survey->getUuid() . '/votes',
         ];
     }
 
@@ -289,16 +289,16 @@ class WriteTools
     }
 
     /**
-     * Scheme, host and port of the MCP request: the link's token is issued for this host, which the chart checks
+     * Scheme, host and port of the MCP request: the links point to the environment serving it; the chart link's
+     * token is issued for this host, which the chart checks
      *
      * @return string f.e. https://www.smileagile.io
      */
     private function baseUrl(): string
     {
-        $uri = $this->request->getUri();
-        $scheme = $this->request->getHeaderLine('X-Forwarded-Proto') ?: $uri->getScheme(); // Behind the load balancer
-
-        return $scheme . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '');
+        return $this->request !== null
+            ? \Core\Request::baseUrl($this->request)
+            : 'https://' . Settings::getInstance()->host->domain_name;
     }
 
     /**

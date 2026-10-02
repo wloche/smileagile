@@ -110,8 +110,7 @@ class ViewsController extends \Core\Controller\Views
     {
         $this->getModule('view')->render($response, 'guest.mcp-step-by-step.html', [
             'page_title' => _('AI assistants (MCP) step by step'),
-            // The address of this server, f.e. https://www.smileagile.io/mcp (http://localhost:8080/mcp in dev)
-            'mcp_url'    => \OAuth\Controller::baseUrl($request) . '/mcp',
+            'mcp_url'    => \Core\Request::baseUrl($request) . '/mcp',
         ]);
 
         return $response;

@@ -149,4 +149,24 @@ class Request
                 return $request->getParsedBody();
         }
     }
+
+    /**
+     * Scheme, host and port of the request, f.e. https://www.smileagile.io, or http://localhost:8080 in dev
+     *
+     * The links built with it point to the environment serving the request. Behind CloudFront, the scheme comes from
+     * `X-Forwarded-Proto` (set from `CloudFront-Forwarded-Proto` by `.platform/httpd/conf.d/cloudfront.conf`), and the
+     * host is the forwarded `Host` header: `www.smileagile.io` in production.
+     *
+     * @param ServerRequestInterface $request
+     *
+     * @return string
+     */
+    public static function baseUrl(ServerRequestInterface $request): string
+    {
+        $uri = $request->getUri();
+        $scheme = $request->getHeaderLine('X-Forwarded-Proto') ?: $uri->getScheme();
+
+        return $scheme . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '');
+    }
+
 }
