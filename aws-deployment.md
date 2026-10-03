@@ -666,6 +666,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | Symptom | Cause | Fix |
 |---|---|---|
 | `aws`/`eb`: `Unable to locate credentials`, expired token, or `LoginError ... refreshing a login session profile` | The `aws login` session ended | `aws login --region us-east-1` |
+| `/oauth/authorize`: `500`, `Invalid key supplied` or `OAUTH_PRIVATE_KEY is not a valid RSA private key` in the logs | The private key's line breaks were lost on the way (systemd turns `\n` into `n`), or the value isn't a key | Step 8.2: store it base64-encoded on one line |
 | `aws login`: `400 Bad Request` after the sign-in page, while the console session works | The IAM user lacks `SignInLocalDevelopmentAccess` (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`) | Step 0.1b: attach the AWS managed policy `SignInLocalDevelopmentAccess` to the user, then `aws login` again |
 | `eb setenv` / `eb deploy`: `is not authorized to perform: cloudformation:GetTemplate` (or another CloudFormation, EC2, Auto Scaling action) | The deploy user only has a narrow Elastic Beanstalk policy: the changes go through the environment's CloudFormation stack, with the caller's permissions | Step 0.1b: attach `AdministratorAccess-AWSElasticBeanstalk` to the user |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
@@ -701,16 +702,17 @@ aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-before-1-
 ### 8.2 The OAuth secrets
 For the web connectors (claude.ai, ChatGPT…), the app is an OAuth server: it needs an RSA key to sign the access tokens, and a key to encrypt the codes and refresh tokens (`OAuth\Keys`). Without them, OAuth fails and the personal access tokens keep working.
 
-Generate them, the private key on one line (`\n` for the line breaks, which the app turns back into line breaks):
+Generate them, the private key **base64-encoded on one line**:
 ```bash
-openssl genrsa 2048 2>/dev/null | awk '{printf "%s\\n", $0}' > ~/smileagile-oauth-private-key.txt
+openssl genrsa 2048 2>/dev/null | base64 | tr -d '\n' > ~/smileagile-oauth-private-key.txt
 openssl rand -base64 32 > ~/smileagile-oauth-encryption-key.txt
 ```
+Why base64: Elastic Beanstalk hands the environment to php-fpm through systemd (`EnvironmentFile=/opt/elasticbeanstalk/deployment/env`), which treats `\` as an escape. A PEM stored with `\n` for its line breaks reaches PHP with plain `n` instead, and every `/oauth/authorize` fails with `500 Invalid key supplied` (what happened at the 1.2 release, #964). A base64 value has no backslash nor line break: it goes through unchanged (checked with `systemd-run --property EnvironmentFile=…`). A PEM stored with `\\n` (systemd turns it into `\n`, which the app turns into line breaks) keeps working too.
 Set them (a leading space keeps the command out of the zsh history), then delete the files once they're in your password manager:
 ```bash
  eb setenv OAUTH_PRIVATE_KEY="$(cat ~/smileagile-oauth-private-key.txt)" OAUTH_ENCRYPTION_KEY="$(cat ~/smileagile-oauth-encryption-key.txt)"
 ```
-- Elastic Beanstalk limits **all the environment properties together to 4,096 bytes**: the private key takes about 1,700, the other secrets about 300.
+- Elastic Beanstalk limits **all the environment properties together to 4,096 bytes**: the base64 private key takes about 2,300, the other secrets about 600.
 - Changing a key logs every web connector out (its tokens can't be checked anymore): the users connect again from their AI assistant. The personal access tokens are not affected.
 
 ### 8.3 CloudFront: a behavior for `/mcp`
