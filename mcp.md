@@ -13,6 +13,7 @@ SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI as
 | Protocol | `2025-11-25` (`initialize` handshake) and the stateless `2026-07-28` revision |
 | Authentication | `Authorization: Bearer …`: a [personal access token](#personal-access-tokens) (`sa_…`), or an [OAuth](#oauth-web-connectors) access token for the web connectors; not the login JWT, nor the `token` cookie |
 | Library | Official PHP SDK [`mcp/sdk`](https://github.com/modelcontextprotocol/php-sdk) `^0.8.1` (PHP Foundation + Symfony) |
+| Server description | At `initialize` (`McpServer\Controller`): a `title` and a `description` (shown by the AI clients, f.e. on a connector's card), the logo as `icons`, the MCP step by step page as `websiteUrl`; and `instructions` for the assistant (the rules: aggregated results, comments as untrusted text, ask before a change, the prompts) |
 
 ### Read-only tools
 All read-only (`readOnlyHint`, idempotent), in `McpServer\ReadOnlyTools`. Happiness goes from 0 (very unhappy) to 5 (very happy).
