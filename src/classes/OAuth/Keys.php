@@ -14,7 +14,9 @@ use Core\Exception\Env as EnvException;
  * Class Keys
  *
  * The secrets of the OAuth server (#926), as the other secrets: environment variables, mandatory in production.
- * - `OAUTH_PRIVATE_KEY`: RSA private key (PEM) signing the access tokens; `\n` accepted for the line breaks
+ * - `OAUTH_PRIVATE_KEY`: RSA private key signing the access tokens: **base64-encoded PEM on one line** (recommended:
+ *   nothing between Elastic Beanstalk and PHP can alter it), or a PEM, `\n` accepted for the line breaks (but systemd,
+ *   which hands the environment to php-fpm, turns a single `\n` into `n`: store `\\n` then)
  * - `OAUTH_ENCRYPTION_KEY`: 32 characters at least, encrypts the authorization codes and refresh tokens
  *
  * Outside production, without the variables: a private key generated once in the system temp folder, and a fixed
@@ -42,13 +44,43 @@ final class Keys
     {
         $key = getenv('OAUTH_PRIVATE_KEY');
         if ($key) {
-            return str_replace('\n', "\n", $key);
+            return self::parsePrivateKey($key);
         }
         if (Env::isProd()) {
             throw new EnvException('OAUTH_PRIVATE_KEY env variable is not set');
         }
 
         return self::devPrivateKey();
+    }
+
+    /**
+     * The PEM of `OAUTH_PRIVATE_KEY`, checked: a base64-encoded PEM, or a PEM (real line breaks or `\n`)
+     *
+     * @param string $value
+     *
+     * @return string PEM
+     *
+     * @throws EnvException Neither format, or not a usable private key
+     */
+    public static function parsePrivateKey(string $value): string
+    {
+        $value = trim($value);
+
+        if (str_starts_with($value, '-----BEGIN')) {
+            $pem = str_replace('\n', "\n", $value);
+        } else {
+            $pem = base64_decode(preg_replace('/\s+/', '', $value), true);
+            if ($pem === false || !str_starts_with($pem, '-----BEGIN')) {
+                throw new EnvException('OAUTH_PRIVATE_KEY must be a base64-encoded PEM private key (`openssl genrsa 2048 | base64 | tr -d \'\\n\'`)');
+            }
+        }
+
+        if (openssl_pkey_get_private($pem) === false) {
+            //--- f.e. the line breaks lost on the way: systemd turns a single `\n` into `n`
+            throw new EnvException('OAUTH_PRIVATE_KEY is not a valid RSA private key: store it base64-encoded, see aws-deployment.md 8.2');
+        }
+
+        return $pem;
     }
 
     /**

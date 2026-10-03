@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) by @wloche | enhancement, MCP, UX
 
+### Fixed
+- [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
+
 ## [1.2.0] - 2026-10-02
 > - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors

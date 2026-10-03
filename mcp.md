@@ -134,7 +134,7 @@ For the clients that can't take a personal access token, f.e. the web connectors
 **The login cookie is `SameSite=strict`**: the browser doesn't send it when coming from the client's site. `/oauth/authorize` then reloads itself once from SmileAgile (`_bounce=1`), and only if the user still isn't logged in, sends them to the login page, back after (`back_uri`).
 
 **Secrets**, environment variables mandatory in production (`OAuth\Keys`); without them, the OAuth endpoints and OAuth access tokens fail, the personal access tokens keep working:
-- `OAUTH_PRIVATE_KEY`: RSA private key (PEM, `\n` accepted for the line breaks), signs the access tokens. `openssl genrsa 2048`
+- `OAUTH_PRIVATE_KEY`: RSA private key, signs the access tokens: **base64-encoded on one line** (`openssl genrsa 2048 | base64 | tr -d '\n'`), as systemd, between Elastic Beanstalk and php-fpm, alters the backslashes of a PEM stored with `\n` (`aws-deployment.md` 8.2). A PEM still works. An invalid value fails with a clear message (`OAuth\Keys::parsePrivateKey()`)
 - `OAUTH_ENCRYPTION_KEY`: 32 characters at least, encrypts the codes and refresh tokens. `openssl rand -base64 32`
 
 Outside production, without them: a key generated once in the system temp folder (`smileagile-oauth-dev.key`) and a fixed encryption key.
