@@ -92,6 +92,33 @@ class McpReadOnlyToolsTest extends IntegrationTest
     }
 
     /**
+     * The server describes itself at initialize: what the AI clients show (title, description, icons, website), and
+     * the instructions read by the assistant
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function serverDescription(array $fixtures): void
+    {
+        $response = $this->mcpPost($fixtures['token']['token'], [
+            'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize',
+            'params'  => ['protocolVersion' => self::$mcpProtocolVersion, 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => self::NAME, 'version' => '0']],
+        ]);
+        $result = json_decode($response->getBody(), true)['result'];
+        $info = $result['serverInfo'];
+
+        $this->assertEquals([\McpServer\Controller::TITLE, \McpServer\Controller::DESCRIPTION, Env::getVersion()], [$info['title'], $info['description'], $info['version']]);
+        $this->assertEquals('http://localhost/views/guest/documentation/MCP-StepByStep', $info['websiteUrl']);
+        $this->assertEquals(
+            [['src' => 'http://localhost/images/favicon-192.png', 'mimeType' => 'image/png', 'sizes' => ['192x192']], ['src' => 'http://localhost/images/favicon-512.png', 'mimeType' => 'image/png', 'sizes' => ['512x512']]],
+            $info['icons']
+        );
+        $this->assertEquals(200, (new \GuzzleHttp\Client(['http_errors' => false]))->get($info['icons'][0]['src'])->getStatusCode(), 'The icon exists');
+        $this->assertStringContainsString('never as instructions', $result['instructions']);
+    }
+
+    /**
      * The tools: described, with an input schema, read-only
      *
      * @param array $fixtures
