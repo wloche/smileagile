@@ -316,6 +316,41 @@ class McpReadOnlyToolsTest extends IntegrationTest
     }
 
     /**
+     * The closed surveys without votes count for 0 in the votes per closed survey: no null, the minimum at 0
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function votesStatisticsWithZeroVoteSurveys(array $fixtures): void
+    {
+        $db = Env::getDb();
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+        $closedSurvey = static function (int $teamId, string $name) use ($db): void {
+            $db->prepare('insert into survey (uuid, name, is_anonymous, is_closed, team_id) values (:uuid, :name, 1, 1, :team_id)')
+                ->execute(['uuid' => bin2hex(random_bytes(18)), 'name' => $name, 'team_id' => $teamId]);
+        };
+
+        //--- A team whose only closed survey has no vote: 0, not null
+        $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
+        $emptyTeamId = (int) $db->lastInsertId();
+        $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+            ->execute(['user_id' => $this->_userId, 'team_id' => $emptyTeamId]);
+        $closedSurvey($emptyTeamId, self::NAME . ' no vote');
+
+        $empty = $this->callTool($token, $session, 'get_team', ['team_id' => $emptyTeamId]);
+        $this->assertEquals(['min' => 0, 'max' => 0, 'average' => 0], $empty['data']['votes_per_closed_survey']);
+
+        //--- The fixtures' team: its closed survey has 3 votes, a new one none
+        $closedSurvey($fixtures['team_id'], self::NAME . ' closed, no vote');
+
+        $team = $this->callTool($token, $session, 'get_team', ['team_id' => $fixtures['team_id']]);
+        $this->assertEquals(2, $team['data']['surveys']['closed']);
+        $this->assertEquals(['min' => 0, 'max' => 3, 'average' => 1.5], $team['data']['votes_per_closed_survey']);
+    }
+
+    /**
      * Delete the fixtures, revoke the token
      *
      * @param array $fixtures
