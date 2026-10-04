@@ -202,7 +202,8 @@ class Env
         $db['dbname'] = 'team_happiness';
 
         try {
-            $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'],
+            // charset: explicit, not the driver's default (PHP 7's was latin1: the text was stored double-encoded)
+            $pdo = new PDO('mysql:host=' . $db['host'] . ';port=' . $db['port'] . ';dbname=' . $db['dbname'] . ';charset=utf8mb4',
                 $db['user'], $db['pass']);
         } catch (\PDOException $e) {
             trigger_error($e->getMessage(). '. host=' . $db['host'], E_USER_WARNING);

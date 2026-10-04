@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) by @wloche | enhancement, MCP, UX
 
 ### Fixed
+- [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text by @wloche | bug, users, teams, MCP
+- [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average by @wloche | bug, Surveys, MCP, analytics
 - [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
 
 ## [1.2.0] - 2026-10-02
