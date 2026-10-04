@@ -95,7 +95,7 @@ class ReadOnlyTools
                 fn (int $team_id): array => $this->getTeam($team_id),
                 'get_team',
                 'Get a team',
-                'A team: name, owners (names), number of open and closed surveys, participation statistics of the closed surveys.',
+                'A team: name, owners (user ID and name, never the email: two owners may share a name), number of open and closed surveys, participation statistics of the closed surveys.',
                 $readOnly,
                 $schema(['team_id' => $teamId], ['team_id'])
             )
@@ -188,9 +188,11 @@ class ReadOnlyTools
         $ownerIds = $team->getOwners() ? $team->getOwners()->getUserIds(Acl::RESOURCE_TEAMS) : [];
         if ($ownerIds) {
             /* @var $user \Users\Entity */
-            foreach ((new \Users\Mapper($this->db))->getByIds($ownerIds) as $user) {
-                $owners[] = trim($user->getFirstname() . ' ' . $user->getLastname());
+            foreach ((new \Users\Mapper($this->db))->getByIds(array_unique($ownerIds)) as $user) {
+                //--- With the ID: distinct accounts may have the same name. Never the email
+                $owners[] = ['user_id' => $user->getId(), 'name' => trim($user->getFirstname() . ' ' . $user->getLastname())];
             }
+            usort($owners, static fn (array $a, array $b): int => [$a['name'], $a['user_id']] <=> [$b['name'], $b['user_id']]);
         }
 
         $stats = (new \Surveys\Mapper($this->db))->getStatisticsByTeamId($teamId);

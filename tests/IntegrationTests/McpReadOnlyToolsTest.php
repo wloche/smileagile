@@ -159,7 +159,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $this->assertEquals(self::NAME, $team['data']['name']);
         $this->assertEquals(['open' => 1, 'closed' => 1], $team['data']['surveys']);
         $user = (new \Users\Mapper(Env::getDb()))->getById($this->_userId);
-        $this->assertContains(trim($user->getFirstname() . ' ' . $user->getLastname()), $team['data']['owners']);
+        $this->assertContains(['user_id' => $this->_userId, 'name' => trim($user->getFirstname() . ' ' . $user->getLastname())], $team['data']['owners']);
         $this->assertStringNotContainsString($user->getEmail(), $team['text'], 'No email of the owners');
 
         $surveys = $this->callTool($token, $session, 'list_surveys', ['team_id' => $fixtures['team_id']]);
@@ -348,6 +348,58 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $team = $this->callTool($token, $session, 'get_team', ['team_id' => $fixtures['team_id']]);
         $this->assertEquals(2, $team['data']['surveys']['closed']);
         $this->assertEquals(['min' => 0, 'max' => 3, 'average' => 1.5], $team['data']['votes_per_closed_survey']);
+    }
+
+    /**
+     * Owners sharing a name (distinct accounts): each listed once, told apart by their ID, never their email
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function ownersWithTheSameName(array $fixtures): void
+    {
+        $db = Env::getDb();
+        $user = (new \Users\Mapper($db))->getById($this->_userId);
+        $email = 'mcp-owner-' . bin2hex(random_bytes(4)) . '@example.com';
+        $db->prepare('insert into user (uuid, email, firstname, lastname, hash, api_key) values (uuid(), :email, :firstname, :lastname, :hash, uuid())')
+            ->execute(['email' => $email, 'firstname' => $user->getFirstname(), 'lastname' => $user->getLastname(), 'hash' => 'x']);
+        $twinId = (int) $db->lastInsertId();
+
+        try {
+            $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+                ->execute(['user_id' => $twinId, 'team_id' => $fixtures['team_id']]);
+
+            $token = $fixtures['token']['token'];
+            $team = $this->callTool($token, $this->mcpSession($token), 'get_team', ['team_id' => $fixtures['team_id']]);
+
+            $name = trim($user->getFirstname() . ' ' . $user->getLastname());
+            $this->assertEquals(
+                [['user_id' => $this->_userId, 'name' => $name], ['user_id' => $twinId, 'name' => $name]],
+                $team['data']['owners'],
+                'Both, by ID'
+            );
+            $this->assertStringNotContainsString($email, $team['text'], 'Never the email');
+        } finally {
+            $db->prepare('delete from ownership where user_id = :user_id')->execute(['user_id' => $twinId]);
+            $db->prepare('delete from user where user_id = :user_id')->execute(['user_id' => $twinId]);
+        }
+    }
+
+    /**
+     * A user owns a team once: the database refuses a duplicate ownership row (`ownership_team_UNIQUE`)
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function ownershipIsUnique(array $fixtures): void
+    {
+        $this->expectException(\PDOException::class);
+        $this->expectExceptionMessageMatches('/Duplicate entry .* for key .*ownership_team_UNIQUE/');
+
+        Env::getDb()->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+            ->execute(['user_id' => $this->_userId, 'team_id' => $fixtures['team_id']]);
     }
 
     /**
