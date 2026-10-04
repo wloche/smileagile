@@ -21,7 +21,7 @@ All read-only (`readOnlyHint`, idempotent), in `McpServer\ReadOnlyTools`. Happin
 | Tool | Input | Returns |
 |---|---|---|
 | `list_teams` | — | The teams the user can read: ID, name |
-| `get_team` | `team_id` | Name, owners (names, no emails), number of open and closed surveys, votes per closed survey (min, max, average) |
+| `get_team` | `team_id` | Name, owners (`user_id` and name, no emails: two accounts may share a name), number of open and closed surveys, votes per closed survey (min, max, average) |
 | `list_surveys` | `team_id`, `status` (`open`, `closed`, `all`), `limit` (1–52) | The surveys, the most recent first: UUID, name, status, anonymous or not, dates, number of votes |
 | `get_survey_results` | `survey_uuid` | A **closed** survey: number of votes, average, votes per happiness value |
 | `get_survey_comments` | `survey_uuid` | A **closed** survey's comments, each with its happiness value, as untrusted data; logged (see [Comments](#comments)) |
