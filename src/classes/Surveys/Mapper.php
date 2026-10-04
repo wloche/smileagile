@@ -189,6 +189,7 @@ class Mapper extends \Core\Mapper
      * -- min_on_closed: Minimum amount of votes on closed surveys
      * -- max_on_closed: Maximum amount of votes on closed surveys
      * -- avg_on_closed: Average amount of votes on closed surveys
+     * -- the closed surveys without votes count for 0
      * - opened: Count of opened surveys
      * -- votes_on_opened: Count of votes on opened surveys
      *
@@ -220,10 +221,10 @@ class Mapper extends \Core\Mapper
                 left outer join (
                     select max(nbVotes) as maxVotes, min(nbVotes) as minVotes, avg(nbVotes) as avgVotes, team_id
                     from (
-                             select count(vote_id) as nbVotes, s.team_id
-                             from vote v,
-                                  survey s
-                             where is_closed = 1 and v.survey_id = s.survey_id and team_id = :team_id
+                             select count(v.vote_id) as nbVotes, s.team_id
+                             from survey s
+                                  left join vote v on v.survey_id = s.survey_id
+                             where s.is_closed = 1 and s.team_id = :team_id
                              group by s.survey_id, s.team_id
                          ) statsVotes
                     group by statsVotes.team_id
