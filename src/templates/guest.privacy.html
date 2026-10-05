@@ -8,7 +8,8 @@ the Voters section must say so.
 {% extends "layout.html" %}
 
 {% block content %}
-<p class="has-text-grey mb-4">{% trans %}Last update: {{ last_update }}{% endtrans %}</p>
+{% set updated_on = last_update|long_date %}
+<p class="has-text-grey mb-4">{% trans %}Last update: {{ updated_on }}{% endtrans %}</p>
 
 <div class="content">
     <p>{% trans "SmileAgile measures the morale of agile teams. The votes must stay anonymous to be honest: privacy is at the heart of the product." %}</p>

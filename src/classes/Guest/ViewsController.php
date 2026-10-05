@@ -120,6 +120,44 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the privacy policy: what SmileAgile does with the data, the cookies, the rights
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function privacy(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.privacy.html', [
+            'page_title'  => _('Privacy policy'),
+            'last_update' => self::LEGAL_LAST_UPDATE,
+        ]);
+
+        return $response;
+    }
+
+    /**
+     * Show the terms and conditions
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function terms(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.terms.html', [
+            'page_title'  => _('Terms and conditions'),
+            'last_update' => self::LEGAL_LAST_UPDATE,
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the contact
      *
      * @param Request  $request

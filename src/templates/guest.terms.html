@@ -5,7 +5,8 @@ To confirm by the owner before publishing: the governing law.
 {% extends "layout.html" %}
 
 {% block content %}
-<p class="has-text-grey mb-4">{% trans %}Last update: {{ last_update }}{% endtrans %}</p>
+{% set updated_on = last_update|long_date %}
+<p class="has-text-grey mb-4">{% trans %}Last update: {{ updated_on }}{% endtrans %}</p>
 
 <div class="content">
     <p>{% trans "By signing up to SmileAgile, you accept these terms and conditions, and the privacy policy." %}

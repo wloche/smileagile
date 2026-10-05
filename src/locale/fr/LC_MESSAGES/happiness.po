@@ -3560,8 +3560,8 @@ msgstr "ce que SmileAgile conserve, les cookies, tes droits."
 msgid "By signing up, you accept the terms and conditions and the privacy policy."
 msgstr "En t'inscrivant, tu acceptes les conditions d'utilisation et la politique de confidentialité."
 
-msgid "Last update: %last_update%"
-msgstr "Dernière mise à jour : %last_update%"
+msgid "Last update: %updated_on%"
+msgstr "Dernière mise à jour : %updated_on%"
 
 #. Privacy policy
 msgid "SmileAgile measures the morale of agile teams. The votes must stay anonymous to be honest: privacy is at the heart of the product."
@@ -3771,3 +3771,43 @@ msgstr "Ces conditions peuvent évoluer avec le produit : la date ci-dessus indi
 
 msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
 msgstr "SmileAgile (smileagile.io) est édité par Wilfried Loche."
+
+#. A date in words (Core\Locale::longDate()): the months, then the order (1$ the month, 2$ the day, 3$ the year)
+msgid "January"
+msgstr "janvier"
+
+msgid "February"
+msgstr "février"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "avril"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "juin"
+
+msgid "July"
+msgstr "juillet"
+
+msgid "August"
+msgstr "août"
+
+msgid "September"
+msgstr "septembre"
+
+msgid "October"
+msgstr "octobre"
+
+msgid "November"
+msgstr "novembre"
+
+msgid "December"
+msgstr "décembre"
+
+msgid "%1$s %2$d, %3$d"
+msgstr "%2$d %1$s %3$d"
