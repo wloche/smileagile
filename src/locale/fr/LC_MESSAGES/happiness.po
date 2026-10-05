@@ -3629,3 +3629,268 @@ msgstr "Si ce n'était pas toi : déconnecte-le dans Mon profil, Comptes connect
 
 msgid "Can't sign in anymore? Reset your password:"
 msgstr "Tu ne peux plus te connecter ? Réinitialise ton mot de passe :"
+
+#. Privacy policy and terms and conditions: footer, sign up, Documentation
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+msgid "Terms and conditions"
+msgstr "Conditions d'utilisation"
+
+msgid "what SmileAgile keeps, the cookies, your rights."
+msgstr "ce que SmileAgile conserve, les cookies, tes droits."
+
+msgid "By signing up, you accept the terms and conditions and the privacy policy."
+msgstr "En t'inscrivant, tu acceptes les conditions d'utilisation et la politique de confidentialité."
+
+msgid "Last update: %updated_on%"
+msgstr "Dernière mise à jour : %updated_on%"
+
+#. Privacy policy
+msgid "SmileAgile measures the morale of agile teams. The votes must stay anonymous to be honest: privacy is at the heart of the product."
+msgstr "SmileAgile mesure le moral des équipes agiles. Les votes doivent rester anonymes pour être sincères : la confidentialité est au cœur du produit."
+
+msgid "Who is responsible"
+msgstr "Qui est responsable"
+
+msgid "Voters"
+msgstr "Votants"
+
+msgid "Accounts"
+msgstr "Comptes"
+
+msgid "Sign in with Google, Apple or Microsoft"
+msgstr "Connexion avec Google, Apple ou Microsoft"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "Who else processes the data"
+msgstr "Qui d'autre traite les données"
+
+msgid "How long"
+msgstr "Combien de temps"
+
+msgid "Your rights"
+msgstr "Tes droits"
+
+msgid "Changes"
+msgstr "Modifications"
+
+msgid "SmileAgile (smileagile.io) is run by Wilfried Loche, responsible for your data."
+msgstr "SmileAgile (smileagile.io) est édité par Wilfried Loche, responsable de tes données."
+
+msgid "For any question or request about your data:"
+msgstr "Pour toute question ou demande sur tes données :"
+
+msgid "Voting needs no account. SmileAgile records your score and your comment, and nothing that identifies you: no name, no email, no account."
+msgstr "Voter ne demande aucun compte. SmileAgile enregistre ta note et ton commentaire, et rien qui t'identifie : ni nom, ni courriel, ni compte."
+
+msgid "The results are always shown aggregated, never who voted what."
+msgstr "Les résultats sont toujours présentés agrégés, jamais qui a voté quoi."
+
+msgid "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed."
+msgstr "Ton navigateur conserve un code aléatoire par sondage (stockage local), pour éviter de voter deux fois et te permettre de changer ton vote : rien de ce que tu as saisi."
+
+msgid "Scrum Masters and managers have an account. SmileAgile keeps:"
+msgstr "Les Scrum Masters et les managers ont un compte. SmileAgile conserve :"
+
+msgid "your name, your email and your language;"
+msgstr "ton nom, ton courriel et ta langue ;"
+
+msgid "a hash of your password, never the password itself;"
+msgstr "une empreinte (hash) de ton mot de passe, jamais le mot de passe lui-même ;"
+
+msgid "when your account was created, validated, and when you last signed in;"
+msgstr "quand ton compte a été créé, validé, et ta dernière connexion ;"
+
+msgid "your roles, and the teams, surveys and organizations you create, with their results and comments;"
+msgstr "tes rôles, et les équipes, sondages et organisations que tu crées, avec leurs résultats et commentaires ;"
+
+msgid "the messages the administrators send you."
+msgstr "les messages que les administrateurs t'envoient."
+
+msgid "Your email is used to validate your account, reset your password and tell you about your account: never for advertising."
+msgstr "Ton courriel sert à valider ton compte, réinitialiser ton mot de passe et t'informer sur ton compte : jamais pour de la publicité."
+
+msgid "If you choose to sign in with one of them, SmileAgile receives your name, your email and the ID of your account at the provider, to recognize you. Nothing else: no contacts, no files."
+msgstr "Si tu choisis de te connecter avec l'un d'eux, SmileAgile reçoit ton nom, ton courriel et l'identifiant de ton compte chez ce fournisseur, pour te reconnaître. Rien d'autre : ni contacts, ni fichiers."
+
+msgid "SmileAgile keeps none of the provider's access tokens: it can't act on your behalf at the provider. Disconnect it at any time in My Profile."
+msgstr "SmileAgile ne conserve aucun jeton d'accès du fournisseur : il ne peut pas agir en ton nom chez lui. Déconnecte-le à tout moment dans Mon profil."
+
+msgid "If you connect an AI assistant, SmileAgile keeps its access (a personal access token, stored hashed, or a connection you approved), its scope and when it was last used."
+msgstr "Si tu connectes un assistant IA, SmileAgile conserve son accès (un jeton d'accès personnel, stocké sous forme d'empreinte, ou une connexion que tu as approuvée), sa portée et sa dernière utilisation."
+
+msgid "Each reading of the comments and each change made by an AI assistant is logged, for the administrators to check."
+msgstr "Chaque lecture des commentaires et chaque modification faite par un assistant IA est journalisée, pour que les administrateurs puissent vérifier."
+
+msgid "The assistant reads what you can read, with your permissions. What it does with the data then depends on its provider: check its privacy settings. Revoke its access at any time in My Profile."
+msgstr "L'assistant lit ce que tu peux lire, avec tes droits. Ce qu'il fait ensuite des données dépend de son fournisseur : vérifie ses paramètres de confidentialité. Révoque son accès à tout moment dans Mon profil."
+
+msgid "token: you are signed in. Until you log out, 6 months at most."
+msgstr "token : tu es connecté. Jusqu'à ta déconnexion, 6 mois au plus."
+
+msgid "lang: the language you chose in the footer."
+msgstr "lang : la langue choisie en bas de page."
+
+msgid "social_login: during a sign in with Google, Apple or Microsoft, 10 minutes at most."
+msgstr "social_login : pendant une connexion avec Google, Apple ou Microsoft, 10 minutes au plus."
+
+msgid "No advertising nor tracking cookie, and none is needed to vote."
+msgstr "Aucun cookie publicitaire ni de suivi, et aucun n'est nécessaire pour voter."
+
+msgid "Amazon Web Services: the hosting, the database and the emails, in the United States (us-east-1)."
+msgstr "Amazon Web Services : l'hébergement, la base de données et les courriels, aux États-Unis (us-east-1)."
+
+msgid "Google, Apple or Microsoft: only if you sign in with them."
+msgstr "Google, Apple ou Microsoft : seulement si tu te connectes avec eux."
+
+msgid "The provider of the AI assistant you connect, if you do."
+msgstr "Le fournisseur de l'assistant IA que tu connectes, le cas échéant."
+
+msgid "Nobody else. Your data is never sold."
+msgstr "Personne d'autre. Tes données ne sont jamais vendues."
+
+msgid "Your account data: as long as your account exists. It is deleted with your account."
+msgstr "Les données de ton compte : tant que ton compte existe. Elles sont supprimées avec lui."
+
+msgid "The votes and comments: as long as their team exists, as part of its results."
+msgstr "Les votes et commentaires : tant que leur équipe existe, comme partie de ses résultats."
+
+msgid "The database backups: one day."
+msgstr "Les sauvegardes de la base de données : un jour."
+
+msgid "The server's technical logs, with the IP addresses of the requests: a limited time, for security and troubleshooting. They are never linked to the votes."
+msgstr "Les journaux techniques du serveur, avec les adresses IP des requêtes : une durée limitée, pour la sécurité et le dépannage. Ils ne sont jamais reliés aux votes."
+
+msgid "You can access your data, correct it, have it deleted, get a copy of it, object to its processing or restrict it."
+msgstr "Tu peux accéder à tes données, les corriger, les faire supprimer, en obtenir une copie, t'opposer à leur traitement ou le limiter."
+
+msgid "Write to:"
+msgstr "Écris à :"
+
+msgid "You get an answer within one month."
+msgstr "Tu obtiens une réponse sous un mois."
+
+msgid "In the European Union, you can also complain to your data protection authority."
+msgstr "Dans l'Union européenne, tu peux aussi déposer une réclamation auprès de ton autorité de protection des données (en France, la CNIL)."
+
+msgid "HTTPS everywhere."
+msgstr "HTTPS partout."
+
+msgid "The passwords and the access tokens are stored hashed."
+msgstr "Les mots de passe et les jetons d'accès sont stockés sous forme d'empreinte."
+
+msgid "An administrator activates every new account, to keep fake profiles out."
+msgstr "Un administrateur active chaque nouveau compte, pour écarter les faux profils."
+
+msgid "This policy may change with the product: the date above tells the last update, and the significant changes are announced in the app."
+msgstr "Cette politique peut évoluer avec le produit : la date ci-dessus indique la dernière mise à jour, et les changements importants sont annoncés dans l'application."
+
+#. Terms and conditions
+msgid "By signing up to SmileAgile, you accept these terms and conditions, and the privacy policy."
+msgstr "En t'inscrivant à SmileAgile, tu acceptes ces conditions d'utilisation et la politique de confidentialité."
+
+msgid "The service"
+msgstr "Le service"
+
+msgid "Your account"
+msgstr "Ton compte"
+
+msgid "Acceptable use"
+msgstr "Usage acceptable"
+
+msgid "Your content"
+msgstr "Ton contenu"
+
+msgid "Liability"
+msgstr "Responsabilité"
+
+msgid "Termination"
+msgstr "Résiliation"
+
+msgid "SmileAgile measures the morale of agile teams: anonymous surveys, their results and trends, and an MCP server for AI assistants."
+msgstr "SmileAgile mesure le moral des équipes agiles : des sondages anonymes, leurs résultats et tendances, et un serveur MCP pour les assistants IA."
+
+msgid "It is provided as is: its availability is not guaranteed, and its features may change. The plans are described on the Pricing page."
+msgstr "Il est fourni en l'état : sa disponibilité n'est pas garantie, et ses fonctionnalités peuvent évoluer. Les offres sont décrites sur la page Tarifs."
+
+msgid "An account is for one person, with accurate information."
+msgstr "Un compte est pour une personne, avec des informations exactes."
+
+msgid "An administrator activates every new account. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile."
+msgstr "Un administrateur active chaque nouveau compte. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
+
+msgid "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them."
+msgstr "Garde en sécurité ton mot de passe, tes jetons d'accès personnels et tes comptes connectés : tu es responsable de ce qui est fait avec."
+
+msgid "Never try to find out who voted what: the votes are anonymous, on purpose."
+msgstr "N'essaie jamais de découvrir qui a voté quoi : les votes sont anonymes, volontairement."
+
+msgid "No illegal, hateful or abusive content, in the teams, the surveys or the comments."
+msgstr "Aucun contenu illégal, haineux ou abusif, dans les équipes, les sondages ou les commentaires."
+
+msgid "No attack, no overload, no automated use beyond the API and the MCP server, within their limits."
+msgstr "Aucune attaque, aucune surcharge, aucun usage automatisé en dehors de l'API et du serveur MCP, dans leurs limites."
+
+msgid "The AI assistants you connect act with your permissions, under your responsibility."
+msgstr "Les assistants IA que tu connectes agissent avec tes droits, sous ta responsabilité."
+
+msgid "The teams, surveys and comments belong to their authors. You let SmileAgile store and show them, only to provide the service."
+msgstr "Les équipes, sondages et commentaires appartiennent à leurs auteurs. Tu autorises SmileAgile à les stocker et les afficher, uniquement pour fournir le service."
+
+msgid "The team's owners read the comments of their team, and are responsible for how they use them."
+msgstr "Les propriétaires d'une équipe lisent ses commentaires, et sont responsables de l'usage qu'ils en font."
+
+msgid "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business. Export your teams' data regularly if it matters to you."
+msgstr "Dans les limites de la loi, SmileAgile n'est pas responsable des dommages indirects, ni des pertes de données ou d'activité. Exporte régulièrement les données de tes équipes si elles comptent pour toi."
+
+msgid "You can stop using SmileAgile at any time, and ask for your account to be deleted. SmileAgile may close an account that breaks these terms."
+msgstr "Tu peux arrêter d'utiliser SmileAgile à tout moment, et demander la suppression de ton compte. SmileAgile peut fermer un compte qui enfreint ces conditions."
+
+msgid "These terms may change with the product: the date above tells the last update, and the significant changes are announced in the app."
+msgstr "Ces conditions peuvent évoluer avec le produit : la date ci-dessus indique la dernière mise à jour, et les changements importants sont annoncés dans l'application."
+
+msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
+msgstr "SmileAgile (smileagile.io) est édité par Wilfried Loche."
+
+#. A date in words (Core\Locale::longDate()): the months, then the order (1$ the month, 2$ the day, 3$ the year)
+msgid "January"
+msgstr "janvier"
+
+msgid "February"
+msgstr "février"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "avril"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "juin"
+
+msgid "July"
+msgstr "juillet"
+
+msgid "August"
+msgstr "août"
+
+msgid "September"
+msgstr "septembre"
+
+msgid "October"
+msgstr "octobre"
+
+msgid "November"
+msgstr "novembre"
+
+msgid "December"
+msgstr "décembre"
+
+msgid "%1$s %2$d, %3$d"
+msgstr "%2$d %1$s %3$d"

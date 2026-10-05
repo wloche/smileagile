@@ -187,6 +187,11 @@ Create a survey for a team
                     </button>
                 </div>
             </div>
+            <p class="is-size-7 has-text-grey" id="terms-acceptance">
+                {% trans "By signing up, you accept the terms and conditions and the privacy policy." %}
+                <a href="{{ url_for('guest.terms') }}" target="_blank">{% trans "Terms and conditions" %}</a>,
+                <a href="{{ url_for('guest.privacy') }}" target="_blank">{% trans "Privacy policy" %}</a>
+            </p>
 
         </div>
     </div>

@@ -286,6 +286,31 @@ class Locale
     }
 
     /**
+     * A date in words, in the current language: f.e. "October 5, 2026", "5 octobre 2026"
+     *
+     * Without the intl extension: the month names and the order come from the translations.
+     *
+     * @param string $date f.e. 2026-10-05
+     *
+     * @return string The date as given if it isn't one
+     */
+    public static function longDate(string $date): string
+    {
+        $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+        if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+            return $date;
+        }
+
+        $months = [
+            1 => _('January'), _('February'), _('March'), _('April'), _('May'), _('June'),
+            _('July'), _('August'), _('September'), _('October'), _('November'), _('December'),
+        ];
+
+        //--- The order and the punctuation of a date in words: 1$ the month, 2$ the day, 3$ the year
+        return sprintf(_('%1$s %2$d, %3$d'), $months[(int) $parsed->format('n')], (int) $parsed->format('j'), (int) $parsed->format('Y'));
+    }
+
+    /**
      * Get the default region of a given language
      *
      * @param string $language Language f.e. fr

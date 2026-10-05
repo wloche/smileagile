@@ -104,3 +104,9 @@ msgstr "वोट"
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "आपकी टिप्पणियाँ आपकी टीम के प्रबंधक पढ़ते हैं, जो परिणामों और टिप्पणियों का विश्लेषण AI टूल से कर सकते हैं। गुमनाम वोट गुमनाम ही रहते हैं।"
+
+msgid "Privacy policy"
+msgstr "गोपनीयता नीति"
+
+msgid "Terms and conditions"
+msgstr "नियम और शर्तें"
