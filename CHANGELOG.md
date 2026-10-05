@@ -11,13 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
-- [#974](https://github.com/wloche/team_happiness_service/issues/974): MCP step-by-step page: a SmileAgile account with a team comes first
 
-## [1.2.1] - 2026-10-05
+## [1.2.*] - 2026-10-05
 > - MCP server enhancements
 
 ### Added
 - [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) by @wloche | enhancement, MCP, UX
+- [#974]: MCP step-by-step page: a SmileAgile account with a team comes first by @wloche | MCP, UX, documentation
 
 ### Fixed
 - [#967]: MCP get_team: owners sharing a name looked duplicated; each owner now comes with their user ID (never the email) by @wloche | bug, MCP, teams
