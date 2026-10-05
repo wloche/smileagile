@@ -55,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > - twig/extensions (abandoned): replaced by phpmyadmin/twig-i18n-extension
 > - tuupola/slim-jwt-auth (abandoned): replaced by jimtools/jwt-auth
 > - All the languages are translated again, not only English and French
+> - Carries over all 1.0.0 tickets
 
 ### Added
 - [#890] `GET /.well-known/appspecific/com.chrome.devtools.json`: 404 by @wloche | enhancement
@@ -92,13 +93,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
 - [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only by @wloche | bug, security
 
-## [1.0.x] - 2024-08-16
+## [1.0.x] - 2024-08-16 [YANKED]
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
-> - Bugfixes on emails
-> - MySQL 5.7 to MySQL 8.0 upgrade
-> - PHP 7.4 to PHP 8.3
-> - PHPUnit 8 to 10.5
-> - twig/extensions: replaced by symfony/twig-bridge
+> - ~~Bugfixes on emails~~ => v1.1.0
+> - **MySQL 5.7 to MySQL 8.0 upgrade**: This one was done on AWS only, no application updates
+> - ~~PHP 7.4 to PHP 8.3~~ => v1.1.0
+> - ~~PHPUnit 8 to 10.5~~ => v1.1.0
+> - ~~twig/extensions: replaced by symfony/twig-bridge~~ => v1.1.0
 
 ### Added
 - [#873] Investigate RDS drastic price increase by @wloche | DevOps
