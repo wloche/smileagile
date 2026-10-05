@@ -7,6 +7,7 @@ Edit a user
 <script defer src="{{ asset('/js/user.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% if current_user %}
 <script defer src="{{ asset('/js/user.api-tokens.min.js') }}"></script>
+<script defer src="{{ asset('/js/user.identities.min.js') }}"></script>
 {% endif %}
 {% endblock %}
 
@@ -325,6 +326,70 @@ Edit a user
     </div>
 
 </form>
+
+{% if current_user and social_accounts %}
+{#
+Connected accounts: social login (Google...)
+#}
+<section class="section px-0" id="connected-accounts">
+    <h2 class="title is-4">{% trans "Connected accounts" %}</h2>
+    <p class="mb-4">{% trans "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them." %}</p>
+
+    {% if social_linked %}
+    <article class="message is-success"><div class="message-body">{{ social_linked }}</div></article>
+    {% endif %}
+    {% if social_error %}
+    <article class="message is-danger"><div class="message-body">{{ social_error }}</div></article>
+    {% endif %}
+    <article class="message is-danger is-hidden" id="identity-error-last">
+        <div class="message-body">{% trans "It's your only way to sign in: set a password first, with Forgotten password." %}</div>
+    </article>
+    <article class="message is-danger is-hidden" id="identity-error">
+        <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
+    </article>
+
+    <table class="table is-fullwidth is-hoverable">
+        <tbody>
+        {% for account in social_accounts %}
+        <tr>
+            <th>{{ account.label }}</th>
+            {% if account.identity %}
+            <td>
+                <span class="tag is-success">{% trans "Connected" %}</span>
+                {{ account.identity.email }}
+            </td>
+            <td class="is-size-7 has-text-grey">
+                {% set since = account.identity.created_on|date('Y-m-d') %}
+                {% trans %}Since {{ since }}{% endtrans %}
+            </td>
+            <td class="has-text-right">
+                <button class="button is-small is-danger is-outlined identity-unlink" type="button" data-provider="{{ account.name }}">{% trans "Disconnect" %}</button>
+            </td>
+            {% else %}
+            <td><span class="tag is-light">{% trans "Not connected" %}</span></td>
+            <td></td>
+            <td class="has-text-right">
+                {% if account.link_url %}
+                <a class="button is-small is-primary is-outlined" href="{{ account.link_url }}">{% trans "Connect" %}</a>
+                {% endif %}
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if not has_password %}
+    <p class="is-size-7 has-text-grey">
+        {% trans "You have no password yet: set one with Forgotten password to sign in with your email too." %}
+        <a href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
+    </p>
+    {% endif %}
+
+    {#- Labels used by user.identities.js -#}
+    <span class="is-hidden" id="identity-labels"
+          data-confirm="{% trans 'Disconnect this account? You will not be able to sign in with it anymore.' %}"></span>
+</section>
+{% endif %}
 
 {% if current_user %}
 {#

@@ -1,0 +1,348 @@
+<?php
+/**
+ * Class SocialLoginTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use Core\Env;
+use GuzzleHttp\Client;
+use PHPUnit\Framework\Attributes\AfterClass;
+use PHPUnit\Framework\Attributes\BeforeClass;
+use PHPUnit\Framework\Attributes\Test;
+use Psr\Http\Message\ResponseInterface;
+use SocialLogin\Transaction;
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class SocialLoginTest
+ *
+ * The social login, the whole flow as a browser does it, with the DEV fake provider (`/dev/oidc`): to the provider,
+ * sign in there, back to the callback with the transaction cookie.
+ * - sign up: a new account, its email validated, waiting for an admin's activation; then sign in once active
+ * - an existing account: linked when the provider asserts the email, refused otherwise
+ * - My Profile: link (and not someone else's provider account), unlink (not the last way to sign in)
+ * - the transaction: cancelled, replayed, or with another state: refused
+ *
+ * Fixtures: the users with a `social-login-test-` email, deleted before and after.
+ *
+ * @package Tests\IntegrationTests
+ */
+class SocialLoginTest extends IntegrationTest
+{
+
+    /** @var string Prefix of the fixtures' emails */
+    private const EMAIL = 'social-login-test-';
+
+    /**
+     * Delete the fixtures (identities: on cascade)
+     */
+    #[BeforeClass]
+    #[AfterClass]
+    public static function deleteFixtures(): void
+    {
+        $db = Env::getDb();
+        $db->exec("DELETE r FROM role r JOIN user u USING (user_id) WHERE u.email LIKE '" . self::EMAIL . "%'");
+        $db->exec("DELETE FROM user WHERE email LIKE '" . self::EMAIL . "%'");
+    }
+
+    /**
+     * Sign up: a new account, its email validated (the provider asserts it), no password, inactive: the account
+     * workflow page, not signed in. Once activated by an admin: signed in, back to back_uri
+     */
+    #[Test]
+    public function signUpThenSignIn(): void
+    {
+        $email = self::EMAIL . 'new@example.com';
+        $response = $this->flow(['email' => $email, 'given_name' => 'Amélie', 'family_name' => 'Test', 'sub' => 'new-1']);
+
+        $user = self::user($email);
+        $this->assertEquals(302, $response->getStatusCode());
+        $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
+        $this->assertNull(self::cookie($response, 'token'), 'Not signed in');
+        $this->assertEquals(['Amélie', 'Test', 1, 0, ''], [$user['firstname'], $user['lastname'], $user['is_email_validated'], $user['is_active'], $user['hash']]);
+        $this->assertEquals('new-1', self::identities($user['user_id'])['dev']['subject']);
+
+        //--- Activated: signed in, back to back_uri
+        Env::getDb()->exec('UPDATE user SET is_active = 1 WHERE user_id = ' . $user['user_id']);
+        $response = $this->flow(['email' => $email, 'sub' => 'new-1'], '/views/users/auth/dev?back_uri=' . rawurlencode('/views/surveys?x=1'));
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertStringContainsString('content="0;url=/views/surveys?x=1"', (string) $response->getBody());
+        $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
+        $this->assertNotNull(self::user($email)['connected_on']);
+        $this->assertNotNull(self::identities($user['user_id'])['dev']['last_used_on']);
+    }
+
+    /**
+     * Sign up refused when the provider doesn't assert the email
+     */
+    #[Test]
+    public function signUpUnverifiedEmail(): void
+    {
+        $email = self::EMAIL . 'unverified@example.com';
+        $response = $this->flow(['email' => $email, 'email_verified' => '0']);
+
+        $this->assertEquals('/views/users/auth?social_error=email_unverified&provider=dev', $response->getHeaderLine('Location'));
+        $this->assertNull(self::user($email));
+    }
+
+    /**
+     * An existing account with the email: linked when the provider asserts it (and the user emailed), then signed in
+     */
+    #[Test]
+    public function existingAccountVerified(): void
+    {
+        $user = self::createUser('existing');
+        $response = $this->flow(['email' => $user['email'], 'sub' => 'existing-1']);
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
+        $this->assertEquals('existing-1', self::identities($user['user_id'])['dev']['subject']);
+        $this->assertNotEmpty(self::user($user['email'])['hash'], 'The password is kept');
+    }
+
+    /**
+     * An existing account with the email, not asserted by the provider: refused, the user links it from My Profile
+     */
+    #[Test]
+    public function existingAccountUnverified(): void
+    {
+        $user = self::createUser('unverified-existing');
+        $response = $this->flow(['email' => $user['email'], 'email_verified' => '0', 'sub' => 'attacker-1']);
+
+        $this->assertEquals('/views/users/auth?social_error=account_exists&provider=dev', $response->getHeaderLine('Location'));
+        $this->assertNull(self::cookie($response, 'token'));
+        $this->assertEquals([], self::identities($user['user_id']));
+    }
+
+    /**
+     * An existing account whose email wasn't validated yet: the provider validates it, still waiting for the activation
+     */
+    #[Test]
+    public function existingAccountNotValidated(): void
+    {
+        $user = self::createUser('not-validated', false);
+        $response = $this->flow(['email' => $user['email'], 'sub' => 'not-validated-1']);
+
+        $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
+        $this->assertEquals([1, 0], [self::user($user['email'])['is_email_validated'], self::user($user['email'])['is_active']]);
+    }
+
+    /**
+     * Cancelled at the provider, another state, a replayed callback: refused
+     */
+    #[Test]
+    public function refusedFlows(): void
+    {
+        $email = self::EMAIL . 'refused@example.com';
+
+        $cancelled = $this->flow(['email' => $email, 'action' => 'cancel']);
+        $this->assertEquals('/views/users/auth?social_error=cancelled&provider=dev', $cancelled->getHeaderLine('Location'));
+
+        //--- Cancelled after the transaction expired, or was replaced by another tab's: still cancelled, not failed
+        $this->flow(['email' => $email, 'action' => 'cancel'], '/views/users/auth/dev', null, null, function (string $callback) use (&$cancelledLate) {
+            $cancelledLate = self::guest()->get($callback);
+        });
+        $this->assertEquals('/views/users/auth?social_error=cancelled&provider=dev', $cancelledLate->getHeaderLine('Location'));
+
+        $otherState = $this->flow(['email' => $email], '/views/users/auth/dev', null, static fn (string $url) => preg_replace('/state=[^&]+/', 'state=another', $url));
+        $this->assertEquals('/views/users/auth?social_error=failed&provider=dev', $otherState->getHeaderLine('Location'));
+        $this->assertNull(self::user($email));
+
+        //--- Replayed: the transaction cookie is used once
+        $replayed = null;
+        $this->flow(['email' => $email], '/views/users/auth/dev', null, null, function (string $callback, string $cookie) use (&$replayed) {
+            $replayed = [$callback, $cookie];
+        });
+        $first = self::guest()->get($replayed[0], ['headers' => ['Cookie' => Transaction::COOKIE . '=' . $replayed[1]]]);
+        $this->assertEquals(Transaction::COOKIE . '=deleted', explode(';', $first->getHeaderLine('Set-Cookie'))[0], 'Cleared');
+        $second = self::guest()->get($replayed[0]);
+        $this->assertEquals('/views/users/auth?social_error=failed&provider=dev', $second->getHeaderLine('Location'));
+
+        $this->assertEquals(404, self::guest()->get('/views/users/auth/unknown')->getStatusCode());
+    }
+
+    /**
+     * My Profile: link a provider's account (any email), not one linked to someone else; unlink it, but not the last
+     * way to sign in
+     */
+    #[Test]
+    public function linkAndUnlink(): void
+    {
+        $user = self::createUser('link');
+        $other = self::createUser('link-other');
+        $jwt = self::jwt($user);
+
+        //--- Not logged in: the login page first
+        $start = self::guest()->get('/views/users/auth/dev?mode=link');
+        $this->assertEquals('/views/users/auth?back_uri=%2Fviews%2Fusers%2Fcurrent', $start->getHeaderLine('Location'));
+
+        $linked = $this->flow(['email' => 'another-address@example.com', 'email_verified' => '0', 'sub' => 'link-1'], '/views/users/auth/dev?mode=link', $jwt);
+        $this->assertStringContainsString('url=/views/users/current?social_linked=dev#connected-accounts', (string) $linked->getBody());
+        $this->assertEquals(['link-1', 'another-address@example.com'], [self::identities($user['user_id'])['dev']['subject'], self::identities($user['user_id'])['dev']['email']]);
+
+        //--- Linked to someone else already
+        $elsewhere = $this->flow(['email' => $other['email'], 'sub' => 'link-1'], '/views/users/auth/dev?mode=link', self::jwt($other));
+        $this->assertStringContainsString('social_error=linked_elsewhere', (string) $elsewhere->getBody());
+        $this->assertEquals([], self::identities($other['user_id']));
+
+        //--- My Profile shows it
+        $profile = (string) self::guest()->get('/views/users/current', ['headers' => ['Cookie' => 'token=' . $jwt]])->getBody();
+        $this->assertStringContainsString('data-provider="dev"', $profile);
+
+        //--- Unlink: with a password, fine; a second time, not linked
+        $this->assertEquals(204, self::guest()->delete('/api/users/current/identities/dev', ['headers' => ['Cookie' => 'token=' . $jwt]])->getStatusCode());
+        $this->assertEquals([], self::identities($user['user_id']));
+        $this->assertEquals(404, self::guest()->delete('/api/users/current/identities/dev', ['headers' => ['Cookie' => 'token=' . $jwt]])->getStatusCode());
+
+        //--- The last way to sign in: refused
+        Env::getDb()->exec("UPDATE user SET hash = '' WHERE user_id = " . $user['user_id']);
+        $this->flow(['email' => 'another-address@example.com', 'sub' => 'link-2'], '/views/users/auth/dev?mode=link', $jwt);
+        $this->assertEquals(409, self::guest()->delete('/api/users/current/identities/dev', ['headers' => ['Cookie' => 'token=' . $jwt]])->getStatusCode());
+        $this->assertArrayHasKey('dev', self::identities($user['user_id']));
+    }
+
+    /**
+     * The flow: start, sign in at the fake provider, the callback with the transaction cookie
+     *
+     * @param array $identity At the provider: email, given_name, family_name, sub, email_verified (default 1), action
+     * @param string $start
+     * @param string|null $jwt The login cookie (link from My Profile)
+     * @param callable|null $alterCallback Changes the callback URL
+     * @param callable|null $instead Called with the callback URL and the cookie instead of calling it
+     *
+     * @return ResponseInterface|null The callback's response
+     */
+    private function flow(array $identity, string $start = '/views/users/auth/dev', ?string $jwt = null, ?callable $alterCallback = null, ?callable $instead = null): ?ResponseInterface
+    {
+        $http = self::guest();
+
+        $response = $http->get($start, $jwt !== null ? ['headers' => ['Cookie' => 'token=' . $jwt]] : []);
+        $this->assertEquals(302, $response->getStatusCode(), 'Start');
+        $cookie = self::cookie($response, Transaction::COOKIE);
+        $this->assertNotEmpty($cookie);
+        parse_str((string) parse_url($response->getHeaderLine('Location'), PHP_URL_QUERY), $authorization);
+        $this->assertEquals('S256', $authorization['code_challenge_method']);
+
+        $response = $http->post('/dev/oidc/authorize', ['form_params' => $identity + [
+            'client_id'      => $authorization['client_id'],
+            'redirect_uri'   => $authorization['redirect_uri'],
+            'state'          => $authorization['state'],
+            'nonce'          => $authorization['nonce'],
+            'code_challenge' => $authorization['code_challenge'],
+            'email_verified' => '1',
+            'action'         => 'signin',
+        ]]);
+        $this->assertEquals(302, $response->getStatusCode(), 'At the provider');
+
+        $callback = $response->getHeaderLine('Location');
+        if ($alterCallback !== null) {
+            $callback = $alterCallback($callback);
+        }
+        if ($instead !== null) {
+            $instead($callback, $cookie);
+            return null;
+        }
+
+        $headers = ['Cookie' => Transaction::COOKIE . '=' . $cookie . ($jwt !== null ? '; token=' . $jwt : '')];
+
+        return $http->get($callback, ['headers' => $headers]);
+    }
+
+    /**
+     * A user with a password, active (or not validated, inactive), and the TEAMS.OWNER role
+     *
+     * @param string $name
+     * @param bool $active
+     *
+     * @return array
+     */
+    private static function createUser(string $name, bool $active = true): array
+    {
+        $user = new \Users\Entity([
+            'email'              => self::EMAIL . $name . '@example.com',
+            'firstname'          => 'Social',
+            'lastname'           => $name,
+            'is_email_validated' => (int) $active,
+            'is_active'          => (int) $active,
+        ]);
+        $user->computeHash('a password');
+        $user = (new \Users\Mapper(Env::getDb()))->save($user);
+        Env::getDb()->prepare("INSERT INTO role (user_id, role) VALUES (:id, 'TEAMS.OWNER')")->execute(['id' => $user->getId()]);
+
+        return self::user($user->getEmail());
+    }
+
+    /**
+     * The login cookie of a user
+     *
+     * @param array $user
+     *
+     * @return string
+     */
+    private static function jwt(array $user): string
+    {
+        $request = new \GuzzleHttp\Psr7\Request('GET', 'http://localhost/');
+
+        return (string) (new \Auth\Jwt($request))->withUser((new \Users\Mapper(Env::getDb()))->getById($user['user_id']));
+    }
+
+    /**
+     * @param string $email
+     *
+     * @return array|null
+     */
+    private static function user(string $email): ?array
+    {
+        $stmt = Env::getDb()->prepare('SELECT * FROM user WHERE email = :email');
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch(\PDO::FETCH_ASSOC);
+
+        return $user === false ? null : $user;
+    }
+
+    /**
+     * @param int|string $userId
+     *
+     * @return array By provider
+     */
+    private static function identities(int|string $userId): array
+    {
+        return (new \SocialLogin\Mapper(Env::getDb()))->getByUserId((int) $userId);
+    }
+
+    /**
+     * The value of a cookie set by the response, if any (not a deletion)
+     *
+     * @param ResponseInterface $response
+     * @param string $name
+     *
+     * @return string|null
+     */
+    private static function cookie(ResponseInterface $response, string $name): ?string
+    {
+        foreach ($response->getHeader('Set-Cookie') as $header) {
+            [$pair] = explode(';', $header);
+            [$cookie, $value] = array_pad(explode('=', $pair, 2), 2, '');
+            if ($cookie === $name && $value !== 'deleted') {
+                return $value;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * A client without cookies nor redirects: the cookies are sent explicitly
+     *
+     * @return Client
+     */
+    private static function guest(): Client
+    {
+        return new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
+    }
+
+}

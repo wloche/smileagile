@@ -209,6 +209,7 @@ class App
         $app->group('/views', Routes\Guest::class . ':views');
         $app->group('/views', \Teams\Routes::class . ':views');
         $app->group('/views', Routes\Users::class . ':views');
+        $app->group('/views', \SocialLogin\Routes::class . ':views');
         $app->group('/views', Routes\Surveys::class . ':views');
         $app->group('/views', Routes\Organizations::class . ':views');
         $app->group('/views', Routes\Ownership::class . ':views');
@@ -218,6 +219,7 @@ class App
         $app->group('', Routes\Root::class . ':api');
         $app->group('/api', \Teams\Routes::class . ':api');
         $app->group('/api', Routes\Users::class . ':api');
+        $app->group('/api', \SocialLogin\Routes::class . ':api');
         $app->group('', Routes\Surveys::class . ':api');
         $app->group('/api', Routes\Organizations::class . ':api');
         $app->group('/api', Routes\Ownership::class . ':api');

@@ -23,7 +23,6 @@ use Core\Exception\Env            as EnvException;
 use Core\Exception\Dev            as DevException;
 
 use Core\Exception\Unprocessable;
-use Core\Locale;
 use Core\Message\ForgottenPassword;
 use Core\Middleware\Localization;
 
@@ -40,7 +39,6 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use HansOtt\PSR7Cookies\SetCookie;
 
 use Core\Env;
-use Auth\Jwt;
 
 /**
  * Class ApiController
@@ -67,7 +65,7 @@ class ApiController extends \Core\Controller\Api
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
      *
-     * @uses \Auth\Jwt::__toString()
+     * @uses \Auth\Session::start()
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
@@ -94,40 +92,8 @@ class ApiController extends \Core\Controller\Api
                 ->withStatus(416);
         }
 
-        //--- Update connected_on
-        $mapper = new Mapper($this->getModule('db'));
-        $mapper->updateConnectedOn($user);
-
-        //--- Generate the JWT
-        $jwt = (new Jwt($request))
-            ->withUser($user);
-
-        try {
-            //--- Set the token cookie, server side
-            // Set a cookie with custom values.
-            $cookie = new SetCookie(
-                'token',
-                (string) $jwt,
-                time() + Settings::getInstance()->jwt->expiration,
-                '/',
-                '',
-                Env::isProd(),
-                true,
-                'strict'
-            );
-            $response = $cookie->addToResponse($response);
-
-            //--- Set the user's language
-            $locales = Locale::parseHttpAcceptLanguage($user->getLanguage());
-            Locale::setLocale($locales);
-
-            //--- Set the lang cookie, server side
-            $cookie = Localization::setCookie($user->getLanguage());
-            $response = $cookie->addToResponse($response);
-        } catch (InvalidArgumentException $e) {
-            $this->getModule('logger')->error($e->getMessage());
-            throw new RuntimeException('Cannot set the cookie');
-        }
+        //--- connected_on, the token cookie (JWT) and the user's language
+        $response = \Auth\Session::start($request, $response, $user, $this->getModule('db'));
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }

@@ -58,4 +58,26 @@ abstract class Controller
         return $this->_container->get($module);
     }
 
+    /**
+     * A page reloading the URL from this site, so that the browser sends the SameSite=strict cookie
+     *
+     * A navigation coming from another site (an OAuth client, a social login provider) doesn't send it, nor does a
+     * redirect: a page of this site loading the URL does.
+     *
+     * @param \Psr\Http\Message\ResponseInterface $response
+     * @param string $url A path on this site
+     *
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    protected static function bounce(\Psr\Http\Message\ResponseInterface $response, string $url): \Psr\Http\Message\ResponseInterface
+    {
+        $url = htmlspecialchars($url, ENT_QUOTES);
+        $response->getBody()->write(
+            '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' . $url . '">'
+            . '<title>SmileAgile</title></head><body><a href="' . $url . '">Continue</a></body></html>'
+        );
+
+        return $response->withHeader('Content-Type', 'text/html; charset=utf-8')->withHeader('Cache-Control', 'no-store');
+    }
+
 }

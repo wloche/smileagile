@@ -744,3 +744,51 @@ Then watch the instance for a few days (CloudWatch, `CPUUtilization` and, with t
 
 ### 8.6 Rollback
 Deploy the previous version (step 6). The database can stay on version 18: the new tables are ignored by 1.1, and the new `api_token` column is nullable. Restore the snapshot of step 8.1 only if the upgrade itself failed.
+
+## 9. Social login: Google
+Users sign up and sign in with their Google account (OpenID Connect, `SocialLogin\*`), besides email and password. The button appears on the sign in and sign up pages once the Google client is configured; without it, nothing changes. Apple and Microsoft follow the same pattern.
+
+What the app does: authorization code with PKCE, `state` and `nonce` (a short-lived signed cookie, `social_login`), the ID token checked against Google's keys, then our own login cookie. It keeps no Google token. A user is identified by Google's `sub` (`user_identity` table, database version 20), never by the email; an existing account is linked only when Google asserts the email is verified, and the user gets an email about it. A new account waits for an admin's activation, as with a password.
+
+### 9.1 The Google client (once, Google Cloud console)
+1. **Project**: [console.cloud.google.com](https://console.cloud.google.com) → a project for SmileAgile.
+2. **Google Auth Platform** → Branding (the consent screen): app name `SmileAgile`, support email, logo, home page `https://www.smileagile.io`, privacy policy and terms URLs, authorized domain `smileagile.io`. Audience: **External**, then **Publish** the app (in "Testing", only the listed test users can sign in). Data access: the scopes `openid`, `email`, `profile` only: they're not sensitive, so no Google verification is needed beyond the branding.
+3. **Clients** → Create client → **Web application**:
+   - Authorized redirect URIs: `https://www.smileagile.io/views/users/auth/google/callback` (exactly; add `http://localhost:8080/views/users/auth/google/callback` on a separate dev client to try it locally)
+   - No JavaScript origins needed: the browser never calls Google's APIs
+4. Copy the **client ID** and the **client secret** (the secret is shown once: keep it in your password manager). The secret doesn't expire, but rotate it if it leaks (Clients → the client → Add secret, deploy, then delete the old one).
+
+### 9.2 The environment properties
+```bash
+eb setenv GOOGLE_CLIENT_ID="<client ID>.apps.googleusercontent.com" GOOGLE_CLIENT_SECRET="<client secret>"
+```
+The values are plain strings (no `\n`), nothing to encode. Locally: the same two variables in the web container's environment, with the dev client.
+
+### 9.3 CloudFront
+Nothing to change: the default behavior (step 3.1) already fits `/views/users/auth/*`. No cache, cookies (`social_login`, `token`) and query strings (`code`, `state`) forwarded.
+
+### 9.4 Before the deploy
+An RDS snapshot (the database upgrade 20 adds a table): `aws rds create-db-snapshot --db-instance-identifier <db-instance> --db-snapshot-identifier smileagile-before-social-login`.
+
+### 9.5 Check
+| Check | Expected |
+|---|---|
+| `curl -s https://www.smileagile.io/health` | database version `20` |
+| `/views/users/auth` | A "Continue with Google" button |
+| `curl -si https://www.smileagile.io/views/users/auth/google` | `302` to `accounts.google.com`, with `code_challenge_method=S256`, and a `Set-Cookie: social_login=…; secure; httponly; samesite=lax` |
+| Continue with Google, a new Google account | The account workflow page ("waiting for the administrator"); the user in `/views/users`, inactive, its email validated |
+| Activate it, Continue with Google again | Signed in, on My teams |
+| My Profile → Connected accounts | Google connected; Disconnect refused if it's the only way to sign in |
+| `curl -si https://www.smileagile.io/dev/oidc/jwks` | `404`: the fake provider only exists in DEV |
+
+### 9.6 Rollback
+Deploy the previous version (step 6). The database can stay on version 20: the previous version ignores `user_identity`. The users who signed up with Google have no password: they use *Forgotten password* to set one.
+
+### 9.7 Troubleshooting
+| Symptom | Cause | Fix |
+|---|---|---|
+| No Google button | `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` missing | Step 9.2 |
+| Google: `Error 400: redirect_uri_mismatch` | The redirect URI isn't registered exactly (`https`, `www`, no trailing slash) | Step 9.1, 3 |
+| Google: "access blocked", or only some users can sign in | The app is still in "Testing" | Step 9.1, 2: Publish |
+| Back on the sign in page with "The sign in with Google failed" | `logs/app2.log`: `Social login (google, …)` says why: the token endpoint (wrong secret), the ID token (clock, keys), the state (an expired or replayed flow, cookies blocked) | Depends on the log line |
+| Signed in, but the next page shows the login | The login cookie is `SameSite=strict`: the callback answers with a page that reloads from the site. Check that page isn't cached (CloudFront: CachingDisabled) | Step 9.3 |

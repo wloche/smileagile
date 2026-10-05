@@ -498,6 +498,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * Has the user a password? Not after a sign up with a social login, until set with Forgotten password
+     *
+     * @return bool
+     */
+    public function hasPassword(): bool
+    {
+        return (string) $this->hash !== '';
+    }
+
+    /**
      * Check the password against the hash
      *
      * @see https://www.php.net/manual/en/function.password-hash.php#124138

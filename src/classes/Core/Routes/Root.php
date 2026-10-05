@@ -37,6 +37,17 @@ class Root extends Abstracts
             /* @uses DevToolsController::workspace() */
             $group->get('/.well-known/appspecific/com.chrome.devtools.json', DevToolsController::class . ':workspace')
                 ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+
+            //--- Fake OpenID Connect provider: the social login without a real provider
+            /* @uses \DevTools\OidcViewsController::authorize() */
+            $group->map(['GET', 'POST'], '/dev/oidc/authorize', \DevTools\OidcViewsController::class . ':authorize')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            /* @uses \DevTools\OidcApiController::token() */
+            $group->post('/dev/oidc/token', \DevTools\OidcApiController::class . ':token')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+            /* @uses \DevTools\OidcApiController::jwks() */
+            $group->get('/dev/oidc/jwks', \DevTools\OidcApiController::class . ':jwks')
+                ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         }
     }
 

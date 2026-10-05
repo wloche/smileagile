@@ -3546,3 +3546,86 @@ msgstr "En savoir plus sur les assistants IA"
 #. #927: the MCP step by step documentation
 msgid "Latest addition: an MCP server, so your AI assistant can help you with your teams' morale."
 msgstr "Dernier ajout : un serveur MCP, pour que ton assistant IA t'aide avec le moral de tes équipes."
+
+#. Social login: sign in, sign up, connected accounts
+msgid "Continue with %label%"
+msgstr "Continuer avec %label%"
+
+msgid "Already have an account with another email? Sign in with it, then connect your account from My Profile."
+msgstr "Tu as déjà un compte avec un autre courriel ? Connecte-toi avec, puis associe ton compte depuis Mon profil."
+
+msgid "or with your email"
+msgstr "ou avec ton courriel"
+
+msgid "The sign in with %s was cancelled."
+msgstr "La connexion avec %s a été annulée."
+
+msgid "%s did not share your email: SmileAgile needs it."
+msgstr "%s n'a pas partagé ton courriel : SmileAgile en a besoin."
+
+msgid "Your %s email is not verified: sign up with your email and a password instead."
+msgstr "Ton courriel %s n'est pas vérifié : inscris-toi plutôt avec ton courriel et un mot de passe."
+
+msgid "An account already uses this email: sign in with your password, then connect %s from My Profile."
+msgstr "Un compte utilise déjà ce courriel : connecte-toi avec ton mot de passe, puis associe %s depuis Mon profil."
+
+msgid "This %s account is already linked to another SmileAgile account."
+msgstr "Ce compte %s est déjà associé à un autre compte SmileAgile."
+
+msgid "Another %s account is already linked to your SmileAgile account."
+msgstr "Un autre compte %s est déjà associé à ton compte SmileAgile."
+
+msgid "The sign in with %s failed, please try again."
+msgstr "La connexion avec %s a échoué, réessaie."
+
+msgid "Connected accounts"
+msgstr "Comptes connectés"
+
+msgid "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them."
+msgstr "Connecte-toi aussi à SmileAgile avec ces comptes. SmileAgile n'en reçoit que ton nom et ton courriel."
+
+msgid "%s is now linked to your account: you can sign in with it."
+msgstr "%s est maintenant associé à ton compte : tu peux te connecter avec."
+
+msgid "It's your only way to sign in: set a password first, with Forgotten password."
+msgstr "C'est ton seul moyen de te connecter : définis d'abord un mot de passe, avec Mot de passe oublié."
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Since %since%"
+msgstr "Depuis le %since%"
+
+msgid "Disconnect"
+msgstr "Déconnecter"
+
+msgid "Not connected"
+msgstr "Non connecté"
+
+msgid "Connect"
+msgstr "Connecter"
+
+msgid "You have no password yet: set one with Forgotten password to sign in with your email too."
+msgstr "Tu n'as pas encore de mot de passe : définis-en un avec Mot de passe oublié pour te connecter aussi avec ton courriel."
+
+msgid "Disconnect this account? You will not be able to sign in with it anymore."
+msgstr "Déconnecter ce compte ? Tu ne pourras plus te connecter avec."
+
+#. Social login: the email when a provider is linked
+msgid "%s: %s is now linked to your account"
+msgstr "%s : %s est maintenant associé à ton compte"
+
+msgid "A sign-in method was linked"
+msgstr "Une méthode de connexion a été associée"
+
+msgid "%provider% is now linked to your account"
+msgstr "%provider% est maintenant associé à ton compte"
+
+msgid "You can now sign in to SmileAgile with %provider%."
+msgstr "Tu peux maintenant te connecter à SmileAgile avec %provider%."
+
+msgid "If it wasn't you: disconnect it in My Profile, Connected accounts, then change your password."
+msgstr "Si ce n'était pas toi : déconnecte-le dans Mon profil, Comptes connectés, puis change ton mot de passe."
+
+msgid "Can't sign in anymore? Reset your password:"
+msgstr "Tu ne peux plus te connecter ? Réinitialise ton mot de passe :"

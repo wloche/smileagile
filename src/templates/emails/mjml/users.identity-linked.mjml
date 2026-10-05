@@ -1,0 +1,23 @@
+<mjml lang="{{ currentLocale() }}">
+    <mj-head>
+        <mj-title>SmileAgile.io: {% trans "A sign-in method was linked" %}</mj-title>
+    </mj-head>
+
+    <mj-body>
+
+        <mj-include path="./header.mjml" />
+
+        <mj-section background-color="#eef6fc">
+            <mj-column>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans %}{{ provider }} is now linked to your account{% endtrans %}</mj-text>
+                <mj-text color="#1d72aa">{% trans %}You can now sign in to SmileAgile with {{ provider }}.{% endtrans %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "If it wasn't you: disconnect it in My Profile, Connected accounts, then change your password." %}</mj-text>
+                <mj-button background-color="#00d1b2" href="{{ profile_link }}">{% trans "My Profile" %}</mj-button>
+                <mj-text color="#1d72aa">{% trans "Can't sign in anymore? Reset your password:" %} <a href="{{ forgotten_password_link }}">{{ forgotten_password_link }}</a></mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-include path="./footer.mjml" />
+
+    </mj-body>
+</mjml>

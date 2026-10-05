@@ -195,7 +195,7 @@ class Controller extends \Core\Controller
         }
 
         //--- Logged in? The SameSite=strict cookie isn't sent when coming from the client's site: reload from here once
-        $userId = self::loggedUserId($request);
+        $userId = \Auth\Jwt::loggedUserId($request);
         if ($userId === null) {
             if (!array_key_exists(self::BOUNCE, $request->getQueryParams())) {
                 return self::bounce($response, '/oauth/authorize?' . $query . '&' . self::BOUNCE . '=1');
@@ -305,34 +305,6 @@ class Controller extends \Core\Controller
         }
 
         return false;
-    }
-
-    /**
-     * The logged in user, from the login cookie: signed, not expired, issued here
-     *
-     * @param Request $request
-     *
-     * @return int|null
-     */
-    private static function loggedUserId(Request $request): ?int
-    {
-        $jwt = (string) ($request->getCookieParams()['token'] ?? '');
-        if ($jwt === '') {
-            return null;
-        }
-
-        try {
-            $token = \Auth\Jwt::parse($jwt);
-        } catch (\Throwable $e) {
-            return null;
-        }
-        if ($token->isExpired(new \DateTimeImmutable()) || !$token->hasBeenIssuedBy($request->getUri()->getHost())) {
-            return null;
-        }
-
-        $userId = $token->claims()->get('user-id');
-
-        return is_numeric($userId) ? (int) $userId : null;
     }
 
     /**
@@ -477,25 +449,6 @@ class Controller extends \Core\Controller
         $registered = (array) $authRequest->getClient()->getRedirectUri();
 
         return (string) ($authRequest->getRedirectUri() ?? $registered[0] ?? '');
-    }
-
-    /**
-     * A page reloading the URL from this site, so that the browser sends the SameSite=strict cookie
-     *
-     * @param Response $response
-     * @param string $url
-     *
-     * @return Response
-     */
-    private static function bounce(Response $response, string $url): Response
-    {
-        $url = htmlspecialchars($url, ENT_QUOTES);
-        $response->getBody()->write(
-            '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' . $url . '">'
-            . '<title>SmileAgile</title></head><body><a href="' . $url . '">Continue</a></body></html>'
-        );
-
-        return $response->withHeader('Content-Type', 'text/html; charset=utf-8')->withHeader('Cache-Control', 'no-store');
     }
 
     /**

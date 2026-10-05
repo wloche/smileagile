@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - A better morale chart UI
 
+## [1.3.0] - 2026-10-xx
+> - Social login (#977): sign up and sign in with Google, then Apple and Microsoft
+
+### Added
+- [#978]: Social login with Google: sign up (an admin still activates the account), sign in, link an existing account, My Profile's connected accounts by @wloche | enhancement, security, users, onboarding
+
 ## [1.2.x] - 2026-10-05
 > - MCP server enhancements
 

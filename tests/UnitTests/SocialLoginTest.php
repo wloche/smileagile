@@ -1,0 +1,270 @@
+<?php
+/**
+ * Class SocialLoginTest
+ *
+ * @package Tests\UnitTests
+ */
+
+namespace Tests\UnitTests;
+
+use Firebase\JWT\JWT;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Slim\Psr7\Factory\ServerRequestFactory;
+use SocialLogin\ViewsController;
+use SocialLogin\Exception;
+use SocialLogin\OidcClient;
+use SocialLogin\Providers\Dev;
+use SocialLogin\Transaction;
+use Tests\Core\UnitTest;
+
+/**
+ * Class SocialLoginTest
+ *
+ * The social login's checks, without a provider:
+ * - the ID token ({@see OidcClient::validateIdToken()}): signature with the provider's keys, algorithm, issuer,
+ *   audience, expiration, nonce, subject
+ * - the transaction cookie ({@see Transaction}): signed, so neither forged nor altered
+ * - back_uri: a path on this site only
+ *
+ * @package Tests\UnitTests
+ */
+class SocialLoginTest extends UnitTest
+{
+
+    /** @var string The transaction's nonce */
+    private const NONCE = 'the-nonce';
+
+    /** @var string[]|null [private PEM, other private PEM], generated once */
+    private static $keys = null;
+
+    /**
+     * @param int $index 0: the provider's key, 1: another one
+     *
+     * @return string Private PEM
+     */
+    private static function key(int $index = 0): string
+    {
+        if (self::$keys === null) {
+            self::$keys = [];
+            for ($i = 0; $i < 2; $i++) {
+                openssl_pkey_export(openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]), $pem);
+                self::$keys[] = $pem;
+            }
+        }
+
+        return self::$keys[$index];
+    }
+
+    /**
+     * The provider's keys: the first key, as `kid-1`
+     *
+     * @return array
+     */
+    private static function jwks(): array
+    {
+        $details = openssl_pkey_get_details(openssl_pkey_get_private(self::key()));
+
+        return ['keys' => [[
+            'kty' => 'RSA', 'alg' => 'RS256', 'use' => 'sig', 'kid' => 'kid-1',
+            'n'   => JWT::urlsafeB64Encode($details['rsa']['n']),
+            'e'   => JWT::urlsafeB64Encode($details['rsa']['e']),
+        ]]];
+    }
+
+    /**
+     * Valid claims, overridden (null removes a claim)
+     *
+     * @param array $override
+     *
+     * @return array
+     */
+    private static function claims(array $override = []): array
+    {
+        $claims = array_merge([
+            'iss'            => Dev::ISSUER,
+            'aud'            => Dev::CLIENT_ID,
+            'sub'            => 'subject-1',
+            'email'          => 'someone@example.com',
+            'email_verified' => true,
+            'nonce'          => self::NONCE,
+            'iat'            => time(),
+            'exp'            => time() + 300,
+        ], $override);
+
+        return array_filter($claims, static fn ($value) => $value !== null);
+    }
+
+    /**
+     * @param array $claims
+     * @param int $key
+     * @param string $kid
+     *
+     * @return string
+     */
+    private static function idToken(array $claims, int $key = 0, string $kid = 'kid-1'): string
+    {
+        return JWT::encode($claims, self::key($key), 'RS256', $kid);
+    }
+
+    /**
+     * @return OidcClient
+     */
+    private static function client(): OidcClient
+    {
+        return new OidcClient(new Dev(), null, self::jwks());
+    }
+
+    /**
+     * A valid ID token: its claims
+     */
+    #[Test]
+    public function validIdToken(): void
+    {
+        $claims = self::client()->validateIdToken(self::idToken(self::claims()), self::NONCE);
+
+        $this->assertEquals('subject-1', $claims['sub']);
+        $this->assertEquals('someone@example.com', $claims['email']);
+        $this->assertTrue((new Dev())->isEmailVerified($claims));
+        $this->assertFalse((new Dev())->isEmailVerified(self::claims(['email_verified' => false])));
+        $this->assertFalse((new Dev())->isEmailVerified(self::claims(['email_verified' => null])));
+    }
+
+    /**
+     * Several audiences: valid only when this client is the authorized party (`azp`)
+     */
+    #[Test]
+    public function audiences(): void
+    {
+        $aud = [Dev::CLIENT_ID, 'another-client'];
+        $claims = self::client()->validateIdToken(self::idToken(self::claims(['aud' => $aud, 'azp' => Dev::CLIENT_ID])), self::NONCE);
+        $this->assertEquals($aud, $claims['aud']);
+
+        $this->expectException(Exception::class);
+        self::client()->validateIdToken(self::idToken(self::claims(['aud' => $aud, 'azp' => 'another-client'])), self::NONCE);
+    }
+
+    /**
+     * @return array [the ID token, the expected start of the message]
+     */
+    public static function invalidProvider(): array
+    {
+        $none = static fn (array $claims): string => JWT::urlsafeB64Encode(json_encode(['typ' => 'JWT', 'alg' => 'none']))
+            . '.' . JWT::urlsafeB64Encode(json_encode($claims)) . '.';
+
+        return [
+            'another client (aud)'      => [static fn () => self::idToken(self::claims(['aud' => 'another-client'])), 'ID token: audience'],
+            'another issuer'            => [static fn () => self::idToken(self::claims(['iss' => 'https://evil.example'])), 'ID token: issuer'],
+            'expired'                   => [static fn () => self::idToken(self::claims(['exp' => time() - 3600])), 'ID token: Expired token'],
+            'no expiration'             => [static fn () => self::idToken(self::claims(['exp' => null])), 'ID token: no expiration'],
+            'another nonce (replay)'    => [static fn () => self::idToken(self::claims(['nonce' => 'another'])), 'ID token: nonce'],
+            'no nonce'                  => [static fn () => self::idToken(self::claims(['nonce' => null])), 'ID token: nonce'],
+            'no subject'                => [static fn () => self::idToken(self::claims(['sub' => null])), 'ID token: invalid subject'],
+            'signed by another key'     => [static fn () => self::idToken(self::claims(), 1), 'ID token: Signature verification failed'],
+            'an unknown key'            => [static fn () => self::idToken(self::claims(), 1, 'kid-2'), 'ID token: "kid" invalid'],
+            'HS256 (the key as secret)' => [static fn () => JWT::encode(self::claims(), str_repeat('s', 64), 'HS256', 'kid-1'), 'ID token: algorithm "HS256" refused'],
+            'not signed (alg none)'     => [static fn () => $none(self::claims()), 'ID token: algorithm "none" refused'],
+        ];
+    }
+
+    /**
+     * Invalid ID tokens: refused
+     *
+     * @param \Closure $idToken
+     * @param string $message
+     */
+    #[Test]
+    #[DataProvider('invalidProvider')]
+    public function invalidIdToken(\Closure $idToken, string $message): void
+    {
+        try {
+            self::client()->validateIdToken($idToken(), self::NONCE);
+            $this->fail('Refused expected');
+        } catch (Exception $e) {
+            $this->assertEquals(Exception::FAILED, $e->getReason());
+            $this->assertStringStartsWith($message, $e->getMessage());
+        }
+    }
+
+    /**
+     * The transaction: from its cookie back, the PKCE challenge of its verifier
+     */
+    #[Test]
+    public function transaction(): void
+    {
+        $transaction = Transaction::start('dev', Transaction::MODE_LINK, 42, '/views/surveys');
+        $cookie = $transaction->toCookie();
+        $this->assertTrue($cookie->isHttpOnly());
+        $this->assertEquals('lax', $cookie->getSameSite());
+
+        $back = Transaction::fromRequest(self::request($cookie->getValue()));
+        $this->assertEquals([$transaction->provider, $transaction->mode, 42, '/views/surveys', $transaction->state, $transaction->nonce, $transaction->verifier],
+            [$back->provider, $back->mode, $back->userId, $back->backUri, $back->state, $back->nonce, $back->verifier]);
+        $this->assertEquals(JWT::urlsafeB64Encode(hash('sha256', $transaction->verifier, true)), $back->getCodeChallenge());
+        $this->assertNotEquals($transaction->state, Transaction::start('dev', Transaction::MODE_SIGNIN)->state, 'Random');
+    }
+
+    /**
+     * A transaction cookie missing, altered (f.e. another user to link to) or forged: refused
+     */
+    #[Test]
+    public function transactionTampered(): void
+    {
+        [$payload, $signature] = explode('.', Transaction::start('dev', Transaction::MODE_LINK, 42)->toCookie()->getValue());
+        $data = json_decode(JWT::urlsafeB64Decode($payload), true);
+        $data['user_id'] = 1;
+        $altered = JWT::urlsafeB64Encode(json_encode($data)) . '.' . $signature;
+
+        foreach (['' => 'missing', 'deleted' => 'cleared', $altered => 'altered', $payload . '.forged' => 'forged'] as $value => $case) {
+            try {
+                Transaction::fromRequest(self::request((string) $value));
+                $this->fail("$case: refused expected");
+            } catch (Exception $e) {
+                $this->assertEquals(Exception::FAILED, $e->getReason(), $case);
+            }
+        }
+    }
+
+    /**
+     * @return array [back_uri, expected]
+     */
+    public static function backUriProvider(): array
+    {
+        return [
+            'a path'                 => ['/views/surveys?team=1#top', '/views/surveys?team=1#top'],
+            'the OAuth authorize'    => ['/oauth/authorize?client_id=x&state=y', '/oauth/authorize?client_id=x&state=y'],
+            'another site'           => ['https://evil.example/', null],
+            'protocol relative'      => ['//evil.example/', null],
+            'backslash'              => ['/\\evil.example/', null],
+            'not a path'             => ['views/surveys', null],
+            'a line break'           => ["/views\r\nLocation: https://evil.example", null],
+            'none'                   => [null, null],
+            'not a string'           => [['/views'], null],
+        ];
+    }
+
+    /**
+     * back_uri: a path on this site only (no open redirect)
+     *
+     * @param mixed $backUri
+     * @param string|null $expected
+     */
+    #[Test]
+    #[DataProvider('backUriProvider')]
+    public function backUri(mixed $backUri, ?string $expected): void
+    {
+        $this->assertSame($expected, ViewsController::backUri($backUri));
+    }
+
+    /**
+     * @param string $cookie
+     *
+     * @return \Psr\Http\Message\ServerRequestInterface
+     */
+    private static function request(string $cookie): \Psr\Http\Message\ServerRequestInterface
+    {
+        return (new ServerRequestFactory())->createServerRequest('GET', 'http://localhost/views/users/auth/dev/callback')
+            ->withCookieParams($cookie === '' ? [] : [Transaction::COOKIE => $cookie]);
+    }
+
+}

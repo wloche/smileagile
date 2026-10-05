@@ -41,7 +41,9 @@ class DatabaseUpgrade00019Test extends IntegrationTest
         $db->exec('DROP DATABASE IF EXISTS ' . self::SCHEMA);
         $db->exec('CREATE DATABASE ' . self::SCHEMA . ' CHARACTER SET latin1 COLLATE latin1_swedish_ci');
 
-        $tables = $db->query("select table_name from information_schema.tables where table_schema = 'team_happiness'")->fetchAll(\PDO::FETCH_COLUMN);
+        //--- The tables of the upgrade's time: the ones it converts (the later ones are created utf8mb4)
+        preg_match_all('/^ALTER TABLE `([a-z_]+)` CONVERT TO/m', (string) file_get_contents(self::UPGRADE), $matches);
+        $tables = $matches[1];
         $db->exec('SET FOREIGN_KEY_CHECKS = 0');
         foreach ($tables as $table) {
             $db->exec('CREATE TABLE ' . self::SCHEMA . ".`$table` LIKE team_happiness.`$table`");
