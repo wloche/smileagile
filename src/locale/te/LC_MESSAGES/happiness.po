@@ -104,3 +104,9 @@ msgstr "ఓటు"
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "మీ అభిప్రాయాలను మీ బృందం నిర్వాహకులు చదువుతారు, వారు ఫలితాలను మరియు అభిప్రాయాలను AI సాధనాలతో విశ్లేషించవచ్చు. అనామక ఓట్లు అనామకంగానే ఉంటాయి."
+
+msgid "Privacy policy"
+msgstr "గోప్యతా విధానం"
+
+msgid "Terms and conditions"
+msgstr "నియమాలు మరియు షరతులు"

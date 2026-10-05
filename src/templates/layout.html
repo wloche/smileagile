@@ -244,6 +244,15 @@ if (window.addEventListener) {
                 </span>
             </span>
 
+            {#- Plain paths: url_for() is not available when the error handler renders a page -#}
+            <span class="tag is-small">
+                <a class="button is-ghost is-small" href="/views/guest/privacy">{% trans "Privacy policy" %}</a>
+            </span>
+
+            <span class="tag is-small">
+                <a href="/views/guest/terms">{% trans "Terms and conditions" %}</a>
+            </span>
+
         </p>
     </div>
     <div class="content has-text-left">

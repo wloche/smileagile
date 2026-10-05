@@ -42,6 +42,14 @@ class Guest extends Abstracts
         $group->get('/guest/documentation/MCP-StepByStep', GuestViewsController::class . ':mcpStepByStep')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST)
             ->setName('guest.mcpStepByStep');
+        /* @uses GuestViewsController::privacy() */
+        $group->get('/guest/privacy', GuestViewsController::class . ':privacy')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.privacy');
+        /* @uses GuestViewsController::terms() */
+        $group->get('/guest/terms', GuestViewsController::class . ':terms')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.terms');
         /* @uses GuestViewsController::contact() */
         $group->get('/guest/contact', GuestViewsController::class . ':contact')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);

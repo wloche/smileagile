@@ -1443,3 +1443,9 @@ msgstr ""
 #: /tmp/cache/i18n/vote.html.php:362
 msgid "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous."
 msgstr "Ваше коментаре читају руководиоци вашег тима, који могу да анализирају резултате и коментаре помоћу алата вештачке интелигенције. Анонимни гласови остају анонимни."
+
+msgid "Privacy policy"
+msgstr "Политика приватности"
+
+msgid "Terms and conditions"
+msgstr "Услови коришћења"
