@@ -39,11 +39,16 @@ class AppExtension extends AbstractExtension
     /**
      * Return the filters to make visible withing the Twig templates
      *
+     * Add these filters:
+     * - long_date: a date in words, in the current language ({@see Locale::longDate()})
+     *
      * @return array
      */
     public function getFilters(): array
     {
-        return [];
+        return [
+            new \Twig\TwigFilter('long_date', [Locale::class, 'longDate']),
+        ];
     }
 
     /**
