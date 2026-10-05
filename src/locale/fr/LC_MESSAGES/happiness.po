@@ -3345,6 +3345,9 @@ msgstr "SmileAgile a un serveur MCP : un assistant IA (Claude, ChatGPT, Cursor..
 msgid "It sees exactly what you see in SmileAgile, with your permissions, and nothing more."
 msgstr "Il voit exactement ce que tu vois dans SmileAgile, avec tes droits, et rien de plus."
 
+msgid "First, you need a SmileAgile account with at least one team: the AI assistant only sees your teams."
+msgstr "D'abord, il te faut un compte SmileAgile avec au moins une équipe : l'assistant IA ne voit que tes équipes."
+
 msgid "What it can't do, on purpose"
 msgstr "Ce qu'il ne peut pas faire, volontairement"
 
