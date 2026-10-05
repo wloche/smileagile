@@ -32,6 +32,11 @@ Documentation: connect an AI assistant to SmileAgile with MCP (#927), as the Scr
                 <div class="content">
                     <p>{% trans "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) can read the morale of your teams and help you prepare retrospectives, health checks and reports." %}</p>
                     <p>{% trans "It sees exactly what you see in SmileAgile, with your permissions, and nothing more." %}</p>
+                    <p class="notification is-link is-light">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i>
+                        {% trans "First, you need a SmileAgile account with at least one team: the AI assistant only sees your teams." %}
+                        <a href="{{ url_for('guest.smStepByStep') }}#sign-up">{% trans "Sign up" %}</a>
+                    </p>
                     <h2 class="subtitle is-4">{% trans "What it can't do, on purpose" %}</h2>
                     <ul>
                         <li>{% trans "Vote: the votes must come from people." %}</li>

@@ -11,8 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#385](https://github.com/wloche/team_happiness_service/issues/385): Show the # of votes trend
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
+- [#974](https://github.com/wloche/team_happiness_service/issues/974): MCP step-by-step page: a SmileAgile account with a team comes first
 
-## [1.2.1] - 2026-10-xx
+## [1.2.1] - 2026-10-05
 > - MCP server enhancements
 
 ### Added
