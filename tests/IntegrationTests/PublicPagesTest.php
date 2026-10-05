@@ -25,6 +25,8 @@ class PublicPagesTest extends IntegrationTest
         ['/views/guest/documentation'],
         ['/views/guest/documentation/ScrumMaster-StepByStep'],
         ['/views/guest/documentation/MCP-StepByStep'],
+        ['/views/guest/privacy'],
+        ['/views/guest/terms'],
         ['/views/guest/changelog'],
         ['/views/guest/pricing'],
         ['/views/guest/about'],

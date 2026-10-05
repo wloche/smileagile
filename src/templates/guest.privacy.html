@@ -1,0 +1,152 @@
+{#
+Privacy policy: what SmileAgile does with the data, the cookies, the rights.
+Keep it true to the code: the tables, the cookies (Auth\Session, Core\Middleware\Localization, SocialLogin\Transaction),
+the processors (Core\Settings). Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
+Voters: anonymous, vote.teammate_id is never set. If non-anonymous surveys (a Scrum Master's opt-in) are implemented,
+the Voters section must say so.
+#}
+{% extends "layout.html" %}
+
+{% block content %}
+{% set updated_on = last_update|long_date %}
+<p class="has-text-grey mb-4">{% trans %}Last update: {{ updated_on }}{% endtrans %}</p>
+
+<div class="content">
+    <p>{% trans "SmileAgile measures the morale of agile teams. The votes must stay anonymous to be honest: privacy is at the heart of the product." %}</p>
+</div>
+
+<article class="panel is-link">
+    <a class="panel-block" href="#who">{% trans "Who is responsible" %}</a>
+    <a class="panel-block" href="#voters">{% trans "Voters" %}</a>
+    <a class="panel-block" href="#accounts">{% trans "Accounts" %}</a>
+    <a class="panel-block" href="#social-login">{% trans "Sign in with Google, Apple or Microsoft" %}</a>
+    <a class="panel-block" href="#ai-assistants">{% trans "AI assistants (MCP)" %}</a>
+    <a class="panel-block" href="#cookies">{% trans "Cookies" %}</a>
+    <a class="panel-block" href="#processors">{% trans "Who else processes the data" %}</a>
+    <a class="panel-block" href="#retention">{% trans "How long" %}</a>
+    <a class="panel-block" href="#rights">{% trans "Your rights" %}</a>
+    <a class="panel-block" href="#security">{% trans "Security" %}</a>
+    <a class="panel-block" href="#changes">{% trans "Changes" %}</a>
+</article>
+
+<article class="message is-info" id="who">
+    <div class="message-header">{% trans "Who is responsible" %}</div>
+    <div class="message-body content">
+        <p>{% trans "SmileAgile (smileagile.io) is run by Wilfried Loche, responsible for your data." %}</p>
+        <p>
+            {% trans "For any question or request about your data:" %}
+            <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>
+        </p>
+    </div>
+</article>
+
+<article class="message is-info" id="voters">
+    <div class="message-header">{% trans "Voters" %}</div>
+    <div class="message-body content">
+        <p>{% trans "Voting needs no account. SmileAgile records your score and your comment, and nothing that identifies you: no name, no email, no account." %}</p>
+        <p>{% trans "The results are always shown aggregated, never who voted what." %}</p>
+        <p>{% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}</p>
+        <p>{% trans "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="accounts">
+    <div class="message-header">{% trans "Accounts" %}</div>
+    <div class="message-body content">
+        <p>{% trans "Scrum Masters and managers have an account. SmileAgile keeps:" %}</p>
+        <ul>
+            <li>{% trans "your name, your email and your language;" %}</li>
+            <li>{% trans "a hash of your password, never the password itself;" %}</li>
+            <li>{% trans "when your account was created, validated, and when you last signed in;" %}</li>
+            <li>{% trans "your roles, and the teams, surveys and organizations you create, with their results and comments;" %}</li>
+            <li>{% trans "the messages the administrators send you." %}</li>
+        </ul>
+        <p>{% trans "Your email is used to validate your account, reset your password and tell you about your account: never for advertising." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="social-login">
+    <div class="message-header">{% trans "Sign in with Google, Apple or Microsoft" %}</div>
+    <div class="message-body content">
+        <p>{% trans "If you choose to sign in with one of them, SmileAgile receives your name, your email and the ID of your account at the provider, to recognize you. Nothing else: no contacts, no files." %}</p>
+        <p>{% trans "SmileAgile keeps none of the provider's access tokens: it can't act on your behalf at the provider. Disconnect it at any time in My Profile." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="ai-assistants">
+    <div class="message-header">{% trans "AI assistants (MCP)" %}</div>
+    <div class="message-body content">
+        <p>{% trans "If you connect an AI assistant, SmileAgile keeps its access (a personal access token, stored hashed, or a connection you approved), its scope and when it was last used." %}</p>
+        <p>{% trans "Each reading of the comments and each change made by an AI assistant is logged, for the administrators to check." %}</p>
+        <p>{% trans "The assistant reads what you can read, with your permissions. What it does with the data then depends on its provider: check its privacy settings. Revoke its access at any time in My Profile." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="cookies">
+    <div class="message-header">{% trans "Cookies" %}</div>
+    <div class="message-body content">
+        <ul>
+            <li>{% trans "token: you are signed in. Until you log out, 6 months at most." %}</li>
+            <li>{% trans "lang: the language you chose in the footer." %}</li>
+            <li>{% trans "social_login: during a sign in with Google, Apple or Microsoft, 10 minutes at most." %}</li>
+        </ul>
+        <p>{% trans "No advertising nor tracking cookie, and none is needed to vote." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="processors">
+    <div class="message-header">{% trans "Who else processes the data" %}</div>
+    <div class="message-body content">
+        <ul>
+            <li>{% trans "Amazon Web Services: the hosting, the database and the emails, in the United States (us-east-1)." %}</li>
+            <li>{% trans "Google, Apple or Microsoft: only if you sign in with them." %}</li>
+            <li>{% trans "The provider of the AI assistant you connect, if you do." %}</li>
+        </ul>
+        <p>{% trans "Nobody else. Your data is never sold." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="retention">
+    <div class="message-header">{% trans "How long" %}</div>
+    <div class="message-body content">
+        <ul>
+            <li>{% trans "Your account data: as long as your account exists. It is deleted with your account." %}</li>
+            <li>{% trans "The votes and comments: as long as their team exists, as part of its results." %}</li>
+            <li>{% trans "The database backups: one day." %}</li>
+            <li>{% trans "The server's technical logs, with the IP addresses of the requests: a limited time, for security and troubleshooting. They are never linked to the votes." %}</li>
+        </ul>
+    </div>
+</article>
+
+<article class="message is-info" id="rights">
+    <div class="message-header">{% trans "Your rights" %}</div>
+    <div class="message-body content">
+        <p>{% trans "You can access your data, correct it, have it deleted, get a copy of it, object to its processing or restrict it." %}</p>
+        <p>
+            {% trans "Write to:" %}
+            <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>.
+            {% trans "You get an answer within one month." %}
+        </p>
+        <p>{% trans "In the European Union, you can also complain to your data protection authority." %}</p>
+    </div>
+</article>
+
+<article class="message is-info" id="security">
+    <div class="message-header">{% trans "Security" %}</div>
+    <div class="message-body content">
+        <ul>
+            <li>{% trans "HTTPS everywhere." %}</li>
+            <li>{% trans "The passwords and the access tokens are stored hashed." %}</li>
+            <li>{% trans "An administrator activates every new account, to keep fake profiles out." %}</li>
+        </ul>
+    </div>
+</article>
+
+<article class="message is-info" id="changes">
+    <div class="message-header">{% trans "Changes" %}</div>
+    <div class="message-body content">
+        <p>{% trans "This policy may change with the product: the date above tells the last update, and the significant changes are announced in the app." %}</p>
+        <p><a href="{{ url_for('guest.terms') }}">{% trans "Terms and conditions" %}</a></p>
+    </div>
+</article>
+{% endblock %}

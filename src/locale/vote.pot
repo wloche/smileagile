@@ -246,30 +246,38 @@ msgid ""
 "not loose any data."
 msgstr ""
 
+#: /tmp/cache/i18n/layout.html.php:473
+msgid "Privacy policy"
+msgstr ""
+
 #: /tmp/cache/i18n/layout.html.php:480
+msgid "Terms and conditions"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:494
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:486
+#: /tmp/cache/i18n/layout.html.php:500
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:493
+#: /tmp/cache/i18n/layout.html.php:507
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:499
+#: /tmp/cache/i18n/layout.html.php:513
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:506
+#: /tmp/cache/i18n/layout.html.php:520
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:509
+#: /tmp/cache/i18n/layout.html.php:523
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:513
+#: /tmp/cache/i18n/layout.html.php:527
 msgid "Serbian"
 msgstr ""
