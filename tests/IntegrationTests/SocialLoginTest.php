@@ -192,6 +192,7 @@ class SocialLoginTest extends IntegrationTest
         //--- My Profile shows it
         $profile = (string) self::guest()->get('/views/users/current', ['headers' => ['Cookie' => 'token=' . $jwt]])->getBody();
         $this->assertStringContainsString('data-provider="dev"', $profile);
+        $this->assertStringContainsString('href="/views/guest/privacy#social-login"', $profile, 'What the providers share');
 
         //--- Unlink: with a password, fine; a second time, not linked
         $this->assertEquals(204, self::guest()->delete('/api/users/current/identities/dev', ['headers' => ['Cookie' => 'token=' . $jwt]])->getStatusCode());

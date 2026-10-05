@@ -752,7 +752,7 @@ What the app does: authorization code with PKCE, `state` and `nonce` (a short-li
 
 ### 9.1 The Google client (once, Google Cloud console)
 1. **Project**: [console.cloud.google.com](https://console.cloud.google.com) → a project for SmileAgile.
-2. **Google Auth Platform** → Branding (the consent screen): app name `SmileAgile`, support email, logo, home page `https://www.smileagile.io`, privacy policy and terms URLs, authorized domain `smileagile.io`. Audience: **External**, then **Publish** the app (in "Testing", only the listed test users can sign in). Data access: the scopes `openid`, `email`, `profile` only: they're not sensitive, so no Google verification is needed beyond the branding.
+2. **Google Auth Platform** → Branding (the consent screen): app name `SmileAgile`, support email, logo, home page `https://www.smileagile.io`, privacy policy `https://www.smileagile.io/views/guest/privacy`, terms of service `https://www.smileagile.io/views/guest/terms`, authorized domain `smileagile.io`. Audience: **External**, then **Publish** the app (in "Testing", only the listed test users can sign in). Data access: the scopes `openid`, `email`, `profile` only: they're not sensitive, so no Google verification is needed beyond the branding.
 3. **Clients** → Create client → **Web application**:
    - Authorized redirect URIs: `https://www.smileagile.io/views/users/auth/google/callback` (exactly; add `http://localhost:8080/views/users/auth/google/callback` on a separate dev client to try it locally)
    - No JavaScript origins needed: the browser never calls Google's APIs

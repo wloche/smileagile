@@ -27,6 +27,10 @@ Social login: a button per provider, on the sign in and sign up pages; the error
     <p class="is-size-7 has-text-grey">
         {% trans "Already have an account with another email? Sign in with it, then connect your account from My Profile." %}
     </p>
+    <p class="is-size-7 has-text-grey">
+        {% trans "SmileAgile only receives your name and your email." %}
+        <a href="{{ url_for('guest.privacy') }}#social-login">{% trans "Privacy policy" %}</a>
+    </p>
     <p class="mt-4 has-text-grey">{% trans "or with your email" %}</p>
 </div>
 {% endif %}

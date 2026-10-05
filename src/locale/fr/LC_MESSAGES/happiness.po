@@ -3894,3 +3894,7 @@ msgstr "décembre"
 
 msgid "%1$s %2$d, %3$d"
 msgstr "%2$d %1$s %3$d"
+
+#. Social login buttons: what the providers share
+msgid "SmileAgile only receives your name and your email."
+msgstr "SmileAgile ne reçoit que ton nom et ton courriel."

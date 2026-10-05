@@ -628,7 +628,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:202
 #: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:473
-#: /tmp/cache/i18n/users.signup.html.php:405
+#: /tmp/cache/i18n/user.html.php:727 /tmp/cache/i18n/users.signup.html.php:405
+#: /tmp/cache/i18n/users.social-login.html.php:112
 #: src/classes/Guest/ViewsController.php:134
 msgid "Privacy policy"
 msgstr ""
@@ -1291,7 +1292,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:85
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:193
-#: /tmp/cache/i18n/user.html.php:988
+#: /tmp/cache/i18n/user.html.php:994
 msgid "Create a token"
 msgstr ""
 
@@ -1372,7 +1373,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:205
 #: /tmp/cache/i18n/guest.privacy.html.php:91
-#: /tmp/cache/i18n/guest.privacy.html.php:228 /tmp/cache/i18n/user.html.php:868
+#: /tmp/cache/i18n/guest.privacy.html.php:228 /tmp/cache/i18n/user.html.php:874
 msgid "AI assistants (MCP)"
 msgstr ""
 
@@ -1395,7 +1396,7 @@ msgid "Copy it right away: it is shown only once."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:229
-#: /tmp/cache/i18n/user.html.php:876
+#: /tmp/cache/i18n/user.html.php:882
 msgid ""
 "Treat a token like a password: anyone who has it can read your teams' data."
 msgstr ""
@@ -2636,7 +2637,7 @@ msgstr ""
 msgid "Organization name here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:120 /tmp/cache/i18n/user.html.php:932
+#: /tmp/cache/i18n/organization.html.php:120 /tmp/cache/i18n/user.html.php:938
 #: /tmp/cache/i18n/users.forgotten-password.html.php:106
 msgid "The name is mandatory"
 msgstr ""
@@ -3247,7 +3248,7 @@ msgstr ""
 msgid "Will be use in a future iteration"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:401 /tmp/cache/i18n/user.html.php:1013
+#: /tmp/cache/i18n/user.html.php:401 /tmp/cache/i18n/user.html.php:1019
 msgid "Status"
 msgstr ""
 
@@ -3318,171 +3319,171 @@ msgstr ""
 msgid "Connected accounts"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:721
+#: /tmp/cache/i18n/user.html.php:722
 msgid ""
 "Sign in to SmileAgile with these accounts too. SmileAgile only receives your "
 "name and your email from them."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:746
+#: /tmp/cache/i18n/user.html.php:752
 msgid ""
 "It's your only way to sign in: set a password first, with Forgotten password."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:752 /tmp/cache/i18n/user.html.php:911
+#: /tmp/cache/i18n/user.html.php:758 /tmp/cache/i18n/user.html.php:917
 msgid "Sorry, an error occurred. Please, try again in a few minutes!"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:776
+#: /tmp/cache/i18n/user.html.php:782
 msgid "Connected"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:790
+#: /tmp/cache/i18n/user.html.php:796
 msgid "Since %since%"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:798
+#: /tmp/cache/i18n/user.html.php:804
 msgid "Disconnect"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:805
+#: /tmp/cache/i18n/user.html.php:811
 msgid "Not connected"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:816
+#: /tmp/cache/i18n/user.html.php:822
 msgid "Connect"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:841
+#: /tmp/cache/i18n/user.html.php:847
 msgid ""
 "You have no password yet: set one with Forgotten password to sign in with "
 "your email too."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:846 /tmp/cache/i18n/users.auth.html.php:105
+#: /tmp/cache/i18n/user.html.php:852 /tmp/cache/i18n/users.auth.html.php:105
 #: /tmp/cache/i18n/users.reset-password.html.php:86
 #: /tmp/cache/i18n/users.reset-password.html.php:144
 msgid "Forgotten password"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:854
+#: /tmp/cache/i18n/user.html.php:860
 msgid ""
 "Disconnect this account? You will not be able to sign in with it anymore."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:873
+#: /tmp/cache/i18n/user.html.php:879
 msgid ""
 "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, "
 "Cursor...) read your teams' data through the SmileAgile MCP server, with "
 "your permissions."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:881
+#: /tmp/cache/i18n/user.html.php:887
 msgid "How to connect an AI assistant, step by step"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:887
+#: /tmp/cache/i18n/user.html.php:893
 msgid "Copy your token now: it won't be shown again."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:896
+#: /tmp/cache/i18n/user.html.php:902
 msgid "Copied"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:899
+#: /tmp/cache/i18n/user.html.php:905
 msgid "Copy"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:906
+#: /tmp/cache/i18n/user.html.php:912
 msgid "You have too many active tokens: revoke one first."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:919 /tmp/cache/i18n/user.html.php:1001
+#: /tmp/cache/i18n/user.html.php:925 /tmp/cache/i18n/user.html.php:1007
 msgid "Name"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:927
+#: /tmp/cache/i18n/user.html.php:933
 msgid "f.e. Claude Code on my laptop"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:941 /tmp/cache/i18n/user.html.php:1009
+#: /tmp/cache/i18n/user.html.php:947 /tmp/cache/i18n/user.html.php:1015
 msgid "Access"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:951 /tmp/cache/i18n/user.html.php:1040
+#: /tmp/cache/i18n/user.html.php:957 /tmp/cache/i18n/user.html.php:1046
 msgid "Read only"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:955 /tmp/cache/i18n/user.html.php:1044
+#: /tmp/cache/i18n/user.html.php:961 /tmp/cache/i18n/user.html.php:1050
 msgid "Read and write"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:966
+#: /tmp/cache/i18n/user.html.php:972
 msgid "Expiration"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:970
+#: /tmp/cache/i18n/user.html.php:976
 msgid "Expires in 30 days"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:974
+#: /tmp/cache/i18n/user.html.php:980
 msgid "Expires in 90 days"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:978
+#: /tmp/cache/i18n/user.html.php:984
 msgid "Expires in 1 year"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1005
+#: /tmp/cache/i18n/user.html.php:1011
 msgid "Token"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1017
+#: /tmp/cache/i18n/user.html.php:1023
 msgid "Created on (UTC)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1021
+#: /tmp/cache/i18n/user.html.php:1027
 msgid "Expires on (UTC)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1025
+#: /tmp/cache/i18n/user.html.php:1031
 msgid "Last used (UTC)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1034
+#: /tmp/cache/i18n/user.html.php:1040
 msgid "No token yet."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1048 /tmp/cache/i18n/users.html.php:126
+#: /tmp/cache/i18n/user.html.php:1054 /tmp/cache/i18n/users.html.php:126
 #: /tmp/cache/i18n/users.html.php:173
 msgid "Active"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1052
+#: /tmp/cache/i18n/user.html.php:1058
 msgid "Revoked"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1056
+#: /tmp/cache/i18n/user.html.php:1062
 msgid "Expired"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1060
+#: /tmp/cache/i18n/user.html.php:1066
 msgid "Never"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1064
+#: /tmp/cache/i18n/user.html.php:1070
 msgid "Connected (OAuth)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1068
+#: /tmp/cache/i18n/user.html.php:1074
 msgid "Revoke"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1072
+#: /tmp/cache/i18n/user.html.php:1078
 msgid "Revoke this token? The AI assistants using it will lose their access."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1085
+#: /tmp/cache/i18n/user.html.php:1091
 msgid "There is no user yet... strange, isn't it?!"
 msgstr ""
 
@@ -3701,7 +3702,11 @@ msgid ""
 "your account from My Profile."
 msgstr ""
 
-#: /tmp/cache/i18n/users.social-login.html.php:106
+#: /tmp/cache/i18n/users.social-login.html.php:107
+msgid "SmileAgile only receives your name and your email."
+msgstr ""
+
+#: /tmp/cache/i18n/users.social-login.html.php:116
 msgid "or with your email"
 msgstr ""
 

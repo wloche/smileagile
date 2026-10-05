@@ -333,7 +333,10 @@ Connected accounts: social login (Google...)
 #}
 <section class="section px-0" id="connected-accounts">
     <h2 class="title is-4">{% trans "Connected accounts" %}</h2>
-    <p class="mb-4">{% trans "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them." %}</p>
+    <p class="mb-4">
+        {% trans "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them." %}
+        <a href="{{ url_for('guest.privacy') }}#social-login">{% trans "Privacy policy" %}</a>
+    </p>
 
     {% if social_linked %}
     <article class="message is-success"><div class="message-body">{{ social_linked }}</div></article>
