@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 - [#838](https://github.com/wloche/team_happiness_service/issues/838): Publish a chart publicly
 
-## [1.2.*] - 2026-10-05
+## [1.2.x] - 2026-10-05
 > - MCP server enhancements
 
 ### Added
