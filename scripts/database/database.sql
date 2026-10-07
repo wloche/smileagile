@@ -13,6 +13,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`user_identity`;
 DROP TABLE IF EXISTS `team_happiness`.`mcp_access_log`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_refresh_token`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_access_token`;
@@ -44,7 +45,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '19');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '20');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -331,6 +332,24 @@ CREATE TABLE `team_happiness`.`mcp_access_log` (
                                                   FOREIGN KEY (survey_id) REFERENCES `survey`(`survey_id`) ON DELETE CASCADE,
                                               constraint mcp_access_log_team_FK
                                                   FOREIGN KEY (team_id) REFERENCES `team`(`team_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`user_identity` (
+                                              `user_identity_id` INT NOT NULL AUTO_INCREMENT,
+                                              `user_id` INT NOT NULL,
+                                              `provider` VARCHAR(20) NOT NULL,
+                                              `subject` VARCHAR(255) NOT NULL,
+                                              `email` VARCHAR(255),
+
+                                              `created_on` DATETIME NOT NULL  DEFAULT NOW(),
+                                              `last_used_on` DATETIME,
+
+                                              PRIMARY KEY (`user_identity_id`),
+                                              UNIQUE INDEX `user_identity_provider_subject_UNIQUE` (`provider` ASC, `subject` ASC),
+                                              UNIQUE INDEX `user_identity_user_provider_UNIQUE` (`user_id` ASC, `provider` ASC),
+
+                                              constraint user_identity_user_FK
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
 );
 
 /* INSERT Initial User*/

@@ -18,7 +18,7 @@ die() {
 MJML_DOCKER_IMAGE=${MJML_DOCKER_IMAGE:-node:current}
 MJML_VERSION=${MJML_VERSION:-4.12.0}
 
-TEMPLATES="users.validate-email users.activated-account users.forgotten-password generic-message"
+TEMPLATES="users.validate-email users.activated-account users.forgotten-password users.identity-linked generic-message"
 
 cd "$(dirname "$0")" || die "Cannot change dir"
 export PATH=$PATH:~/node_modules/.bin:../../../../node_modules/.bin

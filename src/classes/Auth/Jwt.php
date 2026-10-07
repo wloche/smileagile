@@ -174,6 +174,36 @@ class Jwt
     }
 
     /**
+     * The logged in user, from the login cookie: signed, not expired, issued here
+     *
+     * For the routes reading the cookie themselves (public routes, f.e. the OAuth authorization or the social login)
+     *
+     * @param \Psr\Http\Message\ServerRequestInterface $request
+     *
+     * @return int|null
+     */
+    public static function loggedUserId(\Psr\Http\Message\ServerRequestInterface $request): ?int
+    {
+        $jwt = (string) ($request->getCookieParams()['token'] ?? '');
+        if ($jwt === '') {
+            return null;
+        }
+
+        try {
+            $token = self::parse($jwt);
+        } catch (\Throwable $e) {
+            return null;
+        }
+        if ($token->isExpired(new DateTimeImmutable()) || !$token->hasBeenIssuedBy($request->getUri()->getHost())) {
+            return null;
+        }
+
+        $userId = $token->claims()->get('user-id');
+
+        return is_numeric($userId) ? (int) $userId : null;
+    }
+
+    /**
      * Get the token as a string
      *
      * @return string

@@ -1,0 +1,11 @@
+## SmileAgile.io: {% trans %}{{ provider }} is now linked to your account{% endtrans %} ##
+
+{% trans %}You can now sign in to SmileAgile with {{ provider }}.{% endtrans %}
+
+{% trans "If it wasn't you: disconnect it in My Profile, Connected accounts, then change your password." %}
+- {{ profile_link }}
+
+{% trans "Can't sign in anymore? Reset your password:" %}
+- {{ forgotten_password_link }}
+
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

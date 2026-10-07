@@ -1,0 +1,47 @@
+{#
+The fake OpenID Connect provider's sign in page, DEV only (DevTools\OidcViewsController): pick who signs in.
+Not the site's layout, on purpose: it stands for another site (Google...). English only.
+#}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dev OpenID provider</title>
+    <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-light.min.css') }}" />
+    <style>
+        body { font-family: sans-serif; max-width: 28rem; margin: 3rem auto; }
+        label { display: block; margin: .6rem 0; }
+        input[type=text], input[type=email] { width: 100%; }
+    </style>
+</head>
+<body>
+<section class="section content">
+
+        <h1>Dev OpenID provider</h1>
+        <p><span class="tag is-info is-medium"> DEV only </span> sign in as anyone.</p>
+        <form method="post">
+            {% for name, value in hidden %}
+            <input type="hidden" name="{{ name }}" value="{{ value }}">
+            {% endfor %}
+            <label>Email <input type="email" name="email" required autofocus></label>
+            <label>First name <input type="text" name="given_name"></label>
+            <label>Last name <input type="text" name="family_name"></label>
+            <label>Subject (empty: from the email) <input type="text" name="sub"></label>
+            <label><input type="checkbox" name="email_verified" value="1" checked> Email verified</label>
+
+            <div class="field is-grouped">
+                <div class="control">
+                    <button type="submit" class="button is-primary is-small" name="action" value="signin">Sign in</button>
+                </div>
+                <div class="control">
+                    <button type="submit" class="button is-small is-danger" name="action" value="cancel" formnovalidate>Cancel</button>
+                </div>
+            </div>
+
+        </form>
+
+</section>
+
+</body>
+</html>

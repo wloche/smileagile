@@ -44,7 +44,7 @@ class ViewsController extends \Core\Controller\Views
     {
         $this->getModule('view')->render($response, 'users.auth.html', [
             'page_title' => _('Authentication')
-        ]);
+        ] + \SocialLogin\Views::signIn($request));
 
         return $response;
     }
@@ -113,7 +113,7 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'users.signup.html', [
             'page_title' => _('Signing up'),
             'restricted_domain_names' => \Ownership\Rules::getRestrictedDomainNames()
-        ]);
+        ] + \SocialLogin\Views::signIn($request));
 
         return $response;
     }
@@ -253,7 +253,7 @@ class ViewsController extends \Core\Controller\Views
             'user_roles'    => $roles,
             'teams'         => $teams,
             'organizations' => $organizations
-        ]);
+        ] + ($args['current_user'] ? \SocialLogin\Views::profile($request, $this->getModule('db'), $resource) : []));
 
         return $response;
     }
