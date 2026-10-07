@@ -24,6 +24,11 @@ use SocialLogin\Provider;
 class Google extends Provider
 {
 
+    /** @var string Environment variable of the client ID */
+    public const ENV_CLIENT_ID = 'GOOGLE_CLIENT_ID';
+    /** @var string Environment variable of the client secret */
+    public const ENV_CLIENT_SECRET = 'GOOGLE_CLIENT_SECRET';
+
     /** @inheritDoc */
     public function getName(): string
     {
@@ -39,19 +44,32 @@ class Google extends Provider
     /** @inheritDoc */
     public function isConfigured(): bool
     {
-        return $this->getClientId() !== '' && $this->getClientSecret() !== '';
+        return $this->getMissingSettings() === [];
+    }
+
+    /**
+     * The client ID or the client secret not set: Google is not offered
+     *
+     * @inheritDoc
+     */
+    public function getMissingSettings(): array
+    {
+        return array_keys(array_filter([
+            self::ENV_CLIENT_ID     => $this->getClientId() === '',
+            self::ENV_CLIENT_SECRET => $this->getClientSecret() === '',
+        ]));
     }
 
     /** @inheritDoc */
     public function getClientId(): string
     {
-        return (string) getenv('GOOGLE_CLIENT_ID');
+        return trim((string) getenv(self::ENV_CLIENT_ID));
     }
 
     /** @inheritDoc */
     public function getClientSecret(): string
     {
-        return (string) getenv('GOOGLE_CLIENT_SECRET');
+        return trim((string) getenv(self::ENV_CLIENT_SECRET));
     }
 
     /** @inheritDoc */

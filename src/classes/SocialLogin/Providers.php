@@ -23,7 +23,7 @@ final class Providers
      *
      * @return Provider[]
      */
-    private static function known(): array
+    private static function all(): array
     {
         return [new Providers\Google(), new Providers\Dev()];
     }
@@ -36,7 +36,7 @@ final class Providers
     public static function configured(): array
     {
         $providers = [];
-        foreach (self::known() as $provider) {
+        foreach (self::all() as $provider) {
             if ($provider->isConfigured()) {
                 $providers[$provider->getName()] = $provider;
             }
@@ -58,6 +58,24 @@ final class Providers
     }
 
     /**
+     * A known provider, configured or not
+     *
+     * @param string $name
+     *
+     * @return Provider|null Null when unknown
+     */
+    public static function known(string $name): ?Provider
+    {
+        foreach (self::all() as $provider) {
+            if ($provider->getName() === $name) {
+                return $provider;
+            }
+        }
+
+        return null;
+    }
+
+    /**
      * The label of a provider, configured or not (f.e. an identity linked before its client was removed)
      *
      * @param string $name
@@ -66,13 +84,9 @@ final class Providers
      */
     public static function label(string $name): string
     {
-        foreach (self::known() as $provider) {
-            if ($provider->getName() === $name) {
-                return $provider->getLabel();
-            }
-        }
+        $provider = self::known($name);
 
-        return ucfirst($name);
+        return $provider !== null ? $provider->getLabel() : ucfirst($name);
     }
 
 }

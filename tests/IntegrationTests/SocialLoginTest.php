@@ -163,6 +163,15 @@ class SocialLoginTest extends IntegrationTest
         $this->assertEquals('/views/users/auth?social_error=failed&provider=dev', $second->getHeaderLine('Location'));
 
         $this->assertEquals(404, self::guest()->get('/views/users/auth/unknown')->getStatusCode());
+
+        //--- Google without its client ID and secret (as in DEV): refused, and an error logged
+        $logFile = __DIR__ . '/../../logs/app2.log';
+        $size = is_file($logFile) ? filesize($logFile) : 0;
+        $this->assertEquals(404, self::guest()->get('/views/users/auth/google')->getStatusCode());
+        $this->assertEquals(404, self::guest()->get('/views/users/auth/google/callback?code=x&state=y')->getStatusCode());
+        clearstatcache();
+        $logged = (string) file_get_contents($logFile, false, null, $size);
+        $this->assertEquals(2, substr_count($logged, 'ERROR: Social login: google sign in refused, not configured: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET empty'), $logged);
     }
 
     /**

@@ -15,6 +15,8 @@ use SocialLogin\ViewsController;
 use SocialLogin\Exception;
 use SocialLogin\OidcClient;
 use SocialLogin\Providers\Dev;
+use SocialLogin\Providers\Google;
+use SocialLogin\Providers;
 use SocialLogin\Transaction;
 use Tests\Core\UnitTest;
 
@@ -254,6 +256,46 @@ class SocialLoginTest extends UnitTest
     public function backUri(mixed $backUri, ?string $expected): void
     {
         $this->assertSame($expected, ViewsController::backUri($backUri));
+    }
+
+    /**
+     * @return array [GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, the expected missing settings]
+     */
+    public static function googleSettingsProvider(): array
+    {
+        return [
+            'both set'        => ['an-id', 'a-secret', []],
+            'no client ID'    => ['', 'a-secret', ['GOOGLE_CLIENT_ID']],
+            'no secret'       => ['an-id', '', ['GOOGLE_CLIENT_SECRET']],
+            'none'            => ['', '', ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']],
+            'blank, not set'  => ['  ', "\n", ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET']],
+        ];
+    }
+
+    /**
+     * Google is offered only with its client ID and secret: else not configured, and what's missing is known (for the
+     * error logged on a sign in attempt)
+     *
+     * @param string $clientId
+     * @param string $clientSecret
+     * @param string[] $missing
+     */
+    #[Test]
+    #[DataProvider('googleSettingsProvider')]
+    public function googleSettings(string $clientId, string $clientSecret, array $missing): void
+    {
+        $saved = [getenv(Google::ENV_CLIENT_ID), getenv(Google::ENV_CLIENT_SECRET)];
+        putenv(Google::ENV_CLIENT_ID . '=' . $clientId);
+        putenv(Google::ENV_CLIENT_SECRET . '=' . $clientSecret);
+        try {
+            $google = new Google();
+            $this->assertEquals($missing, $google->getMissingSettings());
+            $this->assertSame($missing === [], $google->isConfigured());
+            $this->assertSame($missing === [], isset(Providers::configured()['google']), 'Offered');
+        } finally {
+            putenv(Google::ENV_CLIENT_ID . ($saved[0] === false ? '' : '=' . $saved[0]));
+            putenv(Google::ENV_CLIENT_SECRET . ($saved[1] === false ? '' : '=' . $saved[1]));
+        }
     }
 
     /**

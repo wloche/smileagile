@@ -53,7 +53,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function start(Request $request, Response $response, array $args): Response
     {
-        $provider = self::provider($request, $args);
+        $provider = $this->provider($request, $args);
         $params = $request->getQueryParams();
 
         $userId = null;
@@ -91,7 +91,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public function callback(Request $request, Response $response, array $args): Response
     {
-        $provider = self::provider($request, $args);
+        $provider = $this->provider($request, $args);
         $response = Transaction::clearCookie()->addToResponse($response)->withHeader('Cache-Control', 'no-store');
         $params = $request->getMethod() === 'POST' ? (array) $request->getParsedBody() : $request->getQueryParams();
 
@@ -321,19 +321,28 @@ class ViewsController extends \Core\Controller\Views
     /**
      * The configured provider of the route, else 404
      *
+     * A known provider missing its settings (f.e. Google without its client ID or secret): the sign in is refused, and
+     * an error logged, so that the misconfiguration doesn't go unnoticed.
+     *
      * @param Request $request
      * @param array $args
      *
      * @return Provider
      */
-    private static function provider(Request $request, array $args): Provider
+    private function provider(Request $request, array $args): Provider
     {
-        $provider = Providers::get((string) ($args['provider'] ?? ''));
-        if ($provider === null) {
-            throw new HttpNotFoundException($request);
+        $name = (string) ($args['provider'] ?? '');
+        $provider = Providers::get($name);
+        if ($provider !== null) {
+            return $provider;
         }
 
-        return $provider;
+        $missing = Providers::known($name)?->getMissingSettings() ?? [];
+        if ($missing) {
+            $this->getModule('logger')->error("Social login: $name sign in refused, not configured: " . implode(', ', $missing) . ' empty (see aws-deployment.md, section 9)');
+        }
+
+        throw new HttpNotFoundException($request);
     }
 
     /**

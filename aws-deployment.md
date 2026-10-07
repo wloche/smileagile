@@ -787,7 +787,7 @@ Deploy the previous version (step 6). The database can stay on version 20: the p
 ### 9.7 Troubleshooting
 | Symptom | Cause | Fix |
 |---|---|---|
-| No Google button | `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` missing | Step 9.2 |
+| No Google button; a `404` on `/views/users/auth/google`, and in `logs/app2.log`: `Social login: google sign in refused, not configured: GOOGLE_CLIENT_ID… empty` | `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` missing or blank | Step 9.2 |
 | Google: `Error 400: redirect_uri_mismatch` | The redirect URI isn't registered exactly (`https`, `www`, no trailing slash) | Step 9.1, 3 |
 | Google: "access blocked", or only some users can sign in | The app is still in "Testing" | Step 9.1, 2: Publish |
 | Back on the sign in page with "The sign in with Google failed" | `logs/app2.log`: `Social login (google, …)` says why: the token endpoint (wrong secret), the ID token (clock, keys), the state (an expired or replayed flow, cookies blocked) | Depends on the log line |

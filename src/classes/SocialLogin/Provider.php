@@ -41,6 +41,17 @@ abstract class Provider
     abstract public function isConfigured(): bool;
 
     /**
+     * The settings missing for this provider to be offered, f.e. its environment variables: an error to log when its
+     * sign in is requested anyway
+     *
+     * @return string[] Empty when nothing is missing, or when not being offered is expected (f.e. a DEV only provider)
+     */
+    public function getMissingSettings(): array
+    {
+        return [];
+    }
+
+    /**
      * @return string
      */
     abstract public function getClientId(): string;
