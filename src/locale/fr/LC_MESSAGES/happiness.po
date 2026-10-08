@@ -3846,8 +3846,8 @@ msgstr "Les propriétaires d'une équipe lisent ses commentaires, et sont respon
 msgid "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business. Export your teams' data regularly if it matters to you."
 msgstr "Dans les limites de la loi, SmileAgile n'est pas responsable des dommages indirects, ni des pertes de données ou d'activité. Exporte régulièrement les données de tes équipes si elles comptent pour toi."
 
-msgid "You can stop using SmileAgile at any time, and ask for your account to be deleted. SmileAgile may close an account that breaks these terms."
-msgstr "Tu peux arrêter d'utiliser SmileAgile à tout moment, et demander la suppression de ton compte. SmileAgile peut fermer un compte qui enfreint ces conditions."
+msgid "You can stop using SmileAgile at any time, and delete your account in My Profile. SmileAgile may close an account that breaks these terms."
+msgstr "Tu peux arrêter d'utiliser SmileAgile à tout moment, et supprimer ton compte dans Mon profil. SmileAgile peut fermer un compte qui enfreint ces conditions."
 
 msgid "These terms may change with the product: the date above tells the last update, and the significant changes are announced in the app."
 msgstr "Ces conditions peuvent évoluer avec le produit : la date ci-dessus indique la dernière mise à jour, et les changements importants sont annoncés dans l'application."
@@ -3898,3 +3898,52 @@ msgstr "%2$d %1$s %3$d"
 #. Social login buttons: what the providers share
 msgid "SmileAgile only receives your name and your email."
 msgstr "SmileAgile ne reçoit que ton nom et ton courriel."
+
+#. Delete my account: My Profile, the sign in page, the email, the legal texts
+msgid "Delete my account"
+msgstr "Supprimer mon compte"
+
+msgid "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone."
+msgstr "Ton compte et tes données seront supprimés : ton profil, tes comptes connectés, l'accès de tes assistants IA. C'est irréversible."
+
+msgid "Your teams and organizations:"
+msgstr "Tes équipes et organisations :"
+
+msgid "kept, with its other owners:"
+msgstr "conservée, avec ses autres propriétaires :"
+
+msgid "deleted, with its surveys, votes and comments."
+msgstr "supprimée, avec ses sondages, votes et commentaires."
+
+msgid "Export it first"
+msgstr "L'exporter d'abord"
+
+msgid "deleted; its teams stay with their owners."
+msgstr "supprimée ; ses équipes restent à leurs propriétaires."
+
+msgid "Type your email to confirm"
+msgstr "Saisis ton courriel pour confirmer"
+
+msgid "Delete your account? It cannot be undone."
+msgstr "Supprimer ton compte ? C'est irréversible."
+
+msgid "Your account was deleted. Thank you for using SmileAgile!"
+msgstr "Ton compte a été supprimé. Merci d'avoir utilisé SmileAgile !"
+
+msgid "Delete your account at any time in My Profile: your data goes with it, and your teams stay with their other owners, or are deleted."
+msgstr "Supprime ton compte à tout moment dans Mon profil : tes données partent avec lui, et tes équipes restent à leurs autres propriétaires, ou sont supprimées."
+
+msgid "%s: Your account was deleted"
+msgstr "%s : ton compte a été supprimé"
+
+msgid "Your account was deleted"
+msgstr "Ton compte a été supprimé"
+
+msgid "Your SmileAgile account and your data were deleted: your teams kept by their other owners stay with them, the others were deleted."
+msgstr "Ton compte SmileAgile et tes données ont été supprimés : tes équipes partagées restent à leurs autres propriétaires, les autres ont été supprimées."
+
+msgid "If it wasn't you, answer this email right away."
+msgstr "Si ce n'était pas toi, réponds tout de suite à ce courriel."
+
+msgid "Thank you for using SmileAgile. You are welcome back anytime:"
+msgstr "Merci d'avoir utilisé SmileAgile. Tu es le bienvenu à tout moment :"

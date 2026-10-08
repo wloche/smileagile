@@ -122,6 +122,7 @@ the Voters section must say so.
     <div class="message-header">{% trans "Your rights" %}</div>
     <div class="message-body content">
         <p>{% trans "You can access your data, correct it, have it deleted, get a copy of it, object to its processing or restrict it." %}</p>
+        <p>{% trans "Delete your account at any time in My Profile: your data goes with it, and your teams stay with their other owners, or are deleted." %}</p>
         <p>
             {% trans "Write to:" %}
             <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>.

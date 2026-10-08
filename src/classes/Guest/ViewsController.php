@@ -25,7 +25,7 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /** @var string Last update of the privacy policy and the terms and conditions: change it with their texts */
-    public const LEGAL_LAST_UPDATE = '2026-10-05';
+    public const LEGAL_LAST_UPDATE = '2026-10-08';
 
     /**
      * Show the home

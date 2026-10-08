@@ -45,7 +45,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '20');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '21');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -198,7 +198,7 @@ CREATE TABLE `team_happiness`.`message` (
                                             `roles` VARCHAR(255) NOT NULL,
                                             `subject` VARCHAR(255) NOT NULL,
                                             `body` text NOT NULL,
-                                            `owner_id` INT NOT NULL,
+                                            `owner_id` INT,
                                             `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                             `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                             `sent_on` DATETIME,

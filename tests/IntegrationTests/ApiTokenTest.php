@@ -144,16 +144,22 @@ class ApiTokenTest extends IntegrationTest
     {
         $teamIds = $this->callListTeams($token['token']);
 
-        $expected = [];
-        try {
-            foreach ((new \Teams\Mapper(Env::getDb()))->getByUserId($this->_userId) as $team) {
-                $expected[] = $team->getId();
+        //--- What the token owner can read: their own teams, or all of them for a TEAMS.ADMIN (as list_teams says)
+        $db = Env::getDb();
+        if ((new \Roles\Mapper($db))->getByUserId($this->_userId)->has(\Auth\Acl::ROLE_TEAMS_ADMIN)) {
+            $expected = array_map('intval', $db->query('select team_id from team')->fetchAll(\PDO::FETCH_COLUMN));
+        } else {
+            $expected = [];
+            try {
+                foreach ((new \Teams\Mapper($db))->getByUserId($this->_userId) as $team) {
+                    $expected[] = $team->getId();
+                }
+            } catch (\Core\Exception\NotFound $e) {
             }
-        } catch (\Core\Exception\NotFound $e) {
         }
         sort($teamIds);
         sort($expected);
-        $this->assertEquals($expected, $teamIds, 'Only the teams of the token owner');
+        $this->assertEquals($expected, $teamIds, 'Only the teams the token owner can read');
 
         $stmt = Env::getDb()->prepare('select last_used_on from api_token where api_token_id = :id');
         $stmt->execute(['id' => $token['api_token_id']]);

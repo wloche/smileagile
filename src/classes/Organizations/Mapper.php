@@ -175,25 +175,40 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Delete an organizations
+     * Delete an Organization
+     *
+     * Without its content: an organization with no team, never in PROD.
+     * With its content (an account deleted, the organization's only owner): its links to teams (the teams stay with
+     * their own owners), its public chart links and owners too, in PROD as well. The caller holds the transaction.
      *
      * @param $organization_id
+     * @param bool $withContent
      *
      * @throws NotFound
      * @throws Runtime
      * @throws Forbidden
      * @throws Range
      */
-    public function delete($organization_id): void
+    public function delete($organization_id, bool $withContent = false): void
     {
         //--- Sanity + check it exists => NotFound
         $organization = $this->getById($organization_id);
 
-        if (Env::isProd()) {
+        if (Env::isProd() && !$withContent) {
             throw new Forbidden('Organizations cannot be deleted in PROD');
         }
 
-        //--- Delete the team
+        if ($withContent) {
+            foreach ([
+                'DELETE FROM organization_team WHERE organization_id = :organization_id',
+                'DELETE FROM token WHERE organization_id = :organization_id',
+                'DELETE FROM ownership WHERE organization_id = :organization_id',
+            ] as $sql) {
+                $this->db->prepare($sql)->execute(['organization_id' => $organization->getId()]);
+            }
+        }
+
+        //--- Delete the organization
         $sql = 'DELETE from organization
             where organization_id = :organization_id';
         $stmt = $this->db->prepare($sql);

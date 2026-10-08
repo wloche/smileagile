@@ -1,0 +1,22 @@
+<mjml lang="{{ currentLocale() }}">
+    <mj-head>
+        <mj-title>SmileAgile.io: {% trans "Your account was deleted" %}</mj-title>
+    </mj-head>
+
+    <mj-body>
+
+        <mj-include path="./header.mjml" />
+
+        <mj-section background-color="#eef6fc">
+            <mj-column>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Your account was deleted" %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "Your SmileAgile account and your data were deleted: your teams kept by their other owners stay with them, the others were deleted." %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "If it wasn't you, answer this email right away." %}</mj-text>
+                <mj-text color="#1d72aa">{% trans "Thank you for using SmileAgile. You are welcome back anytime:" %} <a href="{{ signup_link }}">{{ signup_link }}</a></mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-include path="./footer.mjml" />
+
+    </mj-body>
+</mjml>
