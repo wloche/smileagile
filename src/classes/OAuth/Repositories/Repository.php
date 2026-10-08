@@ -52,8 +52,9 @@ abstract class Repository
      */
     protected function isRevoked(string $table, string $identifier): bool
     {
-        $stmt = $this->db->prepare("select t.revoked = 0 and a.revoked_on is null and a.expires_on > NOW()
-            from $table t join api_token a on a.api_token_id = t.api_token_id
+        //--- The consent's user must still be active (not deactivated by an admin)
+        $stmt = $this->db->prepare("select t.revoked = 0 and a.revoked_on is null and a.expires_on > NOW() and u.is_active = 1
+            from $table t join api_token a on a.api_token_id = t.api_token_id join user u on u.user_id = a.user_id
             where t.identifier = :identifier");
         $stmt->execute(['identifier' => $identifier]);
 

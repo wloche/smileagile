@@ -303,6 +303,21 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Is the user active? Not when deactivated by an admin, nor deleted (f.e. since their login cookie was issued)
+     *
+     * @param int $userId
+     *
+     * @return bool
+     */
+    public function isActive(int $userId): bool
+    {
+        $stmt = $this->db->prepare('select is_active from user where user_id = :user_id');
+        $stmt->execute(['user_id' => $userId]);
+
+        return (string) $stmt->fetchColumn() === '1';
+    }
+
+    /**
      * Update connected_on
      *
      * @param Entity $user

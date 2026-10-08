@@ -113,18 +113,7 @@ class ApiController extends \Core\Controller\Api
     public function logout(Request $request, Response $response, array $args): Response
     {
         try {
-            // Set a cookie to delete a cookie.
-            $tokenCookie = new SetCookie(
-                'token',
-                'deleted',
-                1,
-                '/',
-                '',
-                Env::isProd(),
-                true,
-                'strict'
-            );
-            $response = $tokenCookie->addToResponse($response);
+            $response = \Auth\Session::clear($response);
             $response = Localization::unsetCookie()->addToResponse($response);
 
         } catch (InvalidArgumentException $e) {
@@ -618,7 +607,17 @@ class ApiController extends \Core\Controller\Api
             }
 
             if ($patch->getPath() === '/is_active') {
+                if (!$patch->getValue() && $user->getId() === (int) $request->getAttribute('loggedUserId')) {
+                    throw new Unprocessable('You cannot deactivate your own account');
+                }
+
                 $mapper->setIsActive($user, (bool) $patch->getValue());
+
+                if (!$patch->getValue()) {
+                    //--- Its web session ends on its next request (Auth\AclMiddleware); its tokens are revoked for good
+                    $revoked = (new \ApiTokens\Mapper($this->getModule('db')))->revokeAllByUserId($user->getId());
+                    $this->getModule('logger')->info("User #{$user->getId()} deactivated: $revoked tokens and consents revoked");
+                }
 
                 if ((bool) $patch->getValue()) {
                     try {

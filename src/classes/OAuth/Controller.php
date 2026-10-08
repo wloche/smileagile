@@ -196,6 +196,10 @@ class Controller extends \Core\Controller
 
         //--- Logged in? The SameSite=strict cookie isn't sent when coming from the client's site: reload from here once
         $userId = \Auth\Jwt::loggedUserId($request);
+        if ($userId !== null && !(new \Users\Mapper($db))->isActive($userId)) {
+            //--- Deactivated (or deleted) since signing in: signed in again, which refuses an inactive account
+            $userId = null;
+        }
         if ($userId === null) {
             if (!array_key_exists(self::BOUNCE, $request->getQueryParams())) {
                 return self::bounce($response, '/oauth/authorize?' . $query . '&' . self::BOUNCE . '=1');
