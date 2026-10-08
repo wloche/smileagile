@@ -61,6 +61,9 @@ class ViewsController extends \Core\Controller\Views
         if ($mode === Transaction::MODE_LINK) {
             //--- A navigation from My Profile: the SameSite=strict login cookie is sent
             $userId = \Auth\Jwt::loggedUserId($request);
+            if ($userId !== null && !(new \Users\Mapper($this->getModule('db')))->isActive($userId)) {
+                $userId = null;
+            }
             if ($userId === null) {
                 return $response->withHeader('Location', '/views/users/auth?back_uri=' . rawurlencode(self::PROFILE))->withStatus(302);
             }

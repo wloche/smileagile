@@ -132,7 +132,8 @@ class Mapper extends \Core\Mapper
     public function getActiveByToken(string $token): ?Entity
     {
         $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
-            where token_hash = :token_hash and oauth_client_id is null and revoked_on is null and expires_on > NOW()');
+            where token_hash = :token_hash and oauth_client_id is null and revoked_on is null and expires_on > NOW()
+              and user_id in (select user_id from user where is_active = 1)');
         $stmt->execute(['token_hash' => Entity::hash($token)]);
 
         $row = $stmt->fetch();
@@ -153,7 +154,8 @@ class Mapper extends \Core\Mapper
     public function getActiveConsent(int $id, string $clientId): ?Entity
     {
         $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
-            where api_token_id = :id and oauth_client_id = :client_id and revoked_on is null and expires_on > NOW()');
+            where api_token_id = :id and oauth_client_id = :client_id and revoked_on is null and expires_on > NOW()
+              and user_id in (select user_id from user where is_active = 1)');
         $stmt->execute(['id' => $id, 'client_id' => $clientId]);
 
         $row = $stmt->fetch();
@@ -242,6 +244,23 @@ class Mapper extends \Core\Mapper
         $stmt->execute(['id' => $id]);
 
         return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Revoke all the user's personal access tokens and OAuth consents (their OAuth tokens follow), f.e. on deactivation:
+     * reactivated, the user creates new ones and reconnects the connectors
+     *
+     * @param int $userId
+     *
+     * @return int How many were active
+     */
+    public function revokeAllByUserId(int $userId): int
+    {
+        $stmt = $this->db->prepare('update api_token set revoked_on = NOW(), updated_on = NOW()
+            where user_id = :user_id and revoked_on is null');
+        $stmt->execute(['user_id' => $userId]);
+
+        return $stmt->rowCount();
     }
 
     /**

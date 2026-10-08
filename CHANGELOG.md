@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#984]: A terms and conditions page, accepted when signing up by @wloche | documentation, users, onboarding, localization
 - [#985]: Delete my own account (My Profile), confirmed with the email: the teams and organizations shared stay with their other owners, the others are deleted after an export offer (in production too); the user is emailed by @wloche | enhancement, users, security, localization
 
+### Fixed
+- [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves by @wloche | bug, security, users, MCP
+
 ## [1.2.x] - 2026-10-05
 > - MCP server enhancements
 

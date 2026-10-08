@@ -12,6 +12,7 @@ use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Core\Exception\Forbidden;
 use Core\Exception\Unauthorized;
+use JimTools\JwtAuth\Exceptions\AuthorizationException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -92,6 +93,19 @@ class AclMiddleware implements MiddlewareInterface
             }
         }
 
+        //--- Deactivated by an admin, or deleted, since the login cookie or the token was issued: not signed in anymore
+        $signedOut = false;
+        if ($this->userId && !(new \Users\Mapper($this->_container->get('db')))->isActive((int) $this->userId)) {
+            $this->_container->get('logger')->info("User #{$this->userId} is not active anymore: signed out");
+            $this->userId = null;
+            $this->isLogged = false;
+            $signedOut = true;
+            if ($permission !== Acl::PRIVILEGE_GUEST) {
+                //--- 401 for the API, the login page for the views (Core\App), the login cookie cleared
+                throw new AuthorizationException('The account is not active anymore');
+            }
+        }
+
         if ($this->userId) {
             $mapper = new \Roles\Mapper($this->_container->get('db'));
             $this->roles = $mapper->getByUserId($this->userId);
@@ -99,6 +113,13 @@ class AclMiddleware implements MiddlewareInterface
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
             $this->_container->get('logger')->debug('Guest allowed on ' . $route->getPattern());
+
+            if ($signedOut) {
+                //--- As a guest, and the login cookie cleared: not cached, it was sent with a cookie
+                return Session::clear($handler->handle($request))
+                    ->withHeader('Cache-Control', CacheControl::PRIVATE_NO_STORE)
+                    ->withHeader('Vary', 'Cookie');
+            }
 
             if (!$this->isLogged) {
                 //--- The page differs once logged in (menu): the cache must know it depends on the cookies

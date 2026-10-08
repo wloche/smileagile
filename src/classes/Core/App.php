@@ -137,6 +137,11 @@ class App
                 $response = $app->getResponseFactory()->createResponse(401);
                 $uri = $request->getUri();
 
+                //--- A login cookie no longer valid (expired, an account deactivated or deleted): cleared
+                if (array_key_exists('token', $request->getCookieParams())) {
+                    $response = \Auth\Session::clear($response);
+                }
+
                 if ($uri->getPath() === '/mcp') {
                     //--- MCP request => JSON, and where to get a token: OAuth discovery (#926)
                     return $response

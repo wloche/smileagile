@@ -74,4 +74,16 @@ final class Session
         return $response;
     }
 
+    /**
+     * Sign the user out: the login cookie cleared (the language one is kept)
+     *
+     * @param Response $response
+     *
+     * @return Response
+     */
+    public static function clear(Response $response): Response
+    {
+        return (new SetCookie('token', 'deleted', 1, '/', '', Env::isProd(), true, 'strict'))->addToResponse($response);
+    }
+
 }
