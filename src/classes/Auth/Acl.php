@@ -156,7 +156,7 @@ class Acl extends LaminasAcl
             [ self::ROLE_TEAMS_OWNER, self::ROLE_ORGANIZATIONS_OWNER ],
             self::RESOURCE_USERS,
             [
-                'users.canReadOwn', 'users.canUpdateOwn'
+                'users.canReadOwn', 'users.canUpdateOwn', 'users.canDeleteOwn'
             ]
         );
 

@@ -43,7 +43,8 @@ class ViewsController extends \Core\Controller\Views
     public function auth(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'users.auth.html', [
-            'page_title' => _('Authentication')
+            'page_title'      => _('Authentication'),
+            'account_deleted' => \Core\Request::getQueryParam($request, 'account_deleted', \Core\Request::TYPE_BOOL, false),
         ] + \SocialLogin\Views::signIn($request));
 
         return $response;
@@ -253,7 +254,9 @@ class ViewsController extends \Core\Controller\Views
             'user_roles'    => $roles,
             'teams'         => $teams,
             'organizations' => $organizations
-        ] + ($args['current_user'] ? \SocialLogin\Views::profile($request, $this->getModule('db'), $resource) : []));
+        ] + ($args['current_user'] ? \SocialLogin\Views::profile($request, $this->getModule('db'), $resource) + [
+            'deletion' => (new Deletion($this->getModule('db')))->plan($resource->getId()),
+        ] : []));
 
         return $response;
     }

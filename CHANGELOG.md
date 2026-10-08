@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#978]: Social login with Google: sign up (an admin still activates the account), sign in, link an existing account, My Profile's connected accounts by @wloche | enhancement, security, users, onboarding
 - [#983]: A privacy policy page: what SmileAgile keeps, the cookies, the processors, your rights; linked from the footer (vote page included), the sign up and the Documentation by @wloche | documentation, security, users, localization
 - [#984]: A terms and conditions page, accepted when signing up by @wloche | documentation, users, onboarding, localization
+- [#985]: Delete my own account (My Profile), confirmed with the email: the teams and organizations shared stay with their other owners, the others are deleted after an export offer (in production too); the user is emailed by @wloche | enhancement, users, security, localization
 
 ## [1.2.x] - 2026-10-05
 > - MCP server enhancements

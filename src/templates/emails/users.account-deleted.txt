@@ -1,0 +1,10 @@
+## SmileAgile.io: {% trans "Your account was deleted" %} ##
+
+{% trans "Your SmileAgile account and your data were deleted: your teams kept by their other owners stay with them, the others were deleted." %}
+
+{% trans "If it wasn't you, answer this email right away." %}
+
+{% trans "Thank you for using SmileAgile. You are welcome back anytime:" %}
+- {{ signup_link }}
+
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

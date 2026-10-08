@@ -671,11 +671,68 @@ class ApiController extends \Core\Controller\Api
             throw new Unprocessable('User is active: cannot be deleted');
         }
 
-        $this->getModule('logger')->info("DELETE user#" . $resource->getUserId());
-        $mapper = new Mapper($this->getModule('db'));
-        $mapper->delete($resource);
+        //--- Same rules as the user deleting their own account
+        $counts = (new Deletion($this->getModule('db')))->delete($resource);
+        $this->getModule('logger')->info("DELETE user#" . $resource->getUserId() . ' by an admin: ' . json_encode($counts));
+        $this->notifyDeleted($request, $resource);
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * Delete the logged in user's own account (My Profile)
+     *
+     * The body confirms it: `{"email": "<the account's email>"}`. Then signed out ({@see Deletion} for what's deleted).
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws ForbiddenException
+     * @throws RuntimeException
+     * @throws Unprocessable The email doesn't match
+     */
+    public function delete_current(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
+        }
+        if ($request->getAttribute('loggedUserId') !== $resource->getId()) {
+            throw new ForbiddenException('Cannot delete another user');
+        }
+
+        $body = json_decode((string) $request->getBody(), true);
+        $email = is_array($body) && is_string($body['email'] ?? null) ? trim($body['email']) : '';
+        if ($email === '' || mb_strtolower($email) !== mb_strtolower($resource->getEmail())) {
+            throw new Unprocessable('Type the email of your account to confirm');
+        }
+
+        $counts = (new Deletion($this->getModule('db')))->delete($resource);
+        $this->getModule('logger')->info("DELETE user#" . $resource->getUserId() . ' by themselves: ' . json_encode($counts));
+        $this->notifyDeleted($request, $resource);
+
+        //--- Signed out
+        return $this->logout($request, $response, $args)->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * Tell the user their account was deleted, at the address it had
+     *
+     * @param Request $request
+     * @param Entity $user The deleted user
+     */
+    private function notifyDeleted(Request $request, Entity $user): void
+    {
+        try {
+            (new \Core\Message\AccountDeleted($request, \Core\Message\AccountDeleted::TRANSPORT_EMAIL))
+                ->setToUSer($user)
+                ->send();
+        } catch (\Core\Exception\Runtime $e) {
+            trigger_error(__METHOD__ . "(user #{$user->getId()}): " . $e->getMessage(), E_USER_WARNING);
+        }
     }
 
     /**

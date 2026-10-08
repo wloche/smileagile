@@ -8,6 +8,7 @@ Edit a user
 {% if current_user %}
 <script defer src="{{ asset('/js/user.api-tokens.min.js') }}"></script>
 <script defer src="{{ asset('/js/user.identities.min.js') }}"></script>
+<script defer src="{{ asset('/js/user.delete-account.min.js') }}"></script>
 {% endif %}
 {% endblock %}
 
@@ -501,6 +502,59 @@ AI assistants (MCP): personal access tokens (#921)
           data-oauth="{% trans 'Connected (OAuth)' %}"
           data-revoke="{% trans 'Revoke' %}"
           data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"></span>
+</section>
+{% endif %}
+
+{% if current_user %}
+{#
+Delete my account: what happens to the teams and organizations, an export offered, the email typed to confirm
+#}
+<section class="section px-0" id="delete-account">
+    <h2 class="title is-4 has-text-danger">{% trans "Delete my account" %}</h2>
+    <div class="content">
+        <p>{% trans "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone." %}</p>
+        {% if deletion.teams or deletion.organizations %}
+        <p>{% trans "Your teams and organizations:" %}</p>
+        <ul id="delete-account-plan">
+            {% for team in deletion.teams %}
+            <li>
+                <i class="fas fa-users" aria-hidden="true"></i> <strong>{{ team.name }}</strong>:
+                {% if team.owners %}
+                {% trans "kept, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
+                {% else %}
+                <span class="has-text-danger">{% trans "deleted, with its surveys, votes and comments." %}</span>
+                <a href="/api/teams/{{ team.id }}/export" download="smileagile-team-{{ team.id }}.json">{% trans "Export it first" %}</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+            {% for organization in deletion.organizations %}
+            <li>
+                <i class="fas fa-sitemap" aria-hidden="true"></i> <strong>{{ organization.name }}</strong>:
+                {% if organization.owners %}
+                {% trans "kept, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
+                {% else %}
+                <span class="has-text-danger">{% trans "deleted; its teams stay with their owners." %}</span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+
+    <article class="message is-danger is-hidden" id="delete-account-error">
+        <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
+    </article>
+
+    <div class="box">
+        <div class="field">
+            <label class="label" for="delete-account-email">{% trans "Type your email to confirm" %}</label>
+            <div class="control">
+                <input class="input" type="email" id="delete-account-email" autocomplete="off" data-email="{{ user.getEmail()|lower }}">
+            </div>
+        </div>
+        <button class="button is-danger" type="button" id="delete-account-button" disabled
+                data-confirm="{% trans 'Delete your account? It cannot be undone.' %}">{% trans "Delete my account" %}</button>
+    </div>
 </section>
 {% endif %}
 

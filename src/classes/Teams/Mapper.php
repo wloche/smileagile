@@ -234,20 +234,39 @@ class Mapper extends \Core\Mapper
     /**
      * Delete a Team
      *
+     * Without its content: an empty team only (its surveys, owners... block it), never in PROD.
+     * With its content (an account deleted, the team's only owner): its votes, surveys, public chart links, teammates,
+     * links to organizations and owners too, in PROD as well. The access log follows (cascade). The caller holds the
+     * transaction, and deletes the picture file once committed.
+     *
      * @param $team_id
+     * @param bool $withContent
      *
      * @throws NotFound
      * @throws Runtime
      * @throws Forbidden
      * @throws Range
      */
-    public function delete($team_id): void
+    public function delete($team_id, bool $withContent = false): void
     {
         //--- Sanity + check it exists => NotFound
         $team = $this->getById($team_id);
 
-        if (Env::isProd()) {
+        if (Env::isProd() && !$withContent) {
             throw new Forbidden('Teams cannot be deleted in PROD');
+        }
+
+        if ($withContent) {
+            foreach ([
+                'DELETE v FROM vote v JOIN survey s ON s.survey_id = v.survey_id WHERE s.team_id = :team_id',
+                'DELETE FROM survey WHERE team_id = :team_id',
+                'DELETE FROM token WHERE team_id = :team_id',
+                'DELETE FROM teammate WHERE team_id = :team_id',
+                'DELETE FROM organization_team WHERE team_id = :team_id',
+                'DELETE FROM ownership WHERE team_id = :team_id',
+            ] as $sql) {
+                $this->db->prepare($sql)->execute(['team_id' => $team->getId()]);
+            }
         }
 
         //--- Delete the team

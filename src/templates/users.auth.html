@@ -18,6 +18,11 @@ Authentication page
     {% trans "Your authentication has passed, congrats!" %}
 </div>
 
+{% if account_deleted %}
+<article class="message is-success" id="account-deleted">
+    <div class="message-body">{% trans "Your account was deleted. Thank you for using SmileAgile!" %}</div>
+</article>
+{% endif %}
 {% include "users.social-login.html" %}
 
 <form name="auth">

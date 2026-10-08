@@ -92,6 +92,10 @@ class Users extends Abstracts
         $group->put('/users/current', UsersApiController::class . ':update_current')
             ->setArgument('permission', 'users.canUpdateOwn');
 
+        /* @uses \Users\ApiController::delete_current() */
+        $group->delete('/users/current', UsersApiController::class . ':delete_current')
+            ->setArgument('permission', 'users.canDeleteOwn');
+
         //--- Anonymous
         /* @uses \Users\ApiController::patch_current() */
         $group->patch('/users/current', UsersApiController::class . ':patch_current')
