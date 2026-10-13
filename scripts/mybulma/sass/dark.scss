@@ -1,0 +1,85 @@
+// -----------------------------------------------------------------------------
+// The dark theme: "Agile Serenity" on graphite, on Bulma 1's dark mode
+//
+// One stylesheet for both themes: Bulma applies its dark theme on `<html data-theme="dark">` (Core\Twig\AppExtension::
+// getTheme(), public/js/main.js); everything here is scoped to it. Bulma is compiled with the light palette
+// (settings.scss): the dark one is given as CSS variables.
+//
+// Colors only: the sizes and spacings are the light theme's, so that switching theme moves nothing.
+// -----------------------------------------------------------------------------
+
+@use "sass:color";
+
+// The accents, a bit lighter to stand out on graphite
+$lighter: (
+  "primary": #4f46e5,
+  "link": #4f46e5,
+  "ai": #a855f7,
+);
+
+// The colors with light variants (tweaks.scss)
+$shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
+
+[data-theme="dark"] {
+  // Graphite (#111827): the page, the boxes and cards a step above it
+  --bulma-scheme-h: 221;
+  --bulma-scheme-s: 39%;
+  --bulma-scheme-main-l: 11%;
+  --bulma-scheme-main-bis-l: 13%;
+  --bulma-scheme-main-ter-l: 15%;
+  --bulma-background-l: 15%;
+  --bulma-border-weak-l: 20%;
+  --bulma-border-l: 26%;
+  --bulma-body-background-color: var(--bulma-scheme-main);
+
+  // Off-white text (#f9fafb)
+  --bulma-text-l: 85%;
+  --bulma-text-weak-l: 65%;
+  --bulma-text-strong-l: 98%;
+  --bulma-text-title-l: 98%;
+
+  @each $name, $color in $lighter {
+    --bulma-#{$name}-l: #{color.channel($color, "lightness", $space: hsl) + 5%};
+  }
+  --bulma-link-text: var(--bulma-link);
+
+  // The light variants, the messages: a dark tint of the color, with a light shade as text
+  @each $name in $shaded {
+    --bulma-#{$name}-light-l: 18%;
+    --bulma-#{$name}-dark-l: 88%;
+  }
+
+  // The code: the danger's coral, lighter
+  --bulma-code: hsl(var(--bulma-danger-h), var(--bulma-danger-s), 70%);
+
+  // The boxes and cards: a step above the page, bordered rather than shadowed
+  .box {
+    --bulma-box-background-color: var(--bulma-scheme-main-bis);
+    --bulma-box-shadow: 0 0 0 1px var(--bulma-border-weak);
+  }
+
+  .card {
+    --bulma-card-background-color: var(--bulma-scheme-main-bis);
+    --bulma-card-shadow: 0 0 0 1px var(--bulma-border-weak);
+  }
+
+  // The navbar: a step above the page, as the footer
+  .navbar {
+    --bulma-navbar-background-color: var(--bulma-scheme-main-bis);
+    --bulma-navbar-dropdown-background-color: var(--bulma-scheme-main-bis);
+    // The dropdown's separator: lighter than the dropdown (Bulma: the background's lightness, almost invisible)
+    --bulma-navbar-divider-background-l: var(--bulma-border-l);
+  }
+
+  // The grey helpers: compiled with the light theme's greys, the darkest ones are lightened
+  .has-text-grey-darker,
+  .has-text-grey-dark {
+    color: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 75%) !important;
+  }
+
+  // The links in a colored notification: white, underlined
+  .notification[class*="is-"]:not(.is-light) a:not(.button) {
+    color: #fff;
+    text-decoration: underline;
+  }
+}

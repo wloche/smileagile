@@ -1,31 +1,34 @@
 // -----------------------------------------------------------------------------
-// Bulma 1's defaults that differ from Bulma 0.9's, back to 0.9's: SmileAgile's look stays the same, in both themes
-// (found comparing the pages' computed styles, Bulma 0.9 vs 1)
+// SmileAgile's tweaks on Bulma 1's defaults, in both themes (the dark one's colors: dark.scss)
+// - the off-white page, the white boxes and cards on it
+// - Bulma 0.9's weights and spacings, kept from the Bulma 1 migration: the layout stays the same
+// - the light variants (`.is-light`, the messages): the color's light shade, with its dark shade as text
 //
 // Bulma 1 declares a component's variables on the component (f.e. `.button { --bulma-button-weight }`): they are
 // overridden there, after Bulma, not on :root.
 // -----------------------------------------------------------------------------
 
-// Bulma 0.9's dark shades (light ones: 96%), used by the messages, notifications, tags, buttons `is-light`...
-$dark-l: (
-  "primary": 29%,
-  "link": 47%,
-  "info": 41%,
-  "success": 31%,
-  "warning": 29%,
-  "danger": 43%,
-);
+// The colors with light variants (`ai`: settings.scss)
+$shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
 
 :root {
-  // White text on these colors (Bulma 1: dark), as Bulma 0.9
+  // The page: off-white, the boxes, cards, navbar and inputs on it: white (the scheme's main color)
+  --bulma-body-background-color: #f9fafb;
+  // Graphite text (#111827)
+  --bulma-text-strong-l: 11%;
+  --bulma-text-title-l: 11%;
+
+  // White text on these colors (Bulma 1: dark on the lighter ones)
   --bulma-primary-invert-l: 100%;
+  --bulma-link-invert-l: 100%;
   --bulma-info-invert-l: 100%;
-  --bulma-success-invert-l: 100%;
+  --bulma-danger-invert-l: 100%;
+  --bulma-ai-invert-l: 100%;
   --bulma-dark-invert-l: 100%;
 
-  @each $name, $l in $dark-l {
+  // The light shades: almost white (Bulma 1: 90%); the dark ones: Bulma's, readable on them
+  @each $name in $shaded {
     --bulma-#{$name}-light-l: 96%;
-    --bulma-#{$name}-dark-l: #{$l};
   }
 
   // The links in the link's color (Bulma 1: a darker shade), the labels bold
@@ -60,7 +63,7 @@ $dark-l: (
   // (Bulma 1: the page's background, its text)
   --bulma-message-border-l-delta: 0%;
 
-  @each $name, $l in $dark-l {
+  @each $name in $shaded {
     &.is-#{$name} {
       --bulma-message-background-l: var(--bulma-#{$name}-light-l);
       --bulma-message-color-l: var(--bulma-#{$name}-dark-l);
@@ -83,7 +86,7 @@ $dark-l: (
 
 // The light variants (`.is-light`): the color's light shade, with its dark shade as text (Bulma 1: a grey background,
 // a darker text)
-@each $name, $l in $dark-l {
+@each $name in $shaded {
   .button.is-#{$name}.is-light {
     --bulma-button-background-l: var(--bulma-#{$name}-light-l);
     --bulma-button-color-l: var(--bulma-#{$name}-dark-l);
@@ -105,7 +108,7 @@ $dark-l: (
 
 // The colored inputs (f.e. `.input.is-primary`): the border in the color, the text as any input's (Bulma 1: the text
 // in the color's hue)
-@each $name, $l in $dark-l {
+@each $name in $shaded {
   .input.is-#{$name},
   .textarea.is-#{$name} {
     border-color: var(--bulma-#{$name});
@@ -120,6 +123,6 @@ code {
 
 .message-body code,
 .message-body pre {
-  background-color: var(--bulma-white);
+  background-color: var(--bulma-scheme-main);
   color: var(--bulma-code);
 }

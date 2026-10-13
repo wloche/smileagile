@@ -1,14 +1,15 @@
 @charset "utf-8";
 // -----------------------------------------------------------------------------
 // SmileAgile's stylesheet, both themes: `<html data-theme="light|dark">` switches them (Bulma 1's own switch)
-// - Bulma 1, configured as Bulma 0.9 was (settings.scss), its 0.9 defaults back (bulma-0.9.scss)
-// - the dark theme: Slate's look (slate.scss)
+// - Bulma 1 with the "Agile Serenity" palette and Inter (settings.scss, fonts.scss), SmileAgile's tweaks (tweaks.scss)
+// - the dark theme: the palette on graphite (dark.scss)
 // - SmileAgile's add-ons, on Bulma's CSS variables: the same rules for both themes
 // -----------------------------------------------------------------------------
 
 @use "settings";
-@use "bulma-0.9";
-@use "slate";
+@use "fonts";
+@use "tweaks";
+@use "dark";
 @use "common";
 @use "blockquotes";
 @use "bulma-accordion";

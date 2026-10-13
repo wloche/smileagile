@@ -234,3 +234,26 @@ img.screenshot {
     display: none !important;
   }
 }
+/** Layout helpers (`.mx-auto`: Bulma's) **/
+/* A paragraph readable on wide screens */
+.max-width-text {
+  max-width: 700px;
+}
+
+/* The brand's hero: the page's colors, a bold tight title */
+.hero.is-agile-brand {
+  background-color: var(--bulma-scheme-main);
+}
+.hero.is-agile-brand .title {
+  color: var(--bulma-text-strong);
+  font-weight: var(--bulma-weight-extrabold);
+  letter-spacing: -0.02em;
+}
+
+/* An AI feature (MCP), set apart by the AI's purple */
+.ai-feature-card {
+  border-left: 4px solid var(--bulma-ai);
+  background-color: var(--bulma-scheme-main-bis);
+  border-radius: var(--bulma-radius-large);
+  padding: 1.5rem;
+}
