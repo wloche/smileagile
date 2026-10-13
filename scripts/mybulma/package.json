@@ -1,7 +1,4 @@
 {
-  "dependencies": {
-    "mjml": "^4.12.0"
-  },
   "name": "smileagile",
   "description": "## Some background As a scrum master, I'm very aware of the teams' satisfaction. A team that is unhappy directly impact its velocity but more  importantly the team members are more likely to quit.",
   "version": "0.63.0",
@@ -36,5 +33,8 @@
   "bugs": {
     "url": "https://github.com/wloche/team_happiness_service/issues"
   },
-  "homepage": "https://github.com/wloche/team_happiness_service/blob/master/installation.md#generating-the-css-files"
+  "homepage": "https://github.com/wloche/team_happiness_service/blob/master/installation.md#generating-the-css-files",
+  "allowScripts": {
+    "@parcel/watcher": false
+  }
 }
