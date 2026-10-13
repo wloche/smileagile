@@ -3,7 +3,7 @@ Home template: the product's value first, then how it works, the AI assistants, 
 #}
 {% extends "layout.html" %}
 
-{#- The call to action: the sign up for a visitor, the teams for a signed in user -#}
+{#- The calls to action: the sign up for a visitor, the teams for a signed in user -#}
 {% set cta_url = isLogged() ? '/views/teams' : '/views/users/signup' %}
 
 {% block javascript %}
@@ -20,7 +20,9 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 {% trans "SmileAgile is a simple, anonymous tool for Scrum Masters and Agile leaders: track your teams' morale, gather their sprint feedback, and build better retrospectives." %}
             </p>
             <div class="buttons is-centered">
-                <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">{% trans "Start a Team Survey (Free)" %}</a>
+                <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">
+                    {%- if isLogged() %}{% trans "Go to My Teams" %}{% else %}{% trans "Start a Team Survey (Free)" %}{% endif -%}
+                </a>
             </div>
             {% if not isLogged() %}
             <p class="is-size-7 has-text-grey">
@@ -240,7 +242,9 @@ Home template: the product's value first, then how it works, the AI assistants, 
 <section class="section has-text-centered mb-6" id="get-started">
     <div class="container">
         <h2 class="title is-2 is-size-3-mobile mb-5">{% trans "Ready to transform your next retrospective?" %}</h2>
-        <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">{% trans "Create Your First Team Survey" %}</a>
+        <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">
+            {%- if isLogged() %}{% trans "Launch Your Next Survey" %}{% else %}{% trans "Create Your First Team Survey" %}{% endif -%}
+        </a>
     </div>
 </section>
 {% endblock %}
