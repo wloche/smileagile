@@ -258,3 +258,38 @@ img.screenshot {
   padding: 1.5rem;
 }
 
+
+/* The home's sample conversation with an AI assistant */
+.ai-chat {
+  border-radius: var(--bulma-radius-large);
+}
+.ai-chat-message {
+  border-radius: var(--bulma-radius-large);
+  padding: 0.75rem 1rem;
+  max-width: 85%;
+}
+.ai-chat-message.is-user {
+  background-color: var(--bulma-primary);
+  color: var(--bulma-primary-invert);
+  margin-left: auto;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+.ai-chat-message.is-assistant {
+  border-left: 4px solid var(--bulma-ai);
+  background-color: var(--bulma-scheme-main-bis);
+}
+/* Its answer: an icon per entry, not a bullet */
+.content ul.ai-chat-list {
+  list-style: none;
+  margin-left: 0;
+}
+.ai-chat-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+.ai-chat-list .icon {
+  flex-shrink: 0;
+  height: 1.5em;
+}

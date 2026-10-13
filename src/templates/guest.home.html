@@ -29,6 +29,20 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 {% trans "Free, no credit card required. An admin activates the new accounts, to keep the fake profiles out." %}
             </p>
             {% endif %}
+
+            {#- The AI assistants: text badges, any MCP client works -#}
+            <div class="mt-6" id="ai-badges">
+                <p class="mb-2">
+                    <i class="fas fa-robot has-text-ai" aria-hidden="true"></i>
+                    {% trans "Works with your AI assistant, any MCP client:" %}
+                </p>
+                <div class="tags is-centered">
+                    <span class="tag is-ai is-light is-medium">Claude</span>
+                    <span class="tag is-ai is-light is-medium">ChatGPT</span>
+                    <span class="tag is-ai is-light is-medium">Cursor</span>
+                    <a class="tag is-ai is-medium" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "and more: step by step" %}</a>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -66,9 +80,9 @@ Home template: the product's value first, then how it works, the AI assistants, 
 
 <section class="section" id="ai-assistants">
     <div class="container">
-        <div class="columns is-vcentered is-variable is-8">
-            <div class="column is-5">
-                <h2 class="title is-2 is-size-3-mobile"><i class="fas fa-robot has-text-ai" aria-hidden="true"></i> {% trans "Meet Your AI Retrospective Copilot" %}</h2>
+        <div class="columns is-desktop is-multiline is-variable is-5">
+            <div class="column is-12-desktop is-3-widescreen">
+                <h2 class="title is-3"><i class="fas fa-robot has-text-ai" aria-hidden="true"></i> {% trans "Meet Your AI Retrospective Copilot" %}</h2>
                 <span class="tag is-ai is-light is-medium has-text-weight-bold mb-4">{% trans "New in 1.2" %}</span>
                 <p class="is-size-5 mb-4">
                     {% trans "Connect your AI assistant (Claude, ChatGPT, Cursor...) to the SmileAgile <strong>MCP</strong> (Model Context Protocol) server. It works with your permissions: it sees what you see, nothing more." %}
@@ -77,7 +91,7 @@ Home template: the product's value first, then how it works, the AI assistants, 
                     <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>
                 </p>
             </div>
-            <div class="column is-7">
+            <div class="column is-6-desktop is-4-widescreen">
                 <div class="ai-feature-card mb-4">
                     <h3 class="title is-5 mb-2"><i class="fas fa-arrow-trend-up has-text-ai" aria-hidden="true"></i> {% trans "Trend Analysis" %}</h3>
                     <p>{% trans "Reads your teams' morale, sprint after sprint, and explains where it's heading." %}</p>
@@ -89,6 +103,27 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 <div class="ai-feature-card">
                     <h3 class="title is-5 mb-2"><i class="fas fa-clipboard-list has-text-ai" aria-hidden="true"></i> {% trans "Retrospective Preparation" %}</h3>
                     <p>{% trans "Prepares your retrospectives, health checks and organization reports from the results and the comments." %}</p>
+                </div>
+            </div>
+
+            {#- A sample conversation: the prepare_retrospective prompt, a fictional team -#}
+            <div class="column is-6-desktop is-5-widescreen">
+                <div class="box ai-chat" id="ai-example">
+                    <div class="is-flex is-flex-wrap-wrap is-align-items-center is-justify-content-space-between mb-4">
+                        <h3 class="title is-5 mb-2">{% trans "What It Looks Like" %}</h3>
+                        <span class="tag is-ai is-light mb-2">{% trans "Example: a fictional team" %}</span>
+                    </div>
+                    <div class="ai-chat-message is-user">
+                        {% trans "Prepare my next retrospective for the team Phoenix." %}
+                    </div>
+                    <div class="ai-chat-message is-assistant content">
+                        <ul class="ai-chat-list">
+                            <li><span class="icon has-text-warning"><i class="fas fa-face-meh" aria-hidden="true"></i></span><span>{% trans "<strong>Morale:</strong> 3.1 out of 5, down from 3.8 over the last 3 sprints; 7 votes out of 8." %}</span></li>
+                            <li><span class="icon has-text-ai"><i class="fas fa-comments" aria-hidden="true"></i></span><span>{% trans "<strong>Themes from the comments:</strong> the requirements changing during the sprint (3 comments), the pairing sessions appreciated (2)." %}</span></li>
+                            <li><span class="icon has-text-ai"><i class="fas fa-circle-question" aria-hidden="true"></i></span><span>{% trans "<strong>A topic to raise:</strong> what would help us settle the scope at the sprint planning?" %}</span></li>
+                            <li><span class="icon has-text-ai"><i class="fas fa-table-columns" aria-hidden="true"></i></span><span>{% trans "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out first." %}</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
