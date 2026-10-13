@@ -41,7 +41,7 @@ Home template
                         {% trans "Finally, the product provides an 'organization' view to aggregate your teams: it gives an <em>upper</em> view, <em>e.g.</em> of a department or an office." %}
                     </p>
                     <p>
-                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        <i class="fas fa-robot has-text-ai" aria-hidden="true"></i>
                         {% trans "New in 1.2: connect your AI assistant (Claude, ChatGPT, Cursor...). It reads your teams' morale with your permissions, opens and closes the surveys, and helps you prepare retrospectives, health checks and reports." %}
                     </p>
                     <p class="has-text-right">
@@ -49,7 +49,7 @@ Home template
                         <a href="#faq" class="tag is-link is-small">{% trans "FAQ" %}</a>
                         <a href="{{ url_for('guest.documentation') }}" class="tag is-link is-small">{% trans "Documentation" %}</a>
                         <a href="{{ url_for('guest.smStepByStep') }}" class="tag is-link is-small">{% trans "Scrum Master: Step by step" %}</a>
-                        <a href="{{ url_for('guest.mcpStepByStep') }}" class="tag is-link is-small">{% trans "AI assistants (MCP): Step by step" %}</a>
+                        <a href="{{ url_for('guest.mcpStepByStep') }}" class="tag is-ai is-small">{% trans "AI assistants (MCP): Step by step" %}</a>
                         <a href="{{ url_for('guest.changelog') }}" class="tag is-link is-small">{% trans "Changelog" %}</a>
                     </p>
                 </div>
@@ -127,7 +127,7 @@ Home template
                         {% trans "Besides a long lasting bug (preventing your team image to be kept after a deployment, WIP!), I covered my former teammates needs a well as mine, including: implementing HTTPS, teams dashboard, morale chart combining multiple teams and even sharing teams, so you can enjoy some time off." %}
                     </p>
                     <p>
-                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        <i class="fas fa-robot has-text-ai" aria-hidden="true"></i>
                         {% trans "Latest addition: an MCP server, so your AI assistant can help you with your teams' morale." %}
                         <a class="is-link" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>.
                     </p>
