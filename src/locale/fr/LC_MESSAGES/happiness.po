@@ -3947,3 +3947,7 @@ msgstr "Si ce n'était pas toi, réponds tout de suite à ce courriel."
 
 msgid "Thank you for using SmileAgile. You are welcome back anytime:"
 msgstr "Merci d'avoir utilisé SmileAgile. Tu es le bienvenu à tout moment :"
+
+#. My teams: a team seen as an administrator
+msgid "Not one of your teams: only its owners can tag it as a favorite"
+msgstr "Ce n'est pas une de tes équipes : seuls ses propriétaires peuvent la marquer en favori"
