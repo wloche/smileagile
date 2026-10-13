@@ -54,6 +54,24 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * The AI assistants: text badges under the hero (no logos), a sample conversation said to be an example
+     */
+    #[Test]
+    public function aiAssistants(): void
+    {
+        $page = (string) self::guest()->get('/')->getBody();
+
+        $this->assertStringContainsString('id="ai-badges"', $page);
+        foreach (['Claude', 'ChatGPT', 'Cursor'] as $assistant) {
+            $this->assertStringContainsString('<span class="tag is-ai is-light is-medium">' . $assistant . '</span>', $page);
+        }
+        $this->assertStringContainsString('href="/views/guest/documentation/MCP-StepByStep">and more: step by step</a>', $page);
+
+        $this->assertStringContainsString('id="ai-example"', $page);
+        $this->assertStringContainsString('Example: a fictional team', $page, 'The conversation is an example');
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client

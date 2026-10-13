@@ -4080,3 +4080,32 @@ msgstr "Aller à mes équipes"
 
 msgid "Launch Your Next Survey"
 msgstr "Lance ton prochain sondage"
+
+#. Home: the AI assistants' text badges, under the hero
+msgid "Works with your AI assistant, any MCP client:"
+msgstr "Fonctionne avec ton assistant IA, tout client MCP :"
+
+msgid "and more: step by step"
+msgstr "et d'autres : pas à pas"
+
+#. Home: a sample conversation with an AI assistant (a fictional team)
+msgid "What It Looks Like"
+msgstr "À quoi ça ressemble"
+
+msgid "Example: a fictional team"
+msgstr "Exemple : une équipe fictive"
+
+msgid "Prepare my next retrospective for the team Phoenix."
+msgstr "Prépare ma prochaine rétrospective pour l'équipe Phoenix."
+
+msgid "<strong>Morale:</strong> 3.1 out of 5, down from 3.8 over the last 3 sprints; 7 votes out of 8."
+msgstr "<strong>Moral :</strong> 3,1 sur 5, en baisse depuis 3,8 sur les 3 derniers sprints ; 7 votes sur 8."
+
+msgid "<strong>Themes from the comments:</strong> the requirements changing during the sprint (3 comments), the pairing sessions appreciated (2)."
+msgstr "<strong>Thèmes des commentaires :</strong> les exigences qui changent pendant le sprint (3 commentaires), les sessions de pair programming appréciées (2)."
+
+msgid "<strong>A topic to raise:</strong> what would help us settle the scope at the sprint planning?"
+msgstr "<strong>Un sujet à aborder :</strong> qu'est-ce qui nous aiderait à fixer le périmètre au sprint planning ?"
+
+msgid "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out first."
+msgstr "<strong>Un format :</strong> Mad / Sad / Glad, pour laisser d'abord sortir la frustration."
