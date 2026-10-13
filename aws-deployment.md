@@ -99,11 +99,41 @@ Signing in as the account's root user works, but root can do everything (includi
    aws sts get-caller-identity --query Arn --output text
    ```
    It must end with `user/smileagile-deployer`, not `:root`. Then `eb status`, and the deploy of step 2.
-3. **Lock the root user**: MFA on, no access keys, and use it only for what the deploy user can't do.
+3. **Allow the snapshot before a deploy** (a release upgrading the database starts with one, f.e. 8.1, 9.4). The managed policies don't allow it (`AccessDenied ... rds:CreateDBSnapshot`). An inline policy, as narrow as possible: create a snapshot of `smileagile-db` only, named `smileagile-before-*` only, and watch it. Save it as `snapshot-policy.json`:
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "SnapshotBeforeDeploy",
+         "Effect": "Allow",
+         "Action": "rds:CreateDBSnapshot",
+         "Resource": [
+           "arn:aws:rds:us-east-1:<account-id>:db:smileagile-db",
+           "arn:aws:rds:us-east-1:<account-id>:snapshot:smileagile-before-*"
+         ]
+       },
+       {
+         "Sid": "WatchTheSnapshot",
+         "Effect": "Allow",
+         "Action": "rds:DescribeDBSnapshots",
+         "Resource": "*"
+       }
+     ]
+   }
+   ```
+   Attach it as the account owner (or an administrator): the deploy user can't change IAM. The `file://` prefix matters: without it, the CLI sends the file's name as the policy (`MalformedPolicyDocument: Syntax errors in policy`).
+   ```bash
+   aws iam put-user-policy --user-name smileagile-deployer --policy-name SmileagileSnapshotBeforeDeploy --policy-document file://snapshot-policy.json
+   ```
+   Check it (back as the deploy user): `aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier test-1` is refused (not `smileagile-before-*`), `smileagile-before-<version>` works.
+
+   Why both resources: `CreateDBSnapshot` checks the database **and** the new snapshot's name; the name is what keeps the user to `smileagile-before-*`. `DescribeDBSnapshots` only reads metadata (for `aws rds wait db-snapshot-available`), and can't be restricted to a resource. Deliberately **not** allowed: deleting (`DeleteDBSnapshot`), restoring (`RestoreDBInstanceFromDBSnapshot`), sharing with other accounts (`ModifyDBSnapshotAttribute`), copying (`CopyDBSnapshot`): those stay with the account owner. The worst a leaked deploy user can do with it: snapshots, billed per GB-month.
+4. **Lock the root user**: MFA on, no access keys, and use it only for what the deploy user can't do.
 
 **Why a managed policy, not a narrower one.** A first policy allowed only the Elastic Beanstalk calls on this application and the release bucket (`SmileagileDeploy`, #910). It wasn't enough: `eb setenv` and `eb deploy` change the environment, and Elastic Beanstalk applies the change through the environment's CloudFormation stack, then EC2 and Auto Scaling, **with the caller's permissions**. The first missing action was `cloudformation:GetTemplate` on `awseb-<environment-id>-stack`, and more would follow (`UpdateStack`, the EC2 and Auto Scaling calls). `AdministratorAccess-AWSElasticBeanstalk` is maintained by AWS for exactly these commands. If `SmileagileDeploy` is still attached, it's redundant: detach it (`aws iam detach-user-policy --user-name smileagile-deployer --policy-arn arn:aws:iam::<account-id>:policy/SmileagileDeploy`).
 
-What this user can do: deploy and configure Elastic Beanstalk environments, and the services they drive (CloudFormation, EC2, Auto Scaling, its S3 bucket, CloudWatch…). It's broader than "this application only": keep it for deploying. What it can't do: IAM users and policies, billing, account settings, CloudFront, Route 53. Use an administrator user for those (f.e. the CloudFront behavior of step 8.3).
+What this user can do: deploy and configure Elastic Beanstalk environments, and the services they drive (CloudFormation, EC2, Auto Scaling, its S3 bucket, CloudWatch…); create the snapshot of `smileagile-db` before a deploy (step 3). It's broader than "this application only": keep it for deploying. What it can't do: IAM users and policies, billing, account settings, CloudFront, Route 53, deleting or restoring a snapshot. Use an administrator user for those (f.e. the CloudFront behavior of step 8.3).
 
 The EB CLI error `LoginError ... refreshing a login session profile` is not a permission error: the session expired, run `aws login` again.
 
@@ -308,7 +338,7 @@ Once the site has run fine for a week or two, delete the safety snapshot: `aws r
 ```bash
 aws rds modify-db-instance --db-instance-identifier smileagile-db --backup-retention-period 1 --apply-immediately
 ```
-Before every risky change (upgrade, DB migrations), take a **manual snapshot**, and delete old ones you don't need: manual snapshots are billed per GB-month.
+Before every risky change (upgrade, DB migrations), take a **manual snapshot**, named `smileagile-before-<version>` (the deploy user can take it, step 0.1b, 3), and delete old ones you don't need (the account owner: the deploy user can't delete): manual snapshots are billed per GB-month.
 
 ---
 
@@ -668,6 +698,8 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `aws`/`eb`: `Unable to locate credentials`, expired token, or `LoginError ... refreshing a login session profile` | The `aws login` session ended | `aws login --region us-east-1` |
 | `/oauth/authorize`: `500`, `Invalid key supplied` or `OAUTH_PRIVATE_KEY is not a valid RSA private key` in the logs | The private key's line breaks were lost on the way (systemd turns `\n` into `n`), or the value isn't a key | Step 8.2: store it base64-encoded on one line |
 | `aws login`: `400 Bad Request` after the sign-in page, while the console session works | The IAM user lacks `SignInLocalDevelopmentAccess` (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`) | Step 0.1b: attach the AWS managed policy `SignInLocalDevelopmentAccess` to the user, then `aws login` again |
+| `aws rds create-db-snapshot`: `AccessDenied ... is not authorized to perform: rds:CreateDBSnapshot` | The deploy user has no RDS permission, or the snapshot isn't named `smileagile-before-*` | Step 0.1b, 3: the inline policy `SmileagileSnapshotBeforeDeploy`, and a `smileagile-before-<version>` name |
+| `aws iam put-user-policy`: `MalformedPolicyDocument: Syntax errors in policy` | The policy's file name given without `file://`: the CLI sends the name as the policy | `--policy-document file://snapshot-policy.json` |
 | `eb setenv` / `eb deploy`: `is not authorized to perform: cloudformation:GetTemplate` (or another CloudFormation, EC2, Auto Scaling action) | The deploy user only has a narrow Elastic Beanstalk policy: the changes go through the environment's CloudFormation stack, with the caller's permissions | Step 0.1b: attach `AdministratorAccess-AWSElasticBeanstalk` to the user |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
 | Composer fails: `requires ext-gettext` (or another `ext-*`) | PHP extension missing on the platform | Install it with a `.ebextensions` file, then redeploy |
@@ -768,7 +800,11 @@ The values are plain strings (no `\n`), nothing to encode. Locally: the same two
 Nothing to change: the default behavior (step 3.1) already fits `/views/users/auth/*`. No cache, cookies (`social_login`, `token`) and query strings (`code`, `state`) forwarded.
 
 ### 9.4 Before the deploy
-An RDS snapshot (the database upgrade 20 adds a table): `aws rds create-db-snapshot --db-instance-identifier <db-instance> --db-snapshot-identifier smileagile-before-social-login`.
+An RDS snapshot (the database upgrade 20 adds a table), as the deploy user (step 0.1b, 3: named `smileagile-before-*`):
+```bash
+aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-before-1-3
+aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-before-1-3
+```
 
 ### 9.5 Check
 | Check | Expected |
