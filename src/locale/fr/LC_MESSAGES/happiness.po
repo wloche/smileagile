@@ -4073,3 +4073,10 @@ msgstr "Commencer gratuitement"
 #. The navbar: the logo, a link to the home page
 msgid "SmileAgile.io: Home"
 msgstr "SmileAgile.io : Accueil"
+
+#. Home: the calls to action, for a signed in user
+msgid "Go to My Teams"
+msgstr "Aller à mes équipes"
+
+msgid "Launch Your Next Survey"
+msgstr "Lance ton prochain sondage"

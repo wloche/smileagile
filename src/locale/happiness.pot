@@ -541,7 +541,7 @@ msgid "Scrum Master: Step by step"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:76
-#: /tmp/cache/i18n/guest.home.html.php:192
+#: /tmp/cache/i18n/guest.home.html.php:198
 msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
@@ -681,18 +681,18 @@ msgid "Cookie"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:225
-#: /tmp/cache/i18n/guest.home.html.php:378
+#: /tmp/cache/i18n/guest.home.html.php:384
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:228
-#: /tmp/cache/i18n/guest.home.html.php:381
+#: /tmp/cache/i18n/guest.home.html.php:387
 msgid "Which applies to scrum masters only."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:231
-#: /tmp/cache/i18n/guest.home.html.php:387
+#: /tmp/cache/i18n/guest.home.html.php:393
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
@@ -1040,289 +1040,297 @@ msgid ""
 "retrospectives."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:100
+#: /tmp/cache/i18n/guest.home.html.php:102
+msgid "Go to My Teams"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:104
 msgid "Start a Team Survey (Free)"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:109
+#: /tmp/cache/i18n/guest.home.html.php:115
 msgid ""
 "Free, no credit card required. An admin activates the new accounts, to keep "
 "the fake profiles out."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:123
+#: /tmp/cache/i18n/guest.home.html.php:129
 msgid "How It Works"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:131
+#: /tmp/cache/i18n/guest.home.html.php:137
 msgid "1. Launch a Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:135
+#: /tmp/cache/i18n/guest.home.html.php:141
 msgid ""
 "Open a survey for your team and share its link. Its wording matches your "
 "habits: 'last sprint', 'this week', or 'last survey'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:144
+#: /tmp/cache/i18n/guest.home.html.php:150
 msgid "2. Team Votes Anonymously"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:148
+#: /tmp/cache/i18n/guest.home.html.php:154
 msgid ""
 "Each teammate gives their mood, from very unhappy to very happy, with an "
 "optional comment. No account needed, and nobody knows who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:157
+#: /tmp/cache/i18n/guest.home.html.php:163
 msgid "3. Track & Act"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:161
+#: /tmp/cache/i18n/guest.home.html.php:167
 msgid ""
 "Follow the morale trend on a chart, per team or per organization, and copy "
 "the comments into your wiki for the retrospective."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:175
+#: /tmp/cache/i18n/guest.home.html.php:181
 msgid "Meet Your AI Retrospective Copilot"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:179
+#: /tmp/cache/i18n/guest.home.html.php:185
 msgid "New in 1.2"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:184
+#: /tmp/cache/i18n/guest.home.html.php:190
 msgid ""
 "Connect your AI assistant (Claude, ChatGPT, Cursor...) to the SmileAgile "
 "<strong>MCP</strong> (Model Context Protocol) server. It works with your "
 "permissions: it sees what you see, nothing more."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:199
+#: /tmp/cache/i18n/guest.home.html.php:205
 msgid "Trend Analysis"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:203
+#: /tmp/cache/i18n/guest.home.html.php:209
 msgid ""
 "Reads your teams' morale, sprint after sprint, and explains where it's "
 "heading."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:209
+#: /tmp/cache/i18n/guest.home.html.php:215
 msgid "Survey Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:213
+#: /tmp/cache/i18n/guest.home.html.php:219
 msgid ""
 "Opens, closes and reopens your surveys when you ask it to, with a Read and "
 "write access."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:219
+#: /tmp/cache/i18n/guest.home.html.php:225
 msgid "Retrospective Preparation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:223
+#: /tmp/cache/i18n/guest.home.html.php:229
 msgid ""
 "Prepares your retrospectives, health checks and organization reports from "
 "the results and the comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:237
+#: /tmp/cache/i18n/guest.home.html.php:243
 msgid "Built with Absolute Anonymity"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:242
+#: /tmp/cache/i18n/guest.home.html.php:248
 msgid ""
 "Team trust is non-negotiable: SmileAgile is designed to protect each "
 "teammate's privacy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:248
+#: /tmp/cache/i18n/guest.home.html.php:254
 msgid "Aggregated Data"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:252
+#: /tmp/cache/i18n/guest.home.html.php:258
 msgid ""
 "The votes are shown as team results only: you, your management and your AI "
 "assistant see the team's morale, never who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:258
+#: /tmp/cache/i18n/guest.home.html.php:264
 msgid "No Identity Tracking"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:262
+#: /tmp/cache/i18n/guest.home.html.php:268
 msgid ""
 "Voting needs no account. Your browser only keeps the survey's ID, to avoid "
 "voting twice: not the vote, not the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:268
+#: /tmp/cache/i18n/guest.home.html.php:274
 msgid "Open Source"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:273
+#: /tmp/cache/i18n/guest.home.html.php:279
 msgid "The code is under the"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:276
+#: /tmp/cache/i18n/guest.home.html.php:282
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:279
+#: /tmp/cache/i18n/guest.home.html.php:285
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:292
+#: /tmp/cache/i18n/guest.home.html.php:298
 msgid "What Scrum Masters Are Asking"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:300
+#: /tmp/cache/i18n/guest.home.html.php:306
 msgid "Is this a finalized product?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:308
+#: /tmp/cache/i18n/guest.home.html.php:314
 msgid "Nope, as finalized might mean... its end of life!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:311
+#: /tmp/cache/i18n/guest.home.html.php:317
 msgid "That being said, I use it for quite some time, along peers."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:314
+#: /tmp/cache/i18n/guest.home.html.php:320
 msgid ""
 "It's actively maintained: the latest additions are an MCP server for your AI "
 "assistants, the sign in with Google, and a new look."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:318
+#: /tmp/cache/i18n/guest.home.html.php:324
 msgid "See the changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:328
+#: /tmp/cache/i18n/guest.home.html.php:334
 msgid "So, is it free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:336
+#: /tmp/cache/i18n/guest.home.html.php:342
 msgid ""
 "Yes, and it will stay free: the team leads shouldn't have to pay to help "
 "their company."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:339
+#: /tmp/cache/i18n/guest.home.html.php:345
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:342
+#: /tmp/cache/i18n/guest.home.html.php:348
 msgid ""
 "A 'Become a SmileAgile sponsor' program will let the companies share the "
 "hosting costs."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:346
+#: /tmp/cache/i18n/guest.home.html.php:352
 msgid "Go to the pricing page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:356
+#: /tmp/cache/i18n/guest.home.html.php:362
 msgid "Are the votes really anonymous?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:364
+#: /tmp/cache/i18n/guest.home.html.php:370
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:367
+#: /tmp/cache/i18n/guest.home.html.php:373
 msgid "The AI assistants never see who voted what either."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:370
+#: /tmp/cache/i18n/guest.home.html.php:376
 msgid ""
 "The local storage is used to avoid voting twice. Only the survey UUID is "
 "stored, not even the actual vote neither the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:375
+#: /tmp/cache/i18n/guest.home.html.php:381
 msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:384
+#: /tmp/cache/i18n/guest.home.html.php:390
 msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:391
+#: /tmp/cache/i18n/guest.home.html.php:397
 msgid "More about the storage usage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:401
+#: /tmp/cache/i18n/guest.home.html.php:407
 msgid "Can an AI assistant read my teams' data?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:409
+#: /tmp/cache/i18n/guest.home.html.php:415
 msgid ""
 "Only if you connect one, and with your permissions: it sees what you see in "
 "SmileAgile, nothing more."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:412
+#: /tmp/cache/i18n/guest.home.html.php:418
 msgid ""
 "Never who voted what: the results are aggregated, and the comments are given "
 "as text to analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:415
+#: /tmp/cache/i18n/guest.home.html.php:421
 msgid ""
 "You can revoke its access at any time in My Profile, and the voters are "
 "told, on the vote page, that their comments may be analyzed with AI tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:422
+#: /tmp/cache/i18n/guest.home.html.php:428
 msgid "More about the AI assistants"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:431
+#: /tmp/cache/i18n/guest.home.html.php:437
 msgid "Any missing features?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:439
+#: /tmp/cache/i18n/guest.home.html.php:445
 msgid "Your feedback is more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:443
+#: /tmp/cache/i18n/guest.home.html.php:449
 msgid ""
 "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the "
 "product, especially the morale chart!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:448
+#: /tmp/cache/i18n/guest.home.html.php:454
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:452 /tmp/cache/i18n/layout.html.php:445
+#: /tmp/cache/i18n/guest.home.html.php:458 /tmp/cache/i18n/layout.html.php:445
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:463
+#: /tmp/cache/i18n/guest.home.html.php:469
 msgid "Who am I?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:471
+#: /tmp/cache/i18n/guest.home.html.php:477
 msgid "Interested in knowing more about me? Here it is: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:474
+#: /tmp/cache/i18n/guest.home.html.php:480
 msgid "Read more about the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:487
+#: /tmp/cache/i18n/guest.home.html.php:493
 msgid "Ready to transform your next retrospective?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:494
+#: /tmp/cache/i18n/guest.home.html.php:502
+msgid "Launch Your Next Survey"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:504
 msgid "Create Your First Team Survey"
 msgstr ""
 
