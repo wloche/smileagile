@@ -9,8 +9,8 @@ $info-dark: $white-bis;
 
 @import "slate_ovreridess";
 
-$table-row-active-background-color: lighten($primary, 20) !default
-$table-row-active-color: lighten($primary-invert, 20) !default
+$table-row-active-background-color: lighten($primary, 20) !default;
+$table-row-active-color: lighten($primary-invert, 20) !default;
 
 //&.is-#{$name}
 //  background-color: $color-light
