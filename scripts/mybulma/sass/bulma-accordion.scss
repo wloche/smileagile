@@ -57,7 +57,8 @@
       align-items: center;
       background-color: var(--bulma-text);
       border-radius: var(--bulma-radius) var(--bulma-radius) 0 0;
-      color: var(--bulma-text-invert);
+      // The page's color on the text's: readable in both themes (the text's invert is compiled with the light one)
+      color: var(--bulma-scheme-main);
       display: flex;
       justify-content: space-between;
       line-height: 1.25;

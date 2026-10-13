@@ -3951,3 +3951,125 @@ msgstr "Merci d'avoir utilisé SmileAgile. Tu es le bienvenu à tout moment :"
 #. My teams: a team seen as an administrator
 msgid "Not one of your teams: only its owners can tag it as a favorite"
 msgstr "Ce n'est pas une de tes équipes : seuls ses propriétaires peuvent la marquer en favori"
+
+#. Home: the hero
+msgid "Keep a pulse on your team's happiness."
+msgstr "Prends le pouls du bonheur de ton équipe."
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters and Agile leaders: track your teams' morale, gather their sprint feedback, and build better retrospectives."
+msgstr "SmileAgile est un outil simple et anonyme pour les Scrum Masters et les leaders Agile : suis le moral de tes équipes, recueille leurs retours de sprint et construis de meilleures rétrospectives."
+
+msgid "Start a Team Survey (Free)"
+msgstr "Lancer un sondage d'équipe (gratuit)"
+
+msgid "Free, no credit card required. An admin activates the new accounts, to keep the fake profiles out."
+msgstr "Gratuit, sans carte bancaire. Un administrateur active les nouveaux comptes, pour écarter les faux profils."
+
+#. Home: how it works
+msgid "How It Works"
+msgstr "Comment ça marche"
+
+msgid "1. Launch a Survey"
+msgstr "1. Lance un sondage"
+
+msgid "Open a survey for your team and share its link. Its wording matches your habits: 'last sprint', 'this week', or 'last survey'."
+msgstr "Ouvre un sondage pour ton équipe et partage son lien. Sa formulation suit tes habitudes : « le dernier sprint », « cette semaine » ou « le dernier sondage »."
+
+msgid "2. Team Votes Anonymously"
+msgstr "2. L'équipe vote anonymement"
+
+msgid "Each teammate gives their mood, from very unhappy to very happy, with an optional comment. No account needed, and nobody knows who voted what."
+msgstr "Chaque coéquipier donne son humeur, de très malheureux à très heureux, avec un commentaire facultatif. Aucun compte nécessaire, et personne ne sait qui a voté quoi."
+
+msgid "3. Track & Act"
+msgstr "3. Suis et agis"
+
+msgid "Follow the morale trend on a chart, per team or per organization, and copy the comments into your wiki for the retrospective."
+msgstr "Suis la tendance du moral sur un graphique, par équipe ou par organisation, et copie les commentaires dans ton wiki pour la rétrospective."
+
+#. Home: the AI assistants
+msgid "Meet Your AI Retrospective Copilot"
+msgstr "Ton copilote IA pour les rétrospectives"
+
+msgid "New in 1.2"
+msgstr "Nouveau en 1.2"
+
+msgid "Connect your AI assistant (Claude, ChatGPT, Cursor...) to the SmileAgile <strong>MCP</strong> (Model Context Protocol) server. It works with your permissions: it sees what you see, nothing more."
+msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) au serveur <strong>MCP</strong> (Model Context Protocol) de SmileAgile. Il travaille avec tes permissions : il voit ce que tu vois, rien de plus."
+
+msgid "Trend Analysis"
+msgstr "Analyse des tendances"
+
+msgid "Reads your teams' morale, sprint after sprint, and explains where it's heading."
+msgstr "Lit le moral de tes équipes, sprint après sprint, et explique où il va."
+
+msgid "Survey Management"
+msgstr "Gestion des sondages"
+
+msgid "Opens, closes and reopens your surveys when you ask it to, with a Read and write access."
+msgstr "Ouvre, clôture et rouvre tes sondages quand tu le lui demandes, avec un accès Lecture et écriture."
+
+msgid "Retrospective Preparation"
+msgstr "Préparation des rétrospectives"
+
+msgid "Prepares your retrospectives, health checks and organization reports from the results and the comments."
+msgstr "Prépare tes rétrospectives, bilans de santé et rapports d'organisation à partir des résultats et des commentaires."
+
+#. Home: the anonymity
+msgid "Built with Absolute Anonymity"
+msgstr "Conçu pour un anonymat absolu"
+
+msgid "Team trust is non-negotiable: SmileAgile is designed to protect each teammate's privacy."
+msgstr "La confiance de l'équipe n'est pas négociable : SmileAgile est conçu pour protéger la vie privée de chaque coéquipier."
+
+msgid "Aggregated Data"
+msgstr "Des données agrégées"
+
+msgid "The votes are shown as team results only: you, your management and your AI assistant see the team's morale, never who voted what."
+msgstr "Les votes ne sont montrés que comme des résultats d'équipe : toi, ton management et ton assistant IA voyez le moral de l'équipe, jamais qui a voté quoi."
+
+msgid "No Identity Tracking"
+msgstr "Aucun suivi d'identité"
+
+msgid "Voting needs no account. Your browser only keeps the survey's ID, to avoid voting twice: not the vote, not the comment."
+msgstr "Voter ne demande aucun compte. Ton navigateur garde seulement l'identifiant du sondage, pour éviter de voter deux fois : ni le vote, ni le commentaire."
+
+msgid "Open Source"
+msgstr "Open source"
+
+#. Home: the FAQ
+msgid "What Scrum Masters Are Asking"
+msgstr "Les questions des Scrum Masters"
+
+msgid "Is this a finalized product?"
+msgstr "Est-ce un produit finalisé ?"
+
+msgid "It's actively maintained: the latest additions are an MCP server for your AI assistants, the sign in with Google, and a new look."
+msgstr "Il est activement maintenu : les derniers ajouts sont un serveur MCP pour tes assistants IA, la connexion avec Google et un nouveau look."
+
+msgid "See the changelog"
+msgstr "Voir le changelog"
+
+msgid "So, is it free?"
+msgstr "Donc, est-ce gratuit ?"
+
+msgid "Yes, and it will stay free: the team leads shouldn't have to pay to help their company."
+msgstr "Oui, et il le restera : les team leads ne devraient pas avoir à payer pour aider leur entreprise."
+
+msgid "A 'Become a SmileAgile sponsor' program will let the companies share the hosting costs."
+msgstr "Un programme « Deviens sponsor de SmileAgile » permettra aux entreprises de partager les coûts d'hébergement."
+
+#. Home: the last call to action
+msgid "Ready to transform your next retrospective?"
+msgstr "Prêt à transformer ta prochaine rétrospective ?"
+
+msgid "Create Your First Team Survey"
+msgstr "Crée ton premier sondage d'équipe"
+
+#. The navbar: the sign up button
+msgid "Get Started Free"
+msgstr "Commencer gratuitement"
+
+#. The navbar: the logo, a link to the home page
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io : Accueil"
