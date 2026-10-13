@@ -8,14 +8,14 @@
     "test": "../../tests"
   },
   "devDependencies": {
-    "bulma": "^0.9.4",
+    "bulma": "^1.0.4",
     "sass": "^1.105.1"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "css-build": "find sass -name 'smile*.scss' -exec sh -c 'sass --no-source-map --quiet-deps $0 ../../public/css/$(basename $0 .scss).css' {} \\;",
-    "min-css-build": "find sass -name 'smile*.scss' -exec sh -c 'sass --no-source-map --quiet-deps --style=compressed $0 ../../public/css/$(basename $0 .scss).min.css' {} \\;",
-    "css-watch": "sass --no-source-map --quiet-deps --watch sass/smileagile-light.scss:../../public/css/smileagile-light.css sass/smileagile-dark.scss:../../public/css/smileagile-dark.css",
+    "css-build": "find sass -name 'smile*.scss' -exec sh -c 'sass --no-source-map --load-path=node_modules --quiet-deps $0 ../../public/css/$(basename $0 .scss).css' {} \\;",
+    "min-css-build": "find sass -name 'smile*.scss' -exec sh -c 'sass --no-source-map --load-path=node_modules --quiet-deps --style=compressed $0 ../../public/css/$(basename $0 .scss).min.css' {} \\;",
+    "css-watch": "sass --no-source-map --load-path=node_modules --quiet-deps --watch sass/smileagile.scss:../../public/css/smileagile.css",
     "start": "npm run css-watch",
     "clean": "rm -f ../../public/css/smileagile*.css"
   },

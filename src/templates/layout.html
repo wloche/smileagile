@@ -43,11 +43,7 @@
     {% block javascript %}
     {% endblock %}
 
-    {% if getTheme() == 'dark' %}
-        <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-dark.min.css') }}" />
-    {% else %}
-        <link data-id="theme-link" rel="stylesheet" href="{{ asset('/css/smileagile-light.min.css') }}" />
-    {% endif %}
+    <link rel="stylesheet" href="{{ asset('/css/smileagile.min.css') }}" />
 
     {% block stylesheets %}
     {% endblock %}
