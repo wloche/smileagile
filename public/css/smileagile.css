@@ -21800,8 +21800,6 @@ code {
   --bulma-grey: #52575c;
   --bulma-grey-dark: #3a3f44;
   --bulma-grey-darker: #272b30;
-  --bulma-size-7: 0.85rem;
-  --bulma-size-small: 0.85rem;
   --bulma-scheme-h: 210;
   --bulma-scheme-s: 8%;
   --bulma-scheme-main-l: 17%;
@@ -21827,7 +21825,6 @@ code {
   --bulma-info-light-l: 28%;
   --bulma-info-dark-l: 98%;
   --bulma-label-color: #aaa;
-  --bulma-navbar-height: 4rem;
 }
 [data-theme=dark] .title,
 [data-theme=dark] .subtitle {
@@ -22034,9 +22031,6 @@ code {
 [data-theme=dark] .card .card-footer-item {
   border-width: 1px;
   border-color: #52575c;
-}
-[data-theme=dark] .navbar {
-  border: 1px solid #202328;
 }
 [data-theme=dark] .navbar .navbar-item,
 [data-theme=dark] .navbar .navbar-link {

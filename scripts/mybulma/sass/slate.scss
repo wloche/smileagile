@@ -5,6 +5,9 @@
 // One stylesheet for both themes: Bulma applies its dark theme on `<html data-theme="dark">` (Core\Twig\AppExtension::
 // getTheme(), public/js/main.js); everything here is scoped to it. Slate's palette is given as CSS variables (Bulma
 // is compiled with the light one, settings.scss), then the few rules variables can't express (gradients, borders).
+//
+// Colors only: the sizes and spacings are the light theme's (Slate had a 4rem navbar, a bordered one, bigger small
+// texts), so that switching theme moves nothing.
 // -----------------------------------------------------------------------------
 
 @use "sass:color";
@@ -48,8 +51,6 @@ $colors: (
   --bulma-grey: #{$grey};
   --bulma-grey-dark: #{$grey-dark};
   --bulma-grey-darker: #{$grey-darker};
-  --bulma-size-7: 0.85rem;
-  --bulma-size-small: 0.85rem;
 
   // Slate's greys: bluish, lighter than Bulma's dark ones
   --bulma-scheme-h: 210;
@@ -84,7 +85,6 @@ $colors: (
   --bulma-info-dark-l: 98%;
 
   --bulma-label-color: #{$text};
-  --bulma-navbar-height: 4rem;
 
   // The components' variables, on the components (Bulma 1 declares them there)
   .title,
@@ -236,8 +236,6 @@ $colors: (
   }
 
   .navbar {
-    border: 1px solid $dark;
-
     .navbar-item,
     .navbar-link {
       color: rgba(#fff, 0.75);
