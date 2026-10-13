@@ -294,7 +294,9 @@ class ChangelogSection
                 $r = '';
                 foreach ($matches as $match) {
                     $m = trim($match, ', ');
-                    if ($m === 'bug') {
+                    if ($m === 'MCP') {
+                        $r .= " <span class=\"tag is-ai\">$m</span>";
+                    } elseif ($m === 'bug') {
                         $r .= " <span class=\"tag is-danger\">$m</span>";
                     } else {
                         $r .= " <span class=\"tag is-dark\">$m</span>";
