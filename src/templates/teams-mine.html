@@ -54,7 +54,10 @@ List my teams
         <tr {% if updated_team == team.getId() %} class="is-selected" {% endif %} id="team-{{ team.getId() }}">
 
             <td>
-                {% if (team.getAttribute('ownership')['is_favorite']) %}
+                {% if not team.getAttribute('ownership') %}
+                {#- A team seen as an administrator: a favorite is the owner's, nothing to tag #}
+                <button class="button is-small" type="button" disabled title="{% trans 'Not one of your teams: only its owners can tag it as a favorite' %}"><i class="far fa-star"></i></button>
+                {% elseif (team.getAttribute('ownership')['is_favorite']) %}
                 <button class="button is-small favorite" data-value="1" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star"></i></button>
                 {% else %}
                 <button class="button is-small favorite" data-value="0" data-id="{{ team.getAttribute('ownership')['ownership_id'] }}" title="{% trans 'Tag this team as favorite' %}"><i class="far fa-star"></i></button>
