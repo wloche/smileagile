@@ -3,7 +3,7 @@ msgid "The SmileAgile.io Changelog"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:100
-#: /tmp/cache/i18n/guest.home.html.php:172 /tmp/cache/i18n/layout.html.php:315
+#: /tmp/cache/i18n/guest.home.html.php:172 /tmp/cache/i18n/layout.html.php:303
 #: src/classes/Guest/ViewsController.php:234
 msgid "Changelog"
 msgstr ""
@@ -49,7 +49,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:140
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
-#: /tmp/cache/i18n/layout.html.php:256
+#: /tmp/cache/i18n/layout.html.php:244
 msgid "Home"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
-#: /tmp/cache/i18n/guest.home.html.php:154 /tmp/cache/i18n/layout.html.php:262
+#: /tmp/cache/i18n/guest.home.html.php:154 /tmp/cache/i18n/layout.html.php:250
 #: src/classes/Guest/ViewsController.php:79
 msgid "Documentation"
 msgstr ""
@@ -72,7 +72,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
-#: /tmp/cache/i18n/layout.html.php:325
+#: /tmp/cache/i18n/layout.html.php:313
 #: src/classes/Guest/ViewsController.php:209
 msgid "About"
 msgstr ""
@@ -86,7 +86,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.home.html.php:222
 #: /tmp/cache/i18n/guest.terms.html.php:107
-#: /tmp/cache/i18n/guest.terms.html.php:237 /tmp/cache/i18n/layout.html.php:330
+#: /tmp/cache/i18n/guest.terms.html.php:237 /tmp/cache/i18n/layout.html.php:318
 #: src/classes/Guest/ViewsController.php:172
 msgid "Contact"
 msgstr ""
@@ -105,7 +105,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:73
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
-#: /tmp/cache/i18n/layout.html.php:459 src/classes/Admin/ApiController.php:43
+#: /tmp/cache/i18n/layout.html.php:447 src/classes/Admin/ApiController.php:43
 #: src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
@@ -170,7 +170,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:159
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
-#: /tmp/cache/i18n/layout.html.php:383 /tmp/cache/i18n/teams.html.php:236
+#: /tmp/cache/i18n/layout.html.php:371 /tmp/cache/i18n/teams.html.php:236
 #: /tmp/cache/i18n/users.account-workflow.html.php:213
 #: /tmp/cache/i18n/users.account-workflow.html.php:269
 #: /tmp/cache/i18n/users.reset-password.html.php:112
@@ -231,7 +231,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.identity-linked.mjml.php:76
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:203
-#: /tmp/cache/i18n/layout.html.php:359
+#: /tmp/cache/i18n/layout.html.php:347
 #: src/classes/Users/ViewsController.php:219
 msgid "My Profile"
 msgstr ""
@@ -661,7 +661,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:202
-#: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:473
+#: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:461
 #: /tmp/cache/i18n/user.html.php:731 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
 #: src/classes/Guest/ViewsController.php:134
@@ -1161,7 +1161,7 @@ msgstr ""
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:257 /tmp/cache/i18n/layout.html.php:320
+#: /tmp/cache/i18n/guest.home.html.php:257 /tmp/cache/i18n/layout.html.php:308
 #: src/classes/Guest/ViewsController.php:191
 msgid "Pricing"
 msgstr ""
@@ -1378,7 +1378,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:78
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:158
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
-#: /tmp/cache/i18n/layout.html.php:377
+#: /tmp/cache/i18n/layout.html.php:365
 msgid "Sign up"
 msgstr ""
 
@@ -1949,7 +1949,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:401
-#: /tmp/cache/i18n/layout.html.php:480
+#: /tmp/cache/i18n/layout.html.php:468
 #: /tmp/cache/i18n/users.signup.html.php:399
 #: src/classes/Guest/ViewsController.php:153
 msgid "Terms and conditions"
@@ -1974,7 +1974,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:113
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:641
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
-#: /tmp/cache/i18n/teams-mine.html.php:405 /tmp/cache/i18n/teams.html.php:267
+#: /tmp/cache/i18n/teams-mine.html.php:412 /tmp/cache/i18n/teams.html.php:267
 #: /tmp/cache/i18n/teams.html.php:286
 msgid "Close the survey"
 msgstr ""
@@ -1985,7 +1985,7 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
-#: /tmp/cache/i18n/layout.html.php:272 /tmp/cache/i18n/teams.html.php:304
+#: /tmp/cache/i18n/layout.html.php:260 /tmp/cache/i18n/teams.html.php:304
 #: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr ""
@@ -2516,70 +2516,70 @@ msgstr ""
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:216
+#: /tmp/cache/i18n/layout.html.php:204
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:285
+#: /tmp/cache/i18n/layout.html.php:273
 #: src/classes/Organizations/ViewsController.php:41
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:298
+#: /tmp/cache/i18n/layout.html.php:286
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:308
+#: /tmp/cache/i18n/layout.html.php:296
 msgid "More"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:336
+#: /tmp/cache/i18n/layout.html.php:324
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:369
+#: /tmp/cache/i18n/layout.html.php:357
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:403
+#: /tmp/cache/i18n/layout.html.php:391
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:408
+#: /tmp/cache/i18n/layout.html.php:396
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:494
+#: /tmp/cache/i18n/layout.html.php:482
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:500 /tmp/cache/i18n/user.html.php:274
+#: /tmp/cache/i18n/layout.html.php:488 /tmp/cache/i18n/user.html.php:274
 #: /tmp/cache/i18n/users.signup.html.php:330
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:507
+#: /tmp/cache/i18n/layout.html.php:495
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:513 /tmp/cache/i18n/user.html.php:282
+#: /tmp/cache/i18n/layout.html.php:501 /tmp/cache/i18n/user.html.php:282
 #: /tmp/cache/i18n/users.signup.html.php:338
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:520
+#: /tmp/cache/i18n/layout.html.php:508
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:523
+#: /tmp/cache/i18n/layout.html.php:511
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:527
+#: /tmp/cache/i18n/layout.html.php:515
 msgid "Serbian"
 msgstr ""
 
@@ -2590,7 +2590,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/oauth.consent.html.php:78
-#: src/classes/OAuth/Controller.php:233
+#: src/classes/OAuth/Controller.php:237
 msgid "Connect an AI assistant"
 msgstr ""
 
@@ -2720,7 +2720,7 @@ msgid "Teams"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:271
-#: /tmp/cache/i18n/teams-mine.html.php:467
+#: /tmp/cache/i18n/teams-mine.html.php:474
 msgid "You have no teams yet."
 msgstr ""
 
@@ -2754,7 +2754,7 @@ msgid "Chart"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:137
-#: /tmp/cache/i18n/teams-mine.html.php:445
+#: /tmp/cache/i18n/teams-mine.html.php:452
 msgid "View the chart"
 msgstr ""
 
@@ -3009,22 +3009,22 @@ msgid "No. of Votes"
 msgstr ""
 
 #: /tmp/cache/i18n/teams-mine.html.php:80
-#: /tmp/cache/i18n/teams-mine.html.php:365
+#: /tmp/cache/i18n/teams-mine.html.php:372
 msgid "Stats"
 msgstr ""
 
 #: /tmp/cache/i18n/teams-mine.html.php:84
-#: /tmp/cache/i18n/teams-mine.html.php:287
+#: /tmp/cache/i18n/teams-mine.html.php:294
 msgid "Min"
 msgstr ""
 
 #: /tmp/cache/i18n/teams-mine.html.php:88
-#: /tmp/cache/i18n/teams-mine.html.php:295
+#: /tmp/cache/i18n/teams-mine.html.php:302
 msgid "Avg"
 msgstr ""
 
 #: /tmp/cache/i18n/teams-mine.html.php:92
-#: /tmp/cache/i18n/teams-mine.html.php:303
+#: /tmp/cache/i18n/teams-mine.html.php:310
 msgid "Max"
 msgstr ""
 
@@ -3038,46 +3038,50 @@ msgstr ""
 msgid "Op."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:184
+#: /tmp/cache/i18n/teams-mine.html.php:182
+msgid "Not one of your teams: only its owners can tag it as a favorite"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-mine.html.php:191
 msgid "Untag this team as a favorite"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:192
+#: /tmp/cache/i18n/teams-mine.html.php:199
 msgid "Tag this team as favorite"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:210
+#: /tmp/cache/i18n/teams-mine.html.php:217
 msgid "Opened"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:226
+#: /tmp/cache/i18n/teams-mine.html.php:233
 msgid "Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:247
-#: /tmp/cache/i18n/teams-mine.html.php:325
+#: /tmp/cache/i18n/teams-mine.html.php:254
+#: /tmp/cache/i18n/teams-mine.html.php:332
 msgid "Current"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:271
-#: /tmp/cache/i18n/teams-mine.html.php:349
+#: /tmp/cache/i18n/teams-mine.html.php:278
+#: /tmp/cache/i18n/teams-mine.html.php:356
 msgid "Last"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:398
-#: /tmp/cache/i18n/teams-mine.html.php:421
+#: /tmp/cache/i18n/teams-mine.html.php:405
+#: /tmp/cache/i18n/teams-mine.html.php:428
 msgid "Create a survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:415 /tmp/cache/i18n/teams.html.php:117
+#: /tmp/cache/i18n/teams-mine.html.php:422 /tmp/cache/i18n/teams.html.php:117
 msgid "Copy the survey URL"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:428
+#: /tmp/cache/i18n/teams-mine.html.php:435
 msgid "Reopen the last survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:448
+#: /tmp/cache/i18n/teams-mine.html.php:455
 msgid "View the comments"
 msgstr ""
 
