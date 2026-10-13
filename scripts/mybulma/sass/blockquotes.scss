@@ -1,0 +1,15 @@
+// -----------------------------------------------------------------------------
+// SmileAgile: the blockquotes, colored as Bulma's messages: `.content blockquote.is-info`...
+//
+// Bulma's CSS variables: the same rules for the light and the dark themes
+// -----------------------------------------------------------------------------
+
+.content blockquote {
+  @each $name in (primary, link, info, success, warning, danger) {
+    &.is-#{$name} {
+      background-color: var(--bulma-#{$name}-light);
+      border-color: var(--bulma-#{$name});
+      color: var(--bulma-#{$name}-dark);
+    }
+  }
+}

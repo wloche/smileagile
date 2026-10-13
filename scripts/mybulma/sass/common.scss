@@ -1,10 +1,8 @@
 // -----------------------------------------------------------------------------
 // Add-on for SmileAgile
+//
+// Bulma's CSS variables (--bulma-*), not its Sass variables: the same rules for the light and the dark themes
 // -----------------------------------------------------------------------------
-
-@import "../node_modules/bulma/sass/utilities/initial-variables";
-@import "../node_modules/bulma/sass/utilities/derived-variables";
-@import "blockquotes";
 
 /** Generic **/
 label.has-icons-right span.info {
@@ -48,17 +46,17 @@ div.field p.control {
 }
 #languages li.is-link {
   cursor: pointer;
-  color: $link-dark;
+  color: var(--bulma-link-dark);
 }
 
 /* Surveys */
 li.list-item {
-  background-color: $white-ter;
+  background-color: var(--bulma-white-ter);
 }
 
 li.list-item.is-warning {
-  background-color: $danger-light;
-  color: $white;
+  background-color: var(--bulma-danger-light);
+  color: var(--bulma-white);
 }
 
 .survey-info, .survey-close {
@@ -89,12 +87,12 @@ li.list-item.is-warning {
 }
 
 input[type=radio][name="survey_wording"]:checked ~ ul li {
-  background-color: $white-ter;
+  background-color: var(--bulma-white-ter);
 }
 
 @keyframes succeeded {
-  from {background-color: $link;}
-  to {background-color: $primary;}
+  from {background-color: var(--bulma-link);}
+  to {background-color: var(--bulma-primary);}
 }
 .button.has-succeeded {
   animation-name: succeeded;
@@ -102,8 +100,8 @@ input[type=radio][name="survey_wording"]:checked ~ ul li {
 }
 
 @keyframes failed {
-  from {background-color: $link;}
-  to {background-color: $danger;}
+  from {background-color: var(--bulma-link);}
+  to {background-color: var(--bulma-danger);}
 }
 .button.has-failed {
   animation-name: failed;
@@ -168,15 +166,15 @@ ul.votes li p
 ul.votes li.vote-0,
 ul.votes li.vote-1,
 ul.votes li.vote-2 {
-  background-color: $danger !important;
-  color: $white;
+  background-color: var(--bulma-danger) !important;
+  color: var(--bulma-white);
 }
 
 ul.votes li.vote-3,
 ul.votes li.vote-4,
 ul.votes li.vote-5 {
-  background-color: $success !important;
-  color: $white;
+  background-color: var(--bulma-success) !important;
+  color: var(--bulma-white);
 }
 
 img.is-vbottom {

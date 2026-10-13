@@ -180,15 +180,19 @@ npm install
 npm run css-build; npm run min-css-build
 ```
 
-It writes `public/css/smileagile-light.css`, `smileagile-dark.css` and their `.min.css`. The sources are in
-`scripts/mybulma/sass`, on Bulma 0.9.4, compiled with [Dart Sass](https://sass-lang.com/dart-sass/) (`sass`, pure
-JavaScript: any current Node.js, no native build).
+It writes `public/css/smileagile.css` and `smileagile.min.css`: one stylesheet for both themes, switched by
+`<html data-theme="light|dark">` (Bulma 1's own switch). The sources are in `scripts/mybulma/sass`:
+- `settings.scss`: Bulma 1, configured as Bulma 0.9 was (palette, fonts, radii); `bulma-0.9.scss`: Bulma 1's defaults
+  that differ from 0.9's, set back
+- `slate.scss`: the dark theme (Bulmaswatch's Slate), scoped to `[data-theme="dark"]`
+- `common.scss`, `blockquotes.scss`, `bulma-accordion.scss`: SmileAgile's add-ons, on Bulma's CSS variables (`--bulma-*`)
 
-While working on the styles, `npm start` recompiles the non-minified files on each change.
+Compiled with [Dart Sass](https://sass-lang.com/dart-sass/) (`sass`, pure JavaScript: any current Node.js, no native
+build). While working on the styles, `npm start` recompiles `smileagile.css` on each change.
 
 ### Troubleshooting
-- Deprecation warnings (`@import`, `darken()`, `lighten()`...): expected, the sources still use Bulma 0.9's Sass
-  syntax; they don't fail the build.
+- Bulma's own deprecation warnings are silenced (`--quiet-deps`, Bulma is loaded from `node_modules`): a warning
+  shown comes from `scripts/mybulma/sass`.
 - `node-sass` errors (`node-gyp`, `Node Sass is no longer supported`): an old `node_modules`. Reinstall:
   `rm -rf node_modules package-lock.json && npm install`.
 
