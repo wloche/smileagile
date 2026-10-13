@@ -23219,7 +23219,7 @@ img.screenshot {
   align-items: center;
   background-color: var(--bulma-text);
   border-radius: var(--bulma-radius) var(--bulma-radius) 0 0;
-  color: var(--bulma-text-invert);
+  color: var(--bulma-scheme-main);
   display: flex;
   justify-content: space-between;
   line-height: 1.25;

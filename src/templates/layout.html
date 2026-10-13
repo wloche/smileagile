@@ -101,8 +101,8 @@ if (window.addEventListener) {
 {% endif %}
 <nav id="navbar" class="navbar{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
-        <a class="navbar-item" href="https://www.smileagile.io" title="SmileAgile.io">
-            <img src="/images/smileagile_io-{{ getTheme() }}.png" height="28" width="230" alt="SmileAgile.io" />
+        <a class="navbar-item" href="/" title="{% trans 'SmileAgile.io: Home' %}">
+            <img src="/images/smileagile_io-{{ getTheme() }}.png" height="28" width="230" alt="{% trans 'SmileAgile.io: Home' %}" />
         </a>
 
         <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
@@ -114,12 +114,20 @@ if (window.addEventListener) {
 
     <div id="navbarBasicExample" class="navbar-menu">
         <div class="navbar-start">
-            <a class="navbar-item" href="/">
-                {% trans 'Home' %}
-            </a>
-
             <a class="navbar-item" href="/views/guest/documentation">
                 {% trans 'Documentation' %}
+            </a>
+
+            <a class="navbar-item" href="/views/guest/pricing">
+                {% trans 'Pricing' %}
+            </a>
+
+            <a class="navbar-item" href="/views/guest/about">
+                {% trans 'About' %}
+            </a>
+
+            <a class="navbar-item" href="/views/guest/contact">
+                {% trans 'Contact' %}
             </a>
 
             {% if hasRole('TEAMS.OWNER') %}
@@ -139,31 +147,6 @@ if (window.addEventListener) {
                 {% trans 'Users' %}
             </a>
             {% endif %}
-
-            <div class="navbar-item has-dropdown is-hoverable">
-                <a class="navbar-link">
-                    {% trans 'More' %}
-                </a>
-
-                <div class="navbar-dropdown">
-                    <a class="navbar-item" href="/views/guest/changelog">
-                        {% trans 'Changelog' %}
-                    </a>
-                    <a class="navbar-item" href="/views/guest/pricing">
-                        {% trans 'Pricing' %}
-                    </a>
-                    <a class="navbar-item" href="/views/guest/about">
-                        {% trans 'About' %}
-                    </a>
-                    <a class="navbar-item" href="/views/guest/contact">
-                        {% trans 'Contact' %}
-                    </a>
-                    <hr class="navbar-divider">
-                    <a class="navbar-item" href="/views/guest/bugs">
-                        {% trans 'Report an issue' %}
-                    </a>
-                </div>
-            </div>
         </div>
 
         <div class="navbar-end">
@@ -182,7 +165,7 @@ if (window.addEventListener) {
                     </button>
                     {% else %}
                     <a class="button is-primary" href="/views/users/signup" id="signup">
-                        <strong>{% trans 'Sign up' %}</strong>
+                        <strong>{% trans 'Get Started Free' %}</strong>
                     </a>
                     <button class="button is-light" id="login">
                         {% trans 'Log in' %}
@@ -207,6 +190,8 @@ if (window.addEventListener) {
 </section>
 {% endif %}
 
+{#- A page with its own sections (f.e. the home) overrides `main`, the others fill `content` -#}
+{% block main %}
 <section class="section content">
 {% if page_title and not no_page_header %}
 <h1 class="title is-2">{{ page_title | escape }}</h1>
@@ -214,6 +199,7 @@ if (window.addEventListener) {
 {% block content %}
 {% endblock %}
 </section>
+{% endblock %}
 
 <footer class="footer">
     <div class="content has-text-centered">
@@ -234,7 +220,7 @@ if (window.addEventListener) {
             </span>
 
             <span class="tag is-small">
-                &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }},&nbsp;
+                &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}&nbsp;(<a href="/views/guest/changelog">{% trans "Changelog" %}</a>),&nbsp;
                 <span>
                     {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
@@ -247,6 +233,10 @@ if (window.addEventListener) {
 
             <span class="tag is-small">
                 <a href="/views/guest/terms">{% trans "Terms and conditions" %}</a>
+            </span>
+
+            <span class="tag is-small">
+                <a href="/views/guest/bugs">{% trans "Report an issue" %}</a>
             </span>
 
         </p>
