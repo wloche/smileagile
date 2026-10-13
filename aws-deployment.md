@@ -560,7 +560,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
 
    Check it (the first request is a `Miss`, the next ones are a `Hit` with a growing `age`):
    ```bash
-   curl -sI https://www.smileagile.io/css/<version>/smileagile-light.min.css | grep -i -E "x-cache|^age:"
+   curl -sI https://www.smileagile.io/css/<version>/smileagile.min.css | grep -i -E "x-cache|^age:"
    ```
    The pages must never be a `Hit`: `curl -sI https://www.smileagile.io/health | grep -i x-cache`. `manifest.json`, `favicon.ico` and `robots.txt` are in the web root, not cached (tiny).
 4. **Route 53** → hosted zone `smileagile.io`:

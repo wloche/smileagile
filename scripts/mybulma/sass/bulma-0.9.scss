@@ -1,0 +1,125 @@
+// -----------------------------------------------------------------------------
+// Bulma 1's defaults that differ from Bulma 0.9's, back to 0.9's: SmileAgile's look stays the same, in both themes
+// (found comparing the pages' computed styles, Bulma 0.9 vs 1)
+//
+// Bulma 1 declares a component's variables on the component (f.e. `.button { --bulma-button-weight }`): they are
+// overridden there, after Bulma, not on :root.
+// -----------------------------------------------------------------------------
+
+// Bulma 0.9's dark shades (light ones: 96%), used by the messages, notifications, tags, buttons `is-light`...
+$dark-l: (
+  "primary": 29%,
+  "link": 47%,
+  "info": 41%,
+  "success": 31%,
+  "warning": 29%,
+  "danger": 43%,
+);
+
+:root {
+  // White text on these colors (Bulma 1: dark), as Bulma 0.9
+  --bulma-primary-invert-l: 100%;
+  --bulma-info-invert-l: 100%;
+  --bulma-success-invert-l: 100%;
+  --bulma-dark-invert-l: 100%;
+
+  @each $name, $l in $dark-l {
+    --bulma-#{$name}-light-l: 96%;
+    --bulma-#{$name}-dark-l: #{$l};
+  }
+
+  // The links in the link's color (Bulma 1: a darker shade), the labels bold
+  --bulma-link-text: var(--bulma-link);
+  // The code's red, as Bulma 0.9's (Bulma 1: darker)
+  --bulma-code: hsl(var(--bulma-danger-h), var(--bulma-danger-s), 46%);
+  --bulma-label-weight: var(--bulma-weight-bold);
+}
+
+// The headings of a `.content` (f.e. the pages' h1.title): semibold (Bulma 1: extrabold)
+.content {
+  --bulma-content-heading-weight: var(--bulma-weight-semibold);
+}
+
+// Weights: Bulma 1's titles are extrabold, its buttons medium, its message headers semibold
+.title,
+.subtitle {
+  --bulma-title-weight: var(--bulma-weight-semibold);
+}
+
+.button {
+  --bulma-button-weight: var(--bulma-weight-normal);
+  // 2.5em high, as Bulma 0.9's: an icon only button (f.e. the theme's) as high as the others
+  min-height: 2.5em;
+}
+
+.message {
+  --bulma-message-header-weight: var(--bulma-weight-bold);
+  --bulma-message-header-padding: 0.75em 1em;
+  --bulma-message-body-radius: var(--bulma-radius);
+  // The border: the color itself (Bulma 1: darker); the background and the text: its light and dark shades
+  // (Bulma 1: the page's background, its text)
+  --bulma-message-border-l-delta: 0%;
+
+  @each $name, $l in $dark-l {
+    &.is-#{$name} {
+      --bulma-message-background-l: var(--bulma-#{$name}-light-l);
+      --bulma-message-color-l: var(--bulma-#{$name}-dark-l);
+    }
+  }
+}
+
+// The navbar's burger (mobile): the text's color, not the link's
+.navbar {
+  --bulma-navbar-burger-color: var(--bulma-text);
+}
+
+// The navbar's burger (mobile): as tall and wide as the navbar, square (Bulma 1: a 2.5rem rounded button)
+.navbar-burger {
+  --bulma-burger-border-radius: 0;
+  height: var(--bulma-navbar-height);
+  width: var(--bulma-navbar-height);
+  margin-inline-end: 0;
+}
+
+// The light variants (`.is-light`): the color's light shade, with its dark shade as text (Bulma 1: a grey background,
+// a darker text)
+@each $name, $l in $dark-l {
+  .button.is-#{$name}.is-light {
+    --bulma-button-background-l: var(--bulma-#{$name}-light-l);
+    --bulma-button-color-l: var(--bulma-#{$name}-dark-l);
+  }
+  .tag.is-#{$name}.is-light {
+    --bulma-tag-background-l: var(--bulma-#{$name}-light-l);
+    --bulma-tag-color-l: var(--bulma-#{$name}-dark-l);
+  }
+  .notification.is-#{$name}.is-light {
+    --bulma-notification-background-l: var(--bulma-#{$name}-light-l);
+    --bulma-notification-color-l: var(--bulma-#{$name}-dark-l);
+  }
+}
+
+// The panels' blocks (Bulma 1: 0.75em 1em)
+.panel-block {
+  padding: 0.5em 0.75em;
+}
+
+// The colored inputs (f.e. `.input.is-primary`): the border in the color, the text as any input's (Bulma 1: the text
+// in the color's hue)
+@each $name, $l in $dark-l {
+  .input.is-#{$name},
+  .textarea.is-#{$name} {
+    border-color: var(--bulma-#{$name});
+    color: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), var(--bulma-input-color-l));
+  }
+}
+
+// The inline code: square corners; in a message, on white, in the code's red (Bulma 1: rounded, in the message's color)
+code {
+  border-radius: 0;
+}
+
+.message-body code,
+.message-body pre {
+  background-color: var(--bulma-white);
+  color: var(--bulma-code);
+}

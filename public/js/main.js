@@ -119,9 +119,6 @@ class Main {
         $('#theme').removeClass(theme === "light" ? "dark" : "light");
         $('#theme').addClass(theme);
 
-        const href = $('head link[data-id]').attr('href');
-        $('head link[data-id]').attr('href', href.replace(/(dark)|(light)/, theme));
-
         const src = $('.navbar-brand img').attr('src');
         $('.navbar-brand img').attr('src', src.replace(/(dark)|(light)/, theme));
 

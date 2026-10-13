@@ -1,0 +1,155 @@
+// -----------------------------------------------------------------------------
+// Accordions (the changelog), from the bulma-accordion extension for Bulma 0.9
+// @see https://github.com/Wikiki/bulma-accordion
+//
+// Bulma's CSS variables: the same rules for the light and the dark themes
+// -----------------------------------------------------------------------------
+
+.accordions {
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bulma-background);
+    border-radius: var(--bulma-radius);
+    font-size: var(--bulma-size-normal);
+
+    &:not(:last-child) {
+      margin-bottom: var(--bulma-block-spacing);
+    }
+
+    strong {
+      color: currentColor;
+    }
+
+    a:not(.button):not(.tag) {
+      color: currentColor;
+      text-decoration: underline;
+    }
+
+    // Sizes
+    &.is-small {
+      font-size: var(--bulma-size-small);
+    }
+    &.is-medium {
+      font-size: var(--bulma-size-medium);
+    }
+    &.is-large {
+      font-size: var(--bulma-size-large);
+    }
+
+    &:not(:first-child) .accordion-header {
+      border-radius: 0;
+    }
+    &:not(:last-child) {
+      margin-bottom: 0;
+
+      .accordion-content {
+        border-radius: 0;
+      }
+    }
+
+    .toggle,
+    [data-action="toggle"] {
+      cursor: pointer;
+    }
+
+    .accordion-header {
+      align-items: center;
+      background-color: var(--bulma-text);
+      border-radius: var(--bulma-radius) var(--bulma-radius) 0 0;
+      color: var(--bulma-text-invert);
+      display: flex;
+      justify-content: space-between;
+      line-height: 1.25;
+      padding: 0.5em 0.75em;
+      position: relative;
+
+      .toggle {
+        user-select: none;
+        appearance: none;
+        background-color: rgba(10, 10, 10, 0.2);
+        border: none;
+        border-radius: 9999px;
+        display: inline-block;
+        flex-grow: 0;
+        flex-shrink: 0;
+        margin-left: 0.75em;
+        height: 20px;
+        width: 20px;
+        max-height: 20px;
+        max-width: 20px;
+        min-height: 20px;
+        min-width: 20px;
+        outline: none;
+        position: relative;
+        vertical-align: top;
+
+        &::before {
+          color: var(--bulma-white);
+          display: flex;
+          left: 0;
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          content: "+";
+          line-height: 0;
+          justify-content: center;
+          align-items: center;
+        }
+        &::after {
+          display: none;
+        }
+      }
+
+      & + .accordion-body {
+        overflow-y: hidden;
+        max-height: 0;
+        color: var(--bulma-text);
+        border: 1px solid var(--bulma-border);
+        border-radius: var(--bulma-radius);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top: none;
+        transition: max-height 0.2s ease;
+
+        .accordion-content {
+          padding: 1em 1.25em;
+
+          code,
+          pre {
+            background-color: var(--bulma-white);
+          }
+          pre code {
+            background-color: transparent;
+          }
+        }
+      }
+    }
+
+    &.is-active {
+      .accordion-header .toggle::before {
+        content: "-";
+      }
+      .accordion-body {
+        max-height: 100em;
+      }
+    }
+
+    // Colors
+    @each $name in (primary, link, info, success, warning, danger) {
+      &.is-#{$name} {
+        background-color: var(--bulma-#{$name}-light);
+
+        .accordion-header {
+          background-color: var(--bulma-#{$name});
+          color: var(--bulma-#{$name}-invert);
+        }
+        .accordion-content {
+          border-color: var(--bulma-#{$name});
+          color: var(--bulma-#{$name}-dark);
+        }
+      }
+    }
+  }
+}
