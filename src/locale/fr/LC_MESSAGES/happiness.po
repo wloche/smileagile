@@ -3930,7 +3930,7 @@ msgid "Privacy"
 msgstr "Confidentialité"
 
 msgid "Terms of use"
-msgstr "Conditions d'usage"
+msgstr "CGU du service"
 
 msgid "Common questions"
 msgstr "Tes questions"
