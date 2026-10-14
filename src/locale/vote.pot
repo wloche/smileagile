@@ -247,33 +247,37 @@ msgid "Terms and conditions"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:445
+msgid "FAQ"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:452
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:459
+#: /tmp/cache/i18n/layout.html.php:466
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:465
+#: /tmp/cache/i18n/layout.html.php:472
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:472
+#: /tmp/cache/i18n/layout.html.php:479
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:478
+#: /tmp/cache/i18n/layout.html.php:485
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:485
+#: /tmp/cache/i18n/layout.html.php:492
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:488
+#: /tmp/cache/i18n/layout.html.php:495
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:492
+#: /tmp/cache/i18n/layout.html.php:499
 msgid "Serbian"
 msgstr ""

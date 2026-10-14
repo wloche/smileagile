@@ -75,6 +75,10 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 </div>
             </div>
         </div>
+        <p class="has-text-centered mt-5">
+            {% trans "New to SmileAgile? Each step, with screenshots:" %}
+            <a href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>
+        </p>
     </div>
 </section>
 
@@ -170,38 +174,6 @@ Home template: the product's value first, then how it works, the AI assistants, 
         <div class="accordions">
             <article class="accordion">
                 <div class="accordion-header toggle">
-                    <p>{% trans "Is this a finalized product?" %}</p>
-                </div>
-                <div class="accordion-body">
-                    <div class="accordion-content content">
-                        <p>
-                            {% trans "Nope, as finalized might mean... its end of life!" %}
-                            {% trans "That being said, I use it for quite some time, along peers." %}
-                            {% trans "It's actively maintained: the latest additions are an MCP server for your AI assistants, the sign in with Google, and a new look." %}
-                        </p>
-                        <p><a href="/views/guest/changelog">{% trans "See the changelog" %}</a>.</p>
-                    </div>
-                </div>
-            </article>
-
-            <article class="accordion">
-                <div class="accordion-header toggle">
-                    <p>{% trans "So, is it free?" %}</p>
-                </div>
-                <div class="accordion-body">
-                    <div class="accordion-content content">
-                        <p>
-                            {% trans "Yes, and it will stay free: the team leads shouldn't have to pay to help their company." %}
-                            {% trans "The code is open source. Nevertheless AWS is not free!" %}
-                            {% trans "A 'Become a SmileAgile sponsor' program will let the companies share the hosting costs." %}
-                        </p>
-                        <p><a href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.</p>
-                    </div>
-                </div>
-            </article>
-
-            <article class="accordion">
-                <div class="accordion-header toggle">
                     <p>{% trans "Are the votes really anonymous?" %}</p>
                 </div>
                 <div class="accordion-body">
@@ -209,16 +181,8 @@ Home template: the product's value first, then how it works, the AI assistants, 
                         <p>
                             {% trans "Absolutely! It's actually a strong requirement I don't want to debate on." %}
                             {% trans "The AI assistants never see who voted what either." %}
-                            {% trans "The local storage is used to avoid voting twice. Only the survey UUID is stored, not even the actual vote neither the comment." %}
                         </p>
-                        <p>
-                            {% trans "Completing the local storage topic: the cookies." %}
-                            {% trans "One cookie is used to store the authentication token when you are logged in." %}
-                            {% trans "Which applies to scrum masters only." %}
-                            {% trans "Nevertheless, scrum masters can anonymously vote too!" %}
-                            {% trans "Another cookie is used to store the language you select when clicking on the footer." %}
-                        </p>
-                        <p><a href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a>.</p>
+                        <p><a href="{{ url_for('guest.faq') }}#faq-anonymous">{% trans "The local storage, the cookies: read more in the FAQ" %}</a>.</p>
                     </div>
                 </div>
             </article>
@@ -232,45 +196,16 @@ Home template: the product's value first, then how it works, the AI assistants, 
                         <p>
                             {% trans "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more." %}
                             {% trans "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions." %}
-                            {% trans "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools." %}
                         </p>
-                        <p><a href="{{ url_for('guest.mcpStepByStep') }}#privacy">{% trans "More about the AI assistants" %}</a>.</p>
-                    </div>
-                </div>
-            </article>
-
-            <article class="accordion">
-                <div class="accordion-header toggle">
-                    <p>{% trans "Any missing features?" %}</p>
-                </div>
-                <div class="accordion-body">
-                    <div class="accordion-content content">
-                        <p>
-                            <em>{% trans "Your feedback is more than welcome!" %}</em>
-                            {% trans "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, especially the morale chart!" %}
-                        </p>
-                        <p>
-                            <a href="/views/guest/contact">{% trans "Go to the contact page" %}</a> ·
-                            <a href="/views/guest/bugs">{% trans "Report an issue" %}</a>
-                        </p>
-                    </div>
-                </div>
-            </article>
-
-            <article class="accordion">
-                <div class="accordion-header toggle">
-                    <p>{% trans "Who am I?" %}</p>
-                </div>
-                <div class="accordion-body">
-                    <div class="accordion-content content">
-                        <p>
-                            {% trans "Interested in knowing more about me? Here it is: " %}
-                            <a href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
-                        </p>
+                        <p><a href="{{ url_for('guest.faq') }}#faq-ai-assistants">{% trans "Revoking its access, the voters' information: read more in the FAQ" %}</a>.</p>
                     </div>
                 </div>
             </article>
         </div>
+
+        <p class="has-text-centered mt-5">
+            <a class="button is-link is-outlined" href="{{ url_for('guest.faq') }}">{% trans "More questions? Read the FAQ" %}</a>
+        </p>
     </div>
 </section>
 

@@ -4109,3 +4109,17 @@ msgstr "<strong>Un sujet à aborder :</strong> qu'est-ce qui nous aiderait à fi
 
 msgid "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out first."
 msgstr "<strong>Un format :</strong> Mad / Sad / Glad, pour laisser d'abord sortir la frustration."
+
+#. Home: the Scrum Master guide, under "How It Works"
+msgid "New to SmileAgile? Each step, with screenshots:"
+msgstr "Nouveau sur SmileAgile ? Chaque étape, avec des captures d'écran :"
+
+#. Home: the short answers, their full version in the FAQ
+msgid "The local storage, the cookies: read more in the FAQ"
+msgstr "Le stockage local, les cookies : plus de détails dans la FAQ"
+
+msgid "Revoking its access, the voters' information: read more in the FAQ"
+msgstr "Révoquer son accès, l'information des votants : plus de détails dans la FAQ"
+
+msgid "More questions? Read the FAQ"
+msgstr "D'autres questions ? Lis la FAQ"

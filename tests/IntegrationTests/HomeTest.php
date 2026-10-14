@@ -72,6 +72,42 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * The Scrum Master guide, linked under "How It Works"
+     */
+    #[Test]
+    public function scrumMasterGuide(): void
+    {
+        $page = (string) self::guest()->get('/')->getBody();
+
+        $this->assertStringContainsString('href="/views/guest/documentation/ScrumMaster-StepByStep">Scrum Master: Step by step</a>', $page);
+    }
+
+    /**
+     * The FAQ: the home keeps the anonymity and the AI questions, short, the FAQ page has them all, in full
+     */
+    #[Test]
+    public function faq(): void
+    {
+        $home = (string) self::guest()->get('/')->getBody();
+        $this->assertStringContainsString('Are the votes really anonymous?', $home);
+        $this->assertStringContainsString("Can an AI assistant read my teams' data?", $home);
+        $this->assertStringContainsString('href="/views/guest/faq#faq-anonymous"', $home);
+        $this->assertStringContainsString('href="/views/guest/faq#faq-ai-assistants"', $home);
+        $this->assertStringContainsString('href="/views/guest/faq">More questions? Read the FAQ</a>', $home);
+        foreach (['Is this a finalized product?', 'So, is it free?', 'Any missing features?', 'Who am I?'] as $question) {
+            $this->assertStringNotContainsString($question, $home, 'On the FAQ page only: ' . $question);
+        }
+        $this->assertStringNotContainsString('One cookie is used to store the authentication token', $home, 'The cookies: on the FAQ page');
+
+        $faq = (string) self::guest()->get('/views/guest/faq')->getBody();
+        foreach (['faq-anonymous', 'faq-ai-assistants', 'faq-finalized', 'faq-free', 'faq-licence', 'faq-features', 'faq-author'] as $id) {
+            $this->assertStringContainsString('<article class="accordion" id="' . $id . '">', $faq);
+        }
+        $this->assertStringContainsString('One cookie is used to store the authentication token', $faq);
+        $this->assertStringContainsString('href="/views/guest/faq">FAQ</a>', $faq, 'In the footer');
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client
