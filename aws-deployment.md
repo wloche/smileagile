@@ -586,7 +586,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
    - Origin request policy: **None**. Apache serves these files itself (no PHP, no redirect), so the `Host` header, the cookies and the other viewer headers aren't needed
    - Compress objects automatically: **Yes**
 
-   Why it is safe: nothing is dynamic under these paths; the release puts the CSS and JS in a folder per version (`/css/1.1.3/...`, `/js/1.1.3/...`), so a new release means new URLs and there is nothing to invalidate; the team pictures (`/images/teams/`) have unique file names. The other images keep their name: after replacing one, invalidate its path (`aws cloudfront create-invalidation --distribution-id <id> --paths "/images/<file>"`), or browsers and CloudFront keep the old one for up to a week.
+   Why it is safe: nothing is dynamic under these paths; the release puts the CSS and JS in a folder per version (`/css/1.1.3/...`, `/js/1.1.3/...`), so a new release means new URLs and there is nothing to invalidate; the team pictures (`/images/teams/`) have unique file names. The favicons carry a version in their name (`/images/favicon-v2-*.png`, `favicon-v2.svg`): new icons, a new version (`v3`) and its references (`layout.html`, `manifest.json`, `images/browserconfig.xml`, `McpServer\Controller`), nothing to invalidate. The other images keep their name: after replacing one, invalidate its path (`aws cloudfront create-invalidation --distribution-id <id> --paths "/images/<file>"`), or browsers and CloudFront keep the old one for up to a week.
 
    Check it (the first request is a `Miss`, the next ones are a `Hit` with a growing `age`):
    ```bash
