@@ -58,7 +58,19 @@ class OgImageTest extends UnitTest
         $this->assertSame(Env::getDefaultOgImage(), $image->getUrl());
         $this->assertSame('image/png', $image->getMimeType());
         $this->assertSame(1200, $image->getWidth());
-        $this->assertSame(1200, $image->getHeight());
+        $this->assertSame(630, $image->getHeight());
+    }
+
+    #[Test]
+    public function theDefaultImageIsInTheLanguage(): void
+    {
+        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage());
+        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('en-US'));
+        $this->assertSame('/images/og-SmileAgile-v5-fr.png', Env::getDefaultOgImage('fr-FR'));
+        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('de-DE'), 'A vote page language: English');
+        foreach (['en', 'fr'] as $language) {
+            $this->assertFileExists(dirname(__DIR__, 2) . '/public' . Env::getDefaultOgImage($language));
+        }
     }
 
     #[Test]
@@ -102,7 +114,7 @@ class OgImageTest extends UnitTest
         }
         $this->assertStringContainsString('<meta property="og:image:type" content="image/png" />', $html);
         $this->assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);
-        $this->assertStringContainsString('<meta property="og:image:height" content="1200" />', $html);
+        $this->assertStringContainsString('<meta property="og:image:height" content="630" />', $html);
         $this->assertStringNotContainsString('content=""', $html);
     }
 
@@ -131,6 +143,7 @@ class OgImageTest extends UnitTest
     {
         $twig = new Environment(new FilesystemLoader(dirname(__DIR__, 2) . '/src/templates'));
         $twig->addExtension(new AppExtension());
+        $twig->addExtension(new I18nExtension());
 
         $html = $twig->render('layout-og.html');
 
@@ -139,6 +152,8 @@ class OgImageTest extends UnitTest
             $this->assertStringContainsString('<meta property="' . $property . '" content="' . $url . '" />', $html);
         }
         $this->assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);
+        $this->assertStringContainsString('<meta property="og:image:height" content="630" />', $html);
+        $this->assertStringContainsString('<meta property="og:image:alt" content="Keep a pulse on your team&#039;s happiness." />', $html);
         $this->assertStringNotContainsString('content=""', $html);
     }
 }

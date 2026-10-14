@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > - Rebranding
 
 ### Added
-- [#997]: Rebranding: upgrage Bulma.io by @wloche | DevOps, UI, UX, enhancement
+- [#997]: Rebranding: upgrade Bulma.io by @wloche | DevOps, UI, UX, enhancement
 - [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate by @wloche | enhancement
 - [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") by @wloche | enhancement, UI, UX
 - [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective by @wloche | enhancement
@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
 - [#1012]: A sitemap for the search engines (/sitemap.xml): English and French, built from the routes and robots.txt @wloche | SEO
 - [#1013]: Rebranding: the new logo in the emails (a PNG, retina), their navbar as the website's, the "Agile Serenity" colors by @wloche | enhancement, UI
+- [#1014]: Rebranding: the new social sharing images and custom image and summary on X by @wloche | enhancement, UI
 - [#1017]: Rebranding: "Contact me", an email for the feedback and the ideas, prefilled (English, French): the footer's "by Webmaster", the contact page by @wloche | enhancement, UX
 
 ### Fixed

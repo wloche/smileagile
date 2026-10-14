@@ -1,6 +1,10 @@
 {#
 FAQ: every question with its full answer (the home has the short ones), the same accordions as the changelog
 #}
+{#- The sharing tags: its own image and summary (page-og.html) -#}
+{% set og_include = "page-og.html" %}
+{% set og_page = "faq" %}
+{% set og_description %}{% trans "What Scrum Masters are asking: anonymity, AI assistants, pricing, licence." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block javascript %}

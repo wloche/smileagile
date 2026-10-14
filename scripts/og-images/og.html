@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+The social sharing images (Open Graph, 1200x630), drawn with the site's fonts and colors: og-images.sh captures this
+page, one image per variant (?v=en, fr, changelog, then a page and its language: privacy-en, privacy-fr...). A backup plan: they may be redrawn with Photoshop, same names.
+The spark as the favicon's (public/images/favicon-v2.svg): purple, outlined in white.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SmileAgile: Open Graph image</title>
+<style>
+  @font-face {
+    font-family: "Inter";
+    font-weight: 100 900;
+    src: url("../../public/css/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Inter";
+    font-weight: 100 900;
+    src: url("../../public/css/fonts/inter/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    src: url("../../public/css/fonts/fontawesome/fa-solid-900.woff2") format("woff2");
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #f9fafb;
+    font-family: "Inter", sans-serif;
+    color: #111827;
+  }
+  /* The brand's band, at the bottom: indigo to the AI's purple */
+  body::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 16px;
+    background: linear-gradient(90deg, #4f46e5, #a855f7);
+  }
+
+  .logo { position: absolute; left: 72px; top: 72px; display: flex; align-items: center; gap: 16px; }
+  .logo svg { width: 64px; height: 64px; }
+  .logo span { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .accent { color: #4f46e5; }
+
+  .text { position: absolute; left: 72px; top: 200px; width: 700px; }
+  h1 { font-size: 64px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+  p { margin-top: 32px; font-size: 30px; font-weight: 500; line-height: 1.4; color: #374151; }
+
+  /* The spark, big, in a purple halo, with the 3 moods (unhappy, neutral, happy) as votes */
+  .art { position: absolute; left: 810px; top: 110px; width: 380px; height: 380px; }
+  .halo { position: absolute; inset: 0; border-radius: 50%; background: rgba(168, 85, 247, 0.12); }
+  .art svg { position: absolute; left: 65px; top: 65px; width: 250px; height: 250px; }
+  .vote { position: absolute; width: 44px; height: 44px; border-radius: 50%; }
+  .unhappy { background: #ef4444; left: 18px; top: 318px; }
+  .neutral { background: #f59e0b; left: 138px; top: 358px; }
+  .happy { background: #10b981; left: 263px; top: 333px; }
+
+  /* The changelog and the pages: an icon above the title */
+  .book { font-family: "Font Awesome 6 Free"; font-weight: 900; color: #4f46e5; font-size: 72px; line-height: 1; margin-bottom: 20px; }
+  /* With an icon: higher, room for a 2 lines title and a 3 lines text */
+  .text.with-icon { top: 180px; }
+  .variant { display: none; }
+</style>
+</head>
+<body>
+  <div class="logo">
+    <svg viewBox="2 2 20 20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4f46e5"/><path d="M13 3L6 13H12L11 21L18 11H12L13 3Z" fill="#a855f7" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+    <span>Smile<span class="accent">Agile</span></span>
+  </div>
+
+  <div class="text variant" id="en">
+    <h1>Keep a pulse on your team's happiness.</h1>
+    <p>Anonymous morale surveys for Scrum Masters, retrospectives prepared with your AI assistant.</p>
+  </div>
+  <div class="text variant" id="fr">
+    <h1>Prends le pouls du bonheur de ton équipe.</h1>
+    <p>Des sondages d'humeur anonymes pour les Scrum Masters, des rétrospectives préparées avec ton assistant IA.</p>
+  </div>
+  <div class="text variant with-icon" id="changelog">
+    <div class="book">&#xf518;</div>
+    <h1>Changelog</h1>
+    <p>What's new in SmileAgile, release after release.</p>
+  </div>
+  <div class="text variant with-icon" id="privacy-en">
+    <div class="book">&#xf505;</div>
+    <h1>Privacy policy</h1>
+    <p>Anonymous votes, no advertising nor tracking cookie: what SmileAgile keeps, and your rights.</p>
+  </div>
+  <div class="text variant with-icon" id="privacy-fr">
+    <div class="book">&#xf505;</div>
+    <h1>Politique de confidentialité</h1>
+    <p>Des votes anonymes, aucun cookie publicitaire ni de traçage : ce que SmileAgile conserve, et tes droits.</p>
+  </div>
+  <div class="text variant with-icon" id="terms-en">
+    <div class="book">&#xf56c;</div>
+    <h1>Terms and conditions</h1>
+    <p>The service, your account, the acceptable use: the rules that keep the votes anonymous.</p>
+  </div>
+  <div class="text variant with-icon" id="terms-fr">
+    <div class="book">&#xf56c;</div>
+    <h1>Conditions d'utilisation</h1>
+    <p>Le service, ton compte, l'usage acceptable : les règles qui gardent les votes anonymes.</p>
+  </div>
+  <div class="text variant with-icon" id="faq-en">
+    <div class="book">&#xf059;</div>
+    <h1>FAQ</h1>
+    <p>What Scrum Masters are asking: anonymity, AI assistants, pricing, licence.</p>
+  </div>
+  <div class="text variant with-icon" id="faq-fr">
+    <div class="book">&#xf059;</div>
+    <h1>FAQ</h1>
+    <p>Les questions des Scrum Masters : l'anonymat, les assistants IA, le prix, la licence.</p>
+  </div>
+  <div class="text variant with-icon" id="documentation-en">
+    <div class="book">&#xf02d;</div>
+    <h1>Documentation</h1>
+    <p>Step-by-step guides for Scrum Masters, and to connect your AI assistant (MCP).</p>
+  </div>
+  <div class="text variant with-icon" id="documentation-fr">
+    <div class="book">&#xf02d;</div>
+    <h1>Documentation</h1>
+    <p>Des guides pas à pas pour les Scrum Masters, et pour connecter ton assistant IA (MCP).</p>
+  </div>
+
+  <div class="art">
+    <div class="halo"></div>
+    <svg viewBox="2 2 20 20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4f46e5"/><path d="M13 3L6 13H12L11 21L18 11H12L13 3Z" fill="#a855f7" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+    <div class="vote unhappy"></div>
+    <div class="vote neutral"></div>
+    <div class="vote happy"></div>
+  </div>
+
+  <script>
+    const variant = new URLSearchParams(location.search).get('v') || 'en';
+    document.getElementById(variant).style.display = 'block';
+    document.documentElement.lang = variant === 'fr' || variant.endsWith('-fr') ? 'fr' : 'en';
+  </script>
+</body>
+</html>

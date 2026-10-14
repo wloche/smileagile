@@ -27,8 +27,8 @@ class Env
     /** @var string EFS Mount: Folder to put common files between instances */
     private const COMMON_FOLDER = '/smileagilefiles/';
 
-    /** @var string Default Open Graph image (web path from /public) of the pages without a specific one */
-    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-en-v4.png';
+    /** @var string Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
+    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-v5-%s.png';
 
     /** @var string Internal environment tag: DEV */
     private const _DEV = 'dev';
@@ -200,12 +200,14 @@ class Env
     }
 
     /**
-     * Get the default Open Graph image (web path from /public)
+     * Get the default Open Graph image (web path from /public): its headline in French or English
+     *
+     * @param string $locale F.e. "fr-FR" (Locale::getHtmlLocale()): French, else English
      * @return string
      */
-    public static function getDefaultOgImage(): string
+    public static function getDefaultOgImage(string $locale = ''): string
     {
-        return self::DEFAULT_OG_IMAGE;
+        return sprintf(self::DEFAULT_OG_IMAGE, str_starts_with(strtolower($locale), 'fr') ? 'fr' : 'en');
     }
 
     /**

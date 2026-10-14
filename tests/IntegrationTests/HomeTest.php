@@ -192,6 +192,27 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * The sharing tags of the pages with their own image: in the page's language, the image drawn, a description
+     */
+    #[Test]
+    public function pagesShareTheirOwnImage(): void
+    {
+        foreach (['privacy', 'terms', 'faq', 'documentation'] as $page) {
+            foreach (['en', 'fr'] as $language) {
+                $html = (string) self::guest()->get("/views/guest/$page?lang=$language")->getBody();
+                $image = "/images/og-SmileAgile-v5-$page-$language.png";
+
+                $this->assertStringContainsString('<meta property="og:image" content="https://www.smileagile.io' . $image . '" />', $html, "$page, $language");
+                $this->assertFileExists(dirname(__DIR__, 2) . '/public' . $image);
+                $this->assertMatchesRegularExpression('#<meta property="og:description" content="([^"]{20,})" />#', $html, "$page, $language");
+                preg_match('#<meta property="og:description" content="([^"]+)" />#', $html, $description);
+                $this->assertStringContainsString('<meta name="description" content="' . $description[1] . '" />', $html, "$page, $language: the same summary for the search engines");
+            }
+        }
+        $this->assertStringContainsString('content="Des votes anonymes, aucun cookie publicitaire', (string) self::guest()->get('/views/guest/privacy?lang=fr')->getBody(), 'Translated');
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client

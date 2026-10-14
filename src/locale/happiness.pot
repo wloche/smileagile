@@ -1,9 +1,10 @@
 #: /tmp/cache/i18n/changelog-og.html.php:57
+#: /tmp/cache/i18n/changelog-og.html.php:69
 msgid "The SmileAgile.io Changelog"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:100 /tmp/cache/i18n/layout.html.php:435
-#: src/classes/Guest/ViewsController.php:234
+#: src/classes/Guest/ViewsController.php:255
 msgid "Changelog"
 msgstr ""
 
@@ -91,7 +92,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:140
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
-msgid "Home"
+#: /tmp/cache/i18n/layout.html.php:275 src/classes/Guest/ViewsController.php:61
+msgid "Documentation"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/generic-message.html.php:143
@@ -101,8 +103,9 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
-#: /tmp/cache/i18n/layout.html.php:275 src/classes/Guest/ViewsController.php:61
-msgid "Documentation"
+#: /tmp/cache/i18n/layout.html.php:281
+#: src/classes/Guest/ViewsController.php:212
+msgid "Pricing"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/generic-message.html.php:145
@@ -113,7 +116,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:287
-#: src/classes/Guest/ViewsController.php:209
+#: src/classes/Guest/ViewsController.php:230
 msgid "About"
 msgstr ""
 
@@ -124,15 +127,14 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:147
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:147
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
-#: /tmp/cache/i18n/guest.terms.html.php:107
-#: /tmp/cache/i18n/guest.terms.html.php:237 /tmp/cache/i18n/layout.html.php:293
-#: src/classes/Guest/ViewsController.php:172
+#: /tmp/cache/i18n/guest.terms.html.php:117
+#: /tmp/cache/i18n/guest.terms.html.php:247 /tmp/cache/i18n/layout.html.php:293
+#: src/classes/Guest/ViewsController.php:193
 msgid "Contact"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/generic-message.html.php:157
 #: /tmp/cache/i18n/emails/generic-message.txt.php:59
-#: /tmp/cache/i18n/emails/layout.html.php:117
 #: /tmp/cache/i18n/emails/mjml/footer.mjml.php:52
 #: /tmp/cache/i18n/emails/users.account-deleted.html.php:165
 #: /tmp/cache/i18n/emails/users.account-deleted.txt.php:69
@@ -566,675 +568,686 @@ msgstr ""
 msgid "Follow %twitterSmileAgile%"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:67
+#: /tmp/cache/i18n/guest.documentation.html.php:54
+msgid ""
+"Step-by-step guides for Scrum Masters, and to connect your AI assistant "
+"(MCP)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:77
 #: /tmp/cache/i18n/guest.home.html.php:199
 msgid "Scrum Master: Step by step"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:76
+#: /tmp/cache/i18n/guest.documentation.html.php:86
 #: /tmp/cache/i18n/guest.home.html.php:227
 msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:85
+#: /tmp/cache/i18n/guest.documentation.html.php:95
 #: /tmp/cache/i18n/layout.html.php:463
-#: src/classes/Guest/ViewsController.php:116
+#: src/classes/Guest/ViewsController.php:137
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:89
-#: /tmp/cache/i18n/guest.documentation.html.php:116
+#: /tmp/cache/i18n/guest.documentation.html.php:99
+#: /tmp/cache/i18n/guest.documentation.html.php:126
 msgid "Product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:93
-#: /tmp/cache/i18n/guest.documentation.html.php:198
+#: /tmp/cache/i18n/guest.documentation.html.php:103
+#: /tmp/cache/i18n/guest.documentation.html.php:208
 msgid "Storage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:97
-#: /tmp/cache/i18n/guest.documentation.html.php:270
+#: /tmp/cache/i18n/guest.documentation.html.php:107
+#: /tmp/cache/i18n/guest.documentation.html.php:280
 msgid "Coding"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:101
-#: /tmp/cache/i18n/guest.documentation.html.php:364
+#: /tmp/cache/i18n/guest.documentation.html.php:111
+#: /tmp/cache/i18n/guest.documentation.html.php:374
 #: /tmp/cache/i18n/user.html.php:300
 msgid "Roles"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:105
+#: /tmp/cache/i18n/guest.documentation.html.php:115
 msgid "Translations"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:122
+#: /tmp/cache/i18n/guest.documentation.html.php:132
 msgid ""
 "Motto: must provide the confidence to the users their input is anonymous and "
 "useful for their scrum master."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:129
+#: /tmp/cache/i18n/guest.documentation.html.php:139
 msgid "'Regular' user"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:134
+#: /tmp/cache/i18n/guest.documentation.html.php:144
 msgid ""
 "The team member receive a URL from her/his scrum master, <em>e.g.</em>: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:140
+#: /tmp/cache/i18n/guest.documentation.html.php:150
 msgid "This basic web page invites the member to vote: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:143
+#: /tmp/cache/i18n/guest.documentation.html.php:153
 msgid "Vote form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:150
+#: /tmp/cache/i18n/guest.documentation.html.php:160
 #: src/classes/Auth/Acl.php:220
 msgid "Scrum Master"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:155
+#: /tmp/cache/i18n/guest.documentation.html.php:165
 msgid ""
 "As a scrum master, you have a dashboard of your teams to manage them and "
 "their surveys, desktop view:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:158
+#: /tmp/cache/i18n/guest.documentation.html.php:168
 msgid "My teams dashboard, desktop version"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:162
+#: /tmp/cache/i18n/guest.documentation.html.php:172
 msgid "Mobile view:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:165
+#: /tmp/cache/i18n/guest.documentation.html.php:175
 msgid "My teams dashboard, mobile version"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:169
+#: /tmp/cache/i18n/guest.documentation.html.php:179
 msgid "You can have an overview of the votes and comments:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:172
+#: /tmp/cache/i18n/guest.documentation.html.php:182
 msgid "Carousel on all votes and comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:175
-#: /tmp/cache/i18n/guest.documentation.html.php:178
+#: /tmp/cache/i18n/guest.documentation.html.php:185
+#: /tmp/cache/i18n/guest.documentation.html.php:188
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:409
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:412
 msgid "Note"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:180
+#: /tmp/cache/i18n/guest.documentation.html.php:190
 msgid ""
 "The clipboard icon copies the comments and votes. The checkbox emphasis the "
 "comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:185
+#: /tmp/cache/i18n/guest.documentation.html.php:195
 msgid "And of course you can follow the trend of your team's happiness:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:188
+#: /tmp/cache/i18n/guest.documentation.html.php:198
 msgid "Happiness chart"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:204
+#: /tmp/cache/i18n/guest.documentation.html.php:214
 msgid ""
 "Data Privacy and anonymous votes are the key of getting actual feedback."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:211
-#: /tmp/cache/i18n/guest.faq.html.php:133
-#: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:449
+#: /tmp/cache/i18n/guest.documentation.html.php:221
+#: /tmp/cache/i18n/guest.faq.html.php:143
+#: /tmp/cache/i18n/guest.terms.html.php:83 /tmp/cache/i18n/layout.html.php:449
 #: /tmp/cache/i18n/user.html.php:731 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:134
+#: src/classes/Guest/ViewsController.php:155
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:213
+#: /tmp/cache/i18n/guest.documentation.html.php:223
 msgid "what SmileAgile keeps, the cookies, your rights."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:218
+#: /tmp/cache/i18n/guest.documentation.html.php:228
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:759
 #: /tmp/cache/i18n/teams-mine.html.php:110
 #: /tmp/cache/i18n/teams-mine.html.php:146
 msgid "Comments"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:223
-#: /tmp/cache/i18n/guest.privacy.html.php:160 /tmp/cache/i18n/vote.html.php:362
+#: /tmp/cache/i18n/guest.documentation.html.php:233
+#: /tmp/cache/i18n/guest.privacy.html.php:170 /tmp/cache/i18n/vote.html.php:362
 msgid ""
 "Your comments are read by your team's managers, who may analyze results and "
 "comments with AI tools. Anonymous votes stay anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:229
+#: /tmp/cache/i18n/guest.documentation.html.php:239
 msgid "Cookie"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:234
-#: /tmp/cache/i18n/guest.faq.html.php:112
+#: /tmp/cache/i18n/guest.documentation.html.php:244
+#: /tmp/cache/i18n/guest.faq.html.php:122
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:237
-#: /tmp/cache/i18n/guest.faq.html.php:115
+#: /tmp/cache/i18n/guest.documentation.html.php:247
+#: /tmp/cache/i18n/guest.faq.html.php:125
 msgid "Which applies to scrum masters only."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:240
-#: /tmp/cache/i18n/guest.faq.html.php:121
+#: /tmp/cache/i18n/guest.documentation.html.php:250
+#: /tmp/cache/i18n/guest.faq.html.php:131
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:243
+#: /tmp/cache/i18n/guest.documentation.html.php:253
 msgid ""
 "In short, if you do not change the default language and are not a scrum "
 "master, no cookies is set!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:246
+#: /tmp/cache/i18n/guest.documentation.html.php:256
 msgid "Hence, cookies are absolutely not required to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:252
+#: /tmp/cache/i18n/guest.documentation.html.php:262
 msgid "Local Storage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:257
+#: /tmp/cache/i18n/guest.documentation.html.php:267
 msgid "Local Storage is used to gently prevent a user from voting twice."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:260
+#: /tmp/cache/i18n/guest.documentation.html.php:270
 msgid "Only the UUID of the survey is put, no data entered by the user is set."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:276
+#: /tmp/cache/i18n/guest.documentation.html.php:286
 msgid "PHP is a controversial language... even better!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:282
+#: /tmp/cache/i18n/guest.documentation.html.php:292
 msgid "PHP"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:287
+#: /tmp/cache/i18n/guest.documentation.html.php:297
 msgid "I chose PHP because it's by far the language I know the best."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:290
+#: /tmp/cache/i18n/guest.documentation.html.php:300
 msgid "That being said, it's been a while since I coded for real!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:293
+#: /tmp/cache/i18n/guest.documentation.html.php:303
 msgid "I wanted a quick win with a REST implementation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:300
+#: /tmp/cache/i18n/guest.documentation.html.php:310
 #, php-format
 msgid "My MVP was these 2 end points: %s and %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:309
+#: /tmp/cache/i18n/guest.documentation.html.php:319
 msgid "Slim was like an easy choice."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:314
+#: /tmp/cache/i18n/guest.documentation.html.php:324
 msgid "Weeks in, weeks out, I asked my teams to use a cURL command to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:317
+#: /tmp/cache/i18n/guest.documentation.html.php:327
 msgid "That was a great success with my developers, not really for my POs!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:320
+#: /tmp/cache/i18n/guest.documentation.html.php:330
 msgid "It was time to create a user friendly web page for them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:327
+#: /tmp/cache/i18n/guest.documentation.html.php:337
 #, php-format
 msgid "I chose %s for the CSS framework and %s for the templating."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:337
+#: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid "PHP is still often taken has a second (or 3rd!) class language."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:340
+#: /tmp/cache/i18n/guest.documentation.html.php:350
 msgid ""
 "I did my best as a PHP architect within ADP to elevate the best practices."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:343
+#: /tmp/cache/i18n/guest.documentation.html.php:353
 msgid ""
 "We were not ashamed at all when comparing the code base of the other "
 "legitimate 'Java' teams, especially when comparing the performance and "
 "scaling!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:349
+#: /tmp/cache/i18n/guest.documentation.html.php:359
 msgid "Swagger"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:354
+#: /tmp/cache/i18n/guest.documentation.html.php:364
 msgid "It's an issue in GitHub!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:370
+#: /tmp/cache/i18n/guest.documentation.html.php:380
 msgid "In short: keep it simple!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:376
+#: /tmp/cache/i18n/guest.documentation.html.php:386
 msgid "GUEST"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:381
+#: /tmp/cache/i18n/guest.documentation.html.php:391
 msgid "That's the default role, obviously with no need to log in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:384
+#: /tmp/cache/i18n/guest.documentation.html.php:394
 msgid ""
 "Guests can see the information (including this page!), but above all: can "
 "vote via the link created by the scrum master."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:390
+#: /tmp/cache/i18n/guest.documentation.html.php:400
 msgid "TEAMS.OWNER"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:395
+#: /tmp/cache/i18n/guest.documentation.html.php:405
 msgid ""
 "Basically the Scrum Master. This role allows the scrum master to manage her/"
 "his teams, manage the surveys and get the charts."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:401
+#: /tmp/cache/i18n/guest.documentation.html.php:411
 msgid "TEAMS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:406
+#: /tmp/cache/i18n/guest.documentation.html.php:416
 msgid ""
 "This role allows the logged user to edit any teams, even if this user is not "
 "the owner."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:412
+#: /tmp/cache/i18n/guest.documentation.html.php:422
 msgid "ORGANIZATIONS.OWNER"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:417
+#: /tmp/cache/i18n/guest.documentation.html.php:427
 msgid ""
 "A Scrum Master of multiple teams or a director level. This role enables the "
 "organization view and an access to the aggregated chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:423
+#: /tmp/cache/i18n/guest.documentation.html.php:433
 msgid "ORGANIZATIONS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:428
+#: /tmp/cache/i18n/guest.documentation.html.php:438
 msgid ""
 "This role allows the logged user to edit any organizations, even if this "
 "user is not the owner."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:434
+#: /tmp/cache/i18n/guest.documentation.html.php:444
 msgid "USERS.ADMIN"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:439
+#: /tmp/cache/i18n/guest.documentation.html.php:449
 msgid "This role allows the logged user to approve the self-registered users."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:451
+#: /tmp/cache/i18n/guest.documentation.html.php:461
 msgid "Translation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:457
+#: /tmp/cache/i18n/guest.documentation.html.php:467
 msgid "Willing to help and support a new language? You are more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:463
+#: /tmp/cache/i18n/guest.documentation.html.php:473
 msgid "Format"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:472
+#: /tmp/cache/i18n/guest.documentation.html.php:482
 #, php-format
 msgid ""
 "Not a big fan of re-inventing the wheel. I've been using %s for years and it "
 "helped me so greatly that I haven't tried to challenge it!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:485
+#: /tmp/cache/i18n/guest.documentation.html.php:495
 msgid "Tooling"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:494
+#: /tmp/cache/i18n/guest.documentation.html.php:504
 #, php-format
 msgid ""
 "Of course you can edit the %s files manually but I personally like the help "
 "of tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:509
+#: /tmp/cache/i18n/guest.documentation.html.php:519
 #, php-format
 msgid "In this case, I'm using %s: so useful that I highly suggest it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:522
+#: /tmp/cache/i18n/guest.documentation.html.php:532
 msgid "How To"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:531
+#: /tmp/cache/i18n/guest.documentation.html.php:541
 #, php-format
 msgid ""
 "Because the Git repository is not public yet, contact the author to get the "
 "updated %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:542
+#: /tmp/cache/i18n/guest.documentation.html.php:552
 msgid "The process will be using the regular pull request."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:545
+#: /tmp/cache/i18n/guest.documentation.html.php:555
 msgid ""
 "If you are not a developer, requesting and sending the update to the author "
 "can still be used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:555
+#: /tmp/cache/i18n/guest.documentation.html.php:565
 #, php-format
 msgid "This how to is based on the previous suggested tool %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:567
+#: /tmp/cache/i18n/guest.documentation.html.php:577
 msgid "Improving an existing translation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:573
+#: /tmp/cache/i18n/guest.documentation.html.php:583
 msgid "Opening the tool:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:576
-#: /tmp/cache/i18n/guest.documentation.html.php:595
-#: /tmp/cache/i18n/guest.documentation.html.php:615
-#: /tmp/cache/i18n/guest.documentation.html.php:624
-#: /tmp/cache/i18n/guest.documentation.html.php:632
-#: /tmp/cache/i18n/guest.documentation.html.php:638
+#: /tmp/cache/i18n/guest.documentation.html.php:586
+#: /tmp/cache/i18n/guest.documentation.html.php:605
+#: /tmp/cache/i18n/guest.documentation.html.php:625
+#: /tmp/cache/i18n/guest.documentation.html.php:634
+#: /tmp/cache/i18n/guest.documentation.html.php:642
+#: /tmp/cache/i18n/guest.documentation.html.php:648
 msgid ""
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:585
+#: /tmp/cache/i18n/guest.documentation.html.php:595
 #, php-format
 msgid ""
 "Click the button 'Edit a Translation' and choose the %s file of the language "
 "you'd like to improve:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:605
+#: /tmp/cache/i18n/guest.documentation.html.php:615
 #, php-format
 msgid "Updating the translations using 'Catalog/Update from the %s file...':"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:621
+#: /tmp/cache/i18n/guest.documentation.html.php:631
 msgid "Correct/add a missing translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:629
+#: /tmp/cache/i18n/guest.documentation.html.php:639
 msgid "Once your translations are done, save your work via the 'Save' button:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:635
+#: /tmp/cache/i18n/guest.documentation.html.php:645
 msgid ""
 "For a mysterious reason, you might have this error message, simply discard "
 "it:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:647
+#: /tmp/cache/i18n/guest.documentation.html.php:657
 #, php-format
 msgid ""
 "The %s file contains your updates. The tool automatically compile it to a %s "
 "file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:657
+#: /tmp/cache/i18n/guest.documentation.html.php:667
 msgid ""
 "If you can create a PR, create a translation issue, then a PR referencing it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:660
+#: /tmp/cache/i18n/guest.documentation.html.php:670
 msgid ""
 "In case you can not (let's say, the Git Repo is not public yet!), simply "
 "send the author the 2 files."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:663
+#: /tmp/cache/i18n/guest.documentation.html.php:673
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:668
+#: /tmp/cache/i18n/guest.documentation.html.php:678
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:679
+#: /tmp/cache/i18n/guest.documentation.html.php:689
 #, php-format
 msgid "Opening the tool, and choose the %s file."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:689
+#: /tmp/cache/i18n/guest.documentation.html.php:699
 msgid "Select the language you'd like to provide a translation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:692
+#: /tmp/cache/i18n/guest.documentation.html.php:702
 msgid "Language selection"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:700
+#: /tmp/cache/i18n/guest.documentation.html.php:710
 #, php-format
 msgid "When saving the %s and %s files, the structure has to be followed:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:711
+#: /tmp/cache/i18n/guest.documentation.html.php:721
 msgid "And the filename has to be:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:715
+#: /tmp/cache/i18n/guest.documentation.html.php:725
 msgid "Save as..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:721
+#: /tmp/cache/i18n/guest.documentation.html.php:731
 msgid "Eager for a quick win?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:727
+#: /tmp/cache/i18n/guest.documentation.html.php:737
 msgid "The most used page is by far the vote one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:730
+#: /tmp/cache/i18n/guest.documentation.html.php:740
 msgid "So, why not translate this page to quickly gain some popularity?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:739
+#: /tmp/cache/i18n/guest.documentation.html.php:749
 #, php-format
 msgid "You got it! Instead of the full %s file, just use the %s!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:85
+#: /tmp/cache/i18n/guest.faq.html.php:55
+msgid ""
+"What Scrum Masters are asking: anonymity, AI assistants, pricing, licence."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.faq.html.php:95
 #: /tmp/cache/i18n/guest.home.html.php:375
 msgid "Are the votes really anonymous?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:93
+#: /tmp/cache/i18n/guest.faq.html.php:103
 #: /tmp/cache/i18n/guest.home.html.php:383
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:96
+#: /tmp/cache/i18n/guest.faq.html.php:106
 #: /tmp/cache/i18n/guest.home.html.php:386
 msgid "The AI assistants never see who voted what either."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:99
+#: /tmp/cache/i18n/guest.faq.html.php:109
 msgid ""
 "As a scrum master, you should guess who voted what anyway. The goal of this "
 "tool is to leverage the data via a relevant chart to speak to your "
 "management."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:104
+#: /tmp/cache/i18n/guest.faq.html.php:114
 msgid ""
 "The local storage is used to avoid voting twice. Only the survey UUID is "
 "stored, not even the actual vote neither the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:109
+#: /tmp/cache/i18n/guest.faq.html.php:119
 msgid "Completing the local storage topic: the cookies."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:118
+#: /tmp/cache/i18n/guest.faq.html.php:128
 msgid "Nevertheless, scrum masters can anonymously vote too!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:126
+#: /tmp/cache/i18n/guest.faq.html.php:136
 msgid "More about the storage usage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:143
+#: /tmp/cache/i18n/guest.faq.html.php:153
 #: /tmp/cache/i18n/guest.home.html.php:402
 msgid "Can an AI assistant read my teams' data?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:151
+#: /tmp/cache/i18n/guest.faq.html.php:161
 #: /tmp/cache/i18n/guest.home.html.php:410
 msgid ""
 "Only if you connect one, and with your permissions: it sees what you see in "
 "SmileAgile, nothing more."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:154
+#: /tmp/cache/i18n/guest.faq.html.php:164
 #: /tmp/cache/i18n/guest.home.html.php:413
 msgid ""
 "Never who voted what: the results are aggregated, and the comments are given "
 "as text to analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:157
+#: /tmp/cache/i18n/guest.faq.html.php:167
 msgid ""
 "You can revoke its access at any time in My Profile, and the voters are "
 "told, on the vote page, that their comments may be analyzed with AI tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:164
+#: /tmp/cache/i18n/guest.faq.html.php:174
 msgid "More about the AI assistants"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:173
+#: /tmp/cache/i18n/guest.faq.html.php:183
 msgid "Is this a finalized product?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:181
+#: /tmp/cache/i18n/guest.faq.html.php:191
 msgid "Nope, as finalized might mean... its end of life!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:184
+#: /tmp/cache/i18n/guest.faq.html.php:194
 msgid "That being said, I use it for quite some time, along peers."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:187
+#: /tmp/cache/i18n/guest.faq.html.php:197
 msgid ""
 "It's actively maintained: the latest additions are an MCP server for your AI "
 "assistants, the sign in with Google, and a new look."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:194
+#: /tmp/cache/i18n/guest.faq.html.php:204
 msgid "See the changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:203
+#: /tmp/cache/i18n/guest.faq.html.php:213
 msgid "So, is it free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:211
+#: /tmp/cache/i18n/guest.faq.html.php:221
 msgid ""
 "Yes, and it will stay free: the team leads shouldn't have to pay to help "
 "their company."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:214
+#: /tmp/cache/i18n/guest.faq.html.php:224
 msgid "The code is open source. Nevertheless AWS is not free!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:217
+#: /tmp/cache/i18n/guest.faq.html.php:227
 msgid ""
 "A 'Become a SmileAgile sponsor' program will let the companies share the "
 "hosting costs."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:221
+#: /tmp/cache/i18n/guest.faq.html.php:231
 msgid "Go to the pricing page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:231
+#: /tmp/cache/i18n/guest.faq.html.php:241
 msgid "What is the licence?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:239
+#: /tmp/cache/i18n/guest.faq.html.php:249
 #: /tmp/cache/i18n/guest.home.html.php:348
 msgid "The code is under the"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:242
+#: /tmp/cache/i18n/guest.faq.html.php:252
 #: /tmp/cache/i18n/guest.home.html.php:351
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:245
+#: /tmp/cache/i18n/guest.faq.html.php:255
 #: /tmp/cache/i18n/guest.home.html.php:354
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:255
+#: /tmp/cache/i18n/guest.faq.html.php:265
 msgid "Any missing features?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:263
+#: /tmp/cache/i18n/guest.faq.html.php:273
 msgid "Your feedback is more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:267
+#: /tmp/cache/i18n/guest.faq.html.php:277
 msgid ""
 "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the "
 "product, especially the morale chart!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:272
+#: /tmp/cache/i18n/guest.faq.html.php:282
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:287
+#: /tmp/cache/i18n/guest.faq.html.php:297
 msgid "Who am I?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:295
+#: /tmp/cache/i18n/guest.faq.html.php:305
 msgid "Interested in knowing more about me? Here it is: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:298
+#: /tmp/cache/i18n/guest.faq.html.php:308
 msgid "Read more about the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:87
+#: /tmp/cache/i18n/guest.home.html.php:87 /tmp/cache/i18n/layout-og.html.php:80
 msgid "Keep a pulse on your team's happiness."
 msgstr ""
 
@@ -1538,8 +1551,8 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:205
-#: /tmp/cache/i18n/guest.privacy.html.php:91
-#: /tmp/cache/i18n/guest.privacy.html.php:228 /tmp/cache/i18n/user.html.php:878
+#: /tmp/cache/i18n/guest.privacy.html.php:101
+#: /tmp/cache/i18n/guest.privacy.html.php:238 /tmp/cache/i18n/user.html.php:878
 msgid "AI assistants (MCP)"
 msgstr ""
 
@@ -1823,267 +1836,273 @@ msgstr ""
 msgid "contact me."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:63
-#: /tmp/cache/i18n/guest.terms.html.php:63
+#: /tmp/cache/i18n/guest.privacy.html.php:54
+msgid ""
+"Anonymous votes, no advertising nor tracking cookie: what SmileAgile keeps, "
+"and your rights."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:73
+#: /tmp/cache/i18n/guest.terms.html.php:73
 msgid "Last update: %updated_on%"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:68
+#: /tmp/cache/i18n/guest.privacy.html.php:78
 msgid ""
 "SmileAgile measures the morale of agile teams. The votes must stay anonymous "
 "to be honest: privacy is at the heart of the product."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:75
-#: /tmp/cache/i18n/guest.privacy.html.php:122
+#: /tmp/cache/i18n/guest.privacy.html.php:85
+#: /tmp/cache/i18n/guest.privacy.html.php:132
 msgid "Who is responsible"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:79
-#: /tmp/cache/i18n/guest.privacy.html.php:147
+#: /tmp/cache/i18n/guest.privacy.html.php:89
+#: /tmp/cache/i18n/guest.privacy.html.php:157
 msgid "Voters"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:83
-#: /tmp/cache/i18n/guest.privacy.html.php:172
+#: /tmp/cache/i18n/guest.privacy.html.php:93
+#: /tmp/cache/i18n/guest.privacy.html.php:182
 msgid "Accounts"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:87
-#: /tmp/cache/i18n/guest.privacy.html.php:211
+#: /tmp/cache/i18n/guest.privacy.html.php:97
+#: /tmp/cache/i18n/guest.privacy.html.php:221
 msgid "Sign in with Google, Apple or Microsoft"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:95
-#: /tmp/cache/i18n/guest.privacy.html.php:249
+#: /tmp/cache/i18n/guest.privacy.html.php:105
+#: /tmp/cache/i18n/guest.privacy.html.php:259
 msgid "Cookies"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:99
-#: /tmp/cache/i18n/guest.privacy.html.php:276
+#: /tmp/cache/i18n/guest.privacy.html.php:109
+#: /tmp/cache/i18n/guest.privacy.html.php:286
 msgid "Who else processes the data"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:103
-#: /tmp/cache/i18n/guest.privacy.html.php:303
+#: /tmp/cache/i18n/guest.privacy.html.php:113
+#: /tmp/cache/i18n/guest.privacy.html.php:313
 msgid "How long"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:107
-#: /tmp/cache/i18n/guest.privacy.html.php:330
+#: /tmp/cache/i18n/guest.privacy.html.php:117
+#: /tmp/cache/i18n/guest.privacy.html.php:340
 msgid "Your rights"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:111
-#: /tmp/cache/i18n/guest.privacy.html.php:366 /tmp/cache/i18n/user.html.php:344
+#: /tmp/cache/i18n/guest.privacy.html.php:121
+#: /tmp/cache/i18n/guest.privacy.html.php:376 /tmp/cache/i18n/user.html.php:344
 msgid "Security"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:115
-#: /tmp/cache/i18n/guest.privacy.html.php:389
-#: /tmp/cache/i18n/guest.terms.html.php:103
-#: /tmp/cache/i18n/guest.terms.html.php:224
+#: /tmp/cache/i18n/guest.privacy.html.php:125
+#: /tmp/cache/i18n/guest.privacy.html.php:399
+#: /tmp/cache/i18n/guest.terms.html.php:113
+#: /tmp/cache/i18n/guest.terms.html.php:234
 msgid "Changes"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:127
+#: /tmp/cache/i18n/guest.privacy.html.php:137
 msgid ""
 "SmileAgile (smileagile.io) is run by Wilfried Loche, responsible for your "
 "data."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:132
+#: /tmp/cache/i18n/guest.privacy.html.php:142
 msgid "For any question or request about your data:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:152
+#: /tmp/cache/i18n/guest.privacy.html.php:162
 msgid ""
 "Voting needs no account. SmileAgile records your score and your comment, and "
 "nothing that identifies you: no name, no email, no account."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:156
+#: /tmp/cache/i18n/guest.privacy.html.php:166
 msgid "The results are always shown aggregated, never who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:164
+#: /tmp/cache/i18n/guest.privacy.html.php:174
 msgid ""
 "Your browser keeps a random code per survey (local storage), to prevent "
 "voting twice and to let you change your vote: nothing you typed."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:177
+#: /tmp/cache/i18n/guest.privacy.html.php:187
 msgid "Scrum Masters and managers have an account. SmileAgile keeps:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:182
+#: /tmp/cache/i18n/guest.privacy.html.php:192
 msgid "your name, your email and your language;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:186
+#: /tmp/cache/i18n/guest.privacy.html.php:196
 msgid "a hash of your password, never the password itself;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:190
+#: /tmp/cache/i18n/guest.privacy.html.php:200
 msgid "when your account was created, validated, and when you last signed in;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:194
+#: /tmp/cache/i18n/guest.privacy.html.php:204
 msgid ""
 "your roles, and the teams, surveys and organizations you create, with their "
 "results and comments;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:198
+#: /tmp/cache/i18n/guest.privacy.html.php:208
 msgid "the messages the administrators send you."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:203
+#: /tmp/cache/i18n/guest.privacy.html.php:213
 msgid ""
 "Your email is used to validate your account, reset your password and tell "
 "you about your account: never for advertising."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:216
+#: /tmp/cache/i18n/guest.privacy.html.php:226
 msgid ""
 "If you choose to sign in with one of them, SmileAgile receives your name, "
 "your email and the ID of your account at the provider, to recognize you. "
 "Nothing else: no contacts, no files."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:220
+#: /tmp/cache/i18n/guest.privacy.html.php:230
 msgid ""
 "SmileAgile keeps none of the provider's access tokens: it can't act on your "
 "behalf at the provider. Disconnect it at any time in My Profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:233
+#: /tmp/cache/i18n/guest.privacy.html.php:243
 msgid ""
 "If you connect an AI assistant, SmileAgile keeps its access (a personal "
 "access token, stored hashed, or a connection you approved), its scope and "
 "when it was last used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:237
+#: /tmp/cache/i18n/guest.privacy.html.php:247
 msgid ""
 "Each reading of the comments and each change made by an AI assistant is "
 "logged, for the administrators to check."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:241
+#: /tmp/cache/i18n/guest.privacy.html.php:251
 msgid ""
 "The assistant reads what you can read, with your permissions. What it does "
 "with the data then depends on its provider: check its privacy settings. "
 "Revoke its access at any time in My Profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:255
+#: /tmp/cache/i18n/guest.privacy.html.php:265
 msgid "token: you are signed in. Until you log out, 6 months at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:259
+#: /tmp/cache/i18n/guest.privacy.html.php:269
 msgid "lang: the language you chose in the footer."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:263
+#: /tmp/cache/i18n/guest.privacy.html.php:273
 msgid ""
 "social_login: during a sign in with Google, Apple or Microsoft, 10 minutes "
 "at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:268
+#: /tmp/cache/i18n/guest.privacy.html.php:278
 msgid "No advertising nor tracking cookie, and none is needed to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:282
+#: /tmp/cache/i18n/guest.privacy.html.php:292
 msgid ""
 "Amazon Web Services: the hosting, the database and the emails, in the United "
 "States (us-east-1)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:286
+#: /tmp/cache/i18n/guest.privacy.html.php:296
 msgid "Google, Apple or Microsoft: only if you sign in with them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:290
+#: /tmp/cache/i18n/guest.privacy.html.php:300
 msgid "The provider of the AI assistant you connect, if you do."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:295
+#: /tmp/cache/i18n/guest.privacy.html.php:305
 msgid "Nobody else. Your data is never sold."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:309
+#: /tmp/cache/i18n/guest.privacy.html.php:319
 msgid ""
 "Your account data: as long as your account exists. It is deleted with your "
 "account."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:313
+#: /tmp/cache/i18n/guest.privacy.html.php:323
 msgid ""
 "The votes and comments: as long as their team exists, as part of its results."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:317
+#: /tmp/cache/i18n/guest.privacy.html.php:327
 msgid "The database backups: one day."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:321
+#: /tmp/cache/i18n/guest.privacy.html.php:331
 msgid ""
 "The server's technical logs, with the IP addresses of the requests: a "
 "limited time, for security and troubleshooting. They are never linked to the "
 "votes."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:335
+#: /tmp/cache/i18n/guest.privacy.html.php:345
 msgid ""
 "You can access your data, correct it, have it deleted, get a copy of it, "
 "object to its processing or restrict it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:339
+#: /tmp/cache/i18n/guest.privacy.html.php:349
 msgid ""
 "Delete your account at any time in My Profile: your data goes with it, and "
 "your teams stay with their other owners, or are deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:344
+#: /tmp/cache/i18n/guest.privacy.html.php:354
 msgid "Write to:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:354
+#: /tmp/cache/i18n/guest.privacy.html.php:364
 msgid "You get an answer within one month."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:358
+#: /tmp/cache/i18n/guest.privacy.html.php:368
 msgid ""
 "In the European Union, you can also complain to your data protection "
 "authority."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:372
+#: /tmp/cache/i18n/guest.privacy.html.php:382
 msgid "HTTPS everywhere."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:376
+#: /tmp/cache/i18n/guest.privacy.html.php:386
 msgid "The passwords and the access tokens are stored hashed."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:380
+#: /tmp/cache/i18n/guest.privacy.html.php:390
 msgid ""
 "An administrator activates every new account, to keep fake profiles out."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:394
+#: /tmp/cache/i18n/guest.privacy.html.php:404
 msgid ""
 "This policy may change with the product: the date above tells the last "
 "update, and the significant changes are announced in the app."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:401
+#: /tmp/cache/i18n/guest.privacy.html.php:411
 #: /tmp/cache/i18n/layout.html.php:456
 #: /tmp/cache/i18n/users.signup.html.php:399
-#: src/classes/Guest/ViewsController.php:153
+#: src/classes/Guest/ViewsController.php:174
 msgid "Terms and conditions"
 msgstr ""
 
@@ -2526,125 +2545,131 @@ msgid ""
 "Inside the square brackets, the votes out of 5, followed by its comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:68
+#: /tmp/cache/i18n/guest.terms.html.php:54
+msgid ""
+"The service, your account, the acceptable use: the rules that keep the votes "
+"anonymous."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:78
 msgid ""
 "By signing up to SmileAgile, you accept these terms and conditions, and the "
 "privacy policy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:79
-#: /tmp/cache/i18n/guest.terms.html.php:114
+#: /tmp/cache/i18n/guest.terms.html.php:89
+#: /tmp/cache/i18n/guest.terms.html.php:124
 msgid "The service"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:83
-#: /tmp/cache/i18n/guest.terms.html.php:131
+#: /tmp/cache/i18n/guest.terms.html.php:93
+#: /tmp/cache/i18n/guest.terms.html.php:141
 msgid "Your account"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:87
-#: /tmp/cache/i18n/guest.terms.html.php:154
+#: /tmp/cache/i18n/guest.terms.html.php:97
+#: /tmp/cache/i18n/guest.terms.html.php:164
 msgid "Acceptable use"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:91
-#: /tmp/cache/i18n/guest.terms.html.php:181
+#: /tmp/cache/i18n/guest.terms.html.php:101
+#: /tmp/cache/i18n/guest.terms.html.php:191
 msgid "Your content"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:95
-#: /tmp/cache/i18n/guest.terms.html.php:198
+#: /tmp/cache/i18n/guest.terms.html.php:105
+#: /tmp/cache/i18n/guest.terms.html.php:208
 msgid "Liability"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:99
-#: /tmp/cache/i18n/guest.terms.html.php:211
+#: /tmp/cache/i18n/guest.terms.html.php:109
+#: /tmp/cache/i18n/guest.terms.html.php:221
 msgid "Termination"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:119
+#: /tmp/cache/i18n/guest.terms.html.php:129
 msgid ""
 "SmileAgile measures the morale of agile teams: anonymous surveys, their "
 "results and trends, and an MCP server for AI assistants."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:123
+#: /tmp/cache/i18n/guest.terms.html.php:133
 msgid ""
 "It is provided as is: its availability is not guaranteed, and its features "
 "may change. The plans are described on the Pricing page."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:137
+#: /tmp/cache/i18n/guest.terms.html.php:147
 msgid "An account is for one person, with accurate information."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:141
+#: /tmp/cache/i18n/guest.terms.html.php:151
 msgid ""
 "An administrator activates every new account. The administrators may refuse, "
 "deactivate or delete an account, f.e. a fake or an abusive profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:145
+#: /tmp/cache/i18n/guest.terms.html.php:155
 msgid ""
 "Keep your password, your personal access tokens and your connected accounts "
 "safe: you are responsible for what is done with them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:160
+#: /tmp/cache/i18n/guest.terms.html.php:170
 msgid ""
 "Never try to find out who voted what: the votes are anonymous, on purpose."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:164
+#: /tmp/cache/i18n/guest.terms.html.php:174
 msgid ""
 "No illegal, hateful or abusive content, in the teams, the surveys or the "
 "comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:168
+#: /tmp/cache/i18n/guest.terms.html.php:178
 msgid ""
 "No attack, no overload, no automated use beyond the API and the MCP server, "
 "within their limits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:172
+#: /tmp/cache/i18n/guest.terms.html.php:182
 msgid ""
 "The AI assistants you connect act with your permissions, under your "
 "responsibility."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:186
+#: /tmp/cache/i18n/guest.terms.html.php:196
 msgid ""
 "The teams, surveys and comments belong to their authors. You let SmileAgile "
 "store and show them, only to provide the service."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:190
+#: /tmp/cache/i18n/guest.terms.html.php:200
 msgid ""
 "The team's owners read the comments of their team, and are responsible for "
 "how they use them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:203
+#: /tmp/cache/i18n/guest.terms.html.php:213
 msgid ""
 "Within the limits of the law, SmileAgile is not liable for indirect damages, "
 "nor for the loss of data or of business. Export your teams' data regularly "
 "if it matters to you."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:216
+#: /tmp/cache/i18n/guest.terms.html.php:226
 msgid ""
 "You can stop using SmileAgile at any time, and delete your account in My "
 "Profile. SmileAgile may close an account that breaks these terms."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:229
+#: /tmp/cache/i18n/guest.terms.html.php:239
 msgid ""
 "These terms may change with the product: the date above tells the last "
 "update, and the significant changes are announced in the app."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:243
+#: /tmp/cache/i18n/guest.terms.html.php:253
 msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
 msgstr ""
 
@@ -2661,11 +2686,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:253 /tmp/cache/i18n/layout.html.php:255
 msgid "SmileAgile.io: Home"
-msgstr ""
-
-#: /tmp/cache/i18n/layout.html.php:281
-#: src/classes/Guest/ViewsController.php:191
-msgid "Pricing"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:316
