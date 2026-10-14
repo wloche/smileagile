@@ -240,18 +240,6 @@ msgstr ""
 "En espérant ne pas affecter ton moral, il semblerait que ce chemin ne te soit pas "
 "autorisé !"
 
-#: /tmp/cache/i18n/guest.about.html.php:53 /tmp/cache/i18n/guest.about.html.php:68
-msgid "About this product"
-msgstr "À propos de ce produit"
-
-#: /tmp/cache/i18n/guest.about.html.php:57 /tmp/cache/i18n/guest.about.html.php:213
-msgid "About the author"
-msgstr "À propos de l'auteur"
-
-#: /tmp/cache/i18n/guest.about.html.php:75
-msgid "Genesis"
-msgstr "Genèse"
-
 #: /tmp/cache/i18n/guest.about.html.php:80
 msgid ""
 "Informally inquiring the mood of my teams, has always been one of my 'management' "
@@ -275,21 +263,6 @@ msgid ""
 msgstr ""
 "J’avais certes une idée précise de chaque équipe et des desiderata individuels, je "
 "n’avais aucune données tangible pour les défendre auprès de ma hiérarchie."
-
-#: /tmp/cache/i18n/guest.about.html.php:93
-msgid "Data requested"
-msgstr "Données requises"
-
-#: /tmp/cache/i18n/guest.about.html.php:101
-#, php-format
-msgid "New country (the USA %s), new company (%s), I needed official data."
-msgstr ""
-"Nouveau pays (les États-Unis %s), nouvelle entreprise (%s), j’avais besoin de "
-"données."
-
-#: /tmp/cache/i18n/guest.about.html.php:112
-msgid "Beyond the data, I was missing the trend on my teams' mood."
-msgstr "Au delà des données, il me manquait la tendance du moral de mes équipes."
 
 #: /tmp/cache/i18n/guest.about.html.php:120
 #, php-format
@@ -324,16 +297,6 @@ msgstr ""
 "Par ailleurs, le graphique met en exergue la frustration de l’équipe. Cela devient "
 "un outil persuasif auprès de la hiérarchie."
 
-#: /tmp/cache/i18n/guest.about.html.php:145
-msgid "This product"
-msgstr "Ce produit"
-
-#: /tmp/cache/i18n/guest.about.html.php:153
-#, php-format
-msgid "Why creating a product if %s and Excel work well, you might wonder..."
-msgstr ""
-"Tu pourrait te demander pourquoi créer un produit si %s et Excel fonctionnent..."
-
 #: /tmp/cache/i18n/guest.about.html.php:164
 msgid ""
 "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet "
@@ -351,109 +314,9 @@ msgstr ""
 "En tant qu’utilisateur de %s, j’adore vérifier ma courbe avec notamment la largeur "
 "du spectre, qui été également difficile à avoir sous Excel."
 
-#: /tmp/cache/i18n/guest.about.html.php:183
-msgid "Eventually, I guess I missed coding!"
-msgstr "Enfin, je suppose que j’avais envie de coder !"
-
 #: /tmp/cache/i18n/guest.about.html.php:191
 msgid "More about the product"
 msgstr "Plus à propos du produit"
-
-#: /tmp/cache/i18n/guest.about.html.php:200
-msgid "Here it is!"
-msgstr "C'est ici !"
-
-#: /tmp/cache/i18n/guest.about.html.php:231
-msgid "Program Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:235
-msgid "Engineering Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:239
-msgid "Software Development"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:243
-msgid "iOS Apps"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:247
-msgid "Android Apps"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:251
-msgid "Mobile Computing"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:255
-msgid "Cloud Computing/SaaS"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:259
-msgid "Risk Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:263
-msgid "DevOps Team Leadership"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:267
-msgid "Project Management Tools"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:271
-msgid "Multicultural Team Leadership"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:275
-msgid "Diversity"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:279
-msgid "QA, Testing & Documentation"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:283
-msgid "Product Vision & Roadmap"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:287
-msgid "Agile, Waterfall & Kanban Development Methodology"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:291
-msgid "Traffic Management & Analysis"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:295
-msgid "Service Oriented Architecture (SOA)"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:299
-msgid "Leading Onshore & Offshore Teams"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:303
-msgid "Development Standards"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:307
-msgid "Employee Engagement"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:311
-msgid "Employee Retention"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:318
-msgid "More about me"
-msgstr "Plus à propos de moi"
-
-#: /tmp/cache/i18n/guest.about.html.php:322
-msgid "Feel free to contact me: "
-msgstr "N’hésite pas à me contacter : "
 
 #: /tmp/cache/i18n/guest.about.html.php:327 /tmp/cache/i18n/guest.contact.html.php:95
 msgid "LinkedIn profile"
@@ -4218,3 +4081,151 @@ msgstr "Un outil simple et anonyme pour les Scrum Masters : suis le moral de tes
 
 msgid "What's new in SmileAgile, release after release."
 msgstr "Les nouveautés de SmileAgile, version après version."
+
+#. About: the product's story
+msgid "About SmileAgile"
+msgstr "À propos de SmileAgile"
+
+msgid "Built by an Agile leader to close a real data gap: turning team morale into insights for leadership."
+msgstr "Conçu par un leader Agile pour combler un manque crucial de données : transformer le moral des équipes en indicateurs stratégiques pour la direction."
+
+msgid "Why This Product Exists"
+msgstr "Pourquoi ce produit existe"
+
+#, php-format
+msgid "Informally measuring my teams' mood has always been one of my management pillars. But when I joined %s in the USA, I hit a roadblock:"
+msgstr "Prendre informellement la température de mes équipes a toujours été l'un de mes piliers de management. Mais en rejoignant %s aux États-Unis, je me suis heurté à un obstacle :"
+
+msgid "I had no data to back me up when advocating for my teams with leadership."
+msgstr "je n'avais aucune donnée pour défendre mes équipes auprès de la direction."
+
+msgid "Data changes the conversation with leadership: from gut feeling to actionable strategy."
+msgstr "Les données changent la conversation avec la direction : de l'intuition à une stratégie concrète."
+
+msgid "The Manual Bottleneck"
+msgstr "Le goulot d'étranglement manuel"
+
+#, php-format
+msgid "I started a biweekly happiness survey with %s, then compiled the results in an Excel sheet."
+msgstr "J'ai lancé un sondage d'humeur toutes les deux semaines avec %s, puis compilé les résultats dans un fichier Excel."
+
+msgid "Discussing the trend with the team helped us counter any downhill shift early, and the chart pinpointed the team's frustrations for leadership."
+msgstr "Discuter de la tendance avec l'équipe nous a aidés à contrer tôt toute baisse, et le graphique mettait en évidence les frustrations de l'équipe pour la direction."
+
+msgid "But the process was tedious, and Excel could never show the votes and their trend on the same chart."
+msgstr "Mais le processus était fastidieux, et Excel n'a jamais su montrer les votes et leur tendance sur un même graphique."
+
+msgid "Completing the Vision: the AI Copilot"
+msgstr "La vision achevée : le copilote IA"
+
+msgid "The goal was never just to collect data, but to make acting on it effortless. The MCP server, new in 1.2, completes that vision."
+msgstr "Le but n'a jamais été de simplement collecter des données, mais de permettre d'agir sans effort. Le serveur MCP, nouveau en 1.2, achève cette vision."
+
+msgid "Connect your AI assistant (Claude, ChatGPT, Cursor...): it reads your teams' morale trends and the anonymous comments, and prepares your retrospectives, health checks and reports when you ask it to. Scrum Masters get their time back for what matters most: their people."
+msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) : il lit les tendances du moral de tes équipes et les commentaires anonymes, et prépare tes rétrospectives, bilans de santé et rapports quand tu le lui demandes. Les Scrum Masters retrouvent du temps pour l'essentiel : leurs équipes."
+
+msgid "SmileAgile brings together 100% anonymous votes, trend charts and AI assistants. Built by an engineer who missed coding."
+msgstr "SmileAgile réunit des votes 100 % anonymes, des graphiques de tendance et des assistants IA. Créé par un ingénieur à qui le code manquait."
+
+msgid "A native of France, shaped by years in India, now living in Chicago: I value diversity, global collaboration and transparent communication."
+msgstr "Originaire de France, forgé par des années en Inde et résidant désormais à Chicago : j'attache une grande importance à la diversité, à la collaboration internationale et à la communication transparente."
+
+msgid "I am an innovator who never gives up, fueled by countless cups of tea."
+msgstr "Je suis un innovateur qui n'abandonne jamais, stimulé par d'innombrables tasses de thé."
+
+msgid "Connect on LinkedIn"
+msgstr "Me suivre sur LinkedIn"
+
+msgid "Email me"
+msgstr "M'écrire"
+
+#. About: the author, from his resume
+msgid "Enterprise Delivery Leader, B2B SaaS Pricing & AI"
+msgstr "Responsable de la delivery en entreprise, B2B SaaS Pricing & IA"
+
+msgid "A delivery leader who turns complex enterprise programs into on-time, on-budget go-lives, with people-first teams across continents."
+msgstr "Un leader de projets qui délivre des programmes d'entreprise complexes en lancements réussis, respectant les délais et les budgets, grâce à des équipes transcontinentales axées sur l'humain."
+
+msgid "Experience"
+msgstr "Expérience"
+
+msgid "Delivery Services Manager, B2B SaaS Pricing & AI"
+msgstr "Delivery Services Manager, B2B SaaS Pricing & IA"
+
+msgid "Enterprise pricing and AI agents programs across the Americas; grew the delivery team up to 18 people."
+msgstr "Des programmes de pricing et d'agents IA pour les entreprises des Amériques ; une équipe de delivery jusqu'à 18 personnes."
+
+msgid "Project Manager, Scrum Master & Agile Coach"
+msgstr "Chef de projet, Scrum Master et coach Agile"
+
+msgid "Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets halved within a month."
+msgstr "Applications web, iOS et Android : 7 équipes sur 3 continents ; les tickets reportés divisés par deux en un mois."
+
+msgid "Scrum Master, iOS & Android Apps"
+msgstr "Scrum Master, applications iOS et Android"
+
+msgid "The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; created SmileAgile."
+msgstr "Les applications BMW et MINI dans 44 pays, jusqu'à 25 personnes dans 5 équipes ; la création de SmileAgile."
+
+msgid "Program Manager & Scrum Master"
+msgstr "Program Manager et Scrum Master"
+
+msgid "India"
+msgstr "Inde"
+
+msgid "Doubled the output per developer in 9 months, and the release cadence in 6 months."
+msgstr "La production par développeur doublée en 9 mois, et la cadence de livraison en 6 mois."
+
+msgid "Program Manager, Engineering Manager & Software Architect"
+msgstr "Program Manager, Engineering Manager et architecte logiciel"
+
+msgid "India and France"
+msgstr "Inde et France"
+
+msgid "SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving to Scrum."
+msgstr "Des plateformes SaaS de RH et de paie ; une vélocité de livraison de +300 % en 7 mois, en passant à Scrum."
+
+msgid "Follow my rides on Strava"
+msgstr "Suivre mes sorties sur Strava"
+
+msgid "Core Competencies"
+msgstr "Compétences clés"
+
+msgid "People-First Delivery & Team Leadership"
+msgstr "Delivery et leadership centrés sur l'humain"
+
+msgid "Multicultural Team Leadership"
+msgstr "Leadership d'équipes multiculturelles"
+
+msgid "Agile Coaching"
+msgstr "Coaching Agile"
+
+msgid "Enterprise B2B SaaS Pricing & AI"
+msgstr "Pricing et IA SaaS B2B en entreprise"
+
+msgid "Partner-Led Implementation Governance"
+msgstr "Gouvernance d'implémentations menées par des partenaires"
+
+msgid "Cloud Computing (AWS) / SaaS Platforms"
+msgstr "Cloud (AWS) et plateformes SaaS"
+
+msgid "Risk Management & Data-Driven Delivery Insights"
+msgstr "Gestion des risques et pilotage par les données"
+
+msgid "Leading Onshore, Offshore & Partner Teams"
+msgstr "Direction d'équipes onshore, offshore et partenaires"
+
+msgid "Executive & SteerCo Governance"
+msgstr "Gouvernance de direction et comités de pilotage"
+
+msgid "Development Standards & Technical Debt Remediation"
+msgstr "Standards de développement et résorption de la dette technique"
+
+msgid "Customer Success & Time-to-Value"
+msgstr "Succès client et rapidité de mise en valeur"
+
+msgid "Certified Scrum Master (CSM)"
+msgstr "Certified Scrum Master (CSM)"
+
+msgid "Master's degree in Computer Science and Management, Polytech Montpellier"
+msgstr "Master en informatique et gestion, Polytech Montpellier"

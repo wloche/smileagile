@@ -10,10 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - A better morale chart UI
 
-## [1.4.1] - 2026-10-xx
+## [1.4.x] - 2026-10-14
 
 ### Added
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
+
+### Changed
+- [#1024]: Rebranding: refresh /views/guest/about by @wloche | SEO, UX, documentation, enhancement
 
 ## [1.4.0] - 2026-10-14
 > - Rebranding

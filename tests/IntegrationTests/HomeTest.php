@@ -213,6 +213,28 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * About: the product's story and its author, their anchors kept (f.e. the FAQ's "Who am I?" links #about-author),
+     * the author's links, in both languages
+     */
+    #[Test]
+    public function about(): void
+    {
+        foreach (['en' => 'Why This Product Exists', 'fr' => 'Pourquoi ce produit existe'] as $language => $heading) {
+            $page = (string) self::guest()->get('/views/guest/about?lang=' . $language)->getBody();
+
+            $this->assertStringContainsString('id="about-product"', $page, $language);
+            $this->assertStringContainsString('id="about-author"', $page, $language);
+            $this->assertStringContainsString($heading, $page, $language);
+            $this->assertStringContainsString('href="https://www.linkedin.com/in/loche/"', $page, $language);
+            $this->assertStringContainsString('href="mailto:' . \Core\Env::getFeedbackEmail() . '?subject=', $page, $language);
+            $this->assertStringContainsString('<strong>BMW Technology Corporation</strong>', $page, $language);
+            $this->assertStringContainsString('href="https://www.strava.com/athletes/wloche"', $page, $language);
+            $this->assertStringContainsString('class="about-timeline', $page, $language);
+        }
+        $this->assertStringContainsString('href="/views/guest/about#about-author"', (string) self::guest()->get('/views/guest/faq')->getBody(), 'The FAQ links the author');
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client

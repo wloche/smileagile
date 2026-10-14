@@ -1,135 +1,127 @@
 {#
-About
+About: the product's story (#about-product), its author (#about-author)
 #}
 {% extends "layout.html" %}
 
 {% block content %}
-<article class="panel is-link toc">
-    <a class="panel-block" href="#about-product">{% trans "About this product" %}</a>
-    <a class="panel-block" href="#about-author">{% trans "About the author" %}</a>
-</article>
+<div class="columns is-centered mb-5">
+    <div class="column is-8 has-text-centered">
+        <h1 class="title is-1 is-size-2-mobile">{% trans "About SmileAgile" %}</h1>
+        <p class="subtitle is-5">{% trans "Built by an Agile leader to close a real data gap: turning team morale into insights for leadership." %}</p>
+    </div>
+</div>
 
-<div class="columns is-desktop">
-    <div class="column">
+<div class="columns is-desktop is-variable is-8">
+    {#- The product's story -#}
+    <div class="column is-7-desktop" id="about-product">
+        <h2 class="title is-3"><i class="fas fa-seedling has-text-success" aria-hidden="true"></i> {% trans "Why This Product Exists" %}</h2>
+        <p>
+            {% set bmw %}<strong>BMW Technology Corporation</strong>{% endset %}
+            {% set roadblock %}{% trans "Informally measuring my teams' mood has always been one of my management pillars. But when I joined %s in the USA, I hit a roadblock:" %}{% endset %}
+            {{ roadblock|trim|format(bmw)|raw }}
+            <strong>{% trans "I had no data to back me up when advocating for my teams with leadership." %}</strong>
+        </p>
+        <blockquote class="is-success">{% trans "Data changes the conversation with leadership: from gut feeling to actionable strategy." %}</blockquote>
 
-        <article class="message is-info" id="about-product">
-            <div class="message-header">
-                {% trans "About this product" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p class="subtitle is-4">{% trans "Genesis" %}</p>
-                    <p>
-                        {% trans "Informally inquiring the mood of my teams, has always been one of my 'management' pillars." %}
-                        {% trans "That started with some~ish beers at the pubs then I had some official budget for the teams lunch: a revolution for some companies!" %}
-                        {% trans "Though I had a clear picture of the team and desiderata from each individuals, I had no data to back me up when debating with my managers." %}
-                    </p>
-                </div>
-                <div class="content">
-                    <p class="subtitle is-4">{% trans "Data requested" %}</p>
-                    <p>
-                        {% set newCountryNewCompany %}
-                        {% trans "New country (the USA %s), new company (%s), I needed official data." %}
-                        {% endset %}
-                        {{ var|default(newCountryNewCompany|trans|format('<i class="fas fa-flag-usa"></i>', '<i class="fas fa-car"></i> <a href="https://www.bmwgroup.com/" target="_blank">BMW</a>'))|raw }}
-                    </p>
-                    <blockquote class="is-success">{% trans "Beyond the data, I was missing the trend on my teams' mood." %}</blockquote>
-                    <p>
-                        {% set surveyMonkey %}
-                        {% trans "I started officially asking my team via a biweekly survey via %s, then I was compiling the results on an Excel Sheet." %}
-                        {% endset %}
-                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
+        <h3 class="title is-4 mt-5">{% trans "The Manual Bottleneck" %}</h3>
+        <p>
+            {% set surveyMonkey %}<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>{% endset %}
+            {% set survey %}{% trans "I started a biweekly happiness survey with %s, then compiled the results in an Excel sheet." %}{% endset %}
+            {{ survey|trim|format(surveyMonkey)|raw }}
+            {% trans "Discussing the trend with the team helped us counter any downhill shift early, and the chart pinpointed the team's frustrations for leadership." %}
+            {% trans "But the process was tedious, and Excel could never show the votes and their trend on the same chart." %}
+        </p>
 
-                        {% trans "Patty helped me with the perfect wording! The happiness survey quickly became an happy routine." %}
-                        {% trans "Discussing with the team of the trend and how to counter any downhill shifting has been fruitful." %}
-                        {% trans "Furthermore, the chart pinpoint the team's frustration. It becomes a powerful tool to reach out the leadership management." %}
-                    </p>
-                </div>
+        <div class="ai-feature-card mt-5">
+            <h4 class="title is-5 mb-2"><i class="fas fa-robot has-text-ai" aria-hidden="true"></i> {% trans "Completing the Vision: the AI Copilot" %}</h4>
+            <p class="mb-3">{% trans "The goal was never just to collect data, but to make acting on it effortless. The MCP server, new in 1.2, completes that vision." %}</p>
+            <p>{% trans "Connect your AI assistant (Claude, ChatGPT, Cursor...): it reads your teams' morale trends and the anonymous comments, and prepares your retrospectives, health checks and reports when you ask it to. Scrum Masters get their time back for what matters most: their people." %}</p>
+        </div>
 
-                <div class="content">
-                    <p class="subtitle is-4">{% trans "This product" %}</p>
-                    <p>
-                        {% set surveyMonkey %}
-                        {% trans "Why creating a product if %s and Excel work well, you might wonder..." %}
-                        {% endset %}
-                        {{ var|default(surveyMonkey|trans|format('<a href="https://www.surveymonkey.com/" rel="noreferrer" target="_blank">SurveyMonkey</a>'))|raw }}
-
-                        {% trans "Well, first of, for any reasons, I've never been able to get on the same Excel Sheet a bubble chart and the trend." %}
-
-                        {% set strava %}
-                        {% trans "As a user of %s, I love to see the trend with the 'width' of the spectrum, which also was difficult to get via Excel." %}
-                        {% endset %}
-                        {{ var|default(strava|trans|format('<a href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank" class="strava"><i class="fab fa-strava"></i> Strava</a>'))|raw }}
-
-                        {% trans "Eventually, I guess I missed coding!" %}
-                    </p>
-                </div>
-
-                <div class="content">
-                    <p class="subtitle is-4">{% trans "More about the product" %}</p>
-
-                    <a class="button is-link" href="/views/guest/documentation#product">
-                        <span class="icon">
-                          <i class="fas fa-images"></i>
-                        </span>
-                        <span>{% trans "Here it is!" %}</span>
-                    </a>
-                </div>
-            </div>
-        </article>
+        <p class="mt-5">{% trans "SmileAgile brings together 100% anonymous votes, trend charts and AI assistants. Built by an engineer who missed coding." %}</p>
+        <p class="mt-4">
+            <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}#product">
+                <span class="icon" aria-hidden="true"><i class="fas fa-images"></i></span>
+                <span>{% trans "More about the product" %}</span>
+            </a>
+        </p>
     </div>
 
-    <div class="column">
-        <article class="message is-info" id="about-author">
-            <div class="message-header">
-                {% trans "About the author" %}
+    {#- The author (his resume, short: no phone, no client's figures) -#}
+    <div class="column is-5-desktop">
+        <div class="box p-5 about-author" id="about-author">
+            <h2 class="title is-4 mb-2">Wilfried Loche</h2>
+            <p class="subtitle is-6 has-text-primary mb-4">{% trans "Enterprise Delivery Leader, B2B SaaS Pricing & AI" %}</p>
+
+            <div class="content">
+                <p>{% trans "A delivery leader who turns complex enterprise programs into on-time, on-budget go-lives, with people-first teams across continents." %}</p>
+                <p>{% trans "A native of France, shaped by years in India, now living in Chicago: I value diversity, global collaboration and transparent communication." %}</p>
+                <blockquote class="is-success">{% trans "I am an innovator who never gives up, fueled by countless cups of tea." %}</blockquote>
             </div>
-            <div class="message-body">
-                <div class="content">
-                    <p class="subtitle is-4">Wilfried Loche</p>
-                    <p class="is-spaced">As a dynamic, highly motivated and technically talented IT professional I have a history of success translating a technical vision into actionable development plans and leading teams to achieve ambitious goals. I am a dedicated, innovative DevOps professional and a hard worker who values diversity. I expect a lot from myself and my team. I bring transparent communication and a good humored, positive attitude to everything I do from leading highly effective development teams to acting as team captain of the Bike to Work event.</p>
-                    <blockquote class="is-success">I am an innovator who never gives up, fueled by countless cups of tea.</blockquote>
-                    <p class="is-spaced">In my most recent role as Scrum Master at BMW Technologies, I created Smile Agile, a tool for measuring team satisfaction to improve retention by identifying emerging trends after each sprint.</p>
-                    <p class="is-spaced">As a native of France who lives in Chicago and has worked for Expedia in India, I have an appreciation of different perspectives, respect the value of global collaboration and have an ability to transcend cultural barriers. I have a well-deserved reputation as a tolerant, proactive team leader and an insightful mentor.</p>
-                    <blockquote class="is-success">Together, we can accomplish more!</blockquote>
-                    <p>I have had the honor of leading some truly exceptional teams, including increasing team productivity 100% over 9 months and accelerating delivery cadence 100% in 6 months at Expedia by creating a positive, highly collaborative environment and modeling a robust work ethic that inspires teams to overachieve goals.</p>
-                </div>
-                <div>
-                    <p class="subtitle is-4">Strengths</p>
-                    <div class="tags">
-                        <span class="tag is-primary is-light">{% trans "Program Management" %}</span>
-                        <span class="tag is-primary">{% trans "Engineering Management" %}</span>
-                        <span class="tag is-primary">{% trans "Software Development" %}</span>
-                        <span class="tag is-info is-light">{% trans "iOS Apps" %}</span>
-                        <span class="tag is-info is-light">{% trans "Android Apps" %}</span>
-                        <span class="tag is-primary is-light">{% trans "Mobile Computing" %}</span>
-                        <span class="tag is-primary">{% trans "Cloud Computing/SaaS" %}</span>
-                        <span class="tag is-primary">{% trans "Risk Management" %}</span>
-                        <span class="tag is-primary">{% trans "DevOps Team Leadership" %}</span>
-                        <span class="tag is-primary">{% trans "Project Management Tools" %}</span>
-                        <span class="tag is-primary">{% trans "Multicultural Team Leadership" %}</span>
-                        <span class="tag is-primary">{% trans "Diversity" %}</span>
-                        <span class="tag is-info is-light">{% trans "QA, Testing & Documentation" %}</span>
-                        <span class="tag is-primary">{% trans "Product Vision & Roadmap" %}</span>
-                        <span class="tag is-primary">{% trans "Agile, Waterfall & Kanban Development Methodology" %}</span>
-                        <span class="tag is-info is-light">{% trans "Traffic Management & Analysis" %}</span>
-                        <span class="tag is-info is-light">{% trans "Service Oriented Architecture (SOA)" %}</span>
-                        <span class="tag is-primary">{% trans "Leading Onshore & Offshore Teams" %}</span>
-                        <span class="tag is-info is-light">{% trans "Development Standards" %}</span>
-                        <span class="tag is-primary">{% trans "Employee Engagement" %}</span>
-                        <span class="tag is-primary">{% trans "Employee Retention" %}</span>
-                    </div>
-                </div>
-                <div>
-                    <p class="subtitle is-4">{% trans "More about me" %}</p>
-                    <p>{% trans "Feel free to contact me: " %}</p>
-                    <ul class="contact-list">
-                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
-                        <li><i class="fas fa-at"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
-                    </ul>
-                </div>
+
+            <h3 class="about-section-title">{% trans "Experience" %}</h3>
+            <ul class="about-timeline mb-4">
+                <li>
+                    <strong>{% trans "Delivery Services Manager, B2B SaaS Pricing & AI" %}</strong>
+                    <span class="about-timeline-where">Pricefx · 2023–2026</span>
+                    {% trans "Enterprise pricing and AI agents programs across the Americas; grew the delivery team up to 18 people." %}
+                </li>
+                <li>
+                    <strong>{% trans "Project Manager, Scrum Master & Agile Coach" %}</strong>
+                    <span class="about-timeline-where">SpotOn · 2020–2023</span>
+                    {% trans "Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets halved within a month." %}
+                </li>
+                <li>
+                    <strong>{% trans "Scrum Master, iOS & Android Apps" %}</strong>
+                    <span class="about-timeline-where">BMW Technology Corporation · 2017–2020</span>
+                    {% trans "The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; created SmileAgile." %}
+                </li>
+                <li>
+                    <strong>{% trans "Program Manager & Scrum Master" %}</strong>
+                    <span class="about-timeline-where">Expedia · {% trans "India" %} · 2014–2016</span>
+                    {% trans "Doubled the output per developer in 9 months, and the release cadence in 6 months." %}
+                </li>
+                <li>
+                    <strong>{% trans "Program Manager, Engineering Manager & Software Architect" %}</strong>
+                    <span class="about-timeline-where">ADP · {% trans "India and France" %} · 2004–2014</span>
+                    {% trans "SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving to Scrum." %}
+                </li>
+            </ul>
+
+            <div class="buttons">
+                <a class="button is-link is-light is-fullwidth" href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank">
+                    <span class="icon" aria-hidden="true"><i class="fab fa-linkedin"></i></span>
+                    <span>{% trans "Connect on LinkedIn" %}</span>
+                </a>
+                {% set emailMe %}{% trans "Email me" %}{% endset %}
+                {% include 'contact-me.html' with {label: emailMe|trim, link_class: 'button is-light is-fullwidth'} %}
+                <a class="button is-light is-fullwidth" href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank">
+                    <span class="icon strava" aria-hidden="true"><i class="fab fa-strava"></i></span>
+                    <span>{% trans "Follow my rides on Strava" %}</span>
+                </a>
             </div>
-        </article>
+
+            <hr class="my-4">
+            <h3 class="about-section-title">{% trans "Core Competencies" %}</h3>
+            <div class="tags">
+                <span class="tag is-primary is-light">{% trans "People-First Delivery & Team Leadership" %}</span>
+                <span class="tag is-primary is-light">{% trans "Multicultural Team Leadership" %}</span>
+                <span class="tag is-primary is-light">{% trans "Agile Coaching" %}</span>
+                <span class="tag is-primary is-light">{% trans "Enterprise B2B SaaS Pricing & AI" %}</span>
+                <span class="tag is-primary is-light">{% trans "Partner-Led Implementation Governance" %}</span>
+                <span class="tag is-primary is-light">{% trans "Cloud Computing (AWS) / SaaS Platforms" %}</span>
+                <span class="tag is-primary is-light">{% trans "Risk Management & Data-Driven Delivery Insights" %}</span>
+                <span class="tag is-primary is-light">{% trans "Leading Onshore, Offshore & Partner Teams" %}</span>
+                <span class="tag is-primary is-light">{% trans "Executive & SteerCo Governance" %}</span>
+                <span class="tag is-primary is-light">{% trans "Development Standards & Technical Debt Remediation" %}</span>
+                <span class="tag is-primary is-light">{% trans "Customer Success & Time-to-Value" %}</span>
+            </div>
+            <p class="is-size-7 mt-3">
+                <i class="fas fa-certificate has-text-success" aria-hidden="true"></i> {% trans "Certified Scrum Master (CSM)" %}
+                ·
+                <i class="fas fa-graduation-cap has-text-primary" aria-hidden="true"></i> {% trans "Master's degree in Computer Science and Management, Polytech Montpellier" %}
+            </p>
+        </div>
     </div>
 </div>
 {% endblock %}
