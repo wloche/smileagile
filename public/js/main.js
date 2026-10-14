@@ -119,9 +119,6 @@ class Main {
         $('#theme').removeClass(theme === "light" ? "dark" : "light");
         $('#theme').addClass(theme);
 
-        const src = $('.navbar-brand img').attr('src');
-        $('.navbar-brand img').attr('src', src.replace(/(dark)|(light)/, theme));
-
         let jqxhr = $.ajax({
             url: "/api/users/current",
             type: "PATCH",
