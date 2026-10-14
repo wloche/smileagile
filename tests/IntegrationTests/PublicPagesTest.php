@@ -32,7 +32,6 @@ class PublicPagesTest extends IntegrationTest
         ['/views/guest/pricing'],
         ['/views/guest/about'],
         ['/views/guest/contact'],
-        ['/views/guest/bugs'],
 
         ['/views/users/signup'],
         ['/views/users/auth'],

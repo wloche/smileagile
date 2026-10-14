@@ -1,0 +1,23 @@
+{#
+"Contact me": an email for the general feedback and the ideas (contact_feedback), its subject and body prefilled; the
+bugs have their own: report-issue.html
+- label: the link's text, "Contact me" by default
+- with_icon: the envelope in the link (a Bulma icon), true by default; false in a list with its own icons
+#}
+{%- set subject -%}{% trans "[SmileAgile Feedback] General Inquiry & Ideas" %}{%- endset -%}
+{#- The body, line by line: Twig drops the line break after a tag -#}
+{%- set hello -%}{% trans "Hi Webmaster," %}{%- endset -%}
+{%- set intro -%}{% trans "I've been using SmileAgile with my team and wanted to reach out!" %}{%- endset -%}
+{%- set feedback -%}{% trans "--- YOUR FEEDBACK ---" %}{%- endset -%}
+{%- set love -%}{% trans "* What I love about the product so far: " %}{%- endset -%}
+{%- set wish -%}{% trans "* Features or improvements I would love to see: " %}{%- endset -%}
+{%- set team -%}{% trans "--- TEAM CONTEXT (OPTIONAL) ---" %}{%- endset -%}
+{%- set role -%}{% trans "* My Role (e.g., Scrum Master, Product Owner, Developer): " %}{%- endset -%}
+{%- set size -%}{% trans "* Approximate Team Size: " %}{%- endset -%}
+{%- set cheers -%}{% trans "Cheers!" %}{%- endset -%}
+{%- set body = [hello, '', intro, '', feedback, love, wish, '', team, role, size, '', cheers]|join("\n") -%}
+{%- set contactMe -%}{% trans "Contact me" %}{%- endset -%}
+<a href="mailto:{{ feedbackEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}">
+    {%- if with_icon ?? true %}<span class="icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>{% endif -%}
+    {{ label|default(contactMe) }}</a>
+{#- No line break after the link: it's within a sentence (the footer's "by ...") -#}

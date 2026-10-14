@@ -144,7 +144,8 @@ class UserTest extends IntegrationTest
             $this->fail("Expected a 404 error ");
         } catch (BadResponseException $e) {
             $this->assertEquals(416, $e->getCode());
-            $this->assertStringContainsString('{"location":', $e->getMessage());
+            $location = json_decode((string) $e->getResponse()->getBody(), true)['location'] ?? null;
+            $this->assertSame('/views/users/account-workflow/' . $user->getUuid(), $location, 'The account workflow: the email to validate');
         }
         $this->resetUserId();
     }
