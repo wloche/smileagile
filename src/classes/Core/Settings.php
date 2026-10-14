@@ -100,6 +100,9 @@ final class Settings implements \ArrayAccess
             'name'    => 'Webmaster',
             'subject' => 'SmileAgile'
         ],
+        'contact_support' => [
+            'email' => 'wilfried.wl.loche+smileagile@gmail.com' // The bug reports: "Report an issue" (footer, FAQ)
+        ],
         'mail' => [
             'host' => 'email-smtp.us-east-1.amazonaws.com',
             'port' => 587,

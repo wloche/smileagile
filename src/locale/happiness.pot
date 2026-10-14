@@ -2,8 +2,8 @@
 msgid "The SmileAgile.io Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:100 /tmp/cache/i18n/layout.html.php:413
-#: src/classes/Guest/ViewsController.php:252
+#: /tmp/cache/i18n/changelog.html.php:100 /tmp/cache/i18n/layout.html.php:435
+#: src/classes/Guest/ViewsController.php:234
 msgid "Changelog"
 msgstr ""
 
@@ -56,7 +56,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
-#: /tmp/cache/i18n/layout.html.php:250 src/classes/Guest/ViewsController.php:79
+#: /tmp/cache/i18n/layout.html.php:275 src/classes/Guest/ViewsController.php:61
 msgid "Documentation"
 msgstr ""
 
@@ -67,8 +67,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
-#: /tmp/cache/i18n/layout.html.php:262
-#: src/classes/Guest/ViewsController.php:227
+#: /tmp/cache/i18n/layout.html.php:287
+#: src/classes/Guest/ViewsController.php:209
 msgid "About"
 msgstr ""
 
@@ -80,8 +80,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:147
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:107
-#: /tmp/cache/i18n/guest.terms.html.php:237 /tmp/cache/i18n/layout.html.php:268
-#: src/classes/Guest/ViewsController.php:190
+#: /tmp/cache/i18n/guest.terms.html.php:237 /tmp/cache/i18n/layout.html.php:293
+#: src/classes/Guest/ViewsController.php:172
 msgid "Contact"
 msgstr ""
 
@@ -99,7 +99,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:73
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
-#: /tmp/cache/i18n/layout.html.php:417 src/classes/Admin/ApiController.php:43
+#: /tmp/cache/i18n/layout.html.php:439 src/classes/Admin/ApiController.php:43
 #: src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
@@ -164,7 +164,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:159
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
-#: /tmp/cache/i18n/layout.html.php:352 /tmp/cache/i18n/teams.html.php:236
+#: /tmp/cache/i18n/layout.html.php:374 /tmp/cache/i18n/teams.html.php:236
 #: /tmp/cache/i18n/users.account-workflow.html.php:213
 #: /tmp/cache/i18n/users.account-workflow.html.php:269
 #: /tmp/cache/i18n/users.reset-password.html.php:112
@@ -225,7 +225,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.identity-linked.mjml.php:76
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:203
-#: /tmp/cache/i18n/layout.html.php:328
+#: /tmp/cache/i18n/layout.html.php:350
 #: src/classes/Users/ViewsController.php:219
 msgid "My Profile"
 msgstr ""
@@ -302,21 +302,6 @@ msgstr ""
 msgid ""
 "Hoping your happiness won't be much affected, it seems you are not "
 "authorized to go this path!"
-msgstr ""
-
-#: /tmp/cache/i18n/errors.wip.html.php:62
-msgid ""
-"Hoping your happiness won't be much affected, this page is 'Work In "
-"Progress'!"
-msgstr ""
-
-#: /tmp/cache/i18n/errors.wip.html.php:69
-msgid "And maybe to help you keeping the good mood..."
-msgstr ""
-
-#: /tmp/cache/i18n/errors.wip.html.php:73
-#: src/classes/Guest/ViewsController.php:61
-msgid "Work In Progress"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:62
@@ -547,8 +532,8 @@ msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:85
-#: /tmp/cache/i18n/layout.html.php:445
-#: src/classes/Guest/ViewsController.php:134
+#: /tmp/cache/i18n/layout.html.php:467
+#: src/classes/Guest/ViewsController.php:116
 msgid "FAQ"
 msgstr ""
 
@@ -659,10 +644,10 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:211
 #: /tmp/cache/i18n/guest.faq.html.php:133
-#: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:431
+#: /tmp/cache/i18n/guest.terms.html.php:73 /tmp/cache/i18n/layout.html.php:453
 #: /tmp/cache/i18n/user.html.php:731 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:152
+#: src/classes/Guest/ViewsController.php:134
 msgid "Privacy policy"
 msgstr ""
 
@@ -1190,10 +1175,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:272
 msgid "Go to the contact page"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.faq.html.php:276 /tmp/cache/i18n/layout.html.php:452
-msgid "Report an issue"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:287
@@ -2055,9 +2036,9 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:401
-#: /tmp/cache/i18n/layout.html.php:438
+#: /tmp/cache/i18n/layout.html.php:460
 #: /tmp/cache/i18n/users.signup.html.php:399
-#: src/classes/Guest/ViewsController.php:171
+#: src/classes/Guest/ViewsController.php:153
 msgid "Terms and conditions"
 msgstr ""
 
@@ -2091,7 +2072,7 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
-#: /tmp/cache/i18n/layout.html.php:278 /tmp/cache/i18n/teams.html.php:304
+#: /tmp/cache/i18n/layout.html.php:303 /tmp/cache/i18n/teams.html.php:304
 #: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr ""
@@ -2116,7 +2097,7 @@ msgid "One click to initiate the process"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
-#: /tmp/cache/i18n/layout.html.php:346
+#: /tmp/cache/i18n/layout.html.php:368
 msgid "Get Started Free"
 msgstr ""
 
@@ -2622,76 +2603,76 @@ msgstr ""
 msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:106
+#: /tmp/cache/i18n/layout.html.php:126
 #, php-format
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:205
+#: /tmp/cache/i18n/layout.html.php:229
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:228 /tmp/cache/i18n/layout.html.php:235
+#: /tmp/cache/i18n/layout.html.php:253 /tmp/cache/i18n/layout.html.php:255
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:256
-#: src/classes/Guest/ViewsController.php:209
+#: /tmp/cache/i18n/layout.html.php:281
+#: src/classes/Guest/ViewsController.php:191
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:291
+#: /tmp/cache/i18n/layout.html.php:316
 #: src/classes/Organizations/ViewsController.php:41
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:304
+#: /tmp/cache/i18n/layout.html.php:329
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:338
+#: /tmp/cache/i18n/layout.html.php:360
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:372
+#: /tmp/cache/i18n/layout.html.php:394
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:377
+#: /tmp/cache/i18n/layout.html.php:399
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:466
+#: /tmp/cache/i18n/layout.html.php:488
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:472 /tmp/cache/i18n/user.html.php:274
+#: /tmp/cache/i18n/layout.html.php:494 /tmp/cache/i18n/user.html.php:274
 #: /tmp/cache/i18n/users.signup.html.php:330
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:479
+#: /tmp/cache/i18n/layout.html.php:501
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:485 /tmp/cache/i18n/user.html.php:282
+#: /tmp/cache/i18n/layout.html.php:507 /tmp/cache/i18n/user.html.php:282
 #: /tmp/cache/i18n/users.signup.html.php:338
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:492
+#: /tmp/cache/i18n/layout.html.php:514
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:495
+#: /tmp/cache/i18n/layout.html.php:517
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:499
+#: /tmp/cache/i18n/layout.html.php:521
 msgid "Serbian"
 msgstr ""
 
@@ -2880,6 +2861,54 @@ msgstr ""
 
 #: /tmp/cache/i18n/poker.cards.html.php:111
 msgid "Your team's estimates"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:45
+msgid "[SmileAgile Bug] Issue Report"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:50
+msgid "Hi Webmaster,"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:55
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:60
+msgid "--- ISSUE DETAILS ---"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:65
+msgid "* What happened: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:70
+msgid "* What I expected to see: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:75
+msgid "* Steps to reproduce: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:80
+msgid "--- ENVIRONMENT ---"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:85
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:90
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:95
+msgid "Thanks!"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:112
+msgid "Report an issue"
 msgstr ""
 
 #: /tmp/cache/i18n/survey.html.php:99 /tmp/cache/i18n/teams.html.php:207
@@ -4148,11 +4177,11 @@ msgstr ""
 msgid "WIP"
 msgstr ""
 
-#: src/classes/Guest/ViewsController.php:97
+#: src/classes/Guest/ViewsController.php:79
 msgid "SM step by step"
 msgstr ""
 
-#: src/classes/Guest/ViewsController.php:115
+#: src/classes/Guest/ViewsController.php:97
 msgid "AI assistants (MCP) step by step"
 msgstr ""
 
