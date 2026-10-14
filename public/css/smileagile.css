@@ -23186,6 +23186,17 @@ img.screenshot {
   height: 1.5em;
 }
 
+/** Navbar: sticky on a desktop, its "Get Started Free" always at hand (a phone's burger menu is too tall for it) **/
+@media screen and (min-width: 1024px) {
+  html {
+    scroll-padding-top: var(--bulma-navbar-height);
+  }
+  #navbar {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 1px 0 var(--bulma-border-weak);
+  }
+}
 .content blockquote.is-primary {
   background-color: var(--bulma-primary-light);
   border-color: var(--bulma-primary);

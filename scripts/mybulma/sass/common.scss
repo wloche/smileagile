@@ -293,3 +293,16 @@ img.screenshot {
   flex-shrink: 0;
   height: 1.5em;
 }
+
+/** Navbar: sticky on a desktop, its "Get Started Free" always at hand (a phone's burger menu is too tall for it) **/
+@media screen and (min-width: 1024px) {
+  html {
+    // An anchor (f.e. #faq) lands under the navbar, not behind it
+    scroll-padding-top: var(--bulma-navbar-height);
+  }
+  #navbar {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 1px 0 var(--bulma-border-weak);
+  }
+}

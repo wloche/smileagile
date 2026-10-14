@@ -120,6 +120,24 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * Show the FAQ: every question with its full answer (the home has the short ones)
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function faq(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.faq.html', [
+            'page_title' => _('FAQ'),
+        ]);
+
+        return $response;
+    }
+
+    /**
      * Show the privacy policy: what SmileAgile does with the data, the cookies, the rights
      *
      * @param Request  $request

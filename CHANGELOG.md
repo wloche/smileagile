@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate by @wloche | enhancement
 - [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") by @wloche | enhancement, UI, UX
 - [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective by @wloche | enhancement
+- [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop by @wloche | enhancement
 
 ## [1.3.0] - 2026-10-13
 > - Social login (#977): sign up and sign in with Google, then Apple and Microsoft
