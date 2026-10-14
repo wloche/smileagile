@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
 
 ### Fixed
-- [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen: now taken when opening the site, before the page is drawn, and followed when the system switches; a chosen theme (the toggle) still wins; no more flicker when changing page: the browser told the theme before the CSS (`color-scheme`), Inter preloaded and no late swap, Font Awesome self-hosted as CSS and web fonts (no icon swapped in by a script) by @wloche | bug, UI, UX
+- [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts by @wloche | bug, UI, UX
 
 ## [1.3.0] - 2026-10-13
 > - Social login (#977): sign up and sign in with Google, then Apple and Microsoft
