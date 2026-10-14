@@ -1,16 +1,16 @@
 <mj-section background-color="#ffffff">
     <mj-column>
-        <mj-image width="230px" src="https://www.smileagile.io/images/smileagile_io.png" alt="Smile Agile.io" title="Smile Agile.io"></mj-image>
+        <mj-image width="172px" height="44px" src="https://www.smileagile.io/images/email-logo-v2.png" alt="SmileAgile" title="SmileAgile.io" href="https://www.smileagile.io/"></mj-image>
     </mj-column>
 </mj-section>
 
-<mj-section background-color="#fff">
+<mj-section background-color="#ffffff">
     <mj-column>
-        <mj-navbar base-url="https://www.smileagile.io" hamburger="hamburger" ico-color="#4a4a4a">
-            <mj-navbar-link href="/" color="#4a4a4a">{% trans "Home" %}</mj-navbar-link>
-            <mj-navbar-link href="/views/guest/documentation" color="#4a4a4a">{% trans "Documentation" %}</mj-navbar-link>
-            <mj-navbar-link href="/views/guest/about" color="#4a4a4a">{% trans "About" %}</mj-navbar-link>
-            <mj-navbar-link href="/views/guest/contact" color="#4a4a4a">{% trans "Contact" %}</mj-navbar-link>
+        <mj-navbar base-url="https://www.smileagile.io" hamburger="hamburger" ico-color="#374151">
+            <mj-navbar-link href="/views/guest/documentation" color="#374151">{% trans "Documentation" %}</mj-navbar-link>
+            <mj-navbar-link href="/views/guest/pricing" color="#374151">{% trans "Pricing" %}</mj-navbar-link>
+            <mj-navbar-link href="/views/guest/about" color="#374151">{% trans "About" %}</mj-navbar-link>
+            <mj-navbar-link href="/views/guest/contact" color="#374151">{% trans "Contact" %}</mj-navbar-link>
         </mj-navbar>
     </mj-column>
 </mj-section>

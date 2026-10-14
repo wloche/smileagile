@@ -7,12 +7,12 @@
 
         <mj-include path="./header.mjml" />
 
-        <mj-section background-color="#eef6fc">
+        <mj-section background-color="#eef2ff">
             <mj-column>
-                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Your account was deleted" %}</mj-text>
-                <mj-text color="#1d72aa">{% trans "Your SmileAgile account and your data were deleted: your teams kept by their other owners stay with them, the others were deleted." %}</mj-text>
-                <mj-text color="#1d72aa">{% trans "If it wasn't you, answer this email right away." %}</mj-text>
-                <mj-text color="#1d72aa">{% trans "Thank you for using SmileAgile. You are welcome back anytime:" %} <a href="{{ signup_link }}">{{ signup_link }}</a></mj-text>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" color="#4f46e5">{% trans "Your account was deleted" %}</mj-text>
+                <mj-text color="#374151">{% trans "Your SmileAgile account and your data were deleted: your teams kept by their other owners stay with them, the others were deleted." %}</mj-text>
+                <mj-text color="#374151">{% trans "If it wasn't you, answer this email right away." %}</mj-text>
+                <mj-text color="#374151">{% trans "Thank you for using SmileAgile. You are welcome back anytime:" %} <a href="{{ signup_link }}">{{ signup_link }}</a></mj-text>
             </mj-column>
         </mj-section>
 

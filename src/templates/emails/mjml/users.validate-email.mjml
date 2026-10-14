@@ -7,11 +7,11 @@
 
         <mj-include path="./header.mjml" />
 
-        <mj-section background-color="#eef6fc">
+        <mj-section background-color="#eef2ff">
             <mj-column>
-                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue" color="#3298dc">{% trans "Validate your email" %}</mj-text>
-                <mj-text color="#1d72aa">{% trans "You're almost there!" %} {% trans "Click on the button below to validate your email." %} {% trans "Then the administrator will be able to validate your account." %}</mj-text>
-                <mj-button background-color="#00d1b2" href="{{ email_validation_link }}">{% trans "Validate your email" %}</mj-button>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" color="#4f46e5">{% trans "Validate your email" %}</mj-text>
+                <mj-text color="#374151">{% trans "You're almost there!" %} {% trans "Click on the button below to validate your email." %} {% trans "Then the administrator will be able to validate your account." %}</mj-text>
+                <mj-button background-color="#4f46e5" href="{{ email_validation_link }}">{% trans "Validate your email" %}</mj-button>
             </mj-column>
         </mj-section>
 
