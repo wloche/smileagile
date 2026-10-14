@@ -11,7 +11,7 @@ msgid "What's new in SmileAgile, release after release."
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:456
-#: src/classes/Guest/ViewsController.php:256
+#: src/classes/Guest/ViewsController.php:255
 msgid "Changelog"
 msgstr ""
 
@@ -100,7 +100,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:140
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
 #: /tmp/cache/i18n/guest.documentation.html.php:50
-#: /tmp/cache/i18n/layout.html.php:296 src/classes/Guest/ViewsController.php:61
+#: /tmp/cache/i18n/layout.html.php:296 src/classes/Guest/ViewsController.php:60
 msgid "Documentation"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
 #: /tmp/cache/i18n/layout.html.php:302
-#: src/classes/Guest/ViewsController.php:212
+#: src/classes/Guest/ViewsController.php:211
 msgid "Pricing"
 msgstr ""
 
@@ -124,7 +124,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:308
-#: src/classes/Guest/ViewsController.php:230
+#: src/classes/Guest/ViewsController.php:229
 msgid "About"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
 #: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:314
-#: src/classes/Guest/ViewsController.php:193
+#: src/classes/Guest/ViewsController.php:192
 msgid "Contact"
 msgstr ""
 
@@ -525,6 +525,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:253
+#: /tmp/cache/i18n/guest.contact.html.php:146
 msgid "Connect on LinkedIn"
 msgstr ""
 
@@ -593,24 +594,60 @@ msgid ""
 "Master's degree in Computer Science and Management, Polytech Montpellier"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:79
-msgid "Any question, request, recommendation, comment are more than welcome!"
+#: /tmp/cache/i18n/guest.contact.html.php:63
+msgid "Contact Me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:82
-msgid "Feel free to contact me via Twitter, emails or LinkedIn: "
+#: /tmp/cache/i18n/guest.contact.html.php:67
+msgid ""
+"Have a question, a feature request, or need support? Reach out directly, and "
+"let's connect!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:94
-msgid "Tweet to %twitterSmileAgile%"
+#: /tmp/cache/i18n/guest.contact.html.php:83
+msgid "Product Feedback & Ideas"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:103
-msgid "LinkedIn profile"
+#: /tmp/cache/i18n/guest.contact.html.php:87
+msgid ""
+"An idea for a new feature, an improvement to the trend charts, or feedback "
+"on the AI assistants? I'd love to hear how you use SmileAgile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:110
-msgid "Follow %twitterSmileAgile%"
+#: /tmp/cache/i18n/guest.contact.html.php:93
+msgid "Send product feedback"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:111
+msgid "Report an Issue"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:115
+msgid ""
+"Found a bug, or something that doesn't display right? Send a structured "
+"report, so I can fix it quickly."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:121
+msgid "Send a bug report"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:136
+msgid "Professional Channels"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:140
+msgid ""
+"Let's grow our networks. For consulting inquiries, background checks, or "
+"program management discussions, let's connect on LinkedIn."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:153
+msgid "Response Commitment"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:157
+msgid "I read these channels myself: expect an answer within 24 to 48 hours."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:59
@@ -631,7 +668,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:100
 #: /tmp/cache/i18n/layout.html.php:484
-#: src/classes/Guest/ViewsController.php:137
+#: src/classes/Guest/ViewsController.php:136
 msgid "FAQ"
 msgstr ""
 
@@ -745,7 +782,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.terms.html.php:88 /tmp/cache/i18n/layout.html.php:470
 #: /tmp/cache/i18n/user.html.php:731 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:155
+#: src/classes/Guest/ViewsController.php:154
 msgid "Privacy policy"
 msgstr ""
 
@@ -2161,7 +2198,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:416
 #: /tmp/cache/i18n/layout.html.php:477
 #: /tmp/cache/i18n/users.signup.html.php:399
-#: src/classes/Guest/ViewsController.php:174
+#: src/classes/Guest/ViewsController.php:173
 msgid "Terms and conditions"
 msgstr ""
 
@@ -3040,7 +3077,7 @@ msgstr ""
 msgid "Thanks!"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:111
+#: /tmp/cache/i18n/report-issue.html.php:103
 msgid "Report an issue"
 msgstr ""
 
@@ -4310,11 +4347,11 @@ msgstr ""
 msgid "WIP"
 msgstr ""
 
-#: src/classes/Guest/ViewsController.php:79
+#: src/classes/Guest/ViewsController.php:78
 msgid "SM step by step"
 msgstr ""
 
-#: src/classes/Guest/ViewsController.php:97
+#: src/classes/Guest/ViewsController.php:96
 msgid "AI assistants (MCP) step by step"
 msgstr ""
 

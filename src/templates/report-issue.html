@@ -1,5 +1,8 @@
 {#
 "Report an issue": an email to the support (contact_support), its subject and body prefilled to describe the bug
+- label: the link's text, "Report an issue" by default
+- with_icon: the bug in the link (a Bulma icon), true by default
+- link_class: the link's classes, f.e. a button's (optional)
 #}
 {%- set subject -%}{% trans "[SmileAgile Bug] Issue Report" %}{%- endset -%}
 {#- The body, line by line: Twig drops the line break after a tag -#}
@@ -14,7 +17,9 @@
 {%- set ai -%}{% trans "* Is this related to the AI / MCP integration? [Yes / No]" %}{%- endset -%}
 {%- set thanks -%}{% trans "Thanks!" %}{%- endset -%}
 {%- set body = [hello, '', intro, '', details, happened, expected, steps, '', environment, device, ai, '', thanks]|join("\n") -%}
-<a href="mailto:{{ supportEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}">
+{%- set reportAnIssue -%}{% trans "Report an issue" %}{%- endset -%}
+<a href="mailto:{{ supportEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}"{% if link_class ?? false %} class="{{ link_class }}"{% endif %}>
     {#- The icon inline, as the footer's other links (Bulma's icon-text sits higher in a tag) -#}
-    <span class="icon" aria-hidden="true"><i class="fas fa-bug"></i></span>{% trans "Report an issue" %}
+    {%- if with_icon ?? true %}<span class="icon" aria-hidden="true"><i class="fas fa-bug"></i></span>{% endif -%}
+    <span>{{ label|default(reportAnIssue) }}</span>
 </a>

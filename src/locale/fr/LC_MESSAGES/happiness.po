@@ -318,28 +318,6 @@ msgstr ""
 msgid "More about the product"
 msgstr "Plus à propos du produit"
 
-#: /tmp/cache/i18n/guest.about.html.php:327 /tmp/cache/i18n/guest.contact.html.php:95
-msgid "LinkedIn profile"
-msgstr "Profil LinkedIn"
-
-#: /tmp/cache/i18n/guest.contact.html.php:66
-msgid "Any question, request, recommendation, comment are more than welcome!"
-msgstr ""
-"Une question, une requête, une recommandation ou des commentaires sont les "
-"bienvenus !"
-
-#: /tmp/cache/i18n/guest.contact.html.php:69
-msgid "Feel free to contact me via Twitter, emails or LinkedIn: "
-msgstr "N’hésite pas à me contacter via Twitter, adresse courriel ou LinkedIn : "
-
-#: /tmp/cache/i18n/guest.contact.html.php:81
-msgid "Tweet to %twitterSmileAgile%"
-msgstr "Tweeter à %twitterSmileAgile%"
-
-#: /tmp/cache/i18n/guest.contact.html.php:102
-msgid "Follow %twitterSmileAgile%"
-msgstr "Suivre %twitterSmileAgile%"
-
 #: /tmp/cache/i18n/guest.documentation.html.php:58
 #: /tmp/cache/i18n/guest.home.html.php:149 /tmp/cache/i18n/guest.home.html.php:186
 msgid "Scrum Master: Step by step"
@@ -4229,3 +4207,40 @@ msgstr "Certified Scrum Master (CSM)"
 
 msgid "Master's degree in Computer Science and Management, Polytech Montpellier"
 msgstr "Master en informatique et gestion, Polytech Montpellier"
+
+#. Contact
+msgid "Contact Me"
+msgstr "Contacte-moi"
+
+msgid "Have a question, a feature request, or need support? Reach out directly, and let's connect!"
+msgstr "Une question, une suggestion de fonctionnalité ou un besoin d'assistance ? Écris-moi directement !"
+
+msgid "Product Feedback & Ideas"
+msgstr "Retours produit et idées"
+
+msgid "An idea for a new feature, an improvement to the trend charts, or feedback on the AI assistants? I'd love to hear how you use SmileAgile."
+msgstr "Une idée de nouvelle fonctionnalité, une amélioration des graphiques de tendance ou un retour sur les assistants IA ? J'adorerais savoir comment tu utilises SmileAgile."
+
+msgid "Send product feedback"
+msgstr "Envoyer un retour produit"
+
+msgid "Report an Issue"
+msgstr "Signaler un problème"
+
+msgid "Found a bug, or something that doesn't display right? Send a structured report, so I can fix it quickly."
+msgstr "Tu as rencontré un bug ou un problème d'affichage ? Envoie un rapport structuré, pour que je puisse le corriger rapidement."
+
+msgid "Send a bug report"
+msgstr "Envoyer un rapport de bug"
+
+msgid "Professional Channels"
+msgstr "Réseaux professionnels"
+
+msgid "Let's grow our networks. For consulting inquiries, background checks, or program management discussions, let's connect on LinkedIn."
+msgstr "Développons nos réseaux. Pour une demande de conseil, une vérification de parcours ou une discussion autour de la gestion de programmes, connectons-nous sur LinkedIn."
+
+msgid "Response Commitment"
+msgstr "Engagement de réponse"
+
+msgid "I read these channels myself: expect an answer within 24 to 48 hours."
+msgstr "Je consulte ces canaux moi-même : attends-toi à une réponse sous 24 à 48 heures."

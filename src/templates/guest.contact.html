@@ -1,37 +1,62 @@
 {#
-Contact
+Contact: the feedback and the bug reports (each its prefilled email), the professional channels
 #}
 {% extends "layout.html" %}
 
-{% block javascript %}
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-{% endblock %}
-
 {% block content %}
-<article class="message is-info" id="contact">
-    <div class="message-body">
-        <div>
-            <p class="is-spaced">
-                {% trans "Any question, request, recommendation, comment are more than welcome!" %}
-                {% trans "Feel free to contact me via Twitter, emails or LinkedIn: " %}
-            </p>
+<div class="columns is-centered mb-5">
+    <div class="column is-8 has-text-centered">
+        <h1 class="title is-1 is-size-2-mobile">{% trans "Contact Me" %}</h1>
+        <p class="subtitle is-5">{% trans "Have a question, a feature request, or need support? Reach out directly, and let's connect!" %}</p>
+    </div>
+</div>
 
-            <div class="columns">
-                <div class="column">
-                    <ul class="contact-list">
-                        {% set twitterSmileAgile = "@SmileAgile" %}
-                        <li><a href="https://twitter.com/intent/tweet?screen_name=SmileAgile&ref_src=twsrc%5Etfw" class="twitter-mention-button" data-size="large" data-show-count="false">{% trans %}Tweet to {{ twitterSmileAgile }}{% endtrans %}</a></li>
+<div class="columns is-desktop is-variable is-8">
+    {#- The emails: the feedback, the bug reports -#}
+    <div class="column is-7-desktop">
+        <div class="box p-5 mb-5 contact-card is-feedback" id="feedback">
+            <div class="media">
+                <div class="media-left">
+                    <span class="icon is-large has-text-primary" aria-hidden="true"><i class="fas fa-lightbulb fa-2x"></i></span>
+                </div>
+                <div class="media-content">
+                    <h2 class="title is-4 mb-2">{% trans "Product Feedback & Ideas" %}</h2>
+                    <p class="mb-4">{% trans "An idea for a new feature, an improvement to the trend charts, or feedback on the AI assistants? I'd love to hear how you use SmileAgile." %}</p>
+                    {% set sendFeedback %}{% trans "Send product feedback" %}{% endset %}
+                    {% include 'contact-me.html' with {label: sendFeedback|trim, link_class: 'button is-primary has-text-weight-bold'} %}
+                </div>
+            </div>
+        </div>
 
-                        <li><i class="fas fa-envelope"></i> {% include 'contact-me.html' with {label: contact_webmaster.name, with_icon: false} %}</li>
-                        <li><i class="fas fa-envelope"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
-                        <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
-                    </ul>
+        <div class="box p-5 contact-card is-bug" id="report-an-issue">
+            <div class="media">
+                <div class="media-left">
+                    <span class="icon is-large has-text-danger" aria-hidden="true"><i class="fas fa-bug fa-2x"></i></span>
                 </div>
-                <div class="column">
-                    <a href="https://twitter.com/SmileAgile?ref_src=twsrc%5Etfw" class="twitter-follow-button" data-size="large" data-show-count="false">{% trans %}Follow {{ twitterSmileAgile }}{% endtrans %}</a>
-                    <a class="twitter-timeline" data-lang="{{ currentLocale() }}" data-theme="light" href="https://twitter.com/SmileAgile?ref_src=twsrc%5Etfw">Tweets by SmileAgile</a>
+                <div class="media-content">
+                    <h2 class="title is-4 mb-2">{% trans "Report an Issue" %}</h2>
+                    <p class="mb-4">{% trans "Found a bug, or something that doesn't display right? Send a structured report, so I can fix it quickly." %}</p>
+                    {% set sendBugReport %}{% trans "Send a bug report" %}{% endset %}
+                    {% include 'report-issue.html' with {label: sendBugReport|trim, link_class: 'button is-danger has-text-weight-bold'} %}
                 </div>
+            </div>
         </div>
     </div>
-</article>
+
+    {#- The professional channels -#}
+    <div class="column is-5-desktop">
+        <div class="box p-5 contact-channels">
+            <h2 class="title is-4 mb-3">{% trans "Professional Channels" %}</h2>
+            <p class="mb-4">{% trans "Let's grow our networks. For consulting inquiries, background checks, or program management discussions, let's connect on LinkedIn." %}</p>
+            <a class="button is-link is-fullwidth mb-4" href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank">
+                <span class="icon" aria-hidden="true"><i class="fab fa-linkedin"></i></span>
+                <span>{% trans "Connect on LinkedIn" %}</span>
+            </a>
+
+            <hr class="my-4">
+            <h3 class="about-section-title">{% trans "Response Commitment" %}</h3>
+            <p class="is-size-7">{% trans "I read these channels myself: expect an answer within 24 to 48 hours." %}</p>
+        </div>
+    </div>
+</div>
 {% endblock %}

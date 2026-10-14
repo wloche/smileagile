@@ -235,6 +235,27 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * Contact: the feedback and the bug reports, each its prefilled email; LinkedIn; no X/Twitter (no third-party
+     * script), in both languages
+     */
+    #[Test]
+    public function contact(): void
+    {
+        foreach (['en' => 'Product Feedback & Ideas', 'fr' => 'Retours produit et idées'] as $language => $feedback) {
+            $page = (string) self::guest()->get('/views/guest/contact?lang=' . $language)->getBody();
+
+            $this->assertStringContainsString($feedback, $page, $language);
+            $this->assertStringContainsString('id="feedback"', $page, $language);
+            $this->assertStringContainsString('id="report-an-issue"', $page, $language);
+            $this->assertMatchesRegularExpression('#<a href="mailto:' . preg_quote(\Core\Env::getFeedbackEmail(), '#') . '\?subject=[^"]+" class="button is-primary#', $page, $language);
+            $this->assertMatchesRegularExpression('#<a href="mailto:' . preg_quote(\Core\Env::getSupportEmail(), '#') . '\?subject=[^"]+" class="button is-danger#', $page, $language);
+            $this->assertStringContainsString('href="https://www.linkedin.com/in/loche/"', $page, $language);
+            $this->assertStringNotContainsString('platform.twitter.com', $page, $language);
+            $this->assertStringNotContainsString('twitter-timeline', $page, $language);
+        }
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client
