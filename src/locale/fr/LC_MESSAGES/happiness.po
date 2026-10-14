@@ -318,38 +318,6 @@ msgstr ""
 msgid "More about the product"
 msgstr "Plus à propos du produit"
 
-#: /tmp/cache/i18n/guest.about.html.php:231
-msgid "Program Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:235
-msgid "Engineering Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:251
-msgid "Mobile Computing"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:255
-msgid "Cloud Computing/SaaS"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:263
-msgid "DevOps Team Leadership"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:287
-msgid "Agile, Waterfall & Kanban Development Methodology"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:299
-msgid "Leading Onshore & Offshore Teams"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:307
-msgid "Employee Engagement"
-msgstr ""
-
 #: /tmp/cache/i18n/guest.about.html.php:327 /tmp/cache/i18n/guest.contact.html.php:95
 msgid "LinkedIn profile"
 msgstr "Profil LinkedIn"
@@ -4119,7 +4087,7 @@ msgid "About SmileAgile"
 msgstr "À propos de SmileAgile"
 
 msgid "Built by an Agile leader to close a real data gap: turning team morale into insights for leadership."
-msgstr "Créé par un leader Agile pour combler un vrai manque de données : transformer le moral des équipes en éclairages pour la direction."
+msgstr "Conçu par un leader Agile pour combler un manque crucial de données : transformer le moral des équipes en indicateurs stratégiques pour la direction."
 
 msgid "Why This Product Exists"
 msgstr "Pourquoi ce produit existe"
@@ -4159,22 +4127,11 @@ msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) : il lit les tend
 msgid "SmileAgile brings together 100% anonymous votes, trend charts and AI assistants. Built by an engineer who missed coding."
 msgstr "SmileAgile réunit des votes 100 % anonymes, des graphiques de tendance et des assistants IA. Créé par un ingénieur à qui le code manquait."
 
-#. About: the author
-msgid "Scrum Master & DevOps Professional"
-msgstr "Scrum Master et professionnel DevOps"
-
-msgid "An IT professional who turns a technical vision into actionable plans, and leads teams to ambitious goals."
-msgstr "Un professionnel de l'informatique qui transforme une vision technique en plans d'action, et mène les équipes vers des objectifs ambitieux."
-
-#, php-format
-msgid "As Scrum Master at %s, I created SmileAgile to improve retention, by spotting the emerging trends after each sprint. Before that, at %s in India, my team doubled its productivity in 9 months and its delivery cadence in 6 months, thanks to a positive, highly collaborative environment."
-msgstr "Scrum Master chez %s, j'ai créé SmileAgile pour améliorer la fidélisation, en repérant les tendances émergentes après chaque sprint. Auparavant, chez %s en Inde, mon équipe a doublé sa productivité en 9 mois et sa cadence de livraison en 6 mois, grâce à un environnement positif et très collaboratif."
-
-msgid "A native of France living in Chicago: I value diversity, global collaboration and transparent communication."
-msgstr "Français installé à Chicago : je tiens à la diversité, à la collaboration internationale et à une communication transparente."
+msgid "A native of France, shaped by years in India, now living in Chicago: I value diversity, global collaboration and transparent communication."
+msgstr "Originaire de France, forgé par des années en Inde et résidant désormais à Chicago : j'attache une grande importance à la diversité, à la collaboration internationale et à la communication transparente."
 
 msgid "I am an innovator who never gives up, fueled by countless cups of tea."
-msgstr "Je suis un innovateur qui n'abandonne jamais, carburant à d'innombrables tasses de thé."
+msgstr "Je suis un innovateur qui n'abandonne jamais, stimulé par d'innombrables tasses de thé."
 
 msgid "Connect on LinkedIn"
 msgstr "Me suivre sur LinkedIn"
@@ -4182,5 +4139,93 @@ msgstr "Me suivre sur LinkedIn"
 msgid "Email me"
 msgstr "M'écrire"
 
-msgid "Strengths"
-msgstr "Points forts"
+#. About: the author, from his resume
+msgid "Enterprise Delivery Leader, B2B SaaS Pricing & AI"
+msgstr "Responsable de la delivery en entreprise, B2B SaaS Pricing & IA"
+
+msgid "A delivery leader who turns complex enterprise programs into on-time, on-budget go-lives, with people-first teams across continents."
+msgstr "Un leader de projets qui délivre des programmes d'entreprise complexes en lancements réussis, respectant les délais et les budgets, grâce à des équipes transcontinentales axées sur l'humain."
+
+msgid "Experience"
+msgstr "Expérience"
+
+msgid "Delivery Services Manager, B2B SaaS Pricing & AI"
+msgstr "Delivery Services Manager, B2B SaaS Pricing & IA"
+
+msgid "Enterprise pricing and AI agents programs across the Americas; grew the delivery team up to 18 people."
+msgstr "Des programmes de pricing et d'agents IA pour les entreprises des Amériques ; une équipe de delivery jusqu'à 18 personnes."
+
+msgid "Project Manager, Scrum Master & Agile Coach"
+msgstr "Chef de projet, Scrum Master et coach Agile"
+
+msgid "Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets halved within a month."
+msgstr "Applications web, iOS et Android : 7 équipes sur 3 continents ; les tickets reportés divisés par deux en un mois."
+
+msgid "Scrum Master, iOS & Android Apps"
+msgstr "Scrum Master, applications iOS et Android"
+
+msgid "The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; created SmileAgile."
+msgstr "Les applications BMW et MINI dans 44 pays, jusqu'à 25 personnes dans 5 équipes ; la création de SmileAgile."
+
+msgid "Program Manager & Scrum Master"
+msgstr "Program Manager et Scrum Master"
+
+msgid "India"
+msgstr "Inde"
+
+msgid "Doubled the output per developer in 9 months, and the release cadence in 6 months."
+msgstr "La production par développeur doublée en 9 mois, et la cadence de livraison en 6 mois."
+
+msgid "Program Manager, Engineering Manager & Software Architect"
+msgstr "Program Manager, Engineering Manager et architecte logiciel"
+
+msgid "India and France"
+msgstr "Inde et France"
+
+msgid "SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving to Scrum."
+msgstr "Des plateformes SaaS de RH et de paie ; une vélocité de livraison de +300 % en 7 mois, en passant à Scrum."
+
+msgid "Follow my rides on Strava"
+msgstr "Suivre mes sorties sur Strava"
+
+msgid "Core Competencies"
+msgstr "Compétences clés"
+
+msgid "People-First Delivery & Team Leadership"
+msgstr "Delivery et leadership centrés sur l'humain"
+
+msgid "Multicultural Team Leadership"
+msgstr "Leadership d'équipes multiculturelles"
+
+msgid "Agile Coaching"
+msgstr "Coaching Agile"
+
+msgid "Enterprise B2B SaaS Pricing & AI"
+msgstr "Pricing et IA SaaS B2B en entreprise"
+
+msgid "Partner-Led Implementation Governance"
+msgstr "Gouvernance d'implémentations menées par des partenaires"
+
+msgid "Cloud Computing (AWS) / SaaS Platforms"
+msgstr "Cloud (AWS) et plateformes SaaS"
+
+msgid "Risk Management & Data-Driven Delivery Insights"
+msgstr "Gestion des risques et pilotage par les données"
+
+msgid "Leading Onshore, Offshore & Partner Teams"
+msgstr "Direction d'équipes onshore, offshore et partenaires"
+
+msgid "Executive & SteerCo Governance"
+msgstr "Gouvernance de direction et comités de pilotage"
+
+msgid "Development Standards & Technical Debt Remediation"
+msgstr "Standards de développement et résorption de la dette technique"
+
+msgid "Customer Success & Time-to-Value"
+msgstr "Succès client et rapidité de mise en valeur"
+
+msgid "Certified Scrum Master (CSM)"
+msgstr "Certified Scrum Master (CSM)"
+
+msgid "Master's degree in Computer Science and Management, Polytech Montpellier"
+msgstr "Master en informatique et gestion, Polytech Montpellier"

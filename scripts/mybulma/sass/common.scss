@@ -386,3 +386,27 @@ img.screenshot {
 .about-author {
   border-top: 4px solid var(--bulma-primary);
 }
+/* Its sections' titles: small capital labels, above their entries (the roles, the competencies) */
+.content h3.about-section-title,
+.about-section-title {
+  font-size: var(--bulma-size-7);
+  font-weight: var(--bulma-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bulma-text-weak);
+  margin: 0 0 0.75rem;
+}
+
+/* Its experience: a role per entry, no bullet, the company and the years on their own line */
+.content ul.about-timeline {
+  list-style: none;
+  margin-left: 0;
+}
+.about-timeline li + li {
+  margin-top: 0.75rem;
+}
+.about-timeline-where {
+  display: block;
+  font-size: var(--bulma-size-7);
+  color: var(--bulma-text-weak);
+}

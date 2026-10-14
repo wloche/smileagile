@@ -227,7 +227,9 @@ class HomeTest extends IntegrationTest
             $this->assertStringContainsString($heading, $page, $language);
             $this->assertStringContainsString('href="https://www.linkedin.com/in/loche/"', $page, $language);
             $this->assertStringContainsString('href="mailto:' . \Core\Env::getFeedbackEmail() . '?subject=', $page, $language);
-            $this->assertStringContainsString('<strong>BMW Technologies</strong>', $page, $language);
+            $this->assertStringContainsString('<strong>BMW Technology Corporation</strong>', $page, $language);
+            $this->assertStringContainsString('href="https://www.strava.com/athletes/wloche"', $page, $language);
+            $this->assertStringContainsString('class="about-timeline', $page, $language);
         }
         $this->assertStringContainsString('href="/views/guest/about#about-author"', (string) self::guest()->get('/views/guest/faq')->getBody(), 'The FAQ links the author');
     }

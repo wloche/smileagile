@@ -443,76 +443,154 @@ msgid "More about the product"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:167
-msgid "Scrum Master & DevOps Professional"
+msgid "Enterprise Delivery Leader, B2B SaaS Pricing & AI"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:173
 msgid ""
-"An IT professional who turns a technical vision into actionable plans, and "
-"leads teams to ambitious goals."
+"A delivery leader who turns complex enterprise programs into on-time, on-"
+"budget go-lives, with people-first teams across continents."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:183
-#, php-format
+#: /tmp/cache/i18n/guest.about.html.php:177
 msgid ""
-"As Scrum Master at %s, I created SmileAgile to improve retention, by "
-"spotting the emerging trends after each sprint. Before that, at %s in India, "
-"my team doubled its productivity in 9 months and its delivery cadence in 6 "
-"months, thanks to a positive, highly collaborative environment."
+"A native of France, shaped by years in India, now living in Chicago: I value "
+"diversity, global collaboration and transparent communication."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:192
-msgid ""
-"A native of France living in Chicago: I value diversity, global "
-"collaboration and transparent communication."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:196
+#: /tmp/cache/i18n/guest.about.html.php:181
 msgid "I am an innovator who never gives up, fueled by countless cups of tea."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:205
-msgid "Connect on LinkedIn"
+#: /tmp/cache/i18n/guest.about.html.php:187
+msgid "Experience"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:212
-msgid "Email me"
+#: /tmp/cache/i18n/guest.about.html.php:193
+msgid "Delivery Services Manager, B2B SaaS Pricing & AI"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:198
+msgid ""
+"Enterprise pricing and AI agents programs across the Americas; grew the "
+"delivery team up to 18 people."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:203
+msgid "Project Manager, Scrum Master & Agile Coach"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:208
+msgid ""
+"Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets "
+"halved within a month."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:213
+msgid "Scrum Master, iOS & Android Apps"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:218
+msgid ""
+"The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; "
+"created SmileAgile."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:223
-msgid "Strengths"
+msgid "Program Manager & Scrum Master"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:228
-msgid "Agile, Waterfall & Kanban Development Methodology"
+#: /tmp/cache/i18n/guest.about.html.php:227
+msgid "India"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:232
-msgid "DevOps Team Leadership"
+#: /tmp/cache/i18n/guest.about.html.php:231
+msgid ""
+"Doubled the output per developer in 9 months, and the release cadence in 6 "
+"months."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:236
-msgid "Engineering Management"
+msgid "Program Manager, Engineering Manager & Software Architect"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:240
-msgid "Program Management"
+msgid "India and France"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:244
-msgid "Cloud Computing/SaaS"
+msgid ""
+"SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving "
+"to Scrum."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:248
-msgid "Mobile Computing"
+#: /tmp/cache/i18n/guest.about.html.php:253
+msgid "Connect on LinkedIn"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:252
-msgid "Leading Onshore & Offshore Teams"
+#: /tmp/cache/i18n/guest.about.html.php:260
+msgid "Email me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:256
-msgid "Employee Engagement"
+#: /tmp/cache/i18n/guest.about.html.php:270
+msgid "Follow my rides on Strava"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:278
+msgid "Core Competencies"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:283
+msgid "People-First Delivery & Team Leadership"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:287
+msgid "Multicultural Team Leadership"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:291
+msgid "Agile Coaching"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:295
+msgid "Enterprise B2B SaaS Pricing & AI"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:299
+msgid "Partner-Led Implementation Governance"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:303
+msgid "Cloud Computing (AWS) / SaaS Platforms"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:307
+msgid "Risk Management & Data-Driven Delivery Insights"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:311
+msgid "Leading Onshore, Offshore & Partner Teams"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:315
+msgid "Executive & SteerCo Governance"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:319
+msgid "Development Standards & Technical Debt Remediation"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:323
+msgid "Customer Success & Time-to-Value"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:329
+msgid "Certified Scrum Master (CSM)"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:333
+msgid ""
+"Master's degree in Computer Science and Management, Polytech Montpellier"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:79

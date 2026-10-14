@@ -16,7 +16,7 @@ About: the product's story (#about-product), its author (#about-author)
     <div class="column is-7-desktop" id="about-product">
         <h2 class="title is-3"><i class="fas fa-seedling has-text-success" aria-hidden="true"></i> {% trans "Why This Product Exists" %}</h2>
         <p>
-            {% set bmw %}<strong>BMW Technologies</strong>{% endset %}
+            {% set bmw %}<strong>BMW Technology Corporation</strong>{% endset %}
             {% set roadblock %}{% trans "Informally measuring my teams' mood has always been one of my management pillars. But when I joined %s in the USA, I hit a roadblock:" %}{% endset %}
             {{ roadblock|trim|format(bmw)|raw }}
             <strong>{% trans "I had no data to back me up when advocating for my teams with leadership." %}</strong>
@@ -47,22 +47,46 @@ About: the product's story (#about-product), its author (#about-author)
         </p>
     </div>
 
-    {#- The author -#}
+    {#- The author (his resume, short: no phone, no client's figures) -#}
     <div class="column is-5-desktop">
         <div class="box p-5 about-author" id="about-author">
             <h2 class="title is-4 mb-2">Wilfried Loche</h2>
-            <p class="subtitle is-6 has-text-primary mb-4">{% trans "Scrum Master & DevOps Professional" %}</p>
+            <p class="subtitle is-6 has-text-primary mb-4">{% trans "Enterprise Delivery Leader, B2B SaaS Pricing & AI" %}</p>
 
             <div class="content">
-                <p>{% trans "An IT professional who turns a technical vision into actionable plans, and leads teams to ambitious goals." %}</p>
-                <p>
-                    {% set expedia %}<strong>Expedia</strong>{% endset %}
-                    {% set career %}{% trans "As Scrum Master at %s, I created SmileAgile to improve retention, by spotting the emerging trends after each sprint. Before that, at %s in India, my team doubled its productivity in 9 months and its delivery cadence in 6 months, thanks to a positive, highly collaborative environment." %}{% endset %}
-                    {{ career|trim|format(bmw, expedia)|raw }}
-                </p>
-                <p>{% trans "A native of France living in Chicago: I value diversity, global collaboration and transparent communication." %}</p>
+                <p>{% trans "A delivery leader who turns complex enterprise programs into on-time, on-budget go-lives, with people-first teams across continents." %}</p>
+                <p>{% trans "A native of France, shaped by years in India, now living in Chicago: I value diversity, global collaboration and transparent communication." %}</p>
                 <blockquote class="is-success">{% trans "I am an innovator who never gives up, fueled by countless cups of tea." %}</blockquote>
             </div>
+
+            <h3 class="about-section-title">{% trans "Experience" %}</h3>
+            <ul class="about-timeline mb-4">
+                <li>
+                    <strong>{% trans "Delivery Services Manager, B2B SaaS Pricing & AI" %}</strong>
+                    <span class="about-timeline-where">Pricefx · 2023–2026</span>
+                    {% trans "Enterprise pricing and AI agents programs across the Americas; grew the delivery team up to 18 people." %}
+                </li>
+                <li>
+                    <strong>{% trans "Project Manager, Scrum Master & Agile Coach" %}</strong>
+                    <span class="about-timeline-where">SpotOn · 2020–2023</span>
+                    {% trans "Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets halved within a month." %}
+                </li>
+                <li>
+                    <strong>{% trans "Scrum Master, iOS & Android Apps" %}</strong>
+                    <span class="about-timeline-where">BMW Technology Corporation · 2017–2020</span>
+                    {% trans "The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; created SmileAgile." %}
+                </li>
+                <li>
+                    <strong>{% trans "Program Manager & Scrum Master" %}</strong>
+                    <span class="about-timeline-where">Expedia · {% trans "India" %} · 2014–2016</span>
+                    {% trans "Doubled the output per developer in 9 months, and the release cadence in 6 months." %}
+                </li>
+                <li>
+                    <strong>{% trans "Program Manager, Engineering Manager & Software Architect" %}</strong>
+                    <span class="about-timeline-where">ADP · {% trans "India and France" %} · 2004–2014</span>
+                    {% trans "SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving to Scrum." %}
+                </li>
+            </ul>
 
             <div class="buttons">
                 <a class="button is-link is-light is-fullwidth" href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank">
@@ -71,20 +95,32 @@ About: the product's story (#about-product), its author (#about-author)
                 </a>
                 {% set emailMe %}{% trans "Email me" %}{% endset %}
                 {% include 'contact-me.html' with {label: emailMe|trim, link_class: 'button is-light is-fullwidth'} %}
+                <a class="button is-light is-fullwidth" href="https://www.strava.com/athletes/wloche" rel="noreferrer" target="_blank">
+                    <span class="icon strava" aria-hidden="true"><i class="fab fa-strava"></i></span>
+                    <span>{% trans "Follow my rides on Strava" %}</span>
+                </a>
             </div>
 
             <hr class="my-4">
-            <h3 class="title is-6 mb-3">{% trans "Strengths" %}</h3>
+            <h3 class="about-section-title">{% trans "Core Competencies" %}</h3>
             <div class="tags">
-                <span class="tag is-primary is-light">{% trans "Agile, Waterfall & Kanban Development Methodology" %}</span>
-                <span class="tag is-primary is-light">{% trans "DevOps Team Leadership" %}</span>
-                <span class="tag is-primary is-light">{% trans "Engineering Management" %}</span>
-                <span class="tag is-primary is-light">{% trans "Program Management" %}</span>
-                <span class="tag is-primary is-light">{% trans "Cloud Computing/SaaS" %}</span>
-                <span class="tag is-primary is-light">{% trans "Mobile Computing" %}</span>
-                <span class="tag is-primary is-light">{% trans "Leading Onshore & Offshore Teams" %}</span>
-                <span class="tag is-primary is-light">{% trans "Employee Engagement" %}</span>
+                <span class="tag is-primary is-light">{% trans "People-First Delivery & Team Leadership" %}</span>
+                <span class="tag is-primary is-light">{% trans "Multicultural Team Leadership" %}</span>
+                <span class="tag is-primary is-light">{% trans "Agile Coaching" %}</span>
+                <span class="tag is-primary is-light">{% trans "Enterprise B2B SaaS Pricing & AI" %}</span>
+                <span class="tag is-primary is-light">{% trans "Partner-Led Implementation Governance" %}</span>
+                <span class="tag is-primary is-light">{% trans "Cloud Computing (AWS) / SaaS Platforms" %}</span>
+                <span class="tag is-primary is-light">{% trans "Risk Management & Data-Driven Delivery Insights" %}</span>
+                <span class="tag is-primary is-light">{% trans "Leading Onshore, Offshore & Partner Teams" %}</span>
+                <span class="tag is-primary is-light">{% trans "Executive & SteerCo Governance" %}</span>
+                <span class="tag is-primary is-light">{% trans "Development Standards & Technical Debt Remediation" %}</span>
+                <span class="tag is-primary is-light">{% trans "Customer Success & Time-to-Value" %}</span>
             </div>
+            <p class="is-size-7 mt-3">
+                <i class="fas fa-certificate has-text-success" aria-hidden="true"></i> {% trans "Certified Scrum Master (CSM)" %}
+                ·
+                <i class="fas fa-graduation-cap has-text-primary" aria-hidden="true"></i> {% trans "Master's degree in Computer Science and Management, Polytech Montpellier" %}
+            </p>
         </div>
     </div>
 </div>
