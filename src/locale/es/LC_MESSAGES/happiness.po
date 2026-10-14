@@ -133,11 +133,6 @@ msgstr ""
 msgid "Employee Engagement"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:327
-#: /tmp/cache/i18n/guest.contact.html.php:66
-msgid "LinkedIn profile"
-msgstr ""
-
 #: /tmp/cache/i18n/guest.contact.html.php:56
 msgid "Any question, request, recommendation, comments are more than welcome!"
 msgstr ""

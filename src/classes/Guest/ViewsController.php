@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Guest;
 
 use Core\Env;
-use Core\Settings;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use SplFileInfo;
@@ -190,8 +189,8 @@ class ViewsController extends \Core\Controller\Views
     public function contact(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.contact.html', [
-            'page_title'        =>_('Contact'),
-            'contact_webmaster' => Settings::getInstance()->contact_webmaster
+            'page_title'     => _('Contact'),
+            'no_page_header' => true, // Its own header
         ]);
 
         return $response;

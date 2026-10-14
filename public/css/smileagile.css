@@ -33134,6 +33134,11 @@ input[type=radio][name=survey_wording]:checked ~ ul li {
   /* #FFFFFF */
 }
 
+/* On a solid button (f.e. is-link): the button's text color, LinkedIn's blue would vanish */
+.button:not(.is-light):not(.is-outlined) .fa-linkedin {
+  color: inherit;
+}
+
 .strava {
   color: #fc5200 !important;
 }
@@ -33426,6 +33431,19 @@ img.screenshot {
   display: block;
   font-size: var(--bulma-size-7);
   color: var(--bulma-text-weak);
+}
+
+/* Contact: each card topped with its purpose's color (the feedback: the brand's, the bugs: the danger's) */
+.contact-card.is-feedback {
+  border-top: 3px solid var(--bulma-primary);
+}
+
+.contact-card.is-bug {
+  border-top: 3px solid var(--bulma-danger);
+}
+
+.contact-channels {
+  background-color: var(--bulma-scheme-main-bis);
 }
 
 .content blockquote.is-primary {
