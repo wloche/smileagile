@@ -202,18 +202,9 @@ img.screenshot {
 }
 
 /* Appearance / Theme*/
-#theme.dark > svg.dark {
-  display: none;
-}
-#theme.dark > svg.light {
-  visibility: visible;
-  display: block;
-}
-#theme.light > svg.dark {
-  visibility: visible;
-  display: block;
-}
-#theme.light > svg.light {
+/* The theme button: the other theme's icon (the sun in the dark theme, the moon in the light one) */
+[data-theme="dark"] #theme > .dark,
+[data-theme="light"] #theme > .light {
   display: none;
 }
 

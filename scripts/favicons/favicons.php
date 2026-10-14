@@ -1,17 +1,17 @@
 <?php
 /**
- * Generate the PNG favicons from the logo's shapes (public/images/favicon.svg, favicon-full-bleed.svg)
+ * Generate the PNG favicons from the logo's shapes (public/images/favicon-v2.svg, favicon-full-bleed.svg)
  *
- * A backup plan: the PNGs are made with Photoshop, from favicon.svg. This script overwrites them (with slightly
+ * A backup plan: the PNGs are made with Photoshop, from favicon-v2.svg. This script overwrites them (with slightly
  * different proportions): give it the files to generate.
  *
  * No SVG rasterizer needed: GD draws the same circle and spark, 8 times bigger, then scales them down (anti-aliasing).
- * - The favicons (transparent): the spark in the indigo circle, as favicon.svg
+ * - The favicons (transparent): the spark in the indigo circle, as favicon-v2.svg
  * - The icons cropped by the system (iOS home screen, Android's maskable): the indigo on the whole square, the spark
  *   in the safe zone, as favicon-full-bleed.svg
  *
  * Usage (the dev container has GD), all of them or only the ones given:
- *   docker exec -w /var/www/src smileagile-web-dev php scripts/favicons/favicons.php [favicon-32.png ...]
+ *   docker exec -w /var/www/src smileagile-web-dev php scripts/favicons/favicons.php [favicon-v2-32.png ...]
  *
  * @package Tools
  */
@@ -27,14 +27,14 @@ const WHITE = [0xFF, 0xFF, 0xFF];
 
 /** @var array<string, bool> The PNGs: is it full bleed? */
 const ICONS = [
-    'favicon-32.png'  => false, // The browsers' tab
-    'favicon-128.png' => false, // Windows' small tile
-    'favicon-196.png' => false, // Android's shortcut, Windows' medium tile
-    'favicon-152.png' => true,  // iPad
-    'favicon-167.png' => true,  // iPad Pro
-    'favicon-180.png' => true,  // iPhone (the Apple touch icon)
-    'favicon-192.png' => true,  // The manifest (maskable: cropped by Android)
-    'favicon-512.png' => true,  // The manifest (maskable), Windows' large tile
+    'favicon-v2-32.png'  => false, // The browsers' tab
+    'favicon-v2-128.png' => false, // Windows' small tile
+    'favicon-v2-196.png' => false, // Android's shortcut, Windows' medium tile
+    'favicon-v2-152.png' => true,  // iPad
+    'favicon-v2-167.png' => true,  // iPad Pro
+    'favicon-v2-180.png' => true,  // iPhone (the Apple touch icon)
+    'favicon-v2-192.png' => true,  // The manifest (maskable: cropped by Android)
+    'favicon-v2-512.png' => true,  // The manifest (maskable), Windows' large tile
 ];
 
 /**
@@ -102,7 +102,7 @@ foreach (ICONS as $file => $fullBleed) {
     if ($only && !in_array($file, $only, true)) {
         continue;
     }
-    $size = (int) preg_replace('/\D/', '', $file);
+    $size = (int) preg_replace('/^.*-(\d+)\.png$/', '$1', $file); // The last number: not v2's
     imagepng(icon($size, $fullBleed), "$folder/$file", 9);
     echo "$file: {$size}x{$size}" . ($fullBleed ? ', full bleed' : '') . "\n";
 }

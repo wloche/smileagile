@@ -78,46 +78,42 @@ class Main {
     }
 
     initTheme() {
-        let theme = $("html").attr("data-theme");
-        if (theme === '') {
-            //--- Theme has not be set by user or automatically yet
-            if (window.matchMedia &&
-                window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                theme = "dark"
-            }
-            this.setTheme(theme);
+        //--- No theme chosen by the user: the system's (set by layout.html before the page is drawn), followed when it changes
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)')
+                .addEventListener('change', event => {
+                    if ($("html").is("[data-theme-system]")) {
+                        Main.showTheme(event.matches ? "dark" : "light");
+                    }
+                });
         }
-
-        window.matchMedia('(prefers-color-scheme: dark)')
-            .addEventListener('change', event => {
-                if (event.matches) {
-                    new Main().setTheme("dark");
-                } else {
-                    new Main().setTheme("light");
-                }
-            });
 
         $('#theme').click(
             function () {
-                new Main().setTheme($(this).hasClass("dark") ? "light" : "dark");
+                new Main().setTheme($("html").attr("data-theme") === "dark" ? "light" : "dark");
             }
         );
     }
 
-    setTheme(theme) {
-        theme = (theme == "dark") ? "dark" : "light";
-        //console.debug(theme);
-
-        const themed = $("html").attr("data-theme"); //$('html').hasClass("dark") ? "dark" : "light";
-        if (themed == theme) {
-            //console.debug("Theme stays " + theme);
-            return;
-        }
+    /**
+     * Show a theme, without keeping it
+     *
+     * @param {string} theme "dark" or "light"
+     */
+    static showTheme(theme) {
         Main.theme = theme;
         $("html").attr("data-theme", theme);
-        //console.debug("Theme was " + themed + ", changing to " + theme);
-        $('#theme').removeClass(theme === "light" ? "dark" : "light");
-        $('#theme').addClass(theme);
+    }
+
+    /**
+     * The user's choice: shown, and kept (the theme cookie); the system's theme is no longer followed
+     *
+     * @param {string} theme "dark" or "light"
+     */
+    setTheme(theme) {
+        theme = (theme == "dark") ? "dark" : "light";
+        $("html").removeAttr("data-theme-system");
+        Main.showTheme(theme);
 
         let jqxhr = $.ajax({
             url: "/api/users/current",

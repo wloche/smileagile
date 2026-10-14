@@ -1,0 +1,14 @@
+// -----------------------------------------------------------------------------
+// Font Awesome Free 6.1.0, self-hosted, as CSS and web fonts (`npm run fonts` copies them to public/css/fonts)
+// Drawn with the page: no icon popping in late, as the SVG + JavaScript version (the CDN's all.js) did
+// @see https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+//
+// Font Awesome's Sass files each import its variables: each one is given the fonts' path
+// -----------------------------------------------------------------------------
+
+$font-path: "/css/fonts/fontawesome";
+
+@use "@fortawesome/fontawesome-free/scss/fontawesome" with ($fa-font-path: $font-path);
+@use "@fortawesome/fontawesome-free/scss/solid" with ($fa-font-path: $font-path);
+@use "@fortawesome/fontawesome-free/scss/regular" with ($fa-font-path: $font-path);
+@use "@fortawesome/fontawesome-free/scss/brands" with ($fa-font-path: $font-path);

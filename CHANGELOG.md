@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop by @wloche | enhancement
 - [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
 
+### Fixed
+- [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts by @wloche | bug, UI, UX
+
 ## [1.3.0] - 2026-10-13
 > - Social login (#977): sign up and sign in with Google, then Apple and Microsoft
 

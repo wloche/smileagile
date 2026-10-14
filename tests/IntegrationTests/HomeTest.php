@@ -117,9 +117,50 @@ class HomeTest extends IntegrationTest
 
         $this->assertStringContainsString('<a class="navbar-item agile-logo-container" href="/" title="SmileAgile.io: Home" aria-label="SmileAgile.io: Home">', $page);
         $this->assertStringContainsString('<path d="M13 3L6 13H12L11 21L18 11H12L13 3Z"/>', $page, 'The spark, as the favicon');
-        $this->assertStringContainsString('<link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />', $page);
+        $this->assertStringContainsString('<link rel="icon" href="/images/favicon-v2.svg" type="image/svg+xml" />', $page);
         $this->assertStringContainsString('<span class="brand-name" aria-hidden="true">Smile<span class="brand-accent">Agile</span></span>', $page);
         $this->assertStringNotContainsString('/images/smileagile_io-', $page);
+    }
+
+    /**
+     * The theme: the user's choice (the theme cookie), else the system's (set before the page is drawn, light without
+     * JavaScript); an unknown value is no choice
+     */
+    #[Test]
+    public function theme(): void
+    {
+        $system = (string) self::guest()->get('/')->getBody();
+        $this->assertStringContainsString('data-theme="light" data-theme-system>', $system);
+        $this->assertStringContainsString('<meta name="color-scheme" content="light dark" />', $system, "The browser's colors: the system's");
+        $this->assertStringContainsString("window.matchMedia('(prefers-color-scheme: dark)')", $system, 'The system theme, before the page is drawn');
+
+        foreach (['dark', 'light'] as $theme) {
+            $chosen = (string) self::guest()->get('/', ['headers' => ['Cookie' => 'theme=' . $theme]])->getBody();
+            $this->assertStringContainsString('data-theme="' . $theme . '">', $chosen);
+            $this->assertStringContainsString('<meta name="color-scheme" content="' . $theme . '" />', $chosen, "The browser's colors: the theme's");
+            $this->assertStringNotContainsString('data-theme-system', $chosen);
+            $this->assertStringNotContainsString("window.matchMedia('(prefers-color-scheme: dark)')", $chosen);
+        }
+
+        $unknown = (string) self::guest()->get('/', ['headers' => ['Cookie' => 'theme=blue']])->getBody();
+        $this->assertStringContainsString('data-theme="light" data-theme-system>', $unknown);
+    }
+
+    /**
+     * The fonts: Inter and Font Awesome self-hosted, preloaded (drawn with the page, no late text or icon), no CDN script
+     */
+    #[Test]
+    public function fonts(): void
+    {
+        $page = (string) self::guest()->get('/')->getBody();
+
+        $this->assertStringContainsString('<link rel="preload" href="/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />', $page);
+        $this->assertStringContainsString('<link rel="preload" href="/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />', $page);
+        $this->assertStringNotContainsString('use.fontawesome.com', $page, 'No icon swapped in by a script');
+
+        foreach (['inter/inter-latin-wght-normal.woff2', 'fontawesome/fa-solid-900.woff2', 'fontawesome/fa-regular-400.woff2', 'fontawesome/fa-brands-400.woff2'] as $font) {
+            $this->assertFileExists(dirname(__DIR__, 2) . '/public/css/fonts/' . $font);
+        }
     }
 
     /**

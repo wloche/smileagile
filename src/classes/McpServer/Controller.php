@@ -74,8 +74,8 @@ class Controller extends \Core\Controller
                 Env::getVersion(),
                 self::DESCRIPTION,
                 [
-                    new Icon($base . '/images/favicon-192.png', 'image/png', ['192x192']),
-                    new Icon($base . '/images/favicon-512.png', 'image/png', ['512x512']),
+                    new Icon($base . '/images/favicon-v2-192.png', 'image/png', ['192x192']),
+                    new Icon($base . '/images/favicon-v2-512.png', 'image/png', ['512x512']),
                 ],
                 $base . '/views/guest/documentation/MCP-StepByStep',
                 self::TITLE

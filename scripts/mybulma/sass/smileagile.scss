@@ -2,12 +2,14 @@
 // -----------------------------------------------------------------------------
 // SmileAgile's stylesheet, both themes: `<html data-theme="light|dark">` switches them (Bulma 1's own switch)
 // - Bulma 1 with the "Agile Serenity" palette and Inter (settings.scss, fonts.scss), SmileAgile's tweaks (tweaks.scss)
+// - Font Awesome's icons, self-hosted (fontawesome.scss)
 // - the dark theme: the palette on graphite (dark.scss)
 // - SmileAgile's add-ons, on Bulma's CSS variables: the same rules for both themes
 // -----------------------------------------------------------------------------
 
 @use "settings";
 @use "fonts";
+@use "fontawesome";
 @use "tweaks";
 @use "dark";
 @use "common";

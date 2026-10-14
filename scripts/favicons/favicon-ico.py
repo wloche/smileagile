@@ -3,9 +3,9 @@ Build public/favicon.ico, for the legacy browsers: one 32-bit BMP image per PNG 
 the oldest format of an icon, read by every browser. No imaging library needed (Photoshop can't save an .ico).
 
 Usage, from the round favicons (16 and 48 pixels: scaled down with sips):
-    sips -z 16 16 public/images/favicon-128.png --out /tmp/favicon-16.png
-    sips -z 48 48 public/images/favicon-128.png --out /tmp/favicon-48.png
-    python3 scripts/favicons/favicon-ico.py public/favicon.ico /tmp/favicon-16.png public/images/favicon-32.png /tmp/favicon-48.png
+    sips -z 16 16 public/images/favicon-v2-128.png --out /tmp/favicon-16.png
+    sips -z 48 48 public/images/favicon-v2-128.png --out /tmp/favicon-48.png
+    python3 scripts/favicons/favicon-ico.py public/favicon.ico /tmp/favicon-16.png public/images/favicon-v2-32.png /tmp/favicon-48.png
 """
 import struct, sys, zlib
 

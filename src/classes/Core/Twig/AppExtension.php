@@ -226,17 +226,14 @@ class AppExtension extends AbstractExtension
     }
 
     /**
-     * Get the current theme
+     * Get the theme the user chose (the theme cookie)
      *
-     * @return string ""|"dark"|"light"
+     * @return string "dark"|"light", "" when none: the system's (layout.html)
      */
     public function getTheme(): string
     {
         $theme = $_COOKIE['theme'] ?? '';
-        if (!in_array($theme, ['dark', 'light'])) {
-            $theme = '';
-        }
-        return $theme ?: 'light';
+        return in_array($theme, ['dark', 'light'], true) ? $theme : '';
     }
 
     /**

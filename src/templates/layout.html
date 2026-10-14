@@ -1,7 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ currentLocale() }}" data-theme="{{ getTheme() }}">
+{#- The theme: the user's choice (the theme cookie), else the system's (data-theme-system, light without JavaScript) -#}
+<html lang="{{ currentLocale() }}" data-theme="{{ getTheme() ?: 'light' }}"{% if not getTheme() %} data-theme-system{% endif %}>
 <head>
     <meta charset="UTF-8" />
+    {#- The browser's own colors (the page before its CSS, the scrollbars, the form controls): the theme's, or the system's -#}
+    <meta name="color-scheme" content="{{ getTheme() ?: 'light dark' }}" />
+    {% if not getTheme() %}
+    {#- The system's theme, before the page is drawn: no flash of the light one (main.js follows its changes) -#}
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <meta name="description" content="Employee Retention and Engagement by assessing trends in team satisfaction" />
@@ -38,12 +49,14 @@
         {% include 'layout-alternate.html' %}
     {% endif %}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script defer src="https://use.fontawesome.com/releases/v6.1.0/js/all.js"></script>
     <script defer src="{{ asset('/js/main.min.js') }}"></script>
     {% block javascript %}
     {% endblock %}
 
     <link rel="stylesheet" href="{{ asset('/css/smileagile.min.css') }}" />
+    {#- The fonts of every page, fetched with the stylesheet: ready when the page is drawn (no late text or icon) -#}
+    <link rel="preload" href="/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
 
     {% block stylesheets %}
     {% endblock %}
@@ -52,18 +65,18 @@
     <meta name="theme-color" content="#FFFFFF" />
 
     <!-- generics: the SVG, the PNGs for the browsers without (scripts/favicons/favicons.php) -->
-    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/images/favicon-32.png" sizes="32x32" />
-    <link rel="icon" href="/images/favicon-128.png" sizes="128x128" />
-    <link rel="icon" href="/images/favicon-192.png" sizes="192x192" />
+    <link rel="icon" href="/images/favicon-v2.svg" type="image/svg+xml" />
+    <link rel="icon" href="/images/favicon-v2-32.png" sizes="32x32" />
+    <link rel="icon" href="/images/favicon-v2-128.png" sizes="128x128" />
+    <link rel="icon" href="/images/favicon-v2-192.png" sizes="192x192" />
 
     <!-- Android -->
-    <link rel="shortcut icon" sizes="196x196" href="/images/favicon-196.png" />
+    <link rel="shortcut icon" sizes="196x196" href="/images/favicon-v2-196.png" />
 
     <!-- iOS -->
-    <link rel="apple-touch-icon" href="/images/favicon-152.png" sizes="152x152" />
-    <link rel="apple-touch-icon" href="/images/favicon-167.png" sizes="167x167" />
-    <link rel="apple-touch-icon" href="/images/favicon-180.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/images/favicon-v2-152.png" sizes="152x152" />
+    <link rel="apple-touch-icon" href="/images/favicon-v2-167.png" sizes="167x167" />
+    <link rel="apple-touch-icon" href="/images/favicon-v2-180.png" sizes="180x180" />
 
     <!-- Windows 8 IE 10-->
     <meta name="msapplication-TileColor" content="#4F46E5" />
@@ -160,7 +173,7 @@ if (window.addEventListener) {
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
-                    <button class="button is-info is-outlined {{ getTheme() }}" id="theme">
+                    <button class="button is-info is-outlined" id="theme">
                         <i class="fa-solid fa-moon dark"></i>
                         <i class="fa-solid fa-sun light"></i>
                     </button>
