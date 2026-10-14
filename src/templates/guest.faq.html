@@ -2,8 +2,12 @@
 FAQ: every question with its full answer (the home has the short ones), the same accordions as the changelog
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Common questions" %}{% endset %}
 {% set og_include = "page-og.html" %}
 {% set og_page = "faq" %}
+{#- The structured data: a FAQ page, its questions added by guest.faq.js (layout-ld.html) -#}
+{% set ld_type = "FAQPage" %}
 {% set og_description %}{% trans "What Scrum Masters are asking: anonymity, AI assistants, pricing, licence." %}{% endset %}
 {% extends "layout.html" %}
 

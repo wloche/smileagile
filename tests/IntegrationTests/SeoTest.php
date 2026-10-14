@@ -1,0 +1,156 @@
+<?php
+/**
+ * Class SeoTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use GuzzleHttp\Client;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class SeoTest
+ *
+ * The page for the search engines and the social platforms (layout.html's seo_*): its canonical address in its own
+ * language, the addresses of all its languages, its title (the brand, what SmileAgile is), its structured data
+ *
+ * @package Tests\IntegrationTests
+ */
+class SeoTest extends IntegrationTest
+{
+
+    /**
+     * @return array
+     */
+    public static function pagesProvider(): array
+    {
+        return [
+            'home'             => ['/', 'en'],
+            'home in French'   => ['/', 'fr'],
+            'documentation'    => ['/views/guest/documentation', 'en'],
+            'terms in French'  => ['/views/guest/terms', 'fr'],
+            'pricing'          => ['/views/guest/pricing', 'en'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('pagesProvider')]
+    public function tags(string $path, string $language): void
+    {
+        $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
+        $english = 'https://www.smileagile.io' . $path;
+        $canonical = $english . ($language === 'fr' ? '?lang=fr' : '');
+
+        //--- Its canonical address: its own, in its language (the French page isn't a copy of the English one)
+        $this->assertStringContainsString('<link rel="canonical" href="' . $canonical . '" />', $html);
+        $this->assertStringContainsString('<meta property="og:url" content="' . $canonical . '" />', $html);
+        //--- Every language's address
+        $this->assertStringContainsString('<link rel="alternate" hreflang="en" href="' . $english . '" />', $html);
+        $this->assertStringContainsString('<link rel="alternate" hreflang="fr" href="' . $english . '?lang=fr" />', $html);
+        $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="' . $english . '" />', $html);
+
+        //--- Its title: the brand, long enough to say what it is; the same for the social platforms
+        $this->assertMatchesRegularExpression('#<title>([^<]+)</title>#', $html);
+        preg_match('#<title>([^<]+)</title>#', $html, $title);
+        $this->assertStringContainsString('SmileAgile', $title[1]);
+        $this->assertGreaterThanOrEqual(40, mb_strlen(html_entity_decode($title[1], ENT_QUOTES)), $title[1]);
+        $this->assertStringContainsString('<meta property="og:title" content="' . $title[1] . '" />', $html);
+        $this->assertStringContainsString('<meta property="og:site_name" content="SmileAgile" />', $html);
+
+        //--- Its structured data: a web page, its address, title and language
+        $graph = $this->structuredData($html);
+        $page = $graph[0];
+        $this->assertSame('WebPage', $page['@type']);
+        $this->assertSame($canonical, $page['url']);
+        $this->assertSame(html_entity_decode($title[1], ENT_QUOTES), $page['name']);
+        $this->assertSame($language, $page['inLanguage']);
+        $this->assertNotEmpty($page['description']);
+
+        //--- The home: the site and the organization, its logo
+        $types = array_column($graph, '@type');
+        if ($path === '/') {
+            $this->assertContains('WebSite', $types);
+            $this->assertContains('Organization', $types);
+            $this->assertStringEndsWith('/images/favicon-v2-512.png', $graph[array_search('Organization', $types)]['logo']);
+        } else {
+            $this->assertNotContains('Organization', $types);
+        }
+    }
+
+    /**
+     * The home and the pages with their own sharing tags: a title of 50-60 characters, a description of 160 at most (the
+     * validators' recommendations), in both languages
+     */
+    #[Test]
+    public function lengths(): void
+    {
+        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog'] as $path) {
+            foreach (['en', 'fr'] as $language) {
+                $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
+                preg_match('#<title>([^<]+)</title>#', $html, $title);
+                preg_match('#<meta name="description" content="([^"]+)" />#', $html, $description);
+                $title = html_entity_decode($title[1], ENT_QUOTES);
+                $description = html_entity_decode($description[1], ENT_QUOTES);
+
+                $this->assertGreaterThanOrEqual(50, mb_strlen($title), "$path, $language: $title");
+                $this->assertLessThanOrEqual(60, mb_strlen($title), "$path, $language: $title");
+                $this->assertLessThanOrEqual(160, mb_strlen($description), "$path, $language: $description");
+                $this->assertStringNotContainsString('Employee Retention', $description, "$path, $language: its own description");
+            }
+        }
+    }
+
+    /**
+     * The FAQ: a FAQ page (its questions are added by guest.faq.js, from the page)
+     */
+    #[Test]
+    public function faq(): void
+    {
+        $graph = $this->structuredData((string) self::guest()->get('/views/guest/faq')->getBody());
+
+        $this->assertSame('FAQPage', $graph[0]['@type']);
+    }
+
+    /**
+     * An error page: still rendered (no current_url() for the error handler), no canonical address
+     */
+    #[Test]
+    public function errorPage(): void
+    {
+        $response = self::guest()->get('/views/does-not-exist');
+
+        $this->assertSame(404, $response->getStatusCode());
+        $this->assertStringNotContainsString('rel="canonical"', (string) $response->getBody());
+    }
+
+    /**
+     * The structured data of a page: its graph
+     *
+     * @param string $html
+     * @return array
+     */
+    private function structuredData(string $html): array
+    {
+        $this->assertMatchesRegularExpression('#<script type="application/ld\+json" id="structured-data">(.+?)</script>#s', $html);
+        preg_match('#<script type="application/ld\+json" id="structured-data">(.+?)</script>#s', $html, $script);
+        $data = json_decode($script[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('https://schema.org', $data['@context']);
+
+        return $data['@graph'];
+    }
+
+    /**
+     * A client without the user's cookies
+     *
+     * @return Client
+     */
+    private static function guest(): Client
+    {
+        return new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
+    }
+
+}

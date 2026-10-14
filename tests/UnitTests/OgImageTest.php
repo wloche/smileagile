@@ -47,7 +47,7 @@ class OgImageTest extends UnitTest
         $twig->addExtension(new I18nExtension());
         $twig->addFunction(new TwigFunction('current_url', static fn () => '/views/surveys/abc/votes'));
 
-        return $twig->render('vote-og.html', ['page_title' => 'Sprint 12', 'og_image' => $ogImage]);
+        return $twig->render('vote-og.html', ['page_title' => 'Sprint 12', 'og_image' => $ogImage] + self::seo());
     }
 
     #[Test]
@@ -125,7 +125,7 @@ class OgImageTest extends UnitTest
 
         $this->assertStringNotContainsString('og:image', $html);
         $this->assertStringNotContainsString('content=""', $html);
-        $this->assertStringContainsString('<meta property="og:title" content="Sprint 12" />', $html);
+        $this->assertStringContainsString('<meta property="og:title" content="Sprint 12 | SmileAgile: team morale for Scrum Masters" />', $html);
     }
 
     #[Test]
@@ -145,7 +145,7 @@ class OgImageTest extends UnitTest
         $twig->addExtension(new AppExtension());
         $twig->addExtension(new I18nExtension());
 
-        $html = $twig->render('layout-og.html');
+        $html = $twig->render('layout-og.html', self::seo());
 
         $url = 'https://www.smileagile.io' . Env::getDefaultOgImage();
         foreach (['og:image', 'og:image:url', 'og:image:secure_url'] as $property) {
@@ -155,5 +155,19 @@ class OgImageTest extends UnitTest
         $this->assertStringContainsString('<meta property="og:image:height" content="630" />', $html);
         $this->assertStringContainsString('<meta property="og:image:alt" content="Keep a pulse on your team&#039;s happiness." />', $html);
         $this->assertStringNotContainsString('content=""', $html);
+    }
+
+    /**
+     * The page's values computed by layout.html (seo_*), used by the tags' templates
+     *
+     * @return array
+     */
+    private static function seo(): array
+    {
+        return [
+            'seo_url'         => 'https://www.smileagile.io/views/surveys/abc/votes',
+            'seo_title'       => 'Sprint 12 | SmileAgile: team morale for Scrum Masters',
+            'seo_description' => 'Time to go voting!',
+        ];
     }
 }

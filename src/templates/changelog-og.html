@@ -1,8 +1,8 @@
-<meta property="og:url" content="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+<meta property="og:url" content="{{ seo_url }}" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="{{ changelog.getLastReleaseDay() }}" />
-<meta property="og:title" content="{{ page_title | escape }}" />
-<meta property="og:description" content="{% trans 'The SmileAgile.io Changelog' %}" />
+<meta property="og:title" content="{{ seo_title }}" />
+<meta property="og:description" content="{{ seo_description }}" />
 <meta property="og:image" content="https://www.smileagile.io/images/og-SmileAgile-v5-changelog.png" />
 <meta property="og:image:url" content="https://www.smileagile.io/images/og-SmileAgile-v5-changelog.png" />
 <meta property="og:image:secure_url" content="https://www.smileagile.io/images/og-SmileAgile-v5-changelog.png" />

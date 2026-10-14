@@ -37,7 +37,8 @@ class HealthTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
-        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . '</title>', $response->getBody());
+        //--- The home's title: the brand, then the headline
+        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . ': ', $response->getBody());
     }
 
     /**

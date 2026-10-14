@@ -2,6 +2,8 @@
 Documentation
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Documentation" %}{% endset %}
 {% set og_include = "page-og.html" %}
 {% set og_page = "documentation" %}
 {% set og_description %}{% trans "Step-by-step guides for Scrum Masters, and to connect your AI assistant (MCP)." %}{% endset %}

@@ -1,0 +1,39 @@
+{#
+The structured data (JSON-LD, schema.org) of the page (layout.html's seo_*):
+- every page: a WebPage, or ld_type when the page is more specific (f.e. the FAQ: FAQPage, its questions added by
+  guest.faq.js), part of the site
+- the home: the site and the organization, its logo
+@see https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+#}
+{%- set ld_site = 'https://www.smileagile.io/' -%}
+{%- set ld_page = {
+    '@type': ld_type ?? 'WebPage',
+    '@id': seo_url ~ '#webpage',
+    'url': seo_url,
+    'name': seo_title,
+    'description': seo_description,
+    'inLanguage': seo_language,
+    'isPartOf': {'@id': ld_site ~ '#website'}
+} -%}
+{%- set ld_graph = [ld_page] -%}
+{%- if not page_title -%}
+    {%- set ld_graph = ld_graph|merge([
+        {
+            '@type': 'WebSite',
+            '@id': ld_site ~ '#website',
+            'url': ld_site,
+            'name': 'SmileAgile',
+            'inLanguage': ['en', 'fr'],
+            'publisher': {'@id': ld_site ~ '#organization'}
+        },
+        {
+            '@type': 'Organization',
+            '@id': ld_site ~ '#organization',
+            'name': 'SmileAgile',
+            'url': ld_site,
+            'logo': ld_site ~ 'images/favicon-v2-512.png'
+        }
+    ]) -%}
+{%- endif %}
+{#- JSON_HEX_TAG: no "</script>" can end the script early -#}
+<script type="application/ld+json" id="structured-data">{{ {'@context': 'https://schema.org', '@graph': ld_graph}|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}</script>

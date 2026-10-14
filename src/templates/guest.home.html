@@ -1,6 +1,8 @@
 {#
 Home template: the product's value first, then how it works, the AI assistants, the anonymity, the FAQ
 #}
+{#- Its summary, for the search engines and the social platforms: the hero's sentence, shorter (160 characters at most) -#}
+{% set og_description %}{% trans "A simple, anonymous tool for Scrum Masters: track your teams' morale, gather their sprint feedback, build better retrospectives." %}{% endset %}
 {% extends "layout.html" %}
 
 {#- The calls to action: the sign up for a visitor, the teams for a signed in user -#}

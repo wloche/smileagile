@@ -112,7 +112,7 @@ final class Settings implements \ArrayAccess
             'from' => 'no-reply@smileagile.io'
         ],
         'service' => [
-            'name' => 'Smile Agile'
+            'name' => 'SmileAgile'
         ]
     ];
 
