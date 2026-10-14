@@ -58,7 +58,7 @@ class ViewsController extends \Core\Controller\Views
 
         try {
             //--- The picture of the team, or the default one of the site (the Open Graph image can't be empty)
-            $ogImage = Image::factoryOrDefault($team, Env::getDefaultOgImage());
+            $ogImage = Image::factoryOrDefault($team, Env::getDefaultOgImage(\Core\Locale::getHtmlLocale()));
         } catch (\Core\Exception $e) {
             //--- Not even the default image
             $ogImage = null;

@@ -245,7 +245,7 @@ class AppExtension extends AbstractExtension
     public function defaultOgImage(): ?Image
     {
         try {
-            return Image::factory(Env::getDefaultOgImage());
+            return Image::factory(Env::getDefaultOgImage(Locale::getHtmlLocale()));
         } catch (Exception $e) {
             return null;
         }
