@@ -5,7 +5,6 @@ Disallow: /views/organizations
 Allow: /views/users/signup
 Disallow: /views/surveys
 Disallow: /views/poker
-Disallow: /views/guest/bugs
 Disallow: /api
 Disallow: /health
 
