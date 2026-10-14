@@ -161,123 +161,119 @@ msgid "Vote"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/layout.html.php:117
-#: /tmp/cache/i18n/layout.html.php:417
+#: /tmp/cache/i18n/layout.html.php:439
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:106
+#: /tmp/cache/i18n/layout.html.php:126
 #, php-format
 msgid "%s: %s"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:205
+#: /tmp/cache/i18n/layout.html.php:229
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:228 /tmp/cache/i18n/layout.html.php:235
+#: /tmp/cache/i18n/layout.html.php:253 /tmp/cache/i18n/layout.html.php:255
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:250
+#: /tmp/cache/i18n/layout.html.php:275
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:256
+#: /tmp/cache/i18n/layout.html.php:281
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:262
+#: /tmp/cache/i18n/layout.html.php:287
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:268
+#: /tmp/cache/i18n/layout.html.php:293
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:278
+#: /tmp/cache/i18n/layout.html.php:303
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:291
+#: /tmp/cache/i18n/layout.html.php:316
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:304
+#: /tmp/cache/i18n/layout.html.php:329
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:328
+#: /tmp/cache/i18n/layout.html.php:350
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:338
+#: /tmp/cache/i18n/layout.html.php:360
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:346
+#: /tmp/cache/i18n/layout.html.php:368
 msgid "Get Started Free"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:352
+#: /tmp/cache/i18n/layout.html.php:374
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:372
+#: /tmp/cache/i18n/layout.html.php:394
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:377
+#: /tmp/cache/i18n/layout.html.php:399
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:413
+#: /tmp/cache/i18n/layout.html.php:435
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:431
+#: /tmp/cache/i18n/layout.html.php:453
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:438
+#: /tmp/cache/i18n/layout.html.php:460
 msgid "Terms and conditions"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:445
+#: /tmp/cache/i18n/layout.html.php:467
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:452
-msgid "Report an issue"
-msgstr ""
-
-#: /tmp/cache/i18n/layout.html.php:466
+#: /tmp/cache/i18n/layout.html.php:488
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:472
+#: /tmp/cache/i18n/layout.html.php:494
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:479
+#: /tmp/cache/i18n/layout.html.php:501
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:485
+#: /tmp/cache/i18n/layout.html.php:507
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:492
+#: /tmp/cache/i18n/layout.html.php:514
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:495
+#: /tmp/cache/i18n/layout.html.php:517
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:499
+#: /tmp/cache/i18n/layout.html.php:521
 msgid "Serbian"
 msgstr ""

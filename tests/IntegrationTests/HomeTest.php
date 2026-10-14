@@ -164,6 +164,21 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * "Report an issue": an email to the support, prefilled (footer, FAQ); no placeholder page anymore
+     */
+    #[Test]
+    public function reportAnIssue(): void
+    {
+        $mailto = 'href="mailto:' . \Core\Env::getSupportEmail() . '?subject=' . rawurlencode('[SmileAgile Bug] Issue Report') . '&amp;body=';
+        foreach (['/', '/views/guest/faq'] as $page) {
+            $this->assertStringContainsString($mailto, (string) self::guest()->get($page)->getBody(), $page);
+        }
+        $this->assertStringContainsString(rawurlencode("--- ISSUE DETAILS ---\n* What happened: \n"), (string) self::guest()->get('/')->getBody(), 'The body, line by line');
+
+        $this->assertSame(404, self::guest()->get('/views/guest/bugs')->getStatusCode());
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client

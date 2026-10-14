@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts by @wloche | bug, UI, UX
+- [#1016]: "Report an issue" was a placeholder page: now an email to the support, prefilled to describe the bug (English, French); the page removed; signing in before validating the email leads to the account workflow, no longer to that page by @wloche | bug, onboarding
 
 ## [1.3.0] - 2026-10-13
 > - Social login (#977): sign up and sign in with Google, then Apple and Microsoft

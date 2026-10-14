@@ -47,24 +47,6 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the Work In Progress page
-     *
-     * @param Request  $request
-     * @param Response $response
-     * @param array    $args
-     *
-     * @return Response
-     */
-    public function wip(Request $request, Response $response, array $args): Response
-    {
-        $this->getModule('view')->render($response, 'errors.wip.html', [
-            'page_title' => _('Work In Progress')
-        ]);
-
-        return $response;
-    }
-
-    /**
      * Show the documentation
      *
      * @param Request  $request
