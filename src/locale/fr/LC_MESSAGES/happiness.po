@@ -4186,3 +4186,15 @@ msgstr "Les questions des Scrum Masters : l'anonymat, les assistants IA, le prix
 
 msgid "Step-by-step guides for Scrum Masters, and to connect your AI assistant (MCP)."
 msgstr "Des guides pas à pas pour les Scrum Masters, et pour connecter ton assistant IA (MCP)."
+
+#. The pages' titles (<title>, og:title): %s, the page's; the home's
+#, php-format
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile : le moral des équipes agiles"
+
+msgid "SmileAgile: keep a pulse on your team's happiness"
+msgstr "SmileAgile : prends le pouls du bonheur de ton équipe"
+
+#. The site's description, for the pages without their own summary
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "Fidéliser et engager les équipes, grâce aux tendances de leur satisfaction"

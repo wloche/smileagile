@@ -1,6 +1,6 @@
-<meta property="og:url" content="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+<meta property="og:url" content="{{ seo_url }}" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="{{ page_title | escape }}" />
+<meta property="og:title" content="{{ seo_title }}" />
 <meta property="og:description" content="{% trans 'Time to go voting!' %}" />
 {% if og_image %}
 {# The image tags have to be absolute URLs for the crawlers (Facebook, Discord, LinkedIn...) #}

@@ -15,8 +15,32 @@
     {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    {#- The page's own summary when it has one (f.e. page-og.html's pages), for the search engines too -#}
-    <meta name="description" content="{% if og_description ?? false %}{{ og_description|trim|e }}{% else %}Employee Retention and Engagement by assessing trends in team satisfaction{% endif %}" />
+    {#- The page for the search engines and the social platforms, used by every tag below:
+        - seo_url: its address in its language (the French one: ?lang=fr), the canonical one
+        - seo_title: its title, the brand and what SmileAgile is (50-60 characters), the home: the headline
+        - seo_description: its own summary (og_description) when it has one, else the site's -#}
+    {%- set seo_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
+    {#- An error page: no current_url() (rendered by the error handler), the home's address -#}
+    {%- set seo_path = 'https://www.smileagile.io/' ~ (page_title != 'Error' ? current_url()|trim('/') : '') -%}
+    {%- set seo_url = seo_path ~ (seo_language == 'fr' ? '?lang=fr' : '') -%}
+    {#- The title from a translated pattern (%s: the page's), a plain string: escaped wherever it's printed (a page's title
+        can be a user's text, f.e. a survey's), not in the JSON -#}
+    {%- if page_title -%}
+        {%- set seo_pattern -%}{% trans "%s | SmileAgile: team morale for Scrum Masters" %}{%- endset -%}
+        {%- set seo_title = seo_pattern|trim|format(page_title) -%}
+    {%- else -%}
+        {%- set seo_pattern -%}{% trans "SmileAgile: keep a pulse on your team's happiness" %}{%- endset -%}
+        {%- set seo_title = seo_pattern|trim|format -%}
+    {%- endif -%}
+    {#- The description, a plain string too (~ ''): escaped wherever it's printed -#}
+    {%- if og_description ?? false -%}
+        {%- set seo_description = (og_description ~ '')|trim -%}
+    {%- else -%}
+        {%- set seo_description -%}{% trans "Employee Retention and Engagement by assessing trends in team satisfaction" %}{%- endset -%}
+        {%- set seo_description = (seo_description ~ '')|trim -%}
+    {%- endif %}
+    <title>{{ seo_title }}</title>
+    <meta name="description" content="{{ seo_description }}" />
     <meta name="keywords" content="Agile, Smile, Smile Agile, Employee Retention, Employee Engagement, Charts, Team, Engagement, Team Engagement, Happiness, Mood" />
     <meta name="author" content="Wilfried Loche" />
 
@@ -25,7 +49,9 @@
     {% else %}
         {% include 'layout-og.html' %}
     {% endif %}
-    <meta property="og:site_name" content="Smile Agile" />
+    <meta property="og:site_name" content="SmileAgile" />
+    {#- Not in the Open Graph protocol, read by a few tools: the logo, as the structured data's (layout-ld.html) -#}
+    <meta property="og:logo" content="https://www.smileagile.io/images/favicon-v2-512.png" />
     {% if currentLocale() == 'fr-FR' %}
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -37,17 +63,9 @@
     <meta name="twitter:site" content="@SmileAgile" />
     <meta name="twitter:creator" content="@wloche" />
 
-    {% if page_title %}
-        {% set titleTranslation %}
-        {% trans "%s: %s" %}
-        {% endset %}
-        <title>{{ var|default(titleTranslation|trans|format(serviceName(), page_title)) | escape }}</title>
-    {% else %}
-        <title>{{ serviceName() | escape }}</title>
-    {% endif %}
-
     {% if page_title != 'Error' %}
         {% include 'layout-alternate.html' %}
+        {% include 'layout-ld.html' %}
     {% endif %}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <script defer src="{{ asset('/js/main.min.js') }}"></script>

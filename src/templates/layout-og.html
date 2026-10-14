@@ -1,7 +1,7 @@
-<meta property="og:url" content="https://www.smileagile.io/" />
+<meta property="og:url" content="{{ seo_url }}" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Smile Agile" />
-<meta property="og:description" content="Employee Retention and Engagement by assessing trends in team satisfaction" />
+<meta property="og:title" content="{{ seo_title }}" />
+<meta property="og:description" content="{{ seo_description }}" />
 {% set og_default = defaultOgImage() %}
 {% if og_default %}
 <meta property="og:image" content="https://www.smileagile.io{{ og_default.getUrl() }}" />
