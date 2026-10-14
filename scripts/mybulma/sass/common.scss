@@ -425,3 +425,105 @@ img.screenshot {
 .contact-channels {
   background-color: var(--bulma-scheme-main-bis);
 }
+
+/* The vote: the moods as cards, 6 in a row (3 on a phone); 0-1 in red, 2-3 in amber, 4-5 in green */
+.vote-form {
+  border-top: 4px solid var(--bulma-primary);
+}
+.vote-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.mood-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+@media screen and (min-width: 769px) {
+  .mood-cards {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.mood-card {
+  --mood-color: var(--bulma-success);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem;
+  border: 2px solid var(--bulma-border-weak);
+  border-radius: var(--bulma-radius-large);
+  background-color: var(--bulma-scheme-main-bis);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s, background-color 0.2s;
+}
+.mood-card.is-unhappy {
+  --mood-color: var(--bulma-danger);
+}
+.mood-card.is-mixed {
+  --mood-color: var(--bulma-warning);
+}
+.mood-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mood-color);
+}
+/* The radio: hidden, still reachable with the keyboard */
+.mood-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.mood-face {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--mood-color);
+}
+.mood-score {
+  font-weight: var(--bulma-weight-bold);
+  color: var(--bulma-text-strong);
+}
+.mood-label {
+  font-size: var(--bulma-size-7);
+  line-height: 1.2;
+  color: var(--bulma-text-weak);
+}
+/* Chosen: the mood's color, its face filled */
+.mood-card:has(.mood-input:checked) {
+  border-color: var(--mood-color);
+  background-color: color-mix(in srgb, var(--mood-color) 12%, var(--bulma-scheme-main));
+}
+.mood-card:has(.mood-input:checked) .mood-face i {
+  font-weight: 900; /* Font Awesome: the solid face */
+}
+.mood-card:has(.mood-input:checked) .mood-label {
+  color: var(--bulma-text-strong);
+  font-weight: var(--bulma-weight-semibold);
+}
+.mood-card:has(.mood-input:focus-visible) {
+  outline: 2px solid var(--bulma-primary);
+  outline-offset: 2px;
+}
+.vote-privacy {
+  background-color: var(--bulma-scheme-main-bis);
+}
+/* Once voted: the product, topped with the brand's color */
+.vote-bridge {
+  border-top: 3px solid var(--bulma-primary);
+  background-color: var(--bulma-scheme-main-bis);
+}
+
+/* The focused navbar (the vote): the logo only, centered, not a link */
+.navbar.is-focused {
+  justify-content: center;
+}
+.navbar.is-focused .navbar-brand {
+  margin: 0 auto;
+  justify-content: center;
+}
+.navbar.is-focused .agile-logo-container {
+  cursor: default;
+}

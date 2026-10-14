@@ -84,6 +84,33 @@ class VoteTest extends IntegrationTest
     }
 
     /**
+     * The vote page, for a guest: the logo only (no menu, no sign up), the six moods as cards, the privacy note; in a
+     * vote page's language too
+     *
+     * @param \Surveys\Entity $survey
+     */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    public function getVotePage(\Surveys\Entity $survey): void
+    {
+        $guest = new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'http_errors' => false]);
+        $html = (string) $guest->get('/views/surveys/' . $survey->getUuid() . '/votes?lang=en')->getBody();
+
+        $this->assertStringContainsString('class="navbar is-focused', $html);
+        $this->assertStringNotContainsString('navbar-menu', $html, 'No menu while voting');
+        $this->assertStringNotContainsString('id="signup"', $html);
+        $this->assertSame(6, substr_count($html, 'class="mood-input" type="radio" name="happiness"'));
+        foreach (range(0, 5) as $vote) {
+            $this->assertStringContainsString('name="happiness" value="' . $vote . '"', $html);
+        }
+        $this->assertStringContainsString('Your vote is 100% anonymous. No account needed.', $html);
+        $this->assertStringContainsString('Want to track the morale of your own team?', $html);
+
+        $html = (string) $guest->get('/views/surveys/' . $survey->getUuid() . '/votes?lang=de')->getBody();
+        $this->assertStringContainsString('Ihre Stimme ist zu 100 % anonym.', $html);
+    }
+
+    /**
      * Valid votes
      *
      * @return array

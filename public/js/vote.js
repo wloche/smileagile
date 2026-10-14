@@ -29,12 +29,7 @@ class Votes {
             });
             this.resetForm();
 
-            $(".votes input[name='happiness']").each(function() {
-                let v = $(this).val();
-                $(this).parent().find(".text").text(new VotesTranslations().getLabel(v));
-            });
-
-            $(".votes input[name='happiness']").change(function() {
+            $("input[name='happiness']").change(function() {
                 new Votes().isValidHappiness();
             });
             $("#comment").change(function() {
@@ -164,8 +159,7 @@ class Votes {
     }
 
     resetNotifications() {
-        $(".notification.is-hidden").hide().removeClass("is-hidden");
-        $("#self-promotion").hide().removeClass("is-hidden");
+        $(".notification.is-hidden, #voting-complete, #undo-votes, #self-promotion").hide().removeClass("is-hidden");
     }
 
     resetForm() {

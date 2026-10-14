@@ -524,11 +524,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:73
 msgid "Read more about this product"
-msgstr ""
+msgstr "Más información sobre este producto"
 
 #: /tmp/cache/i18n/guest.home.html.php:85
 msgid "FAQ"
-msgstr ""
+msgstr "Preguntas frecuentes"
 
 #: /tmp/cache/i18n/guest.home.html.php:92
 msgid "Is-it a finalized product?"
@@ -626,7 +626,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:193 /tmp/cache/i18n/layout.html.php:160
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #: /tmp/cache/i18n/guest.home.html.php:200
 msgid "Who am I?"
@@ -656,7 +656,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.signup.html.php:359
 #: src/classes/Guest/ViewsController.php:109
 msgid "Pricing"
-msgstr ""
+msgstr "Precios"
 
 #: /tmp/cache/i18n/guest.home.html.php:232
 msgid "Go to the pricing page"
@@ -770,11 +770,11 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:125
 #: src/classes/Guest/ViewsController.php:149
 msgid "Documentation"
-msgstr ""
+msgstr "Documentación"
 
 #: /tmp/cache/i18n/layout.html.php:132 src/classes/Teams/ViewsController.php:51
 msgid "My teams"
-msgstr ""
+msgstr "Mis equipos"
 
 #: /tmp/cache/i18n/layout.html.php:140
 msgid "More"
@@ -783,7 +783,7 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:154
 #: src/classes/Guest/ViewsController.php:127
 msgid "About"
-msgstr ""
+msgstr "Acerca de"
 
 #: /tmp/cache/i18n/layout.html.php:167
 msgid "Report an issue"
@@ -793,11 +793,11 @@ msgstr ""
 #: /tmp/cache/i18n/users.account-workflow.html.php:193
 #: /tmp/cache/i18n/users.account-workflow.html.php:249
 msgid "Log in"
-msgstr ""
+msgstr "Iniciar sesión"
 
 #: /tmp/cache/i18n/layout.html.php:192
 msgid "Log out"
-msgstr ""
+msgstr "Cerrar sesión"
 
 #: /tmp/cache/i18n/layout.html.php:245
 msgid "by"
@@ -1302,3 +1302,132 @@ msgstr "Política de privacidad"
 
 msgid "Terms and conditions"
 msgstr "Términos y condiciones"
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "Tu voto es 100 % anónimo. No necesitas una cuenta."
+
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr "Una vez enviado, este voto reemplazará tu voto anterior."
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "Tu voto se añadió de forma anónima a los resultados de tu equipo."
+
+msgid "Trophy"
+msgstr "Trofeo"
+
+msgid "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!"
+msgstr "¡Felicidades! Eres el primero en votar. ¡Cuéntale a todos sobre tu merecido trofeo!"
+
+msgid "Medal"
+msgstr "Medalla"
+
+msgid "Yahoo, you got the second place today, spread the word about your well deserved second place!"
+msgstr "¡Yuju, hoy conseguiste el segundo puesto! ¡Cuéntale a todos sobre tu merecido segundo puesto!"
+
+msgid "Award"
+msgstr "Premio"
+
+msgid "That was close, you complete the podium today, congrats! Spread the word on how you were so close!"
+msgstr "¡Por poco! Hoy completas el podio, ¡felicidades! ¡Cuéntale a todos lo cerca que estuviste!"
+
+msgid "Have you misclicked? No worries, use this link: "
+msgstr "¿Te equivocaste al hacer clic? No te preocupes, usa este enlace: "
+
+msgid "Re-vote"
+msgstr "Volver a votar"
+
+msgid "Want to track the morale of your own team?"
+msgstr "¿Quieres seguir la moral de tu propio equipo?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile es una herramienta simple y anónima para Scrum Masters: la moral del equipo, sprint tras sprint, y mejores retrospectivas."
+
+msgid "Discover SmileAgile"
+msgstr "Descubre SmileAgile"
+
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
+msgstr "1. En una escala de 0 a 5, ¿qué tan feliz estuviste la semana pasada?"
+
+msgid "1. On a scale of 0 to 5, how happy are you with this week?"
+msgstr "1. En una escala de 0 a 5, ¿qué tan feliz estás con esta semana?"
+
+msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr "1. En una escala de 0 a 5, ¿qué tan feliz estás desde la última encuesta?"
+
+msgid "2. What happened the previous week that made you feel that way?"
+msgstr "2. ¿Qué sucedió la semana pasada que te hizo sentir así?"
+
+msgid "2. What happened this week that made you feel that way?"
+msgstr "2. ¿Qué sucedió esta semana que te hizo sentir así?"
+
+msgid "2. What happened since the last survey that made you feel that way?"
+msgstr "2. ¿Qué sucedió desde la última encuesta que te hizo sentir así?"
+
+msgid "(optional)"
+msgstr "(opcional)"
+
+msgid "The comment is too long: 500 chars max are permitted."
+msgstr "El comentario es demasiado largo: se permiten 500 caracteres como máximo."
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile: la moral del equipo para Scrum Masters"
+
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
+msgstr "SmileAgile: toma el pulso de la felicidad de tu equipo ágil"
+
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "Retención y compromiso de los empleados a partir de las tendencias de satisfacción del equipo"
+
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
+msgstr "Este sitio requiere un navegador compatible con ES6, ¡ya es hora de actualizarlo!"
+
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io: Inicio"
+
+msgid "My organizations"
+msgstr "Mis organizaciones"
+
+msgid "Users"
+msgstr "Usuarios"
+
+msgid "My Profile"
+msgstr "Mi perfil"
+
+msgid "Get Started Free"
+msgstr "Empieza gratis"
+
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+msgid "A maintenance is on its way. The service is in read only mode so you should not loose any data."
+msgstr "Hay un mantenimiento en curso. El servicio está en modo de solo lectura, así que no deberías perder ningún dato."
+
+msgid "Changelog"
+msgstr "Registro de cambios"
+
+msgid "German"
+msgstr "Alemán"
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "Spanish"
+msgstr "Español"
+
+msgid "French"
+msgstr "Francés"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Russian"
+msgstr "Ruso"
+
+msgid "Serbian"
+msgstr "Serbio"
+
+msgid "Time to go voting!"
+msgstr "¡Es hora de votar!"
