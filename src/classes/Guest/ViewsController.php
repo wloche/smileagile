@@ -120,6 +120,27 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The sitemap for the search engines: the public pages, in English and French (Sitemap)
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function sitemap(Request $request, Response $response, array $args): Response
+    {
+        $sitemap = new Sitemap(
+            \Core\App::getInstance()->getRouteCollector()->getRoutes(),
+            (string) file_get_contents(dirname(__DIR__, 3) . '/public/robots.txt'),
+            \Core\Request::baseUrl($request)
+        );
+        $response->getBody()->write($sitemap->toXml());
+
+        return $response->withHeader('Content-Type', 'application/xml; charset=utf-8');
+    }
+
+    /**
      * Show the FAQ: every question with its full answer (the home has the short ones)
      *
      * @param Request  $request
