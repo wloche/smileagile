@@ -31,6 +31,9 @@ class Root extends Abstracts
         /* @uses GuestViewsController::home() */
         $group->get('/', GuestViewsController::class . ':home')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::sitemap() */
+        $group->get('/sitemap.xml', GuestViewsController::class . ':sitemap')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         //--- Chrome DevTools workspace, DEV only
         if (Env::isDev()) {
