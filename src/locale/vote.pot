@@ -166,7 +166,7 @@ msgid "%s | SmileAgile: team morale for Scrum Masters"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:96
-msgid "SmileAgile: keep a pulse on your team's happiness"
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:109

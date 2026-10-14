@@ -82,6 +82,29 @@ class SeoTest extends IntegrationTest
     }
 
     /**
+     * The home and the pages with their own sharing tags: a title of 50-60 characters, a description of 160 at most (the
+     * validators' recommendations), in both languages
+     */
+    #[Test]
+    public function lengths(): void
+    {
+        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog'] as $path) {
+            foreach (['en', 'fr'] as $language) {
+                $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
+                preg_match('#<title>([^<]+)</title>#', $html, $title);
+                preg_match('#<meta name="description" content="([^"]+)" />#', $html, $description);
+                $title = html_entity_decode($title[1], ENT_QUOTES);
+                $description = html_entity_decode($description[1], ENT_QUOTES);
+
+                $this->assertGreaterThanOrEqual(50, mb_strlen($title), "$path, $language: $title");
+                $this->assertLessThanOrEqual(60, mb_strlen($title), "$path, $language: $title");
+                $this->assertLessThanOrEqual(160, mb_strlen($description), "$path, $language: $description");
+                $this->assertStringNotContainsString('Employee Retention', $description, "$path, $language: its own description");
+            }
+        }
+    }
+
+    /**
      * The FAQ: a FAQ page (its questions are added by guest.faq.js, from the page)
      */
     #[Test]

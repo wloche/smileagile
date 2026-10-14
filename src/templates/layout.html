@@ -17,7 +17,8 @@
 
     {#- The page for the search engines and the social platforms, used by every tag below:
         - seo_url: its address in its language (the French one: ?lang=fr), the canonical one
-        - seo_title: its title, the brand and what SmileAgile is (50-60 characters), the home: the headline
+        - seo_title: its title, the brand and what SmileAgile is (50-60 characters), the home: the headline; a page can
+          give a shorter label than its heading for it (seo_label)
         - seo_description: its own summary (og_description) when it has one, else the site's -#}
     {%- set seo_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
     {#- An error page: no current_url() (rendered by the error handler), the home's address -#}
@@ -27,9 +28,9 @@
         can be a user's text, f.e. a survey's), not in the JSON -#}
     {%- if page_title -%}
         {%- set seo_pattern -%}{% trans "%s | SmileAgile: team morale for Scrum Masters" %}{%- endset -%}
-        {%- set seo_title = seo_pattern|trim|format(page_title) -%}
+        {%- set seo_title = seo_pattern|trim|format(seo_label ?? page_title) -%}
     {%- else -%}
-        {%- set seo_pattern -%}{% trans "SmileAgile: keep a pulse on your team's happiness" %}{%- endset -%}
+        {%- set seo_pattern -%}{% trans "SmileAgile: keep a pulse on your agile team's happiness" %}{%- endset -%}
         {%- set seo_title = seo_pattern|trim|format -%}
     {%- endif -%}
     {#- The description, a plain string too (~ ''): escaped wherever it's printed -#}

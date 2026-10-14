@@ -6,6 +6,8 @@ Voters: anonymous, vote.teammate_id is never set. If non-anonymous surveys (a Sc
 the Voters section must say so.
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Privacy" %}{% endset %}
 {% set og_include = "page-og.html" %}
 {% set og_page = "privacy" %}
 {% set og_description %}{% trans "Anonymous votes, no advertising nor tracking cookie: what SmileAgile keeps, and your rights." %}{% endset %}
