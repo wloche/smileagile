@@ -4145,3 +4145,31 @@ msgstr "* Est-ce lié à l'intégration IA / MCP ? [Oui / Non]"
 
 msgid "Thanks!"
 msgstr "Merci !"
+
+#. "Contact me": the feedback email, prefilled (written as the sender)
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] Question générale et idées"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "J'utilise SmileAgile avec mon équipe et je voulais te contacter !"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- MES RETOURS ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* Ce que j'aime dans le produit jusqu'ici : "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* Les fonctionnalités ou améliorations que j'aimerais voir : "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- CONTEXTE DE L'ÉQUIPE (FACULTATIF) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* Mon rôle (ex. Scrum Master, Product Owner, Développeur) : "
+
+msgid "* Approximate Team Size: "
+msgstr "* Taille approximative de l'équipe : "
+
+msgid "Cheers!"
+msgstr "À bientôt !"
