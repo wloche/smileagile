@@ -41,14 +41,6 @@ msgid ""
 "Progress'!"
 msgstr ""
 
-#: /tmp/cache/i18n/errors.wip.html.php:61
-msgid "And maybe to help you keeping the good mood..."
-msgstr ""
-
-#: /tmp/cache/i18n/errors.wip.html.php:65
-msgid "Work In Progress"
-msgstr ""
-
 #: /tmp/cache/i18n/guest.about.html.php:53
 #: /tmp/cache/i18n/guest.about.html.php:68
 msgid "About this product"

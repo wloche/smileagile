@@ -60,6 +60,8 @@ class AppExtension extends AbstractExtension
      * - @uses adminName()
      * - @uses adminEmail()
      * - @uses adminEmailSubject()
+     * - @uses supportEmail()
+     * - @uses feedbackEmail()
      * - @uses currentLocale()
      * - @uses aclPermission()
      * - @uses isLogged()
@@ -79,6 +81,8 @@ class AppExtension extends AbstractExtension
             new TwigFunction('adminName',          [$this, 'adminName']),
             new TwigFunction('adminEmail',         [$this, 'adminEmail']),
             new TwigFunction('adminEmailSubject',  [$this, 'adminEmailSubject']),
+            new TwigFunction('supportEmail',       [$this, 'supportEmail']),
+            new TwigFunction('feedbackEmail',      [$this, 'feedbackEmail']),
             new TwigFunction('currentLocale',      [$this, 'currentLocale']),
             new TwigFunction('aclPermission',      [$this, 'aclPermission']),
             new TwigFunction('isLogged',           [$this, 'isLogged']),
@@ -138,6 +142,26 @@ class AppExtension extends AbstractExtension
     public function adminEmailSubject(): string
     {
         return Env::getAdminEmailSubject();
+    }
+
+    /**
+     * Return the support's email: the bug reports ("Report an issue")
+     *
+     * @return string
+     */
+    public function supportEmail(): string
+    {
+        return Env::getSupportEmail();
+    }
+
+    /**
+     * Return the feedback's email: the general feedback, the ideas ("Contact me")
+     *
+     * @return string
+     */
+    public function feedbackEmail(): string
+    {
+        return Env::getFeedbackEmail();
     }
 
     /**

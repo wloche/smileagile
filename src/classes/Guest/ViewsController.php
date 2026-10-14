@@ -47,24 +47,6 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the Work In Progress page
-     *
-     * @param Request  $request
-     * @param Response $response
-     * @param array    $args
-     *
-     * @return Response
-     */
-    public function wip(Request $request, Response $response, array $args): Response
-    {
-        $this->getModule('view')->render($response, 'errors.wip.html', [
-            'page_title' => _('Work In Progress')
-        ]);
-
-        return $response;
-    }
-
-    /**
      * Show the documentation
      *
      * @param Request  $request
@@ -117,6 +99,27 @@ class ViewsController extends \Core\Controller\Views
         ]);
 
         return $response;
+    }
+
+    /**
+     * The sitemap for the search engines: the public pages, in English and French (Sitemap)
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function sitemap(Request $request, Response $response, array $args): Response
+    {
+        $sitemap = new Sitemap(
+            \Core\App::getInstance()->getRouteCollector()->getRoutes(),
+            (string) file_get_contents(dirname(__DIR__, 3) . '/public/robots.txt'),
+            \Core\Request::baseUrl($request)
+        );
+        $response->getBody()->write($sitemap->toXml());
+
+        return $response->withHeader('Content-Type', 'application/xml; charset=utf-8');
     }
 
     /**

@@ -171,6 +171,26 @@ class Env
     }
 
     /**
+     * Get the support's email: the bug reports ("Report an issue")
+     *
+     * @return string
+     */
+    public static function getSupportEmail(): string
+    {
+        return Settings::getInstance()->contact_support->email;
+    }
+
+    /**
+     * Get the feedback's email: the general feedback, the ideas ("Contact me")
+     *
+     * @return string
+     */
+    public static function getFeedbackEmail(): string
+    {
+        return Settings::getInstance()->contact_feedback->email;
+    }
+
+    /**
      * Get the folder to put common files between instances
      * @return string
      */

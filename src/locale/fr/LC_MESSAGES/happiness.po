@@ -240,18 +240,6 @@ msgstr ""
 "En espérant ne pas affecter ton moral, il semblerait que ce chemin ne te soit pas "
 "autorisé !"
 
-#: /tmp/cache/i18n/errors.wip.html.php:53
-msgid "Hoping your happiness won't be much affected, this page is 'Work In Progress'!"
-msgstr "En espérant ne pas affecter ton moral, cette page est ‘en construction’ !"
-
-#: /tmp/cache/i18n/errors.wip.html.php:61
-msgid "And maybe to help you keeping the good mood..."
-msgstr "Et pour t’aider à conserver ta bonne humeur..."
-
-#: /tmp/cache/i18n/errors.wip.html.php:65 src/classes/Guest/ViewsController.php:58
-msgid "Work In Progress"
-msgstr "En construction"
-
 #: /tmp/cache/i18n/guest.about.html.php:53 /tmp/cache/i18n/guest.about.html.php:68
 msgid "About this product"
 msgstr "À propos de ce produit"
@@ -4123,3 +4111,65 @@ msgstr "Révoquer son accès, l'information des votants : plus de détails dans 
 
 msgid "More questions? Read the FAQ"
 msgstr "D'autres questions ? Lis la FAQ"
+
+#. "Report an issue": the email to the support, prefilled
+msgid "[SmileAgile Bug] Issue Report"
+msgstr "[SmileAgile Bug] Signalement d'un problème"
+
+msgid "Hi Webmaster,"
+msgstr "Bonjour Webmaster,"
+
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr "J'ai trouvé un bug sur SmileAgile.io et je voulais t'aider à le corriger !"
+
+msgid "--- ISSUE DETAILS ---"
+msgstr "--- DÉTAILS DU PROBLÈME ---"
+
+msgid "* What happened: "
+msgstr "* Ce qui s'est passé : "
+
+msgid "* What I expected to see: "
+msgstr "* Ce que je m'attendais à voir : "
+
+msgid "* Steps to reproduce: "
+msgstr "* Étapes pour le reproduire : "
+
+msgid "--- ENVIRONMENT ---"
+msgstr "--- ENVIRONNEMENT ---"
+
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr "* Appareil/Navigateur (ex. Mac Safari, Windows Chrome) : "
+
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr "* Est-ce lié à l'intégration IA / MCP ? [Oui / Non]"
+
+msgid "Thanks!"
+msgstr "Merci !"
+
+#. "Contact me": the feedback email, prefilled (written as the sender)
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] Question générale et idées"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "J'utilise SmileAgile avec mon équipe et je voulais te contacter !"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- MES RETOURS ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* Ce que j'aime dans le produit jusqu'ici : "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* Les fonctionnalités ou améliorations que j'aimerais voir : "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- CONTEXTE DE L'ÉQUIPE (FACULTATIF) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* Mon rôle (ex. Scrum Master, Product Owner, Développeur) : "
+
+msgid "* Approximate Team Size: "
+msgstr "* Taille approximative de l'équipe : "
+
+msgid "Cheers!"
+msgstr "À bientôt !"

@@ -18,11 +18,11 @@ Contact
 
             <div class="columns">
                 <div class="column">
-                    <ul>
+                    <ul class="contact-list">
                         {% set twitterSmileAgile = "@SmileAgile" %}
                         <li><a href="https://twitter.com/intent/tweet?screen_name=SmileAgile&ref_src=twsrc%5Etfw" class="twitter-mention-button" data-size="large" data-show-count="false">{% trans %}Tweet to {{ twitterSmileAgile }}{% endtrans %}</a></li>
 
-                        <li><i class="fas fa-stethoscope"></i> <a href="mailto:{{ contact_webmaster.email }}?subject={{ contact_webmaster.subject | url_encode }}" class="is-link" rel="noreferrer" target="_blank">{{ contact_webmaster.name }}</a></li>
+                        <li><i class="fas fa-envelope"></i> {% include 'contact-me.html' with {label: contact_webmaster.name, with_icon: false} %}</li>
                         <li><i class="fas fa-envelope"></i> <a href="mailto:wilfried.wl.loche@gmail.com" class="is-link" rel="noreferrer" target="_blank">wilfried.wl.loche@gmail.com</a></li>
                         <li><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/loche/" rel="noreferrer" target="_blank" class="is-link">{% trans "LinkedIn profile" %}</a></li>
                     </ul>

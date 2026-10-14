@@ -77,7 +77,8 @@ class ApiController extends \Core\Controller\Api
         if (!$user->getIsEmailValidated()) {
             $this->getModule('logger')->error('User email not checked');
 
-            $response->getBody()->write(json_encode([ 'location' => '/views/guest/bugs' ]));
+            //--- The account workflow: the email to validate
+            $response->getBody()->write(json_encode([ 'location' => '/views/users/account-workflow/' . $user->getUuid() ]));
             return $response
                 ->withHeader('Content-Type', 'application/json')
                 ->withStatus(416);

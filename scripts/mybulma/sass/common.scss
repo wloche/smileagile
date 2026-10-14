@@ -250,6 +250,15 @@ img.screenshot {
 }
 
 
+/* The contact page's entries: their icons, no bullet */
+.content ul.contact-list {
+  list-style: none;
+  margin-left: 0;
+}
+.contact-list li + li {
+  margin-top: 0.25em;
+}
+
 /* The home's sample conversation with an AI assistant */
 .ai-chat {
   border-radius: var(--bulma-radius-large);
