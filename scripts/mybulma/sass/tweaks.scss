@@ -8,6 +8,15 @@
 // overridden there, after Bulma, not on :root.
 // -----------------------------------------------------------------------------
 
+// The browser's own colors (the scrollbars, the form controls, the page before the CSS: layout.html's meta) follow the
+// theme, not the system's (a light theme on a dark system: light scrollbars)
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 // The colors with light variants (`ai`: settings.scss)
 $shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
 
