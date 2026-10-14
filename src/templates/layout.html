@@ -243,7 +243,7 @@ if (window.addEventListener) {
             <span class="tag is-small">
                 &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}&nbsp;(<a href="/views/guest/changelog">{% trans "Changelog" %}</a>),&nbsp;
                 <span>
-                    {% trans "by" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}"><span class="icon"><i class="fas fa-envelope"></i></span>{{ adminName() }}</a>&nbsp;<i class="far fa-grin-wink"></i>
+                    {% trans "by" %} {% include 'contact-me.html' with {label: adminName()} %}&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
             </span>
 
@@ -261,7 +261,7 @@ if (window.addEventListener) {
             </span>
 
             <span class="tag is-small">
-                <a href="/views/guest/bugs">{% trans "Report an issue" %}</a>
+                {% include 'report-issue.html' %}
             </span>
 
         </p>

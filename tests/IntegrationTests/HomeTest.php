@@ -164,6 +164,34 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * "Report an issue": an email to the support, prefilled (footer, FAQ); no placeholder page anymore
+     */
+    #[Test]
+    public function reportAnIssue(): void
+    {
+        $mailto = 'href="mailto:' . \Core\Env::getSupportEmail() . '?subject=' . rawurlencode('[SmileAgile Bug] Issue Report') . '&amp;body=';
+        foreach (['/', '/views/guest/faq'] as $page) {
+            $this->assertStringContainsString($mailto, (string) self::guest()->get($page)->getBody(), $page);
+        }
+        $this->assertStringContainsString(rawurlencode("--- ISSUE DETAILS ---\n* What happened: \n"), (string) self::guest()->get('/')->getBody(), 'The body, line by line');
+
+        $this->assertSame(404, self::guest()->get('/views/guest/bugs')->getStatusCode());
+    }
+
+    /**
+     * "Contact me": an email for the feedback and the ideas, prefilled (the footer's "by Webmaster", the contact page)
+     */
+    #[Test]
+    public function contactMe(): void
+    {
+        $mailto = 'href="mailto:' . \Core\Env::getFeedbackEmail() . '?subject=' . rawurlencode('[SmileAgile Feedback] General Inquiry & Ideas') . '&amp;body=';
+        foreach (['/', '/views/guest/contact'] as $page) {
+            $this->assertStringContainsString($mailto, (string) self::guest()->get($page)->getBody(), $page);
+        }
+        $this->assertStringContainsString(rawurlencode("--- YOUR FEEDBACK ---\n* What I love about the product so far: \n"), (string) self::guest()->get('/')->getBody(), 'The body, line by line');
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client

@@ -1,0 +1,20 @@
+{#
+"Report an issue": an email to the support (contact_support), its subject and body prefilled to describe the bug
+#}
+{%- set subject -%}{% trans "[SmileAgile Bug] Issue Report" %}{%- endset -%}
+{#- The body, line by line: Twig drops the line break after a tag -#}
+{%- set hello -%}{% trans "Hi Webmaster," %}{%- endset -%}
+{%- set intro -%}{% trans "I found a bug on SmileAgile.io and wanted to help you fix it!" %}{%- endset -%}
+{%- set details -%}{% trans "--- ISSUE DETAILS ---" %}{%- endset -%}
+{%- set happened -%}{% trans "* What happened: " %}{%- endset -%}
+{%- set expected -%}{% trans "* What I expected to see: " %}{%- endset -%}
+{%- set steps -%}{% trans "* Steps to reproduce: " %}{%- endset -%}
+{%- set environment -%}{% trans "--- ENVIRONMENT ---" %}{%- endset -%}
+{%- set device -%}{% trans "* Device/Browser (e.g., Mac Safari, Windows Chrome): " %}{%- endset -%}
+{%- set ai -%}{% trans "* Is this related to the AI / MCP integration? [Yes / No]" %}{%- endset -%}
+{%- set thanks -%}{% trans "Thanks!" %}{%- endset -%}
+{%- set body = [hello, '', intro, '', details, happened, expected, steps, '', environment, device, ai, '', thanks]|join("\n") -%}
+<a href="mailto:{{ supportEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}">
+    {#- The icon inline, as the footer's other links (Bulma's icon-text sits higher in a tag) -#}
+    <span class="icon" aria-hidden="true"><i class="fas fa-bug"></i></span>{% trans "Report an issue" %}
+</a>
