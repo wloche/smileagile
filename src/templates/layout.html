@@ -15,7 +15,8 @@
     {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta name="description" content="Employee Retention and Engagement by assessing trends in team satisfaction" />
+    {#- The page's own summary when it has one (f.e. page-og.html's pages), for the search engines too -#}
+    <meta name="description" content="{% if og_description ?? false %}{{ og_description|trim|e }}{% else %}Employee Retention and Engagement by assessing trends in team satisfaction{% endif %}" />
     <meta name="keywords" content="Agile, Smile, Smile Agile, Employee Retention, Employee Engagement, Charts, Team, Engagement, Team Engagement, Happiness, Mood" />
     <meta name="author" content="Wilfried Loche" />
 

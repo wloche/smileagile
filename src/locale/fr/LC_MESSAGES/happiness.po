@@ -4173,3 +4173,16 @@ msgstr "* Taille approximative de l'équipe : "
 
 msgid "Cheers!"
 msgstr "À bientôt !"
+
+#. The sharing descriptions (og:description), as written on their images (scripts/og-images/og.html)
+msgid "Anonymous votes, no advertising nor tracking cookie: what SmileAgile keeps, and your rights."
+msgstr "Des votes anonymes, aucun cookie publicitaire ni de traçage : ce que SmileAgile conserve, et tes droits."
+
+msgid "The service, your account, the acceptable use: the rules that keep the votes anonymous."
+msgstr "Le service, ton compte, l'usage acceptable : les règles qui gardent les votes anonymes."
+
+msgid "What Scrum Masters are asking: anonymity, AI assistants, pricing, licence."
+msgstr "Les questions des Scrum Masters : l'anonymat, les assistants IA, le prix, la licence."
+
+msgid "Step-by-step guides for Scrum Masters, and to connect your AI assistant (MCP)."
+msgstr "Des guides pas à pas pour les Scrum Masters, et pour connecter ton assistant IA (MCP)."

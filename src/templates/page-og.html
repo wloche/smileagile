@@ -1,0 +1,18 @@
+{#
+The Open Graph tags of a page with its own image (scripts/og-images), in the page's language:
+- og_page: the image's page, f.e. "privacy": og-SmileAgile-v5-privacy-en.png, og-SmileAgile-v5-privacy-fr.png
+- og_description: the page's summary, translated
+#}
+{%- set og_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
+{%- set og_image = 'https://www.smileagile.io/images/og-SmileAgile-v5-' ~ og_page ~ '-' ~ og_language ~ '.png' -%}
+<meta property="og:url" content="https://www.smileagile.io/{{ current_url()|trim('/') }}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{{ page_title|e }}" />
+<meta property="og:description" content="{{ og_description|trim|e }}" />
+<meta property="og:image" content="{{ og_image }}" />
+<meta property="og:image:url" content="{{ og_image }}" />
+<meta property="og:image:secure_url" content="{{ og_image }}" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{{ page_title|e }}" />

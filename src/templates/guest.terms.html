@@ -2,6 +2,10 @@
 Terms and conditions. Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
 To confirm by the owner before publishing: the governing law.
 #}
+{#- The sharing tags: its own image and summary (page-og.html) -#}
+{% set og_include = "page-og.html" %}
+{% set og_page = "terms" %}
+{% set og_description %}{% trans "The service, your account, the acceptable use: the rules that keep the votes anonymous." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block content %}

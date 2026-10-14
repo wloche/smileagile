@@ -160,11 +160,6 @@ msgstr ""
 msgid "Vote"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/layout.html.php:117
-#: /tmp/cache/i18n/layout.html.php:439
-msgid "by"
-msgstr ""
-
 #: /tmp/cache/i18n/layout.html.php:126
 #, php-format
 msgid "%s: %s"
@@ -236,6 +231,10 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:435
 msgid "Changelog"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:439
+msgid "by"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:449
