@@ -33396,6 +33396,11 @@ img.screenshot {
   color: var(--bulma-primary);
 }
 
+/* About: the author's box, topped with the brand's color */
+.about-author {
+  border-top: 4px solid var(--bulma-primary);
+}
+
 .content blockquote.is-primary {
   background-color: var(--bulma-primary-light);
   border-color: var(--bulma-primary);

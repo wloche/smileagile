@@ -381,3 +381,8 @@ img.screenshot {
 .brand-accent {
   color: var(--bulma-primary);
 }
+
+/* About: the author's box, topped with the brand's color */
+.about-author {
+  border-top: 4px solid var(--bulma-primary);
+}

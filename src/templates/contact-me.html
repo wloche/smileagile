@@ -3,6 +3,7 @@
 bugs have their own: report-issue.html
 - label: the link's text, "Contact me" by default
 - with_icon: the envelope in the link (a Bulma icon), true by default; false in a list with its own icons
+- link_class: the link's classes, f.e. a button's (optional)
 #}
 {%- set subject -%}{% trans "[SmileAgile Feedback] General Inquiry & Ideas" %}{%- endset -%}
 {#- The body, line by line: Twig drops the line break after a tag -#}
@@ -17,7 +18,7 @@ bugs have their own: report-issue.html
 {%- set cheers -%}{% trans "Cheers!" %}{%- endset -%}
 {%- set body = [hello, '', intro, '', feedback, love, wish, '', team, role, size, '', cheers]|join("\n") -%}
 {%- set contactMe -%}{% trans "Contact me" %}{%- endset -%}
-<a href="mailto:{{ feedbackEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}">
+<a href="mailto:{{ feedbackEmail() }}?subject={{ subject|trim|url_encode }}&amp;body={{ body|url_encode }}"{% if link_class ?? false %} class="{{ link_class }}"{% endif %}>
     {%- if with_icon ?? true %}<span class="icon" aria-hidden="true"><i class="fas fa-envelope"></i></span>{% endif -%}
-    {{ label|default(contactMe) }}</a>
+    <span>{{ label|default(contactMe) }}</span></a>
 {#- No line break after the link: it's within a sentence (the footer's "by ...") -#}

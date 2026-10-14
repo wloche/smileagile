@@ -227,7 +227,8 @@ class ViewsController extends \Core\Controller\Views
     public function about(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.about.html', [
-            'page_title' => _('About')
+            'page_title'     => _('About'),
+            'no_page_header' => true, // Its own header
         ]);
 
         return $response;

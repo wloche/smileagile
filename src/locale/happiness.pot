@@ -11,7 +11,7 @@ msgid "What's new in SmileAgile, release after release."
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:456
-#: src/classes/Guest/ViewsController.php:255
+#: src/classes/Guest/ViewsController.php:256
 msgid "Changelog"
 msgstr ""
 
@@ -359,205 +359,160 @@ msgid ""
 "authorized to go this path!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:62
+#: /tmp/cache/i18n/guest.about.html.php:63
+msgid "About SmileAgile"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:67
+msgid ""
+"Built by an Agile leader to close a real data gap: turning team morale into "
+"insights for leadership."
+msgstr ""
+
 #: /tmp/cache/i18n/guest.about.html.php:77
-msgid "About this product"
+msgid "Why This Product Exists"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:66
-#: /tmp/cache/i18n/guest.about.html.php:221
-msgid "About the author"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:83
-msgid "Genesis"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:88
+#: /tmp/cache/i18n/guest.about.html.php:87
+#, php-format
 msgid ""
-"Informally inquiring the mood of my teams, has always been one of my "
-"'management' pillars."
+"Informally measuring my teams' mood has always been one of my management "
+"pillars. But when I joined %s in the USA, I hit a roadblock:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:91
+#: /tmp/cache/i18n/guest.about.html.php:95
 msgid ""
-"That started with some~ish beers at the pubs then I had some official budget "
-"for the teams lunch: a revolution for some companies!"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:94
-msgid ""
-"Though I had a clear picture of the team and desiderata from each "
-"individuals, I had no data to back me up when debating with my managers."
+"I had no data to back me up when advocating for my teams with leadership."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:100
-msgid "Data requested"
+msgid ""
+"Data changes the conversation with leadership: from gut feeling to "
+"actionable strategy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:109
-#, php-format
-msgid "New country (the USA %s), new company (%s), I needed official data."
+#: /tmp/cache/i18n/guest.about.html.php:105
+msgid "The Manual Bottleneck"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:120
-msgid "Beyond the data, I was missing the trend on my teams' mood."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:129
+#: /tmp/cache/i18n/guest.about.html.php:115
 #, php-format
 msgid ""
-"I started officially asking my team via a biweekly survey via %s, then I was "
-"compiling the results on an Excel Sheet."
+"I started a biweekly happiness survey with %s, then compiled the results in "
+"an Excel sheet."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:123
+msgid ""
+"Discussing the trend with the team helped us counter any downhill shift "
+"early, and the chart pinpointed the team's frustrations for leadership."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:126
+msgid ""
+"But the process was tedious, and Excel could never show the votes and their "
+"trend on the same chart."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:132
+msgid "Completing the Vision: the AI Copilot"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:136
+msgid ""
+"The goal was never just to collect data, but to make acting on it "
+"effortless. The MCP server, new in 1.2, completes that vision."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:140
 msgid ""
-"Patty helped me with the perfect wording! The happiness survey quickly "
-"became an happy routine."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:143
-msgid ""
-"Discussing with the team of the trend and how to counter any downhill "
-"shifting has been fruitful."
+"Connect your AI assistant (Claude, ChatGPT, Cursor...): it reads your teams' "
+"morale trends and the anonymous comments, and prepares your retrospectives, "
+"health checks and reports when you ask it to. Scrum Masters get their time "
+"back for what matters most: their people."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:146
 msgid ""
-"Furthermore, the chart pinpoint the team's frustration. It becomes a "
-"powerful tool to reach out the leadership management."
+"SmileAgile brings together 100% anonymous votes, trend charts and AI "
+"assistants. Built by an engineer who missed coding."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:153
-msgid "This product"
+#: /tmp/cache/i18n/guest.about.html.php:156
+msgid "More about the product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:162
-#, php-format
-msgid "Why creating a product if %s and Excel work well, you might wonder..."
+#: /tmp/cache/i18n/guest.about.html.php:167
+msgid "Scrum Master & DevOps Professional"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:173
 msgid ""
-"Well, first of, for any reasons, I've never been able to get on the same "
-"Excel Sheet a bubble chart and the trend."
+"An IT professional who turns a technical vision into actionable plans, and "
+"leads teams to ambitious goals."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:181
+#: /tmp/cache/i18n/guest.about.html.php:183
 #, php-format
 msgid ""
-"As a user of %s, I love to see the trend with the 'width' of the spectrum, "
-"which also was difficult to get via Excel."
+"As Scrum Master at %s, I created SmileAgile to improve retention, by "
+"spotting the emerging trends after each sprint. Before that, at %s in India, "
+"my team doubled its productivity in 9 months and its delivery cadence in 6 "
+"months, thanks to a positive, highly collaborative environment."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.about.html.php:192
-msgid "Eventually, I guess I missed coding!"
+msgid ""
+"A native of France living in Chicago: I value diversity, global "
+"collaboration and transparent communication."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:199
-msgid "More about the product"
+#: /tmp/cache/i18n/guest.about.html.php:196
+msgid "I am an innovator who never gives up, fueled by countless cups of tea."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:208
-msgid "Here it is!"
+#: /tmp/cache/i18n/guest.about.html.php:205
+msgid "Connect on LinkedIn"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:238
-msgid "Program Management"
+#: /tmp/cache/i18n/guest.about.html.php:212
+msgid "Email me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:242
-msgid "Engineering Management"
+#: /tmp/cache/i18n/guest.about.html.php:223
+msgid "Strengths"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:246
-msgid "Software Development"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:250
-msgid "iOS Apps"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:254
-msgid "Android Apps"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:258
-msgid "Mobile Computing"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:262
-msgid "Cloud Computing/SaaS"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:266
-msgid "Risk Management"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:270
-msgid "DevOps Team Leadership"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:274
-msgid "Project Management Tools"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:278
-msgid "Multicultural Team Leadership"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:282
-msgid "Diversity"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:286
-msgid "QA, Testing & Documentation"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:290
-msgid "Product Vision & Roadmap"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:294
+#: /tmp/cache/i18n/guest.about.html.php:228
 msgid "Agile, Waterfall & Kanban Development Methodology"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:298
-msgid "Traffic Management & Analysis"
+#: /tmp/cache/i18n/guest.about.html.php:232
+msgid "DevOps Team Leadership"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:302
-msgid "Service Oriented Architecture (SOA)"
+#: /tmp/cache/i18n/guest.about.html.php:236
+msgid "Engineering Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:306
+#: /tmp/cache/i18n/guest.about.html.php:240
+msgid "Program Management"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:244
+msgid "Cloud Computing/SaaS"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:248
+msgid "Mobile Computing"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:252
 msgid "Leading Onshore & Offshore Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:310
-msgid "Development Standards"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:314
+#: /tmp/cache/i18n/guest.about.html.php:256
 msgid "Employee Engagement"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:318
-msgid "Employee Retention"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:325
-msgid "More about me"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:329
-msgid "Feel free to contact me: "
-msgstr ""
-
-#: /tmp/cache/i18n/guest.about.html.php:334
-#: /tmp/cache/i18n/guest.contact.html.php:103
-msgid "LinkedIn profile"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:79
@@ -570,6 +525,10 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:94
 msgid "Tweet to %twitterSmileAgile%"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:103
+msgid "LinkedIn profile"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.contact.html.php:110
