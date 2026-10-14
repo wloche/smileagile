@@ -306,3 +306,78 @@ img.screenshot {
     box-shadow: 0 1px 0 var(--bulma-border-weak);
   }
 }
+
+/** The logo (navbar): a spark in an indigo circle (the favicon's), then the name, "Agile" in indigo; the theme's colors **/
+.agile-logo-container {
+  gap: 0.5rem;
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  circle {
+    fill: var(--bulma-primary);
+    transition: fill 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  // The spark: white, a gentle charging pulse
+  path {
+    fill: #fff;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.3s ease;
+    animation: logoPulse 2.5s ease-in-out infinite;
+  }
+
+  // Hovered: the circle turns AI purple, the spark jumps
+  &:hover circle {
+    fill: var(--bulma-ai);
+  }
+  &:hover path {
+    animation: none;
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  // Clicked: the spark compresses
+  &:active path {
+    transform: scale(0.95);
+  }
+}
+
+// The dark theme: a slower, deeper pulse
+[data-theme="dark"] .agile-logo-container path {
+  animation-duration: 3s;
+}
+
+// No animation for who asked for less motion
+@media (prefers-reduced-motion: reduce) {
+  .agile-logo-container circle,
+  .agile-logo-container path {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes logoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+.brand-name {
+  font-size: var(--bulma-size-4);
+  font-weight: var(--bulma-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--bulma-text-strong);
+}
+.brand-accent {
+  color: var(--bulma-primary);
+}

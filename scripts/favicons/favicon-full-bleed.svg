@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512" fill="none">
+  <!-- The icons cropped by the system (iOS home screen, Android's maskable): the indigo on the whole square,
+       the spark in the safe zone (the central 80%) -->
+  <rect width="24" height="24" fill="#4F46E5"/>
+  <g transform="translate(12 12) scale(0.72) translate(-12 -12)">
+    <path d="M13 3L6 13H12L11 21L18 11H12L13 3Z" fill="#A855F7" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+</svg>

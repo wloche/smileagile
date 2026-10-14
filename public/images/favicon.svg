@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+  <!-- SmileAgile: a purple spark in an indigo circle (the navbar's logo: layout.html) -->
+  <circle cx="12" cy="12" r="10" fill="#4F46E5"/>
+  <path d="M13 3L6 13H12L11 21L18 11H12L13 3Z" fill="#A855F7" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+</svg>

@@ -108,6 +108,21 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * The logo (navbar): an SVG, the favicon's, a link to the home named for the screen readers, no image per theme anymore; the SVG favicon
+     */
+    #[Test]
+    public function logo(): void
+    {
+        $page = (string) self::guest()->get('/views/guest/about')->getBody();
+
+        $this->assertStringContainsString('<a class="navbar-item agile-logo-container" href="/" title="SmileAgile.io: Home" aria-label="SmileAgile.io: Home">', $page);
+        $this->assertStringContainsString('<path d="M13 3L6 13H12L11 21L18 11H12L13 3Z"/>', $page, 'The spark, as the favicon');
+        $this->assertStringContainsString('<link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />', $page);
+        $this->assertStringContainsString('<span class="brand-name" aria-hidden="true">Smile<span class="brand-accent">Agile</span></span>', $page);
+        $this->assertStringNotContainsString('/images/smileagile_io-', $page);
+    }
+
+    /**
      * A client without the user's cookies
      *
      * @return Client
