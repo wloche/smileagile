@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1032]: Rebranding: refresh the pricing page by @wloche | SEO, documentation, enhancement
 - [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages by @wloche | SEO, enhancement, localization
 
+### Fixed
+- [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
+
 ## [1.4.0] - 2026-10-14
 > - Rebranding
 
