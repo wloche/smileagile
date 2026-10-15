@@ -436,7 +436,17 @@ class VoteTest extends IntegrationTest
             'text/html; charset=UTF-8',
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
-        $this->assertStringNotContainsString('You have no votes on this team', $response->getBody());
+        $html = (string) $response->getBody();
+        $this->assertStringNotContainsString('You have no votes on this team', $html);
+
+        //--- The survey: its comments as cards, by score; the comments escaped (the voters' words)
+        $this->assertStringContainsString('class="box comments-survey"', $html);
+        $this->assertStringContainsString('data-score="4"', $html);
+        $this->assertStringContainsString('<p>Très très content... pour un français ;)</p>', $html);
+        $this->assertLessThan(
+            strpos($html, 'Damned not happy!'), strpos($html, 'Super duper happy!'), 'The happiest first'
+        );
+        $this->assertStringContainsString('class="comments-strip"', $html);
     }
 
     /**

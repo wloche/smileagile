@@ -145,4 +145,15 @@ abstract class FormatterGrid
      */
     abstract public function filledPolygon(array $points, ?int $color = null): ?bool;
 
+    /**
+     * A circle: filled, or its outline (2 pixels) filled with another color
+     *
+     * @param int $cx
+     * @param int $cy
+     * @param int $radius
+     * @param int $color The fill, or the outline's
+     * @param int|null $fill The inside of an outline, null: a filled circle
+     */
+    abstract public function circle(int $cx, int $cy, int $radius, int $color, ?int $fill = null): void;
+
 }

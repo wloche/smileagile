@@ -15,7 +15,7 @@ use \Core\Settings;
  *
  * The morale chart: a stacked bar per sprint, a segment per score (0 at the bottom, 5 at the top), as a share of the
  * sprint's votes (100%) or as their number; above each bar, its number of votes; below, the average's trend (the
- * averages, and their regression, dashed). Drawn as PNG or SVG ({@see FormatterGrid}). The team's morale page draws
+ * averages, and their usual range). Drawn as PNG or SVG ({@see FormatterGrid}). The team's morale page draws
  * the same chart (teams.morale.js).
  *
  * @uses Votes
@@ -63,11 +63,14 @@ final class Grid
         5 => 0x10B77FFF,
     ];
 
-    /** @var int The text: dark grey; the grid: light grey; the trend: the brand's indigo */
+    /** @var int The text: dark grey; the grid: light grey; the usual range: lighter grey */
     private const TEXT_COLOR = 0x374151FF;
     private const MUTED_COLOR = 0x6B7280FF;
     private const GRID_COLOR = 0xE5E7EBFF;
-    private const TREND_COLOR = 0x4F46E5FF;
+    private const BAND_COLOR = 0xEEF0F3FF;
+
+    /** @var int The usual range of a sprint's average: from its previous sprints' */
+    public const USUAL_RANGE_SPRINTS = 4;
 
     /** @var int The layout: the legend and the numbers of votes on top, the scale on the left, the sprints' names
      *           below the bars, then the trend's panel */
@@ -75,7 +78,7 @@ final class Grid
     private const MARGIN_RIGHT = 12;
     private const MARGIN_LEFT = 44;
     private const NAMES_HEIGHT = 24;
-    private const TREND_HEIGHT = 96;
+    private const TREND_HEIGHT = 110;
     private const MARGIN_BOTTOM = 10;
 
     /** @var int The built-in fonts (GD), their SVG size: {@see Formatters\SvgGrid::text()} */
@@ -265,14 +268,44 @@ final class Grid
     }
 
     /**
-     * The average's trend, below the bars: the averages (0 to 5), a line between the sprints with votes, and their
-     * linear regression, dashed
+     * The average's trend, below the bars (as Strava's weekly effort): each sprint's usual range, a band from the
+     * previous sprints' averages ({@see usualRanges()}); the averages as points: hollow within their range, filled green
+     * above it, red below it; the latest one filled
      *
      * @param array $averages Rank => average, null without votes
      */
     private function drawTrend(array $averages): void
     {
         $w = $this->_settings->chart->width;
+
+        //--- The usual range: a band for each run of sprints having one
+        $ranges = self::usualRanges($averages);
+        $run = [];
+        foreach ($ranges + [PHP_INT_MAX => null] as $sprint => $range) {
+            if ($range !== null) {
+                $run[$sprint] = $range;
+                continue;
+            }
+            if (count($run) === 1) {
+                $sprint1 = array_key_first($run);
+                [$low, $high] = $run[$sprint1];
+                $half = (int) ($this->getSlotWidth() * .25);
+                $this->_formatterGrid->filledRectangle(
+                    $this->getX($sprint1) - $half, $this->getTrendY($high), $this->getX($sprint1) + $half, $this->getTrendY($low),
+                    self::BAND_COLOR
+                );
+            } elseif (count($run) > 1) {
+                $points = [];
+                foreach ($run as $r => [$low, $high]) {
+                    $points[] = [$this->getX($r), $this->getTrendY($high)];
+                }
+                foreach (array_reverse($run, true) as $r => [$low, $high]) {
+                    $points[] = [$this->getX($r), $this->getTrendY($low)];
+                }
+                $this->_formatterGrid->filledPolygon($points, self::BAND_COLOR);
+            }
+            $run = [];
+        }
 
         //--- Its scale: 0 to 5, a line at 0, 2.5 and 5
         foreach ([0, 2.5, 5] as $value) {
@@ -285,41 +318,12 @@ final class Grid
             );
         }
 
-        //--- The regression, dashed: the averages' direction
-        $regression = self::regression($averages);
-        if ($regression !== null) {
-            [$slope, $intercept] = $regression;
-            $first = array_key_first($averages);
-            $last = array_key_last($averages);
-            $x1 = $this->getX($first);
-            $x2 = $this->getX($last);
-            $y1 = $this->getTrendY($intercept + $slope * $first);
-            $y2 = $this->getTrendY($intercept + $slope * $last);
-            $length = sqrt(($x2 - $x1) ** 2 + ($y2 - $y1) ** 2);
-            for ($d = 0; $d < $length; $d += 10) {
-                $e = min($length, $d + 5);
-                $this->_formatterGrid->line(
-                    (int) ($x1 + ($x2 - $x1) * $d / $length), (int) ($y1 + ($y2 - $y1) * $d / $length),
-                    (int) ($x1 + ($x2 - $x1) * $e / $length), (int) ($y1 + ($y2 - $y1) * $e / $length),
-                    self::MUTED_COLOR
-                );
-            }
-        }
-
-        //--- The averages: a line (2 pixels) between the sprints with votes, a point and its value each
-        $previous = null;
+        //--- The averages: a point each, its value above
+        $latest = null;
         foreach ($averages as $sprint => $average) {
-            if ($average === null) {
-                continue;
+            if ($average !== null) {
+                $latest = $sprint;
             }
-            $x = $this->getX($sprint);
-            $y = $this->getTrendY($average);
-            if ($previous !== null) {
-                [$px, $py] = $previous;
-                $this->_formatterGrid->line($px, $py, $x, $y, self::TREND_COLOR);
-                $this->_formatterGrid->line($px, $py + 1, $x, $y + 1, self::TREND_COLOR);
-            }
-            $previous = [$x, $y];
         }
         foreach ($averages as $sprint => $average) {
             if ($average === null) {
@@ -327,40 +331,66 @@ final class Grid
             }
             $x = $this->getX($sprint);
             $y = $this->getTrendY($average);
-            $this->_formatterGrid->filledRectangle($x - 3, $y - 3, $x + 3, $y + 3, self::TREND_COLOR);
+            $status = self::rangeStatus($average, $ranges[$sprint] ?? null);
+            if ($status > 0) {
+                $this->_formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[5]);
+            } elseif ($status < 0) {
+                $this->_formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[0]);
+            } elseif ($sprint === $latest) {
+                $this->_formatterGrid->circle($x, $y, 5, self::TEXT_COLOR);
+            } else {
+                $this->_formatterGrid->circle($x, $y, 5, self::TEXT_COLOR, 0xFFFFFFFF);
+            }
             $label = number_format($average, 1);
             $this->_formatterGrid->text(
-                self::FONT_LARGE, $x - (int) ($this->textWidth(self::FONT_LARGE, $label) / 2), $y - 19,
+                self::FONT_SMALL, $x - (int) ($this->textWidth(self::FONT_SMALL, $label) / 2), $y - 20,
                 $label, self::TEXT_COLOR
             );
         }
     }
 
     /**
-     * The least squares line of the averages, the sprints without votes left out
+     * Each sprint's usual range: the averages of its previous sprints (up to {@see USUAL_RANGE_SPRINTS}, the sprints
+     * without votes left out), their mean plus or minus their standard deviation (a quarter of a point at least)
      *
      * @param array $averages Rank => average, null without votes
-     * @return float[]|null [slope, intercept], null with less than 2 averages
+     * @return array Rank => [low, high] (0 to 5), null with less than 2 previous averages
      */
-    public static function regression(array $averages): ?array
+    public static function usualRanges(array $averages): array
     {
-        $points = array_filter($averages, fn ($average) => $average !== null);
-        $n = count($points);
-        if ($n < 2) {
-            return null;
+        $ranges = [];
+        $previous = [];
+        foreach ($averages as $sprint => $average) {
+            $ranges[$sprint] = null;
+            if (count($previous) >= 2) {
+                $mean = array_sum($previous) / count($previous);
+                $variance = array_sum(array_map(fn ($a) => ($a - $mean) ** 2, $previous)) / count($previous);
+                $half = max(sqrt($variance), .25);
+                $ranges[$sprint] = [max(0, round($mean - $half, 2)), min(self::VOTE_MAX, round($mean + $half, 2))];
+            }
+            if ($average !== null) {
+                $previous[] = $average;
+                $previous = array_slice($previous, -self::USUAL_RANGE_SPRINTS);
+            }
         }
 
-        $meanX = array_sum(array_keys($points)) / $n;
-        $meanY = array_sum($points) / $n;
-        $covariance = 0;
-        $variance = 0;
-        foreach ($points as $x => $y) {
-            $covariance += ($x - $meanX) * ($y - $meanY);
-            $variance += ($x - $meanX) ** 2;
-        }
-        $slope = $covariance / $variance;
+        return $ranges;
+    }
 
-        return [$slope, $meanY - $slope * $meanX];
+    /**
+     * An average compared to its usual range
+     *
+     * @param float $average
+     * @param array|null $range [low, high], {@see usualRanges()}
+     * @return int 1: above, -1: below, 0: within (or no range)
+     */
+    public static function rangeStatus(float $average, ?array $range): int
+    {
+        if ($range === null) {
+            return 0;
+        }
+
+        return $average > $range[1] ? 1 : ($average < $range[0] ? -1 : 0);
     }
 
     /**

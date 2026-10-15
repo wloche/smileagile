@@ -1,6 +1,7 @@
 /**
  * The morale page of a team (teams.morale.html): a stacked bar per sprint, a segment per score (0 at the bottom, 5 at
- * the top), as each score's share (100%) or the numbers of votes; the average's trend below; drawn as SVG. A click (or
+ * the top), as each score's share (100%) or the numbers of votes; the average's trend below (its usual range, as
+ * Strava's weekly effort); drawn as SVG. A click (or
  * Enter) on a sprint shows its votes and comments below.
  *
  * The comments are the voters' words: always set as text (textContent), never as HTML.
@@ -11,7 +12,9 @@ class Morale {
 
     /** The layout, as the image chart (Charts\Grid): the numbers of votes on top, the scale on the left, the sprints'
         names below the bars, then the average's trend; the page's width (900 at most), the texts readable on a phone */
-    static MARGIN = {top: 26, right: 8, left: 40, names: 24, trend: 96, bottom: 8};
+    static MARGIN = {top: 26, right: 8, left: 40, names: 24, trend: 110, bottom: 8};
+    /** The usual range of a sprint's average: from its previous sprints' (Charts\Grid::USUAL_RANGE_SPRINTS) */
+    static USUAL_RANGE_SPRINTS = 4;
     static SVG = 'http://www.w3.org/2000/svg';
     static SCALE_KEY = 'morale-scale';
 
@@ -184,25 +187,43 @@ class Morale {
     }
 
     /**
-     * The least squares line of the averages, the sprints without votes left out (Charts\Grid::regression())
+     * Each sprint's usual range: its previous sprints' averages (Charts\Grid::usualRanges()), their mean plus or minus
+     * their standard deviation (a quarter of a point at least)
      *
-     * @returns {number[]|null} [slope, intercept] by index, null with less than 2 averages
+     * @returns {Array<number[]|null>} [low, high] by index, null with less than 2 previous averages
      */
-    regression() {
-        const points = this.sprints.map((sprint, i) => [i, sprint.average]).filter(([, average]) => average !== null);
-        if (points.length < 2) {
-            return null;
-        }
-        const meanX = points.reduce((sum, [x]) => sum + x, 0) / points.length;
-        const meanY = points.reduce((sum, [, y]) => sum + y, 0) / points.length;
-        let covariance = 0;
-        let variance = 0;
-        points.forEach(([x, y]) => {
-            covariance += (x - meanX) * (y - meanY);
-            variance += (x - meanX) ** 2;
+    usualRanges() {
+        const previous = [];
+        return this.sprints.map(sprint => {
+            let range = null;
+            if (previous.length >= 2) {
+                const mean = previous.reduce((sum, a) => sum + a, 0) / previous.length;
+                const variance = previous.reduce((sum, a) => sum + (a - mean) ** 2, 0) / previous.length;
+                const half = Math.max(Math.sqrt(variance), .25);
+                range = [Math.max(0, mean - half), Math.min(5, mean + half)];
+            }
+            if (sprint.average !== null) {
+                previous.push(sprint.average);
+                if (previous.length > Morale.USUAL_RANGE_SPRINTS) {
+                    previous.shift();
+                }
+            }
+            return range;
         });
-        const slope = covariance / variance;
-        return [slope, meanY - slope * meanX];
+    }
+
+    /**
+     * An average compared to its usual range
+     *
+     * @param {number} average
+     * @param {number[]|null} range
+     * @returns {number} 1: above, -1: below, 0: within (or no range)
+     */
+    static rangeStatus(average, range) {
+        if (!range) {
+            return 0;
+        }
+        return average > range[1] ? 1 : (average < range[0] ? -1 : 0);
     }
 
     /**
@@ -224,6 +245,36 @@ class Morale {
             return t;
         };
 
+        const slot = (this.width - m.left - m.right) / this.sprints.length;
+        const half = Math.min(30, slot * .3);
+        const x = i => m.left + slot * (i + .5);
+
+        //--- The usual range: a band for each run of sprints having one, below everything
+        this.ranges = this.usualRanges();
+        const runs = [];
+        let run = [];
+        this.ranges.concat([null]).forEach((range, i) => {
+            if (range) {
+                run.push(i);
+            } else if (run.length) {
+                runs.push(run);
+                run = [];
+            }
+        });
+        runs.forEach(indexes => {
+            if (indexes.length === 1) {
+                const [low, high] = this.ranges[indexes[0]];
+                svg.append(Morale.node('rect', {
+                    x: x(indexes[0]) - slot / 4, y: this.trendY(high), width: slot / 2, height: this.trendY(low) - this.trendY(high),
+                    class: 'morale-band'
+                }));
+                return;
+            }
+            const upper = indexes.map(i => `${x(i)},${this.trendY(this.ranges[i][1])}`);
+            const lower = indexes.slice().reverse().map(i => `${x(i)},${this.trendY(this.ranges[i][0])}`);
+            svg.append(Morale.node('polygon', {points: upper.concat(lower).join(' '), class: 'morale-band'}));
+        });
+
         //--- The bars' scale: a line every quarter
         for (let quarter = 0; quarter <= 4; ++quarter) {
             const y = this.y(quarter / 4);
@@ -238,9 +289,7 @@ class Morale {
             svg.append(text(m.left - 6, y + 4, String(value), 'morale-axis', 'end'));
         });
 
-        const slot = (this.width - m.left - m.right) / this.sprints.length;
-        const half = Math.min(30, slot * .3);
-        const x = i => m.left + slot * (i + .5);
+        const latest = this.sprints.map(sprint => sprint.average !== null).lastIndexOf(true);
 
         this.sprints.forEach((sprint, i) => {
             const center = x(i);
@@ -275,6 +324,19 @@ class Morale {
                 bar.append(text(center, this.y(.1), '-', 'morale-axis'));
             }
 
+            //--- Its average: a point, its usual range's color; once chosen, a line and a halo, its value
+            if (sprint.average !== null) {
+                const status = Morale.rangeStatus(sprint.average, this.ranges[i]);
+                const kind = status > 0 ? 'is-above' : (status < 0 ? 'is-below' : (i === latest ? 'is-latest' : 'is-within'));
+                const y = this.trendY(sprint.average);
+                bar.append(
+                    Morale.node('line', {x1: center, x2: center, y1: this.trendY(5) - 16, y2: this.trendY(0), class: `morale-marker ${kind}`}),
+                    Morale.node('circle', {cx: center, cy: y, r: 11, class: `morale-halo ${kind}`}),
+                    Morale.node('circle', {cx: center, cy: y, r: 5, class: `morale-point ${kind}`}),
+                    text(center, y - 12, sprint.average.toFixed(1), 'morale-point-value')
+                );
+            }
+
             bar.append(text(center, this.y(0) + 17, Morale.shorten(sprint.label, Math.max(3, Math.floor(slot / 7))), 'morale-name'));
             const title = Morale.node('title');
             title.textContent = sprint.name;
@@ -291,32 +353,6 @@ class Morale {
             this.bars.push(bar);
             svg.append(bar);
         });
-
-        //--- The average's trend: its regression (dashed), the averages' line and points, their values
-        const trend = Morale.node('g', {class: 'morale-trend', 'aria-hidden': 'true'});
-        const regression = this.regression();
-        if (regression) {
-            const [slope, intercept] = regression;
-            const first = this.sprints.findIndex(sprint => sprint.average !== null);
-            const last = this.sprints.length - 1 - [...this.sprints].reverse().findIndex(sprint => sprint.average !== null);
-            trend.append(Morale.node('line', {
-                x1: x(first), y1: this.trendY(intercept + slope * first),
-                x2: x(last), y2: this.trendY(intercept + slope * last),
-                class: 'morale-regression'
-            }));
-        }
-        const points = this.sprints.map((sprint, i) => [i, sprint.average]).filter(([, average]) => average !== null);
-        if (points.length > 1) {
-            trend.append(Morale.node('polyline', {
-                points: points.map(([i, average]) => `${x(i)},${this.trendY(average)}`).join(' '),
-                class: 'morale-trend-line'
-            }));
-        }
-        points.forEach(([i, average]) => {
-            trend.append(Morale.node('circle', {cx: x(i), cy: this.trendY(average), r: 4, class: 'morale-trend-point'}));
-            trend.append(text(x(i), this.trendY(average) - 9, average.toFixed(1), 'morale-average'));
-        });
-        svg.append(trend);
 
         return svg;
     }
@@ -385,6 +421,14 @@ class Morale {
         header.append(element('p', 'has-text-grey', sprint.total
             ? `${this.i18n.average} ${sprint.average.toFixed(1)} · ${this.count(sprint.total)}`
             : this.i18n.noVote));
+        //--- Its average compared to its usual range (the previous sprints')
+        if (sprint.average !== null && this.ranges[index]) {
+            const status = Morale.rangeStatus(sprint.average, this.ranges[index]);
+            const key = status > 0 ? 'above' : (status < 0 ? 'below' : 'within');
+            const range = element('p', `morale-range is-${key}`);
+            range.append(element('strong', '', this.i18n[key]), document.createTextNode(' ' + this.i18n.rangeHelp));
+            header.append(range);
+        }
 
         //--- The distribution: a row per score, the happiest on top (as the bar)
         const distribution = element('ul', 'morale-distribution');

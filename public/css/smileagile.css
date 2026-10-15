@@ -33161,46 +33161,8 @@ article p.is-spaced:last-child {
   text-align: left !important;
 }
 
-/* Votes */
-span.vote {
-  font-family: monospace;
-  position: absolute;
-}
-
-span.vote::before {
-  content: "[";
-}
-
-span.vote::after {
-  content: "]";
-  margin-right: 0.5em;
-}
-
-.content ul.votes {
-  margin-left: 0;
-}
-
 .card-content {
   padding: 0.5rem;
-}
-
-ul.votes li p {
-  padding-left: 2.5em;
-  padding-right: 0.5em;
-}
-
-ul.votes li.vote-0,
-ul.votes li.vote-1,
-ul.votes li.vote-2 {
-  background-color: var(--bulma-danger) !important;
-  color: var(--bulma-white);
-}
-
-ul.votes li.vote-3,
-ul.votes li.vote-4,
-ul.votes li.vote-5 {
-  background-color: var(--bulma-success) !important;
-  color: var(--bulma-white);
 }
 
 img.is-vbottom {
@@ -33220,12 +33182,6 @@ img.screenshot {
 
 .content blockquote ul {
   margin-top: 0;
-}
-
-/* Comments */
-.copy-survey-comments {
-  position: absolute;
-  right: 1em;
 }
 
 /* Appearance / Theme*/
@@ -33617,6 +33573,7 @@ img.screenshot {
 
 .morale-swatch.score-0,
 .morale-distribution-fill.score-0,
+.comments-strip .score-0,
 .morale-comment-score.score-0 {
   background-color: var(--score-0);
 }
@@ -33632,6 +33589,7 @@ img.screenshot {
 
 .morale-swatch.score-1,
 .morale-distribution-fill.score-1,
+.comments-strip .score-1,
 .morale-comment-score.score-1 {
   background-color: var(--score-1);
 }
@@ -33647,6 +33605,7 @@ img.screenshot {
 
 .morale-swatch.score-2,
 .morale-distribution-fill.score-2,
+.comments-strip .score-2,
 .morale-comment-score.score-2 {
   background-color: var(--score-2);
 }
@@ -33662,6 +33621,7 @@ img.screenshot {
 
 .morale-swatch.score-3,
 .morale-distribution-fill.score-3,
+.comments-strip .score-3,
 .morale-comment-score.score-3 {
   background-color: var(--score-3);
 }
@@ -33677,6 +33637,7 @@ img.screenshot {
 
 .morale-swatch.score-4,
 .morale-distribution-fill.score-4,
+.comments-strip .score-4,
 .morale-comment-score.score-4 {
   background-color: var(--score-4);
 }
@@ -33692,6 +33653,7 @@ img.screenshot {
 
 .morale-swatch.score-5,
 .morale-distribution-fill.score-5,
+.comments-strip .score-5,
 .morale-comment-score.score-5 {
   background-color: var(--score-5);
 }
@@ -33750,28 +33712,98 @@ img.screenshot {
   fill: var(--bulma-text-strong);
 }
 
-/* The average's trend, below the bars: the brand's indigo, its regression dashed */
-.morale-trend-line {
-  fill: none;
-  stroke: var(--bulma-primary);
+/* The average's trend, below the bars (as Strava's weekly effort): the usual range as a grey band, the averages as
+   points: hollow within it, green above it, red below it, the latest filled; the chosen sprint's line, halo, value */
+/* Translucent: light grey on a light theme, still seen on a dark one */
+.morale-band {
+  fill: var(--bulma-text);
+  fill-opacity: 0.09;
+}
+
+.morale-point {
   stroke-width: 2;
+  stroke: var(--bulma-text-strong);
+  fill: var(--bulma-scheme-main);
+}
+
+.morale-point.is-latest {
+  fill: var(--bulma-text-strong);
+}
+
+.morale-point.is-above {
+  stroke: var(--score-5);
+  fill: var(--score-5);
+}
+
+.morale-point.is-below {
+  stroke: var(--score-0);
+  fill: var(--score-0);
+}
+
+.morale-halo,
+.morale-marker,
+.morale-point-value {
+  visibility: hidden;
+}
+
+.morale-halo {
+  fill: var(--bulma-text-strong);
+  fill-opacity: 0.15;
+}
+
+.morale-halo.is-above {
+  fill: var(--score-5);
+  fill-opacity: 0.25;
+}
+
+.morale-halo.is-below {
+  fill: var(--score-0);
+  fill-opacity: 0.25;
+}
+
+.morale-marker {
+  stroke: var(--bulma-text-weak);
+  stroke-width: 1.5;
+}
+
+.morale-marker.is-above {
+  stroke: var(--score-5);
+}
+
+.morale-marker.is-below {
+  stroke: var(--score-0);
+}
+
+/* Outlined with the page's color: readable over its line */
+.morale-point-value {
+  font-size: 12px;
+  font-weight: var(--bulma-weight-bold);
+  fill: var(--bulma-text-strong);
+  paint-order: stroke;
+  stroke: var(--bulma-scheme-main);
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
 
-.morale-trend-point {
-  fill: var(--bulma-primary);
-  stroke: var(--bulma-scheme-main);
-  stroke-width: 2;
+.morale-bar.is-selected .morale-halo,
+.morale-bar.is-selected .morale-marker,
+.morale-bar.is-selected .morale-point-value,
+.morale-bar:hover .morale-point-value,
+.morale-bar:focus-visible .morale-point-value {
+  visibility: visible;
 }
 
-.morale-regression {
-  stroke: var(--bulma-text-weak);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 5;
+/* The chosen sprint's status, in its details */
+.morale-range {
+  margin-top: 0.35rem;
 }
 
-.morale-trend {
-  pointer-events: none;
+.morale-range.is-above strong {
+  color: var(--bulma-success);
+}
+
+.morale-range.is-below strong {
+  color: var(--bulma-danger);
 }
 
 .morale-trend-key {
@@ -33779,17 +33811,24 @@ img.screenshot {
   white-space: nowrap;
 }
 
-.morale-trend-swatch,
-.morale-regression-swatch {
+.morale-point-swatch {
   display: inline-block;
-  width: 1.25rem;
+  width: 0.7rem;
+  height: 0.7rem;
   margin-right: 0.3rem;
-  vertical-align: middle;
-  border-top: 2px solid var(--bulma-primary);
+  vertical-align: -1px;
+  border: 2px solid var(--bulma-text-strong);
+  border-radius: 50%;
 }
 
-.morale-regression-swatch {
-  border-top: 2px dashed var(--bulma-text-weak);
+.morale-band-swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  vertical-align: -1px;
+  background-color: var(--bulma-text);
+  opacity: 0.12;
 }
 
 /* A sprint: clickable on its whole slot; the others dimmed once one is chosen */
@@ -33810,7 +33849,8 @@ img.screenshot {
   fill-opacity: 0.04;
 }
 
-.morale-chart-canvas.has-selection .morale-bar:not(.is-selected) {
+/* The other bars dimmed, not their points: the trend stays readable */
+.morale-chart-canvas.has-selection .morale-bar:not(.is-selected) .morale-segment {
   opacity: 0.45;
 }
 
@@ -33916,6 +33956,46 @@ img.screenshot {
 
 .morale-sprints-label {
   align-self: center;
+}
+
+/** The comments page (comments.js): a box per survey, the morale page's cards **/
+.comments-survey {
+  border-top: 4px solid var(--bulma-primary);
+}
+
+.comments-survey-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.comments-survey-header > div {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.comments-survey-header > .button {
+  flex-shrink: 0;
+}
+
+/* The votes' split by score, from 0 to 5 */
+.comments-strip {
+  display: flex;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.comments-uncommented {
+  margin-top: 0.75rem;
+}
+
+.comments-uncommented .tag {
+  margin-bottom: 0.25rem;
 }
 
 .content blockquote.is-primary {

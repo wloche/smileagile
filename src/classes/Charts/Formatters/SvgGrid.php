@@ -63,6 +63,22 @@ class SvgGrid extends FormatterGrid
      * @return false|string
      * @throws Runtime
      */
+    /** @inheritDoc */
+    public function circle(int $cx, int $cy, int $radius, int $color, ?int $fill = null): void
+    {
+        //--- An outline: its stroke (2 pixels) centered on the radius, inside the same size as a filled one
+        $r = $fill === null ? $radius : $radius - 1;
+        $circle = new SVGEllipse($cx, $cy, $r, $r);
+        if ($fill === null) {
+            $circle->setStyle('fill', sprintf("#%'.08x", $color));
+        } else {
+            $circle->setStyle('fill', sprintf("#%'.08x", $fill))
+                ->setStyle('stroke', sprintf("#%'.08x", $color))
+                ->setStyle('stroke-width', 2);
+        }
+        $this->_doc->addChild($circle);
+    }
+
     public function getImage()
     {
         $this->addDefs();

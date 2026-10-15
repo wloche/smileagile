@@ -23,6 +23,8 @@ use Core\Image;
  */
 class ViewsController extends \Core\Controller\Views
 {
+    /** @var int The comments page: its last closed surveys */
+    private const COMMENTS_LIMIT = 100;
 
     /**
      * Show the webview to Vote on a given survey_uuid
@@ -102,28 +104,13 @@ class ViewsController extends \Core\Controller\Views
             throw new NotFound('Team does not exist');
         }
 
-        $mapper = new Mapper($this->getModule('db'));
-        $votes = $mapper->getByTeamId($team_id);
-
-        $votesPerSurvey = [];
-        $surveys        = [];
-
-        foreach ($votes as $vote) {
-            $votesPerSurvey[(int) $vote['survey_id']][] = [
-                'happiness' => $vote['happiness'],
-                'comment'   => $vote['comment']
-            ];
-            $surveys[(int) $vote['survey_id']] = [
-                'survey_id'  => (int) $vote['survey_id'],
-                'name'       => $vote['name'],
-                'updated_on' => $vote['updated_on']
-            ];
-        }
+        //--- Its closed surveys, the latest first: their votes per score and comments (as the morale page's)
+        $sprints = array_reverse(\Charts\Controller::getSprints($this->getModule('db'), $resource, self::COMMENTS_LIMIT));
 
         $this->getModule('view')->render($response, 'teams.comments.html', [
             'page_title' => $resource->getName(),
-            'surveys'    => $surveys,
-            'votes'      => $votesPerSurvey
+            'team'       => $resource,
+            'sprints'    => $sprints,
         ]);
         return $response;
     }

@@ -79,8 +79,8 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
     </div>
     <p class="help has-text-centered">
         {% trans "Click a sprint to see its votes and comments." %}
-        <span class="morale-trend-key"><span class="morale-trend-swatch"></span>{% trans "Average" %}</span>
-        <span class="morale-trend-key"><span class="morale-regression-swatch"></span>{% trans "Trend" %}</span>
+        <span class="morale-trend-key"><span class="morale-point-swatch"></span>{% trans "Average" %}</span>
+        <span class="morale-trend-key"><span class="morale-band-swatch"></span>{% trans "Usual range" %}</span>
     </p>
 </div>
 
@@ -116,6 +116,10 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
 {% set no_vote %}{% trans "No vote" %}{% endset %}
 {% set comments %}{% trans "Comments" %}{% endset %}
 {% set no_comment %}{% trans "No comment for this sprint." %}{% endset %}
+{% set above %}{% trans "Above the usual range." %}{% endset %}
+{% set within %}{% trans "Within the usual range." %}{% endset %}
+{% set below %}{% trans "Below the usual range." %}{% endset %}
+{% set range_help %}{% trans "The usual range: the average of the 4 previous sprints, give or take their variation." %}{% endset %}
 {% set i18n = {
     'scores': score_labels,
     'average': average,
@@ -123,7 +127,11 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
     'votes': votes,
     'noVote': no_vote,
     'comments': comments,
-    'noComment': no_comment
+    'noComment': no_comment,
+    'above': above|trim,
+    'within': within|trim,
+    'below': below|trim,
+    'rangeHelp': range_help|trim
 } %}
 <script type="application/json" id="morale-i18n">{{ i18n|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
 {% endif %}

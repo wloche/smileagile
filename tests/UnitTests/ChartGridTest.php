@@ -85,11 +85,33 @@ class ChartGridTest extends UnitTest
     }
 
     #[Test]
-    public function theTrendIsTheAveragesRegression(): void
+    public function theUsualRangeComesFromThePreviousSprints(): void
     {
-        //--- The sprints without votes left out
-        $this->assertSame([1.0, 0.0], Grid::regression([1 => 1.0, 2 => null, 3 => 3.0]));
-        $this->assertNull(Grid::regression([1 => 4.0, 2 => null]), 'One average: no trend');
+        //--- Sprint 3: from 3.0 and 4.0 (3.5 +/- 0.5); sprint 4: no vote, its range still drawn; sprint 5: from 3, 4, 2
+        $ranges = Grid::usualRanges([1 => 3.0, 2 => 4.0, 3 => 2.0, 4 => null, 5 => 3.5]);
+
+        $this->assertNull($ranges[1], 'No previous sprint');
+        $this->assertNull($ranges[2], 'One previous sprint: not enough');
+        $this->assertSame([3.0, 4.0], $ranges[3]);
+        $this->assertSame($ranges[4], $ranges[5], 'The sprints without votes left out');
+        $this->assertSame([2.18, 3.82], $ranges[5], '3 +/- 0.82 (the standard deviation of 3, 4 and 2)');
+    }
+
+    #[Test]
+    public function theUsualRangeIsHalfAPointWideAtLeast(): void
+    {
+        $ranges = Grid::usualRanges([1 => 4.0, 2 => 4.0, 3 => 4.0]);
+
+        $this->assertSame([3.75, 4.25], $ranges[3]);
+    }
+
+    #[Test]
+    public function anAverageIsAboveWithinOrBelowItsUsualRange(): void
+    {
+        $this->assertSame(1, Grid::rangeStatus(4.5, [3.0, 4.0]));
+        $this->assertSame(0, Grid::rangeStatus(4.0, [3.0, 4.0]));
+        $this->assertSame(-1, Grid::rangeStatus(2.9, [3.0, 4.0]));
+        $this->assertSame(0, Grid::rangeStatus(1.0, null), 'No range: within');
     }
 
     #[Test]

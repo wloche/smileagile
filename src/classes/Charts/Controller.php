@@ -149,7 +149,8 @@ class Controller extends \Core\Controller
      * @param \Teams\Entity $team
      * @param int $nbSprints
      * @return array[] name, label (the name without the team's), counts (score => number of votes), total, average
-     *                 (null without votes), comments ([score, text], the voters' words: to show as text)
+     *                 (null without votes), comments ([score, text], the voters' words: to show as text), uncommented
+     *                 (score => number of votes without a comment)
      *
      * @throws Exception\Runtime
      */
@@ -163,12 +164,15 @@ class Controller extends \Core\Controller
         /* @var $survey \Surveys\Entity */
         foreach ($surveys as $rank => $survey) {
             $counts = array_fill(0, Grid::VOTE_MAX + 1, 0);
+            $uncommented = $counts;
             $comments = [];
             /* @var $vote \Votes\Entity */
             foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
                 $counts[(int) $vote->getHappiness()]++;
                 if (trim((string) $vote->getComment()) !== '') {
                     $comments[] = [(int) $vote->getHappiness(), (string) $vote->getComment()];
+                } else {
+                    $uncommented[(int) $vote->getHappiness()]++;
                 }
             }
             //--- The happiest first, then by text: not in the votes' order (anonymity)
@@ -185,7 +189,8 @@ class Controller extends \Core\Controller
                 'counts'   => $counts,
                 'total'    => $total,
                 'average'  => $total ? round($sum / $total, 2) : null,
-                'comments' => $comments,
+                'comments'    => $comments,
+                'uncommented' => $uncommented,
             ];
         }
 

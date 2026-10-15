@@ -4238,5 +4238,29 @@ msgstr "Échelle des barres"
 msgid "Number of votes"
 msgstr "Nombre de votes"
 
-msgid "Trend"
-msgstr "Tendance"
+msgid "Votes and comments, survey after survey"
+msgstr "Votes et commentaires, sondage après sondage"
+
+msgid "Morale"
+msgstr "Moral"
+
+msgid "Copied!"
+msgstr "Copié !"
+
+msgid "Without a comment:"
+msgstr "Sans commentaire :"
+
+msgid "Usual range"
+msgstr "Plage habituelle"
+
+msgid "Above the usual range."
+msgstr "Au-dessus de la plage habituelle."
+
+msgid "Within the usual range."
+msgstr "Dans la plage habituelle."
+
+msgid "Below the usual range."
+msgstr "En dessous de la plage habituelle."
+
+msgid "The usual range: the average of the 4 previous sprints, give or take their variation."
+msgstr "La plage habituelle : la moyenne des 4 sprints précédents, à leur variation près."

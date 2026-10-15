@@ -62,6 +62,15 @@ class GdGrid extends FormatterGrid
      *
      * @return false|string
      */
+    /** @inheritDoc */
+    public function circle(int $cx, int $cy, int $radius, int $color, ?int $fill = null): void
+    {
+        imagefilledellipse($this->_image, $cx, $cy, $radius * 2 + 1, $radius * 2 + 1, $this->_colorAllocateHex($color));
+        if ($fill !== null && $radius > 2) {
+            imagefilledellipse($this->_image, $cx, $cy, $radius * 2 - 3, $radius * 2 - 3, $this->_colorAllocateHex($fill));
+        }
+    }
+
     public function getImage()
     {
         ob_start();
