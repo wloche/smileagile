@@ -850,3 +850,30 @@ img.screenshot {
 .comments-uncommented .tag {
   margin-bottom: 0.25rem;
 }
+
+/** The home's hero: on a desktop, the text on the left (left aligned), the morale chart on the right **/
+@media screen and (min-width: 1024px) {
+  .hero-text {
+    text-align: left !important;
+  }
+  .hero-text .buttons,
+  .hero-text .tags {
+    justify-content: flex-start;
+  }
+}
+/* The chart's screenshot: framed as the morale page's box; the theme's one */
+.hero-preview {
+  margin: 0;
+  text-align: center;
+}
+.hero-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--bulma-radius-large);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1), 0 0 0 1px var(--bulma-border-weak);
+}
+[data-theme="dark"] .hero-preview-light,
+:root:not([data-theme="dark"]) .hero-preview-dark {
+  display: none !important;
+}
