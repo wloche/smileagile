@@ -1,168 +1,168 @@
-#: /tmp/cache/i18n/vote.html.php:84
+#: /tmp/cache/i18n/vote.html.php:105
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:89
+#: /tmp/cache/i18n/vote.html.php:110
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:94
+#: /tmp/cache/i18n/vote.html.php:115
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:99
+#: /tmp/cache/i18n/vote.html.php:120
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:104
+#: /tmp/cache/i18n/vote.html.php:125
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:109
+#: /tmp/cache/i18n/vote.html.php:130
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:138
+#: /tmp/cache/i18n/vote.html.php:159
 msgid "Your vote is 100% anonymous. No account needed."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:145
+#: /tmp/cache/i18n/vote.html.php:166
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:151
+#: /tmp/cache/i18n/vote.html.php:172
 msgid "Once submitted, this vote will replace your prior vote."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:157
+#: /tmp/cache/i18n/vote.html.php:178
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:166
+#: /tmp/cache/i18n/vote.html.php:187
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:170
+#: /tmp/cache/i18n/vote.html.php:191
 msgid "Your vote was added anonymously to your team's results."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:176
+#: /tmp/cache/i18n/vote.html.php:197
 msgid "Trophy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:179
+#: /tmp/cache/i18n/vote.html.php:200
 msgid ""
 "Congrats! You are the first one to vote. Spread the word about your well "
 "deserved trophy!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:184
+#: /tmp/cache/i18n/vote.html.php:205
 msgid "Medal"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:187
+#: /tmp/cache/i18n/vote.html.php:208
 msgid ""
 "Yahoo, you got the second place today, spread the word about your well "
 "deserved second place!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:192
+#: /tmp/cache/i18n/vote.html.php:213
 msgid "Award"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:195
+#: /tmp/cache/i18n/vote.html.php:216
 msgid ""
 "That was close, you complete the podium today, congrats! Spread the word on "
 "how you were so close!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:202
+#: /tmp/cache/i18n/vote.html.php:223
 msgid "Have you misclicked? No worries, use this link: "
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:205
+#: /tmp/cache/i18n/vote.html.php:226
 msgid "Re-vote"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:211
+#: /tmp/cache/i18n/vote.html.php:232
 msgid "Want to track the morale of your own team?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:215
+#: /tmp/cache/i18n/vote.html.php:236
 msgid ""
 "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, "
 "sprint after sprint, and better retrospectives."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:220
+#: /tmp/cache/i18n/vote.html.php:241
 msgid "Discover SmileAgile"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:224
+#: /tmp/cache/i18n/vote.html.php:245
 msgid "Read more about this product"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:239
+#: /tmp/cache/i18n/vote.html.php:260
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:245
+#: /tmp/cache/i18n/vote.html.php:266
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:251
+#: /tmp/cache/i18n/vote.html.php:272
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:257
+#: /tmp/cache/i18n/vote.html.php:278
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:267
+#: /tmp/cache/i18n/vote.html.php:288
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:317
+#: /tmp/cache/i18n/vote.html.php:338
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:323
+#: /tmp/cache/i18n/vote.html.php:344
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:329
+#: /tmp/cache/i18n/vote.html.php:350
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:335
+#: /tmp/cache/i18n/vote.html.php:356
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:341
+#: /tmp/cache/i18n/vote.html.php:362
 msgid "(optional)"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:346
+#: /tmp/cache/i18n/vote.html.php:367
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:351
+#: /tmp/cache/i18n/vote.html.php:372
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:359
+#: /tmp/cache/i18n/vote.html.php:380
 msgid ""
 "Your comments are read by your team's managers, who may analyze results and "
 "comments with AI tools. Anonymous votes stay anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:375
+#: /tmp/cache/i18n/vote.html.php:396
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:387
+#: /tmp/cache/i18n/vote.html.php:408
 msgid "Vote"
 msgstr ""
 
