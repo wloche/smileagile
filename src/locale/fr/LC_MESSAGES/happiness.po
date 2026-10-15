@@ -4708,9 +4708,6 @@ msgstr "Le courriel du compte activé"
 msgid "In My teams, click New team. Name it, then choose how its surveys are named and worded."
 msgstr "Dans Mes équipes, clique sur Nouvelle équipe. Nomme-la, puis choisis comment ses sondages sont nommés et formulés."
 
-msgid "Built for sprints, the question fits any rhythm: the last sprint, the previous week, this week, or since the last survey."
-msgstr "Pensée pour les sprints, la question s'adapte à tout rythme : le dernier sprint, la semaine précédente, cette semaine, ou depuis le dernier sondage."
-
 msgid "A new team's settings"
 msgstr "La configuration d'une nouvelle équipe"
 

@@ -48,6 +48,10 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
     <h1 class="title is-1 is-size-2-mobile">{% trans "Scrum Master: Step by step" %}</h1>
     <p class="subtitle is-5 max-width-text mx-auto">{% trans "From signing up to your first retrospective with SmileAgile, in 7 steps." %}</p>
 </div>
+<p class="notification is-info is-light max-width-text mx-auto mb-6">
+    <i class="fas fa-rotate" aria-hidden="true"></i>
+    {% trans "Built for Scrum Masters, hence the sprints, SmileAgile fits any recurring survey: a team's settings word the question for the last sprint, the previous week, this week, or since the last survey." %}
+</p>
 
 {% set on_this_page %}{% trans "On this page" %}{% endset %}
 <div class="columns is-desktop is-variable is-6">
@@ -95,7 +99,6 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
         <section class="box docs-section" id="add-team">
             <h2 class="title is-3"><span class="docs-step">2</span> {{ step_team|trim }}</h2>
             <p>{% trans "In My teams, click New team. Name it, then choose how its surveys are named and worded." %}</p>
-            <p>{% trans "Built for sprints, the question fits any rhythm: the last sprint, the previous week, this week, or since the last survey." %}</p>
             {% set alt %}{% trans "A new team's settings" %}{% endset %}
             {{ docs.shot('team', [819, 833], alt|trim, shots_language) }}
             <p>

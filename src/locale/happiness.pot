@@ -301,7 +301,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:149
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:159
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:45
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:293
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:299
 msgid "Validate your email"
 msgstr ""
 
@@ -682,7 +682,7 @@ msgid "Scrum Masters"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:111
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:564
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:566
 #: /tmp/cache/i18n/user.html.php:572
 msgid "Departments"
 msgstr ""
@@ -735,7 +735,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:187
 #: /tmp/cache/i18n/guest.documentation.html.php:448
 #: /tmp/cache/i18n/guest.home.html.php:272
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:586
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:588
 msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
@@ -754,7 +754,7 @@ msgid "The short answers: anonymity, languages, pricing."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:217
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:159
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
 msgid "On this page"
 msgstr ""
 
@@ -765,6 +765,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:322
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:158
 msgid ""
 "Built for Scrum Masters, hence the sprints, SmileAgile fits any recurring "
 "survey: a team's settings word the question for the last sprint, the "
@@ -785,7 +786,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:340
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:432
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:434
 msgid "Vote form"
 msgstr ""
 
@@ -817,7 +818,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:376
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:506
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:508
 msgid "A team's morale, sprint after sprint"
 msgstr ""
 
@@ -828,7 +829,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:392
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:520
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:522
 msgid "All the comments of a team"
 msgstr ""
 
@@ -1599,7 +1600,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:70
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:141
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:603
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:605
 msgid "Back to the main documentation"
 msgstr ""
 
@@ -2348,148 +2349,142 @@ msgid ""
 "From signing up to your first retrospective with SmileAgile, in 7 steps."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:274
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:280
 msgid ""
 "Click Get Started Free at the top right. Sign up with Google in one click, "
 "or with your email: your account, your profile, then the activation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:278
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:284
 msgid ""
 "Use your work email: your colleagues with the same email domain can then see "
 "your teams, if you allow it in your profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:284
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:290
 msgid "The sign-up page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:297
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:303
 msgid "Signing up with your email, you receive a link to confirm it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:303
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:309
 msgid "The email to validate your email"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:312
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:318
 msgid "Wait for the activation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:316
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:322
 msgid ""
 "An administrator then activates your account, and you receive an email: sign "
 "in, you're ready."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:322
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:328
 msgid "The email of the activated account"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:341
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:347
 msgid ""
 "In My teams, click New team. Name it, then choose how its surveys are named "
 "and worded."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:345
-msgid ""
-"Built for sprints, the question fits any rhythm: the last sprint, the "
-"previous week, this week, or since the last survey."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:351
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:353
 msgid "A new team's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:362
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:364
 #, php-format
 msgid ""
 "The surveys' pattern names each one: %s gives Phoenix Sprint 29. Its info "
 "icon lists the patterns."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:382
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:384
 msgid ""
 "On the team's card, click Start a new survey: its name is ready, submit it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:388
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:390
 msgid "A new survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:397
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:399
 msgid "Share the survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:401
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:403
 msgid ""
 "Back on My teams, the card shows the open survey: copy its vote link and "
 "share it with your team, in your chat or during a sprint ceremony."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:407
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:409
 msgid "The team's card and its open survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:426
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:428
 msgid ""
 "The vote link opens the vote page: no account, in 8 languages. Each team "
 "member picks a score and may add a comment; until the survey is closed, they "
 "can change their vote from the same browser."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:440
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:442
 msgid ""
 "Meanwhile, the team's card shows the number of votes, next to its usual "
 "participation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:458
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:460
 #, php-format
 msgid ""
 "When the team has voted, f.e. on the retrospective's day, click %s on the "
 "card and confirm: no more votes, the results are ready."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:477
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:479
 msgid "Closing a survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:485
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:487
 msgid "Closed too early? Reopen it from the card."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:500
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:502
 msgid ""
 "Click Morale on the card: the team's sprints, their votes per score, their "
 "average and their usual range. Click a sprint to read its votes and "
 "comments; download the chart for your slides."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:514
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:516
 msgid ""
 "All comments lists the comments of every sprint, by score: copy a sprint's "
 "votes for your retrospective."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:544
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:546
 msgid "Star your favorite teams: they come first in My teams."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:548
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:550
 msgid ""
 "With the same email domain, your colleagues' teams show in their own tab "
 "when their owners allow it in their profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:555
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:557
 #, php-format
 msgid ""
 "Combine your teams into a department, to follow their morale together: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:577
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:579
 #, php-format
 msgid ""
 "Connect your AI assistant: it prepares your retrospectives from the results "
