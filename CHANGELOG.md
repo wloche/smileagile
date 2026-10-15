@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages by @wloche | SEO, enhancement, localization
 - [#994]: Rebranding: 📊 Redesigning the Core Feature: The Morale Chart by @wloche | UI, UX, enhancement
 - [#1038]: Rebranding: refresh the team's comments page, as the morale page by @wloche | UI, UX, enhancement
+- [#992]: Rebranding: 🎨 Visual & Aesthetic Refresh, Hero Section Cleanup by @wloche | SEO, UI, UX, enhancement
 
 ### Fixed
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
