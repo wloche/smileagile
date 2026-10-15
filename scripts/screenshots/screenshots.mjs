@@ -110,9 +110,9 @@ const shots = {
         await evaluate(`document.querySelectorAll('.comments-survey').forEach((box, i) => (i === 1 || i === 3) || box.remove())`);
         await capture('comments', '.comments-survey');
     },
-    // The department's morale: 13 periods, the last one selected (its votes, its teams)
+    // The department's morale: 8 periods (13 cut the French dates), the last one selected (its votes, its teams)
     department: async () => {
-        await open(`${ids.department}?nb_periods=13`);
+        await open(`${ids.department}?nb_periods=8`);
         await evaluate(`[...document.querySelectorAll('.morale-bar')].pop().dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
         await sleep(800);
         await capture('department', '.morale-layout');
