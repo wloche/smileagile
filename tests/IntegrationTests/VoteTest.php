@@ -108,6 +108,10 @@ class VoteTest extends IntegrationTest
 
         $html = (string) $guest->get('/views/surveys/' . $survey->getUuid() . '/votes?lang=de')->getBody();
         $this->assertStringContainsString('Ihre Stimme ist zu 100 % anonym.', $html);
+        //--- Its sharing tags in German, the 7 other languages as alternates
+        $this->assertStringContainsString('<meta property="og:locale" content="de_DE" />', $html);
+        $this->assertSame(7, substr_count($html, 'og:locale:alternate'));
+        $this->assertStringContainsString('<meta property="og:locale:alternate" content="te_IN" />', $html);
     }
 
     /**

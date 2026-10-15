@@ -4,8 +4,8 @@ Changelog template
 {#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
 {% set seo_label %}{% trans "What's new" %}{% endset %}
 {% set og_include = "changelog-og.html" %}
-{#- Its summary, as on its sharing image -#}
-{% set og_description %}{% trans "What's new in SmileAgile, release after release." %}{% endset %}
+{#- Its summary (its sharing image: the short one) -#}
+{% set og_description %}{% trans "What's new in SmileAgile, release after release: the new features, the improvements and the fixes, each with its ticket." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block stylesheets %}

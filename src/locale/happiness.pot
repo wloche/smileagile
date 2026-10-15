@@ -3,10 +3,12 @@ msgid "What's new"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:59
-msgid "What's new in SmileAgile, release after release."
+msgid ""
+"What's new in SmileAgile, release after release: the new features, the "
+"improvements and the fixes, each with its ticket."
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:485
+#: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:497
 #: src/classes/Guest/ViewsController.php:255
 msgid "Changelog"
 msgstr ""
@@ -89,6 +91,7 @@ msgid "Cheers!"
 msgstr ""
 
 #: /tmp/cache/i18n/contact-me.html.php:98
+#: /tmp/cache/i18n/guest.contact.html.php:50
 msgid "Contact me"
 msgstr ""
 
@@ -100,7 +103,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:140
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
 #: /tmp/cache/i18n/guest.documentation.html.php:50
-#: /tmp/cache/i18n/layout.html.php:322 src/classes/Guest/ViewsController.php:60
+#: /tmp/cache/i18n/layout.html.php:334 src/classes/Guest/ViewsController.php:60
 msgid "Documentation"
 msgstr ""
 
@@ -111,7 +114,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
-#: /tmp/cache/i18n/layout.html.php:328
+#: /tmp/cache/i18n/layout.html.php:340
 #: src/classes/Guest/ViewsController.php:211
 msgid "Pricing"
 msgstr ""
@@ -123,7 +126,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
-#: /tmp/cache/i18n/layout.html.php:334
+#: /tmp/cache/i18n/layout.html.php:346
 #: src/classes/Guest/ViewsController.php:229
 msgid "About"
 msgstr ""
@@ -136,7 +139,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:147
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
-#: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:340
+#: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:352
 #: src/classes/Guest/ViewsController.php:192
 msgid "Contact"
 msgstr ""
@@ -154,7 +157,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:73
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
-#: /tmp/cache/i18n/layout.html.php:489 src/classes/Admin/ApiController.php:43
+#: /tmp/cache/i18n/layout.html.php:501 src/classes/Admin/ApiController.php:43
 #: src/classes/Core/Locale.php:242
 msgid "by"
 msgstr ""
@@ -219,7 +222,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:159
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
-#: /tmp/cache/i18n/layout.html.php:421 /tmp/cache/i18n/teams.html.php:236
+#: /tmp/cache/i18n/layout.html.php:433 /tmp/cache/i18n/teams.html.php:236
 #: /tmp/cache/i18n/users.account-workflow.html.php:213
 #: /tmp/cache/i18n/users.account-workflow.html.php:269
 #: /tmp/cache/i18n/users.reset-password.html.php:112
@@ -280,7 +283,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.identity-linked.mjml.php:76
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:203
-#: /tmp/cache/i18n/layout.html.php:397
+#: /tmp/cache/i18n/layout.html.php:409
 #: src/classes/Users/ViewsController.php:219
 msgid "My Profile"
 msgstr ""
@@ -359,72 +362,77 @@ msgid ""
 "authorized to go this path!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:63
-msgid "About SmileAgile"
+#: /tmp/cache/i18n/guest.about.html.php:50
+msgid "Story and author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:67
+#: /tmp/cache/i18n/guest.about.html.php:59
+#: /tmp/cache/i18n/guest.about.html.php:82
 msgid ""
 "Built by an Agile leader to close a real data gap: turning team morale into "
 "insights for leadership."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:77
+#: /tmp/cache/i18n/guest.about.html.php:78
+msgid "About SmileAgile"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.about.html.php:92
 msgid "Why This Product Exists"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:87
+#: /tmp/cache/i18n/guest.about.html.php:102
 #, php-format
 msgid ""
 "Informally measuring my teams' mood has always been one of my management "
 "pillars. But when I joined %s in the USA, I hit a roadblock:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:95
+#: /tmp/cache/i18n/guest.about.html.php:110
 msgid ""
 "I had no data to back me up when advocating for my teams with leadership."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:100
+#: /tmp/cache/i18n/guest.about.html.php:115
 msgid ""
 "Data changes the conversation with leadership: from gut feeling to "
 "actionable strategy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:105
+#: /tmp/cache/i18n/guest.about.html.php:120
 msgid "The Manual Bottleneck"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:115
+#: /tmp/cache/i18n/guest.about.html.php:130
 #, php-format
 msgid ""
 "I started a biweekly happiness survey with %s, then compiled the results in "
 "an Excel sheet."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:123
+#: /tmp/cache/i18n/guest.about.html.php:138
 msgid ""
 "Discussing the trend with the team helped us counter any downhill shift "
 "early, and the chart pinpointed the team's frustrations for leadership."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:126
+#: /tmp/cache/i18n/guest.about.html.php:141
 msgid ""
 "But the process was tedious, and Excel could never show the votes and their "
 "trend on the same chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:132
+#: /tmp/cache/i18n/guest.about.html.php:147
 msgid "Completing the Vision: the AI Copilot"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:136
+#: /tmp/cache/i18n/guest.about.html.php:151
 msgid ""
 "The goal was never just to collect data, but to make acting on it "
 "effortless. The MCP server, new in 1.2, completes that vision."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:140
+#: /tmp/cache/i18n/guest.about.html.php:155
 msgid ""
 "Connect your AI assistant (Claude, ChatGPT, Cursor...): it reads your teams' "
 "morale trends and the anonymous comments, and prepares your retrospectives, "
@@ -432,221 +440,227 @@ msgid ""
 "back for what matters most: their people."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:146
+#: /tmp/cache/i18n/guest.about.html.php:161
 msgid ""
 "SmileAgile brings together 100% anonymous votes, trend charts and AI "
 "assistants. Built by an engineer who missed coding."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:156
+#: /tmp/cache/i18n/guest.about.html.php:171
 msgid "More about the product"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:167
+#: /tmp/cache/i18n/guest.about.html.php:182
 msgid "Enterprise Delivery Leader, B2B SaaS Pricing & AI"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:173
+#: /tmp/cache/i18n/guest.about.html.php:188
 msgid ""
 "A delivery leader who turns complex enterprise programs into on-time, on-"
 "budget go-lives, with people-first teams across continents."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:177
+#: /tmp/cache/i18n/guest.about.html.php:192
 msgid ""
 "A native of France, shaped by years in India, now living in Chicago: I value "
 "diversity, global collaboration and transparent communication."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:181
+#: /tmp/cache/i18n/guest.about.html.php:196
 msgid "I am an innovator who never gives up, fueled by countless cups of tea."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:187
+#: /tmp/cache/i18n/guest.about.html.php:202
 msgid "Experience"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:193
+#: /tmp/cache/i18n/guest.about.html.php:208
 msgid "Delivery Services Manager, B2B SaaS Pricing & AI"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:198
+#: /tmp/cache/i18n/guest.about.html.php:213
 msgid ""
 "Enterprise pricing and AI agents programs across the Americas; grew the "
 "delivery team up to 18 people."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:203
+#: /tmp/cache/i18n/guest.about.html.php:218
 msgid "Project Manager, Scrum Master & Agile Coach"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:208
+#: /tmp/cache/i18n/guest.about.html.php:223
 msgid ""
 "Web, iOS and Android apps: 7 teams across 3 continents; rollover tickets "
 "halved within a month."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:213
+#: /tmp/cache/i18n/guest.about.html.php:228
 msgid "Scrum Master, iOS & Android Apps"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:218
+#: /tmp/cache/i18n/guest.about.html.php:233
 msgid ""
 "The BMW and MINI apps in 44 countries, up to 25 people across 5 teams; "
 "created SmileAgile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:223
+#: /tmp/cache/i18n/guest.about.html.php:238
 msgid "Program Manager & Scrum Master"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:227
+#: /tmp/cache/i18n/guest.about.html.php:242
 msgid "India"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:231
+#: /tmp/cache/i18n/guest.about.html.php:246
 msgid ""
 "Doubled the output per developer in 9 months, and the release cadence in 6 "
 "months."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:236
+#: /tmp/cache/i18n/guest.about.html.php:251
 msgid "Program Manager, Engineering Manager & Software Architect"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:240
+#: /tmp/cache/i18n/guest.about.html.php:255
 msgid "India and France"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:244
+#: /tmp/cache/i18n/guest.about.html.php:259
 msgid ""
 "SaaS HR and payroll platforms; delivery velocity +300% in 7 months, moving "
 "to Scrum."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:253
-#: /tmp/cache/i18n/guest.contact.html.php:146
+#: /tmp/cache/i18n/guest.about.html.php:268
+#: /tmp/cache/i18n/guest.contact.html.php:161
 msgid "Connect on LinkedIn"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:260
+#: /tmp/cache/i18n/guest.about.html.php:275
 msgid "Email me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:270
+#: /tmp/cache/i18n/guest.about.html.php:285
 msgid "Follow my rides on Strava"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:278
+#: /tmp/cache/i18n/guest.about.html.php:293
 msgid "Core Competencies"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:283
+#: /tmp/cache/i18n/guest.about.html.php:298
 msgid "People-First Delivery & Team Leadership"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:287
+#: /tmp/cache/i18n/guest.about.html.php:302
 msgid "Multicultural Team Leadership"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:291
+#: /tmp/cache/i18n/guest.about.html.php:306
 msgid "Agile Coaching"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:295
+#: /tmp/cache/i18n/guest.about.html.php:310
 msgid "Enterprise B2B SaaS Pricing & AI"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:299
+#: /tmp/cache/i18n/guest.about.html.php:314
 msgid "Partner-Led Implementation Governance"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:303
+#: /tmp/cache/i18n/guest.about.html.php:318
 msgid "Cloud Computing (AWS) / SaaS Platforms"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:307
+#: /tmp/cache/i18n/guest.about.html.php:322
 msgid "Risk Management & Data-Driven Delivery Insights"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:311
+#: /tmp/cache/i18n/guest.about.html.php:326
 msgid "Leading Onshore, Offshore & Partner Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:315
+#: /tmp/cache/i18n/guest.about.html.php:330
 msgid "Executive & SteerCo Governance"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:319
+#: /tmp/cache/i18n/guest.about.html.php:334
 msgid "Development Standards & Technical Debt Remediation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:323
+#: /tmp/cache/i18n/guest.about.html.php:338
 msgid "Customer Success & Time-to-Value"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:329
+#: /tmp/cache/i18n/guest.about.html.php:344
 msgid "Certified Scrum Master (CSM)"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.about.html.php:333
+#: /tmp/cache/i18n/guest.about.html.php:348
 msgid ""
 "Master's degree in Computer Science and Management, Polytech Montpellier"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:63
+#: /tmp/cache/i18n/guest.contact.html.php:59
+msgid ""
+"Feedback, an idea or a bug to report: write to the creator of SmileAgile, or "
+"connect on LinkedIn."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.contact.html.php:78
 msgid "Contact Me"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:67
+#: /tmp/cache/i18n/guest.contact.html.php:82
 msgid ""
 "Have a question, a feature request, or need support? Reach out directly, and "
 "let's connect!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:83
+#: /tmp/cache/i18n/guest.contact.html.php:98
 msgid "Product Feedback & Ideas"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:87
+#: /tmp/cache/i18n/guest.contact.html.php:102
 msgid ""
 "An idea for a new feature, an improvement to the trend charts, or feedback "
 "on the AI assistants? I'd love to hear how you use SmileAgile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:93
+#: /tmp/cache/i18n/guest.contact.html.php:108
 msgid "Send product feedback"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:111
+#: /tmp/cache/i18n/guest.contact.html.php:126
 msgid "Report an Issue"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:115
+#: /tmp/cache/i18n/guest.contact.html.php:130
 msgid ""
 "Found a bug, or something that doesn't display right? Send a structured "
 "report, so I can fix it quickly."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:121
+#: /tmp/cache/i18n/guest.contact.html.php:136
 msgid "Send a bug report"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:136
+#: /tmp/cache/i18n/guest.contact.html.php:151
 msgid "Professional Channels"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:140
+#: /tmp/cache/i18n/guest.contact.html.php:155
 msgid ""
 "Let's grow our networks. For consulting inquiries, background checks, or "
 "program management discussions, let's connect on LinkedIn."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:153
+#: /tmp/cache/i18n/guest.contact.html.php:168
 msgid "Response Commitment"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.contact.html.php:157
+#: /tmp/cache/i18n/guest.contact.html.php:172
 msgid "I read these channels myself: expect an answer within 24 to 48 hours."
 msgstr ""
 
@@ -667,7 +681,7 @@ msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:100
-#: /tmp/cache/i18n/layout.html.php:513
+#: /tmp/cache/i18n/layout.html.php:525
 #: src/classes/Guest/ViewsController.php:136
 msgid "FAQ"
 msgstr ""
@@ -779,7 +793,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:226
 #: /tmp/cache/i18n/guest.faq.html.php:150
-#: /tmp/cache/i18n/guest.terms.html.php:88 /tmp/cache/i18n/layout.html.php:499
+#: /tmp/cache/i18n/guest.terms.html.php:88 /tmp/cache/i18n/layout.html.php:511
 #: /tmp/cache/i18n/user.html.php:731 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
 #: src/classes/Guest/ViewsController.php:154
@@ -1925,7 +1939,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.pricing.html.php:110
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
-#: /tmp/cache/i18n/layout.html.php:415
+#: /tmp/cache/i18n/layout.html.php:427
 msgid "Get Started Free"
 msgstr ""
 
@@ -2280,7 +2294,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:416
-#: /tmp/cache/i18n/layout.html.php:506
+#: /tmp/cache/i18n/layout.html.php:518
 #: /tmp/cache/i18n/users.signup.html.php:399
 #: src/classes/Guest/ViewsController.php:173
 msgid "Terms and conditions"
@@ -2316,7 +2330,7 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
-#: /tmp/cache/i18n/layout.html.php:350 /tmp/cache/i18n/teams.html.php:304
+#: /tmp/cache/i18n/layout.html.php:362 /tmp/cache/i18n/teams.html.php:304
 #: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr ""
@@ -2866,66 +2880,66 @@ msgid ""
 "Employee Retention and Engagement by assessing trends in team satisfaction"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:250
+#: /tmp/cache/i18n/layout.html.php:262
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:283 /tmp/cache/i18n/layout.html.php:285
+#: /tmp/cache/i18n/layout.html.php:295 /tmp/cache/i18n/layout.html.php:297
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:363
+#: /tmp/cache/i18n/layout.html.php:375
 #: src/classes/Organizations/ViewsController.php:41
 msgid "My organizations"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:376
+#: /tmp/cache/i18n/layout.html.php:388
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:407
+#: /tmp/cache/i18n/layout.html.php:419
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:444
+#: /tmp/cache/i18n/layout.html.php:456
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:449
+#: /tmp/cache/i18n/layout.html.php:461
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:534
+#: /tmp/cache/i18n/layout.html.php:546
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:540 /tmp/cache/i18n/user.html.php:274
+#: /tmp/cache/i18n/layout.html.php:552 /tmp/cache/i18n/user.html.php:274
 #: /tmp/cache/i18n/users.signup.html.php:330
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:547
+#: /tmp/cache/i18n/layout.html.php:559
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:553 /tmp/cache/i18n/user.html.php:282
+#: /tmp/cache/i18n/layout.html.php:565 /tmp/cache/i18n/user.html.php:282
 #: /tmp/cache/i18n/users.signup.html.php:338
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:560
+#: /tmp/cache/i18n/layout.html.php:572
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:563
+#: /tmp/cache/i18n/layout.html.php:575
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:567
+#: /tmp/cache/i18n/layout.html.php:579
 msgid "Serbian"
 msgstr ""
 

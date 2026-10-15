@@ -4189,3 +4189,12 @@ msgstr "Ton entreprise utilise et apprécie SmileAgile ? Contacte-moi pour deven
 
 msgid "Get in touch"
 msgstr "Me contacter"
+
+msgid "Story and author"
+msgstr "Histoire et auteur"
+
+msgid "Feedback, an idea or a bug to report: write to the creator of SmileAgile, or connect on LinkedIn."
+msgstr "Un retour, une idée ou un bug à signaler : écris au créateur de SmileAgile, ou retrouve-le sur LinkedIn."
+
+msgid "What's new in SmileAgile, release after release: the new features, the improvements and the fixes, each with its ticket."
+msgstr "Les nouveautés de SmileAgile, version après version : les nouvelles fonctionnalités, les améliorations et les corrections, chacune avec son ticket."

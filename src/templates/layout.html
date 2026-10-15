@@ -53,13 +53,17 @@
     <meta property="og:site_name" content="SmileAgile" />
     {#- Not in the Open Graph protocol, read by a few tools: the logo, as the structured data's (layout-ld.html) -#}
     <meta property="og:logo" content="https://www.smileagile.io/images/favicon-v2-512.png" />
-    {% if currentLocale() == 'fr-FR' %}
-    <meta property="og:locale" content="fr_FR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    {% else %}
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="fr_FR" />
-    {% endif %}
+    {#- The page's language, the others as alternates: the vote page's 8 (show_all_languages), English and French
+        elsewhere (their texts are in these two only) -#}
+    {%- set og_locales = show_all_languages
+        ? ['en_US', 'de_DE', 'es_ES', 'fr_FR', 'hi_IN', 'ru_RU', 'sr_RS', 'te_IN']
+        : ['en_US', 'fr_FR'] -%}
+    {%- set og_locale = currentLocale()|replace({'-': '_'}) -%}
+    {%- set og_locale = og_locale in og_locales ? og_locale : 'en_US' %}
+    <meta property="og:locale" content="{{ og_locale }}" />
+    {% for alternate in og_locales|filter(l => l != og_locale) %}
+    <meta property="og:locale:alternate" content="{{ alternate }}" />
+    {% endfor %}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@SmileAgile" />
     <meta name="twitter:creator" content="@wloche" />
