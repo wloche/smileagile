@@ -179,7 +179,7 @@ msgstr "Clique sur le bouton ci-dessous pour confirmer ta demande et choisir un 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:275
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:294
 msgid "Validate your email"
-msgstr "Valide ton courriel"
+msgstr "Valider ton courriel"
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:59
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:144
@@ -1055,7 +1055,7 @@ msgstr "Partage le sondage"
 #: /tmp/cache/i18n/teams.html.php:254 /tmp/cache/i18n/teams.html.php:273
 #: /tmp/cache/i18n/teams-mine.html.php:403
 msgid "Close the survey"
-msgstr "Clôture le sondage"
+msgstr "Clôturer le sondage"
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:111
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:708
@@ -4662,3 +4662,99 @@ msgstr "Nomme-le %s, quel que soit le modèle : celui de la page de vote est une
 
 msgid "Translate it, then compile it to %s: POEdit does it when saving, else %s."
 msgstr "Traduis-le, puis compile-le en %s : POEdit le fait à l'enregistrement, sinon %s."
+
+msgid "Start a survey and share it"
+msgstr "Lancer un sondage et le partager"
+
+msgid "The team votes"
+msgstr "L'équipe vote"
+
+msgid "Read the results"
+msgstr "Lire les résultats"
+
+msgid "Going further"
+msgstr "Aller plus loin"
+
+msgid "Next: %s"
+msgstr "Suite : %s"
+
+msgid "From signing up to your first retrospective with SmileAgile, in 7 steps."
+msgstr "De l'inscription à ta première rétrospective avec SmileAgile, en 7 étapes."
+
+msgid "Click Get Started Free at the top right. Sign up with Google in one click, or with your email: your account, your profile, then the activation."
+msgstr "Clique sur Commencer gratuitement en haut à droite. Inscris-toi avec Google en un clic, ou avec ton courriel : ton compte, ton profil, puis l'activation."
+
+msgid "Use your work email: your colleagues with the same email domain can then see your teams, if you allow it in your profile."
+msgstr "Utilise ton courriel professionnel : tes collègues du même domaine de courriel peuvent alors voir tes équipes, si tu l'autorises dans ton profil."
+
+msgid "The sign-up page"
+msgstr "La page d'inscription"
+
+msgid "Signing up with your email, you receive a link to confirm it."
+msgstr "En t'inscrivant avec ton courriel, tu reçois un lien pour le confirmer."
+
+msgid "The email to validate your email"
+msgstr "Le courriel pour valider ton courriel"
+
+msgid "Wait for the activation"
+msgstr "Attendre l'activation"
+
+msgid "An administrator then activates your account, and you receive an email: sign in, you're ready."
+msgstr "Un administrateur active ensuite ton compte, et tu reçois un courriel : connecte-toi, tu es prêt."
+
+msgid "The email of the activated account"
+msgstr "Le courriel du compte activé"
+
+msgid "In My teams, click New team. Name it, then choose how its surveys are named and worded."
+msgstr "Dans Mes équipes, clique sur Nouvelle équipe. Nomme-la, puis choisis comment ses sondages sont nommés et formulés."
+
+msgid "A new team's settings"
+msgstr "La configuration d'une nouvelle équipe"
+
+msgid "The surveys' pattern names each one: %s gives Phoenix Sprint 29. Its info icon lists the patterns."
+msgstr "Le nommage des sondages nomme chacun d'eux : %s donne Phoenix Sprint 29. Son icône d'information liste les motifs."
+
+msgid "On the team's card, click Start a new survey: its name is ready, submit it."
+msgstr "Sur la carte de l'équipe, clique sur Lancer un nouveau sondage : son nom est prêt, valide-le."
+
+msgid "A new survey"
+msgstr "Un nouveau sondage"
+
+msgid "Back on My teams, the card shows the open survey: copy its vote link and share it with your team, in your chat or during a sprint ceremony."
+msgstr "De retour dans Mes équipes, la carte montre le sondage ouvert : copie son lien de vote et partage-le avec ton équipe, dans ta messagerie ou pendant une cérémonie du sprint."
+
+msgid "The team's card and its open survey"
+msgstr "La carte de l'équipe et son sondage ouvert"
+
+msgid "The vote link opens the vote page: no account, in 8 languages. Each team member picks a score and may add a comment; until the survey is closed, they can change their vote from the same browser."
+msgstr "Le lien de vote ouvre la page de vote : sans compte, en 8 langues. Chaque membre de l'équipe choisit une note et peut ajouter un commentaire ; tant que le sondage n'est pas clôturé, il peut changer son vote depuis le même navigateur."
+
+msgid "Meanwhile, the team's card shows the number of votes, next to its usual participation."
+msgstr "Pendant ce temps, la carte de l'équipe montre le nombre de votes, à côté de sa participation habituelle."
+
+msgid "When the team has voted, f.e. on the retrospective's day, click %s on the card and confirm: no more votes, the results are ready."
+msgstr "Quand l'équipe a voté, par exemple le jour de la rétrospective, clique sur %s sur la carte et confirme : plus de vote, les résultats sont prêts."
+
+msgid "Closing a survey"
+msgstr "La clôture d'un sondage"
+
+msgid "Closed too early? Reopen it from the card."
+msgstr "Clôturé trop tôt ? Rouvre-le depuis la carte."
+
+msgid "Click Morale on the card: the team's sprints, their votes per score, their average and their usual range. Click a sprint to read its votes and comments; download the chart for your slides."
+msgstr "Clique sur Moral sur la carte : les sprints de l'équipe, leurs votes par note, leur moyenne et leur plage habituelle. Clique sur un sprint pour lire ses votes et ses commentaires ; télécharge le graphique pour tes présentations."
+
+msgid "All comments lists the comments of every sprint, by score: copy a sprint's votes for your retrospective."
+msgstr "Tous les commentaires liste les commentaires de chaque sprint, par note : copie les votes d'un sprint pour ta rétrospective."
+
+msgid "Star your favorite teams: they come first in My teams."
+msgstr "Mets une étoile à tes équipes favorites : elles viennent en premier dans Mes équipes."
+
+msgid "With the same email domain, your colleagues' teams show in their own tab when their owners allow it in their profile."
+msgstr "Avec le même domaine de courriel, les équipes de tes collègues s'affichent dans leur propre onglet quand leurs propriétaires l'autorisent dans leur profil."
+
+msgid "Combine your teams into a department, to follow their morale together: %s."
+msgstr "Regroupe tes équipes en un département, pour suivre leur moral ensemble : %s."
+
+msgid "Connect your AI assistant: it prepares your retrospectives from the results and the comments. %s."
+msgstr "Connecte ton assistant IA : il prépare tes rétrospectives à partir des résultats et des commentaires. %s."

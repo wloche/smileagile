@@ -196,7 +196,8 @@ img.screenshot {
   text-transform: uppercase;
   margin-bottom: 0.5rem;
 }
-.content .docs-toc ul {
+.content .docs-toc ul,
+.content .docs-toc ol {
   list-style: none;
   margin: 0;
 }
@@ -257,6 +258,25 @@ img.screenshot {
 .docs-figure.is-medium img {
   max-width: 600px;
   margin: 0 auto;
+}
+/* A guide's steps (guest.sm-step-by-step.html): their number, the next one */
+.docs-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--bulma-primary);
+  color: var(--bulma-primary-invert);
+  font-size: 1.125rem;
+  vertical-align: middle;
+}
+.docs-next {
+  border-top: 1px solid var(--bulma-border-weak);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  text-align: right;
 }
 .docs-figure figcaption {
   color: var(--bulma-text-weak);
