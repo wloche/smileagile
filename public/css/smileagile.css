@@ -33574,6 +33574,7 @@ img.screenshot {
 .morale-swatch.score-0,
 .morale-distribution-fill.score-0,
 .comments-strip .score-0,
+.team-card-bar .score-0,
 .morale-comment-score.score-0 {
   background-color: var(--score-0);
 }
@@ -33590,6 +33591,7 @@ img.screenshot {
 .morale-swatch.score-1,
 .morale-distribution-fill.score-1,
 .comments-strip .score-1,
+.team-card-bar .score-1,
 .morale-comment-score.score-1 {
   background-color: var(--score-1);
 }
@@ -33606,6 +33608,7 @@ img.screenshot {
 .morale-swatch.score-2,
 .morale-distribution-fill.score-2,
 .comments-strip .score-2,
+.team-card-bar .score-2,
 .morale-comment-score.score-2 {
   background-color: var(--score-2);
 }
@@ -33622,6 +33625,7 @@ img.screenshot {
 .morale-swatch.score-3,
 .morale-distribution-fill.score-3,
 .comments-strip .score-3,
+.team-card-bar .score-3,
 .morale-comment-score.score-3 {
   background-color: var(--score-3);
 }
@@ -33638,6 +33642,7 @@ img.screenshot {
 .morale-swatch.score-4,
 .morale-distribution-fill.score-4,
 .comments-strip .score-4,
+.team-card-bar .score-4,
 .morale-comment-score.score-4 {
   background-color: var(--score-4);
 }
@@ -33654,6 +33659,7 @@ img.screenshot {
 .morale-swatch.score-5,
 .morale-distribution-fill.score-5,
 .comments-strip .score-5,
+.team-card-bar .score-5,
 .morale-comment-score.score-5 {
   background-color: var(--score-5);
 }
@@ -34049,6 +34055,240 @@ img.screenshot {
 [data-theme=dark] .hero-preview-light,
 :root:not([data-theme=dark]) .hero-preview-dark {
   display: none !important;
+}
+
+/** The teams' page (teams.js): a card per team, its morale first, its survey's next step **/
+.teams-toolbar {
+  margin-bottom: 1rem;
+}
+
+.teams-departments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.teams-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.teams-tabs-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.teams-tabs-bar .tabs {
+  margin-bottom: 0;
+}
+
+/* The selected view: the brand's indigo, as the morale page's switch */
+.teams-tabs.tabs.is-toggle li.is-active a {
+  background-color: var(--bulma-primary);
+  border-color: var(--bulma-primary);
+  color: var(--bulma-primary-invert);
+}
+
+/* The count: a pill, greyed when the view is empty */
+.teams-count.tag {
+  margin-left: 0.4rem;
+  height: 1.4em;
+  padding: 0 0.5em;
+  font-weight: var(--bulma-weight-semibold);
+  background-color: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
+}
+
+.teams-tabs li.is-active .teams-count.tag {
+  background-color: var(--bulma-primary-invert);
+  color: var(--bulma-primary);
+}
+
+.teams-count.tag.is-empty {
+  opacity: 0.55;
+}
+
+/* The administrators' view: apart, muted until chosen */
+.teams-admin-tab.tabs.is-toggle li:not(.is-active) a {
+  border-style: dashed;
+  color: var(--bulma-text-weak);
+}
+
+.teams-admin-tab.tabs.is-toggle li.is-active a {
+  background-color: var(--bulma-text-strong);
+  border-color: var(--bulma-text-strong);
+  color: var(--bulma-scheme-main);
+}
+
+.teams-admin-tab li.is-active .teams-count.tag {
+  background-color: var(--bulma-scheme-main);
+  color: var(--bulma-text-strong);
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.teams-grid > .box,
+.team-card {
+  margin-bottom: 0;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 4px solid var(--bulma-primary);
+}
+
+.team-card.is-readonly {
+  border-top-color: var(--bulma-border);
+}
+
+.team-card.is-updated {
+  box-shadow: 0 0 0 3px var(--bulma-primary-light), var(--bulma-shadow);
+}
+
+.team-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.team-card-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+
+.team-card-name a {
+  color: var(--bulma-text-strong);
+}
+
+.team-card-name a:hover {
+  color: var(--bulma-link);
+}
+
+.team-card .favorite.is-favorite {
+  color: var(--bulma-warning);
+}
+
+.team-card-settings {
+  color: var(--bulma-text-weak);
+  padding: 0.25rem;
+}
+
+.team-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+/* The morale: its average large, its usual range's status */
+.team-card-morale {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+
+.team-card-average {
+  font-size: 2.25rem;
+  font-weight: var(--bulma-weight-extrabold);
+  line-height: 1;
+  color: var(--bulma-text-strong);
+}
+
+.team-card-range {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.tag.morale-status.is-above {
+  background-color: color-mix(in srgb, var(--score-5) 18%, transparent);
+  color: var(--bulma-success-dark);
+}
+
+.tag.morale-status.is-below {
+  background-color: color-mix(in srgb, var(--score-0) 18%, transparent);
+  color: var(--bulma-danger-dark);
+}
+
+/* The last sprints: a tiny stacked bar each, the happiest on top */
+.team-card-sparkline {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 2.25rem;
+}
+
+.team-card-bar {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 1.75rem;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--bulma-scheme-main-ter);
+}
+
+.team-card-survey {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bulma-border-weak);
+}
+
+.team-card-survey p {
+  margin-bottom: 0.5rem;
+}
+
+.team-card-survey .buttons {
+  margin-bottom: 0;
+}
+
+.team-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: var(--bulma-size-7);
+}
+
+/* A phone: the main button as wide as the card */
+@media screen and (max-width: 768px) {
+  .team-card-survey .buttons .button.is-primary {
+    flex: 1 1 100%;
+  }
+}
+/* The card's small buttons (the favorite, Reopen): no background, the theme's text */
+.button.team-card-plain {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--bulma-text);
+}
+
+.button.team-card-plain:hover {
+  background-color: var(--bulma-scheme-main-ter);
+}
+
+/* The views' lists: not indented as the page's (.content ul) */
+.content .teams-tabs ul {
+  margin-left: 0;
+  margin-top: 0;
 }
 
 .content blockquote.is-primary {

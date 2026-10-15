@@ -46,7 +46,8 @@ class TeamFavoriteTest extends IntegrationTest
     }
 
     /**
-     * Another user's team: a disabled star, no favorite button (its ownership ID would be empty: a 404)
+     * Another user's team, seen as an administrator: in "All teams (admin)", a read-only card (no favorite, no survey
+     * action), its owner named; the user's own teams keep their favorite button
      */
     #[Test]
     public function notOwnedTeam(): void
@@ -62,31 +63,40 @@ class TeamFavoriteTest extends IntegrationTest
 
         $page = (string) $this->getHttp()->get('/views/teams')->getBody();
 
-        $row = self::row($page, $teamId);
-        $this->assertStringNotContainsString('is-small favorite', explode('</td>', $row)[0], 'No favorite button');
-        $this->assertStringContainsString('disabled', explode('</td>', $row)[0]);
+        //--- In the administrators' tab, not in "My teams"
+        $administered = substr($page, (int) strpos($page, 'for="teams-administered"'));
+        $this->assertStringContainsString('id="team-' . $teamId . '"', $administered);
+        $mine = substr($page, 0, (int) strpos($page, 'for="teams-shared"'));
+        $this->assertStringNotContainsString('id="team-' . $teamId . '"', $mine);
+
+        $card = self::card($page, $teamId);
+        $this->assertStringContainsString('is-readonly', $card);
+        $this->assertStringNotContainsString('button favorite', str_replace(' is-small team-card-plain', '', $card), 'No favorite button');
+        $this->assertStringNotContainsString('close-survey', $card, 'No survey action');
+        $this->assertStringContainsString('Team Favorite', $card, 'Its owner');
 
         $this->assertStringNotContainsString('data-id=""', $page, 'No favorite button without its ownership');
         $owned = $db->query("SELECT team_id FROM ownership WHERE user_id = {$this->_userId} AND resource = 'teams' LIMIT 1")->fetchColumn();
         if ($owned !== false) {
-            $this->assertMatchesRegularExpression('/class="button is-small favorite" data-value="[01]" data-id="\d+"/', self::row($page, (int) $owned), 'An owned team keeps its button');
+            $this->assertMatchesRegularExpression('/class="button is-small team-card-plain favorite[^"]*" type="button" data-value="[01]" data-id="\d+"/', self::card($page, (int) $owned), 'An owned team keeps its button');
         }
     }
 
     /**
-     * The row of a team in My teams
+     * The card of a team
      *
      * @param string $page
      * @param int $teamId
      *
      * @return string
      */
-    private static function row(string $page, int $teamId): string
+    private static function card(string $page, int $teamId): string
     {
-        $start = strpos($page, 'id="team-' . $teamId . '"');
-        self::assertNotFalse($start, "Team #$teamId is listed");
+        $id = strpos($page, 'id="team-' . $teamId . '"');
+        self::assertNotFalse($id, "Team #$teamId is listed");
+        $start = (int) strrpos(substr($page, 0, $id), '<article');
 
-        return substr($page, $start, (int) strpos($page, '</tr>', $start) - $start);
+        return substr($page, $start, (int) strpos($page, '</article>', $start) - $start);
     }
 
 }

@@ -222,7 +222,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:159
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:344
-#: /tmp/cache/i18n/layout.html.php:433 /tmp/cache/i18n/teams.html.php:236
+#: /tmp/cache/i18n/layout.html.php:433 /tmp/cache/i18n/teams.html.php:175
 #: /tmp/cache/i18n/users.account-workflow.html.php:213
 #: /tmp/cache/i18n/users.account-workflow.html.php:269
 #: /tmp/cache/i18n/users.reset-password.html.php:112
@@ -671,7 +671,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:82
-#: /tmp/cache/i18n/guest.home.html.php:244
+#: /tmp/cache/i18n/guest.home.html.php:244 /tmp/cache/i18n/teams.html.php:444
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -807,8 +807,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:233
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:759
-#: /tmp/cache/i18n/teams-mine.html.php:110
-#: /tmp/cache/i18n/teams-mine.html.php:146
 #: /tmp/cache/i18n/teams.morale.html.php:379
 msgid "Comments"
 msgstr ""
@@ -2311,7 +2309,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:92
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
-#: src/classes/Teams/ViewsController.php:116
+#: src/classes/Teams/ViewsController.php:154
 msgid "Create a team"
 msgstr ""
 
@@ -2328,8 +2326,9 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:113
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:641
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
-#: /tmp/cache/i18n/teams.html.php:267 /tmp/cache/i18n/teams.html.php:286
-#: /tmp/cache/i18n/teams-mine.html.php:412
+#: /tmp/cache/i18n/teams-card.html.php:371
+#: /tmp/cache/i18n/teams-card.html.php:407 /tmp/cache/i18n/teams.html.php:206
+#: /tmp/cache/i18n/teams.html.php:224
 msgid "Close the survey"
 msgstr ""
 
@@ -2341,8 +2340,8 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
 #: /tmp/cache/i18n/layout.html.php:362
 #: /tmp/cache/i18n/teams.comments.html.php:120
-#: /tmp/cache/i18n/teams.html.php:304 /tmp/cache/i18n/teams.morale.html.php:120
-#: src/classes/Teams/ViewsController.php:89
+#: /tmp/cache/i18n/teams.html.php:288 /tmp/cache/i18n/teams.morale.html.php:120
+#: src/classes/Teams/ViewsController.php:93
 msgid "My teams"
 msgstr ""
 
@@ -2492,7 +2491,6 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:387
-#: /tmp/cache/i18n/teams-mine.html.php:47
 msgid "Add a new team"
 msgstr ""
 
@@ -3028,8 +3026,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:91 /tmp/cache/i18n/survey.html.php:107
 #: /tmp/cache/i18n/team.export-import.html.php:91
-#: /tmp/cache/i18n/team.html.php:95 /tmp/cache/i18n/teams.html.php:215
-#: /tmp/cache/i18n/teams.html.php:258 /tmp/cache/i18n/user.html.php:123
+#: /tmp/cache/i18n/team.html.php:95 /tmp/cache/i18n/teams.html.php:154
+#: /tmp/cache/i18n/teams.html.php:197 /tmp/cache/i18n/user.html.php:123
 #: /tmp/cache/i18n/user.html.php:145
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
@@ -3091,13 +3089,12 @@ msgid "Teams"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:271
-#: /tmp/cache/i18n/teams-mine.html.php:472
 msgid "You have no teams yet."
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:282
 #: /tmp/cache/i18n/survey.html.php:261 /tmp/cache/i18n/team.html.php:415
-#: /tmp/cache/i18n/teams.html.php:290 /tmp/cache/i18n/user.html.php:648
+#: /tmp/cache/i18n/teams.html.php:228 /tmp/cache/i18n/user.html.php:648
 #: /tmp/cache/i18n/user.html.php:661
 #: /tmp/cache/i18n/users.forgotten-password.html.php:117
 msgid "Cancel"
@@ -3112,20 +3109,18 @@ msgid "Add a new organization"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:86
-#: /tmp/cache/i18n/organizations.html.php:99 /tmp/cache/i18n/user.html.php:589
+#: /tmp/cache/i18n/organizations.html.php:99
+#: /tmp/cache/i18n/teams-card.html.php:158 /tmp/cache/i18n/user.html.php:589
 #: /tmp/cache/i18n/user.html.php:617
 msgid "Organization"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:90
 #: /tmp/cache/i18n/organizations.html.php:103
-#: /tmp/cache/i18n/teams-mine.html.php:106
-#: /tmp/cache/i18n/teams-mine.html.php:142
 msgid "Chart"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:137
-#: /tmp/cache/i18n/teams-mine.html.php:450
 msgid "View the chart"
 msgstr ""
 
@@ -3185,11 +3180,11 @@ msgstr ""
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:99 /tmp/cache/i18n/teams.html.php:207
+#: /tmp/cache/i18n/survey.html.php:99 /tmp/cache/i18n/teams.html.php:146
 msgid "You are not allowed to update this survey!"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:104 /tmp/cache/i18n/teams.html.php:212
+#: /tmp/cache/i18n/survey.html.php:104 /tmp/cache/i18n/teams.html.php:151
 msgid "Sorry, an error occurred when updating this survey."
 msgstr ""
 
@@ -3235,10 +3230,7 @@ msgstr ""
 msgid "The survey name is is required."
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:222 /tmp/cache/i18n/teams-mine.html.php:61
-#: /tmp/cache/i18n/teams-mine.html.php:120
-#: /tmp/cache/i18n/teams-shared.html.php:50
-#: /tmp/cache/i18n/teams-shared.html.php:67 /tmp/cache/i18n/user.html.php:518
+#: /tmp/cache/i18n/survey.html.php:222 /tmp/cache/i18n/user.html.php:518
 #: /tmp/cache/i18n/user.html.php:546
 msgid "Team"
 msgstr ""
@@ -3255,12 +3247,12 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:83
-#: /tmp/cache/i18n/team.html.php:87 /tmp/cache/i18n/teams.html.php:250
+#: /tmp/cache/i18n/team.html.php:87 /tmp/cache/i18n/teams.html.php:189
 msgid "You are not allowed to update this team!"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:88
-#: /tmp/cache/i18n/team.html.php:92 /tmp/cache/i18n/teams.html.php:255
+#: /tmp/cache/i18n/team.html.php:92 /tmp/cache/i18n/teams.html.php:194
 msgid "Sorry, an error occurred when updating this team."
 msgstr ""
 
@@ -3342,7 +3334,8 @@ msgstr ""
 msgid "Here are some examples:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:147
+#: /tmp/cache/i18n/team.html.php:147 /tmp/cache/i18n/teams-card.html.php:139
+#: /tmp/cache/i18n/teams-card.html.php:141
 msgid "Team's settings"
 msgstr ""
 
@@ -3403,12 +3396,116 @@ msgstr ""
 msgid "Owners:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:380 /tmp/cache/i18n/teams-shared.html.php:101
+#: /tmp/cache/i18n/team.html.php:380
 msgid "No owners? How's that even possible?!"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:426
 msgid "Export/Import"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:96
+#: /tmp/cache/i18n/teams-card.html.php:98
+msgid "Untag this team as a favorite"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:106
+#: /tmp/cache/i18n/teams-card.html.php:108
+msgid "Tag this team as favorite"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:196
+msgid "Above the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:203
+msgid "Below the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:209
+msgid "Within the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:215
+msgid "Last morale"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:222
+msgid "No morale yet: no closed survey with votes."
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:234
+msgid "The last sprints' votes per score"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:300
+#: /tmp/cache/i18n/teams.comments.html.php:183
+#: /tmp/cache/i18n/teams.morale.html.php:369
+#, php-format
+msgid "%d votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:306
+#: /tmp/cache/i18n/teams.comments.html.php:181
+#: /tmp/cache/i18n/teams.morale.html.php:364
+#, php-format
+msgid "%d vote"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:320
+msgid "Open"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:335
+#, php-format
+msgid "usually %s"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:359 /tmp/cache/i18n/teams.html.php:106
+msgid "Copy the vote link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:387
+#, php-format
+msgid "%d surveys are open: close the oldest one."
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:422
+msgid "Closed"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:442
+msgid "Start a new survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:452
+msgid "Reopen the last survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:456
+msgid "Reopen"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:468
+msgid "No survey yet."
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:478
+msgid "Start the first survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:499
+msgid "Add the team to your list"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:509
+#: /tmp/cache/i18n/teams.comments.html.php:130
+msgid "Morale"
+msgstr ""
+
+#: /tmp/cache/i18n/teams-card.html.php:515
+#: /tmp/cache/i18n/teams.morale.html.php:130
+msgid "All comments"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:77
@@ -3445,28 +3542,12 @@ msgstr ""
 msgid "Votes and comments, survey after survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:130
-msgid "Morale"
-msgstr ""
-
 #: /tmp/cache/i18n/teams.comments.html.php:144
 msgid "Show the votes with no comments"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:158
 msgid "Copied!"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:181
-#: /tmp/cache/i18n/teams.morale.html.php:364
-#, php-format
-msgid "%d vote"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:183
-#: /tmp/cache/i18n/teams.morale.html.php:369
-#, php-format
-msgid "%d votes"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:189
@@ -3502,150 +3583,119 @@ msgstr ""
 msgid "The team has been updated."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:101
+#: /tmp/cache/i18n/teams.html.php:98
 msgid "The survey has been created."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:107
-#, php-format
-msgid "Click on the %s icon to copy its URL."
+#: /tmp/cache/i18n/teams.html.php:101
+msgid "Copy its vote link from its team's card."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:117 /tmp/cache/i18n/teams-mine.html.php:422
-msgid "Copy the survey URL"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:138
+#: /tmp/cache/i18n/teams.html.php:121
 msgid "The survey has been closed."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:144
-#, php-format
-msgid "Click on the %s button to see the chart."
+#: /tmp/cache/i18n/teams.html.php:124
+msgid "If you misclicked, reopen it from its team's card."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:160
-#, php-format
-msgid "If you misclicked, click on the %s button to reopen it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:181
+#: /tmp/cache/i18n/teams.html.php:137
 msgid "The survey has been reopened."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:190
-#, php-format
-msgid "If you misclicked, click on the %s button to close it again."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:224
+#: /tmp/cache/i18n/teams.html.php:163
 #, php-format
 msgid "Your session has expired, please log in to try again: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:271
+#: /tmp/cache/i18n/teams.html.php:210
 msgid "close"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:277
+#: /tmp/cache/i18n/teams.html.php:216
 msgid "Are you sure to close the current survey for the following team?"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:313
+#: /tmp/cache/i18n/teams.html.php:239
+msgid "Morale, surveys and the next step of each of your teams"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:247 /tmp/cache/i18n/teams.html.php:437
+msgid "New team"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:258
+msgid "Your departments:"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:292
+msgid "Mine"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:309
 msgid "Teams from my teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:65
-#: /tmp/cache/i18n/teams-mine.html.php:124
-msgid "No. of Surveys"
+#: /tmp/cache/i18n/teams.html.php:313
+msgid "Teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:69
-#: /tmp/cache/i18n/teams-mine.html.php:74
-#: /tmp/cache/i18n/teams-mine.html.php:128
-#: /tmp/cache/i18n/teams-mine.html.php:132
-msgid "No. of Votes"
+#: /tmp/cache/i18n/teams.html.php:339
+msgid "All teams (admin)"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:80
-#: /tmp/cache/i18n/teams-mine.html.php:372
-msgid "Stats"
+#: /tmp/cache/i18n/teams.html.php:343
+msgid "Admin"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:84
-#: /tmp/cache/i18n/teams-mine.html.php:294
-msgid "Min"
+#: /tmp/cache/i18n/teams.html.php:359
+msgid "Sort the teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:88
-#: /tmp/cache/i18n/teams-mine.html.php:302
-msgid "Avg"
+#: /tmp/cache/i18n/teams.html.php:363
+msgid "Needs action first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:92
-#: /tmp/cache/i18n/teams-mine.html.php:310
-msgid "Max"
+#: /tmp/cache/i18n/teams.html.php:367
+msgid "Latest activity first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:100
-#: /tmp/cache/i18n/teams-mine.html.php:136
-msgid "Operation/action on surveys"
+#: /tmp/cache/i18n/teams.html.php:371
+msgid "By name"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:103
-#: /tmp/cache/i18n/teams-mine.html.php:139
-msgid "Op."
+#: /tmp/cache/i18n/teams.html.php:428
+msgid "Create your first team"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:182
-msgid "Not one of your teams: only its owners can tag it as a favorite"
+#: /tmp/cache/i18n/teams.html.php:432
+msgid ""
+"A team, then a survey per sprint: its link to share, the votes are anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:191
-msgid "Untag this team as a favorite"
+#: /tmp/cache/i18n/teams.html.php:503
+#, php-format
+msgid ""
+"Make sure your teammates check <em>'%s'</em> in their profiles and you are "
+"using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:199
-msgid "Tag this team as favorite"
+#: /tmp/cache/i18n/teams.html.php:509 /tmp/cache/i18n/user.html.php:363
+msgid "I allow my peers to manage my teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:217
-msgid "Opened"
+#: /tmp/cache/i18n/teams.html.php:515
+msgid "There are no shared teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:233
-msgid "Closed"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:254
-#: /tmp/cache/i18n/teams-mine.html.php:332
-msgid "Current"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:278
-#: /tmp/cache/i18n/teams-mine.html.php:356
-msgid "Last"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:405
-#: /tmp/cache/i18n/teams-mine.html.php:428
-msgid "Create a survey"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:435
-msgid "Reopen the last survey"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-mine.html.php:453
-msgid "View the comments"
+#: /tmp/cache/i18n/teams.html.php:536
+msgid ""
+"As an administrator, you see the other users' teams: read only, their owners "
+"act on their surveys."
 msgstr ""
 
 #: /tmp/cache/i18n/teams.morale.html.php:110
 msgid "Morale, sprint after sprint"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:130
-msgid "All comments"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.morale.html.php:144
@@ -3697,32 +3747,6 @@ msgstr ""
 msgid ""
 "The usual range: the average of the 4 previous sprints, give or take their "
 "variation."
-msgstr ""
-
-#: /tmp/cache/i18n/teams-shared.html.php:54
-#: /tmp/cache/i18n/teams-shared.html.php:71
-msgid "Owner(s)"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-shared.html.php:58
-#: /tmp/cache/i18n/teams-shared.html.php:75
-#: /tmp/cache/i18n/teams-shared.html.php:135
-msgid "Add the team to your list"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-shared.html.php:158
-#, php-format
-msgid ""
-"Make sure your teammates check <em>'%s'</em> in their profiles and you are "
-"using the same domain name in your emails."
-msgstr ""
-
-#: /tmp/cache/i18n/teams-shared.html.php:163 /tmp/cache/i18n/user.html.php:363
-msgid "I allow my peers to manage my teams"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-shared.html.php:170
-msgid "There are no shared teams yet."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:96 /tmp/cache/i18n/users.html.php:80
