@@ -33877,6 +33877,30 @@ img.screenshot {
     transition: none;
   }
 }
+/* The page's layout: the chart, then the chosen sprint; side by side on a wide screen, the sprint sticky (scrolled on
+   its own when its comments are long) */
+.morale-layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.morale-layout > .box {
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 1216px) {
+  .morale-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .morale-layout > .morale-details {
+    position: sticky;
+    top: calc(var(--bulma-navbar-height) + 1rem);
+    max-height: calc(100vh - var(--bulma-navbar-height) - 2rem);
+    overflow-y: auto;
+  }
+}
 /* A sprint's details: the distribution, the comments as cards */
 .morale-details {
   border-top: 4px solid var(--bulma-primary);

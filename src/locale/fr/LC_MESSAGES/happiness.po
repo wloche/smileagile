@@ -4264,3 +4264,6 @@ msgstr "En dessous de la plage habituelle."
 
 msgid "The usual range: the average of the 4 previous sprints, give or take their variation."
 msgstr "La plage habituelle : la moyenne des 4 sprints précédents, à leur variation près."
+
+msgid "All comments"
+msgstr "Tous les commentaires"

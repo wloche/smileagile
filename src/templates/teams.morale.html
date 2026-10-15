@@ -28,7 +28,7 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
             </a>
             <a class="button is-small" href="/views/teams/{{ team.getId() }}/comments">
                 <span class="icon is-small"><i class="fas fa-comments" aria-hidden="true"></i></span>
-                <span>{% trans "Comments" %}</span>
+                <span>{% trans "All comments" %}</span>
             </a>
             <a class="button is-small" id="morale-download" href="/views/teams/{{ team.getId() }}/chart?filename={{ team.getChartFilename(false)|escape('url') }}&amp;nb_sprints={{ nb_sprints }}" target="_blank">
                 <span class="icon is-small"><i class="fas fa-download" aria-hidden="true"></i></span>
@@ -60,6 +60,8 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
     {% trans "No closed survey yet: the team's morale shows here once a survey is closed." %}
 </div>
 {% else %}
+{#- A wide screen: the chart on the left, the chosen sprint on the right (sticky); else, one below the other -#}
+<div class="morale-layout">
 <div class="box morale-chart">
     {#- The bars' scale: each score's share, or the numbers of votes (teams.morale.js) -#}
     {% set scale_label %}{% trans "Scale of the bars" %}{% endset %}
@@ -86,9 +88,11 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
 
 {#- A sprint's votes and comments: filled by teams.morale.js -#}
 <div id="morale-details" class="box morale-details is-hidden" aria-live="polite"></div>
+</div>
 
-{#- The same data as a table: the screen readers -#}
-<table class="table is-sr-only">
+{#- The same data as a table: the screen readers (hidden in a block: a table ignores the hiding's size) -#}
+<div class="is-sr-only">
+<table class="table">
     <caption>{% trans "Votes per sprint and score" %}</caption>
     <thead>
         <tr>
@@ -107,6 +111,7 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
         {% endfor %}
     </tbody>
 </table>
+</div>
 
 {#- The data and the words of the script: the comments are the voters', shown as text (textContent) -#}
 <script type="application/json" id="morale-data">{{ sprints|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
