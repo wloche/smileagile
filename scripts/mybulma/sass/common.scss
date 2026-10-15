@@ -140,45 +140,8 @@ article p.is-spaced:last-child {
   text-align: left !important;
 }
 
-/* Votes */
-span.vote {
-  font-family: monospace;
-  position: absolute;
-}
-span.vote::before {
-  content: "[";
-}
-span.vote::after {
-  content: "]";
-  margin-right: .5em
-}
-
-.content ul.votes {
-  margin-left: 0;
-}
-
 .card-content {
   padding: .5rem;
-}
-
-ul.votes li p
-{
-  padding-left: 2.5em;
-  padding-right: .5em
-}
-
-ul.votes li.vote-0,
-ul.votes li.vote-1,
-ul.votes li.vote-2 {
-  background-color: var(--bulma-danger) !important;
-  color: var(--bulma-white);
-}
-
-ul.votes li.vote-3,
-ul.votes li.vote-4,
-ul.votes li.vote-5 {
-  background-color: var(--bulma-success) !important;
-  color: var(--bulma-white);
 }
 
 img.is-vbottom {
@@ -199,11 +162,6 @@ img.screenshot {
   margin-top: 0;
 }
 
-/* Comments */
-.copy-survey-comments {
-  position: absolute;
-  right: 1em;
-}
 
 /* Appearance / Theme*/
 /* The theme button: the other theme's icon (the sun in the dark theme, the moon in the light one) */
@@ -557,4 +515,338 @@ img.screenshot {
 .pricing-sponsor {
   border: 2px dashed var(--bulma-primary);
   background-color: var(--bulma-scheme-main-bis);
+}
+
+/** The morale page (teams.morale.js): a stacked bar per sprint, a color per score as the image chart (Charts\Grid) **/
+:root {
+  --score-0: #ef4444;
+  --score-1: #fca5a5;
+  --score-2: #f59f0a;
+  --score-3: #fcd34d;
+  --score-4: #6ee7b7;
+  --score-5: #10b77f;
+}
+@for $score from 0 through 5 {
+  .morale-segment.score-#{$score} {
+    fill: var(--score-#{$score});
+  }
+  .morale-swatch.score-#{$score},
+  .morale-distribution-fill.score-#{$score},
+  .comments-strip .score-#{$score},
+  .morale-comment-score.score-#{$score} {
+    background-color: var(--score-#{$score});
+  }
+  .morale-comment.score-border-#{$score},
+  .content blockquote.morale-comment.score-border-#{$score} {
+    border-left-color: var(--score-#{$score});
+  }
+}
+
+.content ul.morale-legend,
+.morale-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0 0 0.5rem;
+  font-size: var(--bulma-size-7);
+}
+.content .morale-legend li + li {
+  margin-top: 0;
+}
+.morale-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: -1px;
+}
+
+.morale-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.morale-grid {
+  stroke: var(--bulma-border-weak);
+}
+.morale-axis {
+  font-size: 11px;
+  fill: var(--bulma-text-weak);
+}
+.morale-name {
+  font-size: 12px;
+  fill: var(--bulma-text);
+}
+.morale-average {
+  font-size: 14px;
+  font-weight: var(--bulma-weight-bold);
+  fill: var(--bulma-text-strong);
+}
+/* The average's trend, below the bars (as Strava's weekly effort): the usual range as a grey band, the averages as
+   points: hollow within it, green above it, red below it, the latest filled; the chosen sprint's line, halo, value */
+/* Translucent: light grey on a light theme, still seen on a dark one */
+.morale-band {
+  fill: var(--bulma-text);
+  fill-opacity: 0.09;
+}
+.morale-point {
+  stroke-width: 2;
+  stroke: var(--bulma-text-strong);
+  fill: var(--bulma-scheme-main);
+}
+.morale-point.is-latest {
+  fill: var(--bulma-text-strong);
+}
+.morale-point.is-above {
+  stroke: var(--score-5);
+  fill: var(--score-5);
+}
+.morale-point.is-below {
+  stroke: var(--score-0);
+  fill: var(--score-0);
+}
+.morale-halo,
+.morale-marker,
+.morale-point-value {
+  visibility: hidden;
+}
+.morale-halo {
+  fill: var(--bulma-text-strong);
+  fill-opacity: 0.15;
+}
+.morale-halo.is-above {
+  fill: var(--score-5);
+  fill-opacity: 0.25;
+}
+.morale-halo.is-below {
+  fill: var(--score-0);
+  fill-opacity: 0.25;
+}
+.morale-marker {
+  stroke: var(--bulma-text-weak);
+  stroke-width: 1.5;
+}
+.morale-marker.is-above {
+  stroke: var(--score-5);
+}
+.morale-marker.is-below {
+  stroke: var(--score-0);
+}
+/* Outlined with the page's color: readable over its line */
+.morale-point-value {
+  font-size: 12px;
+  font-weight: var(--bulma-weight-bold);
+  fill: var(--bulma-text-strong);
+  paint-order: stroke;
+  stroke: var(--bulma-scheme-main);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.morale-bar.is-selected .morale-halo,
+.morale-bar.is-selected .morale-marker,
+.morale-bar.is-selected .morale-point-value,
+.morale-bar:hover .morale-point-value,
+.morale-bar:focus-visible .morale-point-value {
+  visibility: visible;
+}
+/* The chosen sprint's status, in its details */
+.morale-range {
+  margin-top: 0.35rem;
+}
+.morale-range.is-above strong {
+  color: var(--bulma-success);
+}
+.morale-range.is-below strong {
+  color: var(--bulma-danger);
+}
+.morale-trend-key {
+  margin-left: 0.75rem;
+  white-space: nowrap;
+}
+.morale-point-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  vertical-align: -1px;
+  border: 2px solid var(--bulma-text-strong);
+  border-radius: 50%;
+}
+.morale-band-swatch {
+  display: inline-block;
+  width: 1.25rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  vertical-align: -1px;
+  background-color: var(--bulma-text);
+  opacity: 0.12;
+}
+
+/* A sprint: clickable on its whole slot; the others dimmed once one is chosen */
+.morale-bar {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s;
+}
+.morale-hit {
+  fill: transparent;
+}
+/* Its slot highlighted, translucent: the grid and the trend still seen through it */
+.morale-bar:hover .morale-hit,
+.morale-bar:focus-visible .morale-hit {
+  fill: var(--bulma-text);
+  fill-opacity: 0.04;
+}
+/* The other bars dimmed, not their points: the trend stays readable */
+.morale-chart-canvas.has-selection .morale-bar:not(.is-selected) .morale-segment {
+  opacity: 0.45;
+}
+.morale-bar.is-selected .morale-hit {
+  fill: var(--bulma-text);
+  fill-opacity: 0.07;
+}
+/* The bars grow from the bottom */
+.morale-segment {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.morale-chart-canvas.is-drawn .morale-segment {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .morale-segment {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* The page's layout: the chart, then the chosen sprint; side by side on a wide screen, the sprint sticky (scrolled on
+   its own when its comments are long) */
+.morale-layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.morale-layout > .box {
+  margin-bottom: 0;
+}
+@media screen and (min-width: 1216px) {
+  .morale-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .morale-layout > .morale-details {
+    position: sticky;
+    top: calc(var(--bulma-navbar-height) + 1rem);
+    max-height: calc(100vh - var(--bulma-navbar-height) - 2rem);
+    overflow-y: auto;
+  }
+}
+
+/* A sprint's details: the distribution, the comments as cards */
+.morale-details {
+  border-top: 4px solid var(--bulma-primary);
+}
+/* One grid for the rows: the labels' column as wide as the longest one, the bars aligned */
+.content ul.morale-distribution,
+.morale-distribution {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  font-size: var(--bulma-size-7);
+}
+.content .morale-distribution li,
+.morale-distribution li {
+  display: contents;
+}
+.morale-distribution-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background-color: var(--bulma-scheme-main-ter);
+  overflow: hidden;
+}
+.morale-distribution-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.morale-distribution-count {
+  text-align: right;
+  color: var(--bulma-text-weak);
+}
+.morale-comment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+.content blockquote.morale-comment,
+.morale-comment {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid;
+  border-radius: var(--bulma-radius);
+  background-color: var(--bulma-scheme-main-bis);
+  font-size: var(--bulma-size-6);
+}
+/* Its score, above its text */
+.morale-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+  font-size: var(--bulma-size-7);
+  color: var(--bulma-text-weak);
+}
+.morale-comment-score {
+  color: #111827;
+  font-weight: var(--bulma-weight-bold);
+}
+.content .morale-comment p,
+.morale-comment p {
+  margin: 0;
+  white-space: pre-line;
+}
+.morale-sprints-label {
+  align-self: center;
+}
+
+/** The comments page (comments.js): a box per survey, the morale page's cards **/
+.comments-survey {
+  border-top: 4px solid var(--bulma-primary);
+}
+.comments-survey-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.comments-survey-header > div {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.comments-survey-header > .button {
+  flex-shrink: 0;
+}
+/* The votes' split by score, from 0 to 5 */
+.comments-strip {
+  display: flex;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.comments-uncommented {
+  margin-top: 0.75rem;
+}
+.comments-uncommented .tag {
+  margin-bottom: 0.25rem;
 }

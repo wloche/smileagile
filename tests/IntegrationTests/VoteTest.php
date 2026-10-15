@@ -391,6 +391,33 @@ class VoteTest extends IntegrationTest
     }
 
     /**
+     * The team's morale page: its closed surveys' votes per score, average and comments, for the stacked bars
+     *
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('initiateTeam')]
+    public function getMorale(\Teams\Entity $team): void
+    {
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/morale");
+        $this->assertEquals(200, $response->getStatusCode());
+        $html = (string) $response->getBody();
+
+        $this->assertMatchesRegularExpression('#<script type="application/json" id="morale-data">(.+?)</script>#s', $html);
+        preg_match('#<script type="application/json" id="morale-data">(.+?)</script>#s', $html, $data);
+        $sprints = json_decode($data[1], true, 512, JSON_THROW_ON_ERROR);
+        $sprint = end($sprints);
+
+        //--- The valid votes (validVotesProvider()): 4, 0, 1, 5, 3, 2, 4, 3
+        $this->assertSame([1, 1, 1, 2, 2, 1], $sprint['counts']);
+        $this->assertSame(8, $sprint['total']);
+        $this->assertSame(2.75, $sprint['average']);
+        $this->assertContains([4, 'Très très content... pour un français ;)'], $sprint['comments']);
+        //--- The voters' words: no tag in the page's data
+        $this->assertStringNotContainsString('<', $data[1]);
+    }
+
+    /**
      * Get the comments for the team
      *
      * @param \Teams\Entity $team
@@ -409,7 +436,17 @@ class VoteTest extends IntegrationTest
             'text/html; charset=UTF-8',
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
-        $this->assertStringNotContainsString('You have no votes on this team', $response->getBody());
+        $html = (string) $response->getBody();
+        $this->assertStringNotContainsString('You have no votes on this team', $html);
+
+        //--- The survey: its comments as cards, by score; the comments escaped (the voters' words)
+        $this->assertStringContainsString('class="box comments-survey"', $html);
+        $this->assertStringContainsString('data-score="4"', $html);
+        $this->assertStringContainsString('<p>Très très content... pour un français ;)</p>', $html);
+        $this->assertLessThan(
+            strpos($html, 'Damned not happy!'), strpos($html, 'Super duper happy!'), 'The happiest first'
+        );
+        $this->assertStringContainsString('class="comments-strip"', $html);
     }
 
     /**

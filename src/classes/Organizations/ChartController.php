@@ -80,10 +80,7 @@ class ChartController extends \Core\Controller\Views
 //        $formatterGrid = new GdGrid();
         $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
-        $grid->drawVotes();
-        $grid->drawDeviation();
-        $grid->drawAverage();
-        $grid->drawLabels(array_flip($ranks));
+        $grid->draw(array_flip($ranks), \Charts\Controller::getScale($request));
 
         $response->getBody()->write($grid->getImage());
 

@@ -1,81 +1,107 @@
 {#
-See votes and comments of a team
+The votes and comments of a team, its closed surveys the latest first: the morale page's look (its scores' colors, its
+comment cards); the votes without a comment on demand, a survey's votes to copy (comments.js)
 #}
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/bulma-carousel.min.js') }}"></script>
 <script defer src="{{ asset('/js/comments.min.js') }}"></script>
-<script defer src="{{ asset('/js/clipboard.min.js') }}"></script>
-{% endblock %}
-{% block stylesheets %}
-<link href="{{ asset('/css/bulma-carousel.min.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block content %}
+{% set label_0 %}{% trans "Extremely Unhappy" %}{% endset %}
+{% set label_1 %}{% trans "Very Unhappy" %}{% endset %}
+{% set label_2 %}{% trans "Unhappy" %}{% endset %}
+{% set label_3 %}{% trans "Happy" %}{% endset %}
+{% set label_4 %}{% trans "Very Happy" %}{% endset %}
+{% set label_5 %}{% trans "Extremely Happy" %}{% endset %}
+{% set score_labels = [label_0, label_1, label_2, label_3, label_4, label_5] %}
 
-{% if votes|length %}
-<div class="container">
+<p class="subtitle is-5">{% trans "Votes and comments, survey after survey" %}</p>
 
-    <div class="field">
-        <div class="control">
-            <label class="checkbox">
-                <input type="checkbox" id="check-comments">
-                {% trans 'Show the votes with no comments' %}
-            </label>
+<div class="level morale-toolbar">
+    <div class="level-left">
+        <div class="buttons">
+            <a class="button is-small" href="/views/teams">
+                <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+                <span>{% trans "My teams" %}</span>
+            </a>
+            <a class="button is-small" href="/views/teams/{{ team.getId() }}/morale">
+                <span class="icon is-small"><i class="fas fa-chart-column" aria-hidden="true"></i></span>
+                <span>{% trans "Morale" %}</span>
+            </a>
         </div>
     </div>
-
-    <div id="carousel-votes" class="carousel">
-        {% for survey in surveys %}
-        <div class="card" id="survey-{{ survey['survey_id'] }}">
-            <header class="card-header">
-                <p class="card-header-title">
-                    {{ survey['name'] }}
-                    <button class="copy-survey-comments button is-small" title="{% trans 'Copy the votes' %}" data-clipboard-text="">
-                        <span class="icon is-small">
-                          <i class="fas fa-clipboard"></i>
-                        </span>
-                    </button>
-                </p>
-            </header>
-            <div class="card-content">
-                <div class="content">
-                    <ul class="votes">
-                        {% for vote in votes[survey['survey_id']] %}
-                        <li class="vote-{{ vote['happiness'] }}">
-                            <span class="vote">{{ vote['happiness'] }}</span>
-                            {% if vote['comment'] %}
-                            <p>{{ vote['comment']|nl2br }}</p>
-                            {% endif %}
-                        </li>
-                        {% endfor %}
-                    </ul>
-                    {% if survey['updated_on'] %}
-                    <time datetime="{{ survey['updated_on']|date('Y-m-d') }}">{{ survey['updated_on']|date('Y-m-d') }}</time>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        {% endfor %}
+    {% if sprints|length %}
+    <div class="level-right">
+        <label class="checkbox is-size-7">
+            <input type="checkbox" id="check-comments">
+            {% trans 'Show the votes with no comments' %}
+        </label>
     </div>
+    {% endif %}
 </div>
 
+{% if sprints|length %}
+{% set copied %}{% trans "Copied!" %}{% endset %}
+{% for sprint in sprints %}
+<section class="box comments-survey">
+    <div class="comments-survey-header">
+        <div>
+            <h2 class="title is-4 mb-1">{{ sprint.name }}</h2>
+            <p class="has-text-grey">
+                {% if sprint.total %}
+                {% set votes_format %}{% if sprint.total == 1 %}{% trans "%d vote" %}{% else %}{% trans "%d votes" %}{% endif %}{% endset %}
+                {% trans "Average" %} {{ sprint.average|number_format(1) }} · {{ votes_format|trim|format(sprint.total) }}
+                {% else %}
+                {% trans "No vote" %}
+                {% endif %}
+            </p>
+        </div>
+        {% if sprint.total %}
+        <button class="button is-small copy-survey-comments" type="button" data-copied="{{ copied|trim }}">
+            <span class="icon is-small"><i class="fas fa-clipboard" aria-hidden="true"></i></span>
+            <span>{% trans "Copy the votes" %}</span>
+        </button>
+        {% endif %}
+    </div>
+
+    {#- The votes' split by score, from 0 to 5 -#}
+    {% if sprint.total %}
+    <div class="comments-strip" aria-hidden="true">
+        {% for score, n in sprint.counts %}{% if n %}<span class="score-{{ score }}" style="flex-grow: {{ n }}" title="{{ score }}: {{ n }}"></span>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {#- The comments, the happiest first: their score's color, their text as written (escaped) -#}
+    {% if sprint.comments|length %}
+    <div class="morale-comment-grid">
+        {% for comment in sprint.comments %}
+        <blockquote class="morale-comment score-border-{{ comment[0] }}" data-score="{{ comment[0] }}">
+            <div class="morale-comment-meta">
+                <span class="tag is-small morale-comment-score score-{{ comment[0] }}">{{ comment[0] }}</span>{{ score_labels[comment[0]] }}
+            </div>
+            <p>{{ comment[1] }}</p>
+        </blockquote>
+        {% endfor %}
+    </div>
+    {% elseif sprint.total %}
+    <p class="has-text-grey">{% trans "No comment for this sprint." %}</p>
+    {% endif %}
+
+    {#- The votes without a comment, on demand: their scores only -#}
+    {% if sprint.uncommented|reduce((sum, n) => sum + n, 0) %}
+    <div class="comments-uncommented is-hidden">
+        <span class="has-text-grey is-size-7 mr-2">{% trans "Without a comment:" %}</span>
+        {% for score in 5..0 %}{% if sprint.uncommented[score] %}{% for i in 1..sprint.uncommented[score] %}<span class="tag is-small morale-comment-score score-{{ score }}" data-score="{{ score }}" title="{{ score_labels[score] }}">{{ score }}</span> {% endfor %}{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endfor %}
+
 {% else %}
-<div class="notification is-information">
+<div class="notification is-info is-light">
     {% trans "You have no votes on this team." %}
 </div>
 {% endif %}
-
-<div class="field is-grouped is-grouped-centered">
-    <div class="control">
-        <button id="button-back" class="button is-dark is-medium is-outlined" type="button">
-            <span class="icon is-small">
-                <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
-            </span>
-            <span>{% trans 'Back' %}</span>
-        </button>
-    </div>
-</div>
-
 {% endblock %}

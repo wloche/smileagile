@@ -63,6 +63,22 @@ class SvgGrid extends FormatterGrid
      * @return false|string
      * @throws Runtime
      */
+    /** @inheritDoc */
+    public function circle(int $cx, int $cy, int $radius, int $color, ?int $fill = null): void
+    {
+        //--- An outline: its stroke (2 pixels) centered on the radius, inside the same size as a filled one
+        $r = $fill === null ? $radius : $radius - 1;
+        $circle = new SVGEllipse($cx, $cy, $r, $r);
+        if ($fill === null) {
+            $circle->setStyle('fill', sprintf("#%'.08x", $color));
+        } else {
+            $circle->setStyle('fill', sprintf("#%'.08x", $fill))
+                ->setStyle('stroke', sprintf("#%'.08x", $color))
+                ->setStyle('stroke-width', 2);
+        }
+        $this->_doc->addChild($circle);
+    }
+
     public function getImage()
     {
         $this->addDefs();
@@ -121,10 +137,10 @@ class SvgGrid extends FormatterGrid
             ->setAttribute('id', 'range_' . ++$n);
         $innerStop = (new SVGStop())
             ->setAttribute('offset', '10%')
-            ->setAttribute('stop-color', sprintf("#%'.08x\n", $ic));
+            ->setAttribute('stop-color', sprintf("#%'.08x", $ic));
         $outerStop = (new SVGStop())
             ->setAttribute('offset', '95%')
-            ->setAttribute('stop-color', sprintf("#%'.08x\n", $oc));
+            ->setAttribute('stop-color', sprintf("#%'.08x", $oc));
         $gradient
             ->addChild($innerStop)
             ->addChild($outerStop);
@@ -152,7 +168,7 @@ class SvgGrid extends FormatterGrid
     public function line(int $x1, int $y1, int $x2, int $y2, int $color): ?bool
     {
         $line = new SVGLine($x1, $y1, $x2, $y2);
-        $line->setStyle('stroke', sprintf("#%'.08x\n", $color));
+        $line->setStyle('stroke', sprintf("#%'.08x", $color));
         $this->_doc->addChild($line);
         return true;
     }
@@ -160,17 +176,17 @@ class SvgGrid extends FormatterGrid
     /** @inheritDoc */
     public function text(int $font, int $x, int $y, string $string, int $color): ?bool
     {
+        //--- As GD's built-in fonts: the font 2 (small) or 3 (large, bold), y at the top of the text (SVG: the baseline)
         $size = ($font === 2)
-              ? 10
-              : 15;
+              ? 11
+              : 13;
 
         $this->_doc->addChild(
-            (new SVGText($string, $x, $y))
+            (new SVGText($string, $x, $y + (int) round($size * .9)))
             ->setFontFamily('Arial, Helvetica, sans-serif')
             ->setFontSize($size . 'px')
-            ->setStyle('stroke', sprintf("#%'.08x\n", $color))
-            ->setStyle('stroke-width', 1)
-            ->setStyle('fill', sprintf("#%'.08x\n", $color))
+            ->setStyle('font-weight', $font === 2 ? 'normal' : 'bold')
+            ->setStyle('fill', sprintf("#%'.08x", $color))
         );
 
         return false;
@@ -180,7 +196,7 @@ class SvgGrid extends FormatterGrid
     public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): ?bool
     {
         $square = new SVGRect($x1, $y1, $x2-$x1, $y2-$y1);
-        $square->setStyle('fill', sprintf("#%'.08x\n", $color));
+        $square->setStyle('fill', sprintf("#%'.08x", $color));
         $this->_doc->addChild($square);
         return true;
     }
@@ -189,8 +205,8 @@ class SvgGrid extends FormatterGrid
     public function filledPolygon(array $points, ?int $color = null): ?bool
     {
         $poly = (new SVGPolyline($points))
-            ->setStyle('stroke', sprintf("#%'.08x\n", $color))
-            ->setStyle('fill', sprintf("#%'.08x\n", $color))
+            ->setStyle('stroke', sprintf("#%'.08x", $color))
+            ->setStyle('fill', sprintf("#%'.08x", $color))
             ->setStyle('stroke-width', 1);
 
         $this->_doc->addChild($poly);

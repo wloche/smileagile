@@ -783,6 +783,7 @@ msgid "And of course you can follow the trend of your team's happiness:"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:203
+#: /tmp/cache/i18n/teams.morale.html.php:258
 msgid "Happiness chart"
 msgstr ""
 
@@ -808,6 +809,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:759
 #: /tmp/cache/i18n/teams-mine.html.php:110
 #: /tmp/cache/i18n/teams-mine.html.php:146
+#: /tmp/cache/i18n/teams.morale.html.php:379
 msgid "Comments"
 msgstr ""
 
@@ -2330,7 +2332,9 @@ msgid "Enjoy the results"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
-#: /tmp/cache/i18n/layout.html.php:362 /tmp/cache/i18n/teams.html.php:304
+#: /tmp/cache/i18n/layout.html.php:362
+#: /tmp/cache/i18n/teams.comments.html.php:120
+#: /tmp/cache/i18n/teams.html.php:304 /tmp/cache/i18n/teams.morale.html.php:120
 #: src/classes/Teams/ViewsController.php:89
 msgid "My teams"
 msgstr ""
@@ -3080,7 +3084,7 @@ msgid "Teams"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:271
-#: /tmp/cache/i18n/teams-mine.html.php:474
+#: /tmp/cache/i18n/teams-mine.html.php:472
 msgid "You have no teams yet."
 msgstr ""
 
@@ -3114,7 +3118,7 @@ msgid "Chart"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:137
-#: /tmp/cache/i18n/teams-mine.html.php:452
+#: /tmp/cache/i18n/teams-mine.html.php:450
 msgid "View the chart"
 msgstr ""
 
@@ -3194,6 +3198,7 @@ msgid "Click to see the survey:"
 msgstr ""
 
 #: /tmp/cache/i18n/survey.html.php:129 /tmp/cache/i18n/survey.html.php:143
+#: /tmp/cache/i18n/teams.morale.html.php:288
 msgid "Survey"
 msgstr ""
 
@@ -3286,7 +3291,6 @@ msgid "Click on Export to get the JSON content"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:177
-#: /tmp/cache/i18n/teams.comments.html.php:223
 #: /tmp/cache/i18n/vote.html.php:396
 msgid "Back"
 msgstr ""
@@ -3400,15 +3404,90 @@ msgstr ""
 msgid "Export/Import"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:112
+#: /tmp/cache/i18n/teams.comments.html.php:77
+#: /tmp/cache/i18n/teams.morale.html.php:77 /tmp/cache/i18n/vote.html.php:105
+msgid "Extremely Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:82
+#: /tmp/cache/i18n/teams.morale.html.php:82 /tmp/cache/i18n/vote.html.php:110
+msgid "Very Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:87
+#: /tmp/cache/i18n/teams.morale.html.php:87 /tmp/cache/i18n/vote.html.php:115
+msgid "Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:92
+#: /tmp/cache/i18n/teams.morale.html.php:92 /tmp/cache/i18n/vote.html.php:120
+msgid "Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:97
+#: /tmp/cache/i18n/teams.morale.html.php:97 /tmp/cache/i18n/vote.html.php:125
+msgid "Very Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:102
+#: /tmp/cache/i18n/teams.morale.html.php:102 /tmp/cache/i18n/vote.html.php:130
+msgid "Extremely Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:110
+msgid "Votes and comments, survey after survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:130
+msgid "Morale"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:144
 msgid "Show the votes with no comments"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:135
+#: /tmp/cache/i18n/teams.comments.html.php:158
+msgid "Copied!"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:181
+#: /tmp/cache/i18n/teams.morale.html.php:364
+#, php-format
+msgid "%d vote"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:183
+#: /tmp/cache/i18n/teams.morale.html.php:369
+#, php-format
+msgid "%d votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:189
+#: /tmp/cache/i18n/teams.morale.html.php:267
+#: /tmp/cache/i18n/teams.morale.html.php:308
+#: /tmp/cache/i18n/teams.morale.html.php:359
+msgid "Average"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:199
+#: /tmp/cache/i18n/teams.morale.html.php:374
+msgid "No vote"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:215
 msgid "Copy the votes"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:209
+#: /tmp/cache/i18n/teams.comments.html.php:295
+#: /tmp/cache/i18n/teams.morale.html.php:384
+msgid "No comment for this sprint."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:304
+msgid "Without a comment:"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.comments.html.php:355
 msgid "You have no votes on this team."
 msgstr ""
 
@@ -3550,8 +3629,67 @@ msgstr ""
 msgid "Reopen the last survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-mine.html.php:455
+#: /tmp/cache/i18n/teams-mine.html.php:453
 msgid "View the comments"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:110
+msgid "Morale, sprint after sprint"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:130
+msgid "All comments"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:144
+msgid "Download the chart"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:153
+msgid "Sprints shown"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:205
+msgid ""
+"No closed survey yet: the team's morale shows here once a survey is closed."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:215
+msgid "Scale of the bars"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:224
+msgid "Number of votes"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:264
+msgid "Click a sprint to see its votes and comments."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:270
+msgid "Usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:282
+msgid "Votes per sprint and score"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:389
+msgid "Above the usual range."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:394
+msgid "Within the usual range."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:399
+msgid "Below the usual range."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:404
+msgid ""
+"The usual range: the average of the 4 previous sprints, give or take their "
+"variation."
 msgstr ""
 
 #: /tmp/cache/i18n/teams-shared.html.php:54
@@ -4203,30 +4341,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.sub-auth.html.php:46
 msgid "This step will confirm your email."
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:105
-msgid "Extremely Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:110
-msgid "Very Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:115
-msgid "Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:120
-msgid "Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:125
-msgid "Very Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/vote.html.php:130
-msgid "Extremely Happy"
 msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:159

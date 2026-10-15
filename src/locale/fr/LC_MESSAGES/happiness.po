@@ -4198,3 +4198,72 @@ msgstr "Un retour, une idée ou un bug à signaler : écris au créateur de Smil
 
 msgid "What's new in SmileAgile, release after release: the new features, the improvements and the fixes, each with its ticket."
 msgstr "Les nouveautés de SmileAgile, version après version : les nouvelles fonctionnalités, les améliorations et les corrections, chacune avec son ticket."
+
+msgid "Morale, sprint after sprint"
+msgstr "Le moral, sprint après sprint"
+
+msgid "Download the chart"
+msgstr "Télécharger le graphique"
+
+msgid "Sprints shown"
+msgstr "Sprints affichés"
+
+msgid "No closed survey yet: the team's morale shows here once a survey is closed."
+msgstr "Aucun sondage clôturé pour l'instant : le moral de l'équipe s'affiche ici dès qu'un sondage est clôturé."
+
+msgid "Click a sprint to see its votes and comments."
+msgstr "Clique sur un sprint pour voir ses votes et ses commentaires."
+
+msgid "Votes per sprint and score"
+msgstr "Votes par sprint et par note"
+
+msgid "Average"
+msgstr "Moyenne"
+
+msgid "%d vote"
+msgstr "%d vote"
+
+msgid "%d votes"
+msgstr "%d votes"
+
+msgid "No vote"
+msgstr "Aucun vote"
+
+msgid "No comment for this sprint."
+msgstr "Aucun commentaire pour ce sprint."
+
+msgid "Scale of the bars"
+msgstr "Échelle des barres"
+
+msgid "Number of votes"
+msgstr "Nombre de votes"
+
+msgid "Votes and comments, survey after survey"
+msgstr "Votes et commentaires, sondage après sondage"
+
+msgid "Morale"
+msgstr "Moral"
+
+msgid "Copied!"
+msgstr "Copié !"
+
+msgid "Without a comment:"
+msgstr "Sans commentaire :"
+
+msgid "Usual range"
+msgstr "Plage habituelle"
+
+msgid "Above the usual range."
+msgstr "Au-dessus de la plage habituelle."
+
+msgid "Within the usual range."
+msgstr "Dans la plage habituelle."
+
+msgid "Below the usual range."
+msgstr "En dessous de la plage habituelle."
+
+msgid "The usual range: the average of the 4 previous sprints, give or take their variation."
+msgstr "La plage habituelle : la moyenne des 4 sprints précédents, à leur variation près."
+
+msgid "All comments"
+msgstr "Tous les commentaires"
