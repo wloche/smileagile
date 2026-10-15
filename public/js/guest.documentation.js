@@ -1,5 +1,6 @@
 /**
- * The documentation page: its table of contents highlights the section in view, and its subsection (a desktop)
+ * The documentation's pages (the documentation, the Scrum Master's guide): their table of contents highlights the
+ * section in view, and its subsection (a desktop)
  *
  * @namespace Guest
  */

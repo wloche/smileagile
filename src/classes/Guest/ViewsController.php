@@ -75,7 +75,7 @@ class ViewsController extends \Core\Controller\Views
     public function smStepByStep(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.sm-step-by-step.html', [
-            'page_title' => _('SM step by step')
+            'page_title' => _('Scrum Master: Step by step')
         ]);
 
         return $response;
