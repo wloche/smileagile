@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1038]: Rebranding: refresh the team's comments page, as the morale page by @wloche | UI, UX, enhancement
 - [#992]: Rebranding: 🎨 Visual & Aesthetic Refresh, Hero Section Cleanup by @wloche | SEO, UI, UX, enhancement
 - [#1044]: Rebranding: refresh /views/teams, a team card per team, its morale first by @wloche | UX, enhancement, teams
+- [#1045]: Rebranding: refresh /views/organizations, as the teams' cards and the morale page by @wloche | UX, enhancement, organization
 
 ### Fixed
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
