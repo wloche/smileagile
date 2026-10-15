@@ -191,7 +191,7 @@ class McpResourcesPromptsTest extends IntegrationTest
 
         $documentation = $this->readResource($token, $session, 'smileagile://docs/documentation')['text'];
         $this->assertStringContainsString('How it works', $documentation);
-        $this->assertStringContainsString('](https://www.smileagile.io/images/documentation/product-morale-v1.4.webp', $documentation, 'The screenshots');
+        $this->assertStringContainsString('](https://www.smileagile.io/images/documentation/product-morale-v1.4-en.webp', $documentation, 'The screenshots');
         $this->assertStringNotContainsString('](#', $documentation, 'No table of contents');
         $this->assertStringNotContainsString('On this page', $documentation, 'No table of contents');
     }

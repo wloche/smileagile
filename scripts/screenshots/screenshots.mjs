@@ -1,4 +1,5 @@
-// The documentation's screenshots (screenshots.sh): a page, its demo data only, a clip from its title to its content
+// The documentation's screenshots (screenshots.sh): a page, its demo data only, a clip from its title to its content, in
+// English and in French (the page shows its language's)
 import { writeFileSync } from 'node:fs';
 
 const BASE = 'http://localhost:8080';
@@ -6,6 +7,8 @@ const OUT = new URL('../../public/images/documentation/', import.meta.url);
 const WIDTH = 1280;
 const DEMO_TEAMS = ['phoenix', 'griffin', 'chimère'];
 const DEMO_DEPARTMENT = 'Mythical Creatures';
+const LANGUAGES = ['en', 'fr'];
+let language = 'en';
 
 //--- The DevTools protocol: a command, its answer
 const targets = await (await fetch(`http://127.0.0.1:${process.env.PORT}/json/list`)).json();
@@ -34,7 +37,7 @@ const evaluate = async expression => {
     return answer.result.result.value;
 };
 const open = async path => {
-    await send('Page.navigate', { url: BASE + path });
+    await send('Page.navigate', { url: BASE + path + (path.includes('?') ? '&' : '?') + 'lang=' + language });
     await sleep(2500); // The fonts, the charts' animation
 };
 
@@ -49,7 +52,7 @@ await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-sch
 /**
  * Saves the page from its title (its h1) down to the bottom of `bottom`, as WebP
  *
- * @param {string} name The file: product-{name}-v1.4.webp
+ * @param {string} name The file: product-{name}-v1.4-{language}.webp
  * @param {string} bottom A selector, its last match: where the picture ends
  */
 const capture = async (name, bottom) => {
@@ -61,9 +64,9 @@ const capture = async (name, bottom) => {
         return { x: 0, y: Math.round(Math.max(0, top)), width: ${WIDTH}, height: Math.round(end - Math.max(0, top)), scale: 1 };
     })()`);
     const shot = await send('Page.captureScreenshot', { format: 'webp', quality: 85, clip, captureBeyondViewport: true });
-    const file = new URL(`product-${name}-v1.4.webp`, OUT);
-    writeFileSync(file, Buffer.from(shot.result.data, 'base64'));
-    console.log(`public/images/documentation/product-${name}-v1.4.webp (${clip.height}px)`);
+    const file = `product-${name}-v1.4-${language}.webp`;
+    writeFileSync(new URL(file, OUT), Buffer.from(shot.result.data, 'base64'));
+    console.log(`public/images/documentation/${file} (${clip.height}px)`);
 };
 
 //--- The demo data's IDs, from My teams: they differ between the databases
@@ -120,6 +123,8 @@ for (const name of process.argv.slice(2).length ? process.argv.slice(2) : Object
     if (!shots[name]) {
         throw new Error(`Unknown shot: ${name} (${Object.keys(shots).join(', ')})`);
     }
-    await shots[name]();
+    for (language of LANGUAGES) {
+        await shots[name]();
+    }
 }
 ws.close();

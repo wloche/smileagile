@@ -1,8 +1,8 @@
 #!/bin/bash
-# Takes the documentation's screenshots (public/images/documentation/product-*-v1.4.webp) from the local dev stack and
-# its demo data (the department "Mythical Creatures", the team Phoenix): Chrome headless, signed in as the first
-# administrator (scripts/source/mint-jwt.php), English, the light theme. Only the demo data is shown: the other teams
-# and departments are left out of the pictures.
+# Takes the documentation's screenshots (public/images/documentation/product-*-v1.4-{en,fr}.webp) from the local dev
+# stack and its demo data (the department "Mythical Creatures", the team Phoenix): Chrome headless, signed in as the
+# first administrator (scripts/source/mint-jwt.php), in English and in French, the light theme. Only the demo data is
+# shown: the other teams and departments are left out of the pictures.
 #
 # Usage: ./scripts/screenshots/screenshots.sh [shot ...] (all of them by default: teams morale comments department;
 # CHROME=/path/to/chrome to use another Chrome). Needs `make dev` running and the demo data (upgrade-00022.sql).
