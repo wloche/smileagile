@@ -1387,8 +1387,8 @@ msgstr "Este sitio requiere un navegador compatible con ES6, ¡ya es hora de act
 msgid "SmileAgile.io: Home"
 msgstr "SmileAgile.io: Inicio"
 
-msgid "My organizations"
-msgstr "Mis organizaciones"
+msgid "My departments"
+msgstr "Mis departamentos"
 
 msgid "Users"
 msgstr "Usuarios"

@@ -33184,6 +33184,128 @@ img.screenshot {
   margin-top: 0;
 }
 
+/* The documentation page (guest.documentation.html): the guides to start with, a table of contents sticky on a
+   desktop (guest.documentation.js highlights the section in view), a box per section, the screenshots full width */
+.docs-start {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  border-top: 4px solid var(--bulma-primary);
+  color: var(--bulma-text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.docs-start.is-ai {
+  border-top-color: var(--bulma-ai);
+}
+
+.docs-start:hover,
+.docs-start:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--bulma-shadow), 0 0 0 1px var(--bulma-border);
+}
+
+.docs-start-title {
+  color: var(--bulma-text-strong);
+  font-size: 1.125rem;
+}
+
+.docs-toc {
+  position: sticky;
+  top: calc(var(--bulma-navbar-height) + 1.5rem);
+}
+
+.docs-toc-label {
+  color: var(--bulma-text-weak);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.content .docs-toc ul {
+  list-style: none;
+  margin: 0;
+}
+
+.content .docs-toc ul ul {
+  border-left: 1px solid var(--bulma-border-weak);
+  margin: 0.25rem 0 0.5rem 0.75rem;
+  padding-left: 0.5rem;
+}
+
+.content .docs-toc li + li {
+  margin-top: 0;
+}
+
+.docs-toc a {
+  display: block;
+  border-radius: var(--bulma-radius);
+  color: var(--bulma-text);
+  padding: 0.3rem 0.6rem;
+}
+
+.docs-toc a:hover {
+  background-color: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
+}
+
+.docs-toc a.is-active {
+  background-color: var(--bulma-scheme-main-ter);
+  color: var(--bulma-primary);
+  font-weight: var(--bulma-weight-semibold);
+}
+
+.docs-jump {
+  margin-bottom: 1.5rem;
+}
+
+.docs-section {
+  margin-bottom: 2rem;
+  padding: 2rem;
+}
+
+.docs-section td code {
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+  .docs-section {
+    padding: 1.25rem;
+  }
+}
+.content .docs-section h3 {
+  margin-top: 2.5rem;
+}
+
+.content figure.docs-figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.docs-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--bulma-radius-large);
+}
+
+.docs-figure.is-narrow img {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.docs-figure.is-medium img {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.docs-figure figcaption {
+  color: var(--bulma-text-weak);
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+
 /* Appearance / Theme*/
 /* The theme button: the other theme's icon (the sun in the dark theme, the moon in the light one) */
 [data-theme=dark] #theme > .dark,

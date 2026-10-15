@@ -210,8 +210,8 @@ msgstr "సంప్రదించండి"
 msgid "My teams"
 msgstr "నా బృందాలు"
 
-msgid "My organizations"
-msgstr "నా సంస్థలు"
+msgid "My departments"
+msgstr "నా విభాగాలు"
 
 msgid "Users"
 msgstr "వినియోగదారులు"

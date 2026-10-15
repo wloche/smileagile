@@ -1417,8 +1417,8 @@ msgstr "Овај сајт захтева прегледач компатибил
 msgid "SmileAgile.io: Home"
 msgstr "SmileAgile.io: Почетна"
 
-msgid "My organizations"
-msgstr "Моје организације"
+msgid "My departments"
+msgstr "Моја одељења"
 
 msgid "Users"
 msgstr "Корисници"

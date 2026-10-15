@@ -11,7 +11,7 @@ administrator's other organizations apart, read only
 {% block content %}
 {% if updated_organization %}
 <div id="update-200" class="notification is-success is-light">
-    {% trans "The organization has been updated." %}
+    {% trans "The department has been updated." %}
 </div>
 {% endif %}
 
@@ -35,7 +35,7 @@ administrator's other organizations apart, read only
             <li class="is-active" id="organizations-mine">
                 <a>
                     <span class="icon is-small"><i class="fas fa-sitemap" aria-hidden="true"></i></span>
-                    <span>{% trans 'My organizations' %}</span>
+                    <span>{% trans 'My departments' %}</span>
                     <span class="tag is-rounded teams-count{% if not organizations|length %} is-empty{% endif %}">{{ organizations|length }}</span>
                 </a>
             </li>

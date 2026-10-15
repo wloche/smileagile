@@ -37,7 +37,7 @@ Edit a user
 </div>
 <div id="delete-422" class="notification is-danger is-hidden">
     {% trans "This user cannot be deleted!" %}
-    {% trans "A user has to be inactive, with no roles and no longer owning any teams nor organizations." %}
+    {% trans "A user has to be inactive, with no roles and no longer owning any teams nor departments." %}
 </div>
 <div id="delete-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred when deleting this user." %}
@@ -161,7 +161,7 @@ Edit a user
                 <p class="control">
                     <label class="checkbox">
                         <input {% if (user.isRestrictedEmail()) %}disabled{% endif %} name="is_sharing_teams_across_org" type="checkbox" value="1" {% if user.getIsSharingTeamsAcrossOrg() %} checked {% endif %}/>
-                        {% trans "I allow my teams' votes to be seen within my organization" %} {% trans "(users must use the same email domain address)" %}
+                        {% trans "I allow my teams' votes to be seen within my company" %} {% trans "(users must use the same email domain address)" %}
                         <span class="tag is-warning is-light">{% trans "Will be use in a future iteration" %}</span>
                     </label>
                 </p>
@@ -255,7 +255,7 @@ Edit a user
     #}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Organizations" %}</label>
+            <label class="label">{% trans "Departments" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
@@ -263,7 +263,7 @@ Edit a user
                     <article class="panel">
                         {% for organization in organizations %}
                         <div class="panel-block">
-                            <span class="icon has-text-info"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
+                            <span class="icon has-text-info"><i class="fas fa-sitemap" alt="{% trans 'Department' %}"></i></span>
                             {{ organization.getName() }}&nbsp;<em>(#{{ organization.getId() }})</em>:
 
                             {% set owners_count = 1 %}
@@ -275,8 +275,8 @@ Edit a user
                         </div>
                         {% else %}
                         <div class="panel-block">
-                            <span class="icon has-text-danger"><i class="fas fa-sitemap" alt="{% trans 'Organization' %}"></i></span>
-                            {% trans "No organizations for this user." %}
+                            <span class="icon has-text-danger"><i class="fas fa-sitemap" alt="{% trans 'Department' %}"></i></span>
+                            {% trans "No departments for this user." %}
                         </div>
                         {% endfor %}
                     </article>
@@ -514,7 +514,7 @@ Delete my account: what happens to the teams and organizations, an export offere
     <div class="content">
         <p>{% trans "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone." %}</p>
         {% if deletion.teams or deletion.organizations %}
-        <p>{% trans "Your teams and organizations:" %}</p>
+        <p>{% trans "Your teams and departments:" %}</p>
         <ul id="delete-account-plan">
             {% for team in deletion.teams %}
             <li>

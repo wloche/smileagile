@@ -188,6 +188,12 @@ class McpResourcesPromptsTest extends IntegrationTest
         $this->assertStringContainsString('](https://www.smileagile.io/images/documentation/', $guide, 'Absolute URLs');
         $this->assertStringNotContainsString('](/', $guide, 'No relative URL');
         $this->assertStringNotContainsString('](#', $guide, 'No navigation in the page');
+
+        $documentation = $this->readResource($token, $session, 'smileagile://docs/documentation')['text'];
+        $this->assertStringContainsString('How it works', $documentation);
+        $this->assertStringContainsString('](https://www.smileagile.io/images/documentation/product-morale-v1.4.webp', $documentation, 'The screenshots');
+        $this->assertStringNotContainsString('](#', $documentation, 'No table of contents');
+        $this->assertStringNotContainsString('On this page', $documentation, 'No table of contents');
     }
 
     /**

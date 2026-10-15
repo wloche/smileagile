@@ -211,7 +211,7 @@ msgid "My teams"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:375
-msgid "My organizations"
+msgid "My departments"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:388

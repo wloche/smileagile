@@ -25,6 +25,7 @@ The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`)
 | A `.po` compiled | `msgfmt -o src/locale/fr/LC_MESSAGES/happiness.mo src/locale/fr/LC_MESSAGES/happiness.po` (no `-c`: old warnings) |
 | Translations reloaded | `docker exec smileagile-web-dev apachectl -k graceful` |
 | Sharing images (1200x630) | `scripts/og-images/og-images.sh [variant ...]` (Chrome headless, from `og.html`) |
+| Documentation screenshots | `scripts/screenshots/screenshots.sh [shot ...]` (Chrome headless, the dev stack's demo data) |
 
 In dev, `asset()` serves `public/js/*.js` without a version (the `.min.js` files are built by `make build`,
 `scripts/source/release.sh`): the browser caches them, and the CSS, for 30 days, and the guest pages for a day (`Cache-Control: public, max-age=86400`).

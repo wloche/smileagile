@@ -9,28 +9,28 @@ Edit a organization
 
 {% block content %}
 <div id="update-409" class="notification is-danger is-hidden">
-    {% trans "An organization this name already exist. Please, choose another name and submit again." %}
+    {% trans "A department with this name already exists. Please choose another name and submit again." %}
 </div>
 <div id="update-403" class="notification is-danger is-hidden">
-    {% trans "You are not allowed to update this organization!" %}
+    {% trans "You are not allowed to update this department!" %}
 </div>
 <div id="update-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred when updating this organization." %}
+    {% trans "Sorry, an error occurred when updating this department." %}
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
 
 <form name="organization" id="organization" method="POST">
 
-    <p class="subtitle is-4">{% trans "Organization's settings" %}</p>
+    <p class="subtitle is-4">{% trans "Department's settings" %}</p>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label" for="name">{% trans "Organization name:" %}</label>
+            <label class="label" for="name">{% trans "Department name:" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Organization name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
+                    <input type="text" name="name" id="name" data-validate="require" placeholder="{% trans 'Department name here...' %}" class="input is-primary" value="{{ organization.getName() }}" />
                 </p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The name is mandatory" %}</p>
             </div>
