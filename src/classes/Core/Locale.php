@@ -311,6 +311,29 @@ class Locale
     }
 
     /**
+     * A short date, in the current language, without the year: f.e. "Oct 5", "5 oct."
+     *
+     * @param string $date f.e. 2026-10-05
+     *
+     * @return string The date as given if it isn't one
+     */
+    public static function shortDate(string $date): string
+    {
+        $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+        if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+            return $date;
+        }
+
+        $months = [
+            1 => _('Jan'), _('Feb'), _('Mar'), _('Apr'), _('May'), _('Jun'),
+            _('Jul'), _('Aug'), _('Sep'), _('Oct'), _('Nov'), _('Dec'),
+        ];
+
+        //--- The order of a short date: 1$ the month, 2$ the day
+        return sprintf(_('%1$s %2$d'), $months[(int) $parsed->format('n')], (int) $parsed->format('j'));
+    }
+
+    /**
      * Get the default region of a given language
      *
      * @param string $language Language f.e. fr

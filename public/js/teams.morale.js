@@ -4,6 +4,9 @@
  * Strava's weekly effort); drawn as SVG. A click (or
  * Enter) on a sprint shows its votes and comments below.
  *
+ * Also an organization's (organizations.morale.html): its periods; their usual ranges from the server (its earlier
+ * periods), their teams instead of comments (#morale-teams), the small numbers hidden (counts null).
+ *
  * The comments are the voters' words: always set as text (textContent), never as HTML.
  *
  * @namespace Teams
@@ -23,6 +26,9 @@ class Morale {
         this.i18n = JSON.parse(document.getElementById('morale-i18n').textContent);
         this.chart = document.getElementById('morale-chart');
         this.details = document.getElementById('morale-details');
+        //--- An organization's page: its attached teams, a row each in a period's details
+        const teams = document.getElementById('morale-teams');
+        this.teams = teams ? JSON.parse(teams.textContent) : null;
         this.download = document.getElementById('morale-download');
         this.bars = [];
         this.selected = -1;
@@ -193,6 +199,10 @@ class Morale {
      * @returns {Array<number[]|null>} [low, high] by index, null with less than 2 previous averages
      */
     usualRanges() {
+        //--- Computed by the server (an organization's, on its earlier periods too)
+        if (this.sprints.length && this.sprints.every(sprint => 'range' in sprint)) {
+            return this.sprints.map(sprint => sprint.range);
+        }
         const previous = [];
         return this.sprints.map(sprint => {
             let range = null;
@@ -305,7 +315,10 @@ class Morale {
                 x: center - slot / 2, y: 0, width: slot, height: this.height, class: 'morale-hit'
             }));
 
-            if (sprint.total > 0) {
+            if (sprint.counts === null) {
+                //--- Too few votes to show: no bar
+                bar.append(text(center, this.y(.1), '<3', 'morale-axis'));
+            } else if (sprint.total > 0) {
                 const height = this.maxVotes ? sprint.total / this.maxVotes : 1;
                 let cumulated = 0;
                 sprint.counts.forEach((n, score) => {
@@ -375,6 +388,9 @@ class Morale {
      * @returns {string}
      */
     describe(sprint) {
+        if (sprint.counts === null) {
+            return `${sprint.name}: ${this.i18n.hiddenPeriod}`;
+        }
         if (sprint.total === 0) {
             return `${sprint.name}: ${this.i18n.noVote}`;
         }
@@ -418,9 +434,9 @@ class Morale {
 
         const header = element('div', 'morale-details-header');
         header.append(element('h2', 'title is-4 mb-1', sprint.name));
-        header.append(element('p', 'has-text-grey', sprint.total
-            ? `${this.i18n.average} ${sprint.average.toFixed(1)} · ${this.count(sprint.total)}`
-            : this.i18n.noVote));
+        header.append(element('p', 'has-text-grey', sprint.counts === null
+            ? this.i18n.hiddenPeriod
+            : (sprint.total ? `${this.i18n.average} ${sprint.average.toFixed(1)} · ${this.count(sprint.total)}` : this.i18n.noVote)));
         //--- Its average compared to its usual range (the previous sprints')
         if (sprint.average !== null && this.ranges[index]) {
             const status = Morale.rangeStatus(sprint.average, this.ranges[index]);
@@ -432,7 +448,7 @@ class Morale {
 
         //--- The distribution: a row per score, the happiest on top (as the bar)
         const distribution = element('ul', 'morale-distribution');
-        for (let score = sprint.counts.length - 1; score >= 0; --score) {
+        for (let score = (sprint.counts || []).length - 1; score >= 0; --score) {
             const n = sprint.counts[score];
             const percent = sprint.total ? Math.round(100 * n / sprint.total) : 0;
             const row = element('li');
@@ -444,6 +460,13 @@ class Morale {
             track.append(fill);
             row.append(label, track, element('span', 'morale-distribution-count', `${n} (${percent}%)`));
             distribution.append(row);
+        }
+
+        //--- An organization: its teams, counts only (no comment); else the sprint's comments
+        if (this.teams) {
+            this.details.replaceChildren(header, distribution, this.teamRows(sprint, element));
+            this.details.classList.remove('is-hidden');
+            return;
         }
 
         //--- The comments, as cards: their score's color, their text as written
@@ -465,6 +488,64 @@ class Morale {
 
         this.details.replaceChildren(header, distribution, comments);
         this.details.classList.remove('is-hidden');
+    }
+
+    /**
+     * An organization's period: a row per attached team, its surveys, its votes as a strip, its average and its own
+     * usual range; "fewer than 3 votes" when hidden, "no closed survey" when it had none
+     *
+     * @param {Object} period
+     * @param {Function} element
+     * @returns {HTMLElement}
+     */
+    teamRows(period, element) {
+        const section = element('div', 'morale-teams');
+        section.append(element('h3', 'title is-5 mt-5 mb-3', this.i18n.teams));
+        const list = element('ul', 'morale-team-rows');
+        const byId = {};
+        (period.teams || []).forEach(team => byId[team.id] = team);
+
+        this.teams.forEach(attached => {
+            const team = byId[attached.id];
+            const row = element('li', 'morale-team-row');
+            const name = attached.readable
+                ? Object.assign(element('a', 'morale-team-name', attached.name), {href: `/views/teams/${attached.id}/morale`})
+                : element('span', 'morale-team-name', attached.name);
+            const who = element('div', 'morale-team-who');
+            who.append(name);
+            if (team) {
+                who.append(element('span', 'morale-team-surveys', team.surveys.join(', ')));
+            }
+            row.append(who);
+
+            if (!team) {
+                row.append(element('span', 'morale-team-note', this.i18n.noSurvey));
+            } else if (team.hidden) {
+                row.append(element('span', 'morale-team-note', this.i18n.fewerVotes));
+            } else {
+                const strip = element('span', 'comments-strip morale-team-strip');
+                team.counts.forEach((n, score) => {
+                    if (n) {
+                        const segment = element('span', `score-${score}`);
+                        segment.style.flexGrow = n;
+                        strip.append(segment);
+                    }
+                });
+                const figures = element('span', 'morale-team-figures');
+                figures.append(element('span', '', this.count(team.total)));
+                if (team.average !== null) {
+                    figures.append(element('strong', '', team.average.toFixed(1)));
+                    if (team.status) {
+                        figures.append(element('span', team.status > 0 ? 'org-team-up' : 'org-team-down', team.status > 0 ? '▲' : '▼'));
+                    }
+                }
+                row.append(strip, figures);
+            }
+            list.append(row);
+        });
+        section.append(list);
+
+        return section;
     }
 }
 

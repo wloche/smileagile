@@ -1,27 +1,15 @@
 {#
-The morale of a team: its last closed surveys as stacked bars, a segment per score (teams.morale.js, the image chart's
-look: Charts\Grid); a sprint's votes and comments on a click; the image chart to download
+The morale of a team: its last closed surveys (morale.html); a sprint's votes and comments on a click
 #}
-{% extends "layout.html" %}
+{% set morale_items = sprints %}
+{% set morale_image = '/views/teams/' ~ team.getId() ~ '/chart?nb_sprints=' ~ nb_sprints %}
+{% set range_help %}{% trans "The usual range: the average of the 4 previous sprints, give or take their variation." %}{% endset %}
+{% set morale_i18n = {'rangeHelp': range_help|trim} %}
+{% extends "morale.html" %}
 
-{% block javascript %}
-<script defer src="{{ asset('/js/teams.morale.min.js') }}"></script>
-{% endblock %}
+{% block morale_subtitle %}{% trans "Morale, sprint after sprint" %}{% endblock %}
 
-{% block content %}
-{% set label_0 %}{% trans "Extremely Unhappy" %}{% endset %}
-{% set label_1 %}{% trans "Very Unhappy" %}{% endset %}
-{% set label_2 %}{% trans "Unhappy" %}{% endset %}
-{% set label_3 %}{% trans "Happy" %}{% endset %}
-{% set label_4 %}{% trans "Very Happy" %}{% endset %}
-{% set label_5 %}{% trans "Extremely Happy" %}{% endset %}
-{% set score_labels = [label_0, label_1, label_2, label_3, label_4, label_5] %}
-
-<p class="subtitle is-5">{% trans "Morale, sprint after sprint" %}</p>
-
-<div class="level morale-toolbar">
-    <div class="level-left">
-        <div class="buttons">
+{% block morale_links %}
             <a class="button is-small" href="/views/teams">
                 <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                 <span>{% trans "My teams" %}</span>
@@ -34,9 +22,9 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
                 <span class="icon is-small"><i class="fas fa-download" aria-hidden="true"></i></span>
                 <span>{% trans "Download the chart" %}</span>
             </a>
-        </div>
-    </div>
-    <div class="level-right">
+{% endblock %}
+
+{% block morale_shown %}
         <form method="get" class="field has-addons">
             <label class="label is-small mr-2 mb-0 morale-sprints-label" for="nb_sprints">{% trans "Sprints shown" %}</label>
             <div class="control">
@@ -52,92 +40,10 @@ look: Charts\Grid); a sprint's votes and comments on a click; the image chart to
                 </div>
             </div>
         </form>
-    </div>
-</div>
-
-{% if sprints|length == 0 %}
-<div class="notification is-info is-light">
-    {% trans "No closed survey yet: the team's morale shows here once a survey is closed." %}
-</div>
-{% else %}
-{#- A wide screen: the chart on the left, the chosen sprint on the right (sticky); else, one below the other -#}
-<div class="morale-layout">
-<div class="box morale-chart">
-    {#- The bars' scale: each score's share, or the numbers of votes (teams.morale.js) -#}
-    {% set scale_label %}{% trans "Scale of the bars" %}{% endset %}
-    <div class="buttons has-addons is-right morale-scale mb-2" id="morale-scale" role="group" aria-label="{{ scale_label|trim }}">
-        <button type="button" class="button is-small" data-scale="percent">100%</button>
-        <button type="button" class="button is-small" data-scale="votes">{% trans "Number of votes" %}</button>
-    </div>
-    <ul class="morale-legend">
-        {% for score, label in score_labels %}
-        <li><span class="morale-swatch score-{{ score }}"></span>{{ score }} <span class="has-text-grey">{{ label }}</span></li>
-        {% endfor %}
-    </ul>
-    <div id="morale-chart" class="morale-chart-canvas">
-        <noscript>
-            <img src="/views/teams/{{ team.getId() }}/chart?nb_sprints={{ nb_sprints }}" alt="{% trans 'Happiness chart' %}" />
-        </noscript>
-    </div>
-    <p class="help has-text-centered">
-        {% trans "Click a sprint to see its votes and comments." %}
-        <span class="morale-trend-key"><span class="morale-point-swatch"></span>{% trans "Average" %}</span>
-        <span class="morale-trend-key"><span class="morale-band-swatch"></span>{% trans "Usual range" %}</span>
-    </p>
-</div>
-
-{#- A sprint's votes and comments: filled by teams.morale.js -#}
-<div id="morale-details" class="box morale-details is-hidden" aria-live="polite"></div>
-</div>
-
-{#- The same data as a table: the screen readers (hidden in a block: a table ignores the hiding's size) -#}
-<div class="is-sr-only">
-<table class="table">
-    <caption>{% trans "Votes per sprint and score" %}</caption>
-    <thead>
-        <tr>
-            <th scope="col">{% trans "Survey" %}</th>
-            {% for score, label in score_labels %}<th scope="col">{{ score }}: {{ label }}</th>{% endfor %}
-            <th scope="col">{% trans "Average" %}</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for sprint in sprints %}
-        <tr>
-            <th scope="row">{{ sprint.name }}</th>
-            {% for n in sprint.counts %}<td>{{ n }}</td>{% endfor %}
-            <td>{{ sprint.average is null ? '-' : sprint.average|number_format(1) }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-</div>
-
-{#- The data and the words of the script: the comments are the voters', shown as text (textContent) -#}
-<script type="application/json" id="morale-data">{{ sprints|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
-{% set average %}{% trans "Average" %}{% endset %}
-{% set vote %}{% trans "%d vote" %}{% endset %}
-{% set votes %}{% trans "%d votes" %}{% endset %}
-{% set no_vote %}{% trans "No vote" %}{% endset %}
-{% set comments %}{% trans "Comments" %}{% endset %}
-{% set no_comment %}{% trans "No comment for this sprint." %}{% endset %}
-{% set above %}{% trans "Above the usual range." %}{% endset %}
-{% set within %}{% trans "Within the usual range." %}{% endset %}
-{% set below %}{% trans "Below the usual range." %}{% endset %}
-{% set range_help %}{% trans "The usual range: the average of the 4 previous sprints, give or take their variation." %}{% endset %}
-{% set i18n = {
-    'scores': score_labels,
-    'average': average,
-    'vote': vote,
-    'votes': votes,
-    'noVote': no_vote,
-    'comments': comments,
-    'noComment': no_comment,
-    'above': above|trim,
-    'within': within|trim,
-    'below': below|trim,
-    'rangeHelp': range_help|trim
-} %}
-<script type="application/json" id="morale-i18n">{{ i18n|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
-{% endif %}
 {% endblock %}
+
+{% block morale_empty %}{% trans "No closed survey yet: the team's morale shows here once a survey is closed." %}{% endblock %}
+
+{% block morale_hint %}{% trans "Click a sprint to see its votes and comments." %}{% endblock %}
+
+{% block morale_caption %}{% trans "Votes per sprint and score" %}{% endblock %}

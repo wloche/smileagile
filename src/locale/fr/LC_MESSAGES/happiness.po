@@ -4360,3 +4360,117 @@ msgstr "Collègues"
 
 msgid "Admin"
 msgstr "Admin"
+
+msgid "Fewer than 3 votes in the last period."
+msgstr "Moins de 3 votes sur la dernière période."
+
+msgid "The last periods' votes per score"
+msgstr "Les votes des dernières périodes, par note"
+
+msgid "%d team"
+msgstr "%d équipe"
+
+msgid "%d teams"
+msgstr "%d équipes"
+
+msgid "Fewer than 3 votes"
+msgstr "Moins de 3 votes"
+
+msgid "No team yet: attach teams in its settings."
+msgstr "Aucune équipe pour l'instant : rattache des équipes dans sa configuration."
+
+msgid "Settings"
+msgstr "Configuration"
+
+msgid "The morale of your departments and of their teams"
+msgstr "Le moral de tes départements et de leurs équipes"
+
+msgid "New department"
+msgstr "Nouveau département"
+
+msgid "All departments (admin)"
+msgstr "Tous les départements (admin)"
+
+msgid "Create your first department"
+msgstr "Crée ton premier département"
+
+msgid "A department groups teams: its owners see their aggregated morale, period after period."
+msgstr "Un département regroupe des équipes : ses propriétaires voient leur moral agrégé, période après période."
+
+msgid "As an administrator, you see the other users' departments: read only."
+msgstr "En tant qu'administrateur, tu vois les départements des autres utilisateurs : en lecture seule."
+
+msgid "The usual range: the average of the 4 previous periods, give or take their variation."
+msgstr "La plage habituelle : la moyenne des 4 périodes précédentes, à leur variation près."
+
+msgid "Its teams"
+msgstr "Ses équipes"
+
+msgid "Fewer than 3 votes: hidden, so nobody can tell who voted what."
+msgstr "Moins de 3 votes : masqué, pour que personne ne puisse savoir qui a voté quoi."
+
+msgid "No closed survey in this period."
+msgstr "Aucun sondage clôturé sur cette période."
+
+msgid "Fewer than 3 votes in this period: hidden, so nobody can tell who voted what."
+msgstr "Moins de 3 votes sur cette période : masqué, pour que personne ne puisse savoir qui a voté quoi."
+
+msgid "%d week per period"
+msgstr "%d semaine par période"
+
+msgid "%d weeks per period"
+msgstr "%d semaines par période"
+
+msgid "Morale, period after period"
+msgstr "Le moral, période après période"
+
+msgid "Periods shown"
+msgstr "Périodes affichées"
+
+msgid "No closed survey yet in its teams: the department's morale shows here once a survey is closed."
+msgstr "Aucun sondage clôturé dans ses équipes pour l'instant : le moral du département s'affiche ici dès qu'un sondage est clôturé."
+
+msgid "Click a period to see its votes and its teams."
+msgstr "Clique sur une période pour voir ses votes et ses équipes."
+
+msgid "Votes per period and score"
+msgstr "Votes par période et par note"
+
+msgid "Jan"
+msgstr "janv."
+
+msgid "Feb"
+msgstr "févr."
+
+msgid "Mar"
+msgstr "mars"
+
+msgid "Apr"
+msgstr "avr."
+
+msgid "Jun"
+msgstr "juin"
+
+msgid "Jul"
+msgstr "juil."
+
+msgid "Aug"
+msgstr "août"
+
+msgid "Sep"
+msgstr "sept."
+
+msgid "Oct"
+msgstr "oct."
+
+msgid "Nov"
+msgstr "nov."
+
+msgid "Dec"
+msgstr "déc."
+
+msgid "%1$s %2$d"
+msgstr "%2$d %1$s"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s %2$s"

@@ -83,6 +83,9 @@ class ViewsController extends \Core\Controller\Views
             ))));
         }
 
+        //--- The user's organizations: their latest period's morale (Organizations\Morale)
+        $departments = iterator_to_array((new \Organizations\Mapper($db))->getByUserId($userId), false);
+
         //--- The cards' data: two queries for all the teams
         $cards = (new Dashboard($db))->getCards(array_map(
             fn (Entity $team) => $team->getId(),
@@ -95,7 +98,9 @@ class ViewsController extends \Core\Controller\Views
             'administered' => self::sortByAction($administered, $cards),
             'shared_teams' => $shared,
             'cards'        => $cards,
-            'departments'  => iterator_to_array((new \Organizations\Mapper($db))->getByUserId($userId), false),
+            'departments'  => $departments,
+            'departments_morale' => (new \Organizations\Morale($db))->get($departments, 1),
+            'user_id'      => $userId,
             'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
             'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING),
             'base_url'     => CoreRequest::baseUrl($request),

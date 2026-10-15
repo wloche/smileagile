@@ -1,0 +1,72 @@
+{#
+The morale of an organization: its periods (morale.html); a period's votes and its teams on a click, counts only (no
+comment), the small teams hidden (Organizations\Morale)
+#}
+{% set morale_items = periods %}
+{% set morale_image = '/views/organizations/' ~ organization.getId() ~ '/chart?nb_periods=' ~ nb_periods %}
+{% set range_help %}{% trans "The usual range: the average of the 4 previous periods, give or take their variation." %}{% endset %}
+{% set teams_title %}{% trans "Its teams" %}{% endset %}
+{% set fewer_votes %}{% trans "Fewer than 3 votes: hidden, so nobody can tell who voted what." %}{% endset %}
+{% set no_survey %}{% trans "No closed survey in this period." %}{% endset %}
+{% set hidden_period %}{% trans "Fewer than 3 votes in this period: hidden, so nobody can tell who voted what." %}{% endset %}
+{% set morale_i18n = {
+    'rangeHelp': range_help|trim,
+    'teams': teams_title|trim,
+    'fewerVotes': fewer_votes|trim,
+    'noSurvey': no_survey|trim,
+    'hiddenPeriod': hidden_period|trim
+} %}
+{% extends "morale.html" %}
+
+{% block morale_subtitle %}
+{% set weeks_format %}{% if weeks == 1 %}{% trans "%d week per period" %}{% else %}{% trans "%d weeks per period" %}{% endif %}{% endset %}
+{% set teams_format %}{% if teams|length == 1 %}{% trans "%d team" %}{% else %}{% trans "%d teams" %}{% endif %}{% endset %}
+{% trans "Morale, period after period" %} · {{ weeks_format|trim|format(weeks) }} · {{ teams_format|trim|format(teams|length) }}
+{% endblock %}
+
+{% block morale_links %}
+            <a class="button is-small" href="/views/organizations">
+                <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+                <span>{% trans "My organizations" %}</span>
+            </a>
+            {% if is_owner %}
+            <a class="button is-small" href="/views/organizations/{{ organization.getId() }}">
+                <span class="icon is-small"><i class="fas fa-gear" aria-hidden="true"></i></span>
+                <span>{% trans "Settings" %}</span>
+            </a>
+            {% endif %}
+            <a class="button is-small" id="morale-download" href="/views/organizations/{{ organization.getId() }}/chart?filename={{ organization.getChartFilename(false)|escape('url') }}&amp;nb_periods={{ nb_periods }}" target="_blank">
+                <span class="icon is-small"><i class="fas fa-download" aria-hidden="true"></i></span>
+                <span>{% trans "Download the chart" %}</span>
+            </a>
+{% endblock %}
+
+{% block morale_shown %}
+        <form method="get" class="field has-addons">
+            <label class="label is-small mr-2 mb-0 morale-sprints-label" for="nb_periods">{% trans "Periods shown" %}</label>
+            <div class="control">
+                <div class="select is-small">
+                    <select name="nb_periods" id="nb_periods" onchange="this.form.submit()">
+                        {% for n in [4, 8, 13, 26] %}
+                        <option value="{{ n }}"{% if n == nb_periods %} selected{% endif %}>{{ n }}</option>
+                        {% endfor %}
+                        {% if nb_periods not in [4, 8, 13, 26] %}
+                        <option value="{{ nb_periods }}" selected>{{ nb_periods }}</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+        </form>
+{% endblock %}
+
+{% block morale_empty %}{% trans "No closed survey yet in its teams: the department's morale shows here once a survey is closed." %}{% endblock %}
+
+{% block morale_hint %}{% trans "Click a period to see its votes and its teams." %}{% endblock %}
+
+{% block morale_caption %}{% trans "Votes per period and score" %}{% endblock %}
+
+{% block content %}
+{{ parent() }}
+{#- The attached teams (the ones without a survey in a period too): the details' rows -#}
+<script type="application/json" id="morale-teams">{{ teams|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
+{% endblock %}

@@ -155,7 +155,7 @@ class ReadOnlyTools
                 fn (int $organization_id, int $periods = self::DEFAULT_LIMIT): array => $this->getOrganizationOverview($organization_id, $periods),
                 'get_organization_overview',
                 "Get an organization's overview",
-                "An organization's teams, and its morale trend across them, the oldest period first: per period (year.week, as the organization's chart), the number of surveys, of votes and the average happiness (0 to 5).",
+                "An organization's teams, and its morale trend across them, the oldest period first: per period (its dates, as the organization's chart and morale page), the number of surveys, of votes and the average happiness (0 to 5; null under 3 votes, to keep the votes anonymous).",
                 $readOnly,
                 $schema([
                     'organization_id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Organization ID, from list_organizations'],
@@ -421,21 +421,18 @@ class ReadOnlyTools
             $teams[] = ['team_id' => $team->getId(), 'name' => $team->getName()];
         }
 
-        //--- Same aggregation as the organization's chart: closed surveys grouped per period (year.week)
+        //--- The organization's periods, as its chart and its morale page (Organizations\Periods: its day shift, its
+        //--- weeks): dated; a period with too few votes has no average (Organizations\Morale::MIN_VOTES)
         $trend = [];
-        $groups = (new \Surveys\Mapper($this->db))->getByOrganizationId($organization, true, self::limit($periods));
-        foreach ($groups as $period => $surveys) {
-            $ids = array_map(static fn (\Surveys\Entity $survey): int => $survey->getId(), $surveys);
-            $in = implode(',', array_fill(0, count($ids), '?'));
-            $stmt = $this->db->prepare("select count(*) as votes, avg(happiness) as average from vote where survey_id in ($in)");
-            $stmt->execute($ids);
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        $morale = (new \Organizations\Morale($this->db))->get([$organization], self::limit($periods))[$organization->getId()];
+        foreach ($morale['periods'] as $period) {
             $trend[] = [
-                'period'  => (string) $period,
-                'surveys' => count($ids),
-                'votes'   => (int) $row['votes'],
-                'average' => self::number($row['average']),
+                'period'  => $period['name'],
+                'from'    => $period['from'],
+                'to'      => $period['to'],
+                'surveys' => array_sum(array_map(fn (array $team): int => count($team['surveys']), $period['teams'])),
+                'votes'   => $period['total'],
+                'average' => $period['average'] === null ? null : self::number($period['average']),
             ];
         }
 

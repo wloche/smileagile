@@ -1,0 +1,78 @@
+{#
+An organization's card (organizations.html): its latest period's morale and usual range, a sparkline of its periods,
+its teams with their own latest morale (hidden under 3 votes); its links.
+- organization; card: its data (Organizations\ViewsController::getCards()); mode: "mine" or "administered" (read only)
+#}
+{%- set periods = card.periods ?? [] -%}
+{%- set last = periods|last -%}
+<article class="box team-card org-card{% if mode != 'mine' %} is-readonly{% endif %}{% if updated_organization == organization.getId() %} is-updated{% endif %}" id="organization-{{ organization.getId() }}">
+    <header class="team-card-header">
+        <h3 class="title is-5 team-card-name"><a href="/views/organizations/{{ organization.getId() }}/morale">{{ organization.getName() }}</a></h3>
+        {% if mode == 'mine' %}
+        <a class="team-card-settings" href="/views/organizations/{{ organization.getId() }}" title="{% trans "Organization's settings" %}" aria-label="{% trans "Organization's settings" %}"><i class="fas fa-gear" aria-hidden="true"></i></a>
+        {% endif %}
+    </header>
+    {% if mode != 'mine' and organization.getAttribute('owner_name') %}
+    <div class="team-card-meta"><span class="has-text-grey is-size-7"><i class="fas fa-user" aria-hidden="true"></i> {{ organization.getAttribute('owner_name') }}</span></div>
+    {% endif %}
+
+    {#- The morale: the latest period's average, its usual range -#}
+    <div class="team-card-morale">
+        {% if last and last.average is not null %}
+        <span class="team-card-average">{{ last.average|number_format(1) }}</span>
+        <span class="team-card-range">
+            {% if last.status > 0 %}
+            <span class="tag morale-status is-above">{% trans "Above the usual range" %}</span>
+            {% elseif last.status < 0 %}
+            <span class="tag morale-status is-below">{% trans "Below the usual range" %}</span>
+            {% else %}
+            <span class="tag morale-status">{% trans "Within the usual range" %}</span>
+            {% endif %}
+            <span class="has-text-grey is-size-7">{% trans "Last morale" %}</span>
+        </span>
+        {% elseif last and last.hidden %}
+        <span class="has-text-grey">{% trans "Fewer than 3 votes in the last period." %}</span>
+        {% else %}
+        <span class="has-text-grey">{% trans "No morale yet: no closed survey with votes." %}</span>
+        {% endif %}
+    </div>
+    {% if periods|length %}
+    {% set sparkline %}{% trans "The last periods' votes per score" %}{% endset %}
+    <a class="team-card-sparkline" href="/views/organizations/{{ organization.getId() }}/morale" aria-label="{{ sparkline|trim }}">
+        {% for period in periods %}
+        <span class="team-card-bar" title="{{ period.name }}{% if period.average is not null %}: {{ period.average|number_format(1) }}{% endif %}">
+            {% if period.counts %}{% for score in 5..0 %}{% if period.counts[score] %}<span class="score-{{ score }}" style="flex-grow: {{ period.counts[score] }}"></span>{% endif %}{% endfor %}{% endif %}
+        </span>
+        {% endfor %}
+    </a>
+    {% set teams_format %}{% if last.teams|length == 1 %}{% trans "%d team" %}{% else %}{% trans "%d teams" %}{% endif %}{% endset %}
+    {% set votes_format %}{% if last.total == 1 %}{% trans "%d vote" %}{% else %}{% trans "%d votes" %}{% endif %}{% endset %}
+    <p class="has-text-grey is-size-7">{{ last.name }} · {{ teams_format|trim|format(last.teams|length) }} · {{ votes_format|trim|format(last.total) }}</p>
+    {% endif %}
+
+    {#- Its teams: their own latest morale -#}
+    <div class="team-card-survey">
+        {% if card.teams|default([])|length %}
+        <div class="tags org-card-teams">
+            {% for team in card.teams %}
+            {%- set chip -%}
+                <span>{{ team.name }}</span>
+                {% if team.hidden %}<span class="has-text-grey" title="{% trans 'Fewer than 3 votes' %}">&lt;3</span>
+                {% elseif team.average is not null %}<strong>{{ team.average|number_format(1) }}</strong>{% if team.status > 0 %}<span class="org-team-up" title="{% trans 'Above the usual range' %}">▲</span>{% elseif team.status < 0 %}<span class="org-team-down" title="{% trans 'Below the usual range' %}">▼</span>{% endif %}
+                {% else %}<span class="has-text-grey">—</span>{% endif %}
+            {%- endset -%}
+            {% if team.readable %}<a class="tag" href="/views/teams/{{ team.id }}/morale">{{ chip }}</a>{% else %}<span class="tag">{{ chip }}</span>{% endif %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="has-text-grey">{% trans "No team yet: attach teams in its settings." %}</p>
+        {% endif %}
+    </div>
+
+    <footer class="team-card-links">
+        <a href="/views/organizations/{{ organization.getId() }}/morale"><i class="fas fa-chart-column" aria-hidden="true"></i> {% trans "Morale" %}</a>
+        {% if mode == 'mine' %}
+        <a href="/views/organizations/{{ organization.getId() }}"><i class="fas fa-gear" aria-hidden="true"></i> {% trans "Settings" %}</a>
+        {% endif %}
+    </footer>
+</article>

@@ -125,8 +125,10 @@ final class Grid
      *
      * @param array $sprintNames The sprints' labels, by rank (1: the oldest)
      * @param string $scale {@see SCALE_PERCENT} or {@see SCALE_VOTES}
+     * @param array|null $ranges The usual ranges by rank, computed on more than the sprints drawn (f.e. an
+     *                           organization's: Organizations\Morale); null: from the sprints drawn
      */
-    public function draw(array $sprintNames, string $scale = self::SCALE_PERCENT): void
+    public function draw(array $sprintNames, string $scale = self::SCALE_PERCENT, ?array $ranges = null): void
     {
         $this->_nbBars = $this->getNbSprints($sprintNames);
         $aggregated = $this->_votes->getAggregatedPerSprint();
@@ -146,7 +148,7 @@ final class Grid
         for ($sprint = 1; $sprint <= $this->_nbBars; ++$sprint) {
             $this->drawSprint($sprint, $aggregated[$sprint] ?? [], (string) ($sprintNames[$sprint] ?? ''));
         }
-        $this->drawTrend(array_slice($averages, 0, $this->_nbBars, true));
+        $this->drawTrend(array_slice($averages, 0, $this->_nbBars, true), $ranges);
     }
 
     /**
@@ -273,13 +275,14 @@ final class Grid
      * above it, red below it; the latest one filled
      *
      * @param array $averages Rank => average, null without votes
+     * @param array|null $ranges Rank => usual range; null: from these averages
      */
-    private function drawTrend(array $averages): void
+    private function drawTrend(array $averages, ?array $ranges = null): void
     {
         $w = $this->_settings->chart->width;
 
         //--- The usual range: a band for each run of sprints having one
-        $ranges = self::usualRanges($averages);
+        $ranges = $ranges ?? self::usualRanges($averages);
         $run = [];
         foreach ($ranges + [PHP_INT_MAX => null] as $sprint => $range) {
             if ($range !== null) {

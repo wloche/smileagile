@@ -6,7 +6,6 @@
  */
 namespace Organizations;
 
-use Charts\Formatters\GdGrid;
 use Charts\Formatters\SvgGrid;
 use Charts\Grid;
 use Psr\Http\Message\ResponseInterface as Response;
@@ -51,36 +50,28 @@ class ChartController extends \Core\Controller\Views
             throw new NotFound('Organization does not exist');
         }
 
-        $dayShift = \Core\Request::getQueryParam($request, 'day_shift', \Core\Request::TYPE_INT, 0);
+        //--- Its periods (Organizations\Periods: its own day shift and weeks), the morale page's: the latest ones, the
+        //--- small numbers hidden (no bar)
+        $periods = ViewsController::getPeriodsShown($request);
+        $morale = (new Morale($this->getModule('db')))->get([$resource], $periods)[$resource->getId()];
 
-        $surveysMapper = new \Surveys\Mapper($this->getModule('db'));
-
-        $voteMapper = new \Votes\Mapper($this->getModule('db'));
-        $votes = new \Votes\Votes(Settings::getInstance()->sprints->num);
-
-        $ranks = [];
-        $rank = 0;
-        foreach ($surveysMapper->getByOrganizationId($resource, true, 10, $dayShift) as $yearWeek => $surveys) {
-
-            if (!array_key_exists($yearWeek, $ranks)) {
-                $ranks[$yearWeek] = ++$rank;
-            }
-
-            /* @var $survey \Surveys\Entity */
-            foreach ($surveys as $survey) {
-                /* @var $vote \Votes\Entity */
-                foreach ($voteMapper->getBySurveyId($survey->getSurveyId()) as $vote) {
-                    $votes->add($rank, $vote->getHappiness());
+        $votes = new \Votes\Votes(max(1, count($morale['periods'])));
+        $labels = [];
+        $ranges = [];
+        foreach ($morale['periods'] as $i => $period) {
+            $labels[$i + 1] = $period['label'];
+            $ranges[$i + 1] = $period['range'];
+            foreach ($period['counts'] ?? [] as $score => $n) {
+                if ($n) {
+                    $votes->add($i + 1, $score, $n);
                 }
             }
         }
 
-
         $formatterGrid = new SvgGrid();
-//        $formatterGrid = new GdGrid();
         $grid = new Grid(Settings::getInstance(), $votes, $formatterGrid);
 
-        $grid->draw(array_flip($ranks), \Charts\Controller::getScale($request));
+        $grid->draw($labels, \Charts\Controller::getScale($request), $ranges);
 
         $response->getBody()->write($grid->getImage());
 

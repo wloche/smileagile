@@ -51,7 +51,7 @@ class Dashboard
      *     open: the open surveys, the latest first: [uuid, name, date, total],
      *     last: the last closed survey: [uuid, name, date, total] or null,
      *     participation: [min, max] votes of the last closed surveys, or null,
-     *     organizations: [id, name],
+     *     organizations: [id, name, owner_id],
      *     activity: the latest survey's date, null without survey,
      *     state: "open", "anomaly" (more than one open), "closed" or "none"
      * ]
@@ -110,12 +110,14 @@ class Dashboard
         }
 
         //--- Their organizations
-        $stmt = $this->_db->prepare("SELECT ot.team_id, o.organization_id, o.name
+        $stmt = $this->_db->prepare("SELECT ot.team_id, o.organization_id, o.name, o.user_id
             FROM organization_team ot JOIN organization o ON o.organization_id = ot.organization_id
             WHERE ot.team_id IN ($in) ORDER BY o.name");
         $stmt->execute($teamIds);
         while ($row = $stmt->fetch(\PDO::FETCH_ASSOC)) {
-            $cards[(int) $row['team_id']]['organizations'][] = ['id' => (int) $row['organization_id'], 'name' => $row['name']];
+            $cards[(int) $row['team_id']]['organizations'][] = [
+                'id' => (int) $row['organization_id'], 'name' => $row['name'], 'owner_id' => (int) $row['user_id'],
+            ];
         }
 
         return array_map([self::class, 'summarize'], $cards);

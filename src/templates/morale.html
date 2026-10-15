@@ -1,0 +1,122 @@
+{#
+A morale page, a team's (teams.morale.html) or an organization's (organizations.morale.html): stacked bars, a segment
+per score (teams.morale.js, the image chart's look: Charts\Grid); a bar's details on a click; the image to download.
+The page sets:
+- morale_items: the bars (a sprint, a period): name, label, counts (null: hidden), total, average, [range], [comments],
+  [teams]
+- morale_image: the image chart's URL (without JavaScript)
+- morale_i18n: its words for the script (rangeHelp, the details' own)
+- the blocks: morale_subtitle, morale_links, morale_shown, morale_empty, morale_hint, morale_caption
+#}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script defer src="{{ asset('/js/teams.morale.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% set label_0 %}{% trans "Extremely Unhappy" %}{% endset %}
+{% set label_1 %}{% trans "Very Unhappy" %}{% endset %}
+{% set label_2 %}{% trans "Unhappy" %}{% endset %}
+{% set label_3 %}{% trans "Happy" %}{% endset %}
+{% set label_4 %}{% trans "Very Happy" %}{% endset %}
+{% set label_5 %}{% trans "Extremely Happy" %}{% endset %}
+{% set score_labels = [label_0, label_1, label_2, label_3, label_4, label_5] %}
+
+<p class="subtitle is-5">{% block morale_subtitle %}{% endblock %}</p>
+
+<div class="level morale-toolbar">
+    <div class="level-left">
+        <div class="buttons">
+            {% block morale_links %}{% endblock %}
+        </div>
+    </div>
+    <div class="level-right">
+        {% block morale_shown %}{% endblock %}
+    </div>
+</div>
+
+{% if morale_items|length == 0 %}
+<div class="notification is-info is-light">
+    {% block morale_empty %}{% endblock %}
+</div>
+{% else %}
+{#- A wide screen: the chart on the left, the chosen sprint on the right (sticky); else, one below the other -#}
+<div class="morale-layout">
+<div class="box morale-chart">
+    {#- The bars' scale: each score's share, or the numbers of votes (teams.morale.js) -#}
+    {% set scale_label %}{% trans "Scale of the bars" %}{% endset %}
+    <div class="buttons has-addons is-right morale-scale mb-2" id="morale-scale" role="group" aria-label="{{ scale_label|trim }}">
+        <button type="button" class="button is-small" data-scale="percent">100%</button>
+        <button type="button" class="button is-small" data-scale="votes">{% trans "Number of votes" %}</button>
+    </div>
+    <ul class="morale-legend">
+        {% for score, label in score_labels %}
+        <li><span class="morale-swatch score-{{ score }}"></span>{{ score }} <span class="has-text-grey">{{ label }}</span></li>
+        {% endfor %}
+    </ul>
+    <div id="morale-chart" class="morale-chart-canvas">
+        <noscript>
+            <img src="{{ morale_image }}" alt="{% trans 'Happiness chart' %}" />
+        </noscript>
+    </div>
+    <p class="help has-text-centered">
+        {% block morale_hint %}{% endblock %}
+        <span class="morale-trend-key"><span class="morale-point-swatch"></span>{% trans "Average" %}</span>
+        <span class="morale-trend-key"><span class="morale-band-swatch"></span>{% trans "Usual range" %}</span>
+    </p>
+</div>
+
+{#- A bar's details: filled by teams.morale.js -#}
+<div id="morale-details" class="box morale-details is-hidden" aria-live="polite"></div>
+</div>
+
+{#- The same data as a table: the screen readers (hidden in a block: a table ignores the hiding's size) -#}
+<div class="is-sr-only">
+<table class="table">
+    <caption>{% block morale_caption %}{% endblock %}</caption>
+    <thead>
+        <tr>
+            <th scope="col">{% trans "Survey" %}</th>
+            {% for score, label in score_labels %}<th scope="col">{{ score }}: {{ label }}</th>{% endfor %}
+            <th scope="col">{% trans "Average" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in morale_items %}
+        <tr>
+            <th scope="row">{{ item.name }}</th>
+            {% for score in 0..5 %}<td>{{ item.counts is null ? '-' : item.counts[score] }}</td>{% endfor %}
+            <td>{{ item.average is null ? '-' : item.average|number_format(1) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{#- The data and the words of the script: the comments are the voters', shown as text (textContent) -#}
+<script type="application/json" id="morale-data">{{ morale_items|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
+{% set average %}{% trans "Average" %}{% endset %}
+{% set vote %}{% trans "%d vote" %}{% endset %}
+{% set votes %}{% trans "%d votes" %}{% endset %}
+{% set no_vote %}{% trans "No vote" %}{% endset %}
+{% set comments %}{% trans "Comments" %}{% endset %}
+{% set no_comment %}{% trans "No comment for this sprint." %}{% endset %}
+{% set above %}{% trans "Above the usual range." %}{% endset %}
+{% set within %}{% trans "Within the usual range." %}{% endset %}
+{% set below %}{% trans "Below the usual range." %}{% endset %}
+{% set i18n = {
+    'scores': score_labels,
+    'average': average,
+    'vote': vote,
+    'votes': votes,
+    'noVote': no_vote,
+    'comments': comments,
+    'noComment': no_comment,
+    'above': above|trim,
+    'within': within|trim,
+    'below': below|trim
+}|merge(morale_i18n ?? {}) %}
+<script type="application/json" id="morale-i18n">{{ i18n|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
+{% endif %}
+{% endblock %}
