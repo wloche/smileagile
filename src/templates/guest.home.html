@@ -14,35 +14,53 @@ Home template: the product's value first, then how it works, the AI assistants, 
 {% endblock %}
 
 {% block main %}
+{#- The hero: the value and the call to action; on a desktop, the morale chart beside (a fictional team, the page's
+    language and theme: scripts' screenshots of /views/teams/{id}/morale, the demo team "Phoenix") -#}
+{%- set preview_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
+{%- set preview_height = preview_language == 'fr' ? 918 : 881 -%}
 <section class="hero is-agile-brand is-medium">
     <div class="hero-body">
-        <div class="container has-text-centered">
-            <h1 class="title is-1 is-size-2-mobile is-spaced">{% trans "Keep a pulse on your team's happiness." %}</h1>
-            <p class="subtitle is-4 is-size-5-mobile max-width-text mx-auto mb-6">
-                {% trans "SmileAgile is a simple, anonymous tool for Scrum Masters and Agile leaders: track your teams' morale, gather their sprint feedback, and build better retrospectives." %}
-            </p>
-            <div class="buttons is-centered">
-                <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">
-                    {%- if isLogged() %}{% trans "Go to My Teams" %}{% else %}{% trans "Start a Team Survey (Free)" %}{% endif -%}
-                </a>
-            </div>
-            {% if not isLogged() %}
-            <p class="is-size-7 has-text-grey">
-                {% trans "Free, no credit card required. An admin activates the new accounts, to keep the fake profiles out." %}
-            </p>
-            {% endif %}
+        <div class="container">
+            <div class="columns is-vcentered is-variable is-8">
+                <div class="column is-6-desktop has-text-centered hero-text">
+                    <h1 class="title is-1 is-size-2-mobile is-spaced">{% trans "Keep a pulse on your team's happiness." %}</h1>
+                    <p class="subtitle is-4 is-size-5-mobile mb-6">
+                        {% trans "SmileAgile is a simple, anonymous tool for Scrum Masters and Agile leaders: track your teams' morale, gather their sprint feedback, and build better retrospectives." %}
+                    </p>
+                    <div class="buttons is-centered">
+                        <a class="button is-primary is-large has-text-weight-bold" href="{{ cta_url }}">
+                            {%- if isLogged() %}{% trans "Go to My Teams" %}{% else %}{% trans "Start a Team Survey (Free)" %}{% endif -%}
+                        </a>
+                    </div>
+                    {% if not isLogged() %}
+                    <p class="is-size-7 has-text-grey">
+                        {% trans "Free, no credit card required. An admin activates the new accounts, to keep the fake profiles out." %}
+                    </p>
+                    {% endif %}
 
-            {#- The AI assistants: text badges, any MCP client works -#}
-            <div class="mt-6" id="ai-badges">
-                <p class="mb-2">
-                    <i class="fas fa-robot has-text-ai" aria-hidden="true"></i>
-                    {% trans "Works with your AI assistant, any MCP client:" %}
-                </p>
-                <div class="tags is-centered">
-                    <span class="tag is-ai is-light is-medium">Claude</span>
-                    <span class="tag is-ai is-light is-medium">ChatGPT</span>
-                    <span class="tag is-ai is-light is-medium">Cursor</span>
-                    <a class="tag is-ai is-medium" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "and more: step by step" %}</a>
+                    {#- The AI assistants: text badges, any MCP client works -#}
+                    <div class="mt-6" id="ai-badges">
+                        <p class="mb-2">
+                            <i class="fas fa-robot has-text-ai" aria-hidden="true"></i>
+                            {% trans "Works with your AI assistant, any MCP client:" %}
+                        </p>
+                        <div class="tags is-centered">
+                            <span class="tag is-ai is-light is-medium">Claude</span>
+                            <span class="tag is-ai is-light is-medium">ChatGPT</span>
+                            <span class="tag is-ai is-light is-medium">Cursor</span>
+                            <a class="tag is-ai is-medium" href="{{ url_for('guest.mcpStepByStep') }}">{% trans "and more: step by step" %}</a>
+                        </div>
+                    </div>
+                </div>
+
+                {#- The product: the morale chart, the theme's (common.scss) -#}
+                <div class="column is-6-desktop">
+                    {% set preview_alt %}{% trans "The morale chart of a fictional team: a stacked bar per sprint, a color per score, the average's trend below." %}{% endset %}
+                    <figure class="hero-preview">
+                        <img class="hero-preview-light" src="/images/home/morale-chart-{{ preview_language }}-light.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" fetchpriority="high" />
+                        <img class="hero-preview-dark" src="/images/home/morale-chart-{{ preview_language }}-dark.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" />
+                        <figcaption class="has-text-grey is-size-7 mt-2">{% trans "Example: a fictional team" %}</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>

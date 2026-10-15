@@ -39,6 +39,23 @@ class HomeTest extends IntegrationTest
     }
 
     /**
+     * The hero's preview: the morale chart, a screenshot per theme, in the page's language (English by default)
+     */
+    #[Test]
+    public function heroPreview(): void
+    {
+        foreach (['en' => 'en', 'fr' => 'fr', 'de' => 'en'] as $language => $images) {
+            $page = (string) self::guest()->get('/?lang=' . $language)->getBody();
+
+            foreach (['light', 'dark'] as $theme) {
+                $image = "/images/home/morale-chart-$images-$theme.webp";
+                $this->assertStringContainsString('class="hero-preview-' . $theme . '" src="' . $image . '"', $page, $language);
+                $this->assertFileExists(dirname(__DIR__, 2) . '/public' . $image);
+            }
+        }
+    }
+
+    /**
      * A signed in user: their teams, no sign up
      */
     #[Test]

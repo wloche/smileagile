@@ -4267,3 +4267,6 @@ msgstr "La plage habituelle : la moyenne des 4 sprints précédents, à leur var
 
 msgid "All comments"
 msgstr "Tous les commentaires"
+
+msgid "The morale chart of a fictional team: a stacked bar per sprint, a color per score, the average's trend below."
+msgstr "Le graphique du moral d'une équipe fictive : une barre empilée par sprint, une couleur par note, la tendance de la moyenne en dessous."
