@@ -2007,7 +2007,7 @@ msgstr "Ouverts"
 
 #: /tmp/cache/i18n/teams-mine.html.php:225
 msgid "Closed"
-msgstr "Clôturés"
+msgstr "Clôturé"
 
 #: /tmp/cache/i18n/teams-mine.html.php:246 /tmp/cache/i18n/teams-mine.html.php:324
 msgid "Current"
@@ -4270,3 +4270,93 @@ msgstr "Tous les commentaires"
 
 msgid "The morale chart of a fictional team: a stacked bar per sprint, a color per score, the average's trend below."
 msgstr "Le graphique du moral d'une équipe fictive : une barre empilée par sprint, une couleur par note, la tendance de la moyenne en dessous."
+
+msgid "Above the usual range"
+msgstr "Au-dessus de la plage habituelle"
+
+msgid "Below the usual range"
+msgstr "En dessous de la plage habituelle"
+
+msgid "Within the usual range"
+msgstr "Dans la plage habituelle"
+
+msgid "Last morale"
+msgstr "Dernier moral"
+
+msgid "No morale yet: no closed survey with votes."
+msgstr "Pas encore de moral : aucun sondage clôturé avec des votes."
+
+msgid "The last sprints' votes per score"
+msgstr "Les votes des derniers sprints, par note"
+
+msgid "Open"
+msgstr "Ouvert"
+
+msgid "usually %s"
+msgstr "habituellement %s"
+
+msgid "Copy the vote link"
+msgstr "Copier le lien de vote"
+
+msgid "%d surveys are open: close the oldest one."
+msgstr "%d sondages sont ouverts : clôture le plus ancien."
+
+msgid "Start a new survey"
+msgstr "Lancer un nouveau sondage"
+
+msgid "Reopen"
+msgstr "Rouvrir"
+
+msgid "No survey yet."
+msgstr "Aucun sondage pour l'instant."
+
+msgid "Start the first survey"
+msgstr "Lancer le premier sondage"
+
+msgid "Copy its vote link from its team's card."
+msgstr "Copie son lien de vote depuis la carte de son équipe."
+
+msgid "If you misclicked, reopen it from its team's card."
+msgstr "Si tu as cliqué trop vite, rouvre-le depuis la carte de son équipe."
+
+msgid "Morale, surveys and the next step of each of your teams"
+msgstr "Le moral, les sondages et la prochaine étape de chacune de tes équipes"
+
+msgid "New team"
+msgstr "Nouvelle équipe"
+
+msgid "Your departments:"
+msgstr "Tes départements :"
+
+msgid "All teams (admin)"
+msgstr "Toutes les équipes (admin)"
+
+msgid "Sort the teams"
+msgstr "Trier les équipes"
+
+msgid "Needs action first"
+msgstr "À traiter d'abord"
+
+msgid "Latest activity first"
+msgstr "Activité la plus récente"
+
+msgid "By name"
+msgstr "Par nom"
+
+msgid "Create your first team"
+msgstr "Crée ta première équipe"
+
+msgid "A team, then a survey per sprint: its link to share, the votes are anonymous."
+msgstr "Une équipe, puis un sondage par sprint : un lien à partager, des votes anonymes."
+
+msgid "As an administrator, you see the other users' teams: read only, their owners act on their surveys."
+msgstr "En tant qu'administrateur, tu vois les équipes des autres utilisateurs : en lecture seule, leurs propriétaires gèrent leurs sondages."
+
+msgid "Mine"
+msgstr "Les miennes"
+
+msgid "Teammates"
+msgstr "Collègues"
+
+msgid "Admin"
+msgstr "Admin"

@@ -1,0 +1,158 @@
+{#
+A team's card (teams.html): its morale (the last closed survey's average, its usual range, a sparkline), its survey's
+state and the next step; its links.
+- team: the team; card: its data (Teams\Dashboard::getCards())
+- mode: "mine" (the actions), "administered" (an administrator's view: read only, the owners), "shared" (a teammate's
+  team: read only, the owners, add it to my list)
+#}
+{%- set ownership = team.getAttribute('ownership') -%}
+{%- set state = card.state ?? 'none' -%}
+{#- Its order (Teams\ViewsController::sortByAction()): the favorites first, then "needs action": a survey open, a
+    morale below its usual range -#}
+{%- set favorite = ownership and ownership.getIsFavorite() ? 1 : 0 -%}
+{%- if state in ['open', 'anomaly'] %}{% set rank = 0 %}
+{%- elseif (card.status ?? 0) < 0 %}{% set rank = 1 %}
+{%- else %}{% set rank = 2 %}{% endif -%}
+<article class="box team-card{% if mode != 'mine' %} is-readonly{% endif %}{% if updated_team == team.getId() %} is-updated{% endif %}"
+         id="team-{{ team.getId() }}" data-id="{{ team.getId() }}" data-name="{{ team.getName()|lower }}"
+         data-activity="{{ card.activity ?? '' }}" data-rank="{{ rank }}" data-favorite="{{ favorite }}">
+
+    <header class="team-card-header">
+        {% if mode == 'mine' %}
+            {% if ownership.getIsFavorite() %}
+            <button class="button is-small team-card-plain favorite is-favorite" type="button" data-value="1" data-id="{{ ownership.getOwnershipId() }}" title="{% trans 'Untag this team as a favorite' %}" aria-label="{% trans 'Untag this team as a favorite' %}"><i class="fas fa-star" aria-hidden="true"></i></button>
+            {% else %}
+            <button class="button is-small team-card-plain favorite" type="button" data-value="0" data-id="{{ ownership.getOwnershipId() }}" title="{% trans 'Tag this team as favorite' %}" aria-label="{% trans 'Tag this team as favorite' %}"><i class="far fa-star" aria-hidden="true"></i></button>
+            {% endif %}
+        {% endif %}
+        {% if mode == 'shared' %}
+        <h3 class="title is-5 team-card-name">{{ team.getName() }}</h3>
+        {% else %}
+        <h3 class="title is-5 team-card-name"><a href="/views/teams/{{ team.getId() }}/morale">{{ team.getName() }}</a></h3>
+        {% endif %}
+        {% if mode == 'mine' %}
+        <a class="team-card-settings" href="/views/teams/{{ team.getId() }}" title="{% trans "Team's settings" %}" aria-label="{% trans "Team's settings" %}"><i class="fas fa-gear" aria-hidden="true"></i></a>
+        {% endif %}
+    </header>
+
+    {#- Its organizations, the owners (the read-only views) -#}
+    {% if card.organizations|default([])|length or mode != 'mine' %}
+    <div class="team-card-meta">
+        {% for organization in card.organizations|default([]) %}
+        <a class="tag" href="/views/organizations" title="{% trans 'Organization' %}"><span class="icon is-small"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span>{{ organization.name }}</span></a>
+        {% endfor %}
+        {% if mode != 'mine' and team.getAttribute('owner_names') %}
+        <span class="has-text-grey is-size-7"><i class="fas fa-user" aria-hidden="true"></i> {{ team.getAttribute('owner_names')|join(', ') }}</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {#- The morale: the last closed survey's average, its usual range, the last sprints -#}
+    <div class="team-card-morale">
+        {% if card.average is defined and card.average is not null %}
+        <span class="team-card-average">{{ card.average|number_format(1) }}</span>
+        <span class="team-card-range">
+            {% if card.status > 0 %}
+            <span class="tag morale-status is-above">{% trans "Above the usual range" %}</span>
+            {% elseif card.status < 0 %}
+            <span class="tag morale-status is-below">{% trans "Below the usual range" %}</span>
+            {% else %}
+            <span class="tag morale-status">{% trans "Within the usual range" %}</span>
+            {% endif %}
+            <span class="has-text-grey is-size-7">{% trans "Last morale" %}</span>
+        </span>
+        {% else %}
+        <span class="has-text-grey">{% trans "No morale yet: no closed survey with votes." %}</span>
+        {% endif %}
+    </div>
+    {% if card.sparkline|default([])|length %}
+    {% set sparkline %}{% trans "The last sprints' votes per score" %}{% endset %}
+    {% if mode == 'shared' %}<div class="team-card-sparkline" aria-label="{{ sparkline|trim }}">{% else %}<a class="team-card-sparkline" href="/views/teams/{{ team.getId() }}/morale" aria-label="{{ sparkline|trim }}">{% endif %}
+        {% for sprint in card.sparkline %}
+        <span class="team-card-bar" title="{{ sprint.name }}{% if sprint.average is not null %}: {{ sprint.average|number_format(1) }}{% endif %}">
+            {% for score in 5..0 %}{% if sprint.counts[score] %}<span class="score-{{ score }}" style="flex-grow: {{ sprint.counts[score] }}"></span>{% endif %}{% endfor %}
+        </span>
+        {% endfor %}
+    {% if mode == 'shared' %}</div>{% else %}</a>{% endif %}
+    {% endif %}
+
+    {#- The survey: its state, the next step -#}
+    {% set votes_format %}{% trans "%d votes" %}{% endset %}
+    {% set vote_format %}{% trans "%d vote" %}{% endset %}
+    <div class="team-card-survey">
+        {% if state == 'open' %}
+            {% set survey = card.open[0] %}
+            <p>
+                <span class="tag is-primary is-light">{% trans "Open" %}</span>
+                <strong>{{ survey.name }}</strong> · {{ (survey.total == 1 ? vote_format : votes_format)|trim|format(survey.total) }}
+                {% if card.participation %}
+                {% set usually %}{% trans "usually %s" %}{% endset %}
+                <span class="has-text-grey">({{ usually|trim|format(card.participation[0] == card.participation[1] ? card.participation[0] : card.participation[0] ~ '-' ~ card.participation[1]) }})</span>
+                {% endif %}
+            </p>
+            {% if mode == 'mine' %}
+            <div class="buttons">
+                <button type="button" class="button is-primary clipboard" data-clipboard-text="{{ base_url }}/views/surveys/{{ survey.uuid }}/votes">
+                    <span class="icon is-small"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
+                    <span>{% trans "Copy the vote link" %}</span>
+                </button>
+                <button type="button" class="button close-survey" data-uuid="{{ survey.uuid }}" data-name="{{ survey.name }}">
+                    <span class="icon is-small"><i class="fas fa-stop" aria-hidden="true"></i></span>
+                    <span>{% trans "Close the survey" %}</span>
+                </button>
+            </div>
+            {% endif %}
+        {% elseif state == 'anomaly' %}
+            {% set oldest = card.open|last %}
+            {% set open_format %}{% trans "%d surveys are open: close the oldest one." %}{% endset %}
+            <p class="has-text-danger"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ open_format|trim|format(card.open|length) }}</p>
+            {% if mode == 'mine' %}
+            <div class="buttons">
+                <button type="button" class="button is-danger close-survey" data-uuid="{{ oldest.uuid }}" data-name="{{ oldest.name }}">
+                    <span class="icon is-small"><i class="fas fa-stop" aria-hidden="true"></i></span>
+                    <span>{% trans "Close the survey" %} {{ oldest.name }}</span>
+                </button>
+            </div>
+            {% endif %}
+        {% elseif state == 'closed' %}
+            <p>
+                <span class="tag">{% trans "Closed" %}</span>
+                <strong>{{ card.last.name }}</strong> · {{ card.last.date|long_date }} · {{ (card.last.total == 1 ? vote_format : votes_format)|trim|format(card.last.total) }}
+            </p>
+            {% if mode == 'mine' %}
+            <div class="buttons">
+                <button type="button" class="button is-primary add-survey">
+                    <span class="icon is-small"><i class="fas fa-play" aria-hidden="true"></i></span>
+                    <span>{% trans "Start a new survey" %}</span>
+                </button>
+                <button type="button" class="button is-small team-card-plain revert-survey" data-uuid="{{ card.last.uuid }}" data-name="{{ card.last.name }}" title="{% trans 'Reopen the last survey' %}">
+                    <span class="icon is-small"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></span>
+                    <span>{% trans "Reopen" %}</span>
+                </button>
+            </div>
+            {% endif %}
+        {% else %}
+            <p class="has-text-grey">{% trans "No survey yet." %}</p>
+            {% if mode == 'mine' %}
+            <div class="buttons">
+                <button type="button" class="button is-primary add-survey">
+                    <span class="icon is-small"><i class="fas fa-play" aria-hidden="true"></i></span>
+                    <span>{% trans "Start the first survey" %}</span>
+                </button>
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <footer class="team-card-links">
+        {% if mode == 'shared' %}
+        <button type="button" class="button is-small is-link is-light add-team">
+            <span class="icon is-small"><i class="fas fa-plus" aria-hidden="true"></i></span>
+            <span>{% trans 'Add the team to your list' %}</span>
+        </button>
+        {% else %}
+        <a href="/views/teams/{{ team.getId() }}/morale"><i class="fas fa-chart-column" aria-hidden="true"></i> {% trans "Morale" %}</a>
+        <a href="/views/teams/{{ team.getId() }}/comments"><i class="fas fa-comments" aria-hidden="true"></i> {% trans "All comments" %}</a>
+        {% endif %}
+    </footer>
+</article>
