@@ -7,6 +7,9 @@ class Votes {
 
     init() {
         this.resetNotifications();
+        //--- The state shown before the page was drawn (vote.html, data-vote): from now on, the blocks below
+        document.documentElement.removeAttribute('data-vote');
+        document.documentElement.removeAttribute('data-vote-token');
 
         if (this.alreadyVoted() && !this.undoVote()) {
             $("#already-voted").show();

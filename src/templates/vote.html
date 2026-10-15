@@ -8,6 +8,26 @@ once voted, a thank you and a link to the product
 {% extends "layout.html" %}
 
 {% block javascript %}
+{#- The vote's state, before the page is drawn (no flash of the form once voted): the stored vote of this survey
+    (vote.js), on <html> for the CSS (common.scss): data-vote="voted", its undo token data-vote-token; "undo" with
+    ?undo=1. vote.js takes over (Votes.init()) -#}
+<script>
+    (function () {
+        try {
+            var stored = localStorage.getItem({{ survey.getUuid()|json_encode|raw }});
+            if (stored === null) {
+                return;
+            }
+            var html = document.documentElement;
+            html.setAttribute('data-vote', /[?&]undo=1(&|$)/.test(location.search) ? 'undo' : 'voted');
+            if (stored !== '1') {
+                html.setAttribute('data-vote-token', '');
+            }
+        } catch (e) {
+            //--- No local storage: the form, as without JavaScript
+        }
+    })();
+</script>
 <script defer src="{{ asset('/js/vote.min.js') }}"></script>
 {% endblock %}
 

@@ -105,6 +105,9 @@ class VoteTest extends IntegrationTest
         }
         $this->assertStringContainsString('Your vote is 100% anonymous. No account needed.', $html);
         $this->assertStringContainsString('Want to track the morale of your own team?', $html);
+        //--- The vote's state before the page is drawn (no flash of the form once voted): this survey's stored vote
+        $this->assertStringContainsString('localStorage.getItem("' . $survey->getUuid() . '")', $html);
+        $this->assertLessThan(strpos($html, '</head>'), strpos($html, "setAttribute('data-vote'"), 'In <head>, before the page');
 
         $html = (string) $guest->get('/views/surveys/' . $survey->getUuid() . '/votes?lang=de')->getBody();
         $this->assertStringContainsString('Ihre Stimme ist zu 100 % anonym.', $html);

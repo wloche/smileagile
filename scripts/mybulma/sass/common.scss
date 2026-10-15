@@ -510,6 +510,18 @@ img.screenshot {
 .vote-privacy {
   background-color: var(--bulma-scheme-main-bis);
 }
+/* Already voted (data-vote, set before the page is drawn: vote.html): its state, no flash of the form; vote.js then
+   removes the attribute and shows the blocks itself */
+[data-vote="voted"] form[name="vote"] {
+  display: none;
+}
+[data-vote="voted"] #already-voted,
+[data-vote="voted"] #self-promotion,
+[data-vote="voted"][data-vote-token] #undo-votes,
+[data-vote="undo"] #undo-vote {
+  display: block !important;
+}
+
 /* Once voted: the product, topped with the brand's color */
 .vote-bridge {
   border-top: 3px solid var(--bulma-primary);
