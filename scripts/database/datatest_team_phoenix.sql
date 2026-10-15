@@ -2,10 +2,12 @@ USE `team_happiness` ;
 
 -- The demo team "Phoenix": 19 closed sprints, 123 votes and their comments, a good start, a dip around a
 -- hard release, a recovery. The same data everywhere (dev, production) to compare the morale page and its chart.
--- Owned by the first administrator. Replayable: the team, if any, is deleted first (found by its uuid).
+-- Owned by the first administrator. Replayable: the team, if any, is deleted first (found by its uuid), its departments'
+-- links too (datatest_organization_mythical-creatures.sql links it again).
 
 -- The previous copy, if any
 set @phoenix = (select team_id from team where uuid = 'demo0phoenix000000000000000000000000');
+delete from organization_team where team_id = @phoenix;
 delete from vote where survey_id in (select survey_id from survey where team_id = @phoenix);
 delete from survey where team_id = @phoenix;
 delete from ownership where team_id = @phoenix;
