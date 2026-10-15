@@ -68,7 +68,7 @@ class ViewsController extends \Core\Controller\Views
         $order = fn (array $organizations) => self::sortByAttention($organizations, $cards);
 
         $this->getModule('view')->render($response, 'organizations.html', [
-            'page_title'           => _('My organizations'),
+            'page_title'           => _('My departments'),
             'organizations'        => $order($mine),
             'administered'         => $order($administered),
             'cards'                => $cards,
@@ -244,7 +244,7 @@ class ViewsController extends \Core\Controller\Views
     public function form(Request $request, Response $response, array $args): Response
     {
         if (isset($args['operation']) && $args['operation'] === 'new') {
-            $title = _('Create an organization');
+            $title = _('Create a department');
             $resource = (new Entity([], true))
                 ->setChartFilename('%%NAME%% Happiness.png');
 

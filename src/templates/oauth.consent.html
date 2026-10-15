@@ -9,7 +9,7 @@ OAuth consent (#926): an AI assistant (MCP client) asks to access SmileAgile on 
         {% if not allowed %}
         <div class="notification is-danger">
             <i class="fas fa-ban"></i>
-            {% trans "Your account can't connect AI assistants: it needs to own a team or an organization." %}
+            {% trans "Your account can't connect AI assistants: it needs to own a team or a department." %}
         </div>
         {% else %}
         <article class="message is-ai">
@@ -28,7 +28,7 @@ OAuth consent (#926): an AI assistant (MCP client) asks to access SmileAgile on 
                     </p>
                     <p>{% trans "It will be able to:" %}</p>
                     <ul>
-                        <li>{% trans "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile" %}</li>
+                        <li>{% trans "Read your teams, surveys, aggregated results, comments and departments, as you see them in SmileAgile" %}</li>
                         {% if write_requested %}
                         <li>{% trans "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link" %}</li>
                         {% endif %}

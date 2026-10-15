@@ -210,8 +210,8 @@ msgstr "संपर्क"
 msgid "My teams"
 msgstr "मेरी टीमें"
 
-msgid "My organizations"
-msgstr "मेरे संगठन"
+msgid "My departments"
+msgstr "मेरे विभाग"
 
 msgid "Users"
 msgstr "उपयोगकर्ता"

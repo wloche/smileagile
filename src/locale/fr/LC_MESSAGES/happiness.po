@@ -1489,7 +1489,7 @@ msgstr ""
 "jour le tien !"
 
 #: /tmp/cache/i18n/layout.html.php:280 src/classes/Organizations/ViewsController.php:41
-msgid "My organizations"
+msgid "My departments"
 msgstr "Mes départements"
 
 #: /tmp/cache/i18n/layout.html.php:294
@@ -1553,17 +1553,15 @@ msgid "Serbian"
 msgstr "Serbe"
 
 #: /tmp/cache/i18n/organization.html.php:65
-msgid ""
-"An organization this name already exist. Please, choose another name and submit "
-"again."
+msgid "A department with this name already exists. Please choose another name and submit again."
 msgstr "Un département porte déjà ce nom. Choisis-en un autre, puis valide à nouveau."
 
 #: /tmp/cache/i18n/organization.html.php:71
-msgid "You are not allowed to update this organization!"
+msgid "You are not allowed to update this department!"
 msgstr "Tu n'es pas autorisé à modifier ce département !"
 
 #: /tmp/cache/i18n/organization.html.php:77
-msgid "Sorry, an error occurred when updating this organization."
+msgid "Sorry, an error occurred when updating this department."
 msgstr "Désolé, une erreur est survenue lors de la mise à jour de ce département."
 
 #: /tmp/cache/i18n/organization.html.php:80 /tmp/cache/i18n/survey.html.php:91
@@ -1574,15 +1572,15 @@ msgid "Please, contact your admin for some investigation and/or try in a few min
 msgstr "Contacte ton administrateur en précisant le contexte, et/ou réessaie dans quelques minutes !"
 
 #: /tmp/cache/i18n/organization.html.php:88
-msgid "Organization's settings"
+msgid "Department's settings"
 msgstr "Configuration du département"
 
 #: /tmp/cache/i18n/organization.html.php:95
-msgid "Organization name:"
+msgid "Department name:"
 msgstr "Nom du département :"
 
 #: /tmp/cache/i18n/organization.html.php:103
-msgid "Organization name here..."
+msgid "Department name here..."
 msgstr "Nom du département..."
 
 #: /tmp/cache/i18n/organization.html.php:110
@@ -1638,7 +1636,7 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #: /tmp/cache/i18n/organizations.html.php:55
-msgid "The organization has been updated."
+msgid "The department has been updated."
 msgstr "Le département a été modifié."
 
 #: /tmp/cache/i18n/organizations.html.php:65
@@ -1647,7 +1645,7 @@ msgstr "Créer un département"
 
 #: /tmp/cache/i18n/organizations.html.php:78 /tmp/cache/i18n/organizations.html.php:91
 #: /tmp/cache/i18n/user.html.php:566 /tmp/cache/i18n/user.html.php:593
-msgid "Organization"
+msgid "Department"
 msgstr "Département"
 
 #: /tmp/cache/i18n/organizations.html.php:82 /tmp/cache/i18n/organizations.html.php:95
@@ -2079,9 +2077,7 @@ msgid "This user cannot be deleted!"
 msgstr "Cet utilisateur ne peut pas être supprimé !"
 
 #: /tmp/cache/i18n/user.html.php:113
-msgid ""
-"A user has to be inactive, with no roles and no longer owning any teams nor "
-"organizations."
+msgid "A user has to be inactive, with no roles and no longer owning any teams nor departments."
 msgstr "Pour être supprimé, un utilisateur doit être inactif, sans rôle, et ne plus posséder ni équipe ni département."
 
 #: /tmp/cache/i18n/user.html.php:119
@@ -2156,8 +2152,8 @@ msgid "Used for <em>'Teams from my teammates'</em>"
 msgstr "Utilisé pour <em>« Équipes de mes collègues »</em>"
 
 #: /tmp/cache/i18n/user.html.php:363
-msgid "I allow my teams' votes to be seen within my organization"
-msgstr "J'autorise les votes de mes équipes à être vus au sein de mon département"
+msgid "I allow my teams' votes to be seen within my company"
+msgstr "J'autorise les votes de mes équipes à être vus au sein de mon entreprise"
 
 #: /tmp/cache/i18n/user.html.php:368
 msgid "Will be use in a future iteration"
@@ -2207,11 +2203,11 @@ msgid "No teams for this user."
 msgstr "Aucune équipe pour cet utilisateur."
 
 #: /tmp/cache/i18n/user.html.php:549
-msgid "Organizations"
+msgid "Departments"
 msgstr "Départements"
 
 #: /tmp/cache/i18n/user.html.php:597
-msgid "No organizations for this user."
+msgid "No departments for this user."
 msgstr "Aucun département pour cet utilisateur."
 
 #: /tmp/cache/i18n/user.html.php:649
@@ -2568,11 +2564,11 @@ msgid "Teams Administrator"
 msgstr "Administrateur des équipes"
 
 #: src/classes/Auth/Acl.php:211
-msgid "Organization Owner"
+msgid "Department Owner"
 msgstr "Propriétaire du département"
 
 #: src/classes/Auth/Acl.php:212
-msgid "Organizations Administrator"
+msgid "Departments Administrator"
 msgstr "Administrateur des départements"
 
 #: src/classes/Core/Message/ActivatedAccount.php:23
@@ -2604,7 +2600,7 @@ msgid "SM step by step"
 msgstr "SM pas à pas"
 
 #: src/classes/Organizations/ViewsController.php:67
-msgid "Create an organization"
+msgid "Create a department"
 msgstr "Créer un département"
 
 #: src/classes/Poker/ViewsController.php:37
@@ -2893,7 +2889,7 @@ msgid "Your comments are read by your team's managers, who may analyze results a
 msgstr "Tes commentaires sont lus par les responsables de ton équipe, qui peuvent analyser les résultats et les commentaires avec des outils d'IA. Les votes anonymes restent anonymes."
 
 #. #935: My Profile, AI assistants (MCP); the OAuth consent page
-msgid "Your account can't connect AI assistants: it needs to own a team or an organization."
+msgid "Your account can't connect AI assistants: it needs to own a team or a department."
 msgstr "Ton compte ne peut pas connecter d'assistant IA : il doit posséder une équipe ou un département."
 
 msgid "Connect an AI assistant"
@@ -2911,7 +2907,7 @@ msgstr "Ne continue que si tu as lancé cette connexion depuis cet assistant IA.
 msgid "It will be able to:"
 msgstr "Il pourra :"
 
-msgid "Read your teams, surveys, aggregated results, comments and organizations, as you see them in SmileAgile"
+msgid "Read your teams, surveys, aggregated results, comments and departments, as you see them in SmileAgile"
 msgstr "Lire tes équipes, sondages, résultats agrégés, commentaires et départements, comme tu les vois dans SmileAgile"
 
 msgid "If you allow it below: create, close and reopen surveys, and publish or revoke a team's chart link"
@@ -3053,7 +3049,7 @@ msgstr "Voter : les votes doivent venir de personnes."
 msgid "See who voted what: the results are always aggregated."
 msgstr "Voir qui a voté quoi : les résultats sont toujours agrégés."
 
-msgid "Delete a team, a survey or an organization, or change the account settings."
+msgid "Delete a team, a survey or a department, or change the account settings."
 msgstr "Supprimer une équipe, un sondage ou un département, ou modifier les réglages du compte."
 
 msgid "For Claude Code, Cursor and the other tools installed on your computer: a personal access token."
@@ -3113,7 +3109,7 @@ msgstr "Comment va le moral de mes équipes ce mois-ci ?"
 msgid "Prepare my next retrospective for the team Avengers."
 msgstr "Prépare ma prochaine rétrospective pour l'équipe Avengers."
 
-msgid "Which teams of my organization should I watch?"
+msgid "Which teams of my department should I watch?"
 msgstr "Quelles équipes de mon département dois-je surveiller ?"
 
 msgid "Create the survey of this sprint and give me the link to share."
@@ -3122,8 +3118,8 @@ msgstr "Crée le sondage de ce sprint et donne-moi le lien à partager."
 msgid "Tools"
 msgstr "Outils"
 
-msgid "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the organizations, and the comments of a closed survey."
-msgstr "Lecture : les équipes, les sondages, leurs résultats agrégés, l'évolution du moral, la participation d'un sondage ouvert, les départements, et les commentaires d'un sondage clôturé."
+msgid "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the departments (organizations, in the tools), and the comments of a closed survey."
+msgstr "Lecture : les équipes, les sondages, leurs résultats agrégés, l'évolution du moral, la participation d'un sondage ouvert, les départements (organizations, dans les outils), et les commentaires d'un sondage clôturé."
 
 msgid "Write, with a Read and write access: create, close and reopen a survey, publish or revoke a team's chart link. The assistant asks you before changing anything."
 msgstr "Écriture, avec un accès Lecture et écriture : créer, clôturer et rouvrir un sondage, publier ou révoquer le lien du graphique d'une équipe. L'assistant te demande avant de modifier quoi que ce soit."
@@ -3158,7 +3154,7 @@ msgstr "Ce que l'assistant fait des données dépend de son fournisseur : vérif
 msgid "The token is wrong, revoked or expired: create a new one."
 msgstr "Le jeton est invalide, révoqué ou expiré : crées-en un nouveau."
 
-msgid "Your account needs to own a team or an organization."
+msgid "Your account needs to own a team or a department."
 msgstr "Ton compte doit posséder une équipe ou un département."
 
 msgid "Too many requests (120 per minute per token): wait a minute."
@@ -3400,7 +3396,7 @@ msgstr "une empreinte (hash) de ton mot de passe, jamais le mot de passe lui-mê
 msgid "when your account was created, validated, and when you last signed in;"
 msgstr "quand ton compte a été créé, validé, et ta dernière connexion ;"
 
-msgid "your roles, and the teams, surveys and organizations you create, with their results and comments;"
+msgid "your roles, and the teams, surveys and departments you create, with their results and comments;"
 msgstr "tes rôles, et les équipes, sondages et départements que tu crées, avec leurs résultats et commentaires ;"
 
 msgid "the messages the administrators send you."
@@ -3605,7 +3601,7 @@ msgstr "Supprimer mon compte"
 msgid "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone."
 msgstr "Ton compte et tes données seront supprimés : ton profil, tes comptes connectés, l'accès de tes assistants IA. C'est irréversible."
 
-msgid "Your teams and organizations:"
+msgid "Your teams and departments:"
 msgstr "Tes équipes et départements :"
 
 msgid "kept, with its other owners:"
@@ -3683,7 +3679,7 @@ msgstr "Chaque coéquipier donne son humeur, de très malheureux à très heureu
 msgid "3. Track & Act"
 msgstr "3. Suis et agis"
 
-msgid "Follow the morale trend on a chart, per team or per organization, and copy the comments into your wiki for the retrospective."
+msgid "Follow the morale trend on a chart, per team or per department, and copy the comments into your wiki for the retrospective."
 msgstr "Suis la tendance du moral sur un graphique, par équipe ou par département, et copie les commentaires dans ton wiki pour la rétrospective."
 
 #. Home: the AI assistants
@@ -3711,7 +3707,7 @@ msgstr "Ouvre, clôture et rouvre tes sondages quand tu le lui demandes, avec un
 msgid "Retrospective Preparation"
 msgstr "Préparation des rétrospectives"
 
-msgid "Prepares your retrospectives, health checks and organization reports from the results and the comments."
+msgid "Prepares your retrospectives, health checks and department reports from the results and the comments."
 msgstr "Prépare tes rétrospectives, bilans de santé et rapports de département à partir des résultats et des commentaires."
 
 #. Home: the anonymity
@@ -4166,7 +4162,7 @@ msgstr "Tout, pour tout le monde, dès le premier sondage."
 msgid "Every feature"
 msgstr "Toutes les fonctionnalités"
 
-msgid "The surveys, the morale charts, the comments, the organizations and the AI assistants (MCP): nothing is locked."
+msgid "The surveys, the morale charts, the comments, the departments and the AI assistants (MCP): nothing is locked."
 msgstr "Les sondages, les graphiques du moral, les commentaires, les départements et les assistants IA (MCP) : rien n'est bloqué."
 
 msgid "No user limits"
@@ -4504,3 +4500,165 @@ msgstr "Connecté, ton navigateur conserve aussi l'échelle choisie pour le grap
 
 msgid "These cookies last 1 hour at most: after that, you sign in again, and the language and the theme go back to the defaults."
 msgstr "Ces cookies durent 1 heure au plus : ensuite, tu te reconnectes, et la langue et le thème reviennent à ceux par défaut."
+
+msgid "How SmileAgile works for the voters, the Scrum Masters and their departments: anonymity, roles, AI assistants (MCP), guides."
+msgstr "Comment SmileAgile fonctionne pour les votants, les Scrum Masters et leurs départements : anonymat, rôles, assistants IA (MCP), guides."
+
+msgid "How it works"
+msgstr "Comment ça marche"
+
+msgid "Scrum Masters"
+msgstr "Scrum Masters"
+
+msgid "Privacy and anonymity"
+msgstr "Confidentialité et anonymat"
+
+msgid "Contributing"
+msgstr "Contribuer"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "How SmileAgile works for the voters, the Scrum Masters and their departments, how it keeps the votes anonymous, and how to contribute."
+msgstr "Comment SmileAgile fonctionne pour les votants, les Scrum Masters et leurs départements, comment il garde les votes anonymes, et comment contribuer."
+
+msgid "Sign up, create a team, run its first survey, read the results."
+msgstr "S'inscrire, créer une équipe, lancer son premier sondage, lire les résultats."
+
+msgid "Connect Claude, ChatGPT, Cursor... to your teams' morale."
+msgstr "Connecter Claude, ChatGPT, Cursor... au moral de tes équipes."
+
+msgid "The short answers: anonymity, languages, pricing."
+msgstr "Les réponses courtes : anonymat, langues, tarifs."
+
+msgid "On this page"
+msgstr "Sur cette page"
+
+msgid "After each sprint, the Scrum Master shares the survey's vote link. A team member opens it, picks a score from 0 (extremely unhappy) to 5 (extremely happy), and may add a comment. No account, no sign-in."
+msgstr "Après chaque sprint, le Scrum Master partage le lien de vote du sondage. Un membre de l'équipe l'ouvre, choisit une note de 0 (extrêmement mécontent) à 5 (extrêmement content), et peut ajouter un commentaire. Ni compte, ni connexion."
+
+msgid "The vote page speaks 8 languages. Until the survey is closed, a voter can change their vote from the same browser."
+msgstr "La page de vote parle 8 langues. Tant que le sondage n'est pas clôturé, un votant peut changer son vote depuis le même navigateur."
+
+msgid "My teams shows a card per team: its last morale and how it compares to its usual range, its last sprints, its survey and the next step (copy the vote link, close the survey, start the next one). Your favorite teams come first."
+msgstr "Mes équipes montre une carte par équipe : son dernier moral et sa position par rapport à sa plage habituelle, ses derniers sprints, son sondage et la prochaine étape (copier le lien de vote, clôturer le sondage, lancer le suivant). Tes équipes favorites viennent en premier."
+
+msgid "My teams: a card per team"
+msgstr "Mes équipes : une carte par équipe"
+
+msgid "Example: the demo teams"
+msgstr "Exemple : les équipes de démonstration"
+
+msgid "A team's morale page draws its sprints: their votes per score, their average, and the usual range (the average of the 4 previous sprints, give or take their variation). Show the votes as percentages or as numbers, 6 to 20 sprints; click a sprint to read its votes and comments; download the chart."
+msgstr "La page du moral d'une équipe dessine ses sprints : leurs votes par note, leur moyenne, et la plage habituelle (la moyenne des 4 sprints précédents, à leur variation près). Affiche les votes en pourcentages ou en nombres, de 6 à 20 sprints ; clique sur un sprint pour lire ses votes et ses commentaires ; télécharge le graphique."
+
+msgid "A team's morale, sprint after sprint"
+msgstr "Le moral d'une équipe, sprint après sprint"
+
+msgid "All comments gathers the comments of every sprint, listed by score. Copy a sprint's votes for the retrospective."
+msgstr "Tous les commentaires rassemble les commentaires de chaque sprint, classés par note. Copie les votes d'un sprint pour la rétrospective."
+
+msgid "All the comments of a team"
+msgstr "Tous les commentaires d'une équipe"
+
+msgid "With the same email domain, your teammates' teams show in their own tab when their owners allow it in their profile. A team's settings export it, with its surveys and votes, and import it as a new team."
+msgstr "Avec le même domaine de courriel, les équipes de tes collègues s'affichent dans leur propre onglet quand leurs propriétaires l'autorisent dans leur profil. Les paramètres d'une équipe l'exportent, avec ses sondages et ses votes, et l'importent comme une nouvelle équipe."
+
+msgid "A department combines teams: its morale page groups their surveys by periods of 1 to 3 weeks. A day shift moves a survey opened early in the week to the previous one, to match the sprints."
+msgstr "Un département regroupe des équipes : sa page du moral rassemble leurs sondages par périodes de 1 à 3 semaines. Un décalage de jours place un sondage ouvert en début de semaine dans la précédente, pour suivre les sprints."
+
+msgid "Anonymity first: a period or a team with fewer than 3 votes is hidden, and no comment is shown across teams."
+msgstr "L'anonymat d'abord : une période ou une équipe de moins de 3 votes est masquée, et aucun commentaire n'est montré d'une équipe à l'autre."
+
+msgid "A department's morale, period after period"
+msgstr "Le moral d'un département, période après période"
+
+msgid "Connect your AI assistant (Claude, ChatGPT, Cursor...) to SmileAgile's MCP server: it reads your teams' morale, their trends and the anonymous comments, and prepares your retrospectives and reports when you ask it to."
+msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) au serveur MCP de SmileAgile : il lit le moral de tes équipes, leurs tendances et les commentaires anonymes, et prépare tes rétrospectives et tes rapports quand tu le lui demandes."
+
+msgid "With your approval, it can also start, close and reopen a survey, or publish a team's chart as a public link (about 6 months, revocable)."
+msgstr "Avec ton accord, il peut aussi lancer, clôturer et rouvrir un sondage, ou publier le graphique d'une équipe en lien public (environ 6 mois, révocable)."
+
+msgid "It reads what you can read, never who voted what. Each reading of the comments and each change is logged."
+msgstr "Il lit ce que tu peux lire, jamais qui a voté quoi. Chaque lecture des commentaires et chaque modification sont journalisées."
+
+msgid "The comments are listed by score, never in the order of the votes."
+msgstr "Les commentaires sont classés par note, jamais dans l'ordre des votes."
+
+msgid "Cookies and local storage"
+msgstr "Cookies et stockage local"
+
+msgid "Who"
+msgstr "Qui"
+
+msgid "What they can do"
+msgstr "Ce qu'il peut faire"
+
+msgid "Anyone, no sign-in: reads the public pages and votes with a survey's link."
+msgstr "N'importe qui, sans connexion : lit les pages publiques et vote avec le lien d'un sondage."
+
+msgid "Manages their teams and their surveys, reads their morale and comments."
+msgstr "Gère ses équipes et leurs sondages, lit leur moral et leurs commentaires."
+
+msgid "Teams administrator"
+msgstr "Administrateur des équipes"
+
+msgid "Changes the settings of any team, Export/Import included; the surveys stay their owners'."
+msgstr "Modifie les paramètres de toute équipe, Exporter/Importer compris ; les sondages restent à leurs propriétaires."
+
+msgid "Department owner"
+msgstr "Propriétaire du département"
+
+msgid "Combines teams into a department and follows its morale."
+msgstr "Regroupe des équipes en un département et suit son moral."
+
+msgid "Departments administrator"
+msgstr "Administrateur des départements"
+
+msgid "Changes any department."
+msgstr "Modifie tout département."
+
+msgid "Users administrator"
+msgstr "Administrateur des utilisateurs"
+
+msgid "Activates the new accounts."
+msgstr "Active les nouveaux comptes."
+
+msgid "Site administrator"
+msgstr "Administrateur"
+
+msgid "The service's settings, its messages, and the log of the AI assistants' access."
+msgstr "Les paramètres du service, ses messages, et le journal des accès des assistants IA."
+
+msgid "Today: PHP 8.4, Slim 4, Twig 3, Bulma 1 and MySQL 8.4, on AWS."
+msgstr "Aujourd'hui : PHP 8.4, Slim 4, Twig 3, Bulma 1 et MySQL 8.4, sur AWS."
+
+msgid "The app speaks English and French; the vote page, 8 languages."
+msgstr "L'application parle anglais et français ; la page de vote, 8 langues."
+
+msgid "Translate the vote page with %s, the rest of the app with %s."
+msgstr "Traduis la page de vote avec %s, le reste de l'application avec %s."
+
+msgid "And the file is named after its template: %s or %s."
+msgstr "Et le fichier porte le nom de son modèle : %s ou %s."
+
+msgid "%s: what SmileAgile keeps, the cookies, your rights."
+msgstr "%s : ce que SmileAgile conserve, les cookies, tes droits."
+
+msgid "Built for Scrum Masters, hence the sprints, SmileAgile fits any recurring survey: a team's settings word the question for the last sprint, the previous week, this week, or since the last survey."
+msgstr "Pensé pour les Scrum Masters, d'où les sprints, SmileAgile convient à tout sondage récurrent : les paramètres d'une équipe formulent la question pour le dernier sprint, la semaine précédente, cette semaine, ou depuis le dernier sondage."
+
+msgid "%s helps to edit the %s files, but it's no longer required: an AI assistant (an LLM) translates them with minimal corrections."
+msgstr "%s aide à éditer les fichiers %s, mais il n'est plus indispensable : un assistant IA (un LLM) les traduit, avec un minimum de corrections."
+
+msgid "Because the Git repository is not public yet, contact the author to be added as a contributor."
+msgstr "Le dépôt Git n'étant pas encore public, contacte l'auteur pour être ajouté comme contributeur."
+
+msgid "Copy the template, %s or %s, into %s, f.e. %s for Scottish Gaelic."
+msgstr "Copie le modèle, %s ou %s, dans %s, par exemple %s pour le gaélique écossais."
+
+msgid "Name it %s, whichever the template: the vote page's is a part of the app's."
+msgstr "Nomme-le %s, quel que soit le modèle : celui de la page de vote est une partie de celui de l'application."
+
+msgid "Translate it, then compile it to %s: POEdit does it when saving, else %s."
+msgstr "Traduis-le, puis compile-le en %s : POEdit le fait à l'enregistrement, sinon %s."

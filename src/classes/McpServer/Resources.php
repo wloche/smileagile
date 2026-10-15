@@ -150,11 +150,12 @@ class Resources
         $html = preg_replace(
             [
                 '#<article\b[^>]*\bclass="panel\b.*?</article>#is',                 // The page's navigation
+                '#<nav\b.*?</nav>#is',                                              // Its table of contents
                 '#<i\b[^>]*\bclass="[^"]*\bfa-([a-z0-9-]+)[^"]*"[^>]*>\s*</i>#i', // Icons: their name, f.e. [chart-line]
                 '#<a\b(?![^>]*\bhref=)[^>]*>(.*?)</a>#is',                       // Buttons without a link: their text
                 '#\b(src|href)="/(?!/)#i',                                       // Relative URLs: on the site
             ],
-            ['', '[$1]', '$1', '$1="' . $host . '/'],
+            ['', '', '[$1]', '$1', '$1="' . $host . '/'],
             $html
         );
 

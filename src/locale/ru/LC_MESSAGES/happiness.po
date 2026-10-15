@@ -1390,8 +1390,8 @@ msgstr "Для этого сайта нужен браузер с поддерж
 msgid "SmileAgile.io: Home"
 msgstr "SmileAgile.io: Главная"
 
-msgid "My organizations"
-msgstr "Мои организации"
+msgid "My departments"
+msgstr "Мои отделы"
 
 msgid "Users"
 msgstr "Пользователи"

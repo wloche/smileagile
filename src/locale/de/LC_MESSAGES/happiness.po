@@ -288,8 +288,8 @@ msgstr "Diese Website benötigt einen ES6-kompatiblen Browser, Zeit für ein Upd
 msgid "SmileAgile.io: Home"
 msgstr "SmileAgile.io: Startseite"
 
-msgid "My organizations"
-msgstr "Meine Organisationen"
+msgid "My departments"
+msgstr "Meine Abteilungen"
 
 msgid "My Profile"
 msgstr "Mein Profil"

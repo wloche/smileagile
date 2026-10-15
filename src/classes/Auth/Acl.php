@@ -220,8 +220,8 @@ class Acl extends LaminasAcl
             self::ROLE_TEAMS_OWNER => _('Scrum Master'),
             self::ROLE_TEAMS_ADMIN => _('Teams Administrator'),
 
-            self::ROLE_ORGANIZATIONS_OWNER => _('Organization Owner'),
-            self::ROLE_ORGANIZATIONS_ADMIN => _('Organizations Administrator')
+            self::ROLE_ORGANIZATIONS_OWNER => _('Department Owner'),
+            self::ROLE_ORGANIZATIONS_ADMIN => _('Departments Administrator')
         ];
     }
 

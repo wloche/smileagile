@@ -9,7 +9,7 @@ its teams with their own latest morale (hidden under 3 votes); its links.
     <header class="team-card-header">
         <h3 class="title is-5 team-card-name"><a href="/views/organizations/{{ organization.getId() }}/morale">{{ organization.getName() }}</a></h3>
         {% if mode == 'mine' %}
-        <a class="team-card-settings" href="/views/organizations/{{ organization.getId() }}" title="{% trans "Organization's settings" %}" aria-label="{% trans "Organization's settings" %}"><i class="fas fa-gear" aria-hidden="true"></i></a>
+        <a class="team-card-settings" href="/views/organizations/{{ organization.getId() }}" title="{% trans "Department's settings" %}" aria-label="{% trans "Department's settings" %}"><i class="fas fa-gear" aria-hidden="true"></i></a>
         {% endif %}
     </header>
     {% if mode != 'mine' and organization.getAttribute('owner_name') %}
