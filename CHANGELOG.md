@@ -16,9 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
 
 ### Changed
-- [#1024]: Rebranding: refresh /views/guest/about by @wloche | SEO, UX, documentation, enhancement
-- [#1023]: Rebranding: refresh /views/guest/contact (a card for the feedback, one for the bugs, LinkedIn, no more X/Twitter); the French translation reviewed page by page by @wloche | enhancement, UX
-- [#1028]: Rebranding: refresh the vote page (a focused navbar, the moods as cards, a link to the product once voted), its 8 languages completed by @wloche | enhancement, UX, votes
+- [#1024]: Rebranding: refresh the About page by @wloche | SEO, UX, documentation, enhancement
+- [#1023]: Rebranding: refresh Contact page; the French translation reviewed page by page by @wloche | enhancement, UX
+- [#1028]: Rebranding: refresh the vote page with its 8 supported languages by @wloche | enhancement, UX, votes
+- [#1032]: Rebranding: refresh the pricing page by @wloche | SEO, documentation, enhancement
 
 ## [1.4.0] - 2026-10-14
 > - Rebranding

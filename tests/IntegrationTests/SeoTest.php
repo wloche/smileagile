@@ -88,7 +88,7 @@ class SeoTest extends IntegrationTest
     #[Test]
     public function lengths(): void
     {
-        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog'] as $path) {
+        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog', '/views/guest/pricing'] as $path) {
             foreach (['en', 'fr'] as $language) {
                 $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
                 preg_match('#<title>([^<]+)</title>#', $html, $title);
