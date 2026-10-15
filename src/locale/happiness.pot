@@ -3842,8 +3842,9 @@ msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:570
 msgid ""
-"As an administrator, you see the other users' teams: read only, their owners "
-"act on their surveys."
+"As an administrator, you see the other users' teams: you can change their "
+"settings (the gear), Export/Import included; their owners act on their "
+"surveys."
 msgstr ""
 
 #: /tmp/cache/i18n/teams.morale.html.php:59

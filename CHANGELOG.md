@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
+- [#1051]: Teams: an administrator can't reach an administered team's settings nor its Export/Import by @wloche | UX, bug, teams
 
 ## [1.4.0] - 2026-10-14
 > - Rebranding

@@ -2,8 +2,8 @@
 A team's card (teams.html): its morale (the last closed survey's average, its usual range, a sparkline), its survey's
 state and the next step; its links.
 - team: the team; card: its data (Teams\Dashboard::getCards())
-- mode: "mine" (the actions), "administered" (an administrator's view: read only, the owners), "shared" (a teammate's
-  team: read only, the owners, add it to my list)
+- mode: "mine" (the actions), "administered" (an administrator's view: the settings, no survey action, the owners),
+  "shared" (a teammate's team: read only, the owners, add it to my list)
 #}
 {%- set ownership = team.getAttribute('ownership') -%}
 {%- set state = card.state ?? 'none' -%}
@@ -30,7 +30,7 @@ state and the next step; its links.
         {% else %}
         <h3 class="title is-5 team-card-name"><a href="/views/teams/{{ team.getId() }}/morale">{{ team.getName() }}</a></h3>
         {% endif %}
-        {% if mode == 'mine' %}
+        {% if mode in ['mine', 'administered'] %}
         <a class="team-card-settings" href="/views/teams/{{ team.getId() }}" title="{% trans "Team's settings" %}" aria-label="{% trans "Team's settings" %}"><i class="fas fa-gear" aria-hidden="true"></i></a>
         {% endif %}
     </header>
