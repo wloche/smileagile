@@ -9,10 +9,14 @@ namespace Charts;
 
 use Core\Exception\Runtime;
 use \Core\Settings;
-use phpDocumentor\Reflection\Types\This;
 
 /**
  * Class Grid
+ *
+ * The morale chart: a stacked bar per sprint, a segment per score (0 at the bottom, 5 at the top), as a share of the
+ * sprint's votes (100%) or as their number; above each bar, its number of votes; below, the average's trend (the
+ * averages, and their regression, dashed). Drawn as PNG or SVG ({@see FormatterGrid}). The team's morale page draws
+ * the same chart (teams.morale.js).
  *
  * @uses Votes
  * @uses Settings
@@ -30,17 +34,60 @@ final class Grid
     /** @var FormatterGrid Formatter: GD or SVG */
     protected $_formatterGrid;
 
+    /** @var int The number of bars, set by {@see draw()} */
+    private $_nbBars = 1;
+
+    /** @var int The bars' scale: 0 (percentages) or the largest number of votes, set by {@see draw()} */
+    private $_maxVotes = 0;
+
     /**
      * @todo Use \Votes\Votes::getMaxVote()
      * @var int Max vote
      */
     public const VOTE_MAX = 5;
 
+    /** @var string The bars' scales: each score's share of the votes, or their number */
+    public const SCALE_PERCENT = 'percent';
+    public const SCALE_VOTES = 'votes';
+
+    /**
+     * @var int[] The scores' colors (RGBA), as the vote page's cards: 0-1 red, 2-3 amber, 4-5 green; the further from
+     *            the middle, the stronger. Also the morale page's (common.scss, --score-N)
+     */
+    public const SCORE_COLORS = [
+        0 => 0xEF4444FF,
+        1 => 0xFCA5A5FF,
+        2 => 0xF59F0AFF,
+        3 => 0xFCD34DFF,
+        4 => 0x6EE7B7FF,
+        5 => 0x10B77FFF,
+    ];
+
+    /** @var int The text: dark grey; the grid: light grey; the trend: the brand's indigo */
+    private const TEXT_COLOR = 0x374151FF;
+    private const MUTED_COLOR = 0x6B7280FF;
+    private const GRID_COLOR = 0xE5E7EBFF;
+    private const TREND_COLOR = 0x4F46E5FF;
+
+    /** @var int The layout: the legend and the numbers of votes on top, the scale on the left, the sprints' names
+     *           below the bars, then the trend's panel */
+    private const MARGIN_TOP = 50;
+    private const MARGIN_RIGHT = 12;
+    private const MARGIN_LEFT = 44;
+    private const NAMES_HEIGHT = 24;
+    private const TREND_HEIGHT = 96;
+    private const MARGIN_BOTTOM = 10;
+
+    /** @var int The built-in fonts (GD), their SVG size: {@see Formatters\SvgGrid::text()} */
+    private const FONT_SMALL = 2;
+    private const FONT_LARGE = 3;
+
     /**
      * Grid constructor
      *
      * @param Settings $settings
      * @param \Votes\Votes $votes
+     * @param FormatterGrid $formatterGrid
      */
     public function __construct(Settings $settings, \Votes\Votes $votes, FormatterGrid $formatterGrid)
     {
@@ -48,11 +95,10 @@ final class Grid
         $this->_votes    = $votes;
         $this->_formatterGrid    = $formatterGrid;
         $this->_formatterGrid->init();
-        $this->_axis();
     }
 
     /**
-     * Get the PNG
+     * Get the image
      *
      * @return false|string
      */
@@ -72,271 +118,312 @@ final class Grid
     }
 
     /**
-     * Draw the axis
-     */
-    protected function _axis()
-    {
-        //--- Axis
-        $c = $this->_settings->axis->color;
-
-        $m = $this->_settings->grid->margin;
-        $w = $this->_settings->chart->width;
-        $h = $this->_settings->chart->height;
-        $t = $this->_settings->axis->thickness;
-        $ah = $this->_settings->axis->arrow_height;
-        $aw = $this->_settings->axis->arrow_width;
-
-        //- Votes axis
-        $this->_formatterGrid->filledRectangle($m-$t/2, $ah, $m+$t/2, $h-$m, $c);
-        //- Sprints axis
-        $this->_formatterGrid->filledRectangle($m, $h-$m-$t/2, $w-$ah, $h-$m+$t/2, $c);
-
-        //--- Grid
-        $ep = $this->_settings->grid->extra_pixels;
-        $c = $this->_settings->grid->color;
-
-        //- Sprints grid
-        for ($sp = 1; $sp <= $this->_votes->getNbSurveys(); ++$sp) {
-            $this->_formatterGrid->line($this->_getAbs($sp), 0, $this->_getAbs($sp), $h-$m + $ep, $c);
-        }
-
-        //- Votes grid
-        for ($v = 1; $v <= self::VOTE_MAX; ++$v) {
-            $this->_formatterGrid->line($m - $ep, $this->_getOrd($v), $w, $this->_getOrd($v), $c);
-        }
-
-        //--- Arrows
-
-        //- Sprint arrow
-        $x0 = $w-1;
-        $y0 = $h-$m;
-
-        $points = [
-            [$x0-$ah, $y0-$aw], // x1, y1
-            [$x0,     $y0],     // x2, y2
-            [$x0-$ah, $y0+$aw], // x3, y3
-        ];
-        $this->_formatterGrid->filledPolygon($points, $c);
-
-        //- Votes arrow
-        $x0 = $m;
-        $y0 = 0;
-
-        $points = [
-            [$x0-$aw, $y0+$ah], // x1, y1
-            [$x0,     $y0],     // x2, y2
-            [$x0+$aw, $y0+$ah], // x3, y3
-        ];
-        $this->_formatterGrid->filledPolygon($points, $c);
-    }
-
-    /**
-     * Get X based on the sprint
+     * Draw the chart
      *
-     * @param int $sprint 1-10
-     *
-     * @return int
+     * @param array $sprintNames The sprints' labels, by rank (1: the oldest)
+     * @param string $scale {@see SCALE_PERCENT} or {@see SCALE_VOTES}
      */
-    protected function _getAbs($sprint): int
+    public function draw(array $sprintNames, string $scale = self::SCALE_PERCENT): void
     {
-        $numSp = $this->_votes->getNbSurveys();
-        if ($sprint > $numSp || $sprint < 0) {
-            throw new \OutOfBoundsException("Sprint must be between 0 and $numSp");
-        }
-
-        $m = $this->_settings->grid->margin;
-        $w = $this->_settings->chart->width;
-
-        return (int) (($w - $m) * ($sprint - .5) / $numSp) + $m;
-    }
-
-    /**
-     * Get Y given a vote
-     *
-     * @param int $vote 0-{VOTE_MAX}
-     *
-     * @return int
-     */
-    protected function _getOrd($vote)
-    {
-//        if ($vote > self::VOTE_MAX || $vote < 0) {
-//            throw new OutOfBoundsException('Vote must be between 0 and ' . self::VOTE_MAX);
-//        }
-
-        $m = $this->_settings->grid->margin;
-        $h = $this->_settings->chart->height;
-
-        return $h - $m - (int) (($h - $m) * $vote / (self::VOTE_MAX + .5));
-    }
-
-
-    /**
-     * Draw a Vote (bubble)
-     *
-     * @param int $sprint Sprint [1-10]
-     * @param int $vote Score [0-5]
-     * @param int $num How many votes
-     */
-    protected function drawVote($sprint, $vote, $num)
-    {
-        $maxVotes = $this->_votes->getMaxOverall();
-        $multiplier = $num * 2 / $maxVotes;
-
-        $numSp = $this->_votes->getNbSurveys();
-
-        $m = $this->_settings->grid->margin;
-        $w = $this->_settings->chart->width;
-        $h = $this->_settings->chart->height;
-
-        $width = (int) (($w - $m) * .5 / $numSp) + $m;
-        $height = (int) (($h - $m) / (self::VOTE_MAX + .5));
-
-        $this->_formatterGrid->gradientEllipseAlpha(
-            $this->_getAbs($sprint), $this->_getOrd($vote),
-            $width * $multiplier, $height * $multiplier,
-            $this->_settings->votes->inside_color, $this->_settings->votes->outside_color
-        );
-
-        $tc = $this->_settings->votes->text_color;
-        $ts = $this->_settings->votes->text_size;
-
-        $this->_formatterGrid->text($ts, $this->_getAbs($sprint)-$ts/2, $this->_getOrd($vote)-$ts, $num, $tc);
-    }
-
-    /**
-     * Draw the sprint labels
-     *
-     * @param array $sprintNames Sprint names
-     */
-    protected function drawSprints(array $sprintNames)
-    {
-        $tc = $this->_settings->axis->sprints->text_color;
-        $ts = $this->_settings->axis->sprints->text_size;
-        $h  = $this->_settings->chart->height;
-
-        $oneCharWidth  = ImageFontWidth($ts);
-        $oneCharHeight = ImageFontHeight($ts);
-
-        //- Sprints grid
-        $nbSprints = min(count($sprintNames), $this->_votes->getNbSurveys());
-        for ($sp = 1; $sp <= $nbSprints; ++$sp) {
-            $this->_formatterGrid->text($ts, $this->_getAbs($sp)-$oneCharWidth*strlen($sprintNames[$sp])/2, $h-$oneCharHeight, $sprintNames[$sp], $tc);
-        }
-    }
-
-    /**
-     * Draw scale
-     */
-    protected function drawScale()
-    {
-        $tc = $this->_settings->axis->votes->text_color;
-        $tcs = $this->_settings->axis->votes->shadow_text_color;
-        $ts = $this->_settings->axis->votes->text_size;
-
-        for ($v = 0; $v <= self::VOTE_MAX; ++$v) {
-            $this->_formatterGrid->text($ts, 2, $this->_getOrd($v)-$ts, $v, $tc);
-            $this->_formatterGrid->text($ts, 2+1, $this->_getOrd($v)-$ts+1, $v, $tcs);
-        }
-    }
-
-    /**
-     * Draw the average
-     */
-    public function drawAverage()
-    {
+        $this->_nbBars = $this->getNbSprints($sprintNames);
+        $aggregated = $this->_votes->getAggregatedPerSprint();
         $averages = $this->_votes->getAverages();
-        $prevAvg = 0;
 
-        $cUp = $this->_settings->average->color_up;
-        $cDown = $this->_settings->average->color_down;
-
-        $t = $this->_settings->average->thickness;
-        $pt = $this->_settings->average->pin_thickness;
-
-        foreach ($averages as $sp => $avg) {
-            if ($avg === null) {
-                continue;
+        $this->_maxVotes = 0;
+        if ($scale === self::SCALE_VOTES) {
+            $max = 1;
+            for ($sprint = 1; $sprint <= $this->_nbBars; ++$sprint) {
+                $max = max($max, array_sum($aggregated[$sprint] ?? []));
             }
+            $this->_maxVotes = self::niceMax($max);
+        }
 
-            $c = ($prevAvg <= $avg) ? $cUp : $cDown;
-            if ($sp > 1 && null !== $prevAvg && null !== $avg) {
-                for ($i = 0; $i < $t; ++$i) {
-                    $this->_formatterGrid->line(
-                        $this->_getAbs($sp - 1), $this->_getOrd($prevAvg) + $i,
-                        $this->_getAbs($sp), $this->_getOrd($avg) + $i,
-                        $c
-                    );
+        $this->drawLegend();
+        $this->drawScale();
+        for ($sprint = 1; $sprint <= $this->_nbBars; ++$sprint) {
+            $this->drawSprint($sprint, $aggregated[$sprint] ?? [], (string) ($sprintNames[$sprint] ?? ''));
+        }
+        $this->drawTrend(array_slice($averages, 0, $this->_nbBars, true));
+    }
+
+    /**
+     * The number of bars: the sprints with a name (a team with 3 surveys: 3 bars, not 10)
+     *
+     * @param array $sprintNames
+     * @return int
+     */
+    private function getNbSprints(array $sprintNames): int
+    {
+        $nb = $this->_votes->getNbSurveys();
+        if (count($sprintNames) > 0) {
+            $nb = min($nb, max(array_keys($sprintNames)));
+        }
+
+        return max(1, $nb);
+    }
+
+    /**
+     * A round top for the scale of the numbers of votes: 4 steps of 1, 2, 5, 10, 20...
+     *
+     * @param int $max The largest number of votes
+     * @return int
+     */
+    public static function niceMax(int $max): int
+    {
+        $step = 1;
+        foreach ([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000] as $step) {
+            if ($step * 4 >= $max) {
+                break;
+            }
+        }
+
+        return $step * 4;
+    }
+
+    /**
+     * The legend, on top: a square per score
+     */
+    private function drawLegend(): void
+    {
+        $x = self::MARGIN_LEFT;
+        foreach (self::SCORE_COLORS as $score => $color) {
+            $this->_formatterGrid->filledRectangle($x, 8, $x + 12, 20, $color);
+            $this->_formatterGrid->text(self::FONT_SMALL, $x + 16, 7, (string) $score, self::TEXT_COLOR);
+            $x += 36;
+        }
+    }
+
+    /**
+     * The bars' scale: 0% to 100% or 0 to the round top of the numbers of votes, a line every quarter
+     */
+    private function drawScale(): void
+    {
+        $w = $this->_settings->chart->width;
+        for ($quarter = 0; $quarter <= 4; ++$quarter) {
+            $y = $this->getY($quarter / 4);
+            $this->_formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
+            $label = $this->_maxVotes
+                ? (string) ($this->_maxVotes * $quarter / 4)
+                : ($quarter * 25) . '%';
+            $this->_formatterGrid->text(
+                self::FONT_SMALL,
+                self::MARGIN_LEFT - 6 - $this->textWidth(self::FONT_SMALL, $label), $y - 6,
+                $label, self::MUTED_COLOR
+            );
+        }
+    }
+
+    /**
+     * A sprint: its stacked bar, its number of votes above, its name below
+     *
+     * @param int $sprint Its rank, from 1
+     * @param array $votes Score => number of votes
+     * @param string $name
+     */
+    private function drawSprint(int $sprint, array $votes, string $name): void
+    {
+        $center = $this->getX($sprint);
+        $half = (int) min(30, $this->getSlotWidth() * .3);
+
+        $total = array_sum($votes);
+        if ($total > 0) {
+            //--- From the bottom (0) to the top (5): each score's share, or number; the last one closes the bar (no
+            //--- rounding gap)
+            $height = $this->_maxVotes ? $total / $this->_maxVotes : 1;
+            $bottom = $this->getY(0);
+            $cumulated = 0;
+            foreach (self::SCORE_COLORS as $score => $color) {
+                $n = $votes[$score] ?? 0;
+                if ($n === 0) {
+                    continue;
                 }
+                $cumulated += $n;
+                $top = $this->getY($height * $cumulated / $total);
+                $this->_formatterGrid->filledRectangle($center - $half, $top, $center + $half, $bottom, $color);
+                $bottom = $top;
             }
 
-            if (null !== $avg) {
-                $this->_formatterGrid->filledRectangle(
-                    $this->_getAbs($sp) - $pt/2, $this->_getOrd($avg) - $pt/2,
-                    $this->_getAbs($sp) + $pt/2, $this->_getOrd($avg) + $pt/2,
-                    $c
+            $count = 'n=' . $total;
+            $this->_formatterGrid->text(
+                self::FONT_SMALL, $center - (int) ($this->textWidth(self::FONT_SMALL, $count) / 2), $this->getY($height) - 16,
+                $count, self::MUTED_COLOR
+            );
+        } else {
+            //--- No vote: a dash in the middle
+            $this->_formatterGrid->text(self::FONT_LARGE, $center - 3, $this->getY(.1) - 7, '-', self::MUTED_COLOR);
+        }
+
+        //--- Its name, below; shortened to its slot
+        $maxChars = max(3, (int) ($this->getSlotWidth() / ImageFontWidth(self::FONT_SMALL)) - 1);
+        if (mb_strlen($name) > $maxChars) {
+            $name = mb_substr($name, 0, $maxChars - 1) . '.';
+        }
+        $this->_formatterGrid->text(
+            self::FONT_SMALL, $center - (int) ($this->textWidth(self::FONT_SMALL, $name) / 2), $this->getY(0) + 6,
+            $name, self::TEXT_COLOR
+        );
+    }
+
+    /**
+     * The average's trend, below the bars: the averages (0 to 5), a line between the sprints with votes, and their
+     * linear regression, dashed
+     *
+     * @param array $averages Rank => average, null without votes
+     */
+    private function drawTrend(array $averages): void
+    {
+        $w = $this->_settings->chart->width;
+
+        //--- Its scale: 0 to 5, a line at 0, 2.5 and 5
+        foreach ([0, 2.5, 5] as $value) {
+            $y = $this->getTrendY($value);
+            $this->_formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
+            $label = (string) $value;
+            $this->_formatterGrid->text(
+                self::FONT_SMALL, self::MARGIN_LEFT - 6 - $this->textWidth(self::FONT_SMALL, $label), $y - 6,
+                $label, self::MUTED_COLOR
+            );
+        }
+
+        //--- The regression, dashed: the averages' direction
+        $regression = self::regression($averages);
+        if ($regression !== null) {
+            [$slope, $intercept] = $regression;
+            $first = array_key_first($averages);
+            $last = array_key_last($averages);
+            $x1 = $this->getX($first);
+            $x2 = $this->getX($last);
+            $y1 = $this->getTrendY($intercept + $slope * $first);
+            $y2 = $this->getTrendY($intercept + $slope * $last);
+            $length = sqrt(($x2 - $x1) ** 2 + ($y2 - $y1) ** 2);
+            for ($d = 0; $d < $length; $d += 10) {
+                $e = min($length, $d + 5);
+                $this->_formatterGrid->line(
+                    (int) ($x1 + ($x2 - $x1) * $d / $length), (int) ($y1 + ($y2 - $y1) * $d / $length),
+                    (int) ($x1 + ($x2 - $x1) * $e / $length), (int) ($y1 + ($y2 - $y1) * $e / $length),
+                    self::MUTED_COLOR
                 );
             }
-
-            $prevAvg = $avg;
         }
-    }
 
-    /**
-     * Draw the deviation
-     */
-    public function drawDeviation()
-    {
-        $deviations = $this->_votes->getDeviations();
-        $trends = $this->_votes->getTrend();
-
-        $c  = $this->_settings->trend->color;
-        $cp = $this->_settings->trend->bg_color;
-        $pt = $this->_settings->trend->pin_thickness;
-
-        foreach ($trends as $sp => $trend) {
-            if ($deviations[$sp] === null) {
+        //--- The averages: a line (2 pixels) between the sprints with votes, a point and its value each
+        $previous = null;
+        foreach ($averages as $sprint => $average) {
+            if ($average === null) {
                 continue;
             }
-            $this->_formatterGrid->filledRectangle(
-                $this->_getAbs($sp) - $pt/2, $this->_getOrd($trend['a']) - $pt/2,
-                $this->_getAbs($sp) + $pt/2, $this->_getOrd($trend['a']) + $pt/2,
-                $c
+            $x = $this->getX($sprint);
+            $y = $this->getTrendY($average);
+            if ($previous !== null) {
+                [$px, $py] = $previous;
+                $this->_formatterGrid->line($px, $py, $x, $y, self::TREND_COLOR);
+                $this->_formatterGrid->line($px, $py + 1, $x, $y + 1, self::TREND_COLOR);
+            }
+            $previous = [$x, $y];
+        }
+        foreach ($averages as $sprint => $average) {
+            if ($average === null) {
+                continue;
+            }
+            $x = $this->getX($sprint);
+            $y = $this->getTrendY($average);
+            $this->_formatterGrid->filledRectangle($x - 3, $y - 3, $x + 3, $y + 3, self::TREND_COLOR);
+            $label = number_format($average, 1);
+            $this->_formatterGrid->text(
+                self::FONT_LARGE, $x - (int) ($this->textWidth(self::FONT_LARGE, $label) / 2), $y - 19,
+                $label, self::TEXT_COLOR
             );
-
-            if ($sp < count($trends) && $deviations[$sp + 1] !== null) {
-                $points = [
-                    [$this->_getAbs($sp), $this->_getOrd($trend['a'] + $deviations[$sp])],// x1, y1
-                    [$this->_getAbs($sp + 1), $this->_getOrd($trends[$sp + 1]['a'] + $deviations[$sp + 1])],// x2, y2
-                    [$this->_getAbs($sp + 1), $this->_getOrd($trends[$sp + 1]['a'] - $deviations[$sp + 1])],// x2, y2
-                    [$this->_getAbs($sp), $this->_getOrd($trend['a'] - $deviations[$sp])],// x4, y4
-                ];
-
-                $this->_formatterGrid->filledPolygon($points, $cp);
-            }
         }
     }
 
     /**
-     * Draw the labels on axis
+     * The least squares line of the averages, the sprints without votes left out
      *
-     * @param array $sprintNames Sprint names
+     * @param array $averages Rank => average, null without votes
+     * @return float[]|null [slope, intercept], null with less than 2 averages
      */
-    public function drawLabels(array $sprintNames)
+    public static function regression(array $averages): ?array
     {
-        $this->drawSprints($sprintNames);
-        $this->drawScale();
+        $points = array_filter($averages, fn ($average) => $average !== null);
+        $n = count($points);
+        if ($n < 2) {
+            return null;
+        }
+
+        $meanX = array_sum(array_keys($points)) / $n;
+        $meanY = array_sum($points) / $n;
+        $covariance = 0;
+        $variance = 0;
+        foreach ($points as $x => $y) {
+            $covariance += ($x - $meanX) * ($y - $meanY);
+            $variance += ($x - $meanX) ** 2;
+        }
+        $slope = $covariance / $variance;
+
+        return [$slope, $meanY - $slope * $meanX];
     }
 
     /**
-     * Draw the votes (bubbles)
+     * The width of a sprint's slot
+     *
+     * @return float
      */
-    public function drawVotes()
+    private function getSlotWidth(): float
     {
-        foreach ($this->_votes->getAggregatedPerSprint() as $sprint => $votes) {
-            foreach ($votes as $happiness => $n) {
-                $this->drawVote($sprint, $happiness, $n);
-            }
-        }
+        $w = $this->_settings->chart->width;
+
+        return ($w - self::MARGIN_LEFT - self::MARGIN_RIGHT) / $this->_nbBars;
+    }
+
+    /**
+     * X of a sprint: the middle of its slot
+     *
+     * @param int $sprint Its rank, from 1
+     * @return int
+     */
+    private function getX(int $sprint): int
+    {
+        return (int) (self::MARGIN_LEFT + $this->getSlotWidth() * ($sprint - .5));
+    }
+
+    /**
+     * Y of a bar's height
+     *
+     * @param float $share 0 to 1: of 100%, or of the scale's top
+     * @return int
+     */
+    private function getY(float $share): int
+    {
+        $bottom = $this->_settings->chart->height - self::MARGIN_BOTTOM - self::TREND_HEIGHT - self::NAMES_HEIGHT;
+
+        return (int) round($bottom - ($bottom - self::MARGIN_TOP) * $share);
+    }
+
+    /**
+     * Y of an average, in the trend's panel
+     *
+     * @param float $average 0 to 5
+     * @return int
+     */
+    private function getTrendY(float $average): int
+    {
+        $bottom = $this->_settings->chart->height - self::MARGIN_BOTTOM;
+        //--- Room for the values above the points
+        $top = $bottom - self::TREND_HEIGHT + 22;
+
+        return (int) round($bottom - ($bottom - $top) * max(0, min(self::VOTE_MAX, $average)) / self::VOTE_MAX);
+    }
+
+    /**
+     * A text's width with a built-in font
+     *
+     * @param int $font
+     * @param string $text
+     * @return int
+     */
+    private function textWidth(int $font, string $text): int
+    {
+        return ImageFontWidth($font) * mb_strlen($text);
     }
 
 }

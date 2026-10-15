@@ -56,6 +56,9 @@ class Routes extends Abstracts
             ->setArgument('permission', 'teams.canReadOwn');
 
         //- Chart
+        /* @uses ChartsViewsController::morale() */
+        $group->get('/teams/{team_id:[0-9]+}/morale', ChartsViewsController::class . ':morale')
+            ->setArgument('permission', 'teams.canReadOwn');
         /* @uses ChartsViewsController::drawByToken() */
         $group->get('/teams/{team_id:[0-9]+}/chart/token/{token}', ChartsViewsController::class . ':drawByToken')
             ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST);
