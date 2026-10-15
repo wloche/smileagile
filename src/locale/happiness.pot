@@ -2346,7 +2346,7 @@ msgid "My teams"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:142
-#: /tmp/cache/i18n/organization.html.php:287
+#: /tmp/cache/i18n/organization.html.php:289
 #: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/survey.html.php:268
 #: /tmp/cache/i18n/team.html.php:420 /tmp/cache/i18n/user.html.php:653
 #: /tmp/cache/i18n/user.html.php:699 /tmp/cache/i18n/users.auth.html.php:178
@@ -3152,49 +3152,53 @@ msgid "Chart's settings"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:135
+msgid "How the surveys are dated"
+msgstr ""
+
+#: /tmp/cache/i18n/organization.html.php:138
 msgid "Number of days shifting:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:143
+#: /tmp/cache/i18n/organization.html.php:145
 msgid "Number of days to apply for the shift"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:150
+#: /tmp/cache/i18n/organization.html.php:152
 msgid ""
 "The surveys are dated by the day they open. This number of days is taken off "
 "that date to pick their week: with 3, a survey opened from Monday to "
 "Wednesday counts in the previous week."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:154
+#: /tmp/cache/i18n/organization.html.php:156
 msgid "The day shift for the chart is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:164
+#: /tmp/cache/i18n/organization.html.php:166
 msgid "Number of weeks to aggregate:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:201 /tmp/cache/i18n/team.html.php:179
+#: /tmp/cache/i18n/organization.html.php:203 /tmp/cache/i18n/team.html.php:179
 msgid "Filename for the chart:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:209
+#: /tmp/cache/i18n/organization.html.php:211
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:220
+#: /tmp/cache/i18n/organization.html.php:222
 msgid "Attached teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:232 /tmp/cache/i18n/user.html.php:501
+#: /tmp/cache/i18n/organization.html.php:234 /tmp/cache/i18n/user.html.php:501
 msgid "Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:271
+#: /tmp/cache/i18n/organization.html.php:273
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:282
+#: /tmp/cache/i18n/organization.html.php:284
 #: /tmp/cache/i18n/survey.html.php:261 /tmp/cache/i18n/team.html.php:415
 #: /tmp/cache/i18n/teams.html.php:228 /tmp/cache/i18n/user.html.php:648
 #: /tmp/cache/i18n/user.html.php:661

@@ -4483,3 +4483,6 @@ msgstr ""
 "Les sondages sont datés du jour de leur ouverture. Ce nombre de jours est "
 "retiré de cette date pour choisir leur semaine : avec 3, un sondage ouvert du "
 "lundi au mercredi compte dans la semaine précédente."
+
+msgid "How the surveys are dated"
+msgstr "Comment les sondages sont datés"

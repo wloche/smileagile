@@ -11,6 +11,16 @@ class Organization {
             }
         );
 
+        //--- The day shift's help, shown and hidden by its icon (in the label: no focus on the input)
+        $("#day_shift-info").on("click keydown", function (event) {
+            if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
+                return;
+            }
+            event.preventDefault();
+            const help = $("#day_shift-help").toggleClass("is-hidden");
+            $(this).attr("aria-expanded", help.hasClass("is-hidden") ? "false" : "true");
+        });
+
         $('.input[data-validate="require"]').keyup(function (event) {
             const notEmpty = new Organization().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
