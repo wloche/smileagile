@@ -73,7 +73,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:141
 msgid "Read more about this product"
-msgstr ""
+msgstr "इस उत्पाद के बारे में और पढ़ें"
 
 #: /tmp/cache/i18n/vote.html.php:149
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
@@ -110,3 +110,156 @@ msgstr "गोपनीयता नीति"
 
 msgid "Terms and conditions"
 msgstr "नियम और शर्तें"
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "आपका वोट 100% गुमनाम है। किसी खाते की ज़रूरत नहीं।"
+
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr "भेजने के बाद, यह वोट आपके पिछले वोट की जगह ले लेगा।"
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "आपका वोट गुमनाम रूप से आपकी टीम के परिणामों में जोड़ दिया गया।"
+
+msgid "Trophy"
+msgstr "ट्रॉफी"
+
+msgid "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!"
+msgstr "बधाई हो! आप सबसे पहले वोट करने वाले हैं। अपनी अच्छी तरह कमाई गई ट्रॉफी के बारे में सबको बताएं!"
+
+msgid "Medal"
+msgstr "पदक"
+
+msgid "Yahoo, you got the second place today, spread the word about your well deserved second place!"
+msgstr "वाह, आज आपको दूसरा स्थान मिला, अपने अच्छी तरह कमाए गए दूसरे स्थान के बारे में सबको बताएं!"
+
+msgid "Award"
+msgstr "पुरस्कार"
+
+msgid "That was close, you complete the podium today, congrats! Spread the word on how you were so close!"
+msgstr "बस थोड़ा सा! आज आपने पोडियम पूरा किया, बधाई हो! सबको बताएं कि आप कितने करीब थे!"
+
+msgid "Have you misclicked? No worries, use this link: "
+msgstr "गलत क्लिक हो गया? कोई बात नहीं, यह लिंक इस्तेमाल करें: "
+
+msgid "Re-vote"
+msgstr "फिर से वोट करें"
+
+msgid "Want to track the morale of your own team?"
+msgstr "क्या आप अपनी टीम का मनोबल ट्रैक करना चाहते हैं?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile स्क्रम मास्टर्स के लिए एक सरल, गुमनाम टूल है: टीम का मनोबल, हर स्प्रिंट में, और बेहतर रेट्रोस्पेक्टिव।"
+
+msgid "Discover SmileAgile"
+msgstr "SmileAgile को जानें"
+
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
+msgstr "1. 0 से 5 के पैमाने पर, पिछले हफ़्ते आप कितने खुश थे?"
+
+msgid "1. On a scale of 0 to 5, how happy are you with this week?"
+msgstr "1. 0 से 5 के पैमाने पर, आप इस हफ़्ते से कितने खुश हैं?"
+
+msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr "1. 0 से 5 के पैमाने पर, पिछले सर्वेक्षण के बाद से आप कितने खुश हैं?"
+
+msgid "2. What happened the previous week that made you feel that way?"
+msgstr "2. पिछले हफ़्ते क्या हुआ जिसने आपको ऐसा महसूस कराया?"
+
+msgid "2. What happened this week that made you feel that way?"
+msgstr "2. इस हफ़्ते क्या हुआ जिसने आपको ऐसा महसूस कराया?"
+
+msgid "2. What happened since the last survey that made you feel that way?"
+msgstr "2. पिछले सर्वेक्षण के बाद से क्या हुआ जिसने आपको ऐसा महसूस कराया?"
+
+msgid "(optional)"
+msgstr "(वैकल्पिक)"
+
+msgid "The comment is too long: 500 chars max are permitted."
+msgstr "टिप्पणी बहुत लंबी है: अधिकतम 500 अक्षरों की अनुमति है।"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile: स्क्रम मास्टर्स के लिए टीम का मनोबल"
+
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
+msgstr "SmileAgile: अपनी एजाइल टीम की खुशी पर नज़र रखें"
+
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "टीम की संतुष्टि के रुझानों से कर्मचारियों को बनाए रखना और जोड़े रखना"
+
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
+msgstr "इस वेबसाइट के लिए ES6 संगत ब्राउज़र चाहिए, अब अपडेट करने का समय है!"
+
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io: होम"
+
+msgid "Documentation"
+msgstr "दस्तावेज़ीकरण"
+
+msgid "Pricing"
+msgstr "मूल्य"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "Contact"
+msgstr "संपर्क"
+
+msgid "My teams"
+msgstr "मेरी टीमें"
+
+msgid "My organizations"
+msgstr "मेरे संगठन"
+
+msgid "Users"
+msgstr "उपयोगकर्ता"
+
+msgid "My Profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "Get Started Free"
+msgstr "मुफ़्त में शुरू करें"
+
+msgid "Log in"
+msgstr "लॉग इन"
+
+msgid "Maintenance"
+msgstr "रखरखाव"
+
+msgid "A maintenance is on its way. The service is in read only mode so you should not loose any data."
+msgstr "रखरखाव चल रहा है। सेवा केवल पढ़ने के मोड में है, इसलिए आपका कोई डेटा नहीं खोना चाहिए।"
+
+msgid "Changelog"
+msgstr "बदलाव सूची"
+
+msgid "FAQ"
+msgstr "अक्सर पूछे जाने वाले प्रश्न"
+
+msgid "German"
+msgstr "जर्मन"
+
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+msgid "Spanish"
+msgstr "स्पेनिश"
+
+msgid "French"
+msgstr "फ़्रेंच"
+
+msgid "Hindi"
+msgstr "हिन्दी"
+
+msgid "Russian"
+msgstr "रूसी"
+
+msgid "Serbian"
+msgstr "सर्बियाई"
+
+msgid "Time to go voting!"
+msgstr "वोट करने का समय!"

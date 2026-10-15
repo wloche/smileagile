@@ -4129,3 +4129,21 @@ msgstr "Engagement de réponse"
 
 msgid "I read these channels myself: expect an answer within 24 to 48 hours."
 msgstr "Je consulte ces canaux moi-même : attends-toi à une réponse sous 24 à 48 heures."
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "Ton vote est 100 % anonyme. Aucun compte nécessaire."
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "Ton vote a été ajouté anonymement aux résultats de ton équipe."
+
+msgid "Want to track the morale of your own team?"
+msgstr "Envie de suivre le moral de ta propre équipe ?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile est un outil simple et anonyme pour les Scrum Masters : le moral de l'équipe, sprint après sprint, et de meilleures rétrospectives."
+
+msgid "Discover SmileAgile"
+msgstr "Découvrir SmileAgile"
+
+msgid "(optional)"
+msgstr "(facultatif)"

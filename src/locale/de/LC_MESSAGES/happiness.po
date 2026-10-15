@@ -71,7 +71,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:138
 msgid "Read more about this product"
-msgstr ""
+msgstr "Mehr über dieses Produkt erfahren"
 
 #: /tmp/cache/i18n/vote.html.php:150
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
@@ -113,11 +113,11 @@ msgstr "Einen Kommentar hinzufügen..."
 
 #: /tmp/cache/i18n/vote.html.php:263
 msgid "The comment is too long: 500 chars max are permitted."
-msgstr ""
+msgstr "Der Kommentar ist zu lang: maximal 500 Zeichen sind erlaubt."
 
 #: /tmp/cache/i18n/vote.html.php:279
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #: /tmp/cache/i18n/vote.html.php:288
 msgid "Vote"
@@ -129,15 +129,15 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:182
 msgid "Documentation"
-msgstr ""
+msgstr "Dokumentation"
 
 #: /tmp/cache/i18n/layout.html.php:193
 msgid "My teams"
-msgstr ""
+msgstr "Meine Teams"
 
 #: /tmp/cache/i18n/layout.html.php:207
 msgid "Users"
-msgstr ""
+msgstr "Benutzer"
 
 #: /tmp/cache/i18n/layout.html.php:218
 msgid "More"
@@ -145,15 +145,15 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:226
 msgid "Pricing"
-msgstr ""
+msgstr "Preise"
 
 #: /tmp/cache/i18n/layout.html.php:232
 msgid "About"
-msgstr ""
+msgstr "Über"
 
 #: /tmp/cache/i18n/layout.html.php:238
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #: /tmp/cache/i18n/layout.html.php:245
 msgid "Report an issue"
@@ -161,7 +161,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:266
 msgid "Log out"
-msgstr ""
+msgstr "Abmelden"
 
 #: /tmp/cache/i18n/layout.html.php:275
 msgid "Sign up"
@@ -169,7 +169,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:281
 msgid "Log in"
-msgstr ""
+msgstr "Anmelden"
 
 #: /tmp/cache/i18n/layout.html.php:336
 #: /tmp/cache/i18n/emails/layout.html.php:111
@@ -178,31 +178,31 @@ msgstr "von"
 
 #: /tmp/cache/i18n/layout.html.php:356
 msgid "German"
-msgstr ""
+msgstr "Deutsch"
 
 #: /tmp/cache/i18n/layout.html.php:362
 msgid "English"
-msgstr ""
+msgstr "Englisch"
 
 #: /tmp/cache/i18n/layout.html.php:369
 msgid "Spanish"
-msgstr ""
+msgstr "Spanisch"
 
 #: /tmp/cache/i18n/layout.html.php:375
 msgid "French"
-msgstr ""
+msgstr "Französisch"
 
 #: /tmp/cache/i18n/layout.html.php:382
 msgid "Hindi"
-msgstr ""
+msgstr "Hindi"
 
 #: /tmp/cache/i18n/layout.html.php:386
 msgid "Russian"
-msgstr ""
+msgstr "Russisch"
 
 #: /tmp/cache/i18n/layout.html.php:390
 msgid "Serbian"
-msgstr ""
+msgstr "Serbisch"
 
 #. #928: who reads the comments, near the comment field of the vote page and in the documentation
 #: /tmp/cache/i18n/guest.documentation.html.php:197
@@ -215,3 +215,99 @@ msgstr "Datenschutzerklärung"
 
 msgid "Terms and conditions"
 msgstr "Nutzungsbedingungen"
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "Ihre Stimme ist zu 100 % anonym. Kein Konto erforderlich."
+
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr "Nach dem Absenden ersetzt diese Stimme Ihre vorherige Stimme."
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "Ihre Stimme wurde anonym zu den Ergebnissen Ihres Teams hinzugefügt."
+
+msgid "Trophy"
+msgstr "Pokal"
+
+msgid "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!"
+msgstr "Glückwunsch! Sie haben als Erste(r) abgestimmt. Erzählen Sie von Ihrem wohlverdienten Pokal!"
+
+msgid "Medal"
+msgstr "Medaille"
+
+msgid "Yahoo, you got the second place today, spread the word about your well deserved second place!"
+msgstr "Juhu, heute haben Sie den zweiten Platz erreicht. Erzählen Sie von Ihrem wohlverdienten zweiten Platz!"
+
+msgid "Award"
+msgstr "Auszeichnung"
+
+msgid "That was close, you complete the podium today, congrats! Spread the word on how you were so close!"
+msgstr "Das war knapp: Sie vervollständigen heute das Podium, Glückwunsch! Erzählen Sie, wie knapp es war!"
+
+msgid "Have you misclicked? No worries, use this link: "
+msgstr "Verklickt? Kein Problem, nutzen Sie diesen Link: "
+
+msgid "Re-vote"
+msgstr "Erneut abstimmen"
+
+msgid "Want to track the morale of your own team?"
+msgstr "Möchten Sie die Stimmung Ihres eigenen Teams verfolgen?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile ist ein einfaches, anonymes Tool für Scrum Master: die Stimmung des Teams, Sprint für Sprint, und bessere Retrospektiven."
+
+msgid "Discover SmileAgile"
+msgstr "SmileAgile entdecken"
+
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
+msgstr "1. Auf einer Skala von 0 bis 5: Wie glücklich waren Sie in der vergangenen Woche?"
+
+msgid "2. What happened the previous week that made you feel that way?"
+msgstr "2. Was ist in der vergangenen Woche passiert, dass Sie sich so fühlen?"
+
+msgid "2. What happened this week that made you feel that way?"
+msgstr "2. Was ist diese Woche passiert, dass Sie sich so fühlen?"
+
+msgid "2. What happened since the last survey that made you feel that way?"
+msgstr "2. Was ist seit der letzten Umfrage passiert, dass Sie sich so fühlen?"
+
+msgid "(optional)"
+msgstr "(optional)"
+
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile: Teamstimmung für Scrum Master"
+
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
+msgstr "SmileAgile: Behalten Sie die Zufriedenheit Ihres agilen Teams im Blick"
+
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "Mitarbeiterbindung und Engagement durch die Trends der Teamzufriedenheit"
+
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
+msgstr "Diese Website benötigt einen ES6-kompatiblen Browser, Zeit für ein Update!"
+
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io: Startseite"
+
+msgid "My organizations"
+msgstr "Meine Organisationen"
+
+msgid "My Profile"
+msgstr "Mein Profil"
+
+msgid "Get Started Free"
+msgstr "Kostenlos starten"
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "A maintenance is on its way. The service is in read only mode so you should not loose any data."
+msgstr "Eine Wartung ist im Gange. Der Dienst ist schreibgeschützt, Sie sollten also keine Daten verlieren."
+
+msgid "Changelog"
+msgstr "Änderungsprotokoll"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "Time to go voting!"
+msgstr "Zeit zum Abstimmen!"

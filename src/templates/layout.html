@@ -134,16 +134,25 @@ if (window.addEventListener) {
 <section class="hero is-warning">
     <div class="hero-head">
 {% endif %}
-<nav id="navbar" class="navbar{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
+{#- A focused page (f.e. the vote): the logo only, centered, no link nor button to leave it (focused_navbar) -#}
+<nav id="navbar" class="navbar{% if focused_navbar %} is-focused{% endif %}{% if aclPermission() == 'none' and not isLogged() %} is-hidden {% endif %}" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         {#- The logo: a spark in an indigo circle (the favicon's, its colors from the theme, animated: common.scss),
             the name with "Agile" in indigo -#}
+        {% if focused_navbar %}
+        <div class="navbar-item agile-logo-container">
+        {% else %}
         <a class="navbar-item agile-logo-container" href="/" title="{% trans 'SmileAgile.io: Home' %}" aria-label="{% trans 'SmileAgile.io: Home' %}">
+        {% endif %}
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" aria-hidden="true" focusable="false">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M13 3L6 13H12L11 21L18 11H12L13 3Z"/>
             </svg>
-            <span class="brand-name" aria-hidden="true">Smile<span class="brand-accent">Agile</span></span>
+            <span class="brand-name"{% if not focused_navbar %} aria-hidden="true"{% endif %}>Smile<span class="brand-accent">Agile</span></span>
+        {% if focused_navbar %}
+        </div>
+    </div>
+        {% else %}
         </a>
 
         <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
@@ -216,6 +225,7 @@ if (window.addEventListener) {
             </div>
         </div>
     </div>
+    {% endif %}
 </nav>
 
 {% if isUnderMaintenance() %}

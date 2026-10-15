@@ -541,11 +541,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:73 /tmp/cache/i18n/vote.html.php:137
 msgid "Read more about this product"
-msgstr ""
+msgstr "Сазнајте више о овом производу"
 
 #: /tmp/cache/i18n/guest.home.html.php:85
 msgid "FAQ"
-msgstr ""
+msgstr "Честа питања"
 
 #: /tmp/cache/i18n/guest.home.html.php:92
 msgid "Is-it a finalized product?"
@@ -643,7 +643,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:193 /tmp/cache/i18n/layout.html.php:160
 msgid "Contact"
-msgstr ""
+msgstr "Контакт"
 
 #: /tmp/cache/i18n/guest.home.html.php:200
 msgid "Who am I?"
@@ -673,7 +673,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.signup.html.php:359
 #: src/classes/Guest/ViewsController.php:109
 msgid "Pricing"
-msgstr ""
+msgstr "Цене"
 
 #: /tmp/cache/i18n/guest.home.html.php:232
 msgid "Go to the pricing page"
@@ -787,11 +787,11 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:125
 #: src/classes/Guest/ViewsController.php:149
 msgid "Documentation"
-msgstr ""
+msgstr "Документација"
 
 #: /tmp/cache/i18n/layout.html.php:132 src/classes/Teams/ViewsController.php:51
 msgid "My teams"
-msgstr ""
+msgstr "Моји тимови"
 
 #: /tmp/cache/i18n/layout.html.php:140
 msgid "More"
@@ -800,7 +800,7 @@ msgstr ""
 #: /tmp/cache/i18n/layout.html.php:154
 #: src/classes/Guest/ViewsController.php:127
 msgid "About"
-msgstr ""
+msgstr "О нама"
 
 #: /tmp/cache/i18n/layout.html.php:167
 msgid "Report an issue"
@@ -810,11 +810,11 @@ msgstr ""
 #: /tmp/cache/i18n/users.account-workflow.html.php:193
 #: /tmp/cache/i18n/users.account-workflow.html.php:249
 msgid "Log in"
-msgstr ""
+msgstr "Пријава"
 
 #: /tmp/cache/i18n/layout.html.php:192
 msgid "Log out"
-msgstr ""
+msgstr "Одјава"
 
 #: /tmp/cache/i18n/layout.html.php:245 /tmp/cache/i18n/vote.html.php:93
 msgid "by"
@@ -1271,7 +1271,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:145
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
-msgstr "1 . на скали од 0 до 5, колико сте задовољни последњим спринт?"
+msgstr "1. На скали од 0 до 5, колико сте задовољни последњим спринтом?"
 
 #: /tmp/cache/i18n/vote.html.php:152
 msgid "Your happiness level is required :)."
@@ -1332,3 +1332,132 @@ msgstr "Политика приватности"
 
 msgid "Terms and conditions"
 msgstr "Услови коришћења"
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "Ваш глас је 100% анониман. Налог није потребан."
+
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr "Након слања, овај глас ће заменити ваш претходни глас."
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "Ваш глас је анонимно додат резултатима вашег тима."
+
+msgid "Trophy"
+msgstr "Трофеј"
+
+msgid "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!"
+msgstr "Честитамо! Први сте гласали. Јавите свима за свој заслужени трофеј!"
+
+msgid "Medal"
+msgstr "Медаља"
+
+msgid "Yahoo, you got the second place today, spread the word about your well deserved second place!"
+msgstr "Јуху, данас сте освојили друго место, јавите свима за своје заслужено друго место!"
+
+msgid "Award"
+msgstr "Награда"
+
+msgid "That was close, you complete the podium today, congrats! Spread the word on how you were so close!"
+msgstr "Било је тесно: данас употпуњујете победничко постоље, честитамо! Јавите свима колико сте били близу!"
+
+msgid "Have you misclicked? No worries, use this link: "
+msgstr "Погрешан клик? Нема проблема, користите овај линк: "
+
+msgid "Re-vote"
+msgstr "Гласај поново"
+
+msgid "Want to track the morale of your own team?"
+msgstr "Желите да пратите морал свог тима?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile је једноставан, анониман алат за Scrum мастере: морал тима, спринт за спринтом, и боље ретроспективе."
+
+msgid "Discover SmileAgile"
+msgstr "Откријте SmileAgile"
+
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
+msgstr "1. На скали од 0 до 5, колико сте били задовољни прошле недеље?"
+
+msgid "1. On a scale of 0 to 5, how happy are you with this week?"
+msgstr "1. На скали од 0 до 5, колико сте задовољни овом недељом?"
+
+msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr "1. На скали од 0 до 5, колико сте задовољни од последње анкете?"
+
+msgid "2. What happened the previous week that made you feel that way?"
+msgstr "2. Шта се догодило прошле недеље због чега се тако осећате?"
+
+msgid "2. What happened this week that made you feel that way?"
+msgstr "2. Шта се догодило ове недеље због чега се тако осећате?"
+
+msgid "2. What happened since the last survey that made you feel that way?"
+msgstr "2. Шта се догодило од последње анкете због чега се тако осећате?"
+
+msgid "(optional)"
+msgstr "(опционо)"
+
+msgid "The comment is too long: 500 chars max are permitted."
+msgstr "Коментар је предугачак: дозвољено је највише 500 знакова."
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile: морал тима за Scrum мастере"
+
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
+msgstr "SmileAgile: пратите расположење свог агилног тима"
+
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "Задржавање и ангажовање запослених кроз трендове задовољства тима"
+
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
+msgstr "Овај сајт захтева прегледач компатибилан са ES6, време је за ажурирање!"
+
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io: Почетна"
+
+msgid "My organizations"
+msgstr "Моје организације"
+
+msgid "Users"
+msgstr "Корисници"
+
+msgid "My Profile"
+msgstr "Мој профил"
+
+msgid "Get Started Free"
+msgstr "Почните бесплатно"
+
+msgid "Maintenance"
+msgstr "Одржавање"
+
+msgid "A maintenance is on its way. The service is in read only mode so you should not loose any data."
+msgstr "Одржавање је у току. Услуга је у режиму само за читање, тако да не бисте требало да изгубите податке."
+
+msgid "Changelog"
+msgstr "Дневник измена"
+
+msgid "German"
+msgstr "Немачки"
+
+msgid "English"
+msgstr "Енглески"
+
+msgid "Spanish"
+msgstr "Шпански"
+
+msgid "French"
+msgstr "Француски"
+
+msgid "Hindi"
+msgstr "Хинди"
+
+msgid "Russian"
+msgstr "Руски"
+
+msgid "Serbian"
+msgstr "Српски"
+
+msgid "Time to go voting!"
+msgstr "Време је за гласање!"

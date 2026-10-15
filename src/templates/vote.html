@@ -1,158 +1,166 @@
+{#
+The vote: no account, no distraction. A focused navbar (the logo only), the six moods as cards, the optional comment;
+once voted, a thank you and a link to the product
+#}
 {% set og_include = "vote-og.html" %}
+{% set focused_navbar = true %}
+{% set no_page_header = true %}
 {% extends "layout.html" %}
 
 {% block javascript %}
 <script defer src="{{ asset('/js/vote.min.js') }}"></script>
-<script>
-class VotesTranslations {
-    getLabel(vote) {
-        const votes = [
-            '{% trans "Extremely Unhappy" %}',
-            '{% trans "Very Unhappy" %}',
-            '{% trans "Unhappy" %}',
-            '{% trans "Happy" %}',
-            '{% trans "Very Happy" %}',
-            '{% trans "Extremely Happy" %}'
-        ];
-
-        if (typeof votes[vote] === 'undefined') {
-            return '{% trans "Out of boundary vote!" %}';
-        }
-        return votes[vote];
-    }
-}
-</script>
 {% endblock %}
 
 {% block content %}
-<div id="already-voted" class="notification is-danger is-hidden">
-    {% trans "You already voted for this survey, thanks again!" %}
-</div>
+{#- The moods, from 0 to 5: their label and their face (0-1 in red, 2-3 in amber: the middle ones, 4-5 in green) -#}
+{% set label_0 %}{% trans "Extremely Unhappy" %}{% endset %}
+{% set label_1 %}{% trans "Very Unhappy" %}{% endset %}
+{% set label_2 %}{% trans "Unhappy" %}{% endset %}
+{% set label_3 %}{% trans "Happy" %}{% endset %}
+{% set label_4 %}{% trans "Very Happy" %}{% endset %}
+{% set label_5 %}{% trans "Extremely Happy" %}{% endset %}
+{% set moods = [
+    {label: label_0, icon: 'fa-face-sad-cry'},
+    {label: label_1, icon: 'fa-face-sad-tear'},
+    {label: label_2, icon: 'fa-face-frown'},
+    {label: label_3, icon: 'fa-face-smile'},
+    {label: label_4, icon: 'fa-face-grin-beam'},
+    {label: label_5, icon: 'fa-face-grin-stars'}
+] %}
 
-<div id="undo-vote" class="notification is-info is-hidden is-light">
-    <i class="fa-solid fa-rotate-left"></i> {% trans "Once submitted, this vote will replace your prior vote." %}
-</div>
+<div class="vote-page max-width-text mx-auto">
+    <header class="has-text-centered mb-5">
+        <span class="tag is-primary is-light has-text-weight-bold mb-3">
+            <span class="icon is-small"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+            <span>{{ team.getName() }}</span>
+        </span>
+        <h1 class="title is-3">{{ page_title }}</h1>
+        <p class="subtitle is-6 has-text-grey">
+            <span class="icon is-small"><i class="fas fa-user-secret" aria-hidden="true"></i></span>
+            {% trans "Your vote is 100% anonymous. No account needed." %}
+        </p>
+    </header>
 
-<div id="voting-error" class="notification is-danger is-hidden">
-    {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
-</div>
-
-<div id="voting-complete" class="notification is-success is-hidden">
-    {% trans "Thank you for voting!" %}
-
-    <div id="voted-nb_1" class="has-text-centered is-hidden">
-        <i class="fas fa-trophy" alt="{% trans 'Trophy' %}" title="{% trans 'Trophy' %}"></i> {% trans "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!" %}
+    <div id="already-voted" class="notification is-info is-light is-hidden">
+        {% trans "You already voted for this survey, thanks again!" %}
     </div>
-    <div id="voted-nb_2" class="has-text-centered is-hidden">
-        <i class="fas fa-medal" alt="{% trans 'Medal' %}" title="{% trans 'Medal' %}"></i> {% trans "Yahoo, you got the second place today, spread the word about your well deserved second place!" %}
-    </div>
-    <div id="voted-nb_3" class="has-text-centered is-hidden">
-        <i class="fas fa-award" alt="{% trans 'Award' %}" title="{% trans 'Award' %}"></i> {% trans "That was close, you complete the podium today, congrats! Spread the word on how you were so close!" %}
-    </div>
-</div>
 
-<div id="undo-votes" class="notification is-info is-hidden">
-    {% trans "Have you misclicked? No worries, use this link: " %}
-    <a class="is-link" href="?undo=1"><i class="fa-solid fa-rotate-left"></i> {% trans "Re-vote" %}</a>.
-</div>
-
-<article class="message is-info is-hidden" id="self-promotion">
-    <div class="message-body">
-        <p>{% trans "If you are a scrum master (officially or not!), I created this product for you." %}</p>
-        <p>{% trans "Either way... feel free to promote this great product to your teammates, friends and scrum masters!" %}</p>
-        <p class="has-text-centered"><a class="is-link" href="/views/guest/about#about-product">{% trans "Read more about this product" %}</a>.</p>
+    <div id="undo-vote" class="notification is-info is-hidden is-light">
+        <i class="fa-solid fa-rotate-left"></i> {% trans "Once submitted, this vote will replace your prior vote." %}
     </div>
-</article>
 
-<form name="vote">
-    <p class="subtitle is-4">
-        {% if team.getSurveyWording() == 0 %}
-            {% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}
-        {% elseif team.getSurveyWording() == 1 %}
-            {% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}
-        {% elseif team.getSurveyWording() == 2 %}
-            {% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}
-        {% elseif team.getSurveyWording() == 3 %}
-            {% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}
-        {% endif %}
+    <div id="voting-error" class="notification is-danger is-hidden">
+        {% trans "Sorry, an error occurred. Please, contact Wil for some investigation and... keep voting!!" %}
+    </div>
+
+    {#- Once voted: the thank you, the podium of the first voters -#}
+    <div id="voting-complete" class="has-text-centered py-5 is-hidden">
+        <span class="icon is-large has-text-success mb-4">
+            <i class="fas fa-circle-check fa-3x" aria-hidden="true"></i>
+        </span>
+        <h2 class="title is-3">{% trans "Thank you for voting!" %}</h2>
+        <p class="subtitle is-6 has-text-grey">{% trans "Your vote was added anonymously to your team's results." %}</p>
+
+        <p id="voted-nb_1" class="is-hidden">
+            <i class="fas fa-trophy has-text-warning" title="{% trans 'Trophy' %}"></i> {% trans "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!" %}
+        </p>
+        <p id="voted-nb_2" class="is-hidden">
+            <i class="fas fa-medal has-text-warning" title="{% trans 'Medal' %}"></i> {% trans "Yahoo, you got the second place today, spread the word about your well deserved second place!" %}
+        </p>
+        <p id="voted-nb_3" class="is-hidden">
+            <i class="fas fa-award has-text-warning" title="{% trans 'Award' %}"></i> {% trans "That was close, you complete the podium today, congrats! Spread the word on how you were so close!" %}
+        </p>
+    </div>
+
+    <p id="undo-votes" class="has-text-centered mb-5 is-hidden">
+        {% trans "Have you misclicked? No worries, use this link: " %}
+        <a href="?undo=1"><i class="fa-solid fa-rotate-left"></i> {% trans "Re-vote" %}</a>.
     </p>
 
-    <div id="missing-happiness" class="notification is-warning is-hidden">
-        <button class="delete" type="button"></button>
-        {% trans "Your happiness level is required :)." %}
-    </div>
-
-    <div class="columns">
-
-        <div class="column votes" id="col-0">
-            <div class="control">
-                {% for vote in votes_happy %}
-                <div class="field">
-                    <label class="radio has-text-success">
-                        <input accesskey="{{ vote }}" tabindex="{{ vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
-                        <span class="tag is-success">{{ vote }}</span>
-                        <span class="text"></span>
-                    </label>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-
-        <div class="column votes" id="col-1">
-            <div class="control">
-                {% for vote in votes_unhappy %}
-                <div class="field">
-                    <label class="radio has-text-danger">
-                        <input accesskey="{{ vote }}" tabindex="{{ vote }}" class="is-checkradio" type="radio" name="happiness" value="{{ vote }}">
-                        <span class="tag is-danger">{{ vote }}</span>
-                        <span class="text"></span>
-                    </label>
-                </div>
-                {% endfor %}
-            </div>
+    {#- Once voted: the product, for who wants to know more -#}
+    <div id="self-promotion" class="box vote-bridge has-text-centered is-hidden">
+        <h3 class="title is-5 mb-2">{% trans "Want to track the morale of your own team?" %}</h3>
+        <p class="has-text-grey mb-4">{% trans "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives." %}</p>
+        <div class="buttons is-centered">
+            <a class="button is-primary has-text-weight-bold" href="/">{% trans "Discover SmileAgile" %}</a>
+            <a class="button is-light" href="/views/guest/about#about-product">{% trans "Read more about this product" %}</a>
         </div>
     </div>
 
-    <p class="subtitle is-4">
-        {% if team.getSurveyWording() == 0 %}
-            {% trans "2. What happened during this sprint that made you feel that way?" %}
-        {% elseif team.getSurveyWording() == 1 %}
-            {% trans "2. What happened the previous week that made you feel that way?" %}
-        {% elseif team.getSurveyWording() == 2 %}
-            {% trans "2. What happened this week that made you feel that way?" %}
-        {% elseif team.getSurveyWording() == 3 %}
-            {% trans "2. What happened since the last survey that made you feel that way?" %}
-        {% endif %}
-    </p>
+    <form name="vote" class="box vote-form">
+        {#- 1. The mood: a card per score, the radio hidden (still focusable, the keyboard's arrows) -#}
+        <fieldset class="field mb-5">
+            <legend class="label is-size-5 mb-4">
+                {% if team.getSurveyWording() == 0 %}
+                    {% trans "1. On a scale of 0 to 5, how happy are you with the last sprint?" %}
+                {% elseif team.getSurveyWording() == 1 %}
+                    {% trans "1. On a scale of 0 to 5, how happy were you the previous week?" %}
+                {% elseif team.getSurveyWording() == 2 %}
+                    {% trans "1. On a scale of 0 to 5, how happy are you with this week?" %}
+                {% elseif team.getSurveyWording() == 3 %}
+                    {% trans "1. On a scale of 0 to 5, how happy are you since the last survey?" %}
+                {% endif %}
+            </legend>
 
-    <div class="field">
-        <div class="control">
-            <label for="comment">{% trans "Comment:" %}</label>
-            <textarea accesskey="c" tabindex="7" name="comment" id="comment" class="textarea is-info" placeholder="{% trans 'Add a comment...' %}"></textarea>
+            <div id="missing-happiness" class="notification is-warning is-hidden">
+                <button class="delete" type="button"></button>
+                {% trans "Your happiness level is required :)." %}
+            </div>
+
+            <div class="mood-cards">
+                {% for vote, mood in moods %}
+                <label class="mood-card {{ vote <= 1 ? 'is-unhappy' : (vote <= 3 ? 'is-mixed' : 'is-happy') }}">
+                    <input class="mood-input" type="radio" name="happiness" value="{{ vote }}" accesskey="{{ vote }}">
+                    <span class="mood-face"><i class="far {{ mood.icon }}" aria-hidden="true"></i></span>
+                    <span class="mood-score">{{ vote }}</span>
+                    <span class="mood-label">{{ mood.label }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        {#- 2. The comment, optional -#}
+        <div class="field mb-5">
+            <label class="label is-size-5" for="comment">
+                {% if team.getSurveyWording() == 0 %}
+                    {% trans "2. What happened during this sprint that made you feel that way?" %}
+                {% elseif team.getSurveyWording() == 1 %}
+                    {% trans "2. What happened the previous week that made you feel that way?" %}
+                {% elseif team.getSurveyWording() == 2 %}
+                    {% trans "2. What happened this week that made you feel that way?" %}
+                {% elseif team.getSurveyWording() == 3 %}
+                    {% trans "2. What happened since the last survey that made you feel that way?" %}
+                {% endif %}
+                <span class="has-text-grey has-text-weight-normal is-size-6">{% trans "(optional)" %}</span>
+            </label>
+            <div class="control">
+                <textarea accesskey="c" name="comment" id="comment" class="textarea" rows="4" placeholder="{% trans 'Add a comment...' %}"></textarea>
+            </div>
             <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
-            {# Transparency for the voters (#928): who reads the comments, and with which tools. Not .help: vote.js hides them #}
-            <p class="is-size-7 has-text-grey mt-2">
-                <i class="fas fa-info-circle" aria-hidden="true"></i>
-                {% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}
-            </p>
         </div>
-    </div>
 
-    <div class="field is-grouped is-grouped-centered">
-        <div class="control">
+        {#- Transparency for the voters: who reads the comments, and with which tools -#}
+        <div class="notification is-light vote-privacy is-size-7">
+            <span class="icon is-small mr-1"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+            {% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}
+        </div>
+
+        <div class="field is-grouped">
             {% if back_url %}
-            <a class="button is-dark is-medium is-outlined" type="button" href="{{ back_url }}">
-                <span class="icon is-small">
-                    <i class="fas fa-arrow-circle-left" aria-hidden="true"></i>
-                </span>
-                <span>{% trans 'Back' %}</span>
-            </a>
+            <div class="control">
+                <a class="button is-medium is-outlined" href="{{ back_url }}">
+                    <span class="icon is-small"><i class="fas fa-arrow-circle-left" aria-hidden="true"></i></span>
+                    <span>{% trans 'Back' %}</span>
+                </a>
+            </div>
             {% endif %}
-            <button accesskey="v" tabindex="8" id="button-vote" class="button is-primary is-medium" type="button">
-                {% trans "Vote" %}
-            </button>
+            <div class="control is-expanded">
+                <button accesskey="v" id="button-vote" class="button is-primary is-medium is-fullwidth has-text-weight-bold" type="button">
+                    <span class="icon is-small"><i class="fas fa-lock" aria-hidden="true"></i></span>
+                    <span>{% trans "Vote" %}</span>
+                </button>
+            </div>
         </div>
-    </div>
-
-</form>
+    </form>
+</div>
 {% endblock %}

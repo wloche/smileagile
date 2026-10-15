@@ -73,7 +73,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/vote.html.php:141
 msgid "Read more about this product"
-msgstr ""
+msgstr "ఈ ఉత్పత్తి గురించి మరింత చదవండి"
 
 #: /tmp/cache/i18n/vote.html.php:149
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
@@ -110,3 +110,156 @@ msgstr "గోప్యతా విధానం"
 
 msgid "Terms and conditions"
 msgstr "నియమాలు మరియు షరతులు"
+
+msgid "Your vote is 100% anonymous. No account needed."
+msgstr "మీ ఓటు 100% అనామకం. ఖాతా అవసరం లేదు."
+
+msgid "Once submitted, this vote will replace your prior vote."
+msgstr "పంపిన తర్వాత, ఈ ఓటు మీ మునుపటి ఓటును భర్తీ చేస్తుంది."
+
+msgid "Your vote was added anonymously to your team's results."
+msgstr "మీ ఓటు అనామకంగా మీ బృందం ఫలితాలకు జోడించబడింది."
+
+msgid "Trophy"
+msgstr "ట్రోఫీ"
+
+msgid "Congrats! You are the first one to vote. Spread the word about your well deserved trophy!"
+msgstr "అభినందనలు! మీరే మొదట ఓటు వేశారు. మీకు దక్కిన ట్రోఫీ గురించి అందరికీ చెప్పండి!"
+
+msgid "Medal"
+msgstr "పతకం"
+
+msgid "Yahoo, you got the second place today, spread the word about your well deserved second place!"
+msgstr "ఆహా, ఈరోజు మీకు రెండవ స్థానం వచ్చింది, మీకు దక్కిన రెండవ స్థానం గురించి అందరికీ చెప్పండి!"
+
+msgid "Award"
+msgstr "బహుమతి"
+
+msgid "That was close, you complete the podium today, congrats! Spread the word on how you were so close!"
+msgstr "కొద్దిలో తప్పింది! ఈరోజు మీరు పోడియంను పూర్తి చేశారు, అభినందనలు! మీరు ఎంత దగ్గరగా ఉన్నారో అందరికీ చెప్పండి!"
+
+msgid "Have you misclicked? No worries, use this link: "
+msgstr "తప్పుగా క్లిక్ చేశారా? పర్వాలేదు, ఈ లింక్‌ను ఉపయోగించండి: "
+
+msgid "Re-vote"
+msgstr "మళ్ళీ ఓటు వేయండి"
+
+msgid "Want to track the morale of your own team?"
+msgstr "మీ స్వంత బృందం నైతిక స్థైర్యాన్ని ట్రాక్ చేయాలనుకుంటున్నారా?"
+
+msgid "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives."
+msgstr "SmileAgile స్క్రమ్ మాస్టర్ల కోసం ఒక సరళమైన, అనామక సాధనం: ప్రతి స్ప్రింట్‌లో బృందం నైతిక స్థైర్యం, మరియు మెరుగైన రెట్రోస్పెక్టివ్‌లు."
+
+msgid "Discover SmileAgile"
+msgstr "SmileAgile ను తెలుసుకోండి"
+
+msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
+msgstr "1. 0 నుండి 5 స్కేల్‌లో, గత వారం మీరు ఎంత సంతోషంగా ఉన్నారు?"
+
+msgid "1. On a scale of 0 to 5, how happy are you with this week?"
+msgstr "1. 0 నుండి 5 స్కేల్‌లో, ఈ వారంతో మీరు ఎంత సంతోషంగా ఉన్నారు?"
+
+msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
+msgstr "1. 0 నుండి 5 స్కేల్‌లో, గత సర్వే నుండి మీరు ఎంత సంతోషంగా ఉన్నారు?"
+
+msgid "2. What happened the previous week that made you feel that way?"
+msgstr "2. గత వారం ఏమి జరిగింది, దాని వల్ల మీకు అలా అనిపించింది?"
+
+msgid "2. What happened this week that made you feel that way?"
+msgstr "2. ఈ వారం ఏమి జరిగింది, దాని వల్ల మీకు అలా అనిపించింది?"
+
+msgid "2. What happened since the last survey that made you feel that way?"
+msgstr "2. గత సర్వే నుండి ఏమి జరిగింది, దాని వల్ల మీకు అలా అనిపించింది?"
+
+msgid "(optional)"
+msgstr "(ఐచ్ఛికం)"
+
+msgid "The comment is too long: 500 chars max are permitted."
+msgstr "అభిప్రాయం చాలా పెద్దది: గరిష్టంగా 500 అక్షరాలు మాత్రమే అనుమతించబడతాయి."
+
+msgid "Back"
+msgstr "వెనుకకు"
+
+msgid "%s | SmileAgile: team morale for Scrum Masters"
+msgstr "%s | SmileAgile: స్క్రమ్ మాస్టర్ల కోసం బృందం నైతిక స్థైర్యం"
+
+msgid "SmileAgile: keep a pulse on your agile team's happiness"
+msgstr "SmileAgile: మీ ఎజైల్ బృందం సంతోషాన్ని గమనిస్తూ ఉండండి"
+
+msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
+msgstr "బృందం సంతృప్తి ధోరణుల ద్వారా ఉద్యోగుల నిలుపుదల మరియు నిమగ్నత"
+
+msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
+msgstr "ఈ వెబ్‌సైట్‌కు ES6 అనుకూల బ్రౌజర్ అవసరం, అప్‌డేట్ చేసే సమయం వచ్చింది!"
+
+msgid "SmileAgile.io: Home"
+msgstr "SmileAgile.io: హోమ్"
+
+msgid "Documentation"
+msgstr "డాక్యుమెంటేషన్"
+
+msgid "Pricing"
+msgstr "ధరలు"
+
+msgid "About"
+msgstr "గురించి"
+
+msgid "Contact"
+msgstr "సంప్రదించండి"
+
+msgid "My teams"
+msgstr "నా బృందాలు"
+
+msgid "My organizations"
+msgstr "నా సంస్థలు"
+
+msgid "Users"
+msgstr "వినియోగదారులు"
+
+msgid "My Profile"
+msgstr "నా ప్రొఫైల్"
+
+msgid "Log out"
+msgstr "లాగ్ అవుట్"
+
+msgid "Get Started Free"
+msgstr "ఉచితంగా ప్రారంభించండి"
+
+msgid "Log in"
+msgstr "లాగిన్"
+
+msgid "Maintenance"
+msgstr "నిర్వహణ"
+
+msgid "A maintenance is on its way. The service is in read only mode so you should not loose any data."
+msgstr "నిర్వహణ జరుగుతోంది. సేవ చదవడానికి మాత్రమే మోడ్‌లో ఉంది, కాబట్టి మీరు ఏ డేటాను కోల్పోరు."
+
+msgid "Changelog"
+msgstr "మార్పుల జాబితా"
+
+msgid "FAQ"
+msgstr "తరచుగా అడిగే ప్రశ్నలు"
+
+msgid "German"
+msgstr "జర్మన్"
+
+msgid "English"
+msgstr "ఇంగ్లీష్"
+
+msgid "Spanish"
+msgstr "స్పానిష్"
+
+msgid "French"
+msgstr "ఫ్రెంచ్"
+
+msgid "Hindi"
+msgstr "హిందీ"
+
+msgid "Russian"
+msgstr "రష్యన్"
+
+msgid "Serbian"
+msgstr "సెర్బియన్"
+
+msgid "Time to go voting!"
+msgstr "ఓటు వేసే సమయం!"
