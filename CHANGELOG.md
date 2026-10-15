@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
+- [#1049]: Demo data: the department "Mythical Creatures", its teams Phoenix, Griffin and Chimère, the same in dev and production (upgrade 00022) by @wloche | data-set, enhancement
 
 ### Changed
 - [#1024]: Rebranding: refresh the About page by @wloche | SEO, UX, documentation, enhancement
