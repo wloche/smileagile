@@ -3355,8 +3355,8 @@ msgstr "Votants"
 msgid "Accounts"
 msgstr "Comptes"
 
-msgid "Sign in with Google, Apple or Microsoft"
-msgstr "Connexion avec Google, Apple ou Microsoft"
+msgid "Sign in with Google"
+msgstr "Connexion avec Google"
 
 msgid "Cookies"
 msgstr "Cookies"
@@ -3409,8 +3409,8 @@ msgstr "les messages que les administrateurs t'envoient."
 msgid "Your email is used to validate your account, reset your password and tell you about your account: never for advertising."
 msgstr "Ton courriel sert à valider ton compte, réinitialiser ton mot de passe et t'informer sur ton compte : jamais pour de la publicité."
 
-msgid "If you choose to sign in with one of them, SmileAgile receives your name, your email and the ID of your account at the provider, to recognize you. Nothing else: no contacts, no files."
-msgstr "Si tu choisis de te connecter avec l'un d'eux, SmileAgile reçoit ton nom, ton courriel et l'identifiant de ton compte chez ce fournisseur, pour te reconnaître. Rien d'autre : ni contacts, ni fichiers."
+msgid "If you choose to sign in with Google, SmileAgile receives your name, your email and the ID of your Google account, to recognize you. Nothing else: no contacts, no files."
+msgstr "Si tu choisis de te connecter avec Google, SmileAgile reçoit ton nom, ton courriel et l'identifiant de ton compte Google, pour te reconnaître. Rien d'autre : ni contacts, ni fichiers."
 
 msgid "SmileAgile keeps none of the provider's access tokens: it can't act on your behalf at the provider. Disconnect it at any time in My Profile."
 msgstr "SmileAgile ne conserve aucun jeton d'accès du fournisseur : il ne peut pas agir en ton nom chez lui. Déconnecte-le à tout moment dans Mon profil."
@@ -3424,14 +3424,17 @@ msgstr "Chaque lecture des commentaires et chaque modification faite par un assi
 msgid "The assistant reads what you can read, with your permissions. What it does with the data then depends on its provider: check its privacy settings. Revoke its access at any time in My Profile."
 msgstr "L'assistant lit ce que tu peux lire, avec tes droits. Ce qu'il fait ensuite des données dépend de son fournisseur : vérifie ses paramètres de confidentialité. Révoque son accès à tout moment dans Mon profil."
 
-msgid "token: you are signed in. Until you log out, 6 months at most."
-msgstr "token : tu es connecté. Jusqu'à ta déconnexion, 6 mois au plus."
+msgid "token: you are signed in. Until you log out, 1 hour at most."
+msgstr "token : tu es connecté. Jusqu'à ta déconnexion, 1 heure au plus."
 
-msgid "lang: the language you chose in the footer."
-msgstr "lang : la langue choisie en bas de page."
+msgid "lang: the language you chose in the footer. 1 hour at most."
+msgstr "lang : la langue choisie en bas de page. 1 heure au plus."
 
-msgid "social_login: during a sign in with Google, Apple or Microsoft, 10 minutes at most."
-msgstr "social_login : pendant une connexion avec Google, Apple ou Microsoft, 10 minutes au plus."
+msgid "theme: the theme you picked, light or dark, with the button at the top. 1 hour at most."
+msgstr "theme : le thème choisi, clair ou sombre, avec le bouton en haut de page. 1 heure au plus."
+
+msgid "social_login: during a sign in with Google, 10 minutes at most."
+msgstr "social_login : pendant une connexion avec Google, 10 minutes au plus."
 
 msgid "No advertising nor tracking cookie, and none is needed to vote."
 msgstr "Aucun cookie publicitaire ni de suivi, et aucun n'est nécessaire pour voter."
@@ -3439,8 +3442,8 @@ msgstr "Aucun cookie publicitaire ni de suivi, et aucun n'est nécessaire pour v
 msgid "Amazon Web Services: the hosting, the database and the emails, in the United States (us-east-1)."
 msgstr "Amazon Web Services : l'hébergement, la base de données et les courriels, aux États-Unis (us-east-1)."
 
-msgid "Google, Apple or Microsoft: only if you sign in with them."
-msgstr "Google, Apple ou Microsoft : seulement si tu te connectes avec eux."
+msgid "Google: only if you sign in with it."
+msgstr "Google : seulement si tu l'utilises pour te connecter."
 
 msgid "The provider of the AI assistant you connect, if you do."
 msgstr "Le fournisseur de l'assistant IA que tu connectes, le cas échéant."
@@ -4486,3 +4489,18 @@ msgstr ""
 
 msgid "How the surveys are dated"
 msgstr "Comment les sondages sont datés"
+
+msgid "A third one keeps the theme you pick, light or dark, with the button at the top."
+msgstr "Un troisième conserve le thème que tu choisis, clair ou sombre, avec le bouton en haut de page."
+
+msgid "During a sign in with Google, a last one lives 10 minutes at most."
+msgstr "Pendant une connexion avec Google, un dernier vit 10 minutes au plus."
+
+msgid "In short, if you change neither the language nor the theme and are not a scrum master, no cookie is set!"
+msgstr "En bref, si tu ne changes ni la langue ni le thème et que tu n'es pas Scrum Master, aucun cookie n'est déposé !"
+
+msgid "Signed in, your browser also keeps the scale you chose for the morale chart (100% or votes, local storage)."
+msgstr "Connecté, ton navigateur conserve aussi l'échelle choisie pour le graphique du moral (100 % ou votes, stockage local)."
+
+msgid "These cookies last 1 hour at most: after that, you sign in again, and the language and the theme go back to the defaults."
+msgstr "Ces cookies durent 1 heure au plus : ensuite, tu te reconnectes, et la langue et le thème reviennent à ceux par défaut."
