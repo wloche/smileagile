@@ -88,7 +88,8 @@ class SeoTest extends IntegrationTest
     #[Test]
     public function lengths(): void
     {
-        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog', '/views/guest/pricing'] as $path) {
+        foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog', '/views/guest/pricing',
+                  '/views/guest/about', '/views/guest/contact'] as $path) {
             foreach (['en', 'fr'] as $language) {
                 $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
                 preg_match('#<title>([^<]+)</title>#', $html, $title);
@@ -102,6 +103,35 @@ class SeoTest extends IntegrationTest
                 $this->assertStringNotContainsString('Employee Retention', $description, "$path, $language: its own description");
             }
         }
+    }
+
+    /**
+     * The sharing tags' language: the page's, English and French the alternates; a vote page's language (f.e. German)
+     * elsewhere is English: the guest pages' texts are in English and French only
+     */
+    #[Test]
+    public function locale(): void
+    {
+        $html = (string) self::guest()->get('/views/guest/faq?lang=fr')->getBody();
+        $this->assertStringContainsString('<meta property="og:locale" content="fr_FR" />', $html);
+        $this->assertStringContainsString('<meta property="og:locale:alternate" content="en_US" />', $html);
+        $this->assertSame(1, substr_count($html, 'og:locale:alternate'));
+
+        $html = (string) self::guest()->get('/views/guest/faq?lang=de')->getBody();
+        $this->assertStringContainsString('<meta property="og:locale" content="en_US" />', $html);
+        $this->assertStringContainsString('<meta property="og:locale:alternate" content="fr_FR" />', $html);
+        $this->assertStringNotContainsString('de_DE', $html);
+    }
+
+    /**
+     * The Changelog: its heading, an H1
+     */
+    #[Test]
+    public function changelogHeading(): void
+    {
+        $html = (string) self::guest()->get('/views/guest/changelog')->getBody();
+
+        $this->assertSame(1, substr_count($html, '<h1'));
     }
 
     /**

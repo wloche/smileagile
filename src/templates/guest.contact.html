@@ -1,6 +1,12 @@
 {#
 Contact: the feedback and the bug reports (each its prefilled email), the professional channels
 #}
+{#- The sharing tags: its own image and summary (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Contact me" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "contact" %}
+{% set og_description %}{% trans "Feedback, an idea or a bug to report: write to the creator of SmileAgile, or connect on LinkedIn." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block content %}

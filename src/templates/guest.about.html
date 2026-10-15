@@ -1,6 +1,12 @@
 {#
 About: the product's story (#about-product), its author (#about-author)
 #}
+{#- The sharing tags: its own image and summary, its headline (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Story and author" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "about" %}
+{% set og_description %}{% trans "Built by an Agile leader to close a real data gap: turning team morale into insights for leadership." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block content %}

@@ -252,9 +252,8 @@ class ViewsController extends \Core\Controller\Views
         $changelog->parse();
 
         $this->getModule('view')->render($response, 'changelog.html', [
-            'page_title'     => _('Changelog'),
-            'no_page_header' => true,
-            'changelog'      => $changelog
+            'page_title' => _('Changelog'),
+            'changelog'  => $changelog
         ]);
 
         return $response;

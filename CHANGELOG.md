@@ -11,15 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A better morale chart UI
 
 ## [1.4.x] - 2026-10-14
+> - Rebranding enhancements
 
 ### Added
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
 
 ### Changed
 - [#1024]: Rebranding: refresh the About page by @wloche | SEO, UX, documentation, enhancement
-- [#1023]: Rebranding: refresh Contact page; the French translation reviewed page by page by @wloche | enhancement, UX
+- [#1023]: Rebranding: refresh Contact page; the French translation reviewed page by page by @wloche | enhancement, localization, UX
 - [#1028]: Rebranding: refresh the vote page with its 8 supported languages by @wloche | enhancement, UX, votes
 - [#1032]: Rebranding: refresh the pricing page by @wloche | SEO, documentation, enhancement
+- [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages by @wloche | SEO, enhancement, localization
 
 ## [1.4.0] - 2026-10-14
 > - Rebranding
