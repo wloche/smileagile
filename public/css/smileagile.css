@@ -33887,8 +33887,18 @@ img.screenshot {
    its own when its comments are long) */
 .morale-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin-bottom: 1.5rem;
+}
+
+/* Its boxes never wider than the screen (the switch's buttons wrap) */
+.morale-layout > * {
+  min-width: 0;
+}
+
+.morale-scale {
+  flex-wrap: wrap;
 }
 
 .morale-layout > .box {
@@ -34289,6 +34299,90 @@ img.screenshot {
 .content .teams-tabs ul {
   margin-left: 0;
   margin-top: 0;
+}
+
+/** The organizations' cards: the teams' cards (above), their teams as chips **/
+.org-card-teams .tag {
+  gap: 0.35rem;
+}
+
+.org-card-teams a.tag:hover {
+  background-color: var(--bulma-scheme-main-ter);
+}
+
+.org-team-up {
+  color: var(--score-5);
+}
+
+.org-team-down {
+  color: var(--score-0);
+}
+
+/* An organization's period: a row per team (teams.morale.js), counts only */
+.content ul.morale-team-rows,
+.morale-team-rows {
+  list-style: none;
+  margin: 0;
+}
+
+.morale-team-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(6rem, 1.5fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bulma-border-weak);
+}
+
+.morale-team-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.morale-team-name {
+  font-weight: var(--bulma-weight-semibold);
+}
+
+.morale-team-surveys {
+  font-size: var(--bulma-size-7);
+  color: var(--bulma-text-weak);
+}
+
+.morale-team-note {
+  grid-column: 2/-1;
+  font-size: var(--bulma-size-7);
+  color: var(--bulma-text-weak);
+}
+
+.morale-team-strip {
+  margin-bottom: 0;
+}
+
+.morale-team-figures {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--bulma-size-7);
+  white-space: nowrap;
+}
+
+.morale-team-figures strong {
+  font-size: var(--bulma-size-6);
+}
+
+/* A phone: the team's name on its own line, its strip and figures below */
+@media screen and (max-width: 768px) {
+  .morale-team-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .morale-team-who,
+  .morale-team-note {
+    grid-column: 1/-1;
+  }
+}
+.tag.teams-department {
+  gap: 0.35rem;
 }
 
 .content blockquote.is-primary {

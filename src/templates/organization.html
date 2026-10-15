@@ -41,13 +41,14 @@ Edit a organization
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info"><i class="fas fa-info-circle"></i></span>{% trans 'Number of days shifting:' %}</label>
+            <label class="label has-icons-right" for="day_shift"><span class="icon info has-text-info" id="day_shift-info" role="button" tabindex="0" aria-controls="day_shift-help" aria-expanded="false" title="{% trans 'How the surveys are dated' %}"><i class="fas fa-info-circle" aria-hidden="true"></i></span>{% trans 'Number of days shifting:' %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control">
                     <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
                 </p>
+                <p class="help is-hidden" id="day_shift-help">{% trans "The surveys are dated by the day they open. This number of days is taken off that date to pick their week: with 3, a survey opened from Monday to Wednesday counts in the previous week." %}</p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
             </div>
         </div>
@@ -68,7 +69,6 @@ Edit a organization
                         </select>
                     </div>
                 </p>
-                <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
             </div>
         </div>
     </div>

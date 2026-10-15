@@ -1,49 +1,88 @@
 {#
-List the organizations
+The organizations ("départements"): a card each (organizations-card.html), their morale and their teams'; an
+administrator's other organizations apart, read only
 #}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script defer src="{{ asset('/js/tabs.min.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 {% if updated_organization %}
-<div id="update-200" class="notification is-success">
+<div id="update-200" class="notification is-success is-light">
     {% trans "The organization has been updated." %}
 </div>
 {% endif %}
 
-<p class="has-text-right">
-    <a href="/views/organizations/new" class="is-link"><span class="icon is-small"><i class="fas fa-plus"></i></span>{% trans "Add a new organization" %}</a>
-</p>
+<div class="level teams-toolbar">
+    <div class="level-left">
+        <p class="subtitle is-5">{% trans "The morale of your departments and of their teams" %}</p>
+    </div>
+    <div class="level-right">
+        <a href="/views/organizations/new" class="button is-primary">
+            <span class="icon is-small"><i class="fas fa-plus" aria-hidden="true"></i></span>
+            <span>{% trans "New department" %}</span>
+        </a>
+    </div>
+</div>
 
-{% if organizations|length %}
-<table class="table is-hoverable is-striped">
-    <thead>
-    <tr>
-        <th>{% trans 'Organization' %}</th>
-        <th>{% trans 'Chart' %}</th>
-    </tr>
-    </thead>
-
-    <tfoot>
-    <tr>
-        <th>{% trans 'Organization' %}</th>
-        <th>{% trans 'Chart' %}</th>
-    </tr>
-    </tfoot>
-
-    <tbody>
-    {% for organization in organizations %}
-        <tr {% if updated_organization == organization.getId() %} class="is-selected" {% endif %} id="organization-{{ organization.getId() }}">
-            <td><a href="/views/organizations/{{ organization.getId() }}">{{ organization.getName() }}</a></td>
-            <td><a class="button is-small is-info" href="/views/organizations/{{ organization.getId() }}/chart?filename={{ organization.getChartFilename(false)|escape('html_attr') }}&day_shift={{ organization.getDayShift() }}" target="_blank" title="{% trans 'View the chart' %}"><i class="fas fa-chart-line"></i></a></td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
-
-{% else %}
-<div class="notification is-information">
-    {% trans "You have no organizations yet." %}
+{#- The views, as My teams': the user's own, an administrator's others apart -#}
+{% if administered|length %}
+<div class="teams-tabs-bar">
+    <div class="tabs is-toggle is-rounded is-small teams-tabs">
+        <ul>
+            <li class="is-active" id="organizations-mine">
+                <a>
+                    <span class="icon is-small"><i class="fas fa-sitemap" aria-hidden="true"></i></span>
+                    <span>{% trans 'My organizations' %}</span>
+                    <span class="tag is-rounded teams-count{% if not organizations|length %} is-empty{% endif %}">{{ organizations|length }}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="tabs is-toggle is-rounded is-small teams-tabs teams-admin-tab">
+        <ul>
+            <li id="organizations-administered">
+                <a>
+                    <span class="icon is-small"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+                    <span class="is-hidden-mobile">{% trans 'All departments (admin)' %}</span>
+                    <span class="is-hidden-tablet">{% trans 'Admin' %}</span>
+                    <span class="tag is-rounded teams-count">{{ administered|length }}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
 </div>
 {% endif %}
 
+<section class="tab-content" for="organizations-mine">
+    {% if organizations|length %}
+    <div class="teams-grid">
+        {% for organization in organizations %}
+        {% include 'organizations-card.html' with {card: cards[organization.getId()] ?? {}, mode: 'mine'} %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="box team-card team-card-empty">
+        <p class="title is-5">{% trans "Create your first department" %}</p>
+        <p class="mb-4">{% trans "A department groups teams: its owners see their aggregated morale, period after period." %}</p>
+        <div class="buttons"><a href="/views/organizations/new" class="button is-primary">{% trans "New department" %}</a></div>
+    </div>
+    {% endif %}
+</section>
+
+{% if administered|length %}
+<section class="tab-content is-hidden" for="organizations-administered">
+    <p class="notification is-warning is-light is-size-7">
+        <i class="fas fa-user-shield" aria-hidden="true"></i>
+        {% trans "As an administrator, you see the other users' departments: read only." %}
+    </p>
+    <div class="teams-grid">
+        {% for organization in administered %}
+        {% include 'organizations-card.html' with {card: cards[organization.getId()] ?? {}, mode: 'administered'} %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 {% endblock %}

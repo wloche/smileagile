@@ -671,7 +671,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:82
-#: /tmp/cache/i18n/guest.home.html.php:244 /tmp/cache/i18n/teams.html.php:444
+#: /tmp/cache/i18n/guest.home.html.php:244 /tmp/cache/i18n/teams.html.php:478
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -783,7 +783,7 @@ msgid "And of course you can follow the trend of your team's happiness:"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:203
-#: /tmp/cache/i18n/teams.morale.html.php:258
+#: /tmp/cache/i18n/morale.html.php:195
 msgid "Happiness chart"
 msgstr ""
 
@@ -807,7 +807,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:233
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:759
-#: /tmp/cache/i18n/teams.morale.html.php:379
+#: /tmp/cache/i18n/morale.html.php:317
 msgid "Comments"
 msgstr ""
 
@@ -2309,7 +2309,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:92
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:365
-#: src/classes/Teams/ViewsController.php:154
+#: src/classes/Teams/ViewsController.php:159
 msgid "Create a team"
 msgstr ""
 
@@ -2326,8 +2326,8 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:113
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:641
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:668
-#: /tmp/cache/i18n/teams-card.html.php:371
-#: /tmp/cache/i18n/teams-card.html.php:407 /tmp/cache/i18n/teams.html.php:206
+#: /tmp/cache/i18n/teams-card.html.php:386
+#: /tmp/cache/i18n/teams-card.html.php:422 /tmp/cache/i18n/teams.html.php:206
 #: /tmp/cache/i18n/teams.html.php:224
 msgid "Close the survey"
 msgstr ""
@@ -2340,13 +2340,13 @@ msgstr ""
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:137
 #: /tmp/cache/i18n/layout.html.php:362
 #: /tmp/cache/i18n/teams.comments.html.php:120
-#: /tmp/cache/i18n/teams.html.php:288 /tmp/cache/i18n/teams.morale.html.php:120
-#: src/classes/Teams/ViewsController.php:93
+#: /tmp/cache/i18n/teams.html.php:322 /tmp/cache/i18n/teams.morale.html.php:91
+#: src/classes/Teams/ViewsController.php:96
 msgid "My teams"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:142
-#: /tmp/cache/i18n/organization.html.php:287
+#: /tmp/cache/i18n/organization.html.php:289
 #: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/survey.html.php:268
 #: /tmp/cache/i18n/team.html.php:420 /tmp/cache/i18n/user.html.php:653
 #: /tmp/cache/i18n/user.html.php:699 /tmp/cache/i18n/users.auth.html.php:178
@@ -2900,7 +2900,9 @@ msgid "SmileAgile.io: Home"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:375
-#: src/classes/Organizations/ViewsController.php:41
+#: /tmp/cache/i18n/organizations.html.php:114
+#: /tmp/cache/i18n/organizations.morale.html.php:142
+#: src/classes/Organizations/ViewsController.php:71
 msgid "My organizations"
 msgstr ""
 
@@ -2950,6 +2952,98 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:579
 msgid "Serbian"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:83
+#: /tmp/cache/i18n/teams.comments.html.php:77 /tmp/cache/i18n/vote.html.php:105
+msgid "Extremely Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:88
+#: /tmp/cache/i18n/teams.comments.html.php:82 /tmp/cache/i18n/vote.html.php:110
+msgid "Very Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:93
+#: /tmp/cache/i18n/teams.comments.html.php:87 /tmp/cache/i18n/vote.html.php:115
+msgid "Unhappy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:98
+#: /tmp/cache/i18n/teams.comments.html.php:92 /tmp/cache/i18n/vote.html.php:120
+msgid "Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:103
+#: /tmp/cache/i18n/teams.comments.html.php:97 /tmp/cache/i18n/vote.html.php:125
+msgid "Very Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:108
+#: /tmp/cache/i18n/teams.comments.html.php:102
+#: /tmp/cache/i18n/vote.html.php:130
+msgid "Extremely Happy"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:154
+msgid "Scale of the bars"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:163
+msgid "Number of votes"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:205 /tmp/cache/i18n/morale.html.php:246
+#: /tmp/cache/i18n/morale.html.php:297
+#: /tmp/cache/i18n/teams.comments.html.php:189
+msgid "Average"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:208
+msgid "Usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:226 /tmp/cache/i18n/survey.html.php:129
+#: /tmp/cache/i18n/survey.html.php:143
+msgid "Survey"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:302
+#: /tmp/cache/i18n/organizations-card.html.php:214
+#: /tmp/cache/i18n/teams-card.html.php:321
+#: /tmp/cache/i18n/teams.comments.html.php:181
+#, php-format
+msgid "%d vote"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:307
+#: /tmp/cache/i18n/organizations-card.html.php:216
+#: /tmp/cache/i18n/teams-card.html.php:315
+#: /tmp/cache/i18n/teams.comments.html.php:183
+#, php-format
+msgid "%d votes"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:312
+#: /tmp/cache/i18n/teams.comments.html.php:199
+msgid "No vote"
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:322
+#: /tmp/cache/i18n/teams.comments.html.php:295
+msgid "No comment for this sprint."
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:327
+msgid "Above the usual range."
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:332
+msgid "Within the usual range."
+msgstr ""
+
+#: /tmp/cache/i18n/morale.html.php:337
+msgid "Below the usual range."
 msgstr ""
 
 #: /tmp/cache/i18n/oauth.consent.html.php:69
@@ -3035,6 +3129,8 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:98
+#: /tmp/cache/i18n/organizations-card.html.php:72
+#: /tmp/cache/i18n/organizations-card.html.php:74
 msgid "Organization's settings"
 msgstr ""
 
@@ -3056,43 +3152,53 @@ msgid "Chart's settings"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:135
+msgid "How the surveys are dated"
+msgstr ""
+
+#: /tmp/cache/i18n/organization.html.php:138
 msgid "Number of days shifting:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:143
+#: /tmp/cache/i18n/organization.html.php:145
 msgid "Number of days to apply for the shift"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:150
-#: /tmp/cache/i18n/organization.html.php:191
+#: /tmp/cache/i18n/organization.html.php:152
+msgid ""
+"The surveys are dated by the day they open. This number of days is taken off "
+"that date to pick their week: with 3, a survey opened from Monday to "
+"Wednesday counts in the previous week."
+msgstr ""
+
+#: /tmp/cache/i18n/organization.html.php:156
 msgid "The day shift for the chart is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:160
+#: /tmp/cache/i18n/organization.html.php:166
 msgid "Number of weeks to aggregate:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:201 /tmp/cache/i18n/team.html.php:179
+#: /tmp/cache/i18n/organization.html.php:203 /tmp/cache/i18n/team.html.php:179
 msgid "Filename for the chart:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:209
+#: /tmp/cache/i18n/organization.html.php:211
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:220
+#: /tmp/cache/i18n/organization.html.php:222
 msgid "Attached teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:232 /tmp/cache/i18n/user.html.php:501
+#: /tmp/cache/i18n/organization.html.php:234 /tmp/cache/i18n/user.html.php:501
 msgid "Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:271
+#: /tmp/cache/i18n/organization.html.php:273
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:282
+#: /tmp/cache/i18n/organization.html.php:284
 #: /tmp/cache/i18n/survey.html.php:261 /tmp/cache/i18n/team.html.php:415
 #: /tmp/cache/i18n/teams.html.php:228 /tmp/cache/i18n/user.html.php:648
 #: /tmp/cache/i18n/user.html.php:661
@@ -3100,32 +3206,167 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:64
+#: /tmp/cache/i18n/organizations-card.html.php:104
+#: /tmp/cache/i18n/organizations-card.html.php:262
+#: /tmp/cache/i18n/teams-card.html.php:211 /tmp/cache/i18n/teams.html.php:288
+msgid "Above the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:111
+#: /tmp/cache/i18n/organizations-card.html.php:266
+#: /tmp/cache/i18n/teams-card.html.php:218 /tmp/cache/i18n/teams.html.php:292
+msgid "Below the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:117
+#: /tmp/cache/i18n/teams-card.html.php:224
+msgid "Within the usual range"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:123
+#: /tmp/cache/i18n/teams-card.html.php:230
+msgid "Last morale"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:131
+msgid "Fewer than 3 votes in the last period."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:137
+#: /tmp/cache/i18n/teams-card.html.php:237
+msgid "No morale yet: no closed survey with votes."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:149
+msgid "The last periods' votes per score"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:204
+#: /tmp/cache/i18n/organizations.morale.html.php:114
+#, php-format
+msgid "%d team"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:206
+#: /tmp/cache/i18n/organizations.morale.html.php:116
+#, php-format
+msgid "%d teams"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:252
+#: /tmp/cache/i18n/teams.html.php:299
+msgid "Fewer than 3 votes"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:301
+msgid "No team yet: attach teams in its settings."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:313
+#: /tmp/cache/i18n/teams-card.html.php:524
+#: /tmp/cache/i18n/teams.comments.html.php:130
+msgid "Morale"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations-card.html.php:322
+#: /tmp/cache/i18n/organizations.morale.html.php:155
+msgid "Settings"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.html.php:80
 msgid "The organization has been updated."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:73
-msgid "Add a new organization"
-msgstr ""
-
-#: /tmp/cache/i18n/organizations.html.php:86
-#: /tmp/cache/i18n/organizations.html.php:99
-#: /tmp/cache/i18n/teams-card.html.php:158 /tmp/cache/i18n/user.html.php:589
-#: /tmp/cache/i18n/user.html.php:617
-msgid "Organization"
-msgstr ""
-
 #: /tmp/cache/i18n/organizations.html.php:90
-#: /tmp/cache/i18n/organizations.html.php:103
-msgid "Chart"
+msgid "The morale of your departments and of their teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:137
-msgid "View the chart"
+#: /tmp/cache/i18n/organizations.html.php:98
+#: /tmp/cache/i18n/organizations.html.php:212
+msgid "New department"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.html.php:155
-msgid "You have no organizations yet."
+#: /tmp/cache/i18n/organizations.html.php:135
+msgid "All departments (admin)"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.html.php:139
+#: /tmp/cache/i18n/teams.html.php:377
+msgid "Admin"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.html.php:204
+msgid "Create your first department"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.html.php:208
+msgid ""
+"A department groups teams: its owners see their aggregated morale, period "
+"after period."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.html.php:229
+msgid "As an administrator, you see the other users' departments: read only."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:60
+msgid ""
+"The usual range: the average of the 4 previous periods, give or take their "
+"variation."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:65
+msgid "Its teams"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:70
+msgid "Fewer than 3 votes: hidden, so nobody can tell who voted what."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:75
+msgid "No closed survey in this period."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:80
+msgid ""
+"Fewer than 3 votes in this period: hidden, so nobody can tell who voted what."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:105
+#, php-format
+msgid "%d week per period"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:107
+#, php-format
+msgid "%d weeks per period"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:120
+msgid "Morale, period after period"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:171
+#: /tmp/cache/i18n/teams.morale.html.php:115
+msgid "Download the chart"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:189
+msgid "Periods shown"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:243
+msgid ""
+"No closed survey yet in its teams: the department's morale shows here once a "
+"survey is closed."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:254
+msgid "Click a period to see its votes and its teams."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:265
+msgid "Votes per period and score"
 msgstr ""
 
 #: /tmp/cache/i18n/poker.cards.html.php:61
@@ -3197,11 +3438,6 @@ msgstr[1] ""
 
 #: /tmp/cache/i18n/survey.html.php:121
 msgid "Click to see the survey:"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:129 /tmp/cache/i18n/survey.html.php:143
-#: /tmp/cache/i18n/teams.morale.html.php:288
-msgid "Survey"
 msgstr ""
 
 #: /tmp/cache/i18n/survey.html.php:133 /tmp/cache/i18n/survey.html.php:147
@@ -3414,128 +3650,65 @@ msgstr ""
 msgid "Tag this team as favorite"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:196
-msgid "Above the usual range"
+#: /tmp/cache/i18n/teams-card.html.php:162
+#: /tmp/cache/i18n/teams-card.html.php:170 /tmp/cache/i18n/user.html.php:589
+#: /tmp/cache/i18n/user.html.php:617
+msgid "Organization"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:203
-msgid "Below the usual range"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:209
-msgid "Within the usual range"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:215
-msgid "Last morale"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:222
-msgid "No morale yet: no closed survey with votes."
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:234
+#: /tmp/cache/i18n/teams-card.html.php:249
 msgid "The last sprints' votes per score"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:300
-#: /tmp/cache/i18n/teams.comments.html.php:183
-#: /tmp/cache/i18n/teams.morale.html.php:369
-#, php-format
-msgid "%d votes"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:306
-#: /tmp/cache/i18n/teams.comments.html.php:181
-#: /tmp/cache/i18n/teams.morale.html.php:364
-#, php-format
-msgid "%d vote"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:320
+#: /tmp/cache/i18n/teams-card.html.php:335
 msgid "Open"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:335
+#: /tmp/cache/i18n/teams-card.html.php:350
 #, php-format
 msgid "usually %s"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:359 /tmp/cache/i18n/teams.html.php:106
+#: /tmp/cache/i18n/teams-card.html.php:374 /tmp/cache/i18n/teams.html.php:106
 msgid "Copy the vote link"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:387
+#: /tmp/cache/i18n/teams-card.html.php:402
 #, php-format
 msgid "%d surveys are open: close the oldest one."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:422
+#: /tmp/cache/i18n/teams-card.html.php:437
 msgid "Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:442
+#: /tmp/cache/i18n/teams-card.html.php:457
 msgid "Start a new survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:452
+#: /tmp/cache/i18n/teams-card.html.php:467
 msgid "Reopen the last survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:456
+#: /tmp/cache/i18n/teams-card.html.php:471
 msgid "Reopen"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:468
+#: /tmp/cache/i18n/teams-card.html.php:483
 msgid "No survey yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:478
+#: /tmp/cache/i18n/teams-card.html.php:493
 msgid "Start the first survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:499
+#: /tmp/cache/i18n/teams-card.html.php:514
 msgid "Add the team to your list"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:509
-#: /tmp/cache/i18n/teams.comments.html.php:130
-msgid "Morale"
-msgstr ""
-
-#: /tmp/cache/i18n/teams-card.html.php:515
-#: /tmp/cache/i18n/teams.morale.html.php:130
+#: /tmp/cache/i18n/teams-card.html.php:530
+#: /tmp/cache/i18n/teams.morale.html.php:101
 msgid "All comments"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:77
-#: /tmp/cache/i18n/teams.morale.html.php:77 /tmp/cache/i18n/vote.html.php:105
-msgid "Extremely Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:82
-#: /tmp/cache/i18n/teams.morale.html.php:82 /tmp/cache/i18n/vote.html.php:110
-msgid "Very Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:87
-#: /tmp/cache/i18n/teams.morale.html.php:87 /tmp/cache/i18n/vote.html.php:115
-msgid "Unhappy"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:92
-#: /tmp/cache/i18n/teams.morale.html.php:92 /tmp/cache/i18n/vote.html.php:120
-msgid "Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:97
-#: /tmp/cache/i18n/teams.morale.html.php:97 /tmp/cache/i18n/vote.html.php:125
-msgid "Very Happy"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:102
-#: /tmp/cache/i18n/teams.morale.html.php:102 /tmp/cache/i18n/vote.html.php:130
-msgid "Extremely Happy"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:110
@@ -3550,25 +3723,8 @@ msgstr ""
 msgid "Copied!"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.comments.html.php:189
-#: /tmp/cache/i18n/teams.morale.html.php:267
-#: /tmp/cache/i18n/teams.morale.html.php:308
-#: /tmp/cache/i18n/teams.morale.html.php:359
-msgid "Average"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:199
-#: /tmp/cache/i18n/teams.morale.html.php:374
-msgid "No vote"
-msgstr ""
-
 #: /tmp/cache/i18n/teams.comments.html.php:215
 msgid "Copy the votes"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.comments.html.php:295
-#: /tmp/cache/i18n/teams.morale.html.php:384
-msgid "No comment for this sprint."
 msgstr ""
 
 #: /tmp/cache/i18n/teams.comments.html.php:304
@@ -3620,7 +3776,7 @@ msgstr ""
 msgid "Morale, surveys and the next step of each of your teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:247 /tmp/cache/i18n/teams.html.php:437
+#: /tmp/cache/i18n/teams.html.php:247 /tmp/cache/i18n/teams.html.php:471
 msgid "New team"
 msgstr ""
 
@@ -3628,125 +3784,93 @@ msgstr ""
 msgid "Your departments:"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:292
+#: /tmp/cache/i18n/teams.html.php:326
 msgid "Mine"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:309
+#: /tmp/cache/i18n/teams.html.php:343
 msgid "Teams from my teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:313
+#: /tmp/cache/i18n/teams.html.php:347
 msgid "Teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:339
+#: /tmp/cache/i18n/teams.html.php:373
 msgid "All teams (admin)"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:343
-msgid "Admin"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:359
+#: /tmp/cache/i18n/teams.html.php:393
 msgid "Sort the teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:363
+#: /tmp/cache/i18n/teams.html.php:397
 msgid "Needs action first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:367
+#: /tmp/cache/i18n/teams.html.php:401
 msgid "Latest activity first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:371
+#: /tmp/cache/i18n/teams.html.php:405
 msgid "By name"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:428
+#: /tmp/cache/i18n/teams.html.php:462
 msgid "Create your first team"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:432
+#: /tmp/cache/i18n/teams.html.php:466
 msgid ""
 "A team, then a survey per sprint: its link to share, the votes are anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:503
+#: /tmp/cache/i18n/teams.html.php:537
 #, php-format
 msgid ""
 "Make sure your teammates check <em>'%s'</em> in their profiles and you are "
 "using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:509 /tmp/cache/i18n/user.html.php:363
+#: /tmp/cache/i18n/teams.html.php:543 /tmp/cache/i18n/user.html.php:363
 msgid "I allow my peers to manage my teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:515
+#: /tmp/cache/i18n/teams.html.php:549
 msgid "There are no shared teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:536
+#: /tmp/cache/i18n/teams.html.php:570
 msgid ""
 "As an administrator, you see the other users' teams: read only, their owners "
 "act on their surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:110
+#: /tmp/cache/i18n/teams.morale.html.php:59
+msgid ""
+"The usual range: the average of the 4 previous sprints, give or take their "
+"variation."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:76
 msgid "Morale, sprint after sprint"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:144
-msgid "Download the chart"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:153
+#: /tmp/cache/i18n/teams.morale.html.php:133
 msgid "Sprints shown"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:205
+#: /tmp/cache/i18n/teams.morale.html.php:187
 msgid ""
 "No closed survey yet: the team's morale shows here once a survey is closed."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:215
-msgid "Scale of the bars"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:224
-msgid "Number of votes"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:264
+#: /tmp/cache/i18n/teams.morale.html.php:198
 msgid "Click a sprint to see its votes and comments."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:270
-msgid "Usual range"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:282
+#: /tmp/cache/i18n/teams.morale.html.php:209
 msgid "Votes per sprint and score"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:389
-msgid "Above the usual range."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:394
-msgid "Within the usual range."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:399
-msgid "Below the usual range."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:404
-msgid ""
-"The usual range: the average of the 4 previous sprints, give or take their "
-"variation."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:96 /tmp/cache/i18n/users.html.php:80
@@ -4520,7 +4644,7 @@ msgstr ""
 msgid "April"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:305 src/classes/Core/Locale.php:328
 msgid "May"
 msgstr ""
 
@@ -4555,6 +4679,55 @@ msgstr ""
 #: src/classes/Core/Locale.php:310
 #, php-format
 msgid "%1$s %2$d, %3$d"
+msgstr ""
+
+#: src/classes/Core/Locale.php:328
+msgid "Jan"
+msgstr ""
+
+#: src/classes/Core/Locale.php:328
+msgid "Feb"
+msgstr ""
+
+#: src/classes/Core/Locale.php:328
+msgid "Mar"
+msgstr ""
+
+#: src/classes/Core/Locale.php:328
+msgid "Apr"
+msgstr ""
+
+#: src/classes/Core/Locale.php:328
+msgid "Jun"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Jul"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Aug"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Sep"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Oct"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Nov"
+msgstr ""
+
+#: src/classes/Core/Locale.php:329
+msgid "Dec"
+msgstr ""
+
+#: src/classes/Core/Locale.php:333
+#, php-format
+msgid "%1$s %2$d"
 msgstr ""
 
 #: src/classes/Core/Message/AccountDeleted.php:26
@@ -4599,7 +4772,12 @@ msgstr ""
 msgid "AI assistants (MCP) step by step"
 msgstr ""
 
-#: src/classes/Organizations/ViewsController.php:67
+#: src/classes/Organizations/Periods.php:108
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: src/classes/Organizations/ViewsController.php:247
 msgid "Create an organization"
 msgstr ""
 

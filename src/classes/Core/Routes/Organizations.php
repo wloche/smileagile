@@ -36,6 +36,11 @@ class Organizations extends Abstracts
         $group->get('/organizations/{id:[0-9]+}', OrganizationsViewsController::class . ':form')
             ->setArgument('permission', 'organizations.canUpdateOwn');
 
+        //- Morale
+        /* @uses OrganizationsViewsController::morale() */
+        $group->get('/organizations/{id:[0-9]+}/morale', OrganizationsViewsController::class . ':morale')
+            ->setArgument('permission', 'organizations.canReadOwn');
+
         //- Chart
         /* @uses OrganizationsChartController::draw() */
         $group->get('/organizations/{id:[0-9]+}/chart', OrganizationsChartController::class . ':draw')

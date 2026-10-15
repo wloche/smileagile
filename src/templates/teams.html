@@ -103,7 +103,15 @@ List the teams
 <div class="teams-departments">
     <span class="has-text-grey is-size-7">{% trans "Your departments:" %}</span>
     {% for department in departments %}
-    <a class="tag is-medium" href="/views/organizations"><span class="icon is-small"><i class="fas fa-sitemap" aria-hidden="true"></i></span><span>{{ department.getName() }}</span></a>
+    {%- set last = (departments_morale[department.getId()].periods ?? [])|last -%}
+    <a class="tag is-medium teams-department" href="/views/organizations/{{ department.getId() }}/morale">
+        <span class="icon is-small"><i class="fas fa-sitemap" aria-hidden="true"></i></span>
+        <span>{{ department.getName() }}</span>
+        {% if last and last.average is not null %}
+        <strong>{{ last.average|number_format(1) }}</strong>
+        {% if last.status > 0 %}<span class="org-team-up" title="{% trans 'Above the usual range' %}">▲</span>{% elseif last.status < 0 %}<span class="org-team-down" title="{% trans 'Below the usual range' %}">▼</span>{% endif %}
+        {% elseif last and last.hidden %}<span class="has-text-grey" title="{% trans 'Fewer than 3 votes' %}">&lt;3</span>{% endif %}
+    </a>
     {% endfor %}
 </div>
 {% endif %}
