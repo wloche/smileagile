@@ -4349,8 +4349,8 @@ msgstr "Crée ta première équipe"
 msgid "A team, then a survey per sprint: its link to share, the votes are anonymous."
 msgstr "Une équipe, puis un sondage par sprint : un lien à partager, des votes anonymes."
 
-msgid "As an administrator, you see the other users' teams: read only, their owners act on their surveys."
-msgstr "En tant qu'administrateur, tu vois les équipes des autres utilisateurs : en lecture seule, leurs propriétaires gèrent leurs sondages."
+msgid "As an administrator, you see the other users' teams: you can change their settings (the gear), Export/Import included; their owners act on their surveys."
+msgstr "En tant qu'administrateur, tu vois les équipes des autres utilisateurs : tu peux modifier leurs paramètres (la roue dentée), Exporter/Importer compris ; leurs propriétaires gèrent leurs sondages."
 
 msgid "Mine"
 msgstr "Les miennes"
