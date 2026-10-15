@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 - A better morale chart UI
 
-## [1.4.x] - 2026-10-14
+## [1.4.x] - 2026-10-15
 > - Rebranding enhancements
 
 ### Added
@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1028]: Rebranding: refresh the vote page with its 8 supported languages by @wloche | enhancement, UX, votes
 - [#1032]: Rebranding: refresh the pricing page by @wloche | SEO, documentation, enhancement
 - [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages by @wloche | SEO, enhancement, localization
+- [#994]: Rebranding: 📊 Redesigning the Core Feature: The Morale Chart by @wloche | UI, UX, enhancement
+- [#1038]: Rebranding: refresh the team's comments page, as the morale page by @wloche | UI, UX, enhancement
 
 ### Fixed
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
