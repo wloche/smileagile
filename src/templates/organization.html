@@ -48,6 +48,7 @@ Edit a organization
                 <p class="control">
                     <input type="text" name="day_shift" id="day_shift" class="input is-info" data-validate="require" placeholder="{% trans 'Number of days to apply for the shift' %}" value="{{ organization.getDayShift() }}" />
                 </p>
+                <p class="help">{% trans "The surveys are dated by the day they open. This number of days is taken off that date to pick their week: with 3, a survey opened from Monday to Wednesday counts in the previous week." %}</p>
                 <p class="help is-danger mandatory is-hidden">{% trans "The day shift for the chart is mandatory" %}</p>
             </div>
         </div>

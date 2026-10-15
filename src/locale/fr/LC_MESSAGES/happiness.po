@@ -4474,3 +4474,12 @@ msgstr "%2$d %1$s"
 
 msgid "%1$s, %2$s"
 msgstr "%1$s %2$s"
+
+msgid ""
+"The surveys are dated by the day they open. This number of days is taken off "
+"that date to pick their week: with 3, a survey opened from Monday to "
+"Wednesday counts in the previous week."
+msgstr ""
+"Les sondages sont datés du jour de leur ouverture. Ce nombre de jours est "
+"retiré de cette date pour choisir leur semaine : avec 3, un sondage ouvert du "
+"lundi au mercredi compte dans la semaine précédente."
