@@ -1,33 +1,101 @@
 {#
-Pricing template
+Pricing: free, why, what's included, the sponsorship to come
 #}
+{#- The sharing tags: its own image and summary (page-og.html) -#}
+{#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
+{% set seo_label %}{% trans "Free, forever" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "pricing" %}
+{% set og_description %}{% trans "SmileAgile is 100% free: every feature, no user limits, no credit card. Why, and how companies can sponsor it." %}{% endset %}
 {% extends "layout.html" %}
-{% block stylesheets %}
-{% endblock %}
 
-{% block javascript %}
-{% endblock %}
-
-{% block content %}
-
-<article class="message is-info">
-    <div class="message-header">
-        {% trans "No more pricing information!" %}
-        <i class="fas fa-receipt"></i>
-    </div>
-    <div class="message-body">
-        <p>
-            {% trans "The purpose of this tool is to be helpful and used by as many team leads as possible to get extra insight on their teams." %}
-            {% trans "Requesting a payment was contradicting this vision." %}
-            {% trans "The team leads/managers shouldn't have to pay to help their company!" %}
+{% block main %}
+<section class="hero is-agile-brand">
+    <div class="hero-body has-text-centered">
+        <span class="tag is-primary is-light is-medium mb-4">
+            <span class="icon"><i class="fas fa-heart" aria-hidden="true"></i></span>
+            <span>{% trans "100% free" %}</span>
+        </span>
+        <h1 class="title is-1">{% trans "Free. Forever. Built for team leads." %}</h1>
+        <p class="subtitle is-5 max-width-text mx-auto">
+            {% trans "SmileAgile gives team leads and Scrum Masters their teams' morale, without friction: no credit card, no paywall, no locked feature." %}
         </p>
-        <p>
-            <i class="fas fa-lightbulb"></i>
-            {% trans "I'll create a 'Become a SmileAgile sponsor', so the companies can participate in the hosting of the service." %}
-        </p>
-        <p>{% trans "As usual, I'm more than happy to reply to any of your questions and feedback:" %}
-            <a class="is-link" href="/views/guest/contact">{% trans 'contact me.' %}</a></p>
+        <div class="buttons is-centered mt-5">
+            {% if isLogged() %}
+            <a class="button is-primary is-medium" href="/views/teams">
+                <span>{% trans "Go to My Teams" %}</span>
+                <span class="icon"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            {% else %}
+            <a class="button is-primary is-medium" href="/views/users/signup">
+                <span>{% trans "Get Started Free" %}</span>
+                <span class="icon"><i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            {% endif %}
+            <a class="button is-medium is-light" href="#sponsor">{% trans "Become a sponsor" %}</a>
+        </div>
     </div>
-</article>
+</section>
 
+<section class="section">
+    {#- Why free: the creator's words -#}
+    <div class="box pricing-manifesto max-width-text mx-auto mb-6">
+        <h2 class="title is-4">{% trans "Why is SmileAgile free?" %}</h2>
+        <blockquote class="content is-medium">
+            <p>
+                {% trans "The purpose of this tool is to be helpful and used by as many team leads as possible to get extra insight on their teams." %}
+                {% trans "Requesting a payment was contradicting this vision." %}
+                {% trans "The team leads/managers shouldn't have to pay to help their company!" %}
+            </p>
+        </blockquote>
+        <p class="has-text-weight-semibold">
+            — <a href="/views/guest/about#about-author">Wilfried</a>, <span class="has-text-grey">{% trans "creator of SmileAgile" %}</span>
+        </p>
+    </div>
+
+    {#- What's included -#}
+    <div class="has-text-centered mb-5">
+        <h2 class="title is-3">{% trans "What you get" %}</h2>
+        <p class="subtitle is-6 has-text-grey">{% trans "Everything, for everyone, from the first survey." %}</p>
+    </div>
+    <div class="columns is-centered mb-6">
+        <div class="column is-4">
+            <div class="box has-text-centered pricing-card">
+                <span class="icon is-large has-text-primary mb-3"><i class="fas fa-unlock fa-2x" aria-hidden="true"></i></span>
+                <h3 class="title is-5">{% trans "Every feature" %}</h3>
+                <p class="has-text-grey">{% trans "The surveys, the morale charts, the comments, the organizations and the AI assistants (MCP): nothing is locked." %}</p>
+            </div>
+        </div>
+        <div class="column is-4">
+            <div class="box has-text-centered pricing-card">
+                <span class="icon is-large has-text-success mb-3"><i class="fas fa-users fa-2x" aria-hidden="true"></i></span>
+                <h3 class="title is-5">{% trans "No user limits" %}</h3>
+                <p class="has-text-grey">{% trans "As many teams and surveys as you need; your teammates vote without an account: no seat to count." %}</p>
+            </div>
+        </div>
+        <div class="column is-4">
+            <div class="box has-text-centered pricing-card">
+                <span class="icon is-large has-text-ai mb-3"><i class="fas fa-bolt fa-2x" aria-hidden="true"></i></span>
+                <h3 class="title is-5">{% trans "No credit card" %}</h3>
+                <p class="has-text-grey">{% trans "Sign up in a minute. An admin activates the new accounts, to keep the fake profiles out." %}</p>
+            </div>
+        </div>
+    </div>
+
+    {#- The sponsorship to come: the companies sharing the hosting costs -#}
+    <div id="sponsor" class="box pricing-sponsor has-text-centered max-width-text mx-auto mb-6">
+        <span class="icon is-large has-text-danger mb-2"><i class="fas fa-hand-holding-heart fa-2x" aria-hidden="true"></i></span>
+        <h2 class="title is-3">{% trans "Help keep SmileAgile free" %}</h2>
+        <p class="mb-3">{% trans "SmileAgile is free for everyone, its hosting is not: a sponsorship program will let the companies share its costs." %}</p>
+        <p class="has-text-grey mb-5">{% trans "Does your company use and value SmileAgile? Get in touch to become a sponsor." %}</p>
+        <a class="button is-primary is-outlined is-medium" href="/views/guest/contact">
+            <span class="icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+            <span>{% trans "Get in touch" %}</span>
+        </a>
+    </div>
+
+    <p class="has-text-centered">
+        <a href="/views/guest/faq#faq-free">{% trans "More questions? Read the FAQ" %}</a>
+    </p>
+</section>
 {% endblock %}

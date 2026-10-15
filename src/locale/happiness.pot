@@ -1351,6 +1351,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:107
+#: /tmp/cache/i18n/guest.pricing.html.php:100
 msgid "Go to My Teams"
 msgstr ""
 
@@ -1538,6 +1539,7 @@ msgid "Revoking its access, the voters' information: read more in the FAQ"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:437
+#: /tmp/cache/i18n/guest.pricing.html.php:230
 msgid "More questions? Read the FAQ"
 msgstr ""
 
@@ -1895,37 +1897,119 @@ msgid ""
 "f.e. smileagile-dev for a test server."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:86
-msgid "No more pricing information!"
+#: /tmp/cache/i18n/guest.pricing.html.php:50
+msgid "Free, forever"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:93
+#: /tmp/cache/i18n/guest.pricing.html.php:59
+#, php-format
+msgid ""
+"SmileAgile is 100% free: every feature, no user limits, no credit card. Why, "
+"and how companies can sponsor it."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:80
+#, php-format
+msgid "100% free"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:85
+msgid "Free. Forever. Built for team leads."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:90
+msgid ""
+"SmileAgile gives team leads and Scrum Masters their teams' morale, without "
+"friction: no credit card, no paywall, no locked feature."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:110
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
+#: /tmp/cache/i18n/layout.html.php:415
+msgid "Get Started Free"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:119
+msgid "Become a sponsor"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:129
+msgid "Why is SmileAgile free?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:135
 msgid ""
 "The purpose of this tool is to be helpful and used by as many team leads as "
 "possible to get extra insight on their teams."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:96
+#: /tmp/cache/i18n/guest.pricing.html.php:138
 msgid "Requesting a payment was contradicting this vision."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:99
+#: /tmp/cache/i18n/guest.pricing.html.php:141
 msgid "The team leads/managers shouldn't have to pay to help their company!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:105
-msgid ""
-"I'll create a 'Become a SmileAgile sponsor', so the companies can "
-"participate in the hosting of the service."
+#: /tmp/cache/i18n/guest.pricing.html.php:147
+msgid "creator of SmileAgile"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:109
-msgid ""
-"As usual, I'm more than happy to reply to any of your questions and feedback:"
+#: /tmp/cache/i18n/guest.pricing.html.php:155
+msgid "What you get"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.pricing.html.php:112
-msgid "contact me."
+#: /tmp/cache/i18n/guest.pricing.html.php:159
+msgid "Everything, for everyone, from the first survey."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:168
+msgid "Every feature"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:172
+msgid ""
+"The surveys, the morale charts, the comments, the organizations and the AI "
+"assistants (MCP): nothing is locked."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:181
+msgid "No user limits"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:185
+msgid ""
+"As many teams and surveys as you need; your teammates vote without an "
+"account: no seat to count."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:194
+msgid "No credit card"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:198
+msgid ""
+"Sign up in a minute. An admin activates the new accounts, to keep the fake "
+"profiles out."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:208
+msgid "Help keep SmileAgile free"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:212
+msgid ""
+"SmileAgile is free for everyone, its hosting is not: a sponsorship program "
+"will let the companies share its costs."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:216
+msgid ""
+"Does your company use and value SmileAgile? Get in touch to become a sponsor."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.pricing.html.php:222
+msgid "Get in touch"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:50
@@ -2254,11 +2338,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:172
 msgid "One click to initiate the process"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:181
-#: /tmp/cache/i18n/layout.html.php:415
-msgid "Get Started Free"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:188

@@ -33566,6 +33566,28 @@ img.screenshot {
   cursor: default;
 }
 
+/* Pricing: the creator's words, the cards of the same height, the sponsorship framed */
+.pricing-manifesto {
+  border-left: 4px solid var(--bulma-primary);
+}
+
+.pricing-manifesto blockquote {
+  border-left: 0;
+  background: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-style: italic;
+}
+
+.pricing-card {
+  height: 100%;
+}
+
+.pricing-sponsor {
+  border: 2px dashed var(--bulma-primary);
+  background-color: var(--bulma-scheme-main-bis);
+}
+
 .content blockquote.is-primary {
   background-color: var(--bulma-primary-light);
   border-color: var(--bulma-primary);

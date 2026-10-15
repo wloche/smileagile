@@ -1006,10 +1006,6 @@ msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of first!"
 msgstr "Mon dépôt Git n'est pas encore public : je dois d'abord corriger des bouts de code dont j'ai honte !"
 
-#: /tmp/cache/i18n/guest.pricing.html.php:69
-msgid "No more pricing information!"
-msgstr "Fini les informations tarifaires !"
-
 #: /tmp/cache/i18n/guest.pricing.html.php:77
 msgid ""
 "The purpose of this tool is to be helpful and used by as many team leads as possible "
@@ -1025,20 +1021,6 @@ msgstr "Demander un paiement allait à l'encontre de cette vision."
 #: /tmp/cache/i18n/guest.pricing.html.php:83
 msgid "The team leads/managers shouldn't have to pay to help their company!"
 msgstr "Les managers ne devraient pas avoir à payer pour aider leur entreprise !"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:90
-msgid ""
-"I'll create a 'Become a SmileAgile sponsor', so the companies can participate in the "
-"hosting of the service."
-msgstr "Je vais créer un programme « Deviens sponsor de SmileAgile », pour que les entreprises puissent contribuer à l'hébergement du service."
-
-#: /tmp/cache/i18n/guest.pricing.html.php:95
-msgid "As usual, I'm more than happy to reply to any of your questions and feedback:"
-msgstr "Comme toujours, je suis ravi de répondre à tes questions et à tes retours :"
-
-#: /tmp/cache/i18n/guest.pricing.html.php:98
-msgid "contact me."
-msgstr "me contacter."
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:61
 msgid "Back to the main documentation"
@@ -4147,3 +4129,63 @@ msgstr "Découvrir SmileAgile"
 
 msgid "(optional)"
 msgstr "(facultatif)"
+
+msgid "Free, forever"
+msgstr "Gratuit, à vie"
+
+msgid "SmileAgile is 100% free: every feature, no user limits, no credit card. Why, and how companies can sponsor it."
+msgstr "SmileAgile est 100 % gratuit : toutes les fonctionnalités, sans limite d'utilisateurs, sans carte bancaire. Pourquoi, et comment le sponsoriser."
+
+msgid "100% free"
+msgstr "100 % gratuit"
+
+msgid "Free. Forever. Built for team leads."
+msgstr "Gratuit. À vie. Conçu pour les managers d'équipe."
+
+msgid "SmileAgile gives team leads and Scrum Masters their teams' morale, without friction: no credit card, no paywall, no locked feature."
+msgstr "SmileAgile donne aux managers et aux Scrum Masters le moral de leurs équipes, sans friction : sans carte bancaire, sans abonnement, sans fonctionnalité bloquée."
+
+msgid "Become a sponsor"
+msgstr "Devenir sponsor"
+
+msgid "Why is SmileAgile free?"
+msgstr "Pourquoi SmileAgile est-il gratuit ?"
+
+msgid "creator of SmileAgile"
+msgstr "créateur de SmileAgile"
+
+msgid "What you get"
+msgstr "Ce que tu obtiens"
+
+msgid "Everything, for everyone, from the first survey."
+msgstr "Tout, pour tout le monde, dès le premier sondage."
+
+msgid "Every feature"
+msgstr "Toutes les fonctionnalités"
+
+msgid "The surveys, the morale charts, the comments, the organizations and the AI assistants (MCP): nothing is locked."
+msgstr "Les sondages, les graphiques du moral, les commentaires, les départements et les assistants IA (MCP) : rien n'est bloqué."
+
+msgid "No user limits"
+msgstr "Sans limite d'utilisateurs"
+
+msgid "As many teams and surveys as you need; your teammates vote without an account: no seat to count."
+msgstr "Autant d'équipes et de sondages que nécessaire ; tes coéquipiers votent sans compte : aucune licence à compter."
+
+msgid "No credit card"
+msgstr "Sans carte bancaire"
+
+msgid "Sign up in a minute. An admin activates the new accounts, to keep the fake profiles out."
+msgstr "Inscris-toi en une minute. Un administrateur active les nouveaux comptes, pour écarter les faux profils."
+
+msgid "Help keep SmileAgile free"
+msgstr "Aide SmileAgile à rester gratuit"
+
+msgid "SmileAgile is free for everyone, its hosting is not: a sponsorship program will let the companies share its costs."
+msgstr "SmileAgile est gratuit pour tous, pas son hébergement : un programme de sponsoring permettra aux entreprises d'en partager les coûts."
+
+msgid "Does your company use and value SmileAgile? Get in touch to become a sponsor."
+msgstr "Ton entreprise utilise et apprécie SmileAgile ? Contacte-moi pour devenir sponsor."
+
+msgid "Get in touch"
+msgstr "Me contacter"
