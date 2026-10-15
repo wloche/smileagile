@@ -1,7 +1,9 @@
 {#
 Privacy policy: what SmileAgile does with the data, the cookies, the rights.
-Keep it true to the code: the tables, the cookies (Auth\Session, Core\Middleware\Localization, SocialLogin\Transaction),
-the processors (Core\Settings). Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
+Keep it true to the code: the tables, the cookies (Auth\Session, Core\Middleware\Localization, SocialLogin\Transaction,
+Users\ApiController for the theme), the browser's local storage (vote.js, teams.morale.js),
+the processors (Core\Settings), the sign-in providers (SocialLogin\Providers: Google only, name a new one when it's
+added). Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
 Voters: anonymous, vote.teammate_id is never set. If non-anonymous surveys (a Scrum Master's opt-in) are implemented,
 the Voters section must say so.
 #}
@@ -25,7 +27,7 @@ the Voters section must say so.
     <a class="panel-block" href="#who">{% trans "Who is responsible" %}</a>
     <a class="panel-block" href="#voters">{% trans "Voters" %}</a>
     <a class="panel-block" href="#accounts">{% trans "Accounts" %}</a>
-    <a class="panel-block" href="#social-login">{% trans "Sign in with Google, Apple or Microsoft" %}</a>
+    <a class="panel-block" href="#social-login">{% trans "Sign in with Google" %}</a>
     <a class="panel-block" href="#ai-assistants">{% trans "AI assistants (MCP)" %}</a>
     <a class="panel-block" href="#cookies">{% trans "Cookies" %}</a>
     <a class="panel-block" href="#processors">{% trans "Who else processes the data" %}</a>
@@ -72,9 +74,9 @@ the Voters section must say so.
 </article>
 
 <article class="message is-info" id="social-login">
-    <div class="message-header">{% trans "Sign in with Google, Apple or Microsoft" %}</div>
+    <div class="message-header">{% trans "Sign in with Google" %}</div>
     <div class="message-body content">
-        <p>{% trans "If you choose to sign in with one of them, SmileAgile receives your name, your email and the ID of your account at the provider, to recognize you. Nothing else: no contacts, no files." %}</p>
+        <p>{% trans "If you choose to sign in with Google, SmileAgile receives your name, your email and the ID of your Google account, to recognize you. Nothing else: no contacts, no files." %}</p>
         <p>{% trans "SmileAgile keeps none of the provider's access tokens: it can't act on your behalf at the provider. Disconnect it at any time in My Profile." %}</p>
     </div>
 </article>
@@ -92,11 +94,13 @@ the Voters section must say so.
     <div class="message-header">{% trans "Cookies" %}</div>
     <div class="message-body content">
         <ul>
-            <li>{% trans "token: you are signed in. Until you log out, 6 months at most." %}</li>
-            <li>{% trans "lang: the language you chose in the footer." %}</li>
-            <li>{% trans "social_login: during a sign in with Google, Apple or Microsoft, 10 minutes at most." %}</li>
+            <li>{% trans "token: you are signed in. Until you log out, 1 hour at most." %}</li>
+            <li>{% trans "lang: the language you chose in the footer. 1 hour at most." %}</li>
+            <li>{% trans "theme: the theme you picked, light or dark, with the button at the top. 1 hour at most." %}</li>
+            <li>{% trans "social_login: during a sign in with Google, 10 minutes at most." %}</li>
         </ul>
         <p>{% trans "No advertising nor tracking cookie, and none is needed to vote." %}</p>
+        <p>{% trans "Signed in, your browser also keeps the scale you chose for the morale chart (100% or votes, local storage)." %}</p>
     </div>
 </article>
 
@@ -105,7 +109,7 @@ the Voters section must say so.
     <div class="message-body content">
         <ul>
             <li>{% trans "Amazon Web Services: the hosting, the database and the emails, in the United States (us-east-1)." %}</li>
-            <li>{% trans "Google, Apple or Microsoft: only if you sign in with them." %}</li>
+            <li>{% trans "Google: only if you sign in with it." %}</li>
             <li>{% trans "The provider of the AI assistant you connect, if you do." %}</li>
         </ul>
         <p>{% trans "Nobody else. Your data is never sold." %}</p>

@@ -31,7 +31,7 @@ FAQ: every question with its full answer (the home has the short ones), the same
                         {% trans "As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
                     </p>
                     <p>
-                        {% trans "The local storage is used to avoid voting twice. Only the survey UUID is stored, not even the actual vote neither the comment." %}
+                        {% trans "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed." %}
                     </p>
                     <p>
                         {% trans "Completing the local storage topic: the cookies." %}
@@ -39,6 +39,8 @@ FAQ: every question with its full answer (the home has the short ones), the same
                         {% trans "Which applies to scrum masters only." %}
                         {% trans "Nevertheless, scrum masters can anonymously vote too!" %}
                         {% trans "Another cookie is used to store the language you select when clicking on the footer." %}
+                        {% trans "A third one keeps the theme you pick, light or dark, with the button at the top." %}
+                        {% trans "These cookies last 1 hour at most: after that, you sign in again, and the language and the theme go back to the defaults." %}
                     </p>
                     <p>
                         <a href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a> ·
