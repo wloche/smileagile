@@ -828,3 +828,60 @@ Deploy the previous version (step 6). The database can stay on version 20: the p
 | Google: "access blocked", or only some users can sign in | The app is still in "Testing" | Step 9.1, 2: Publish |
 | Back on the sign in page with "The sign in with Google failed" | `logs/app2.log`: `Social login (google, …)` says why: the token endpoint (wrong secret), the ID token (clock, keys), the state (an expired or replayed flow, cookies blocked) | Depends on the log line |
 | Signed in, but the next page shows the login | The login cookie is `SameSite=strict`: the callback answers with a page that reloads from the site. Check that page isn't cached (CloudFront: CachingDisabled) | Step 9.3 |
+
+## 10. Team pictures in S3
+A team's picture is the vote page's sharing image (`og:image`): what a chat shows when the vote link is pasted. Until now it lived on the instance's disk (`public/images/teams`), lost at every deploy (#364, #383). In production, the new pictures go to a private **S3 bucket**, served by **CloudFront** under `/media/*`; the instance only writes them, with its role (no keys). Without the bucket's property (step 10.4), nothing changes: the pictures stay on the disk, as in dev and UAT. The pictures uploaded before keep their `/images/teams/` address.
+
+What the app does (`Teams\Picture`, `Teams\Pictures\*`): it checks a picture (1200×630 px at least, JPEG or PNG, 5 MB at most; never resized), names it after its content and its size (`media/teams/<hash>-<width>x<height>.jpg`: a new picture, a new address, nothing to invalidate), writes it with `Cache-Control: public, max-age=31536000, immutable`, and deletes the previous one.
+
+### 10.1 The bucket
+In the distribution's region, `us-east-1`; private (the default: Block Public Access on, ACLs disabled), encrypted with S3's keys (the default):
+```bash
+aws s3api create-bucket --bucket smileagile-media --region us-east-1
+aws s3api put-public-access-block --bucket smileagile-media --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+```
+A bucket name is global: if `smileagile-media` is taken, pick another and use it in the next steps.
+
+### 10.2 CloudFront: an S3 origin and a behavior for `/media/*`
+1. **Origin** (distribution → Origins → Create origin): the bucket (`smileagile-media.s3.us-east-1.amazonaws.com`), origin access: **Origin access control settings (recommended)** → Create control setting (sign requests). CloudFront then offers the **bucket policy** to copy: apply it (S3 → the bucket → Permissions → Bucket policy). It lets only this distribution read the bucket.
+2. **Behavior** (Behaviors → Create behavior): path pattern **`/media/*`**, origin: the bucket, viewer protocol: **Redirect HTTP to HTTPS**, allowed methods: **GET, HEAD**, cache policy: **CachingOptimized** (it honors the objects' `Cache-Control`), origin request policy: **None**, compress: **Yes**.
+
+CloudFront forwards the path as it is: `/media/teams/<hash>-1200x630.jpg` reads the object `media/teams/<hash>-1200x630.jpg`.
+
+### 10.3 The instance's role
+The instance writes and deletes the pictures with its role (`aws-elasticbeanstalk-ec2-role` by default: Configuration → Service access → EC2 instance profile). An inline policy, the pictures' prefix only:
+```bash
+aws iam put-role-policy --role-name aws-elasticbeanstalk-ec2-role --policy-name smileagile-team-pictures --policy-document '{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": ["s3:PutObject", "s3:DeleteObject"],
+    "Resource": "arn:aws:s3:::smileagile-media/media/teams/*"
+  }]
+}'
+```
+No `s3:GetObject`: CloudFront reads, the instance never does.
+
+### 10.4 The environment properties
+```bash
+eb setenv TEAM_PICTURES_BUCKET=smileagile-media TEAM_PICTURES_REGION=us-east-1
+```
+Only in production (`Core\Env::isProd()`): dev and UAT keep the local folder whatever the properties.
+
+### 10.5 Deploy
+As step 2.7. The deploy installs the AWS SDK for PHP (now a dependency) and raises PHP's upload limits (`.ebextensions/03_php-uploads.config`: 6 MB per file).
+
+### 10.6 Check
+| Check | Expected |
+|---|---|
+| A team's settings → a 1200×630 JPEG → Submit | Saved; the preview's address starts with `/media/teams/` |
+| `curl -sI https://www.smileagile.io/media/teams/<hash>-<size>.jpg` | `200`, `content-type: image/jpeg`, `cache-control: public, max-age=31536000, immutable`; a second time `x-cache: Hit from cloudfront` |
+| `curl -sI https://smileagile-media.s3.us-east-1.amazonaws.com/media/teams/<hash>-<size>.jpg` | `403`: the bucket stays private |
+| The vote link pasted in a chat (or [opengraph.to](https://www.opengraph.to)) | The team's picture, its size in `og:image:width` and `og:image:height` |
+| Another picture for the same team | A new `/media/teams/` address; the previous object gone (`aws s3 ls s3://smileagile-media/media/teams/`) |
+| A 1000×500 picture | Refused before the upload; the API answers `422` |
+| A 1600×900 picture | Saved, with the warning that the chats may crop it |
+| A deploy, then the vote page | The picture is still there |
+
+### 10.7 Rollback
+Deploy the previous version (step 6): the teams with an S3 picture fall back to the site's sharing image (the previous version looks for them on the disk). The bucket can stay; nothing else depends on it.

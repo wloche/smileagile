@@ -204,16 +204,14 @@ final class Deletion
     }
 
     /**
-     * Delete a team's picture file
+     * Delete a team's picture, in its storage
      *
      * @param string $picture
      */
     private static function deletePicture(string $picture): void
     {
-        $file = dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'images', 'teams', basename($picture)]);
-        if (is_file($file) && !@unlink($file)) {
-            trigger_error(__METHOD__ . "(): cannot delete $file", E_USER_WARNING);
-        }
+        //--- In its storage: S3 or the local folder (Teams\Pictures\Storages)
+        \Teams\Pictures\Storages::forName($picture)?->delete($picture);
     }
 
 }

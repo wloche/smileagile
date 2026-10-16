@@ -56,13 +56,9 @@ class Controller extends \Core\Controller
             'root' => glob('/*')
         ];
 
-        $commonFolder = Env::getCommonFolder();
-
-        if (is_dir('/smileagilefiles')) {
-            $message[$commonFolder] = glob($commonFolder . '*');
-        } else {
-            $message[$commonFolder] = '! not existent !';
-        }
+        //--- Where the new teams' pictures go: S3 (production, its bucket configured), or the local folder
+        $bucket = \Teams\Pictures\Storages::bucket();
+        $message['team_pictures'] = $bucket !== null ? 's3://' . $bucket . '/' . \Teams\Pictures\S3Storage::PREFIX : 'local';
 
         $response->getBody()->write(json_encode($message));
         return $response->withHeader('Content-Type', 'application/json');

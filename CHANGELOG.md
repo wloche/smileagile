@@ -6,12 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## Unreleased
-- [#383](https://github.com/wloche/team_happiness_service/issues/383): EFS is not working
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
-- A better morale chart UI
+
+## [1.5.0] - 2026-10-16
+> Team pictures are not dependent on Git Repo
+
+- [#383]: Team pictures: store them in S3 (production), 1200×630 by @wloche | DevOps, refactoring, teams
 
 ## [1.4.x] - 2026-10-15
 > - Rebranding enhancements
+> - Morale charts refreshed
+> - Documentation updated, consistent, and easy to read
 
 ### Added
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement

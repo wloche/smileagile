@@ -4808,3 +4808,24 @@ msgstr "Puis-je exporter mes données, ou supprimer mon compte ?"
 
 msgid "Topics"
 msgstr "Thèmes"
+
+msgid "The picture was not saved: it must be %s px at least, a JPEG or a PNG, 5 MB at most. The team's other settings are saved."
+msgstr "L'image n'a pas été enregistrée : elle doit faire %s px au moins, en JPEG ou en PNG, 5 Mo au plus. Les autres réglages de l'équipe sont enregistrés."
+
+msgid "The team picture"
+msgstr "L'image de l'équipe"
+
+msgid "%s px at least, JPEG or PNG, 5 MB at most: the image shown when the vote link is pasted in a chat or an email."
+msgstr "%s px au moins, JPEG ou PNG, 5 Mo au plus : l'image affichée quand le lien de vote est collé dans une messagerie ou un courriel."
+
+msgid "Larger than %s px: depending on where the vote link is pasted (Slack, Teams, WhatsApp...), it may be cropped. Keep what matters in its center."
+msgstr "Plus grande que %s px : selon l'endroit où le lien de vote est collé (Slack, Teams, WhatsApp...), elle peut être recadrée. Garde l'essentiel en son centre."
+
+msgid "This picture is %1$s px: it must be %2$s px at least."
+msgstr "Cette image fait %1$s px : elle doit faire %2$s px au moins."
+
+msgid "This file is not a JPEG nor a PNG."
+msgstr "Ce fichier n'est ni un JPEG ni un PNG."
+
+msgid "This picture weighs more than 5 MB."
+msgstr "Cette image pèse plus de 5 Mo."

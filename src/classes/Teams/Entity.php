@@ -198,7 +198,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
 
     /**
      * Get picture_name
-     * @param bool $webPath If true, return the web path (from /public)
+     * @param bool $webPath If true, return the web path (from /public): an S3 picture's behind CloudFront, a local one's
+     *                      (Pictures\Storages::webPath())
      * @return string
      */
     public function getPictureName($webPath = false): ?string
@@ -206,7 +207,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
         if (!$webPath) {
             return $this->picture_name;
         }
-        return '/images/teams/' . $this->picture_name;
+        return Pictures\Storages::webPath((string) $this->picture_name);
     }
 
     /**

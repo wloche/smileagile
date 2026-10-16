@@ -177,11 +177,23 @@ class ViewsController extends \Core\Controller\Views
             $userIds = $resource->getOwners()->getUserIds($resource);
         }
 
+        //--- Its picture's size: larger than the Open Graph's, the chats may crop it
+        $pictureMayBeCropped = false;
+        if ($resource->getPictureName()) {
+            try {
+                $picture = \Core\Image::factory($resource);
+                $pictureMayBeCropped = Picture::mayBeCropped((int) $picture->getWidth(), (int) $picture->getHeight());
+            } catch (\Core\Exception $e) {
+                //--- Gone (f.e. a local picture lost at a deploy): nothing to warn about
+            }
+        }
+
         $usersMapper = new \Users\Mapper($this->getModule('db'));
         $this->getModule('view')->render($response, 'team.html', [
-            'page_title' => $title,
-            'team'       => $resource,
-            'users'      => $usersMapper->getByIds($userIds)
+            'page_title'             => $title,
+            'team'                   => $resource,
+            'picture_may_be_cropped' => $pictureMayBeCropped,
+            'users'                  => $usersMapper->getByIds($userIds)
         ]);
 
         return $response;
