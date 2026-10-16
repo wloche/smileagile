@@ -836,8 +836,8 @@ A team's picture is the vote page's sharing image (`og:image`): what a chat show
 
 **Release 1.5, in this order** (CloudFront's plan allows 5 behaviors: `/media/*` takes the slot freed by the static files, now all under `/assets/`, #1065):
 1. Deploy 1.5 (step 10.5). Its CSS, JS and images are under `/assets/…`: until step 2, they go through the default behavior (served, not cached)
-2. CloudFront: delete the behaviors `/css/*`, `/js/*` and `/images/*`; create **`/assets/*`** with their settings (step 3.1, 3). Check: `curl -sI https://www.smileagile.io/assets/css/<version>/smileagile.min.css` is a `Hit` the second time; `curl -sI https://www.smileagile.io/images/favicon-v2-192.png` a `301` to `/assets/images/…`
-3. The bucket, its origin and `/media/*`, the role, the property (steps 10.1 to 10.4), then the checks (step 10.6)
+2. CloudFront: edit the behavior `/css/*`, its path pattern to **`/assets/*`** (its settings stay: step 3.1, 3); delete `/js/*` and `/images/*`. Check: `curl -sI https://www.smileagile.io/assets/css/<version>/smileagile.min.css` is a `Hit` the second time; `curl -sI https://www.smileagile.io/images/favicon-v2-192.png` a `301` to `/assets/images/…`
+3. The bucket, its origin and `/media/*`, the WAF's body size, the role, the property (steps 10.1 to 10.4), then the checks (step 10.6)
 
 What the app does (`Teams\Picture`, `Teams\Pictures\*`): it checks a picture (1200×630 px at least, JPEG or PNG, 5 MB at most; never resized), names it after its content and its size (`media/teams/<hash>-<width>x<height>.jpg`: a new picture, a new address, nothing to invalidate), writes it with `Cache-Control: public, max-age=31536000, immutable`, and deletes the previous one.
 
@@ -854,6 +854,19 @@ A bucket name is global: if `smileagile-media` is taken, pick another and use it
 2. **Behavior** (Behaviors → Create behavior): path pattern **`/media/*`**, origin: the bucket, viewer protocol: **Redirect HTTP to HTTPS**, allowed methods: **GET, HEAD**, cache policy: **CachingOptimized** (it honors the objects' `Cache-Control`), origin request policy: **None**, compress: **Yes**.
 
 CloudFront forwards the path as it is: `/media/teams/<hash>-1200x630.jpg` reads the object `media/teams/<hash>-1200x630.jpg`.
+
+3. **The WAF: two body rules on Count.** The flat-rate plan comes with a web ACL (distribution → **Security**), its **Core rule set** (`AWS-AWSManagedRulesCommonRuleSet`). Two of its rules block the uploads (`POST /api/teams/<id>/picture`, a few hundred KB to 5 MB), a `403` from CloudFront before reaching the instance:
+   - **`SizeRestrictions_BODY`**: any request body over 8 KB
+   - **`CrossSiteScripting_BODY`**: an image's binary content, some bytes taken for an HTML or a script fragment (depending on the image: one may pass, the next not)
+
+   In the web ACL → the rule group → its rules: both → override to **Count** (they then only label the requests). Another rule blocking an upload: the same (step 10.8).
+
+   Why not an exception for the upload's address only: the free plan's rules can't inspect the URI path. Why it's safe:
+   - the size: the app caps the bodies itself (PHP: 8 MB a request, 6 MB a file, `.ebextensions/03_php-uploads.config`; a picture: a signed-in owner's JPEG or PNG, 5 MB at most), the usual setup of a PHP application
+   - the cross-site scripting: what the users send is shown as text, never as HTML (Twig's escaping in the pages, `textContent` in the scripts: the voters' comments included)
+   - the Core rule set's other rules keep inspecting the bodies, and the plan's DDoS protection stays
+
+   If the uploads grow (more traffic, larger files), the clean way is an upload straight to S3 (a presigned request from the browser): the large bodies never reach CloudFront nor the instance.
 
 ### 10.3 The instance's role
 The instance writes and deletes the pictures with its role (`aws-elasticbeanstalk-ec2-role` by default: Configuration → Service access → EC2 instance profile). An inline policy, the pictures' prefix only:
@@ -892,3 +905,13 @@ As step 2.7, first (see the order above). The deploy installs the AWS SDK for PH
 
 ### 10.7 Rollback
 Deploy the previous version (step 6): the teams with an S3 picture fall back to the site's sharing image (the previous version looks for them on the disk). The bucket can stay; nothing else depends on it.
+
+### 10.8 Troubleshooting
+| Symptom | Cause | Fix |
+|---|---|---|
+| The upload fails: `403`, `server: CloudFront`, `x-cache: Error from cloudfront` | The WAF blocked the body: web ACL → **Sampled requests**, `POST /api/teams/<id>/picture`, action `BLOCK`, rule `SizeRestrictions_BODY` | Step 10.2, 3: the rule on Count |
+| The same, the rule `CrossSiteScripting_BODY` | An image's binary content taken for an HTML or a script fragment | The same: that rule on Count |
+| The same, another rule (f.e. `GenericLFI_BODY`, `GenericRFI_BODY`) | The same kind of false positive on an image's bytes | That rule on Count |
+| The upload fails: `500`, `logs/app2.log`: `AccessDenied` on `PutObject` | The instance's role can't write the bucket | Step 10.3 (the bucket's name, the `media/teams/*` prefix) |
+| The picture's address `/media/teams/…` answers `403` | The bucket's policy doesn't let CloudFront read (Origin Access Control) | Step 10.2, 1: apply the policy CloudFront offers |
+| The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
