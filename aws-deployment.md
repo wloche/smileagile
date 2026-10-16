@@ -855,9 +855,16 @@ A bucket name is global: if `smileagile-media` is taken, pick another and use it
 
 CloudFront forwards the path as it is: `/media/teams/<hash>-1200x630.jpg` reads the object `media/teams/<hash>-1200x630.jpg`.
 
-3. **The WAF: the body size on Count.** The flat-rate plan comes with a web ACL (distribution → **Security**), its **Core rule set** (`AWS-AWSManagedRulesCommonRuleSet`). Its rule **`SizeRestrictions_BODY` blocks any request body over 8 KB**: an upload (`POST /api/teams/<id>/picture`, a few hundred KB to 5 MB) gets a `403` from CloudFront before reaching the instance. In the web ACL → the rule group → its rules: **`SizeRestrictions_BODY`** → override to **Count** (it then only labels the requests).
+3. **The WAF: two body rules on Count.** The flat-rate plan comes with a web ACL (distribution → **Security**), its **Core rule set** (`AWS-AWSManagedRulesCommonRuleSet`). Two of its rules block the uploads (`POST /api/teams/<id>/picture`, a few hundred KB to 5 MB), a `403` from CloudFront before reaching the instance:
+   - **`SizeRestrictions_BODY`**: any request body over 8 KB
+   - **`CrossSiteScripting_BODY`**: an image's binary content, some bytes taken for an HTML or a script fragment (depending on the image: one may pass, the next not)
 
-   Why not an exception for the upload's address only: the free plan's rules can't inspect the URI path. Count is the usual setup of a PHP application: the app caps the bodies itself (PHP: 8 MB a request, 6 MB a file, `.ebextensions/03_php-uploads.config`; a picture: a signed-in owner's JPEG or PNG, 5 MB at most); the Core rule set's other rules (cross-site scripting, SQL injection) keep inspecting the bodies' first KB, and the plan's DDoS protection stays.
+   In the web ACL → the rule group → its rules: both → override to **Count** (they then only label the requests). Another rule blocking an upload: the same (step 10.8).
+
+   Why not an exception for the upload's address only: the free plan's rules can't inspect the URI path. Why it's safe:
+   - the size: the app caps the bodies itself (PHP: 8 MB a request, 6 MB a file, `.ebextensions/03_php-uploads.config`; a picture: a signed-in owner's JPEG or PNG, 5 MB at most), the usual setup of a PHP application
+   - the cross-site scripting: what the users send is shown as text, never as HTML (Twig's escaping in the pages, `textContent` in the scripts: the voters' comments included)
+   - the Core rule set's other rules keep inspecting the bodies, and the plan's DDoS protection stays
 
    If the uploads grow (more traffic, larger files), the clean way is an upload straight to S3 (a presigned request from the browser): the large bodies never reach CloudFront nor the instance.
 
@@ -903,7 +910,8 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | Symptom | Cause | Fix |
 |---|---|---|
 | The upload fails: `403`, `server: CloudFront`, `x-cache: Error from cloudfront` | The WAF blocked the body: web ACL → **Sampled requests**, `POST /api/teams/<id>/picture`, action `BLOCK`, rule `SizeRestrictions_BODY` | Step 10.2, 3: the rule on Count |
-| The same, the rule `CrossSiteScripting_BODY` | An image's binary content taken for a script | The same: that rule on Count |
+| The same, the rule `CrossSiteScripting_BODY` | An image's binary content taken for an HTML or a script fragment | The same: that rule on Count |
+| The same, another rule (f.e. `GenericLFI_BODY`, `GenericRFI_BODY`) | The same kind of false positive on an image's bytes | That rule on Count |
 | The upload fails: `500`, `logs/app2.log`: `AccessDenied` on `PutObject` | The instance's role can't write the bucket | Step 10.3 (the bucket's name, the `media/teams/*` prefix) |
 | The picture's address `/media/teams/…` answers `403` | The bucket's policy doesn't let CloudFront read (Origin Access Control) | Step 10.2, 1: apply the policy CloudFront offers |
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
