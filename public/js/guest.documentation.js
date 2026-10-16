@@ -1,11 +1,21 @@
 /**
- * The documentation's pages (the documentation, the Scrum Master's guide): their table of contents highlights the
- * section in view, and its subsection (a desktop)
+ * The documentation's pages (the documentation, the Scrum Master's and the AI assistants' guides): their table of
+ * contents highlights the section in view, and its subsection (a desktop); their tabs show one pane (the first, or
+ * the one in the address); their code blocks get a copy button
  *
  * @namespace Guest
  */
 class Documentation {
     init() {
+        this.initTabs();
+        this.initCopy();
+        this.initToc();
+    }
+
+    /**
+     * The table of contents: the section in view highlighted on scroll
+     */
+    initToc() {
         //--- The headings, in the page's order, and their links
         this.links = [...document.querySelectorAll('.docs-toc a[href^="#"]')]
             .map(link => ({ link, target: document.getElementById(link.getAttribute('href').slice(1)) }))
@@ -40,6 +50,53 @@ class Documentation {
             const section = current.link.closest('ul ul')?.closest('li')?.querySelector(':scope > a');
             section?.classList.add('is-active');
         }
+    }
+
+    /**
+     * The tabs: their links point to their panes (without JavaScript, every pane shows)
+     */
+    initTabs() {
+        document.querySelectorAll('.docs-tabs').forEach(tabs => {
+            const links = [...tabs.querySelectorAll('a[role="tab"]')];
+            const show = selected => links.forEach(link => {
+                const active = link === selected;
+                link.parentElement.classList.toggle('is-active', active);
+                link.setAttribute('aria-selected', active ? 'true' : 'false');
+                document.getElementById(link.getAttribute('aria-controls'))?.classList.toggle('is-hidden', !active);
+            });
+            links.forEach(link => link.addEventListener('click', event => {
+                event.preventDefault();
+                show(link);
+                history.replaceState(null, '', link.getAttribute('href'));
+            }));
+            show(links.find(link => link.getAttribute('href') === location.hash) ?? links[0]);
+        });
+    }
+
+    /**
+     * The code blocks: a copy button each, next to the block (not in it: not copied), its labels from the block
+     * (data-copy, data-copied)
+     */
+    initCopy() {
+        if (!navigator.clipboard) {
+            return;
+        }
+        document.querySelectorAll('pre.docs-code').forEach(code => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'docs-code-wrapper';
+            code.replaceWith(wrapper);
+            wrapper.append(code);
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'button is-small docs-copy';
+            button.textContent = code.dataset.copy;
+            button.addEventListener('click', () => navigator.clipboard.writeText(code.textContent).then(() => {
+                button.textContent = code.dataset.copied;
+                setTimeout(() => button.textContent = code.dataset.copy, 2000);
+            }));
+            wrapper.append(button);
+        });
     }
 }
 

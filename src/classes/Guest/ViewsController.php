@@ -93,7 +93,7 @@ class ViewsController extends \Core\Controller\Views
     public function mcpStepByStep(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.mcp-step-by-step.html', [
-            'page_title' => _('AI assistants (MCP) step by step'),
+            'page_title' => _('AI assistants (MCP): Step by step'),
             'mcp_url'    => \Core\Request::baseUrl($request) . '/mcp',
         ]);
 

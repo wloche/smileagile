@@ -5,10 +5,11 @@
 # shown: the other teams and departments are left out of the pictures.
 #
 # The Scrum Master's guide: the sign-up page, the emails (render-email.php), a new team, and a survey from its creation
-# to its closing (a real one on Phoenix, deleted afterwards).
+# to its closing (a real one on Phoenix, deleted afterwards). The AI assistants' guide: My Profile's token form, the
+# consent page (an OAuth client registered, deleted afterwards).
 #
 # Usage: ./scripts/screenshots/screenshots.sh [shot ...] (all of them by default: teams morale comments department
-# signup emails team survey;
+# signup emails team survey token consent;
 # CHROME=/path/to/chrome to use another Chrome). Needs `make dev` running and the demo data (upgrade-00022.sql).
 
 die() {
