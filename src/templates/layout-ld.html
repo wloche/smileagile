@@ -1,7 +1,7 @@
 {#
 The structured data (JSON-LD, schema.org) of the page (layout.html's seo_*):
-- every page: a WebPage, or ld_type when the page is more specific (f.e. the FAQ: FAQPage, its questions added by
-  guest.faq.js), part of the site
+- every page: a WebPage, or ld_type when the page is more specific (f.e. the FAQ: FAQPage, its questions from
+  ld_questions: [id, question, answer's HTML]), part of the site
 - the home: the site and the organization, its logo
 @see https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
 #}
@@ -15,6 +15,17 @@ The structured data (JSON-LD, schema.org) of the page (layout.html's seo_*):
     'inLanguage': seo_language,
     'isPartOf': {'@id': ld_site ~ '#website'}
 } -%}
+{#- A FAQ's questions, their answers as text: as on the page, without its tags and its line breaks -#}
+{%- if ld_questions is defined -%}
+    {%- set ld_page = ld_page|merge({'mainEntity': ld_questions|map(question => {
+        '@type': 'Question',
+        'name': question[1],
+        'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': question[2]|striptags|replace({"\n": ' ', "\r": ' ', "\t": ' '})|split(' ')|filter(word => word != '')|join(' ')
+        }
+    })}) -%}
+{%- endif -%}
 {%- set ld_graph = [ld_page] -%}
 {%- if not page_title -%}
     {%- set ld_graph = ld_graph|merge([
