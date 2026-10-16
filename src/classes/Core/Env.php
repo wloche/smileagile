@@ -21,9 +21,9 @@ class Env
     /** @var int Major version */
     private const VERSION_MAJOR = 1;
     /** @var int Minor version */
-    private const VERSION_MINOR = 4;
+    private const VERSION_MINOR = 5;
     /** @var int Patch version */
-    private const VERSION_PATCH = 3;
+    private const VERSION_PATCH = 0;
 
     /** @var string Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
     private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-v5-%s.png';
