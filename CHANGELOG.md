@@ -11,7 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.0] - 2026-10-16
 > Team pictures are not dependent on Git Repo
 
+### Changed
 - [#383]: Team pictures: store them in S3 (production), 1200×630 by @wloche | DevOps, refactoring, teams
+- [#1065]: CloudFront: combine the CSS, the JS, and the images under one `/assets/` prefix, one behavior by @wloche | DevOps, refactoring
 
 ## [1.4.x] - 2026-10-15
 > - Rebranding enhancements
