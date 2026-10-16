@@ -10,7 +10,7 @@ the privacy, the troubleshooting
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/guest.documentation.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -101,7 +101,7 @@ the privacy, the troubleshooting
             </ol>
             {% set alt %}{% trans "Creating a personal access token in My Profile" %}{% endset %}
             <figure class="docs-figure">
-                <img class="screenshot" src="/images/documentation/product-mcp-token-v1.4-{{ shots_language }}.webp" width="1280" height="{{ shots_language == 'fr' ? 319 : 295 }}" loading="lazy" alt="{{ alt|trim }}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-mcp-token-v1.4-{{ shots_language }}.webp" width="1280" height="{{ shots_language == 'fr' ? 319 : 295 }}" loading="lazy" alt="{{ alt|trim }}"/>
             </figure>
             <p class="notification is-warning is-light">
                 <i class="fas fa-key" aria-hidden="true"></i>
@@ -153,7 +153,7 @@ the privacy, the troubleshooting
                 <p>{% trans "SmileAgile asks you to log in, then shows what the assistant will be able to do: allow it, and also allow changes if you want it to create or close surveys." %}</p>
                 {% set alt %}{% trans "The consent an AI assistant asks for" %}{% endset %}
                 <figure class="docs-figure is-medium">
-                    <img class="screenshot" src="/images/documentation/product-mcp-consent-v1.4-{{ shots_language }}.webp" width="960" height="{{ shots_language == 'fr' ? 702 : 684 }}" loading="lazy" alt="{{ alt|trim }}"/>
+                    <img class="screenshot" src="/assets/images/documentation/product-mcp-consent-v1.4-{{ shots_language }}.webp" width="960" height="{{ shots_language == 'fr' ? 702 : 684 }}" loading="lazy" alt="{{ alt|trim }}"/>
                 </figure>
                 <p>{% trans "The access then appears in My Profile as Connected (OAuth), where you can revoke it." %}</p>
                 <p>{% trans "On a Team or Enterprise plan, an owner adds the connector to your Claude organization first." %}</p>

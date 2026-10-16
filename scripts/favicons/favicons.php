@@ -1,6 +1,6 @@
 <?php
 /**
- * Generate the PNG favicons from the logo's shapes (public/images/favicon-v2.svg, favicon-full-bleed.svg)
+ * Generate the PNG favicons from the logo's shapes (public/assets/images/favicon-v2.svg, favicon-full-bleed.svg)
  *
  * A backup plan: the PNGs are made with Photoshop, from favicon-v2.svg. This script overwrites them (with slightly
  * different proportions): give it the files to generate.
@@ -96,7 +96,7 @@ function icon(int $size, bool $fullBleed): GdImage
     return $small;
 }
 
-$folder = dirname(__DIR__, 2) . '/public/images';
+$folder = dirname(__DIR__, 2) . '/public/assets/images';
 $only = array_slice($argv, 1);
 foreach (ICONS as $file => $fullBleed) {
     if ($only && !in_array($file, $only, true)) {

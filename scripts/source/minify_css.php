@@ -17,7 +17,7 @@ try {
 
 // iterate over all CSS
 
-$tplDir = realpath(__DIR__ . '/../../public/css');
+$tplDir = realpath(__DIR__ . '/../../public/assets/css');
 //foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tplDir), RecursiveIteratorIterator::LEAVES_ONLY) as $file)
 foreach (new \RecursiveDirectoryIterator($tplDir) as $file)
 {

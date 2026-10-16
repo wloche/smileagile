@@ -1,5 +1,5 @@
 #!/bin/bash
-# Draws the social sharing images (Open Graph, 1200x630) into public/images, from og.html, with Chrome headless:
+# Draws the social sharing images (Open Graph, 1200x630) into public/assets/images, from og.html, with Chrome headless:
 # og-SmileAgile-v5-en.png, -fr.png (the default), -changelog.png (English only, as the changelog), and a page in its
 # languages: -privacy-en.png, -privacy-fr.png, -terms-*, -faq-*, -documentation-*, -pricing-*, -about-*,
 # -contact-*
@@ -28,7 +28,7 @@ for variant in ${*:-$VARIANTS}; do
   # --allow-file-access-from-files: the fonts are local files; the virtual time lets them load before the capture
   "$CHROME" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files \
     --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 \
-    --screenshot="../../public/images/og-SmileAgile-$VERSION-$variant.png" \
+    --screenshot="../../public/assets/images/og-SmileAgile-$VERSION-$variant.png" \
     "file://$(pwd)/og.html?v=$variant" 2>/dev/null || die "Cannot draw the $variant image"
-  echo "public/images/og-SmileAgile-$VERSION-$variant.png"
+  echo "public/assets/images/og-SmileAgile-$VERSION-$variant.png"
 done

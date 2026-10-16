@@ -111,7 +111,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $this->assertEquals([\McpServer\Controller::TITLE, \McpServer\Controller::DESCRIPTION, Env::getVersion()], [$info['title'], $info['description'], $info['version']]);
         $this->assertEquals('http://localhost/views/guest/documentation/MCP-StepByStep', $info['websiteUrl']);
         $this->assertEquals(
-            [['src' => 'http://localhost/images/favicon-v2-192.png', 'mimeType' => 'image/png', 'sizes' => ['192x192']], ['src' => 'http://localhost/images/favicon-v2-512.png', 'mimeType' => 'image/png', 'sizes' => ['512x512']]],
+            [['src' => 'http://localhost/assets/images/favicon-v2-192.png', 'mimeType' => 'image/png', 'sizes' => ['192x192']], ['src' => 'http://localhost/assets/images/favicon-v2-512.png', 'mimeType' => 'image/png', 'sizes' => ['512x512']]],
             $info['icons']
         );
         $this->assertEquals(200, (new \GuzzleHttp\Client(['http_errors' => false]))->get($info['icons'][0]['src'])->getStatusCode(), 'The icon exists');

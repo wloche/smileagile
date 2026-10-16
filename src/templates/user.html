@@ -4,11 +4,11 @@ Edit a user
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/user.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer src="{{ asset('/assets/js/user.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 {% if current_user %}
-<script defer src="{{ asset('/js/user.api-tokens.min.js') }}"></script>
-<script defer src="{{ asset('/js/user.identities.min.js') }}"></script>
-<script defer src="{{ asset('/js/user.delete-account.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.api-tokens.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.identities.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.delete-account.min.js') }}"></script>
 {% endif %}
 {% endblock %}
 

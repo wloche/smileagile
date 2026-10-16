@@ -27,7 +27,7 @@ The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`)
 | Sharing images (1200x630) | `scripts/og-images/og-images.sh [variant ...]` (Chrome headless, from `og.html`) |
 | Documentation screenshots | `scripts/screenshots/screenshots.sh [shot ...]` (Chrome headless, the dev stack's demo data) |
 
-In dev, `asset()` serves `public/js/*.js` without a version (the `.min.js` files are built by `make build`,
+In dev, `asset()` serves `public/assets/js/*.js` without a version (the `.min.js` files are built by `make build`,
 `scripts/source/release.sh`): the browser caches them, and the CSS, for 30 days, and the guest pages for a day (`Cache-Control: public, max-age=86400`).
 A change that "doesn't work" is often a stale file: hard reload.
 
@@ -57,7 +57,7 @@ A change that "doesn't work" is often a stale file: hard reload.
 - Templates' SEO: `layout.html` builds the title (50-60 characters with the brand), the description (160 at most), the
   canonical address and the sharing tags from `seo_label`, `og_description`, `og_include`, `og_page`;
   `tests/IntegrationTests/SeoTest.php` checks the lengths
-- The morale chart: `Charts\Grid` (PNG and SVG, shared links, the AI assistants) and `public/js/teams.morale.js` (the
+- The morale chart: `Charts\Grid` (PNG and SVG, shared links, the AI assistants) and `public/assets/js/teams.morale.js` (the
   morale page) draw the same chart: change both
 
 ## Database

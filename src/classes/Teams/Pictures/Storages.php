@@ -54,7 +54,7 @@ final class Storages
     }
 
     /**
-     * The web path of a picture, from /public: CloudFront's `/media/…` for S3, `/images/teams/…` for a local file
+     * The web path of a picture, from /public: CloudFront's `/media/…` for S3, `/assets/images/teams/…` for a local file
      *
      * @param string $name A `picture_name`
      *

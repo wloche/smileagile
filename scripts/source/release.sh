@@ -122,8 +122,8 @@ php ./scripts/source/minify_css.php || die "minify_css failed"
 
 # Clean-up non minified files
 tput bold; echo "Clean-up non minified files"; tput sgr0
-rm public/js/*.js
-rm public/css/*.css
+rm public/assets/js/*.js
+rm public/assets/css/*.css
 
 # Zip it
 tput bold; echo "ZIP"; tput sgr0

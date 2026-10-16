@@ -1,4 +1,11 @@
 RewriteEngine On
+
+# The images moved under /assets/: the addresses already out there (the sharing images cached by the social platforms,
+# the emails sent, the README) redirected; straight to https behind CloudFront (it talks to Apache over http)
+RewriteCond %{HTTP:CloudFront-Forwarded-Proto} =https
+RewriteRule ^images/(.*)$ https://%{HTTP_HOST}/assets/images/$1 [R=301,L]
+RewriteRule ^images/(.*)$ /assets/images/$1 [R=301,L]
+
 RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.gif|robots\.txt|favicon\.ico)$ [NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

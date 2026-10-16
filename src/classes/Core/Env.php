@@ -26,7 +26,7 @@ class Env
     private const VERSION_PATCH = 0;
 
     /** @var string Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
-    private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-v5-%s.png';
+    private const DEFAULT_OG_IMAGE = '/assets/images/og-SmileAgile-v5-%s.png';
 
     /** @var string Internal environment tag: DEV */
     private const _DEV = 'dev';

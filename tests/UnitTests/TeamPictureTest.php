@@ -158,7 +158,7 @@ class TeamPictureTest extends UnitTest
     public function aPictureIsServedFromItsStorage(): void
     {
         $this->assertSame('/media/teams/0123456789abcdef-1200x630.jpg', $this->team('media/teams/0123456789abcdef-1200x630.jpg')->getPictureName(true), 'S3: behind CloudFront');
-        $this->assertSame('/images/teams/12_a1b2c3.jpg', $this->team('12_a1b2c3.jpg')->getPictureName(true), 'Uploaded before S3: as before');
+        $this->assertSame('/assets/images/teams/12_a1b2c3.jpg', $this->team('12_a1b2c3.jpg')->getPictureName(true), 'Uploaded before S3: as before');
     }
 
     #[Test]

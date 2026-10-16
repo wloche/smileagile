@@ -172,9 +172,9 @@ class Main {
         const version = this.getScriptVersion();
         let path = '';
         if (version) {
-            path = '/js/' + version + '/' + url;
+            path = '/assets/js/' + version + '/' + url;
         } else {
-            path = '/js/' + url.replace('.min', '');
+            path = '/assets/js/' + url.replace('.min', '');
         }
 
         options = $.extend( options || {}, {

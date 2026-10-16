@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const BASE = 'http://localhost:8080';
-const OUT = new URL('../../public/images/documentation/', import.meta.url);
+const OUT = new URL('../../public/assets/images/documentation/', import.meta.url);
 const WIDTH = 1280;
 const DEMO_TEAMS = ['phoenix', 'griffin', 'chimère'];
 const DEMO_DEPARTMENT = 'Mythical Creatures';
@@ -70,7 +70,7 @@ const capture = async (name, bottom, top = 'h1.title') => {
     const shot = await send('Page.captureScreenshot', { format: 'webp', quality: 85, clip, captureBeyondViewport: true });
     const file = `product-${name}-v1.4-${language}.webp`;
     writeFileSync(new URL(file, OUT), Buffer.from(shot.result.data, 'base64'));
-    console.log(`public/images/documentation/${file} (${clip.height}px)`);
+    console.log(`public/assets/images/documentation/${file} (${clip.height}px)`);
 };
 
 /**

@@ -44,7 +44,7 @@ class TeamPictureUploadTest extends IntegrationTest
         $db = Env::getDb();
         $storage = new LocalStorage();
         foreach ($db->query("SELECT team_id, picture_name FROM team WHERE name LIKE '" . self::PREFIX . "%'")->fetchAll(\PDO::FETCH_ASSOC) as $team) {
-            foreach (glob(dirname(__DIR__, 2) . '/public/images/teams/' . $team['team_id'] . '_*') as $file) {
+            foreach (glob(dirname(__DIR__, 2) . '/public/assets/images/teams/' . $team['team_id'] . '_*') as $file) {
                 $storage->delete(basename($file));
             }
             $db->prepare('DELETE FROM ownership WHERE team_id = ?')->execute([$team['team_id']]);
@@ -99,7 +99,7 @@ class TeamPictureUploadTest extends IntegrationTest
         $teamId = (int) $db->lastInsertId();
         $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user_id, 'teams', :team_id)")
             ->execute(['user_id' => $this->_userId, 'team_id' => $teamId]);
-        $folder = dirname(__DIR__, 2) . '/public/images/teams/';
+        $folder = dirname(__DIR__, 2) . '/public/assets/images/teams/';
         $pictureName = fn () => $db->query("SELECT picture_name FROM team WHERE team_id = $teamId")->fetchColumn();
 
         //--- A 1200×630 PNG: kept locally under a new name
@@ -107,7 +107,7 @@ class TeamPictureUploadTest extends IntegrationTest
         $this->assertSame(201, $response->getStatusCode(), (string) $response->getBody());
         $first = json_decode((string) $response->getBody(), true);
         $this->assertMatchesRegularExpression('/^' . $teamId . '_[0-9a-f]{16}\.png$/', $first['picture_name']);
-        $this->assertSame('/images/teams/' . $first['picture_name'], $first['url']);
+        $this->assertSame('/assets/images/teams/' . $first['picture_name'], $first['url']);
         $this->assertFalse($first['may_be_cropped']);
         $this->assertFileExists($folder . $first['picture_name']);
         $this->assertSame($first['picture_name'], $pictureName());
@@ -140,7 +140,7 @@ class TeamPictureUploadTest extends IntegrationTest
 
         //--- The settings: the picture's preview, its size and the cropping disclaimer
         $page = (string) $this->getHttp()->get("/views/teams/$teamId")->getBody();
-        $this->assertStringContainsString('src="/images/teams/' . $second . '"', $page);
+        $this->assertStringContainsString('src="/assets/images/teams/' . $second . '"', $page);
         $this->assertStringContainsString('1200×630 px at least, JPEG or PNG, 5 MB at most', $page);
         $this->assertStringContainsString('id="picture-cropped-current"', $page, 'Larger: the chats may crop it');
         $this->assertStringContainsString('it may be cropped', $page);

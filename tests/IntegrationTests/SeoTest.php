@@ -75,7 +75,7 @@ class SeoTest extends IntegrationTest
         if ($path === '/') {
             $this->assertContains('WebSite', $types);
             $this->assertContains('Organization', $types);
-            $this->assertStringEndsWith('/images/favicon-v2-512.png', $graph[array_search('Organization', $types)]['logo']);
+            $this->assertStringEndsWith('/assets/images/favicon-v2-512.png', $graph[array_search('Organization', $types)]['logo']);
         } else {
             $this->assertNotContains('Organization', $types);
         }

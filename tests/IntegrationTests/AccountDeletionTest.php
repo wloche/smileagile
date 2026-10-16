@@ -36,7 +36,7 @@ class AccountDeletionTest extends IntegrationTest
     /** @var string Prefix of the fixtures' emails and names */
     private const PREFIX = 'account-deletion-test-';
 
-    /** @var string The sole-owned team's picture, in public/images/teams */
+    /** @var string The sole-owned team's picture, in public/assets/images/teams */
     private const PICTURE = 'account-deletion-test.png';
 
     /**
@@ -245,7 +245,7 @@ class AccountDeletionTest extends IntegrationTest
      */
     private static function picturePath(): string
     {
-        return dirname(__DIR__, 2) . '/public/images/teams/' . self::PICTURE;
+        return dirname(__DIR__, 2) . '/public/assets/images/teams/' . self::PICTURE;
     }
 
     /**
