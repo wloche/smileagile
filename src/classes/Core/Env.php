@@ -24,8 +24,6 @@ class Env
     private const VERSION_MINOR = 4;
     /** @var int Patch version */
     private const VERSION_PATCH = 3;
-    /** @var string EFS Mount: Folder to put common files between instances */
-    private const COMMON_FOLDER = '/smileagilefiles/';
 
     /** @var string Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
     private const DEFAULT_OG_IMAGE = '/images/og-SmileAgile-v5-%s.png';
@@ -188,15 +186,6 @@ class Env
     public static function getFeedbackEmail(): string
     {
         return Settings::getInstance()->contact_feedback->email;
-    }
-
-    /**
-     * Get the folder to put common files between instances
-     * @return string
-     */
-    public static function getCommonFolder(): string
-    {
-        return self::COMMON_FOLDER;
     }
 
     /**

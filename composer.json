@@ -27,7 +27,8 @@
         "mcp/sdk": "^0.8.1",
         "league/html-to-markdown": "^5.1",
         "league/oauth2-server": "^9.4",
-        "firebase/php-jwt": "^7.2"
+        "firebase/php-jwt": "^7.2",
+        "aws/aws-sdk-php": "^3.397"
     },
     "autoload": {
         "psr-4": {
@@ -40,7 +41,6 @@
         "phpunit/phpunit": "^13.3",
         "zircote/swagger-php": "^6.10",
         "ext-curl": "*",
-        "aws/aws-sdk-php": "^3.397",
         "ext-xdebug": "*"
     },
     "scripts": {

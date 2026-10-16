@@ -39,12 +39,18 @@ class Image
     /**
      * Image constructor.
      * @param string $url
+     * @param array|null $info Its size and type when it's not a local file (getimagesize()'s keys), read otherwise
      * @throws NotFound
      * @throws Range
      */
-    private function __construct(string $url)
+    private function __construct(string $url, ?array $info = null)
     {
         $this->url = $url;
+        if ($info !== null) {
+            //--- Not a local file (f.e. a team's picture in S3): its size and type, known
+            $this->info = $info;
+            return;
+        }
         if (file_exists($url)) {
             $path = $url;
         } else {
@@ -72,6 +78,14 @@ class Image
     public static function factory($obj): self
     {
         switch (true) {
+            case $obj instanceOf \Teams\Entity && \Teams\Pictures\S3Storage::owns((string) $obj->getPictureName()):
+                //--- In S3, served by CloudFront: checked at upload, its size in its name
+                [$width, $height] = \Teams\Picture::sizeFromName($obj->getPictureName());
+                return new self($obj->getPictureName(true), [
+                    self::INFO_WIDTH  => $width,
+                    self::INFO_HEIGHT => $height,
+                    self::INFO_MIME   => \Teams\Picture::mimeType($obj->getPictureName()),
+                ]);
             case $obj instanceOf \Teams\Entity:
                 return new self($obj->getPictureName(true));
             case is_string($obj):

@@ -8,7 +8,6 @@
 namespace Teams;
 
 use Core\Env;
-use Core\Image;
 use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
@@ -270,15 +269,17 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
-     * Update the team's picture
+     * Update the team's picture: checked (Picture::check(), 1200×630 at least, JPEG or PNG, 5 MB at most: never
+     * resized), kept by its storage (S3 in production, the local folder otherwise), the previous one deleted; no file:
+     * nothing changes
      *
      * @param Request $request
      * @param Response $response
      * @param array $args
      * @return Response
      * @throws NotFound
-     * @throws Range
      * @throws Runtime
+     * @throws \Core\Exception\Unprocessable Not a JPEG or PNG of 1200×630 at least, 5 MB at most
      */
     public function uploadPicture(Request $request, Response $response, array $args): Response
     {
@@ -292,62 +293,42 @@ class ApiController extends \Core\Controller\Api
             throw new NotFound('Team does not exist');
         }
 
-        $dir = dirname(dirname(dirname(__DIR__))) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'images', 'teams']); // '/Users/qxr9211/git-clone/team_happiness_service/public/images/teams';
-
-        if (!is_dir($dir) && !mkdir($dir) && !is_dir($dir)) {
-            throw new Runtime("'$dir' cannot be created");
+        $uploadedFile = $request->getUploadedFiles()['picture'] ?? null;
+        if (!$uploadedFile instanceof UploadedFileInterface || $uploadedFile->getError() === UPLOAD_ERR_NO_FILE) {
+            return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+        }
+        if ($uploadedFile->getError() !== UPLOAD_ERR_OK) {
+            //--- Over PHP's own limits (upload_max_filesize) or an interrupted upload
+            throw new \Core\Exception\Unprocessable('The picture could not be uploaded (error ' . $uploadedFile->getError() . ')');
         }
 
-        $uploadedFiles = $request->getUploadedFiles();
-        $uploadedFile = $uploadedFiles['picture'];
-
-        if ($uploadedFile->getError() === UPLOAD_ERR_OK) {
-            $filename = $this->moveUploadedFile($dir, $uploadedFile, $resource);
-            $response->getBody()->write(json_encode([ 'picture_name' => $resource->getPictureName() ]));
-
-            $mapper = new Mapper($this->getModule('db'));
-            $mapper->updatePicture($resource->setPictureName($filename));
-        }
-
-        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
-    }
-
-    /**
-     * Moves the uploaded file to the upload directory and assigns it a name
-     * based on the team ID + UUID
-     *
-     * @param string $directory directory to which the file is moved
-     * @param UploadedFileInterface $uploadedFile file uploaded file to move
-     * @param Entity $resource
-     * @return string filename of moved file
-     * @throws Range
-     *
-     * @todo Try to validate the image via the {@see UploadedFileInterface}, before having to move it locally
-     */
-    private function moveUploadedFile($directory, UploadedFileInterface $uploadedFile, Entity $resource): string
-    {
-        $extension = pathinfo($uploadedFile->getClientFilename(), PATHINFO_EXTENSION);
-        $filename = $resource->getId() . '_' . $resource->getUuid() . '.' . $extension;
-        $filenameTemp = $resource->getId() . '_' . $resource->getUuid() . '-temp.' . $extension;
-
-        $pathTemp = $directory . DIRECTORY_SEPARATOR . $filenameTemp;
-        $uploadedFile->moveTo($pathTemp);
-
+        //--- Checked as uploaded, then kept by its storage
+        $temp = tempnam(sys_get_temp_dir(), 'team-picture-');
         try {
-//            $image = Image::factory($uploadedFile);
-            $image = Image::factory($pathTemp);
-        } catch (\Exception $e) {
-            unlink($pathTemp);
-            trigger_error($e->getMessage(), E_USER_WARNING);
-            throw new Range($e->getMessage());
+            $uploadedFile->moveTo($temp);
+            [$extension, $mimeType, $width, $height] = Picture::check($temp);
+            $name = Pictures\Storages::forUpload()->put($temp, $resource, $extension, $mimeType, $width, $height);
+        } finally {
+            if (is_file($temp)) {
+                @unlink($temp);
+            }
         }
 
-        if (!rename($pathTemp, $directory . DIRECTORY_SEPARATOR . $filename)) {
-            trigger_error("Cannot move '$pathTemp'", E_USER_WARNING);
-            throw new Range("Cannot move '$pathTemp'");
+        $previous = (string) $resource->getPictureName();
+        (new Mapper($this->getModule('db')))->updatePicture($resource->setPictureName($name));
+        if ($previous !== '' && $previous !== $name) {
+            Pictures\Storages::forName($previous)?->delete($previous);
         }
 
-        return $filename;
+        $response->getBody()->write(json_encode([
+            'picture_name'   => $name,
+            'url'            => $resource->getPictureName(true),
+            'width'          => $width,
+            'height'         => $height,
+            'may_be_cropped' => Picture::mayBeCropped($width, $height),
+        ]));
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
 }

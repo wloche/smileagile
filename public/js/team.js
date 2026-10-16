@@ -39,13 +39,7 @@ class Team {
         }).done(function (jqXHR) {
             new Team().submitPicture(jqXHR.team_id);
         }).fail(function (jqXHR) {
-            if ($("#update-" + jqXHR.status)) {
-                $("#update-" + jqXHR.status).show();
-            } else {
-                $("#update-error").show();
-            }
-            $("#button-submit").removeClass("is-loading");
-            $("#button-submit").prop('disabled', false);
+            new Team().showError(jqXHR.status);
         });
     }
 
@@ -66,14 +60,70 @@ class Team {
         }).done(function (jqXHR) {
             new Team().submitted(teamId);
         }).fail(function (jqXHR) {
-            if ($("#update-" + jqXHR.status)) {
-                $("#update-" + jqXHR.status).show();
-            } else {
-                $("#update-error").show();
-            }
-            $("#button-submit").removeClass("is-loading");
-            $("#button-submit").prop('disabled', false);
+            new Team().showError(jqXHR.status);
         });
+    }
+
+    /**
+     * A failed request: its status's message (f.e. 422, the picture refused), else the generic one
+     *
+     * @param {number} status
+     */
+    showError(status) {
+        const message = $("#update-" + status);
+        (message.length ? message : $("#update-error")).removeClass("is-hidden").show();
+        $("#button-submit").removeClass("is-loading");
+        $("#button-submit").prop('disabled', false);
+    }
+
+    /**
+     * The picture chosen: checked as the server does (Teams\Picture: 1200×630 at least, JPEG or PNG, 5 MB at most),
+     * refused at once otherwise (the input cleared, the reason shown); a larger one: the chats may crop it
+     *
+     * @param {HTMLInputElement} input
+     */
+    checkPicture(input) {
+        const invalid = $("#picture-invalid");
+        const cropped = $("#picture-cropped");
+        const labels = $("#picture-labels");
+        const fileName = $('#file-picture .file-name');
+        const refuse = function (message) {
+            invalid.text(message).removeClass("is-hidden");
+            input.value = "";
+            fileName.text(fileName.data("empty"));
+        };
+        invalid.addClass("is-hidden");
+        cropped.addClass("is-hidden");
+        if (!input.files.length) {
+            return;
+        }
+
+        const file = input.files[0];
+        fileName.text(file.name);
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            refuse(labels.data("type"));
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            refuse(labels.data("weight"));
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = function () {
+            URL.revokeObjectURL(url);
+            if (image.naturalWidth < 1200 || image.naturalHeight < 630) {
+                refuse(labels.data("size").replace("%1$s", image.naturalWidth + "×" + image.naturalHeight).replace("%2$s", "1200×630"));
+            } else if (image.naturalWidth > 1200 || image.naturalHeight > 630) {
+                cropped.find("span").text(labels.data("cropped"));
+                cropped.removeClass("is-hidden");
+            }
+        };
+        image.onerror = function () {
+            URL.revokeObjectURL(url);
+            refuse(labels.data("type"));
+        };
+        image.src = url;
     }
 
     submitted(teamId) {
@@ -115,12 +165,10 @@ class Team {
         });
 
         const fileInput = $('#file-picture input[type=file]');
+        $('#file-picture .file-name').data("empty", $('#file-picture .file-name').text());
         fileInput.change(function (event) {
             event.preventDefault();
-            if (this.files.length > 0) {
-                const fileName = $('#file-picture .file-name');
-                $(fileName[0]).text(this.files[0].name);
-            }
+            new Team().checkPicture(this);
         });
 
         this.resetForm();

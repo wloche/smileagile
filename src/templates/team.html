@@ -15,6 +15,11 @@ Edit a team
 <div id="update-403" class="notification is-danger is-hidden">
     {% trans "You are not allowed to update this team!" %}
 </div>
+<div id="update-422" class="notification is-danger is-hidden">
+    {#- The size outside the msgid: xgettext drops the "×" -#}
+    {% set refused %}{% trans "The picture was not saved: it must be %s px at least, a JPEG or a PNG, 5 MB at most. The team's other settings are saved." %}{% endset %}
+    {{ refused|trim|format('1200×630') }}
+</div>
 <div id="update-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred when updating this team." %}
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
@@ -81,22 +86,40 @@ Edit a team
         </div>
 
         <div class="field-body">
-            {% if team.getPictureName() %}
             <div class="field">
-                <figure class="image is-128x128">
-                    <img src="{{ team.getPictureName(true) }}"/>
+                {% set cropped_format %}{% trans "Larger than %s px: depending on where the vote link is pasted (Slack, Teams, WhatsApp...), it may be cropped. Keep what matters in its center." %}{% endset %}
+                {% set cropped = cropped_format|trim|format('1200×630') %}
+                {% if team.getPictureName() %}
+                <figure class="image team-picture-preview mb-3">
+                    <img src="{{ team.getPictureName(true) }}" alt="{% trans 'The team picture' %}"/>
                 </figure>
-            </div>
-            {% endif %}
-            <div id="file-picture" class="file has-name">
-                <label class="file-label">
-                    <input class="file-input" type="file" id="picture" name="picture" accept="image/jpeg" />
-                    <span class="file-cta">
-                        <span class="file-icon"><i class="fas fa-upload"></i></span>
-                        <span class="file-label">{% trans "Choose a file..." %}</span>
-                    </span>
-                    <span class="file-name">{% trans "No file uploaded" %}</span>
-                </label>
+                {% if picture_may_be_cropped %}
+                <p class="help is-warning mb-3" id="picture-cropped-current"><i class="fas fa-crop-simple" aria-hidden="true"></i> {{ cropped|trim }}</p>
+                {% endif %}
+                {% endif %}
+                <div id="file-picture" class="file has-name">
+                    <label class="file-label">
+                        <input class="file-input" type="file" id="picture" name="picture" accept="image/jpeg,image/png" />
+                        <span class="file-cta">
+                            <span class="file-icon"><i class="fas fa-upload" aria-hidden="true"></i></span>
+                            <span class="file-label">{% trans "Choose a file..." %}</span>
+                        </span>
+                        <span class="file-name">{% trans "No file uploaded" %}</span>
+                    </label>
+                </div>
+                {#- Its size, its use: the vote link's preview; a larger one may be cropped by the chats -#}
+                <p class="help">
+                    {% set picture_size %}{% trans "%s px at least, JPEG or PNG, 5 MB at most: the image shown when the vote link is pasted in a chat or an email." %}{% endset %}
+                    {{ picture_size|trim|format('1200×630') }}
+                </p>
+                <p class="help is-danger is-hidden" id="picture-invalid"></p>
+                <p class="help is-warning is-hidden" id="picture-cropped"><i class="fas fa-crop-simple" aria-hidden="true"></i> <span></span></p>
+                {% set picture_wrong_size %}{% trans 'This picture is %1$s px: it must be %2$s px at least.' %}{% endset %}
+                <span class="is-hidden" id="picture-labels"
+                      data-size="{{ picture_wrong_size|trim }}"
+                      data-cropped="{{ cropped|trim }}"
+                      data-type="{% trans 'This file is not a JPEG nor a PNG.' %}"
+                      data-weight="{% trans 'This picture weighs more than 5 MB.' %}"></span>
             </div>
         </div>
     </div>

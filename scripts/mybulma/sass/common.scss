@@ -681,6 +681,15 @@ img.screenshot {
   background-color: var(--bulma-scheme-main-bis);
 }
 
+/** A team's picture in its settings (team.html): the vote link's preview, 1200×630, shown small */
+.team-picture-preview {
+  max-width: 320px;
+}
+.team-picture-preview img {
+  border-radius: var(--bulma-radius);
+  height: auto;
+}
+
 /** The morale page (teams.morale.js): a stacked bar per sprint, a color per score as the image chart (Charts\Grid) **/
 :root {
   --score-0: #ef4444;
