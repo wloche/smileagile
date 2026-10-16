@@ -262,6 +262,11 @@ img.screenshot {
   max-width: 600px;
   margin: 0 auto;
 }
+/* The FAQ's topics (guest.faq.html): the documentation's sections, without a box */
+.docs-section.faq-group {
+  padding: 0;
+  margin-bottom: 2.5rem;
+}
 /* A guide's steps (guest.sm-step-by-step.html): their number, the next one */
 .docs-step {
   display: inline-flex;

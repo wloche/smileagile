@@ -899,10 +899,6 @@ msgstr "Est-ce un produit finalisé ?"
 msgid "Nope, as finalized might mean... its end of life!"
 msgstr "Si finalisé signifie sa fin de vie… et bien non !"
 
-#: /tmp/cache/i18n/guest.home.html.php:269
-msgid "That being said, I use it for quite some time, along peers."
-msgstr "Cela dit, mes pairs et moi-même l'utilisons depuis quelques années."
-
 #: /tmp/cache/i18n/guest.home.html.php:276
 msgid "Any missing features?"
 msgstr "Des fonctionnalités manquantes ?"
@@ -927,14 +923,6 @@ msgstr ""
 "anciens et actuels collègues, dont : HTTPS est implémenté, tableau de bord des "
 "équipes, graphique du moral combinant plusieurs équipes et même partage d'équipes, "
 "tu peux désormais t'octroyer un peu de temps libre."
-
-#: /tmp/cache/i18n/guest.home.html.php:297
-msgid ""
-"UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, "
-"especially the morale chart!"
-msgstr ""
-"La UI/UX n'est pas mon point fort ! Tes idées et retours sont les bienvenus, en "
-"particulier le graphique !"
 
 #: /tmp/cache/i18n/guest.home.html.php:304
 msgid "Are the votes really anonymous?"
@@ -961,18 +949,6 @@ msgstr ""
 "Le stockage local est utilisé pour éviter de voter 2 fois. Seul le UUID du sondage "
 "est enregistré, ni le vote ni le commentaire le sont."
 
-#: /tmp/cache/i18n/guest.home.html.php:320
-msgid "Completing the local storage topic: the cookies."
-msgstr "Pour clôre le chapitre sur le stockage local : les cookies."
-
-#: /tmp/cache/i18n/guest.home.html.php:329
-msgid "Nevertheless, scrum masters can anonymously vote too!"
-msgstr "Cela dit, les Scrum Masters peuvent voter de manière anonyme également !"
-
-#: /tmp/cache/i18n/guest.home.html.php:338
-msgid "More about the storage usage"
-msgstr "Plus à propos de l'utilisation du stockage"
-
 #: /tmp/cache/i18n/guest.home.html.php:345
 msgid "What is the licence?"
 msgstr "Quelle est la licence ?"
@@ -988,10 +964,6 @@ msgstr "licence ISC"
 #: /tmp/cache/i18n/guest.home.html.php:360
 msgid "So, is is free?"
 msgstr "Donc, est-ce gratuit ?"
-
-#: /tmp/cache/i18n/guest.home.html.php:365
-msgid "The code is open source. Nevertheless AWS is not free!"
-msgstr "Si le code est open source, AWS n'est pas gratuit pour autant !"
 
 #: /tmp/cache/i18n/guest.home.html.php:368
 msgid ""
@@ -3736,9 +3708,6 @@ msgstr "Les questions des Scrum Masters"
 msgid "Is this a finalized product?"
 msgstr "Est-ce un produit finalisé ?"
 
-msgid "It's actively maintained: the latest additions are an MCP server for your AI assistants, the sign in with Google, and a new look."
-msgstr "Il est activement maintenu : les derniers ajouts sont un serveur MCP pour tes assistants IA, la connexion avec Google et un nouveau look."
-
 msgid "See the changelog"
 msgstr "Voir le changelog"
 
@@ -3884,9 +3853,6 @@ msgstr "Des votes anonymes, aucun cookie publicitaire ni de suivi : ce que Smile
 
 msgid "The service, your account, the acceptable use: the rules that keep the votes anonymous."
 msgstr "Le service, ton compte, l'usage acceptable : les règles qui gardent les votes anonymes."
-
-msgid "What Scrum Masters are asking: anonymity, AI assistants, pricing, licence."
-msgstr "Les questions des Scrum Masters : l'anonymat, les assistants IA, le prix, la licence."
 
 msgid "Step-by-step guides for Scrum Masters, and to connect your AI assistant (MCP)."
 msgstr "Des guides pas à pas pour les Scrum Masters, et pour connecter ton assistant IA (MCP)."
@@ -4779,3 +4745,66 @@ msgstr "SmileAgile te demande de te connecter et d'autoriser l'accès, comme pou
 
 msgid "The developer mode depends on your ChatGPT plan: check OpenAI's help."
 msgstr "Le mode développeur dépend de ton offre ChatGPT : consulte l'aide d'OpenAI."
+
+msgid "What Scrum Masters are asking: anonymity, AI assistants, departments, languages, pricing, licence."
+msgstr "Les questions des Scrum Masters : l'anonymat, les assistants IA, les départements, les langues, le prix, la licence."
+
+msgid "No cookie is needed to vote: the cookies only keep your session, your language and your theme."
+msgstr "Aucun cookie n'est nécessaire pour voter : les cookies gardent seulement ta session, ta langue et ton thème."
+
+msgid "Any size, but the smaller the team, the easier it is to guess who voted what: with 3 voters or more, each vote blends in."
+msgstr "Toute taille, mais plus l'équipe est petite, plus il est facile de deviner qui a voté quoi : à partir de 3 votants, chaque vote se fond dans les autres."
+
+msgid "In a department, a team or a period with fewer than 3 votes is hidden, so nobody can tell who voted what."
+msgstr "Dans un département, une équipe ou une période de moins de 3 votes est masquée, pour que personne ne puisse savoir qui a voté quoi."
+
+msgid "The app speaks English and French; the vote page, 8 languages: English, German, Spanish, French, Hindi, Russian, Serbian and Telugu."
+msgstr "L'application parle anglais et français ; la page de vote, 8 langues : l'anglais, l'allemand, l'espagnol, le français, l'hindi, le russe, le serbe et le télougou."
+
+msgid "Missing yours? Help translate it: an AI assistant does most of the work."
+msgstr "La tienne manque ? Aide à la traduire : un assistant IA fait l'essentiel du travail."
+
+msgid "A group of teams, f.e. a department or a release train: its morale page combines their surveys by periods of 1 to 3 weeks."
+msgstr "Un groupe d'équipes, par exemple un département ou un train de release : sa page du moral rassemble leurs sondages par périodes de 1 à 3 semaines."
+
+msgid "Yes: a team's settings export it, with its surveys and votes, to import it elsewhere as a new team."
+msgstr "Oui : la configuration d'une équipe l'exporte, avec ses sondages et ses votes, pour l'importer ailleurs comme une nouvelle équipe."
+
+msgid "My Profile deletes your account, and offers to export your teams first."
+msgstr "Mon profil supprime ton compte, et propose d'abord d'exporter tes équipes."
+
+msgid "I use it with my teams and peers, and keep improving it: every change is in the changelog."
+msgstr "Je l'utilise avec mes équipes et mes pairs, et je continue de l'améliorer : chaque changement est dans le changelog."
+
+msgid "Nevertheless, AWS is not free!"
+msgstr "AWS, en revanche, n'est pas gratuit !"
+
+msgid "An idea, a bug, a missing feature: tell me on the contact page, or in an issue."
+msgstr "Une idée, un bogue, une fonctionnalité qui manque : dis-le-moi sur la page de contact, ou dans un ticket."
+
+msgid "Anonymity and privacy"
+msgstr "Anonymat et confidentialité"
+
+msgid "Using SmileAgile"
+msgstr "Utiliser SmileAgile"
+
+msgid "The project"
+msgstr "Le projet"
+
+msgid "How small can a team be?"
+msgstr "Quelle taille minimale pour une équipe ?"
+
+msgid "Is it only for Scrum teams?"
+msgstr "Est-ce seulement pour les équipes Scrum ?"
+
+msgid "Which languages?"
+msgstr "Quelles langues ?"
+
+msgid "What's a department?"
+msgstr "Qu'est-ce qu'un département ?"
+
+msgid "Can I export my data, or delete my account?"
+msgstr "Puis-je exporter mes données, ou supprimer mon compte ?"
+
+msgid "Topics"
+msgstr "Thèmes"

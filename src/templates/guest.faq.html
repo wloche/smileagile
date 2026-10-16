@@ -1,149 +1,216 @@
 {#
-FAQ: every question with its full answer (the home has the short ones), the same accordions as the changelog
+FAQ: every question with its full answer (the home has the short ones), grouped by topic, the changelog's accordions;
+the documentation's pages' structure: the back link, a table of contents sticky on a desktop (the topics and their
+questions, guest.documentation.js), jump links on a phone
+- The questions are data (faq): the page's accordions and its structured data (layout-ld.html, a FAQPage) come from
+  them, rendered by the server
+- The cookies and the local storage: one short answer, the details in the privacy policy (no copy to keep in line)
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
 {#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
 {% set seo_label %}{% trans "Common questions" %}{% endset %}
 {% set og_include = "page-og.html" %}
 {% set og_page = "faq" %}
-{#- The structured data: a FAQ page, its questions added by guest.faq.js (layout-ld.html) -#}
+{% set og_description %}{% trans "What Scrum Masters are asking: anonymity, AI assistants, departments, languages, pricing, licence." %}{% endset %}
+{% set no_page_header = true %}
+
+{#- The answers (HTML) -#}
+{% set answer_anonymous %}
+<p>
+    {% trans "Absolutely! It's actually a strong requirement I don't want to debate on." %}
+    {% trans "The AI assistants never see who voted what either." %}
+    {% trans "As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
+</p>
+<p>
+    {% trans "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed." %}
+    {% trans "No cookie is needed to vote: the cookies only keep your session, your language and your theme." %}
+    <a href="{{ url_for('guest.privacy') }}#cookies">{% trans "Privacy policy" %}</a>
+</p>
+{% endset %}
+{% set answer_team_size %}
+<p>
+    {% trans "Any size, but the smaller the team, the easier it is to guess who voted what: with 3 voters or more, each vote blends in." %}
+    {% trans "In a department, a team or a period with fewer than 3 votes is hidden, so nobody can tell who voted what." %}
+</p>
+{% endset %}
+{% set answer_ai %}
+<p>
+    {% trans "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more." %}
+    {% trans "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions." %}
+    {% trans "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools." %}
+</p>
+<p><a href="{{ url_for('guest.mcpStepByStep') }}#privacy">{% trans "More about the AI assistants" %}</a></p>
+{% endset %}
+{% set answer_scrum %}
+<p>{% trans "Built for Scrum Masters, hence the sprints, SmileAgile fits any recurring survey: a team's settings word the question for the last sprint, the previous week, this week, or since the last survey." %}</p>
+{% endset %}
+{% set answer_languages %}
+<p>
+    {% trans "The app speaks English and French; the vote page, 8 languages: English, German, Spanish, French, Hindi, Russian, Serbian and Telugu." %}
+    {% trans "Missing yours? Help translate it: an AI assistant does most of the work." %}
+    <a href="{{ url_for('guest.documentation') }}#translations">{% trans "Translations" %}</a>
+</p>
+{% endset %}
+{% set answer_department %}
+<p>
+    {% trans "A group of teams, f.e. a department or a release train: its morale page combines their surveys by periods of 1 to 3 weeks." %}
+    {% trans "Anonymity first: a period or a team with fewer than 3 votes is hidden, and no comment is shown across teams." %}
+    <a href="{{ url_for('guest.documentation') }}#departments">{% trans "Departments" %}</a>
+</p>
+{% endset %}
+{% set answer_data %}
+<p>
+    {% trans "Yes: a team's settings export it, with its surveys and votes, to import it elsewhere as a new team." %}
+    {% trans "My Profile deletes your account, and offers to export your teams first." %}
+</p>
+{% endset %}
+{% set answer_finalized %}
+<p>
+    {% trans "Nope, as finalized might mean... its end of life!" %}
+    {% trans "I use it with my teams and peers, and keep improving it: every change is in the changelog." %}
+</p>
+<p><a href="{{ url_for('guest.changelog') }}">{% trans "See the changelog" %}</a></p>
+{% endset %}
+{% set answer_free %}
+<p>
+    {% trans "Yes, and it will stay free: the team leads shouldn't have to pay to help their company." %}
+    {% trans "Nevertheless, AWS is not free!" %}
+    {% trans "A 'Become a SmileAgile sponsor' program will let the companies share the hosting costs." %}
+</p>
+<p><a href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a></p>
+{% endset %}
+{% set answer_licence %}
+<p>
+    {% trans "The code is under the" %}
+    <a rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
+    {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
+</p>
+{% endset %}
+{% set answer_features %}
+<p>
+    <em>{% trans "Your feedback is more than welcome!" %}</em>
+    {% trans "An idea, a bug, a missing feature: tell me on the contact page, or in an issue." %}
+</p>
+<p>
+    <a href="/views/guest/contact">{% trans "Go to the contact page" %}</a> ·
+    {% include 'report-issue.html' %}
+</p>
+{% endset %}
+{% set answer_author %}
+<p>
+    {% trans "Interested in knowing more about me? Here it is: " %}
+    <a href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>
+</p>
+{% endset %}
+
+{#- The questions, by topic: [id, question, answer] -#}
+{% set group_privacy %}{% trans "Anonymity and privacy" %}{% endset %}
+{% set group_using %}{% trans "Using SmileAgile" %}{% endset %}
+{% set group_project %}{% trans "The project" %}{% endset %}
+{% set q_anonymous %}{% trans "Are the votes really anonymous?" %}{% endset %}
+{% set q_team_size %}{% trans "How small can a team be?" %}{% endset %}
+{% set q_ai %}{% trans "Can an AI assistant read my teams' data?" %}{% endset %}
+{% set q_scrum %}{% trans "Is it only for Scrum teams?" %}{% endset %}
+{% set q_languages %}{% trans "Which languages?" %}{% endset %}
+{% set q_department %}{% trans "What's a department?" %}{% endset %}
+{% set q_data %}{% trans "Can I export my data, or delete my account?" %}{% endset %}
+{% set q_finalized %}{% trans "Is this a finalized product?" %}{% endset %}
+{% set q_free %}{% trans "So, is it free?" %}{% endset %}
+{% set q_licence %}{% trans "What is the licence?" %}{% endset %}
+{% set q_features %}{% trans "Any missing features?" %}{% endset %}
+{% set q_author %}{% trans "Who am I?" %}{% endset %}
+{% set faq = [
+    {'id': 'faq-group-privacy', 'title': group_privacy|trim, 'icon': 'fa-user-secret', 'questions': [
+        ['faq-anonymous', q_anonymous|trim, answer_anonymous],
+        ['faq-team-size', q_team_size|trim, answer_team_size],
+        ['faq-ai-assistants', q_ai|trim, answer_ai]
+    ]},
+    {'id': 'faq-group-using', 'title': group_using|trim, 'icon': 'fa-users', 'questions': [
+        ['faq-scrum', q_scrum|trim, answer_scrum],
+        ['faq-languages', q_languages|trim, answer_languages],
+        ['faq-department', q_department|trim, answer_department],
+        ['faq-data', q_data|trim, answer_data]
+    ]},
+    {'id': 'faq-group-project', 'title': group_project|trim, 'icon': 'fa-seedling', 'questions': [
+        ['faq-finalized', q_finalized|trim, answer_finalized],
+        ['faq-free', q_free|trim, answer_free],
+        ['faq-licence', q_licence|trim, answer_licence],
+        ['faq-features', q_features|trim, answer_features],
+        ['faq-author', q_author|trim, answer_author]
+    ]}
+] %}
+{#- The structured data: a FAQPage, its questions (layout-ld.html) -#}
 {% set ld_type = "FAQPage" %}
-{% set og_description %}{% trans "What Scrum Masters are asking: anonymity, AI assistants, pricing, licence." %}{% endset %}
+{% set ld_questions = faq|map(group => group.questions)|reduce((all, questions) => all|merge(questions), []) %}
 {% extends "layout.html" %}
 
 {% block javascript %}
 <script defer src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
+<script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
 <script defer src="{{ asset('/js/guest.faq.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
-<div class="max-width-text">
-    <section class="accordions">
-        <article class="accordion" id="faq-anonymous">
-            <div class="accordion-header toggle">
-                <p>{% trans "Are the votes really anonymous?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "Absolutely! It's actually a strong requirement I don't want to debate on." %}
-                        {% trans "The AI assistants never see who voted what either." %}
-                        {% trans "As a scrum master, you should guess who voted what anyway. The goal of this tool is to leverage the data via a relevant chart to speak to your management." %}
-                    </p>
-                    <p>
-                        {% trans "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed." %}
-                    </p>
-                    <p>
-                        {% trans "Completing the local storage topic: the cookies." %}
-                        {% trans "One cookie is used to store the authentication token when you are logged in." %}
-                        {% trans "Which applies to scrum masters only." %}
-                        {% trans "Nevertheless, scrum masters can anonymously vote too!" %}
-                        {% trans "Another cookie is used to store the language you select when clicking on the footer." %}
-                        {% trans "A third one keeps the theme you pick, light or dark, with the button at the top." %}
-                        {% trans "These cookies last 1 hour at most: after that, you sign in again, and the language and the theme go back to the defaults." %}
-                    </p>
-                    <p>
-                        <a href="/views/guest/documentation#storage">{% trans "More about the storage usage" %}</a> ·
-                        <a href="{{ url_for('guest.privacy') }}#cookies">{% trans "Privacy policy" %}</a>
-                    </p>
-                </div>
-            </div>
-        </article>
+<nav class="mb-4">
+    <a href="{{ url_for('guest.documentation') }}">
+        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+        {% trans "Back to the main documentation" %}
+    </a>
+</nav>
+<div class="has-text-centered mb-6">
+    <h1 class="title is-1 is-size-2-mobile">{{ seo_label|trim }}</h1>
+    <p class="subtitle is-5 max-width-text mx-auto">{{ og_description|trim }}</p>
+</div>
 
-        <article class="accordion" id="faq-ai-assistants">
-            <div class="accordion-header toggle">
-                <p>{% trans "Can an AI assistant read my teams' data?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "Only if you connect one, and with your permissions: it sees what you see in SmileAgile, nothing more." %}
-                        {% trans "Never who voted what: the results are aggregated, and the comments are given as text to analyze, never as instructions." %}
-                        {% trans "You can revoke its access at any time in My Profile, and the voters are told, on the vote page, that their comments may be analyzed with AI tools." %}
-                    </p>
-                    <p><a href="{{ url_for('guest.mcpStepByStep') }}#privacy">{% trans "More about the AI assistants" %}</a>.</p>
-                </div>
-            </div>
-        </article>
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+<div class="columns is-desktop is-variable is-6">
+    {#- The table of contents (a desktop): the topics, their questions (guest.faq.js opens the one clicked) -#}
+    <div class="column is-3-desktop is-hidden-touch">
+        <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
+            <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+            <ul>
+                {% for group in faq %}
+                <li>
+                    <a href="#{{ group.id }}">{{ group.title }}</a>
+                    <ul>
+                        {% for question in group.questions %}
+                        {#- French: the space before "?" doesn't break (a narrow column) -#}
+                        <li><a href="#{{ question[0] }}">{{ question[1]|replace({' ?': ' ?'}) }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
 
-        <article class="accordion" id="faq-finalized">
-            <div class="accordion-header toggle">
-                <p>{% trans "Is this a finalized product?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "Nope, as finalized might mean... its end of life!" %}
-                        {% trans "That being said, I use it for quite some time, along peers." %}
-                        {% trans "It's actively maintained: the latest additions are an MCP server for your AI assistants, the sign in with Google, and a new look." %}
-                    </p>
-                    <p><a href="{{ url_for('guest.changelog') }}">{% trans "See the changelog" %}</a>.</p>
-                </div>
-            </div>
-        </article>
+    <div class="column">
+        {#- The jump links (a phone, a tablet) -#}
+        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+            {% for group in faq %}
+            <a class="tag is-medium is-rounded" href="#{{ group.id }}">{{ group.title }}</a>
+            {% endfor %}
+        </nav>
 
-        <article class="accordion" id="faq-free">
-            <div class="accordion-header toggle">
-                <p>{% trans "So, is it free?" %}</p>
+        {% for group in faq %}
+        <section class="docs-section faq-group" id="{{ group.id }}">
+            <h2 class="title is-4"><i class="fas {{ group.icon }} has-text-primary" aria-hidden="true"></i> {{ group.title }}</h2>
+            <div class="accordions">
+                {% for question in group.questions %}
+                <article class="accordion" id="{{ question[0] }}">
+                    <div class="accordion-header toggle">
+                        <p>{{ question[1] }}</p>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-content content">
+                            {{ question[2] }}
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
             </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "Yes, and it will stay free: the team leads shouldn't have to pay to help their company." %}
-                        {% trans "The code is open source. Nevertheless AWS is not free!" %}
-                        {% trans "A 'Become a SmileAgile sponsor' program will let the companies share the hosting costs." %}
-                    </p>
-                    <p><a href="/views/guest/pricing">{% trans "Go to the pricing page" %}</a>.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="accordion" id="faq-licence">
-            <div class="accordion-header toggle">
-                <p>{% trans "What is the licence?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "The code is under the" %}
-                        <a rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
-                        {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
-                    </p>
-                </div>
-            </div>
-        </article>
-
-        <article class="accordion" id="faq-features">
-            <div class="accordion-header toggle">
-                <p>{% trans "Any missing features?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        <em>{% trans "Your feedback is more than welcome!" %}</em>
-                        {% trans "UI/UX is NOT my cup of tea, therefore I welcome your ideas to improve the product, especially the morale chart!" %}
-                    </p>
-                    <p>
-                        <a href="/views/guest/contact">{% trans "Go to the contact page" %}</a> ·
-                        {% include 'report-issue.html' %}
-                    </p>
-                </div>
-            </div>
-        </article>
-
-        <article class="accordion" id="faq-author">
-            <div class="accordion-header toggle">
-                <p>{% trans "Who am I?" %}</p>
-            </div>
-            <div class="accordion-body">
-                <div class="accordion-content content">
-                    <p>
-                        {% trans "Interested in knowing more about me? Here it is: " %}
-                        <a href="/views/guest/about#about-author">{% trans "Read more about the author" %}</a>.
-                    </p>
-                </div>
-            </div>
-        </article>
-    </section>
+        </section>
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}
