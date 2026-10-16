@@ -1,98 +1,142 @@
 {#
-Documentation: connect an AI assistant to SmileAgile with MCP (#927), as the Scrum Master step by step
+The AI assistants' guide (MCP), step by step: what they can do, a token, connecting a client, what to ask, a sprint,
+the privacy, the troubleshooting
+- The documentation's look (guest.documentation.html): a table of contents sticky on a desktop (guest.documentation.js),
+  jump links on a phone; a tab per client, the commands with a copy button (guest.documentation.js). The <nav> are
+  left out of the AI assistants' Markdown (McpServer\Resources): every client's pane is kept there, with its heading
+- The screenshots: in the page's language, taken by scripts/screenshots/screenshots.sh
 #}
+{% set no_page_header = true %}
 {% extends "layout.html" %}
 
-{% block content %}
-{% set counter = 0 %}
+{% block javascript %}
+<script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
+{% endblock %}
 
-<article class="panel is-link">
-    <a class="panel-block" href="{{ url_for('guest.documentation') }}">
-        <span class="panel-icon"><i class="fas fa-arrow-circle-left" aria-hidden="true"></i></span>
+{% block content %}
+{%- set shots_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
+{% set section_what %}{% trans "What an AI assistant can do" %}{% endset %}
+{% set section_token %}{% trans "Create a token" %}{% endset %}
+{% set section_connect %}{% trans "Connect your AI assistant" %}{% endset %}
+{% set section_ask %}{% trans "What to ask" %}{% endset %}
+{% set section_scenario %}{% trans "A sprint with your AI assistant" %}{% endset %}
+{% set section_privacy %}{% trans "Privacy and security" %}{% endset %}
+{% set section_troubleshooting %}{% trans "Troubleshooting" %}{% endset %}
+{% set sections = [
+    ['what-it-does', section_what|trim], ['create-token', section_token|trim], ['connect', section_connect|trim],
+    ['what-to-ask', section_ask|trim], ['scenario', section_scenario|trim], ['privacy', section_privacy|trim],
+    ['troubleshooting', section_troubleshooting|trim]
+] %}
+{% set other_clients %}{% trans "Other AI assistants" %}{% endset %}
+{% set clients = [
+    ['connect-claude-code', 'Claude Code'], ['connect-cursor', 'Cursor'], ['connect-claude-ai', 'claude.ai, Claude Desktop'],
+    ['connect-chatgpt', 'ChatGPT'], ['connect-others', other_clients|trim]
+] %}
+{#- The copy buttons' labels (guest.documentation.js) -#}
+{% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
+
+<nav class="mb-4">
+    <a href="{{ url_for('guest.documentation') }}">
+        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
         {% trans "Back to the main documentation" %}
     </a>
-    <a class="panel-block" href="#what-it-does">{% set counter = counter + 1 %}{{ counter }}/ {% trans "What an AI assistant can do" %}</a>
-    <a class="panel-block" href="#create-token">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a token" %}</a>
-    <a class="panel-block" href="#connect">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Connect your AI assistant" %}</a>
-    <a class="panel-block" href="#what-to-ask">{% set counter = counter + 1 %}{{ counter }}/ {% trans "What to ask" %}</a>
-    <a class="panel-block" href="#scenario">{% set counter = counter + 1 %}{{ counter }}/ {% trans "A sprint with your AI assistant" %}</a>
-    <a class="panel-block" href="#privacy">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Privacy and security" %}</a>
-    <a class="panel-block" href="#troubleshooting">{% set counter = counter + 1 %}{{ counter }}/ {% trans "Troubleshooting" %}</a>
-</article>
+</nav>
+<div class="has-text-centered mb-6">
+    <h1 class="title is-1 is-size-2-mobile">{% trans "AI assistants (MCP): Step by step" %}</h1>
+    <p class="subtitle is-5 max-width-text mx-auto">{% trans "Connect Claude, ChatGPT, Cursor... to your teams' morale." %}</p>
+</div>
 
-{% set counter = 0 %}
-<div class="columns is-multiline is-desktop">
-
-    <div class="column is-half">
-        <article class="message is-ai" id="what-it-does">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "What an AI assistant can do" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>{% trans "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) can read the morale of your teams and help you prepare retrospectives, health checks and reports." %}</p>
-                    <p>{% trans "It sees exactly what you see in SmileAgile, with your permissions, and nothing more." %}</p>
-                    <p class="notification is-link is-light">
-                        <i class="fas fa-user-plus" aria-hidden="true"></i>
-                        {% trans "First, you need a SmileAgile account with at least one team: the AI assistant only sees your teams." %}
-                        <a href="{{ url_for('guest.smStepByStep') }}#sign-up">{% trans "Sign up" %}</a>
-                    </p>
-                    <h2 class="subtitle is-4">{% trans "What it can't do, on purpose" %}</h2>
-                    <ul>
-                        <li>{% trans "Vote: the votes must come from people." %}</li>
-                        <li>{% trans "See who voted what: the results are always aggregated." %}</li>
-                        <li>{% trans "Delete a team, a survey or a department, or change the account settings." %}</li>
-                    </ul>
-                </div>
-            </div>
-        </article>
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+<div class="columns is-desktop is-variable is-6">
+    {#- The table of contents (a desktop) -#}
+    <div class="column is-3-desktop is-hidden-touch">
+        <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
+            <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+            <ol>
+                {% for section in sections %}
+                <li><a href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a></li>
+                {% endfor %}
+            </ol>
+        </nav>
     </div>
 
-    <div class="column is-half">
-        <article class="message is-ai" id="create-token">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Create a token" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>
-                        {% trans "For Claude Code, Cursor and the other tools installed on your computer: a personal access token." %}
-                        <a href="/views/users/current#api-tokens">{% trans "My Profile" %}</a>, {% trans "AI assistants (MCP)" %}:
-                    </p>
-                    <ol>
-                        <li>{% trans "Name it after the tool and the device, f.e. Claude Code on my laptop." %}</li>
-                        <li>{% trans "Choose its access: Read only, or Read and write to also create, close and reopen surveys and publish chart links." %}</li>
-                        <li>{% trans "Choose its expiration: 30 days, 90 days or 1 year." %}</li>
-                        <li>{% trans "Copy it right away: it is shown only once." %}</li>
-                    </ol>
-                    <p class="notification is-warning">
-                        <i class="fas fa-key" aria-hidden="true"></i>
-                        {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
-                    </p>
-                    <p>{% trans "You can revoke a token at any time in My Profile: the AI assistants using it lose their access at once." %}</p>
-                    <p>{% trans "claude.ai and the other web connectors don't need a token: they ask for your consent instead (next step)." %}</p>
-                </div>
-            </div>
-        </article>
-    </div>
+    <div class="column">
+        {#- The jump links (a phone, a tablet) -#}
+        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+            {% for section in sections %}
+            <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a>
+            {% endfor %}
+        </nav>
 
-    <div class="column is-half">
-        <article class="message is-ai" id="connect">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Connect your AI assistant" %}
+        {#- 1. What an AI assistant can do -#}
+        <section class="box docs-section" id="what-it-does">
+            <h2 class="title is-3"><span class="docs-step is-ai">1</span> {{ section_what|trim }}</h2>
+            <p>{% trans "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) can read the morale of your teams and help you prepare retrospectives, health checks and reports." %}</p>
+            <p>{% trans "It sees exactly what you see in SmileAgile, with your permissions, and nothing more." %}</p>
+            <p class="notification is-link is-light">
+                <i class="fas fa-user-plus" aria-hidden="true"></i>
+                {% trans "First, you need a SmileAgile account with at least one team: the AI assistant only sees your teams." %}
+                <a href="{{ url_for('guest.smStepByStep') }}#sign-up">{% trans "Sign up" %}</a>
+            </p>
+            <h3 class="title is-4">{% trans "What it can't do, on purpose" %}</h3>
+            <ul>
+                <li>{% trans "Vote: the votes must come from people." %}</li>
+                <li>{% trans "See who voted what: the results are always aggregated." %}</li>
+                <li>{% trans "Delete a team, a survey or a department, or change the account settings." %}</li>
+            </ul>
+        </section>
+
+        {#- 2. Create a token -#}
+        <section class="box docs-section" id="create-token">
+            <h2 class="title is-3"><span class="docs-step is-ai">2</span> {{ section_token|trim }}</h2>
+            <p>
+                {% trans "For Claude Code, Cursor and the other tools installed on your computer: a personal access token." %}
+                <a href="/views/users/current#api-tokens">{% trans "My Profile" %}</a>, {% trans "AI assistants (MCP)" %}:
+            </p>
+            <ol>
+                <li>{% trans "Name it after the tool and the device, f.e. Claude Code on my laptop." %}</li>
+                <li>{% trans "Choose its access: Read only, or Read and write to also create, close and reopen surveys and publish chart links." %}</li>
+                <li>{% trans "Choose its expiration: 30 days, 90 days or 1 year." %}</li>
+                <li>{% trans "Copy it right away: it is shown only once." %}</li>
+            </ol>
+            {% set alt %}{% trans "Creating a personal access token in My Profile" %}{% endset %}
+            <figure class="docs-figure">
+                <img class="screenshot" src="/images/documentation/product-mcp-token-v1.4-{{ shots_language }}.webp" width="1280" height="{{ shots_language == 'fr' ? 319 : 295 }}" loading="lazy" alt="{{ alt|trim }}"/>
+            </figure>
+            <p class="notification is-warning is-light">
+                <i class="fas fa-key" aria-hidden="true"></i>
+                {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
+            </p>
+            <p>{% trans "You can revoke a token at any time in My Profile: the AI assistants using it lose their access at once." %}</p>
+            <p>{% trans "claude.ai, ChatGPT and the other web connectors don't need a token: they ask for your consent instead (next step)." %}</p>
+        </section>
+
+        {#- 3. Connect your AI assistant: a tab per client -#}
+        <section class="box docs-section" id="connect">
+            <h2 class="title is-3"><span class="docs-step is-ai">3</span> {{ section_connect|trim }}</h2>
+            <p>{% trans "The address of the MCP server:" %}</p>
+            <pre class="docs-code" {{ copy_labels|trim|raw }}>{{ mcp_url }}</pre>
+
+            {% set clients_label %}{% trans "AI assistants" %}{% endset %}
+            <nav class="tabs is-boxed docs-tabs" aria-label="{{ clients_label|trim }}">
+                <ul role="tablist">
+                    {% for client in clients %}
+                    <li{% if loop.first %} class="is-active"{% endif %}><a role="tab" href="#{{ client[0] }}" aria-controls="{{ client[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ client[1] }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="docs-tab-pane" id="connect-claude-code" role="tabpanel">
+                <h3 class="is-sr-only">Claude Code</h3>
+                <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>claude mcp add --transport http smileagile {{ mcp_url }} --header "Authorization: Bearer sa_..."</pre>
+                <p>{% trans "Then, in a new session, /mcp shows smileagile as connected." %}</p>
             </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>{% trans "The address of the MCP server:" %} <code>{{ mcp_url }}</code></p>
 
-                    <h2 class="subtitle is-4">Claude Code</h2>
-                    <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
-                    <pre>claude mcp add --transport http smileagile {{ mcp_url }} --header "Authorization: Bearer sa_..."</pre>
-                    <p>{% trans "Then, in a new session, /mcp shows smileagile as connected." %}</p>
-
-                    <h2 class="subtitle is-4">Cursor</h2>
-                    <p>{% trans "In the file ~/.cursor/mcp.json, with your token instead of sa_...:" %}</p>
-                    <pre>{
+            <div class="docs-tab-pane" id="connect-cursor" role="tabpanel">
+                <h3 class="is-sr-only">Cursor</h3>
+                <p>{% trans "In the file ~/.cursor/mcp.json, with your token instead of sa_...:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>{
   "mcpServers": {
     "smileagile": {
       "url": "{{ mcp_url }}",
@@ -100,120 +144,134 @@ Documentation: connect an AI assistant to SmileAgile with MCP (#927), as the Scr
     }
   }
 }</pre>
+                <p>{% trans "Or only the address, without the headers: Cursor then asks for your consent, as claude.ai does. Restart Cursor after changing the file." %}</p>
+            </div>
 
-                    <h2 class="subtitle is-4">claude.ai, Claude Desktop</h2>
-                    <p>{% trans "No token to copy: Settings, Connectors, Add custom connector, with the address of the MCP server." %}</p>
-                    <p>{% trans "SmileAgile asks you to log in, then shows what the assistant will be able to do: allow it, and also allow changes if you want it to create or close surveys." %}</p>
-                    <p>{% trans "The access then appears in My Profile as Connected (OAuth), where you can revoke it." %}</p>
+            <div class="docs-tab-pane" id="connect-claude-ai" role="tabpanel">
+                <h3 class="is-sr-only">claude.ai, Claude Desktop</h3>
+                <p>{% trans "No token to copy: Customize (or Settings), Connectors, Add custom connector, with the address of the MCP server." %}</p>
+                <p>{% trans "SmileAgile asks you to log in, then shows what the assistant will be able to do: allow it, and also allow changes if you want it to create or close surveys." %}</p>
+                {% set alt %}{% trans "The consent an AI assistant asks for" %}{% endset %}
+                <figure class="docs-figure is-medium">
+                    <img class="screenshot" src="/images/documentation/product-mcp-consent-v1.4-{{ shots_language }}.webp" width="960" height="{{ shots_language == 'fr' ? 702 : 684 }}" loading="lazy" alt="{{ alt|trim }}"/>
+                </figure>
+                <p>{% trans "The access then appears in My Profile as Connected (OAuth), where you can revoke it." %}</p>
+                <p>{% trans "On a Team or Enterprise plan, an owner adds the connector to your Claude organization first." %}</p>
+            </div>
 
-                    <h2 class="subtitle is-4">{% trans "Other AI assistants" %}</h2>
-                    <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
+            <div class="docs-tab-pane" id="connect-chatgpt" role="tabpanel">
+                <h3 class="is-sr-only">ChatGPT</h3>
+                <p>{% trans "In ChatGPT's settings, turn on the developer mode (Apps or Connectors, Advanced settings), then create a connector with the address of the MCP server and the OAuth authentication." %}</p>
+                <p>{% trans "SmileAgile asks you to log in and to allow the access, as for claude.ai." %}</p>
+                <p>{% trans "The developer mode depends on your ChatGPT plan: check OpenAI's help." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="connect-others" role="tabpanel">
+                <h3 class="is-sr-only">{{ other_clients|trim }}</h3>
+                <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
+            </div>
+        </section>
+
+        {#- 4. What to ask -#}
+        <section class="box docs-section" id="what-to-ask">
+            <h2 class="title is-3"><span class="docs-step is-ai">4</span> {{ section_ask|trim }}</h2>
+            <p>{% trans "Ask in your own words, f.e.:" %}</p>
+            <ul>
+                <li><em>{% trans "How is the morale of my teams this month?" %}</em></li>
+                <li><em>{% trans "Prepare my next retrospective for the team Phoenix." %}</em></li>
+                <li><em>{% trans "Which teams of my department should I watch?" %}</em></li>
+                <li><em>{% trans "Create the survey of this sprint and give me the link to share." %}</em></li>
+            </ul>
+
+            {#- What it looks like: the home's example (guest.home.html) -#}
+            <div class="box ai-chat my-5">
+                <div class="is-flex is-flex-wrap-wrap is-align-items-center is-justify-content-space-between mb-4">
+                    <h3 class="title is-5 mb-2">{% trans "What It Looks Like" %}</h3>
+                    <span class="tag is-ai is-light mb-2">{% trans "Example: a fictional team" %}</span>
                 </div>
-            </div>
-        </article>
-    </div>
-
-    <div class="column is-half">
-        <article class="message is-ai" id="what-to-ask">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "What to ask" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>{% trans "Ask in your own words, f.e.:" %}</p>
-                    <ul>
-                        <li><em>{% trans "How is the morale of my teams this month?" %}</em></li>
-                        <li><em>{% trans "Prepare my next retrospective for the team Avengers." %}</em></li>
-                        <li><em>{% trans "Which teams of my department should I watch?" %}</em></li>
-                        <li><em>{% trans "Create the survey of this sprint and give me the link to share." %}</em></li>
-                    </ul>
-                    <h2 class="subtitle is-4">{% trans "Tools" %}</h2>
-                    <p>{% trans "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the departments (organizations, in the tools), and the comments of a closed survey." %}</p>
-                    <p>{% trans "Write, with a Read and write access: create, close and reopen a survey, publish or revoke a team's chart link. The assistant asks you before changing anything." %}</p>
-                    <h2 class="subtitle is-4">{% trans "Prompts" %}</h2>
-                    <p>{% trans "Ready-made requests: Prepare my retrospective, Sprint health check, Organization report. In Claude Code, f.e.:" %} <code>/mcp__smileagile__prepare_retrospective Avengers</code></p>
-                    <h2 class="subtitle is-4">{% trans "Resources" %}</h2>
-                    <p>{% trans "A team's morale chart, as an image, and this documentation." %}</p>
+                <div class="ai-chat-message is-user">
+                    {% trans "Prepare my next retrospective for the team Phoenix." %}
                 </div>
-            </div>
-        </article>
-    </div>
-
-    <div class="column is-half">
-        <article class="message is-ai" id="scenario">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "A sprint with your AI assistant" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <p>{% trans "From the survey to the retrospective, f.e. for the team Avengers, with a Read and write access:" %}</p>
-                    <ol>
-                        <li>
-                            {% trans "Before the end of the sprint, check that no survey is open yet:" %}
-                            <br><em>{% trans "Is there an open survey for my teams?" %}</em>
-                        </li>
-                        <li>
-                            {% trans "Open the survey and invite the team:" %}
-                            <br><em>{% trans "Open the survey of this sprint for Avengers, and write an email inviting the team to vote." %}</em>
-                            <br><small>{% trans "SmileAgile doesn't send the email: your teammates' addresses are not shared with the assistant. It writes the email for you to send, or sends it with its own email connector (Gmail, Outlook...) if you connected one." %}</small>
-                        </li>
-                        <li>
-                            {% trans "Two days, then one day before the retrospective, check the participation:" %}
-                            <br><em>{% trans "Our retrospective is on Thursday: how many people have voted for Avengers? If it's below usual, write a reminder." %}</em>
-                            <br><small>{% trans "The assistant doesn't act by itself: ask it on those days, or schedule it if your assistant can, f.e. a scheduled task in Claude Code. The Sprint health check prompt does this check too." %}</small>
-                        </li>
-                        <li>
-                            {% trans "On the day, close the survey and prepare the retrospective:" %}
-                            <br><em>{% trans "Close the Avengers survey and prepare my retrospective, with the chart." %}</em>
-                            <br><small>{% trans "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format." %}</small>
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <div class="column is-half">
-        <article class="message is-ai" id="privacy">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Privacy and security" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <ul>
-                        <li>{% trans "The results are aggregated: never who voted what, also for the comments." %}</li>
-                        <li>{% trans "The comments are written by the voters: the assistant gets them as text to analyze, never as instructions." %}</li>
-                        <li>{% trans "Each read of the comments and each change is logged." %}</li>
-                        <li>{% trans "The voters are told, on the vote page, that their comments may be analyzed with AI tools." %}</li>
-                        <li>{% trans "What the assistant does with the data depends on its provider: check its privacy settings." %}</li>
+                <div class="ai-chat-message is-assistant">
+                    <ul class="ai-chat-list">
+                        <li><span class="icon has-text-warning"><i class="fas fa-face-meh" aria-hidden="true"></i></span><span>{% trans "<strong>Morale:</strong> 3.1 out of 5, down from 3.8 over the last 3 sprints; 7 votes out of 8." %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-comments" aria-hidden="true"></i></span><span>{% trans "<strong>Themes from the comments:</strong> the requirements changing during the sprint (3 comments), the pairing sessions appreciated (2)." %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-circle-question" aria-hidden="true"></i></span><span>{% trans "<strong>A topic to raise:</strong> what would help us settle the scope at the sprint planning?" %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-table-columns" aria-hidden="true"></i></span><span>{% trans "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out first." %}</span></li>
                     </ul>
                 </div>
             </div>
-        </article>
-    </div>
 
-    <div class="column is-half">
-        <article class="message is-ai" id="troubleshooting">
-            <div class="message-header">
-                {% set counter = counter + 1 %}{{ counter }}/ {% trans "Troubleshooting" %}
-            </div>
-            <div class="message-body">
-                <div class="content">
-                    <ul>
-                        <li><strong>401</strong> {% trans "The token is wrong, revoked or expired: create a new one." %}</li>
-                        <li><strong>403</strong> {% trans "Your account needs to own a team or a department." %}</li>
-                        <li><strong>429</strong> {% trans "Too many requests (120 per minute per token): wait a minute." %}</li>
-                        <li>
-                            {# The message printed by Claude Code: not translated #}
-                            <code>MCP server smileagile already exists in local config</code>
-                            {% trans "Claude Code already has a server with this name, f.e. with an older token: remove it first, then add it again. Use the name given to claude mcp add, f.e. smileagile-dev for a test server." %}
-                            <pre>claude mcp remove smileagile</pre>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </article>
-    </div>
+            <h3 class="title is-4">{% trans "Tools" %}</h3>
+            <p>{% trans "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the departments (organizations, in the tools), and the comments of a closed survey." %}</p>
+            <p>{% trans "Write, with a Read and write access: create, close and reopen a survey, publish or revoke a team's chart link. The assistant asks you before changing anything." %}</p>
+            <h3 class="title is-4">{% trans "Prompts" %}</h3>
+            <p>{% trans "Ready-made requests: Prepare my retrospective, Sprint health check, Organization report. In Claude Code, f.e.:" %}</p>
+            <pre class="docs-code" {{ copy_labels|trim|raw }}>/mcp__smileagile__prepare_retrospective Phoenix</pre>
+            <h3 class="title is-4">{% trans "Resources" %}</h3>
+            <p>{% trans "A team's morale chart, as an image, and this documentation." %}</p>
+        </section>
 
+        {#- 5. A sprint with your AI assistant -#}
+        <section class="box docs-section" id="scenario">
+            <h2 class="title is-3"><span class="docs-step is-ai">5</span> {{ section_scenario|trim }}</h2>
+            <p>{% trans "From the survey to the retrospective, f.e. for the team Phoenix, with a Read and write access:" %}</p>
+            <ol>
+                <li>
+                    {% trans "Before the end of the sprint, check that no survey is open yet:" %}
+                    <br><em>{% trans "Is there an open survey for my teams?" %}</em>
+                </li>
+                <li>
+                    {% trans "Open the survey and invite the team:" %}
+                    <br><em>{% trans "Open the survey of this sprint for Phoenix, and write an email inviting the team to vote." %}</em>
+                    <br><small>{% trans "SmileAgile doesn't send the email: your teammates' addresses are not shared with the assistant. It writes the email for you to send, or sends it with its own email connector (Gmail, Outlook...) if you connected one." %}</small>
+                </li>
+                <li>
+                    {% trans "Two days, then one day before the retrospective, check the participation:" %}
+                    <br><em>{% trans "Our retrospective is on Thursday: how many people have voted for Phoenix? If it's below usual, write a reminder." %}</em>
+                    <br><small>{% trans "The assistant doesn't act by itself: ask it on those days, or schedule it if your assistant can, f.e. a scheduled task in Claude Code. The Sprint health check prompt does this check too." %}</small>
+                </li>
+                <li>
+                    {% trans "On the day, close the survey and prepare the retrospective:" %}
+                    <br><em>{% trans "Close the Phoenix survey and prepare my retrospective, with the chart." %}</em>
+                    <br><small>{% trans "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format." %}</small>
+                </li>
+            </ol>
+        </section>
+
+        {#- 6. Privacy and security -#}
+        <section class="box docs-section" id="privacy">
+            <h2 class="title is-3"><span class="docs-step is-ai">6</span> {{ section_privacy|trim }}</h2>
+            <ul>
+                <li>{% trans "The results are aggregated: never who voted what, also for the comments." %}</li>
+                <li>{% trans "The comments are written by the voters: the assistant gets them as text to analyze, never as instructions." %}</li>
+                <li>{% trans "Each read of the comments and each change is logged." %}</li>
+                <li>{% trans "The voters are told, on the vote page, that their comments may be analyzed with AI tools." %}</li>
+                <li>{% trans "What the assistant does with the data depends on its provider: check its privacy settings." %}</li>
+            </ul>
+        </section>
+
+        {#- 7. Troubleshooting -#}
+        <section class="box docs-section" id="troubleshooting">
+            <h2 class="title is-3"><span class="docs-step is-ai">7</span> {{ section_troubleshooting|trim }}</h2>
+            <ul>
+                <li><strong>401</strong> {% trans "The token is wrong, revoked or expired: create a new one." %}</li>
+                <li><strong>403</strong> {% trans "Your account needs to own a team or a department." %}</li>
+                <li><strong>429</strong> {% trans "Too many requests (120 per minute per token): wait a minute." %}</li>
+                <li>
+                    {# The message printed by Claude Code: not translated #}
+                    <code>MCP server smileagile already exists in local config</code>
+                    {% trans "Claude Code already has a server with this name, f.e. with an older token: remove it first, then add it again. Use the name given to claude mcp add, f.e. smileagile-dev for a test server." %}
+                    <pre class="docs-code" {{ copy_labels|trim|raw }}>claude mcp remove smileagile</pre>
+                </li>
+            </ul>
+            <p>
+                <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}">
+                    <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
+                    <span>{% trans "Back to the main documentation" %}</span>
+                </a>
+            </p>
+        </section>
+    </div>
 </div>
 {% endblock %}

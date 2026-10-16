@@ -223,6 +223,44 @@ const shots = {
             }
         }
     },
+
+    //--- The AI assistants' guide (guest.mcp-step-by-step.html)
+    // A personal access token: My Profile's form, filled in (the user's own tokens and data left out)
+    token: async () => {
+        await open('/views/users/current');
+        await evaluate(`(() => {
+            document.querySelectorAll('#api-tokens-table, #api-tokens-empty').forEach(e => e.remove());
+            document.querySelector('#api-token-name').value = ${JSON.stringify(language === 'fr' ? 'Claude Code sur mon portable' : 'Claude Code on my laptop')};
+            document.querySelector('#api-token-scope').value = 'write';
+            document.querySelector('#api-token-expiration').value = '90';
+        })()`);
+        await capture('mcp-token', '#api-token-form', '#api-tokens h2');
+    },
+    // The consent an AI assistant asks for (OAuth): a client named as claude.ai's, registered then deleted
+    consent: async () => {
+        const client = await evaluate(`fetch('/oauth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ client_name: 'Claude', redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] })
+        }).then(r => r.json())`);
+        if (!client.client_id) {
+            throw new Error('The OAuth client was not registered: ' + JSON.stringify(client));
+        }
+        try {
+            const params = new URLSearchParams({
+                response_type: 'code', client_id: client.client_id, redirect_uri: 'https://claude.ai/api/mcp/auth_callback',
+                code_challenge: 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM', code_challenge_method: 'S256',
+                scope: 'read write', state: 'screenshot',
+            });
+            await send('Emulation.setDeviceMetricsOverride', { width: 960, height: 1000, deviceScaleFactor: 1, mobile: false });
+            await open('/oauth/authorize?' + params);
+            await capture('mcp-consent', '.message.is-ai', '.message.is-ai');
+        } finally {
+            await send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: 1000, deviceScaleFactor: 1, mobile: false });
+            execFileSync('docker', ['exec', '-w', '/var/www/src', 'smileagile-web-dev', 'php',
+                'scripts/screenshots/delete-oauth-client.php', client.client_id]);
+        }
+    },
 };
 
 for (const name of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(shots)) {

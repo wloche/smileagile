@@ -33280,6 +33280,10 @@ img.screenshot {
   margin-top: 2.5rem;
 }
 
+.content .docs-section .ai-chat h3 {
+  margin-top: 0;
+}
+
 .content figure.docs-figure {
   margin: 1.5rem 0 2rem;
 }
@@ -33313,6 +33317,42 @@ img.screenshot {
   color: var(--bulma-primary-invert);
   font-size: 1.125rem;
   vertical-align: middle;
+}
+
+.docs-step.is-ai {
+  background-color: var(--bulma-ai);
+}
+
+/* A guide's tabs (guest.mcp-step-by-step.html), its code blocks and their copy button (guest.documentation.js) */
+.docs-tabs {
+  margin-top: 1.5rem;
+}
+
+.content .docs-tabs ul {
+  margin: 0;
+}
+
+@media screen and (max-width: 768px) {
+  /* Every client in sight on a phone: the tabs on several lines, not scrolled */
+  .docs-tabs ul {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+}
+.docs-code-wrapper {
+  position: relative;
+}
+
+.content pre.docs-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 5.5rem;
+}
+
+.docs-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 .docs-next {
