@@ -12,10 +12,10 @@ logs/
 /docs/cloc.json
 
 # Ignore CDN CSS
-/public/css/bulma.css
-/public/css/bulma.min.css
+/public/assets/css/bulma.css
+/public/assets/css/bulma.min.css
 # Ignore non .min JS
-/public/js/bulma-steps.js
+/public/assets/js/bulma-steps.js
 
 # Elastic Beanstalk Files
 .elasticbeanstalk/*
@@ -44,7 +44,7 @@ logs/
 /composer.phar
 
 # Team pictures uploaded via the app (<team_id>_<hash>.<ext>), the demo ones are tracked
-/public/images/teams/[0-9]*_*
+/public/assets/images/teams/[0-9]*_*
 
 # AWS Elastic Beanstalk CLI installer (separate git clone)
 /scripts/aws-elastic-beanstalk-cli-setup/
