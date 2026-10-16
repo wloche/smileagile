@@ -33305,10 +33305,15 @@ img.screenshot {
   margin: 0 auto;
 }
 
-/* The FAQ's topics (guest.faq.html): the documentation's sections, without a box */
-.docs-section.faq-group {
-  padding: 0;
-  margin-bottom: 2.5rem;
+/* The FAQ's questions (guest.faq.html): a heading, its answer, a line between them */
+.faq-question + .faq-question {
+  border-top: 1px solid var(--bulma-border-weak);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.content .faq-question h3 {
+  margin-top: 0;
 }
 
 /* A guide's steps (guest.sm-step-by-step.html): their number, the next one */

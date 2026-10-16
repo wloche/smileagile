@@ -100,8 +100,8 @@ class HomeTest extends IntegrationTest
     }
 
     /**
-     * The FAQ: the home keeps the anonymity and the AI questions, short, the FAQ page has them all, in full, by topic,
-     * its structured data rendered by the server
+     * The FAQ: the home keeps the anonymity and the AI questions, short, the FAQ page has them all, in full (no
+     * accordion), by topic, its structured data rendered by the server
      */
     #[Test]
     public function faq(): void
@@ -121,7 +121,7 @@ class HomeTest extends IntegrationTest
         $ids = ['faq-anonymous', 'faq-team-size', 'faq-ai-assistants', 'faq-scrum', 'faq-languages', 'faq-department', 'faq-data',
                 'faq-finalized', 'faq-free', 'faq-licence', 'faq-features', 'faq-author'];
         foreach ($ids as $id) {
-            $this->assertStringContainsString('<article class="accordion" id="' . $id . '">', $faq);
+            $this->assertStringContainsString('<div class="faq-question" id="' . $id . '">', $faq);
         }
         foreach (['faq-group-privacy', 'faq-group-using', 'faq-group-project'] as $group) {
             $this->assertStringContainsString('href="#' . $group . '"', $faq, 'A link per topic');
@@ -130,6 +130,7 @@ class HomeTest extends IntegrationTest
         $this->assertStringContainsString('href="/views/guest/privacy#cookies"', $faq);
         $this->assertStringNotContainsString('One cookie is used to store the authentication token', $faq);
         $this->assertStringContainsString('href="/views/guest/faq">FAQ</a>', $faq, 'In the footer');
+        $this->assertStringNotContainsString('accordion', $faq, 'Every answer shown');
 
         //--- The structured data, by the server: every question, its answer as text
         preg_match('#<script type="application/ld\+json" id="structured-data">(.*?)</script>#s', $faq, $script);

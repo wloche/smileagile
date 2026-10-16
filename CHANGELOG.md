@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1041]: Rebranding: refresh the documentation page; "department" everywhere a person reads it in English by @wloche | SEO, UI, UX, documentation, enhancement
 - [#1057]: Rebranding: refresh the Scrum Master step-by-step guide by @wloche | SEO, UI, UX, documentation, enhancement
 - [#1058]: Rebranding: refresh the AI assistants (MCP) step-by-step guide by @wloche | SEO, UI, UX, documentation, enhancement
+- [#1059]: Rebranding: refresh the FAQ by @wloche | SEO, UI, UX, documentation, enhancement
 
 ### Fixed
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes

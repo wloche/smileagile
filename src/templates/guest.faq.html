@@ -1,8 +1,8 @@
 {#
-FAQ: every question with its full answer (the home has the short ones), grouped by topic, the changelog's accordions;
-the documentation's pages' structure: the back link, a table of contents sticky on a desktop (the topics and their
-questions, guest.documentation.js), jump links on a phone
-- The questions are data (faq): the page's accordions and its structured data (layout-ld.html, a FAQPage) come from
+FAQ: every question with its full answer (the home has the short ones), grouped by topic: the documentation's pages'
+structure, the back link, a table of contents sticky on a desktop (the topics and their questions,
+guest.documentation.js), jump links on a phone, a box per topic, every answer shown
+- The questions are data (faq): the page's questions and its structured data (layout-ld.html, a FAQPage) come from
   them, rendered by the server
 - The cookies and the local storage: one short answer, the details in the privacy policy (no copy to keep in line)
 #}
@@ -145,9 +145,7 @@ questions, guest.documentation.js), jump links on a phone
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
 <script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
-<script defer src="{{ asset('/js/guest.faq.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -164,7 +162,7 @@ questions, guest.documentation.js), jump links on a phone
 
 {% set on_this_page %}{% trans "On this page" %}{% endset %}
 <div class="columns is-desktop is-variable is-6">
-    {#- The table of contents (a desktop): the topics, their questions (guest.faq.js opens the one clicked) -#}
+    {#- The table of contents (a desktop): the topics, their questions -#}
     <div class="column is-3-desktop is-hidden-touch">
         <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
             <p class="docs-toc-label">{{ on_this_page|trim }}</p>
@@ -193,22 +191,14 @@ questions, guest.documentation.js), jump links on a phone
         </nav>
 
         {% for group in faq %}
-        <section class="docs-section faq-group" id="{{ group.id }}">
-            <h2 class="title is-4"><i class="fas {{ group.icon }} has-text-primary" aria-hidden="true"></i> {{ group.title }}</h2>
-            <div class="accordions">
-                {% for question in group.questions %}
-                <article class="accordion" id="{{ question[0] }}">
-                    <div class="accordion-header toggle">
-                        <p>{{ question[1] }}</p>
-                    </div>
-                    <div class="accordion-body">
-                        <div class="accordion-content content">
-                            {{ question[2] }}
-                        </div>
-                    </div>
-                </article>
-                {% endfor %}
+        <section class="box docs-section" id="{{ group.id }}">
+            <h2 class="title is-3"><i class="fas {{ group.icon }} has-text-primary" aria-hidden="true"></i> {{ group.title }}</h2>
+            {% for question in group.questions %}
+            <div class="faq-question" id="{{ question[0] }}">
+                <h3 class="title is-5">{{ question[1] }}</h3>
+                {{ question[2] }}
             </div>
+            {% endfor %}
         </section>
         {% endfor %}
     </div>

@@ -938,7 +938,7 @@ msgid ""
 "to leverage the data via a relevant chart to speak to your management."
 msgstr ""
 "En tant que Scrum Master, tu as sans doute une bonne idée de qui a voté quoi. "
-"L'objectif de cet outil est de tirer parti des votes via à un graphique pertinent "
+"L'objectif de cet outil est de tirer parti des votes via un graphique pertinent "
 "pour défendre ton équipe auprès de ton management."
 
 #: /tmp/cache/i18n/guest.home.html.php:315
