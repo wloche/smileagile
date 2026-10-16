@@ -140,7 +140,7 @@ Check out ~/docs/coverage-report
 ```
 
 Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
-![Tests coverage as of 0.58.0](public/images/documentation/code-coverage-0.58.0.png)
+![Tests coverage as of 0.58.0](public/assets/images/documentation/code-coverage-0.58.0.png)
 
 ## Testing the MCP server
 See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
@@ -180,7 +180,7 @@ npm install
 npm run css-build; npm run min-css-build
 ```
 
-It writes `public/css/smileagile.css` and `smileagile.min.css`: one stylesheet for both themes, switched by
+It writes `public/assets/css/smileagile.css` and `smileagile.min.css`: one stylesheet for both themes, switched by
 `<html data-theme="light|dark">` (Bulma 1's own switch). The sources are in `scripts/mybulma/sass`:
 - `settings.scss`: Bulma 1, configured as Bulma 0.9 was (palette, fonts, radii); `bulma-0.9.scss`: Bulma 1's defaults
   that differ from 0.9's, set back
@@ -225,7 +225,7 @@ All done in 5 seconds!
 ```
 
 > Watch out the Class Diagram!
-![phpdoc](public/images/documentation/code-phpdoc.png)
+![phpdoc](public/assets/images/documentation/code-phpdoc.png)
 
 ### Errors
 > In case `docker` is not installed:

@@ -52,7 +52,7 @@
     {% endif %}
     <meta property="og:site_name" content="SmileAgile" />
     {#- Not in the Open Graph protocol, read by a few tools: the logo, as the structured data's (layout-ld.html) -#}
-    <meta property="og:logo" content="https://www.smileagile.io/images/favicon-v2-512.png" />
+    <meta property="og:logo" content="https://www.smileagile.io/assets/images/favicon-v2-512.png" />
     {#- The page's language, the others as alternates: the vote page's 8 (show_all_languages), English and French
         elsewhere (their texts are in these two only) -#}
     {%- set og_locales = show_all_languages
@@ -73,14 +73,14 @@
         {% include 'layout-ld.html' %}
     {% endif %}
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script defer src="{{ asset('/js/main.min.js') }}"></script>
+    <script defer src="{{ asset('/assets/js/main.min.js') }}"></script>
     {% block javascript %}
     {% endblock %}
 
-    <link rel="stylesheet" href="{{ asset('/css/smileagile.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('/assets/css/smileagile.min.css') }}" />
     {#- The fonts of every page, fetched with the stylesheet: ready when the page is drawn (no late text or icon) -#}
-    <link rel="preload" href="/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
 
     {% block stylesheets %}
     {% endblock %}
@@ -89,29 +89,29 @@
     <meta name="theme-color" content="#FFFFFF" />
 
     <!-- generics: the SVG, the PNGs for the browsers without (scripts/favicons/favicons.php) -->
-    <link rel="icon" href="/images/favicon-v2.svg" type="image/svg+xml" />
-    <link rel="icon" href="/images/favicon-v2-32.png" sizes="32x32" />
-    <link rel="icon" href="/images/favicon-v2-128.png" sizes="128x128" />
-    <link rel="icon" href="/images/favicon-v2-192.png" sizes="192x192" />
+    <link rel="icon" href="/assets/images/favicon-v2.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/images/favicon-v2-32.png" sizes="32x32" />
+    <link rel="icon" href="/assets/images/favicon-v2-128.png" sizes="128x128" />
+    <link rel="icon" href="/assets/images/favicon-v2-192.png" sizes="192x192" />
 
     <!-- Android -->
-    <link rel="shortcut icon" sizes="196x196" href="/images/favicon-v2-196.png" />
+    <link rel="shortcut icon" sizes="196x196" href="/assets/images/favicon-v2-196.png" />
 
     <!-- iOS -->
-    <link rel="apple-touch-icon" href="/images/favicon-v2-152.png" sizes="152x152" />
-    <link rel="apple-touch-icon" href="/images/favicon-v2-167.png" sizes="167x167" />
-    <link rel="apple-touch-icon" href="/images/favicon-v2-180.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon-v2-152.png" sizes="152x152" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon-v2-167.png" sizes="167x167" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon-v2-180.png" sizes="180x180" />
 
     <!-- Windows 8 IE 10-->
     <meta name="msapplication-TileColor" content="#4F46E5" />
 
     <!-- Windows 8.1 + IE11 and above -->
-    <meta name="msapplication-config" content="/images/browserconfig.xml" />
+    <meta name="msapplication-config" content="/assets/images/browserconfig.xml" />
 </head>
 <body>
 
 {% if isMSIE() %}
-<script defer src="{{ asset('/js/modernizr-es6object.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/modernizr-es6object.min.js') }}"></script>
 <script>
 function checkES6() {
     if (Modernizr.es6object) {

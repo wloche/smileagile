@@ -16,7 +16,7 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/guest.documentation.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -114,23 +114,23 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
             <p>{% trans "After each sprint, the Scrum Master shares the survey's vote link. A team member opens it, picks a score from 0 (extremely unhappy) to 5 (extremely happy), and may add a comment. No account, no sign-in." %}</p>
             <p>{% trans "The vote page speaks 8 languages. Until the survey is closed, a voter can change their vote from the same browser." %}</p>
             <figure class="docs-figure is-medium">
-                <img class="screenshot" src="/images/documentation/product-vote-v2.gif" width="1000" height="920" loading="lazy" alt="{% trans 'Vote form' %}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-vote-v2.gif" width="1000" height="920" loading="lazy" alt="{% trans 'Vote form' %}"/>
             </figure>
 
             <h3 class="title is-4" id="scrum-masters"><i class="fas fa-users has-text-primary" aria-hidden="true"></i> {{ scrum_masters|trim }}</h3>
             <p>{% trans "My teams shows a card per team: its last morale and how it compares to its usual range, its last sprints, its survey and the next step (copy the vote link, close the survey, start the next one). Your favorite teams come first." %}</p>
             <figure class="docs-figure">
-                <img class="screenshot" src="/images/documentation/product-teams-v1.4-{{ shots_language }}.webp" width="1280" height="{{ shots_language == 'fr' ? 704 : 662 }}" loading="lazy" alt="{% trans 'My teams: a card per team' %}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-teams-v1.4-{{ shots_language }}.webp" width="1280" height="{{ shots_language == 'fr' ? 704 : 662 }}" loading="lazy" alt="{% trans 'My teams: a card per team' %}"/>
                 <figcaption>{% trans "Example: the demo teams" %}</figcaption>
             </figure>
             <p>{% trans "A team's morale page draws its sprints: their votes per score, their average, and the usual range (the average of the 4 previous sprints, give or take their variation). Show the votes as percentages or as numbers, 6 to 20 sprints; click a sprint to read its votes and comments; download the chart." %}</p>
             <figure class="docs-figure">
-                <img class="screenshot" src="/images/documentation/product-morale-v1.4-{{ shots_language }}.webp" width="1280" height="1001" loading="lazy" alt="{% trans "A team's morale, sprint after sprint" %}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-morale-v1.4-{{ shots_language }}.webp" width="1280" height="1001" loading="lazy" alt="{% trans "A team's morale, sprint after sprint" %}"/>
                 <figcaption>{% trans "Example: the demo teams" %}</figcaption>
             </figure>
             <p>{% trans "All comments gathers the comments of every sprint, listed by score. Copy a sprint's votes for the retrospective." %}</p>
             <figure class="docs-figure">
-                <img class="screenshot" src="/images/documentation/product-comments-v1.4-{{ shots_language }}.webp" width="1280" height="803" loading="lazy" alt="{% trans 'All the comments of a team' %}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-comments-v1.4-{{ shots_language }}.webp" width="1280" height="803" loading="lazy" alt="{% trans 'All the comments of a team' %}"/>
                 <figcaption>{% trans "Example: the demo teams" %}</figcaption>
             </figure>
             <p>{% trans "With the same email domain, your teammates' teams show in their own tab when their owners allow it in their profile. A team's settings export it, with its surveys and votes, and import it as a new team." %}</p>
@@ -139,7 +139,7 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
             <p>{% trans "A department combines teams: its morale page groups their surveys by periods of 1 to 3 weeks. A day shift moves a survey opened early in the week to the previous one, to match the sprints." %}</p>
             <p>{% trans "Anonymity first: a period or a team with fewer than 3 votes is hidden, and no comment is shown across teams." %}</p>
             <figure class="docs-figure">
-                <img class="screenshot" src="/images/documentation/product-department-v1.4-{{ shots_language }}.webp" width="1280" height="782" loading="lazy" alt="{% trans "A department's morale, period after period" %}"/>
+                <img class="screenshot" src="/assets/images/documentation/product-department-v1.4-{{ shots_language }}.webp" width="1280" height="782" loading="lazy" alt="{% trans "A department's morale, period after period" %}"/>
                 <figcaption>{% trans "Example: the demo teams" %}</figcaption>
             </figure>
 

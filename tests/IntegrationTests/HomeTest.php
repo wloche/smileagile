@@ -48,7 +48,7 @@ class HomeTest extends IntegrationTest
             $page = (string) self::guest()->get('/?lang=' . $language)->getBody();
 
             foreach (['light', 'dark'] as $theme) {
-                $image = "/images/home/morale-chart-$images-$theme.webp";
+                $image = "/assets/images/home/morale-chart-$images-$theme.webp";
                 $this->assertStringContainsString('class="hero-preview-' . $theme . '" src="' . $image . '"', $page, $language);
                 $this->assertFileExists(dirname(__DIR__, 2) . '/public' . $image);
             }
@@ -151,9 +151,9 @@ class HomeTest extends IntegrationTest
 
         $this->assertStringContainsString('<a class="navbar-item agile-logo-container" href="/" title="SmileAgile.io: Home" aria-label="SmileAgile.io: Home">', $page);
         $this->assertStringContainsString('<path d="M13 3L6 13H12L11 21L18 11H12L13 3Z"/>', $page, 'The spark, as the favicon');
-        $this->assertStringContainsString('<link rel="icon" href="/images/favicon-v2.svg" type="image/svg+xml" />', $page);
+        $this->assertStringContainsString('<link rel="icon" href="/assets/images/favicon-v2.svg" type="image/svg+xml" />', $page);
         $this->assertStringContainsString('<span class="brand-name" aria-hidden="true">Smile<span class="brand-accent">Agile</span></span>', $page);
-        $this->assertStringNotContainsString('/images/smileagile_io-', $page);
+        $this->assertStringNotContainsString('/assets/images/smileagile_io-', $page);
     }
 
     /**
@@ -188,12 +188,12 @@ class HomeTest extends IntegrationTest
     {
         $page = (string) self::guest()->get('/')->getBody();
 
-        $this->assertStringContainsString('<link rel="preload" href="/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />', $page);
-        $this->assertStringContainsString('<link rel="preload" href="/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />', $page);
+        $this->assertStringContainsString('<link rel="preload" href="/assets/css/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />', $page);
+        $this->assertStringContainsString('<link rel="preload" href="/assets/css/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />', $page);
         $this->assertStringNotContainsString('use.fontawesome.com', $page, 'No icon swapped in by a script');
 
         foreach (['inter/inter-latin-wght-normal.woff2', 'fontawesome/fa-solid-900.woff2', 'fontawesome/fa-regular-400.woff2', 'fontawesome/fa-brands-400.woff2'] as $font) {
-            $this->assertFileExists(dirname(__DIR__, 2) . '/public/css/fonts/' . $font);
+            $this->assertFileExists(dirname(__DIR__, 2) . '/public/assets/css/fonts/' . $font);
         }
     }
 
@@ -234,7 +234,7 @@ class HomeTest extends IntegrationTest
         foreach (['privacy', 'terms', 'faq', 'documentation'] as $page) {
             foreach (['en', 'fr'] as $language) {
                 $html = (string) self::guest()->get("/views/guest/$page?lang=$language")->getBody();
-                $image = "/images/og-SmileAgile-v5-$page-$language.png";
+                $image = "/assets/images/og-SmileAgile-v5-$page-$language.png";
 
                 $this->assertStringContainsString('<meta property="og:image" content="https://www.smileagile.io' . $image . '" />', $html, "$page, $language");
                 $this->assertFileExists(dirname(__DIR__, 2) . '/public' . $image);

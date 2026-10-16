@@ -9,13 +9,13 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/guest.documentation.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/guest.documentation.min.js') }}"></script>
 {% endblock %}
 
 {#- A screenshot in the page's language: its name, its heights [English, French], its description -#}
 {% macro shot(name, heights, alt, language, width = 1280, size = '') %}
 <figure class="docs-figure{{ size ? ' ' ~ size }}">
-    <img class="screenshot" src="/images/documentation/product-{{ name }}-v1.4-{{ language }}.webp" width="{{ width }}" height="{{ language == 'fr' ? heights[1] : heights[0] }}" loading="lazy" alt="{{ alt }}"/>
+    <img class="screenshot" src="/assets/images/documentation/product-{{ name }}-v1.4-{{ language }}.webp" width="{{ width }}" height="{{ language == 'fr' ? heights[1] : heights[0] }}" loading="lazy" alt="{{ alt }}"/>
 </figure>
 {% endmacro %}
 

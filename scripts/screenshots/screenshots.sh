@@ -1,5 +1,5 @@
 #!/bin/bash
-# Takes the documentation's screenshots (public/images/documentation/product-*-v1.4-{en,fr}.webp) from the local dev
+# Takes the documentation's screenshots (public/assets/images/documentation/product-*-v1.4-{en,fr}.webp) from the local dev
 # stack and its demo data (the department "Mythical Creatures", the team Phoenix): Chrome headless, signed in as the
 # first administrator (scripts/source/mint-jwt.php), in English and in French, the light theme. Only the demo data is
 # shown: the other teams and departments are left out of the pictures.

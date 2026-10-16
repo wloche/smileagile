@@ -17,7 +17,7 @@ require __DIR__ . '/../../vendor/autoload.php';
 
 // iterate over all CSS
 
-$tplDir = realpath(__DIR__ . '/../../public/js');
+$tplDir = realpath(__DIR__ . '/../../public/assets/js');
 foreach (new RecursiveDirectoryIterator($tplDir) as $file)
 {
     // force compilation

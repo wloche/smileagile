@@ -9,8 +9,8 @@ Home template: the product's value first, then how it works, the AI assistants, 
 {% set cta_url = isLogged() ? '/views/teams' : '/views/users/signup' %}
 
 {% block javascript %}
-<script defer src="{{ asset('/js/bulma-accordion.min.js') }}"></script>
-<script defer src="{{ asset('/js/guest.home.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/bulma-accordion.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/guest.home.min.js') }}"></script>
 {% endblock %}
 
 {% block main %}
@@ -57,8 +57,8 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 <div class="column is-6-desktop">
                     {% set preview_alt %}{% trans "The morale chart of a fictional team: a stacked bar per sprint, a color per score, the average's trend below." %}{% endset %}
                     <figure class="hero-preview">
-                        <img class="hero-preview-light" src="/images/home/morale-chart-{{ preview_language }}-light.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" fetchpriority="high" />
-                        <img class="hero-preview-dark" src="/images/home/morale-chart-{{ preview_language }}-dark.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" />
+                        <img class="hero-preview-light" src="/assets/images/home/morale-chart-{{ preview_language }}-light.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" fetchpriority="high" />
+                        <img class="hero-preview-dark" src="/assets/images/home/morale-chart-{{ preview_language }}-dark.webp" width="1280" height="{{ preview_height }}" alt="{{ preview_alt|trim }}" />
                         <figcaption class="has-text-grey is-size-7 mt-2">{% trans "Example: a fictional team" %}</figcaption>
                     </figure>
                 </div>

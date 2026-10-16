@@ -12,7 +12,7 @@ use Core\Exception\Runtime;
 /**
  * Class LocalStorage
  *
- * The teams' pictures in the local folder (`public/images/teams`), served by Apache: dev, UAT, tests, and the pictures
+ * The teams' pictures in the local folder (`public/assets/images/teams`), served by Apache: dev, UAT, tests, and the pictures
  * uploaded before S3. A name is a file's name, f.e. `12_0f3a…c4.jpg`.
  *
  * @package Teams\Pictures
@@ -20,17 +20,17 @@ use Core\Exception\Runtime;
 class LocalStorage implements Storage
 {
     /** @var string Its web path, from /public */
-    public const WEB_PATH = '/images/teams/';
+    public const WEB_PATH = '/assets/images/teams/';
 
     /** @var string */
     private $directory;
 
     /**
-     * @param string|null $directory The folder, `public/images/teams` by default
+     * @param string|null $directory The folder, `public/assets/images/teams` by default
      */
     public function __construct(?string $directory = null)
     {
-        $this->directory = $directory ?? dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'images', 'teams']);
+        $this->directory = $directory ?? dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . implode(DIRECTORY_SEPARATOR, ['public', 'assets', 'images', 'teams']);
     }
 
     /** @inheritDoc */

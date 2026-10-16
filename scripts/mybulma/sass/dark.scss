@@ -2,7 +2,7 @@
 // The dark theme: "Agile Serenity" on graphite, on Bulma 1's dark mode
 //
 // One stylesheet for both themes: Bulma applies its dark theme on `<html data-theme="dark">` (Core\Twig\AppExtension::
-// getTheme(), public/js/main.js); everything here is scoped to it. Bulma is compiled with the light palette
+// getTheme(), public/assets/js/main.js); everything here is scoped to it. Bulma is compiled with the light palette
 // (settings.scss): the dark one is given as CSS variables.
 //
 // Colors only: the sizes and spacings are the light theme's, so that switching theme moves nothing.

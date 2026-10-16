@@ -578,19 +578,21 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
    - Origin request policy: **AllViewerAndCloudFrontHeaders-2022-06**. It forwards the `Host` header, cookies, query strings and the `CloudFront-*` headers. The `Host` header matters: the app redirects any other host name to `www.smileagile.io` (`Core\Middleware\Redirect`), which would loop; and the JWT middleware only accepts plain HTTP from the hosts in `Env::getRelaxedHosts()`, which include `www.smileagile.io`. `CloudFront-Forwarded-Proto` matters too: CloudFront never sends `X-Forwarded-Proto` to the origin (even as a custom origin header), so `.platform/httpd/conf.d/cloudfront.conf` (in the zip) translates it. Without it the app redirects `https` to `https` forever.
    - Alternate domain names: `www.smileagile.io`, `smileagile.io`, with the ACM certificate
    - Price class: **Use only North America and Europe** (cheapest)
-3. **Cache the static files** (distribution → **Behaviors** → Create behavior), three times, for the path patterns `/css/*`, `/js/*` and `/images/*`. The default behavior (`*`, step 2) stays on **CachingDisabled**: the pages and the API are never cached.
+3. **Cache the static files** (distribution → **Behaviors** → Create behavior), once, for the path pattern **`/assets/*`**: the CSS, the JS and the images, all under `public/assets/`. The default behavior (`*`, step 2) stays on **CachingDisabled**: the pages and the API are never cached. One behavior for the three keeps the plan's limit in reach: it allows **5 behaviors**, the default included (here: `*`, `/assets/*`, `/mcp` (step 8.3), `/media/*` (step 10.2), one free).
    - Origin: the same Elastic Beanstalk origin
    - Viewer protocol policy: **Redirect HTTP to HTTPS**
    - Allowed HTTP methods: **GET, HEAD**
-   - Cache policy: **CachingOptimized** (managed, `658327ea-f89d-4fab-a63d-7e88639e58f6`). It honors the `Cache-Control: max-age` sent by `public/{css,js,images}/.htaccess` (1 month for CSS and JS, 1 week for images)
+   - Cache policy: **CachingOptimized** (managed, `658327ea-f89d-4fab-a63d-7e88639e58f6`). It honors the `Cache-Control: max-age` sent by `public/assets/{css,js,images}/.htaccess` (1 month for CSS and JS, 1 week for images)
    - Origin request policy: **None**. Apache serves these files itself (no PHP, no redirect), so the `Host` header, the cookies and the other viewer headers aren't needed
    - Compress objects automatically: **Yes**
 
-   Why it is safe: nothing is dynamic under these paths; the release puts the CSS and JS in a folder per version (`/css/1.1.3/...`, `/js/1.1.3/...`), so a new release means new URLs and there is nothing to invalidate; the team pictures (`/images/teams/`) have unique file names. The favicons carry a version in their name (`/images/favicon-v2-*.png`, `favicon-v2.svg`): new icons, a new version (`v3`) and its references (`layout.html`, `manifest.json`, `images/browserconfig.xml`, `McpServer\Controller`), nothing to invalidate. The other images keep their name: after replacing one, invalidate its path (`aws cloudfront create-invalidation --distribution-id <id> --paths "/images/<file>"`), or browsers and CloudFront keep the old one for up to a week.
+   Why it is safe: nothing is dynamic under this path; the release puts the CSS and JS in a folder per version (`/assets/css/1.1.3/...`, `/assets/js/1.1.3/...`), so a new release means new URLs and there is nothing to invalidate; the team pictures kept on the disk (`/assets/images/teams/`, before S3) have unique file names. The favicons carry a version in their name (`/assets/images/favicon-v2-*.png`, `favicon-v2.svg`): new icons, a new version (`v3`) and its references (`layout.html`, `manifest.json`, `assets/images/browserconfig.xml`, `McpServer\Controller`), nothing to invalidate. The other images keep their name: after replacing one, invalidate its path (`aws cloudfront create-invalidation --distribution-id <id> --paths "/assets/images/<file>"`), or browsers and CloudFront keep the old one for up to a week.
+
+   The images' former addresses (`/images/…`, before 1.5) answer a `301` to `/assets/images/…` (`public/.htaccess`): the sharing images cached by the social platforms, the emails already sent. They go through the default behavior: not cached, a redirect each time, cheap at this traffic.
 
    Check it (the first request is a `Miss`, the next ones are a `Hit` with a growing `age`):
    ```bash
-   curl -sI https://www.smileagile.io/css/<version>/smileagile.min.css | grep -i -E "x-cache|^age:"
+   curl -sI https://www.smileagile.io/assets/css/<version>/smileagile.min.css | grep -i -E "x-cache|^age:"
    ```
    The pages must never be a `Hit`: `curl -sI https://www.smileagile.io/health | grep -i x-cache`. `manifest.json`, `favicon.ico` and `robots.txt` are in the web root, not cached (tiny).
 4. **Route 53** → hosted zone `smileagile.io`:
@@ -716,7 +718,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | No emails; `554 Message rejected: Email address is not verified` in `/var/log/php-fpm/www-error.log` | The SES identity `smileagile.io` is `FAILED` (f.e. after a DNS error, SES stops checking) | Step 2.8, *Emails*: restart the DKIM and MAIL FROM checks |
 | No emails; `Could not authenticate` (`535`) in the same log | Wrong or missing `SMTP_USERNAME` / `SMTP_PASSWORD` | Step 0.3; new SES SMTP credentials if lost |
 | No emails, only to some addresses | They're on the SES suppression list (earlier bounces or complaints) | `aws sesv2 list-suppressed-destinations --region us-east-1`; remove an address with `delete-suppressed-destination` |
-| Uploaded team pictures disappear | Stored on the instance (`public/images/teams`), lost when it's replaced or redeployed | Known issue #383 (EFS); keep a copy of the pictures |
+| Uploaded team pictures disappear | Stored on the instance (`public/assets/images/teams`): no S3 bucket configured | Section 10: the bucket and its property; the pictures uploaded since go to S3 |
 | Cost suddenly high | MySQL still 8.0 (Extended Support), load balancer, NAT gateway | Step 4 (`describe-db-instances`), step 5 |
 
 ---
@@ -830,7 +832,12 @@ Deploy the previous version (step 6). The database can stay on version 20: the p
 | Signed in, but the next page shows the login | The login cookie is `SameSite=strict`: the callback answers with a page that reloads from the site. Check that page isn't cached (CloudFront: CachingDisabled) | Step 9.3 |
 
 ## 10. Team pictures in S3
-A team's picture is the vote page's sharing image (`og:image`): what a chat shows when the vote link is pasted. Until now it lived on the instance's disk (`public/images/teams`), lost at every deploy (#364, #383). In production, the new pictures go to a private **S3 bucket**, served by **CloudFront** under `/media/*`; the instance only writes them, with its role (no keys). Without the bucket's property (step 10.4), nothing changes: the pictures stay on the disk, as in dev and UAT. The pictures uploaded before keep their `/images/teams/` address.
+A team's picture is the vote page's sharing image (`og:image`): what a chat shows when the vote link is pasted. Until now it lived on the instance's disk (`public/assets/images/teams`), lost at every deploy (#364, #383). In production, the new pictures go to a private **S3 bucket**, served by **CloudFront** under `/media/*`; the instance only writes them, with its role (no keys). Without the bucket's property (step 10.4), nothing changes: the pictures stay on the disk, as in dev and UAT. The pictures uploaded before keep their `/assets/images/teams/` address.
+
+**Release 1.5, in this order** (CloudFront's plan allows 5 behaviors: `/media/*` takes the slot freed by the static files, now all under `/assets/`, #1065):
+1. Deploy 1.5 (step 10.5). Its CSS, JS and images are under `/assets/…`: until step 2, they go through the default behavior (served, not cached)
+2. CloudFront: delete the behaviors `/css/*`, `/js/*` and `/images/*`; create **`/assets/*`** with their settings (step 3.1, 3). Check: `curl -sI https://www.smileagile.io/assets/css/<version>/smileagile.min.css` is a `Hit` the second time; `curl -sI https://www.smileagile.io/images/favicon-v2-192.png` a `301` to `/assets/images/…`
+3. The bucket, its origin and `/media/*`, the role, the property (steps 10.1 to 10.4), then the checks (step 10.6)
 
 What the app does (`Teams\Picture`, `Teams\Pictures\*`): it checks a picture (1200×630 px at least, JPEG or PNG, 5 MB at most; never resized), names it after its content and its size (`media/teams/<hash>-<width>x<height>.jpg`: a new picture, a new address, nothing to invalidate), writes it with `Cache-Control: public, max-age=31536000, immutable`, and deletes the previous one.
 
@@ -869,7 +876,7 @@ eb setenv TEAM_PICTURES_BUCKET=smileagile-media TEAM_PICTURES_REGION=us-east-1
 Only in production (`Core\Env::isProd()`): dev and UAT keep the local folder whatever the properties.
 
 ### 10.5 Deploy
-As step 2.7. The deploy installs the AWS SDK for PHP (now a dependency) and raises PHP's upload limits (`.ebextensions/03_php-uploads.config`: 6 MB per file).
+As step 2.7, first (see the order above). The deploy installs the AWS SDK for PHP (now a dependency) and raises PHP's upload limits (`.ebextensions/03_php-uploads.config`: 6 MB per file).
 
 ### 10.6 Check
 | Check | Expected |

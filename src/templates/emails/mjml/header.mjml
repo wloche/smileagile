@@ -1,6 +1,6 @@
 <mj-section background-color="#ffffff">
     <mj-column>
-        <mj-image width="172px" height="44px" src="https://www.smileagile.io/images/email-logo-v2.png" alt="SmileAgile" title="SmileAgile.io" href="https://www.smileagile.io/"></mj-image>
+        <mj-image width="172px" height="44px" src="https://www.smileagile.io/assets/images/email-logo-v2.png" alt="SmileAgile" title="SmileAgile.io" href="https://www.smileagile.io/"></mj-image>
     </mj-column>
 </mj-section>
 

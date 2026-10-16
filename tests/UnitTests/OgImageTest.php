@@ -64,10 +64,10 @@ class OgImageTest extends UnitTest
     #[Test]
     public function theDefaultImageIsInTheLanguage(): void
     {
-        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage());
-        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('en-US'));
-        $this->assertSame('/images/og-SmileAgile-v5-fr.png', Env::getDefaultOgImage('fr-FR'));
-        $this->assertSame('/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('de-DE'), 'A vote page language: English');
+        $this->assertSame('/assets/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage());
+        $this->assertSame('/assets/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('en-US'));
+        $this->assertSame('/assets/images/og-SmileAgile-v5-fr.png', Env::getDefaultOgImage('fr-FR'));
+        $this->assertSame('/assets/images/og-SmileAgile-v5-en.png', Env::getDefaultOgImage('de-DE'), 'A vote page language: English');
         foreach (['en', 'fr'] as $language) {
             $this->assertFileExists(dirname(__DIR__, 2) . '/public' . Env::getDefaultOgImage($language));
         }
@@ -84,15 +84,15 @@ class OgImageTest extends UnitTest
     #[Test]
     public function aTeamKeepsItsPicture(): void
     {
-        $pictures = glob(dirname(__DIR__, 2) . '/public/images/teams/*.{jpg,png}', GLOB_BRACE);
+        $pictures = glob(dirname(__DIR__, 2) . '/public/assets/images/teams/*.{jpg,png}', GLOB_BRACE);
         if (!$pictures) {
-            $this->markTestSkipped('No team picture in public/images/teams');
+            $this->markTestSkipped('No team picture in public/assets/images/teams');
         }
         $name = basename($pictures[0]);
 
         $image = Image::factoryOrDefault($this->team($name), Env::getDefaultOgImage());
 
-        $this->assertSame('/images/teams/' . $name, $image->getUrl());
+        $this->assertSame('/assets/images/teams/' . $name, $image->getUrl());
     }
 
     #[Test]
@@ -100,7 +100,7 @@ class OgImageTest extends UnitTest
     {
         $this->expectException(NotFound::class);
 
-        Image::factoryOrDefault($this->team(''), '/images/does-not-exist.png');
+        Image::factoryOrDefault($this->team(''), '/assets/images/does-not-exist.png');
     }
 
     #[Test]

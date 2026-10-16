@@ -4,7 +4,7 @@ The Open Graph tags of a page with its own image (scripts/og-images), in the pag
 - og_description: the page's summary, translated (layout.html's seo_description)
 #}
 {%- set og_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
-{%- set og_image = 'https://www.smileagile.io/images/og-SmileAgile-v5-' ~ og_page ~ '-' ~ og_language ~ '.png' -%}
+{%- set og_image = 'https://www.smileagile.io/assets/images/og-SmileAgile-v5-' ~ og_page ~ '-' ~ og_language ~ '.png' -%}
 <meta property="og:url" content="{{ seo_url }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="{{ seo_title }}" />
