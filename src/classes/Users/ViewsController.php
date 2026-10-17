@@ -42,6 +42,16 @@ class ViewsController extends \Core\Controller\Views
      */
     public function auth(Request $request, Response $response, array $args): Response
     {
+        //--- A back_uri not to go back to (a sign-in page, an unknown page, another site): dropped from the address,
+        //--- the password sign in (users.auth.js) reading it there; My teams once signed in
+        $params = $request->getQueryParams();
+        if (isset($params['back_uri']) && \SocialLogin\ViewsController::backUri($params['back_uri']) === null) {
+            unset($params['back_uri']);
+            $query = http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+
+            return $response->withHeader('Location', '/views/users/auth' . ($query !== '' ? '?' . $query : ''))->withStatus(302);
+        }
+
         $this->getModule('view')->render($response, 'users.auth.html', [
             'page_title'      => _('Authentication'),
             'account_deleted' => \Core\Request::getQueryParam($request, 'account_deleted', \Core\Request::TYPE_BOOL, false),
@@ -146,6 +156,10 @@ class ViewsController extends \Core\Controller\Views
         if ($user === null) {
             $state = self::ACCOUNT_NOT_CREATED;
         } else if ($user->getIsActive()) {
+            //--- Active, and someone signed in: nothing left to do here ("already active, log in"), My teams
+            if (\Auth\Jwt::loggedUserId($request) !== null) {
+                return $response->withHeader('Location', \SocialLogin\ViewsController::LANDING)->withStatus(302);
+            }
             $state = self::ACCOUNT_ACTIVE;
         } elseif ($user->getIsEmailValidated()) {
             $state = self::ACCOUNT_EMAIL_VALIDATED;

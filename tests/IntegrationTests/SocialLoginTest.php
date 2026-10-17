@@ -50,7 +50,7 @@ class SocialLoginTest extends IntegrationTest
 
     /**
      * Sign up: a new account, its email validated (the provider asserts it), no password, inactive: the account
-     * workflow page, not signed in. Once activated by an admin: signed in, back to back_uri
+     * workflow page, not signed in. Once activated by an admin: signed in, back to back_uri (a page the site has)
      */
     #[Test]
     public function signUpThenSignIn(): void
@@ -67,13 +67,58 @@ class SocialLoginTest extends IntegrationTest
 
         //--- Activated: signed in, back to back_uri
         Env::getDb()->exec('UPDATE user SET is_active = 1 WHERE user_id = ' . $user['user_id']);
-        $response = $this->flow(['email' => $email, 'sub' => 'new-1'], '/views/users/auth/dev?back_uri=' . rawurlencode('/views/surveys?x=1'));
+        $response = $this->flow(['email' => $email, 'sub' => 'new-1'], '/views/users/auth/dev?back_uri=' . rawurlencode('/views/guest/faq?x=1'));
 
         $this->assertEquals(200, $response->getStatusCode());
-        $this->assertStringContainsString('content="0;url=/views/surveys?x=1"', (string) $response->getBody());
+        $this->assertStringContainsString('content="0;url=/views/guest/faq?x=1"', (string) $response->getBody());
         $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
         $this->assertNotNull(self::user($email)['connected_on']);
         $this->assertNotNull(self::identities($user['user_id'])['dev']['last_used_on']);
+    }
+
+    /**
+     * Signing in from the account workflow page (its navbar's Log in keeps it as back_uri): My teams, not back on the
+     * workflow page; without a team, a welcome and the way to start. Signed in, the workflow page sends to My teams
+     */
+    #[Test]
+    public function signInFromTheAccountWorkflow(): void
+    {
+        $email = self::EMAIL . 'workflow@example.com';
+        $this->flow(['email' => $email, 'given_name' => 'Workflow', 'family_name' => 'Test', 'sub' => 'workflow-1']);
+        $user = self::user($email);
+        //--- Activated by an administrator, as a Scrum Master
+        Env::getDb()->exec('UPDATE user SET is_active = 1 WHERE user_id = ' . $user['user_id']);
+        Env::getDb()->prepare("INSERT INTO role (user_id, role) VALUES (:id, 'TEAMS.OWNER')")->execute(['id' => $user['user_id']]);
+        $workflow = '/views/users/account-workflow/' . $user['uuid'];
+
+        //--- The sign in page drops such a back_uri from its address (the password sign in reads it there), its buttons
+        //--- don't carry it; an unknown page's too
+        foreach ([$workflow, '/views/users/account-workfl'] as $backUri) {
+            $response = self::guest()->get('/views/users/auth?back_uri=' . rawurlencode($backUri), ['allow_redirects' => false]);
+            $this->assertEquals(302, $response->getStatusCode(), $backUri);
+            $this->assertEquals('/views/users/auth', $response->getHeaderLine('Location'), $backUri);
+        }
+        $page = (string) self::guest()->get('/views/users/auth')->getBody();
+        $this->assertStringContainsString('href="/views/users/auth/dev"', $page);
+
+        //--- Signed in with it anyway (an old link): My teams
+        $response = $this->flow(['email' => $email, 'sub' => 'workflow-1'], '/views/users/auth/dev?back_uri=' . rawurlencode($workflow));
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertStringContainsString('content="0;url=/views/teams"', (string) $response->getBody());
+        $token = self::cookie($response, 'token');
+        $this->assertNotEmpty($token, 'Signed in');
+
+        //--- No team yet: the welcome, the guide, the documentation
+        $teams = (string) self::guest()->get('/views/teams', ['headers' => ['Cookie' => 'token=' . $token]])->getBody();
+        $this->assertStringContainsString('Welcome to SmileAgile!', $teams);
+        $this->assertStringContainsString('href="/views/guest/documentation/ScrumMaster-StepByStep"', $teams);
+        $this->assertStringContainsString('href="/views/guest/documentation"', $teams);
+
+        //--- The workflow page: signed in, My teams; signed out, "already active"
+        $response = self::guest()->get($workflow, ['headers' => ['Cookie' => 'token=' . $token], 'allow_redirects' => false]);
+        $this->assertEquals(302, $response->getStatusCode());
+        $this->assertEquals('/views/teams', $response->getHeaderLine('Location'));
+        $this->assertEquals(200, self::guest()->get($workflow, ['allow_redirects' => false])->getStatusCode());
     }
 
     /**

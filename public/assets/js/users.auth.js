@@ -93,7 +93,8 @@ class UsersAuth {
     }
 
     /**
-     * back_uri, only when it is a path on this site (no open redirect, #942), defaultValue otherwise.
+     * back_uri, only when it is a path on this site (no open redirect), defaultValue otherwise; the page already
+     * dropped one not to go back to (a sign-in page, an unknown page: SocialLogin\ViewsController::backUri()).
      * The query string is kept (OAuth authorize flow).
      */
     getBackUri(defaultValue) {
