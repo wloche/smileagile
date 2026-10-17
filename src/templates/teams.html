@@ -173,11 +173,20 @@ List the teams
     </div>
     {% else %}
     <div class="box team-card team-card-empty">
-        <p class="title is-5">{% trans "Create your first team" %}</p>
-        <p class="mb-4">{% trans "A team, then a survey per sprint: its link to share, the votes are anonymous." %}</p>
+        {#- No team yet (f.e. a first sign in): a welcome, the way to start -#}
+        <p class="title is-5">{% trans "Welcome to SmileAgile!" %}</p>
+        <p class="mb-2">{% trans "Create your first team, then a survey per sprint: its link to share, the votes are anonymous." %}</p>
+        <p class="mb-4">{% trans "New here? The Scrum Master's guide walks you through it, from your first team to your first retrospective." %}</p>
         <div class="buttons">
             <a href="/views/teams/new" class="button is-primary">{% trans "New team" %}</a>
-            <a class="button is-white" href="{{ url_for('guest.smStepByStep') }}">{% trans "Scrum Master: Step by step" %}</a>
+            <a class="button is-white" href="{{ url_for('guest.smStepByStep') }}">
+                <span class="icon"><i class="fas fa-shoe-prints" aria-hidden="true"></i></span>
+                <span>{% trans "Scrum Master: Step by step" %}</span>
+            </a>
+            <a class="button is-white" href="{{ url_for('guest.documentation') }}">
+                <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
+                <span>{% trans "Documentation" %}</span>
+            </a>
         </div>
     </div>
     {% endif %}

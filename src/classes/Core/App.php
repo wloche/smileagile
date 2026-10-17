@@ -102,7 +102,8 @@ class App
         // Add Twig-View Middleware
         $basePath = '/';
         $routeParser = $app->getRouteCollector()->getRouteParser();
-        $twig = Twig::create('../src/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
+        //--- Absolute: the app runs from public/, the tests and the scripts from elsewhere
+        $twig = Twig::create(dirname(__DIR__, 2) . '/templates'); //, ['cache' => '/tmp' /*'../cache'*/]);
         $twig->addExtension(new I18nExtension());
         $twigMiddleware = new TwigMiddleware($twig, $routeParser, $basePath); // $container
         $app->addMiddleware($twigMiddleware);

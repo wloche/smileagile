@@ -17,6 +17,10 @@ class Main {
         });
     }
 
+    /**
+     * The sign in page, back to this page once signed in (the sign in page drops a back_uri not to go back to:
+     * SocialLogin\ViewsController::backUri())
+     */
     login() {
         const uri = window.location.pathname;
         if (uri == '/' || uri == '?' || uri == '/?' || uri == '') {

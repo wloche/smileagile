@@ -104,7 +104,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
-#: /tmp/cache/i18n/layout.html.php:334 src/classes/Guest/ViewsController.php:60
+#: /tmp/cache/i18n/layout.html.php:334 /tmp/cache/i18n/teams.html.php:494
+#: src/classes/Guest/ViewsController.php:60
 msgid "Documentation"
 msgstr ""
 
@@ -284,7 +285,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:327
 #: /tmp/cache/i18n/layout.html.php:409
-#: src/classes/Users/ViewsController.php:219
+#: src/classes/Users/ViewsController.php:223
 msgid "My Profile"
 msgstr ""
 
@@ -726,7 +727,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:171
 #: /tmp/cache/i18n/guest.home.html.php:244
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:147
-#: /tmp/cache/i18n/teams.html.php:478 src/classes/Guest/ViewsController.php:78
+#: /tmp/cache/i18n/teams.html.php:484 src/classes/Guest/ViewsController.php:78
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -3735,7 +3736,7 @@ msgstr ""
 msgid "Morale, surveys and the next step of each of your teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:247 /tmp/cache/i18n/teams.html.php:471
+#: /tmp/cache/i18n/teams.html.php:247 /tmp/cache/i18n/teams.html.php:475
 msgid "New team"
 msgstr ""
 
@@ -3775,31 +3776,38 @@ msgstr ""
 msgid "By name"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:462
-msgid "Create your first team"
+#: /tmp/cache/i18n/teams.html.php:463
+msgid "Welcome to SmileAgile!"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:466
 msgid ""
-"A team, then a survey per sprint: its link to share, the votes are anonymous."
+"Create your first team, then a survey per sprint: its link to share, the "
+"votes are anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:537
+#: /tmp/cache/i18n/teams.html.php:470
+msgid ""
+"New here? The Scrum Master's guide walks you through it, from your first "
+"team to your first retrospective."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:555
 #, php-format
 msgid ""
 "Make sure your teammates check <em>'%s'</em> in their profiles and you are "
 "using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:543 /tmp/cache/i18n/user.html.php:363
+#: /tmp/cache/i18n/teams.html.php:561 /tmp/cache/i18n/user.html.php:363
 msgid "I allow my peers to manage my teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:549
+#: /tmp/cache/i18n/teams.html.php:567
 msgid "There are no shared teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:570
+#: /tmp/cache/i18n/teams.html.php:588
 msgid ""
 "As an administrator, you see the other users' teams: you can change their "
 "settings (the gear), Export/Import included; their owners act on their "
@@ -4777,11 +4785,11 @@ msgstr ""
 msgid "Signing up"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:157
+#: src/classes/Users/ViewsController.php:161
 msgid "Email validation"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:179
-#: src/classes/Users/ViewsController.php:202
+#: src/classes/Users/ViewsController.php:183
+#: src/classes/Users/ViewsController.php:206
 msgid "Users administration"
 msgstr ""

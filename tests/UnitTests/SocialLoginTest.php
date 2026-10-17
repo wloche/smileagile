@@ -233,7 +233,7 @@ class SocialLoginTest extends UnitTest
     public static function backUriProvider(): array
     {
         return [
-            'a path'                 => ['/views/surveys?team=1#top', '/views/surveys?team=1#top'],
+            'a path'                 => ['/views/teams?updated_team=1#top', '/views/teams?updated_team=1#top'],
             'the OAuth authorize'    => ['/oauth/authorize?client_id=x&state=y', '/oauth/authorize?client_id=x&state=y'],
             'another site'           => ['https://evil.example/', null],
             'protocol relative'      => ['//evil.example/', null],
@@ -242,11 +242,23 @@ class SocialLoginTest extends UnitTest
             'a line break'           => ["/views\r\nLocation: https://evil.example", null],
             'none'                   => [null, null],
             'not a string'           => [['/views'], null],
+            //--- The sign-in pages: My teams once signed in, not back on them
+            'the account workflow'   => ['/views/users/account-workflow/0f3a-uuid', null],
+            'the sign in'            => ['/views/users/auth?back_uri=/views/teams', null],
+            'a provider\'s sign in' => ['/views/users/auth/google', null],
+            'the sign up'            => ['/views/users/signup', null],
+            'the forgotten password' => ['/views/users/forgotten-password', null],
+            'the reset password'     => ['/views/users/reset-password/0f3a-uuid', null],
+            'My Profile'             => ['/views/users/current', '/views/users/current'],
+            //--- A page the site doesn't have: My teams rather than an error
+            'an unknown page'        => ['/views/users/account-workfl', null],
+            'a page alike'           => ['/views/users/authors', null],
+            'a team, its id'         => ['/views/teams/12/morale', '/views/teams/12/morale'],
         ];
     }
 
     /**
-     * back_uri: a path on this site only (no open redirect)
+     * back_uri: a path on this site only (no open redirect), never a sign-in page, a page the site has
      *
      * @param mixed $backUri
      * @param string|null $expected

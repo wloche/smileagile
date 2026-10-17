@@ -34,6 +34,15 @@ use Users\Entity as User;
 class ViewsController extends \Core\Controller\Views
 {
 
+    /** @var string[] The sign-in pages: never a back_uri (the only list: the sign in page drops such a back_uri) */
+    public const SIGN_IN_PAGES = [
+        '/views/users/auth',
+        '/views/users/signup',
+        '/views/users/account-workflow',
+        '/views/users/forgotten-password',
+        '/views/users/reset-password',
+    ];
+
     /** @var string Where to go once signed in, without back_uri */
     public const LANDING = '/views/teams';
     /** @var string My Profile, the connected accounts */
@@ -376,7 +385,10 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * back_uri, only a path on this site (no open redirect)
+     * back_uri, only a path on this site (no open redirect), not a sign-in page (SIGN_IN_PAGES), and a page the site
+     * has (its route found, as a GET): once signed in, the user lands on My teams rather than back on a sign-in page
+     * (f.e. the account workflow's "Your account is already active") or on an error. A page answering 404 by itself
+     * (f.e. a deleted team's) can't be told without running it: it stays
      *
      * @param mixed $backUri
      *
@@ -386,6 +398,18 @@ class ViewsController extends \Core\Controller\Views
     {
         if (!is_string($backUri) || !str_starts_with($backUri, '/') || str_starts_with($backUri, '//')
             || str_contains($backUri, '\\') || preg_match('/[\x00-\x1F\x7F]/', $backUri) || strlen($backUri) > 2000) {
+            return null;
+        }
+        foreach (self::SIGN_IN_PAGES as $page) {
+            if ($backUri === $page || str_starts_with($backUri, $page . '/') || str_starts_with($backUri, $page . '?')) {
+                return null;
+            }
+        }
+
+        //--- A page the site has: the router finds its route (as Slim does, the path decoded)
+        $path = (string) parse_url($backUri, PHP_URL_PATH);
+        $routing = \Core\App::getInstance()->getRouteResolver()->computeRoutingResults(rawurldecode($path), 'GET');
+        if ($routing->getRouteStatus() !== \Slim\Routing\RoutingResults::FOUND) {
             return null;
         }
 
