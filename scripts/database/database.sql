@@ -8,11 +8,14 @@
 
 CREATE USER IF NOT EXISTS 'thUser' IDENTIFIED BY 'MySDB4TH';
 
-CREATE DATABASE IF NOT EXISTS team_happiness;
+-- utf8mb4_unicode_ci, as the upgrades (upgrade-00019.sql): the tables, created below, take it
+CREATE DATABASE IF NOT EXISTS team_happiness CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+ALTER DATABASE team_happiness CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`user_daily_count`;
 DROP TABLE IF EXISTS `team_happiness`.`user_identity`;
 DROP TABLE IF EXISTS `team_happiness`.`mcp_access_log`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_refresh_token`;
@@ -20,6 +23,7 @@ DROP TABLE IF EXISTS `team_happiness`.`oauth_access_token`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_auth_code`;
 DROP TABLE IF EXISTS `team_happiness`.`api_token`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_client`;
+DROP TABLE IF EXISTS `team_happiness`.`token`;
 DROP TABLE IF EXISTS `team_happiness`.`message_user`;
 DROP TABLE IF EXISTS `team_happiness`.`message`;
 DROP TABLE IF EXISTS `team_happiness`.`ownership`;
@@ -45,7 +49,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '21');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '23');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -69,6 +73,8 @@ CREATE TABLE `team_happiness`.`user` (
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `validated_on` DATETIME,
                                            `connected_on` DATETIME,
+                                           `auto_activated_on` DATETIME,
+                                           `confirmed_on` DATETIME,
                                            PRIMARY KEY (`user_id`),
                                            UNIQUE INDEX `api_key_UNIQUE` (`uuid` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
@@ -352,6 +358,18 @@ CREATE TABLE `team_happiness`.`user_identity` (
                                                   FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
 );
 
+CREATE TABLE `team_happiness`.`user_daily_count` (
+                                              `user_id` INT NOT NULL,
+                                              `action` VARCHAR(20) NOT NULL,
+                                              `day` DATE NOT NULL,
+                                              `count` INT NOT NULL DEFAULT 0,
+
+                                              PRIMARY KEY (`user_id`, `action`, `day`),
+
+                                              constraint user_daily_count_user_FK
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
+);
+
 /* INSERT Initial User*/
 INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('wilfried.wl.loche+smileagile@gmail.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
 COMMIT;
@@ -383,3 +401,11 @@ insert into `team_happiness`.`role` (user_id, role) values (
                                                                'TEAMS.OWNER');
 
 COMMIT;
+
+-- The demo data, the same in dev and production: the department "Mythical Creatures" and its teams Phoenix, Griffin and
+-- Chimère, owned by the first administrator. With `source`: relative to the app's root, the containers' working
+-- directory (mysql … < /var/www/src/scripts/database/database.sql)
+source scripts/database/datatest_team_phoenix.sql
+source scripts/database/datatest_team_griffin.sql
+source scripts/database/datatest_team_chimere.sql
+source scripts/database/datatest_organization_mythical-creatures.sql

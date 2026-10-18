@@ -63,6 +63,8 @@ A change that "doesn't work" is often a stale file: hard reload.
 ## Database
 - Schema changes: `scripts/database/upgrades/upgrade-000NN.sql`, numbered, each ending by setting the `database.version`
   setting to its number; applied once, in order, on deploy (`.ebextensions/24_update_database.sh`)
+- `scripts/database/database.sql` (a new install, replayable) holds every upgrade too: its tables, its version, the
+  demo data
 - Demo data: the team "Phoenix" (`scripts/database/datatest_team_phoenix.sql`, replayable; also `upgrade-00022.sql`),
   19 closed sprints with votes and comments, owned by the first administrator: the same data in dev and production
 
