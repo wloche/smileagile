@@ -75,6 +75,10 @@ Create a survey for a team
     {% trans "This survey already exist. Please, try another name." %}
 </div>
 
+<div id="submitted-limit" class="notification is-warning">
+    {% trans "You've reached today's limit of surveys: retry tomorrow." %}
+</div>
+
 <form name="survey">
     <div id="page-information" class="notification is-information">
         {% trans "Create a survey for this team." %}

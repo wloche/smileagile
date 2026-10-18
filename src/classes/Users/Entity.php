@@ -76,6 +76,10 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected $validated_on;
     /** @var string connected_on */
     protected $connected_on;
+    /** @var string|null auto_activated_on: a Google Workspace sign-up activated at once (Users\Activation) */
+    protected $auto_activated_on;
+    /** @var string|null confirmed_on: an auto-activated account confirmed by an administrator, its quota lifted */
+    protected $confirmed_on;
 
     /** @var int is_sharing_teams_with_peers */
     protected $is_sharing_teams_with_peers;
@@ -142,6 +146,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->updated_on   = $data['updated_on']   ?? '';
         $this->validated_on = $data['validated_on'] ?? '';
         $this->connected_on = $data['connected_on'] ?? '';
+        $this->auto_activated_on = $data['auto_activated_on'] ?? null;
+        $this->confirmed_on      = $data['confirmed_on'] ?? null;
 
         $this->is_sharing_teams_with_peers = (int) (bool) ($data['is_sharing_teams_with_peers'] ?? false);
         $this->is_sharing_teams_across_org = (int) (bool) ($data['is_sharing_teams_across_org'] ?? false);
@@ -418,6 +424,33 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getConnectedOn(): string
     {
         return $this->connected_on;
+    }
+
+    /**
+     * When the account was auto-activated (a Google Workspace sign-up), null otherwise
+     * @return string|null
+     */
+    public function getAutoActivatedOn(): ?string
+    {
+        return $this->auto_activated_on;
+    }
+
+    /**
+     * When an administrator confirmed the auto-activated account, null otherwise
+     * @return string|null
+     */
+    public function getConfirmedOn(): ?string
+    {
+        return $this->confirmed_on;
+    }
+
+    /**
+     * Auto-activated, not confirmed yet: its quota applies (Users\Limits)
+     * @return bool
+     */
+    public function isAwaitingConfirmation(): bool
+    {
+        return $this->auto_activated_on !== null && $this->confirmed_on === null;
     }
 
     /**

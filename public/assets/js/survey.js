@@ -29,6 +29,8 @@ class Surveys {
         .fail(function (jqXHR) {
             if (jqXHR.status == 409) {
                 $("#submitted-conflict").show();
+            } else if (jqXHR.status == 429) {
+                $("#submitted-limit").show();
             } else {
                 $("#submitted-error").show();
             }
@@ -107,6 +109,7 @@ class Surveys {
         $("#missing-name").hide();
         $("#submitted-error").hide();
         $("#submitted-conflict").hide();
+        $("#submitted-limit").hide();
     }
 
     getTeamId() {

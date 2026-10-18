@@ -203,6 +203,11 @@ Edit a user
                             <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
                             {% trans "User is active." %}
                             {% trans "Validated on:" %}{{ user.getValidatedOn() }}
+                            {% if user.getAutoActivatedOn() %}
+                            <br><span class="tag {{ user.isAwaitingConfirmation() ? 'is-warning' : 'is-success' }} is-light" id="user-auto-activated">
+                                {% if user.isAwaitingConfirmation() %}{% trans "Auto-activated (Google Workspace), to confirm: 3 teams at most until then" %}{% else %}{% trans "Auto-activated (Google Workspace), confirmed" %}{% endif %}
+                            </span>
+                            {% endif %}
                             {% else %}
                             <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span> {% trans "User is NOT active." %}
                             {% endif %}
@@ -302,6 +307,11 @@ Edit a user
             <button id="button-cancel" class="button is-danger is-medium" type="button">
                 {% trans 'Cancel' %}
             </button>
+            {% if user.isAwaitingConfirmation() %}
+                <button id="button-confirm" class="button is-success is-medium" type="button">
+                    {% trans 'Confirm' %}
+                </button>
+            {% endif %}
             {% if user.getIsActive() %}
                 <button id="button-inactivate" class="button is-warning is-medium" type="button">
                     {% trans 'Inactivate' %}

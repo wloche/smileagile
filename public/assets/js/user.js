@@ -31,6 +31,11 @@ class User {
             }
         );
 
+        $("#button-confirm").click(
+            function () {
+                new User().confirm();
+            }
+        );
         $("#button-inactivate").click(
             function () {
                 new User().activate(false);
@@ -146,6 +151,26 @@ class User {
             } else {
                 new Main().scrollTo($("#update-error"));
             }
+            new User().enableButtons();
+        });
+    }
+
+    /**
+     * An auto-activated account confirmed by the administrator: its quota lifted (Users\Limits)
+     */
+    confirm() {
+        this.resetNotifications();
+        this.disableButtons();
+
+        $.ajax({
+            url: "/api/users/" + this.getUserId(),
+            type: "PATCH",
+            data: JSON.stringify([{ "op": "replace", "path": "/confirmed", "value": 1 }]),
+            contentType: "application/json; charset=utf-8"
+        }).done(function (data) {
+            window.location.href = "/views/users?updated_user=" + data.user_id;
+        }).fail(function (jqXHR) {
+            new Main().scrollTo($(jqXHR.status == 404 ? "#update-404" : "#update-error"));
             new User().enableButtons();
         });
     }

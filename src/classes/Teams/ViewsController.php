@@ -104,6 +104,8 @@ class ViewsController extends \Core\Controller\Views
             'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
             'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING),
             'base_url'     => CoreRequest::baseUrl($request),
+            //--- New team, Start a survey: disabled when a limit is reached (Users\Limits)
+            'limits'       => (new \Users\Limits($db))->getReached($user),
         ]);
 
         return $response;

@@ -1,7 +1,7 @@
 {#
 A team's card (teams.html): its morale (the last closed survey's average, its usual range, a sparkline), its survey's
 state and the next step; its links.
-- team: the team; card: its data (Teams\Dashboard::getCards())
+- team: the team; card: its data (Teams\Dashboard::getCards()); survey_limit: why Start a survey is disabled, if it is
 - mode: "mine" (the actions), "administered" (an administrator's view: the settings, no survey action, the owners),
   "shared" (a teammate's team: read only, the owners, add it to my list)
 #}
@@ -126,7 +126,7 @@ state and the next step; its links.
             </p>
             {% if mode == 'mine' %}
             <div class="buttons">
-                <button type="button" class="button is-primary add-survey">
+                <button type="button" class="button is-primary add-survey"{% if survey_limit|default('') %} disabled title="{{ survey_limit }}"{% endif %}>
                     <span class="icon is-small"><i class="fas fa-play" aria-hidden="true"></i></span>
                     <span>{% trans "Start a new survey" %}</span>
                 </button>
@@ -140,7 +140,7 @@ state and the next step; its links.
             <p class="has-text-grey">{% trans "No survey yet." %}</p>
             {% if mode == 'mine' %}
             <div class="buttons">
-                <button type="button" class="button is-primary add-survey">
+                <button type="button" class="button is-primary add-survey"{% if survey_limit|default('') %} disabled title="{{ survey_limit }}"{% endif %}>
                     <span class="icon is-small"><i class="fas fa-play" aria-hidden="true"></i></span>
                     <span>{% trans "Start the first survey" %}</span>
                 </button>

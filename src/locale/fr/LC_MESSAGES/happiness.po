@@ -3446,8 +3446,8 @@ msgstr "HTTPS partout."
 msgid "The passwords and the access tokens are stored hashed."
 msgstr "Les mots de passe et les jetons d'accès sont stockés sous forme d'empreinte."
 
-msgid "An administrator activates every new account, to keep fake profiles out."
-msgstr "Un administrateur active chaque nouveau compte, pour écarter les faux profils."
+msgid "An administrator activates every new account, to keep fake profiles out; signing up with your company's Google account, it's active at once."
+msgstr "Un administrateur active chaque nouveau compte pour éviter les faux profils. Toutefois, en t'inscrivant avec le compte Google de ton entreprise, il est activé immédiatement."
 
 msgid "This policy may change with the product: the date above tells the last update, and the significant changes are announced in the app."
 msgstr "Cette politique peut évoluer avec le produit : la date ci-dessus indique la dernière mise à jour, et les changements importants sont annoncés dans l'application."
@@ -3483,8 +3483,8 @@ msgstr "Il est fourni en l'état : sa disponibilité n'est pas garantie, et ses 
 msgid "An account is for one person, with accurate information."
 msgstr "Un compte correspond à une seule personne, avec des informations exactes."
 
-msgid "An administrator activates every new account. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile."
-msgstr "Un administrateur active chaque nouveau compte. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
+msgid "An administrator activates every new account, but an account of a company's Google Workspace, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile."
+msgstr "Un administrateur active chaque nouveau compte, sauf un compte Google Workspace d'entreprise, activé immédiatement. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
 
 msgid "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them."
 msgstr "Garde en sécurité ton mot de passe, tes jetons d'accès personnels et tes comptes connectés : tu es responsable de ce qui est fait avec."
@@ -3627,7 +3627,7 @@ msgid "Start a Team Survey (Free)"
 msgstr "Lancer un sondage d'équipe (gratuit)"
 
 msgid "Free, no credit card required. An admin activates the new accounts, to keep the fake profiles out."
-msgstr "Gratuit, sans carte bancaire. Un administrateur active les nouveaux comptes, pour écarter les faux profils."
+msgstr "Gratuit, sans carte bancaire. Un administrateur active les nouveaux comptes pour éviter les faux profils."
 
 #. Home: how it works
 msgid "How It Works"
@@ -4138,7 +4138,7 @@ msgid "No credit card"
 msgstr "Sans carte bancaire"
 
 msgid "Sign up in a minute. An admin activates the new accounts, to keep the fake profiles out."
-msgstr "Inscris-toi en une minute. Un administrateur active les nouveaux comptes, pour écarter les faux profils."
+msgstr "Inscris-toi en une minute. Un administrateur active les nouveaux comptes pour éviter les faux profils."
 
 msgid "Help keep SmileAgile free"
 msgstr "Aide SmileAgile à rester gratuit"
@@ -4581,8 +4581,8 @@ msgstr "Modifie tout département."
 msgid "Users administrator"
 msgstr "Administrateur des utilisateurs"
 
-msgid "Activates the new accounts."
-msgstr "Active les nouveaux comptes."
+msgid "Activates the new accounts (a company's Google account: at once), confirms the ones activated at once."
+msgstr "Active les nouveaux comptes (un compte Google d'entreprise : immédiatement), confirme ceux activés immédiatement."
 
 msgid "Site administrator"
 msgstr "Administrateur"
@@ -4659,8 +4659,8 @@ msgstr "Le courriel pour valider ton courriel"
 msgid "Wait for the activation"
 msgstr "Attendre l'activation"
 
-msgid "An administrator then activates your account, and you receive an email: sign in, you're ready."
-msgstr "Un administrateur active ensuite ton compte, et tu reçois un courriel : connecte-toi, tu es prêt."
+msgid "With your company's Google account, it's active at once. Otherwise an administrator activates it, and you receive an email: sign in, you're ready."
+msgstr "Avec le compte Google de ton entreprise, il est activé immédiatement. Sinon un administrateur l'active, et tu reçois un courriel : connecte-toi, tu es prêt."
 
 msgid "The email of the activated account"
 msgstr "Le courriel du compte activé"
@@ -4832,3 +4832,30 @@ msgstr "Bienvenue sur SmileAgile !"
 
 msgid "New here? The Scrum Master's guide walks you through it, from your first team to your first retrospective."
 msgstr "Nouveau ? Le guide du Scrum Master t'accompagne, de ta première équipe à ta première rétrospective."
+
+msgid "You've reached today's limit of surveys: retry tomorrow."
+msgstr "Tu as atteint la limite de sondages du jour : réessaie demain."
+
+msgid "You've reached a limit: teams or pictures for today, or the 3 teams of a new account until an administrator confirms it. Retry later."
+msgstr "Tu as atteint une limite : les équipes ou les images du jour, ou les 3 équipes d'un nouveau compte jusqu'à sa confirmation par un administrateur. Réessaie plus tard."
+
+msgid "Auto-activated (Google Workspace), to confirm: 3 teams at most until then"
+msgstr "Activé immédiatement (Google Workspace), à confirmer : 3 équipes au plus d'ici là"
+
+msgid "Auto-activated (Google Workspace), confirmed"
+msgstr "Activé immédiatement (Google Workspace), confirmé"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "To confirm"
+msgstr "À confirmer"
+
+msgid "Your new account has %d teams, the most until an administrator confirms it."
+msgstr "Ton nouveau compte a %d équipes, le maximum jusqu'à sa confirmation par un administrateur."
+
+msgid "You've created %d teams today, the daily limit: retry tomorrow."
+msgstr "Tu as créé %d équipes aujourd'hui, la limite du jour : réessaie demain."
+
+msgid "You've started %d surveys today, the daily limit: retry tomorrow."
+msgstr "Tu as lancé %d sondages aujourd'hui, la limite du jour : réessaie demain."

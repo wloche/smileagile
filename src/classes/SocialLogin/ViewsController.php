@@ -206,10 +206,21 @@ class ViewsController extends \Core\Controller\Views
                 $user = $this->signUp($claims, $email);
                 $this->createIdentity($user, $provider, $claims['sub'], $email);
                 $this->getModule('logger')->info("User #{$user->getId()} signed up with {$provider->getName()}");
+
+                //--- A Google Workspace account: active at once, unless a surge of sign-ups (Users\Activation)
+                $activation = new \Users\Activation($db);
+                if (\Users\Activation::isWorkspaceAccount($claims, $email)) {
+                    if ($activation->isSurging()) {
+                        $this->getModule('logger')->warning("User #{$user->getId()}: not auto-activated, too many auto-activations in the last hour");
+                    } else {
+                        $user = $activation->autoActivate($user);
+                        $this->getModule('logger')->info("User #{$user->getId()} auto-activated (hosted domain {$claims['hd']})");
+                    }
+                }
             }
         }
 
-        //--- Not active yet: an admin activates every new account, as with a password
+        //--- Not active yet: an administrator activates the account (all but the auto-activated ones), as with a password
         if (!$user->getIsEmailValidated() || !$user->getIsActive()) {
             return $response->withHeader('Location', '/views/users/account-workflow/' . $user->getUuid())->withStatus(302);
         }

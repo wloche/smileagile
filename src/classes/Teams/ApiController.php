@@ -103,6 +103,12 @@ class ApiController extends \Core\Controller\Api
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
+        //--- Its creator's limits: a new account's quota, the day's teams (Users\Limits)
+        $userId = (int) $request->getAttribute('loggedUserId');
+        $limits = new \Users\Limits($this->getModule('db'));
+        $limits->checkTeamsQuota((new \Users\Mapper($this->getModule('db')))->getById($userId));
+        $limits->consume($userId, \Users\Limits::TEAM);
+
         try {
             $team = new Entity($parsedBody);
             $mapper = new Mapper($this->getModule('db'));
@@ -307,6 +313,7 @@ class ApiController extends \Core\Controller\Api
         try {
             $uploadedFile->moveTo($temp);
             [$extension, $mimeType, $width, $height] = Picture::check($temp);
+            (new \Users\Limits($this->getModule('db')))->consume((int) $request->getAttribute('loggedUserId'), \Users\Limits::PICTURE);
             $name = Pictures\Storages::forUpload()->put($temp, $resource, $extension, $mimeType, $width, $height);
         } finally {
             if (is_file($temp)) {
