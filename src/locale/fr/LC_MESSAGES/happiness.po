@@ -2546,7 +2546,7 @@ msgstr "Administrateur des départements"
 #: src/classes/Core/Message/ActivatedAccount.php:23
 #, php-format
 msgid "%s: Account has been activated"
-msgstr "%s : Ton compte a été activaté"
+msgstr "%s : Ton compte a été activé"
 
 #: src/classes/Core/Message/EmailValidation.php:23
 #, php-format
@@ -4859,3 +4859,63 @@ msgstr "Tu as créé %d équipes aujourd'hui, la limite du jour : réessaie dema
 
 msgid "You've started %d surveys today, the daily limit: retry tomorrow."
 msgstr "Tu as lancé %d sondages aujourd'hui, la limite du jour : réessaie demain."
+
+msgid "A new account"
+msgstr "Un nouveau compte"
+
+msgid "A new account was activated at once"
+msgstr "Un nouveau compte a été activé immédiatement"
+
+msgid "A new account awaits your activation"
+msgstr "Un nouveau compte attend ton activation"
+
+msgid "Name:"
+msgstr "Nom :"
+
+msgid "Email:"
+msgstr "Courriel :"
+
+msgid "a public email domain"
+msgstr "un domaine de courriel public"
+
+msgid "a company's domain"
+msgstr "le domaine d'une entreprise"
+
+msgid "Signed up with:"
+msgstr "Inscrit avec :"
+
+msgid "a company's Google Workspace account"
+msgstr "un compte Google Workspace d'entreprise"
+
+msgid "a Google account"
+msgstr "un compte Google"
+
+msgid "an email and a password"
+msgstr "un courriel et un mot de passe"
+
+msgid "Date:"
+msgstr "Date :"
+
+msgid "A company's Google account: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile."
+msgstr "Un compte Google d'entreprise : il est déjà actif, en tant que Scrum Master, avec %d équipes au plus jusqu'à ce que tu le confirmes. Confirme-le depuis sa page, ou désactive-le si c'est un faux profil."
+
+msgid "Make sure it's a real person, then activate the account from its page."
+msgstr "Vérifie qu'il s'agit d'une vraie personne, puis active le compte depuis sa page."
+
+msgid "A company's Google Workspace account, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts."
+msgstr "Un compte Google Workspace d'entreprise, non activé immédiatement : de nombreux comptes ont été activés au cours de la dernière heure. Vérifie qu'il ne s'agit pas d'une vague de faux comptes."
+
+msgid "Confirm the account"
+msgstr "Confirmer le compte"
+
+msgid "Activate the account"
+msgstr "Activer le compte"
+
+msgid "Its page:"
+msgstr "Sa page :"
+
+msgid "%s: a new account was activated at once"
+msgstr "%s : un nouveau compte a été activé immédiatement"
+
+msgid "%s: a new account awaits your activation"
+msgstr "%s : un nouveau compte attend ton activation"

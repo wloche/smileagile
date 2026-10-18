@@ -23,6 +23,7 @@ use Tests\Core\IntegrationTest;
  * sign in there, back to the callback with the transaction cookie.
  * - sign up: a new account, its email validated, waiting for an admin's activation; then sign in once active
  * - sign up with a Google Workspace account: active at once, unless a surge
+ * - the administrators told once: a new account awaiting the activation, or activated at once
  * - an existing account: linked when the provider asserts the email, refused otherwise
  * - My Profile: link (and not someone else's provider account), unlink (not the last way to sign in)
  * - the transaction: cancelled, replayed, or with another state: refused
@@ -33,6 +34,8 @@ use Tests\Core\IntegrationTest;
  */
 class SocialLoginTest extends IntegrationTest
 {
+    /** The administrators told about a new account */
+    use NewAccountLogTrait;
 
     /** @var string Prefix of the fixtures' emails */
     private const EMAIL = 'social-login-test-';
@@ -57,9 +60,11 @@ class SocialLoginTest extends IntegrationTest
     public function signUpThenSignIn(): void
     {
         $email = self::EMAIL . 'new@example.com';
+        $size = self::logSize();
         $response = $this->flow(['email' => $email, 'given_name' => 'Amélie', 'family_name' => 'Test', 'sub' => 'new-1']);
 
         $user = self::user($email);
+        $this->assertEquals(['(awaiting, google)'], self::newAccountNotices($size, $user['user_id']), 'The administrators told');
         $this->assertEquals(302, $response->getStatusCode());
         $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
         $this->assertNull(self::cookie($response, 'token'), 'Not signed in');
@@ -68,7 +73,9 @@ class SocialLoginTest extends IntegrationTest
 
         //--- Activated: signed in, back to back_uri
         Env::getDb()->exec('UPDATE user SET is_active = 1 WHERE user_id = ' . $user['user_id']);
+        $size = self::logSize();
         $response = $this->flow(['email' => $email, 'sub' => 'new-1'], '/views/users/auth/dev?back_uri=' . rawurlencode('/views/guest/faq?x=1'));
+        $this->assertEquals([], self::newAccountNotices($size, $user['user_id']), 'Not again at a sign-in');
 
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('content="0;url=/views/guest/faq?x=1"', (string) $response->getBody());
@@ -130,6 +137,7 @@ class SocialLoginTest extends IntegrationTest
     public function signUpWorkspaceAccount(): void
     {
         $email = self::EMAIL . 'workspace@acme.example';
+        $size = self::logSize();
         $response = $this->flow(['email' => $email, 'given_name' => 'Work', 'family_name' => 'Space', 'sub' => 'workspace-1', 'hd' => 'acme.example']);
 
         $this->assertEquals(200, $response->getStatusCode());
@@ -142,6 +150,7 @@ class SocialLoginTest extends IntegrationTest
         $this->assertNull($user['confirmed_on']);
         $this->assertEquals([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user['user_id'])->getRoles());
         $this->assertTrue((new \Users\Mapper(Env::getDb()))->getById($user['user_id'])->isAwaitingConfirmation());
+        $this->assertEquals(['(auto-activated, google-workspace)'], self::newAccountNotices($size, $user['user_id']), 'The administrators told');
     }
 
     /**
@@ -152,12 +161,14 @@ class SocialLoginTest extends IntegrationTest
     {
         foreach (['other-domain@acme.example' => 'other.example', 'public@gmail.com' => 'gmail.com'] as $name => $hostedDomain) {
             $email = self::EMAIL . $name;
+            $size = self::logSize();
             $response = $this->flow(['email' => $email, 'sub' => 'not-workspace-' . $name, 'hd' => $hostedDomain]);
 
             $user = self::user($email);
             $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'), $name);
             $this->assertNull(self::cookie($response, 'token'), $name);
             $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']], $name);
+            $this->assertEquals(['(awaiting, google)'], self::newAccountNotices($size, $user['user_id']), $name);
         }
     }
 
@@ -179,11 +190,13 @@ class SocialLoginTest extends IntegrationTest
             }
 
             $email = self::EMAIL . 'surge-next@acme.example';
+            $size = self::logSize();
             $response = $this->flow(['email' => $email, 'sub' => 'surge-next', 'hd' => 'acme.example']);
 
             $user = self::user($email);
             $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
             $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']]);
+            $this->assertEquals(['(awaiting, google-workspace, surge)'], self::newAccountNotices($size, $user['user_id']), 'The surge said');
         } finally {
             //--- Not counted by the next tests' sign-ups
             $db->exec("UPDATE user SET auto_activated_on = NULL WHERE email LIKE '" . self::EMAIL . "surge-%'");
@@ -210,7 +223,9 @@ class SocialLoginTest extends IntegrationTest
     public function existingAccountVerified(): void
     {
         $user = self::createUser('existing');
+        $size = self::logSize();
         $response = $this->flow(['email' => $user['email'], 'sub' => 'existing-1']);
+        $this->assertEquals([], self::newAccountNotices($size, $user['user_id']), 'Not a new account');
 
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
@@ -233,16 +248,19 @@ class SocialLoginTest extends IntegrationTest
     }
 
     /**
-     * An existing account whose email wasn't validated yet: the provider validates it, still waiting for the activation
+     * An existing account whose email wasn't validated yet: the provider validates it, still waiting for the activation:
+     * the administrators told
      */
     #[Test]
     public function existingAccountNotValidated(): void
     {
         $user = self::createUser('not-validated', false);
+        $size = self::logSize();
         $response = $this->flow(['email' => $user['email'], 'sub' => 'not-validated-1']);
 
         $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
         $this->assertEquals([1, 0], [self::user($user['email'])['is_email_validated'], self::user($user['email'])['is_active']]);
+        $this->assertEquals(['(awaiting, email)'], self::newAccountNotices($size, $user['user_id']), 'Now awaiting the activation: told');
     }
 
     /**

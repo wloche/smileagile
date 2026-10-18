@@ -36,9 +36,9 @@ class Mail
     private $context;
 
     /** @var string HTML email */
-    private const HTML_BODY = '.html';
+    public const HTML_BODY = '.html';
     /** @var string TXT email */
-    private const TXT_BODY = '.txt';
+    public const TXT_BODY = '.txt';
 
     /**
      * Apply a Twig template
@@ -85,6 +85,12 @@ class Mail
      */
     public function send(): void
     {
+        //--- No SMTP credentials (f.e. in dev): not sent, without a connection to the SMTP server
+        if (empty($_SERVER['SMTP_USERNAME']) || empty($_SERVER['SMTP_PASSWORD'])) {
+            trigger_error('No SMTP credentials (SMTP_USERNAME, SMTP_PASSWORD): ' . $this->template . ' not sent', E_USER_WARNING);
+            throw new Runtime('Message could not be sent');
+        }
+
         $mail = new PHPMailer(true);
         $mail->setLanguage(Locale::getLocale());
         $mail->CharSet = 'utf-8';
@@ -123,10 +129,34 @@ class Mail
      * @throws \Twig\Error\LoaderError
      * @throws \Twig\Error\RuntimeError
      * @throws \Twig\Error\SyntaxError
+     */
+    private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
+    {
+        $body = self::render($tplName, $mode, $context);
+
+        if ($mode === self::HTML_BODY) {
+            $mail->Body = $body;
+        } else {
+            $mail->AltBody = $body;
+        }
+    }
+
+    /**
+     * An email's body, in the current language (the tests check it without sending it)
+     *
+     * @param string $tplName f.e. emails/users.new-account
+     * @param string $mode HTML_BODY, TXT_BODY
+     * @param array $context
+     *
+     * @return string
+     *
+     * @throws \Twig\Error\LoaderError
+     * @throws \Twig\Error\RuntimeError
+     * @throws \Twig\Error\SyntaxError
      *
      * @todo Refactor the Twig Environment to its instantiation once
      */
-    private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
+    public static function render(string $tplName, string $mode, array $context): string
     {
         $tplDir = dirname(__DIR__, 4) . '/templates';
         $loader = new \Twig\Loader\FilesystemLoader($tplDir);
@@ -138,13 +168,7 @@ class Mail
         $twig->addExtension(new \Core\Twig\AppExtension());
         $twig->addExtension(new \Core\Twig\AssetExtension());
 
-        $body = $twig->render($tplName . $mode, $context);
-
-        if ($mode === self::HTML_BODY) {
-            $mail->Body = $body;
-        } else {
-            $mail->AltBody = $body;
-        }
+        return $twig->render($tplName . $mode, $context);
     }
 
 }

@@ -101,6 +101,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:140
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:140
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:140
+#: /tmp/cache/i18n/emails/users.new-account.html.php:140
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
@@ -115,6 +116,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:143
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:143
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:143
+#: /tmp/cache/i18n/emails/users.new-account.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
 #: /tmp/cache/i18n/layout.html.php:340
 #: src/classes/Guest/ViewsController.php:211
@@ -127,6 +129,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:145
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:145
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:145
+#: /tmp/cache/i18n/emails/users.new-account.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:346
 #: src/classes/Guest/ViewsController.php:229
@@ -139,6 +142,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:147
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:147
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:147
+#: /tmp/cache/i18n/emails/users.new-account.html.php:147
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
 #: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:352
@@ -157,6 +161,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:65
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:169
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:73
+#: /tmp/cache/i18n/emails/users.new-account.html.php:215
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:119
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
 #: /tmp/cache/i18n/layout.html.php:501 src/classes/Admin/ApiController.php:43
@@ -293,6 +299,116 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:159
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:61
 msgid "Can't sign in anymore? Reset your password:"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:49
+#: /tmp/cache/i18n/emails/users.new-account.html.php:47
+msgid "A new account"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:63
+#: /tmp/cache/i18n/emails/users.new-account.html.php:150
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:46
+msgid "A new account was activated at once"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:65
+#: /tmp/cache/i18n/emails/users.new-account.html.php:152
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:48
+msgid "A new account awaits your activation"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:70
+#: /tmp/cache/i18n/emails/users.new-account.html.php:155
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:53
+msgid "Name:"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:76
+#: /tmp/cache/i18n/emails/users.new-account.html.php:159
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:59
+msgid "Email:"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:82
+#: /tmp/cache/i18n/emails/users.new-account.html.php:164
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:65
+msgid "a public email domain"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:84
+#: /tmp/cache/i18n/emails/users.new-account.html.php:166
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:67
+msgid "a company's domain"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:88
+#: /tmp/cache/i18n/emails/users.new-account.html.php:169
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:71
+msgid "Signed up with:"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:92
+#: /tmp/cache/i18n/emails/users.new-account.html.php:172
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:75
+msgid "a company's Google Workspace account"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:94
+#: /tmp/cache/i18n/emails/users.new-account.html.php:174
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:77
+msgid "a Google account"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:96
+#: /tmp/cache/i18n/emails/users.new-account.html.php:176
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:79
+msgid "an email and a password"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:100
+#: /tmp/cache/i18n/emails/users.new-account.html.php:179
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:84
+msgid "Date:"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:110
+#: /tmp/cache/i18n/emails/users.new-account.html.php:185
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:94
+#, php-format
+msgid ""
+"A company's Google account: it's active already, as a Scrum Master, with %d "
+"teams at most until you confirm it. Confirm it from its page, or deactivate "
+"it if it's a fake profile."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:115
+#: /tmp/cache/i18n/emails/users.new-account.html.php:190
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:99
+msgid "Make sure it's a real person, then activate the account from its page."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:118
+#: /tmp/cache/i18n/emails/users.new-account.html.php:193
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:102
+msgid ""
+"A company's Google Workspace account, not activated at once: many accounts "
+"were activated in the last hour. Make sure it's not a wave of fake accounts."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:127
+#: /tmp/cache/i18n/emails/users.new-account.html.php:200
+msgid "Confirm the account"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:129
+#: /tmp/cache/i18n/emails/users.new-account.html.php:202
+msgid "Activate the account"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:133
+#: /tmp/cache/i18n/emails/users.new-account.html.php:205
+msgid "Its page:"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.validate-email.mjml.php:49
@@ -4753,6 +4869,16 @@ msgstr ""
 #: src/classes/Core/Message/IdentityLinked.php:40
 #, php-format
 msgid "%s: %s is now linked to your account"
+msgstr ""
+
+#: src/classes/Core/Message/NewAccount.php:75
+#, php-format
+msgid "%s: a new account was activated at once"
+msgstr ""
+
+#: src/classes/Core/Message/NewAccount.php:76
+#, php-format
+msgid "%s: a new account awaits your activation"
 msgstr ""
 
 #: src/classes/Guest/Changelog.php:45
