@@ -150,6 +150,13 @@ class WriteTools
             throw new ToolCallException('The survey name is too long: ' . self::MAX_NAME_LENGTH . ' characters maximum');
         }
 
+        //--- The user's daily limit, as in the app (Users\Limits)
+        try {
+            (new \Users\Limits($this->db))->consume($this->access->getUserId(), \Users\Limits::SURVEY);
+        } catch (\Core\Exception\TooManyRequests $e) {
+            throw new ToolCallException($e->getMessage());
+        }
+
         try {
             $survey = (new \Surveys\Mapper($this->db))->save(new \Surveys\Entity(['team_id' => $teamId, 'name' => $name]));
         } catch (\PDOException $e) {

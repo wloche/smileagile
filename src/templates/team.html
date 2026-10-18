@@ -15,6 +15,9 @@ Edit a team
 <div id="update-403" class="notification is-danger is-hidden">
     {% trans "You are not allowed to update this team!" %}
 </div>
+<div id="update-429" class="notification is-warning is-hidden">
+    {% trans "You've reached a limit: teams or pictures for today, or the 3 teams of a new account until an administrator confirms it. Retry later." %}
+</div>
 <div id="update-422" class="notification is-danger is-hidden">
     {#- The size outside the msgid: xgettext drops the "×" -#}
     {% set refused %}{% trans "The picture was not saved: it must be %s px at least, a JPEG or a PNG, 5 MB at most. The team's other settings are saved." %}{% endset %}

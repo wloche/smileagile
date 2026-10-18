@@ -22,6 +22,7 @@ use Tests\Core\IntegrationTest;
  * The social login, the whole flow as a browser does it, with the DEV fake provider (`/dev/oidc`): to the provider,
  * sign in there, back to the callback with the transaction cookie.
  * - sign up: a new account, its email validated, waiting for an admin's activation; then sign in once active
+ * - sign up with a Google Workspace account: active at once, unless a surge
  * - an existing account: linked when the provider asserts the email, refused otherwise
  * - My Profile: link (and not someone else's provider account), unlink (not the last way to sign in)
  * - the transaction: cancelled, replayed, or with another state: refused
@@ -119,6 +120,74 @@ class SocialLoginTest extends IntegrationTest
         $this->assertEquals(302, $response->getStatusCode());
         $this->assertEquals('/views/teams', $response->getHeaderLine('Location'));
         $this->assertEquals(200, self::guest()->get($workflow, ['allow_redirects' => false])->getStatusCode());
+    }
+
+    /**
+     * Sign up with a Google Workspace account (the hosted domain is the email's): active at once, a Scrum Master,
+     * awaiting an administrator's confirmation; signed in, My teams
+     */
+    #[Test]
+    public function signUpWorkspaceAccount(): void
+    {
+        $email = self::EMAIL . 'workspace@acme.example';
+        $response = $this->flow(['email' => $email, 'given_name' => 'Work', 'family_name' => 'Space', 'sub' => 'workspace-1', 'hd' => 'acme.example']);
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertStringContainsString('content="0;url=/views/teams"', (string) $response->getBody());
+        $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
+
+        $user = self::user($email);
+        $this->assertEquals([1, 1], [$user['is_email_validated'], $user['is_active']]);
+        $this->assertNotNull($user['auto_activated_on']);
+        $this->assertNull($user['confirmed_on']);
+        $this->assertEquals([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user['user_id'])->getRoles());
+        $this->assertTrue((new \Users\Mapper(Env::getDb()))->getById($user['user_id'])->isAwaitingConfirmation());
+    }
+
+    /**
+     * Not a company's account: another hosted domain than the email's, a public domain: waiting for an administrator
+     */
+    #[Test]
+    public function signUpNotWorkspaceAccount(): void
+    {
+        foreach (['other-domain@acme.example' => 'other.example', 'public@gmail.com' => 'gmail.com'] as $name => $hostedDomain) {
+            $email = self::EMAIL . $name;
+            $response = $this->flow(['email' => $email, 'sub' => 'not-workspace-' . $name, 'hd' => $hostedDomain]);
+
+            $user = self::user($email);
+            $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'), $name);
+            $this->assertNull(self::cookie($response, 'token'), $name);
+            $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']], $name);
+        }
+    }
+
+    /**
+     * A surge of Workspace sign-ups (Users\Activation::MAX_PER_HOUR in the last hour): the next ones wait for an
+     * administrator
+     */
+    #[Test]
+    public function signUpWorkspaceAccountSurge(): void
+    {
+        $db = Env::getDb();
+        $surge = [];
+        try {
+            for ($i = 0; $i < \Users\Activation::MAX_PER_HOUR; $i++) {
+                $surge[] = $id = (new \Users\Mapper($db))->save(new \Users\Entity([
+                    'email' => self::EMAIL . "surge-$i@acme.example", 'firstname' => 'Surge', 'lastname' => (string) $i,
+                ]))->getId();
+                $db->exec('UPDATE user SET is_email_validated = 1, is_active = 1, auto_activated_on = NOW() WHERE user_id = ' . (int) $id);
+            }
+
+            $email = self::EMAIL . 'surge-next@acme.example';
+            $response = $this->flow(['email' => $email, 'sub' => 'surge-next', 'hd' => 'acme.example']);
+
+            $user = self::user($email);
+            $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
+            $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']]);
+        } finally {
+            //--- Not counted by the next tests' sign-ups
+            $db->exec("UPDATE user SET auto_activated_on = NULL WHERE email LIKE '" . self::EMAIL . "surge-%'");
+        }
     }
 
     /**

@@ -33,6 +33,7 @@ final class Deletion
         'api_token'      => 'deleted (cascade), with its OAuth codes and tokens',
         'mcp_access_log' => 'deleted (cascade)',
         'user_identity'  => 'deleted (cascade)',
+        'user_daily_count' => 'deleted (cascade)',
         'role'           => 'deleted',
         'ownership'      => 'deleted',
         'team'           => 'handed to another owner, or deleted with its content',

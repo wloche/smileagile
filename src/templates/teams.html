@@ -10,6 +10,27 @@ List the teams
 {% endblock %}
 
 {% block content %}
+{#- The limits reached (Users\Limits): said, New team and Start a survey disabled, the reason as their title -#}
+{% set team_limit = '' %}
+{% set survey_limit = '' %}
+{% if limits.team is defined and limits.team == 'quota' %}
+    {% set team_limit_format %}{% trans "Your new account has %d teams, the most until an administrator confirms it." %}{% endset %}
+    {% set team_limit = team_limit_format|trim|format(constant('Users\\Limits::TEAMS_UNTIL_CONFIRMED')) %}
+{% elseif limits.team is defined %}
+    {% set team_limit_format %}{% trans "You've created %d teams today, the daily limit: retry tomorrow." %}{% endset %}
+    {% set team_limit = team_limit_format|trim|format(constant('Users\\Limits::DAILY').team) %}
+{% endif %}
+{% if limits.survey is defined %}
+    {% set survey_limit_format %}{% trans "You've started %d surveys today, the daily limit: retry tomorrow." %}{% endset %}
+    {% set survey_limit = survey_limit_format|trim|format(constant('Users\\Limits::DAILY').survey) %}
+{% endif %}
+{% if team_limit or survey_limit %}
+<div id="limits-reached" class="notification is-warning is-light">
+    {% if team_limit %}<p>{{ team_limit }}</p>{% endif %}
+    {% if survey_limit %}<p>{{ survey_limit }}</p>{% endif %}
+</div>
+{% endif %}
+
 {% if updated_team and survey_op is empty %}
 <div id="update-200" class="notification is-success">
     {% trans "The team has been updated." %}
@@ -91,10 +112,17 @@ List the teams
         <p class="subtitle is-5">{% trans "Morale, surveys and the next step of each of your teams" %}</p>
     </div>
     <div class="level-right">
-        <a href="/views/teams/new" class="button is-primary">
+        {% if team_limit %}
+        <button type="button" class="button is-primary new-team" disabled title="{{ team_limit }}">
+            <span class="icon is-small"><i class="fas fa-plus" aria-hidden="true"></i></span>
+            <span>{% trans "New team" %}</span>
+        </button>
+        {% else %}
+        <a href="/views/teams/new" class="button is-primary new-team">
             <span class="icon is-small"><i class="fas fa-plus" aria-hidden="true"></i></span>
             <span>{% trans "New team" %}</span>
         </a>
+        {% endif %}
     </div>
 </div>
 
@@ -178,7 +206,11 @@ List the teams
         <p class="mb-2">{% trans "Create your first team, then a survey per sprint: its link to share, the votes are anonymous." %}</p>
         <p class="mb-4">{% trans "New here? The Scrum Master's guide walks you through it, from your first team to your first retrospective." %}</p>
         <div class="buttons">
-            <a href="/views/teams/new" class="button is-primary">{% trans "New team" %}</a>
+            {% if team_limit %}
+            <button type="button" class="button is-primary new-team" disabled title="{{ team_limit }}">{% trans "New team" %}</button>
+            {% else %}
+            <a href="/views/teams/new" class="button is-primary new-team">{% trans "New team" %}</a>
+            {% endif %}
             <a class="button is-white" href="{{ url_for('guest.smStepByStep') }}">
                 <span class="icon"><i class="fas fa-shoe-prints" aria-hidden="true"></i></span>
                 <span>{% trans "Scrum Master: Step by step" %}</span>

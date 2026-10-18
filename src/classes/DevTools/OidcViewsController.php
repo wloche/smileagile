@@ -71,6 +71,7 @@ class OidcViewsController extends \Core\Controller\Views
                 'email_verified' => ($params['email_verified'] ?? '') === '1',
                 'given_name'     => trim((string) ($params['given_name'] ?? '')),
                 'family_name'    => trim((string) ($params['family_name'] ?? '')),
+                'hd'             => trim((string) ($params['hd'] ?? '')),
                 'nonce'          => (string) ($params['nonce'] ?? ''),
             ], static fn ($value) => $value !== '');
 

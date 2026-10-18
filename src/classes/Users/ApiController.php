@@ -601,6 +601,15 @@ class ApiController extends \Core\Controller\Api
                 throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
             }
 
+            //--- An auto-activated account confirmed: its quota lifted (Users\Activation, Users\Limits)
+            if ($patch->getPath() === '/confirmed') {
+                if ($patch->getValue() && (new Activation($this->getModule('db')))->confirm($user)) {
+                    $this->getModule('logger')->info("User #{$user->getId()} confirmed");
+                    $user = $mapper->getById($user->getId());
+                }
+                continue;
+            }
+
             try {
                 $user->set($patch->getPath(), $patch->getValue());
             } catch (NotImplementedException $e) {

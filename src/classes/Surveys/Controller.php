@@ -96,6 +96,9 @@ class Controller extends \Core\Controller
             throw new NotFound( "Team does not exist");
         }
 
+        //--- Its creator's daily limit (Users\Limits)
+        (new \Users\Limits($this->getModule('db')))->consume((int) $request->getAttribute('loggedUserId'), \Users\Limits::SURVEY);
+
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
         $survey = new Entity(['team_id'     => $team->getTeamId()] + $parsedBody);
