@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.5.x] - 2026-10-xx
 > Registration workflow improvements
 
+### Changed
+- [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
+
 ### Fixed
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
 
