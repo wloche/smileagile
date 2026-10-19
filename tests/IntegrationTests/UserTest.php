@@ -29,6 +29,8 @@ class UserTest extends IntegrationTest
 {
     /** Generic Check Pages Are Accessible test */
     use CheckPagesAreAccessibleTrait;
+    /** The administrators told about a new account */
+    use NewAccountLogTrait;
 
     /** @var int User Id to be used for the tests */
     protected $_userId = 1;
@@ -88,7 +90,13 @@ class UserTest extends IntegrationTest
     #[Test]
     public function createUser(): Entity
     {
-        return $this->postUser(new Entity(self::$user));
+        $size = self::logSize();
+        $user = $this->postUser(new Entity(self::$user));
+
+        //--- Not at the bare sign-up (an unconfirmed email: a typo, a bot): once the email validated
+        $this->assertEquals([], self::newAccountNotices($size, $user->getUserId()), 'The administrators not told yet');
+
+        return $user;
     }
 
     /**
@@ -269,6 +277,7 @@ class UserTest extends IntegrationTest
     public function validateEmail(Entity $user)
     {
         $this->unsetUserId();
+        $size = self::logSize();
 
         try {
             $client = $this->getHttp();
@@ -290,6 +299,12 @@ class UserTest extends IntegrationTest
         //--- Basic
         $this->assertEquals(204, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'No response body expected');
+
+        //--- Now awaiting the activation: the administrators told, once (not at a second validation)
+        $this->assertEquals(['(awaiting, email)'], self::newAccountNotices($size, $user->getUserId()));
+        $size = self::logSize();
+        $client->post('/api/users/email-validation', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'uuid' => $user->getUuid()]]);
+        $this->assertEquals([], self::newAccountNotices($size, $user->getUserId()), 'Told once');
 
         $this->resetUserId();
     }

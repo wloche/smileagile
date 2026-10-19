@@ -1,0 +1,17 @@
+{#- Plain text: not escaped (the email's alternative body, read as is) -#}
+{% autoescape false %}
+## SmileAgile.io: {% if kind == 'auto-activated' %}{% trans "A new account was activated at once" %}{% else %}{% trans "A new account awaits your activation" %}{% endif %} ##
+
+{% trans "Name:" %} {{ name }}
+{% trans "Email:" %} {{ email }} ({% if is_public_domain %}{% trans "a public email domain" %}{% else %}{% trans "a company's domain" %}{% endif %})
+{% trans "Signed up with:" %} {% if method == 'google-workspace' %}{% trans "a company's Google Workspace account" %}{% elseif method == 'google' %}{% trans "a Google account" %}{% else %}{% trans "an email and a password" %}{% endif %}
+
+{% trans "Date:" %} {{ date|long_date }}
+
+{% if kind == 'auto-activated' %}{% set quota_format %}{% trans "A company's Google account: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile." %}{% endset %}{{ quota_format|trim|format(teams_until_confirmed) }}{% else %}{% trans "Make sure it's a real person, then activate the account from its page." %}{% if surge %} {% trans "A company's Google Workspace account, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts." %}{% endif %}{% endif %}
+
+
+- {{ user_link }}
+
+[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]
+{% endautoescape %}

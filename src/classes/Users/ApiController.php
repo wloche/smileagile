@@ -156,7 +156,14 @@ class ApiController extends \Core\Controller\Api
         }
 
         $mapper = new Mapper($this->getModule('db'));
+        $wasValidated = (bool) $user->getIsEmailValidated();
         $mapper->setIsEmailValidated($user, true);
+
+        //--- Now awaiting the activation: the administrators told, once (not at the bare sign-up: a typo, a bot)
+        if (!$wasValidated && !$user->getIsActive()) {
+            (new NewAccountNotice($this->getModule('db'), $this->getModule('logger')))
+                ->send($request, $user, \Core\Message\NewAccount::KIND_AWAITING, \Core\Message\NewAccount::METHOD_EMAIL);
+        }
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }

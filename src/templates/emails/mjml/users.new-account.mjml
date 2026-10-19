@@ -1,0 +1,28 @@
+<mjml lang="{{ currentLocale() }}">
+    <mj-head>
+        <mj-title>SmileAgile.io: {% trans "A new account" %}</mj-title>
+    </mj-head>
+
+    <mj-body>
+
+        <mj-include path="./header.mjml" />
+
+        <mj-section background-color="#eef2ff">
+            <mj-column>
+                <mj-text font-style="italic" font-size="20px" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" color="#4f46e5">{% if kind == 'auto-activated' %}{% trans "A new account was activated at once" %}{% else %}{% trans "A new account awaits your activation" %}{% endif %}</mj-text>
+                <mj-text color="#374151">
+                    <strong>{% trans "Name:" %}</strong> {{ name }}<br/>
+                    <strong>{% trans "Email:" %}</strong> {{ email }} ({% if is_public_domain %}{% trans "a public email domain" %}{% else %}{% trans "a company's domain" %}{% endif %})<br/>
+                    <strong>{% trans "Signed up with:" %}</strong> {% if method == 'google-workspace' %}{% trans "a company's Google Workspace account" %}{% elseif method == 'google' %}{% trans "a Google account" %}{% else %}{% trans "an email and a password" %}{% endif %}<br/>
+                    <strong>{% trans "Date:" %}</strong> {{ date|long_date }}
+                </mj-text>
+                <mj-text color="#374151">{% if kind == 'auto-activated' %}{% set quota_format %}{% trans "A company's Google account: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile." %}{% endset %}{{ quota_format|trim|format(teams_until_confirmed)|raw }}{% else %}{% trans "Make sure it's a real person, then activate the account from its page." %}{% if surge %} {% trans "A company's Google Workspace account, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts." %}{% endif %}{% endif %}</mj-text>
+                <mj-button background-color="#4f46e5" href="{{ user_link }}">{% if kind == 'auto-activated' %}{% trans "Confirm the account" %}{% else %}{% trans "Activate the account" %}{% endif %}</mj-button>
+                <mj-text color="#374151">{% trans "Its page:" %} <a href="{{ user_link }}">{{ user_link }}</a></mj-text>
+            </mj-column>
+        </mj-section>
+
+        <mj-include path="./footer.mjml" />
+
+    </mj-body>
+</mjml>

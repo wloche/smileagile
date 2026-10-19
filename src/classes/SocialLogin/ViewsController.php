@@ -195,8 +195,11 @@ class ViewsController extends \Core\Controller\Views
                 }
                 $this->createIdentity($user, $provider, $claims['sub'], $email);
                 if (!$user->getIsEmailValidated()) {
+                    //--- Its email validated by the provider: a password sign-up now awaiting the activation
                     $users->setIsEmailValidated($user, true);
                     $user = $users->getById($user->getId());
+                    (new \Users\NewAccountNotice($db, $this->getModule('logger')))
+                        ->send($request, $user, \Core\Message\NewAccount::KIND_AWAITING, \Core\Message\NewAccount::METHOD_EMAIL);
                 }
                 $this->notifyLinked($request, $user, $provider);
             } else {
@@ -209,14 +212,26 @@ class ViewsController extends \Core\Controller\Views
 
                 //--- A Google Workspace account: active at once, unless a surge of sign-ups (Users\Activation)
                 $activation = new \Users\Activation($db);
-                if (\Users\Activation::isWorkspaceAccount($claims, $email)) {
-                    if ($activation->isSurging()) {
+                $workspace = \Users\Activation::isWorkspaceAccount($claims, $email);
+                $surge = false;
+                if ($workspace) {
+                    $surge = $activation->isSurging();
+                    if ($surge) {
                         $this->getModule('logger')->warning("User #{$user->getId()}: not auto-activated, too many auto-activations in the last hour");
                     } else {
                         $user = $activation->autoActivate($user);
                         $this->getModule('logger')->info("User #{$user->getId()} auto-activated (hosted domain {$claims['hd']})");
                     }
                 }
+
+                //--- The administrators told: to activate it, or activated at once (to confirm)
+                (new \Users\NewAccountNotice($db, $this->getModule('logger')))->send(
+                    $request,
+                    $user,
+                    $user->getAutoActivatedOn() !== null ? \Core\Message\NewAccount::KIND_AUTO_ACTIVATED : \Core\Message\NewAccount::KIND_AWAITING,
+                    $workspace ? \Core\Message\NewAccount::METHOD_WORKSPACE : \Core\Message\NewAccount::METHOD_GOOGLE,
+                    $surge
+                );
             }
         }
 
