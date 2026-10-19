@@ -91,32 +91,48 @@ class Mail
             throw new Runtime('Message could not be sent');
         }
 
-        $mail = new PHPMailer(true);
-        $mail->setLanguage(Locale::getLocale());
-        $mail->CharSet = 'utf-8';
-
         try {
-            //Server settings
+            $mail = $this->compose();
             Settings::setMailServer($mail);
-            $mail->addAddress(
-                $this->user->getEmail(),
-                $this->user->getFirstname() . ' ' . $this->user->getLastname()
-            );
-
-            // Content
-            self::setBody($mail, self::HTML_BODY, $this->template, $this->context);
-            $mail->isHTML(true);
-            $mail->Subject = $this->subject;
-            self::setBody($mail, self::TXT_BODY, $this->template, $this->context);
-
             $mail->send();
         } catch (\Twig\Error\Error $e) {
             trigger_error($e->getMessage() . ", template: '{$this->template}'", E_USER_WARNING);
             throw new Runtime('Templating error');
         } catch (Exception $e) {
-            trigger_error($mail->ErrorInfo, E_USER_WARNING);
+            trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Message could not be sent');
         }
+    }
+
+    /**
+     * The email but its server (Settings::setMailServer(): the From, the SMTP): its recipient, its Reply-To, its
+     * subject and bodies; the tests check it without sending it
+     *
+     * @return PHPMailer
+     *
+     * @throws Exception
+     * @throws \Twig\Error\Error
+     */
+    public function compose(): PHPMailer
+    {
+        $mail = new PHPMailer(true);
+        $mail->setLanguage(Locale::getLocale());
+        $mail->CharSet = 'utf-8';
+
+        $mail->addAddress(
+            $this->user->getEmail(),
+            $this->user->getFirstname() . ' ' . $this->user->getLastname()
+        );
+        //--- The answers to the support: the sender (no-reply@) receives nothing
+        $mail->addReplyTo(Settings::getInstance()->mail->reply_to, Settings::getInstance()->service->name);
+
+        // Content
+        self::setBody($mail, self::HTML_BODY, $this->template, $this->context);
+        $mail->isHTML(true);
+        $mail->Subject = $this->subject;
+        self::setBody($mail, self::TXT_BODY, $this->template, $this->context);
+
+        return $mail;
     }
 
     /**
