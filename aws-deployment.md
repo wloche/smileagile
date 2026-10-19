@@ -917,7 +917,7 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
 
 ## 11. The smileagile.io mailboxes: receiving (SES), sending as contact@ and support@
-The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@` and `support@smileagile.io` (the people's), `dmarc@`, `postmaster@` and `abuse@` (the technical ones, never shown), stores each one in a private **S3 bucket**, and a **Lambda forwards** it to a Gmail address. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
+The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@` and `support@smileagile.io` (the people's), `dmarc@`, `postmaster@` and `abuse@` (the technical ones, never shown), stores each one in a private **S3 bucket**, and a **Lambda forwards** it to the service's Gmail mailbox, `smileagile.io@gmail.com`. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
 
 ```
 Sender ──MX──> SES (inbound-smtp.us-east-1) ──> S3 smileagile-mail/inbound/<id>   (kept 30 days)
@@ -927,7 +927,14 @@ Gmail "Send mail as" contact@smileagile.io ──SMTP──> SES (email-smtp.us-
 
 Why the Lambda rewrites the email: SES only sends from a verified identity (`smileagile.io`), so the forwarded email comes **from** `"<sender> via SmileAgile" <forwarder@smileagile.io>`, with a **`Reply-To`** to the sender: Gmail's Reply answers the sender. Its DKIM signature is removed (the rewrite breaks it); SES signs the forwarded email with the domain's own (Easy DKIM).
 
-**Order matters**: SES checks, when the rule is created, that it can write the bucket and invoke the Lambda. So: the bucket (11.1), the Lambda (11.2), the rule set (11.3), and **last** the MX record (11.4), the one that sends the emails to SES. `<account-id>`: `aws sts get-caller-identity --query Account --output text`. An administrator user (step 0.1b: the deploy user can't create IAM roles nor SES rules).
+**Order matters**: SES checks, when the rule is created, that it can write the bucket and invoke the Lambda. So: the bucket (11.1), the Lambda (11.2), the rule set (11.3), and **last** the MX record (11.4), the one that sends the emails to SES. An administrator user (step 0.1b: the deploy user can't create IAM roles nor SES rules).
+
+The commands below use the account's ID and the mailbox the emails land in: set them once, in the shell that runs them (a new terminal: again). Written `${ACCOUNT_ID}`, with braces: in zsh, `$ACCOUNT_ID:role` would read `:r` as a modifier and break the ARN.
+```bash
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+FORWARD_TO=smileagile.io@gmail.com
+echo "${ACCOUNT_ID} ${FORWARD_TO}"
+```
 
 ### 11.1 The bucket
 Private (the default), the emails kept 30 days, SES allowed to write under `inbound/`, from this account's rule set only:
@@ -937,7 +944,8 @@ aws s3api put-public-access-block --bucket smileagile-mail --public-access-block
 aws s3api put-bucket-lifecycle-configuration --bucket smileagile-mail --lifecycle-configuration '{
   "Rules": [{"ID": "expire-inbound", "Status": "Enabled", "Filter": {"Prefix": "inbound/"}, "Expiration": {"Days": 30}}]
 }'
-aws s3api put-bucket-policy --bucket smileagile-mail --policy '{
+aws s3api put-bucket-policy --bucket smileagile-mail --policy "$(cat <<EOF
+{
   "Version": "2012-10-17",
   "Statement": [{
     "Sid": "AllowSESPuts",
@@ -946,29 +954,34 @@ aws s3api put-bucket-policy --bucket smileagile-mail --policy '{
     "Action": "s3:PutObject",
     "Resource": "arn:aws:s3:::smileagile-mail/inbound/*",
     "Condition": {
-      "StringEquals": {"AWS:SourceAccount": "<account-id>"},
-      "StringLike": {"AWS:SourceArn": "arn:aws:ses:us-east-1:<account-id>:receipt-rule-set/smileagile-inbound:receipt-rule/*"}
+      "StringEquals": {"AWS:SourceAccount": "${ACCOUNT_ID}"},
+      "StringLike": {"AWS:SourceArn": "arn:aws:ses:us-east-1:${ACCOUNT_ID}:receipt-rule-set/smileagile-inbound:receipt-rule/*"}
     }
   }]
-}'
+}
+EOF
+)"
 ```
 A bucket name is global: if `smileagile-mail` is taken, pick another and use it in the next steps.
 
 ### 11.2 The Lambda that forwards
-**Its role**: its logs, read the stored emails, send from the domain:
+**Its role**: its logs, read the stored emails, send from the domain (`ses:SendRawEmail` too: SES v2's `SendEmail` with a raw message checks it):
 ```bash
 aws iam create-role --role-name smileagile-mail-forward --assume-role-policy-document '{
   "Version": "2012-10-17",
   "Statement": [{"Effect": "Allow", "Principal": {"Service": "lambda.amazonaws.com"}, "Action": "sts:AssumeRole"}]
 }'
 aws iam attach-role-policy --role-name smileagile-mail-forward --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-aws iam put-role-policy --role-name smileagile-mail-forward --policy-name smileagile-mail-forward --policy-document '{
+aws iam put-role-policy --role-name smileagile-mail-forward --policy-name smileagile-mail-forward --policy-document "$(cat <<EOF
+{
   "Version": "2012-10-17",
   "Statement": [
     {"Effect": "Allow", "Action": "s3:GetObject", "Resource": "arn:aws:s3:::smileagile-mail/inbound/*"},
-    {"Effect": "Allow", "Action": "ses:SendEmail", "Resource": "arn:aws:ses:us-east-1:<account-id>:identity/smileagile.io"}
+    {"Effect": "Allow", "Action": ["ses:SendEmail", "ses:SendRawEmail"], "Resource": "arn:aws:ses:us-east-1:${ACCOUNT_ID}:identity/smileagile.io"}
   ]
-}'
+}
+EOF
+)"
 ```
 
 **Its code**: [`scripts/aws/mail-forward/forward.py`](scripts/aws/mail-forward/forward.py) (Python, no dependency: `boto3` comes with the runtime). It drops what SES found to be a virus or spam (forwarding spam would hurt the domain's sending reputation), and forwards the rest: from `FORWARD_FROM`, the sender as `Reply-To`, the sender's DKIM signatures removed. Its tests run without AWS (boto3 stubbed), before each deploy of the function:
@@ -976,16 +989,16 @@ aws iam put-role-policy --role-name smileagile-mail-forward --policy-name smilea
 python3 -m unittest discover -s scripts/aws/mail-forward
 ```
 
-**Create it** (`<gmail-address>`: where the emails land), from the repository's root:
+**Create it**, from the repository's root (`${FORWARD_TO}`: the mailbox, set above):
 ```bash
 zip -j /tmp/forward.zip scripts/aws/mail-forward/forward.py
 aws lambda create-function --function-name smileagile-mail-forward --region us-east-1 \
   --runtime python3.13 --architectures arm64 --handler forward.handler --timeout 30 --memory-size 256 \
-  --role arn:aws:iam::<account-id>:role/smileagile-mail-forward --zip-file fileb:///tmp/forward.zip \
-  --environment 'Variables={BUCKET=smileagile-mail,PREFIX=inbound/,FORWARD_FROM=forwarder@smileagile.io,FORWARD_TO=<gmail-address>}'
+  --role "arn:aws:iam::${ACCOUNT_ID}:role/smileagile-mail-forward" --zip-file fileb:///tmp/forward.zip \
+  --environment "Variables={BUCKET=smileagile-mail,PREFIX=inbound/,FORWARD_FROM=forwarder@smileagile.io,FORWARD_TO=${FORWARD_TO}}"
 aws lambda add-permission --function-name smileagile-mail-forward --region us-east-1 \
   --statement-id ses-invoke --action lambda:InvokeFunction --principal ses.amazonaws.com \
-  --source-account <account-id> --source-arn "arn:aws:ses:us-east-1:<account-id>:receipt-rule-set/smileagile-inbound:receipt-rule/forward"
+  --source-account "${ACCOUNT_ID}" --source-arn "arn:aws:ses:us-east-1:${ACCOUNT_ID}:receipt-rule-set/smileagile-inbound:receipt-rule/forward"
 ```
 A code change: its tests, then
 ```bash
@@ -1010,7 +1023,8 @@ One rule, `forward`: the listed addresses only (no catch-all: less spam), scanne
 A region has **one active rule set**: check there's none first (`aws ses describe-active-receipt-rule-set --region us-east-1`), else add the rule to it.
 ```bash
 aws ses create-receipt-rule-set --rule-set-name smileagile-inbound --region us-east-1
-aws ses create-receipt-rule --rule-set-name smileagile-inbound --region us-east-1 --rule '{
+aws ses create-receipt-rule --rule-set-name smileagile-inbound --region us-east-1 --rule "$(cat <<EOF
+{
   "Name": "forward",
   "Enabled": true,
   "TlsPolicy": "Optional",
@@ -1018,29 +1032,44 @@ aws ses create-receipt-rule --rule-set-name smileagile-inbound --region us-east-
   "Recipients": ["contact@smileagile.io", "support@smileagile.io", "dmarc@smileagile.io", "postmaster@smileagile.io", "abuse@smileagile.io"],
   "Actions": [
     {"S3Action": {"BucketName": "smileagile-mail", "ObjectKeyPrefix": "inbound/"}},
-    {"LambdaAction": {"FunctionArn": "arn:aws:lambda:us-east-1:<account-id>:function:smileagile-mail-forward", "InvocationType": "Event"}}
+    {"LambdaAction": {"FunctionArn": "arn:aws:lambda:us-east-1:${ACCOUNT_ID}:function:smileagile-mail-forward", "InvocationType": "Event"}}
   ]
-}'
+}
+EOF
+)"
 aws ses set-active-receipt-rule-set --rule-set-name smileagile-inbound --region us-east-1
 ```
 Another address later: `aws ses describe-receipt-rule --rule-set-name smileagile-inbound --rule-name forward`, add it to `Recipients`, then `update-receipt-rule` with the whole rule. An email to an address not listed is refused by SES (`550`), not stored.
 
 ### 11.4 The DNS records (Route 53)
-Hosted zone `smileagile.io` → Create record:
+Hosted zone `smileagile.io`:
 
-| Name | Type | Value | Why |
-|---|---|---|---|
-| `smileagile.io` | `MX` | `10 inbound-smtp.us-east-1.amazonaws.com` | The domain's emails go to SES: **create it last** |
-| `smileagile.io` | `TXT` | `"v=spf1 include:amazonses.com ~all"` | SPF of the domain: only SES sends as `@smileagile.io` |
-| `_dmarc.smileagile.io` | `TXT` | `"v=DMARC1; p=none; rua=mailto:dmarc@smileagile.io"` | DMARC: observe first (`p=none`), the daily reports to `dmarc@` |
-| `no-reply.smileagile.io` | `TXT` | `"v=spf1 include:amazonses.com ~all"` | SPF of the MAIL FROM domain (step 2.8): **missing on 2026-10-18** (`dig +short TXT no-reply.smileagile.io @8.8.8.8` is empty), add it |
+| Name | Type | Value | Why | State (2026-10-19) |
+|---|---|---|---|---|
+| `smileagile.io` | `MX` | `10 inbound-smtp.us-east-1.amazonaws.com` | The domain's emails go to SES | In |
+| `smileagile.io` | `TXT` | `"v=spf1 include:amazonses.com ~all"` | SPF of the domain: only SES sends as `@smileagile.io` | To add, **in the existing record** (below) |
+| `_dmarc.smileagile.io` | `TXT` | `"v=DMARC1; p=none; rua=mailto:dmarc@smileagile.io"` | DMARC: observe first (`p=none`), the daily reports to `dmarc@` | In |
+| `no-reply.smileagile.io` | `TXT` | `"v=spf1 include:amazonses.com ~all"` | SPF of the MAIL FROM domain (step 2.8) | In |
 
-Already there, nothing to do: the three Easy DKIM `CNAME` (`<token>._domainkey.smileagile.io`) and the MAIL FROM `MX` (`no-reply.smileagile.io`, step 2.8). **One SPF record per name**: if a `TXT` `v=spf1…` exists already on the name, merge them.
+**The MX before the rule set**: until the rule set of step 11.3 is active, SES refuses the domain's emails (the senders get a bounce): nothing lost compared to before, but finish 11.1 to 11.3 before announcing the addresses.
+
+**The domain's `TXT` record already exists** (Google's site verification, `google-site-verification=…`). Route 53 keeps every `TXT` value of a name in **one record**, one value per line: edit that record (not Create record, which refuses a second `TXT` on the name), add a line `"v=spf1 include:amazonses.com ~all"`, keep the Google line. **One SPF value per name**: if a line `v=spf1…` exists already, merge them into one (f.e. `"v=spf1 include:amazonses.com include:_spf.google.com ~all"`), never two `v=spf1` lines (SPF then fails).
+
+Already there, nothing to do: the three Easy DKIM `CNAME` (`<token>._domainkey.smileagile.io`) and the MAIL FROM `MX` (`no-reply.smileagile.io`, step 2.8).
+
+**Check** (from the Mac; any resolver):
+```bash
+dig +short MX smileagile.io
+dig +short TXT smileagile.io
+dig +short TXT _dmarc.smileagile.io
+dig +short TXT no-reply.smileagile.io
+```
+`TXT smileagile.io`: both lines, the Google one and the SPF one.
 
 Why it passes DMARC: the emails sent through SES (the app's, the forwarded ones, Gmail's from `contact@` and `support@`) are signed by DKIM with `d=smileagile.io` and leave from the MAIL FROM `no-reply.smileagile.io`: both aligned with `smileagile.io`. Once the reports show only SES sending as the domain for a few weeks, tighten to `p=quarantine`.
 
 ### 11.5 Sending as contact@ and support@smileagile.io (Gmail)
-Gmail sends as the domain's addresses through **SES's SMTP endpoint**, not its own servers: the emails are then signed by DKIM for `smileagile.io` and pass DMARC (step 11.4). Nothing to verify in SES per address: the identity is the whole domain `smileagile.io` (step 2.8), any `@smileagile.io` address can send.
+Gmail (the mailbox `smileagile.io@gmail.com`, where the emails land: step 11.2) sends as the domain's addresses through **SES's SMTP endpoint**, not its own servers: the emails are then signed by DKIM for `smileagile.io` and pass DMARC (step 11.4). Nothing to verify in SES per address: the identity is the whole domain `smileagile.io` (step 2.8), any `@smileagile.io` address can send.
 
 | Address | For (step 11.3) |
 |---|---|
@@ -1072,7 +1101,7 @@ SES is out of the sandbox (step 2.8): the emails reach any address. Its sending 
 |---|---|
 | `dig +short MX smileagile.io @8.8.8.8` | `10 inbound-smtp.us-east-1.amazonaws.com.` |
 | `aws ses describe-active-receipt-rule-set --region us-east-1 --query "Metadata.Name"` | `smileagile-inbound` |
-| An email from a personal address (not the Gmail one) to `contact@smileagile.io` | In Gmail within a minute, from `"<sender> via SmileAgile" <forwarder@smileagile.io>`; Reply goes to the sender |
+| An email from a personal address (not `smileagile.io@gmail.com`) to `contact@smileagile.io` | In Gmail within a minute, from `"<sender> via SmileAgile" <forwarder@smileagile.io>`; Reply goes to the sender |
 | `aws s3 ls s3://smileagile-mail/inbound/` | One object per email received |
 | `aws logs tail /aws/lambda/smileagile-mail-forward --since 1h --region us-east-1` | `<id>: forwarded, from <sender> to contact@smileagile.io` |
 | The forwarded email → Show original (Gmail) | `SPF: PASS`, `DKIM: PASS` with domain `smileagile.io`, `DMARC: PASS` |
@@ -1082,6 +1111,18 @@ SES is out of the sandbox (step 2.8): the emails reach any address. Its sending 
 | An email to `nobody@smileagile.io` | Refused: the sender gets a bounce (`550`); nothing in the bucket |
 | An email from `contact@`, then one from `support@`, to [mail-tester.com](https://www.mail-tester.com)'s address | 9/10 or more |
 | The next day: an email from Google or Microsoft to `dmarc@` | The DMARC reports (a zip or gzip of XML): only SES's addresses, all `pass` |
+
+**Replay a stored email** (f.e. the forward failed: SES invokes the Lambda once, Lambda retries twice, then gives up; the email stays in the bucket 30 days). The Lambda, invoked by hand with the email's ID (its object's name under `inbound/`), forwards it again; SES's verdicts given as `PASS`: replay only emails seen in the list.
+```bash
+aws s3 ls s3://smileagile-mail/inbound/
+```
+```bash
+for id in <id> <id>; do
+  aws lambda invoke --function-name smileagile-mail-forward --region us-east-1 --cli-binary-format raw-in-base64-out \
+    --payload "{\"Records\": [{\"ses\": {\"mail\": {\"messageId\": \"${id}\"}, \"receipt\": {\"recipients\": [\"replayed\"], \"spamVerdict\": {\"status\": \"PASS\"}, \"virusVerdict\": {\"status\": \"PASS\"}}}}]}" /tmp/replay.json
+done
+```
+Each: `"StatusCode": 200`, and no `FunctionError`; then in Gmail. Not `AMAZON_SES_SETUP_NOTIFICATION`: the object SES wrote when the rule was created, not an email to forward.
 
 **Then, the app** (#1081, once these checks pass, not before: its links would lead to addresses that bounce): the pages and the emails show `contact@` and `support@smileagile.io` instead of the personal address, and the app's emails carry `Reply-To: support@smileagile.io`. Check after its deploy: "Contact me" and "Report an issue" open an email to the new addresses; an answer to an app's email lands in Gmail, sent to `support@`.
 
@@ -1105,8 +1146,10 @@ Delete the `MX` record of `smileagile.io`: the senders get a bounce again, nothi
 | The sender gets `550 Mail rejected` for a listed address | The rule set isn't active, or the address isn't in `Recipients` | `set-active-receipt-rule-set`; step 11.3 |
 | A user answering an app's email gets a bounce (`550`) | The answer goes to `no-reply@`, which only sends | Expected until #1081 (the `Reply-To` to `support@`); after it: the app's emails without the header, check the deployed version |
 | In the bucket, not in Gmail; the Lambda's log: `MessageRejected: Email address is not verified` | `FORWARD_FROM` isn't under the `smileagile.io` identity, or the identity is `FAILED` | `FORWARD_FROM=forwarder@smileagile.io`; step 2.8, *Emails* |
+| The same, `AccessDeniedException` … `not authorized to perform 'ses:SendRawEmail'` | The role allows `ses:SendEmail` only: a raw message needs `ses:SendRawEmail` | Step 11.2: the role's policy again (`put-role-policy` replaces it), then replay the stored emails (step 11.6) |
 | The same, `AccessDenied` on `GetObject` or `SendEmail` | The Lambda's role (11.2) | Its inline policy: the bucket's name, the `inbound/` prefix, the identity's ARN |
 | The same, nothing in the Lambda's log | SES didn't invoke it: the rule's `LambdaAction`, or the Lambda's permission | Step 11.3, step 11.2 |
+| Show original: `SPF: PERMERROR` (or `spf=permerror` at a recipient) | Two `v=spf1` values on `smileagile.io` (f.e. one added by Create record, one in the existing `TXT`) | Step 11.4: one `TXT` record, one `v=spf1` line, merged |
 | The forwarded email in Gmail's spam | Gmail learning the new sender | Not spam, once: Gmail learns; or a filter on `forwarder@smileagile.io`, *Never send it to Spam* |
 | Gmail's *Send mail as*: `Authentication failed` (`535`) | Not SES SMTP credentials (an AWS access key is not one), or the wrong region's endpoint | Step 11.5, *Once*, 1: new SMTP credentials, `email-smtp.us-east-1.amazonaws.com` |
 | An email from `contact@` or `support@`: `dmarc=fail` at the recipient, or *via gmail.com* next to the sender | Sent from Gmail's own servers (the alias without its SMTP server), not through SES | Step 11.5, *Per address*: edit the address's info, the SES SMTP server |
