@@ -916,8 +916,8 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | The picture's address `/media/teams/…` answers `403` | The bucket's policy doesn't let CloudFront read (Origin Access Control) | Step 10.2, 1: apply the policy CloudFront offers |
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
 
-## 11. Receiving the smileagile.io emails: SES receiving
-The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@`, `support@`, `webmaster@` and `dmarc@smileagile.io`, stores each one in a private **S3 bucket**, and a **Lambda forwards** it to a Gmail address; Gmail **answers as** `contact@smileagile.io` through the SES SMTP endpoint. Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
+## 11. The smileagile.io mailboxes: receiving (SES), sending as contact@ and support@
+The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@`, `support@`, `webmaster@` and `dmarc@smileagile.io`, stores each one in a private **S3 bucket**, and a **Lambda forwards** it to a Gmail address. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
 
 ```
 Sender ──MX──> SES (inbound-smtp.us-east-1) ──> S3 smileagile-mail/inbound/<id>   (kept 30 days)
@@ -1025,15 +1025,33 @@ Hosted zone `smileagile.io` → Create record:
 
 Already there, nothing to do: the three Easy DKIM `CNAME` (`<token>._domainkey.smileagile.io`) and the MAIL FROM `MX` (`no-reply.smileagile.io`, step 2.8). **One SPF record per name**: if a `TXT` `v=spf1…` exists already on the name, merge them.
 
-Why it passes DMARC: the emails sent through SES (the app's, the forwarded ones, Gmail's answers) are signed by DKIM with `d=smileagile.io` and leave from the MAIL FROM `no-reply.smileagile.io`: both aligned with `smileagile.io`. Once the reports show only SES sending as the domain for a few weeks, tighten to `p=quarantine`.
+Why it passes DMARC: the emails sent through SES (the app's, the forwarded ones, Gmail's from `contact@` and `support@`) are signed by DKIM with `d=smileagile.io` and leave from the MAIL FROM `no-reply.smileagile.io`: both aligned with `smileagile.io`. Once the reports show only SES sending as the domain for a few weeks, tighten to `p=quarantine`.
 
-### 11.5 Answering from Gmail as contact@smileagile.io
-1. **SMTP credentials for Gmail**, apart from the app's: SES console → SMTP settings → **Create SMTP credentials** (an IAM user, f.e. `ses-smtp-gmail`): revocable without touching the app.
-2. Gmail → Settings → Accounts and Import → **Send mail as** → Add another email address: name `SmileAgile`, address `contact@smileagile.io`, **Treat as an alias**: yes. SMTP server `email-smtp.us-east-1.amazonaws.com`, port **587**, the credentials of 1, **TLS**.
-3. Gmail sends a confirmation to `contact@smileagile.io`: it comes back forwarded (11.2); click its link. The same for `support@` if wanted.
-4. Settings → Accounts and Import → **When replying to a message**: *Reply from the same address the message was sent to*: an email to `contact@` is answered from `contact@`.
+### 11.5 Sending as contact@ and support@smileagile.io (Gmail)
+Gmail sends as the domain's addresses through **SES's SMTP endpoint**, not its own servers: the emails are then signed by DKIM for `smileagile.io` and pass DMARC (step 11.4). Nothing to verify in SES per address: the identity is the whole domain `smileagile.io` (step 2.8), any `@smileagile.io` address can send.
 
-SES is out of the sandbox (step 2.8): the answers reach any address. Its sending quota covers the app and the answers together.
+| Address | For |
+|---|---|
+| `contact@smileagile.io` | The contact page, the feedback, the sponsors |
+| `support@smileagile.io` | The users' questions, the bug reports |
+
+**Once:**
+1. **SMTP credentials for Gmail**, apart from the app's: SES console → SMTP settings → **Create SMTP credentials** (an IAM user, f.e. `ses-smtp-gmail`, allowed to send only). Keep its SMTP user name and password: revocable without touching the app.
+2. Gmail → Settings → **Accounts and Import** → **When replying to a message**: *Reply from the same address the message was sent to*: an email to `support@` is answered from `support@`.
+
+**Per address** (`contact@`, then `support@`):
+1. Gmail → Settings → Accounts and Import → **Send mail as** → *Add another email address*:
+   - Name: `SmileAgile` (or `SmileAgile Support`); email address: `contact@smileagile.io`; **Treat as an alias**: checked
+   - SMTP server: `email-smtp.us-east-1.amazonaws.com`, port **587**, user name and password: the credentials of *Once*, 1; **Secured connection using TLS**
+2. Gmail sends a confirmation code to the address: the email comes back forwarded (steps 11.2, 11.3). Enter the code, or click its link.
+
+**Then:**
+- **A new email**: Compose → click **From** → `SmileAgile <support@smileagile.io>`
+- **An answer**: Reply: from the address the email was sent to (*Once*, 2)
+- **By default** (optional): Send mail as → *make default* next to `contact@smileagile.io`: every new email from it, unless changed in From
+- **Another email client** (Apple Mail, Outlook, a phone): the same outgoing server (`email-smtp.us-east-1.amazonaws.com`, 587, STARTTLS, the SMTP credentials); the incoming emails stay in Gmail
+
+SES is out of the sandbox (step 2.8): the emails reach any address. Its sending quota covers the app and these emails together.
 
 ### 11.6 Check
 | Check | Expected |
@@ -1044,16 +1062,17 @@ SES is out of the sandbox (step 2.8): the answers reach any address. Its sending
 | `aws s3 ls s3://smileagile-mail/inbound/` | One object per email received |
 | `aws logs tail /aws/lambda/smileagile-mail-forward --since 1h --region us-east-1` | `<id>: forwarded, from <sender> to contact@smileagile.io` |
 | The forwarded email → Show original (Gmail) | `SPF: PASS`, `DKIM: PASS` with domain `smileagile.io`, `DMARC: PASS` |
-| An answer from Gmail as `contact@smileagile.io`, then its headers at the recipient | From `contact@smileagile.io`; `spf=pass`, `dkim=pass header.d=smileagile.io`, `dmarc=pass` |
+| A new email from Gmail, From `support@smileagile.io`, to a personal address; then Show original | From `SmileAgile <support@smileagile.io>`; `SPF: PASS`, `DKIM: PASS` with domain `smileagile.io`, `DMARC: PASS` |
+| An answer to an email sent to `contact@` | From `contact@smileagile.io` (not the Gmail address), the same three `PASS` |
 | An email to `nobody@smileagile.io` | Refused: the sender gets a bounce (`550`); nothing in the bucket |
-| An answer to [mail-tester.com](https://www.mail-tester.com)'s address | 9/10 or more |
+| An email from `contact@`, then one from `support@`, to [mail-tester.com](https://www.mail-tester.com)'s address | 9/10 or more |
 | The next day: an email from Google or Microsoft to `dmarc@` | The DMARC reports (a zip or gzip of XML): only SES's addresses, all `pass` |
 
 ### 11.7 Costs, and what to watch
 | What | Price (`us-east-1`) | At ~100 emails a month |
 |---|---|---|
 | SES receiving | $0.10 per 1,000 emails, plus $0.09 per 1,000 chunks of 256 KB | < $0.05 |
-| SES sending (the forwards, the answers) | $0.10 per 1,000 emails | < $0.05 |
+| SES sending (the forwards, the emails from `contact@` and `support@`) | $0.10 per 1,000 emails | < $0.05 |
 | S3 (30 days kept), Lambda (free tier: 1 million requests a month) | cents | ~$0 |
 
 What to watch: **SES's bounce and complaint rates** (SES console → Reputation metrics, or `aws sesv2 get-account --region us-east-1 --query Details`): the forwards count as the domain's sending. A spam forwarded and marked as spam in Gmail is a complaint: keep the Lambda dropping SES's `spamVerdict` `FAIL`, and mark nothing forwarded as spam in Gmail (delete it instead). Above 0.1 % complaints or 5 % bounces, SES reviews the account, and the app's emails are at stake.
@@ -1071,5 +1090,7 @@ Delete the `MX` record of `smileagile.io`: the senders get a bounce again, nothi
 | The same, `AccessDenied` on `GetObject` or `SendEmail` | The Lambda's role (11.2) | Its inline policy: the bucket's name, the `inbound/` prefix, the identity's ARN |
 | The same, nothing in the Lambda's log | SES didn't invoke it: the rule's `LambdaAction`, or the Lambda's permission | Step 11.3, step 11.2 |
 | The forwarded email in Gmail's spam | Gmail learning the new sender | Not spam, once: Gmail learns; or a filter on `forwarder@smileagile.io`, *Never send it to Spam* |
-| Gmail's *Send mail as*: `Authentication failed` (`535`) | Not SES SMTP credentials (an AWS access key is not one), or the wrong region's endpoint | Step 11.5, 1: new SMTP credentials, `email-smtp.us-east-1.amazonaws.com` |
-| An answer `dmarc=fail` at the recipient | Sent from Gmail's own servers (the alias without SMTP), not through SES | Step 11.5, 2: the SES SMTP server for the alias |
+| Gmail's *Send mail as*: `Authentication failed` (`535`) | Not SES SMTP credentials (an AWS access key is not one), or the wrong region's endpoint | Step 11.5, *Once*, 1: new SMTP credentials, `email-smtp.us-east-1.amazonaws.com` |
+| An email from `contact@` or `support@`: `dmarc=fail` at the recipient, or *via gmail.com* next to the sender | Sent from Gmail's own servers (the alias without its SMTP server), not through SES | Step 11.5, *Per address*: edit the address's info, the SES SMTP server |
+| Compose: `support@` missing in From | Not added, or its confirmation not done | Step 11.5, *Per address* |
+| An answer leaves from the Gmail address | *When replying to a message* left on the default address | Step 11.5, *Once*, 2 |
