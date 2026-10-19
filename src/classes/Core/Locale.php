@@ -227,6 +227,8 @@ class Locale
                 self::_logError("putenv failed using '$locale'");
                 continue;
             }
+            //--- GNU gettext reads LANGUAGE before LC_ALL: unset (f.e. Composer's scripts run with LANGUAGE=C)
+            putenv('LANGUAGE');
             $results = setlocale(LC_ALL, $locale);
             if (!$results) {
                 self::_logError("setlocale failed using '$locale': check the installed locales");
