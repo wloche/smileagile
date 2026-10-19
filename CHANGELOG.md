@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.5.x] - 2026-10-xx
 > Registration workflow improvements
+> Contact and support are smileagile.io addresses
 
 ### Added
 - [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
