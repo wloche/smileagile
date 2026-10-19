@@ -96,20 +96,21 @@ final class Settings implements \ArrayAccess
             'domain_name'     => 'www.smileagile.io'
         ],
         'contact_webmaster' => [
-            'email'   => 'wilfried.wl.loche+smileagile@gmail.com',
+            'email'   => 'contact@smileagile.io', // The terms, the privacy policy, the emails' footer
             'name'    => 'Webmaster',
             'subject' => 'SmileAgile'
         ],
         'contact_support' => [
-            'email' => 'wilfried.wl.loche+smileagile@gmail.com' // The bug reports: "Report an issue" (footer, FAQ)
+            'email' => 'support@smileagile.io' // The bug reports: "Report an issue" (footer, FAQ)
         ],
         'contact_feedback' => [
-            'email' => 'wilfried.wl.loche+smileagile@gmail.com' // The feedback, the ideas: "Contact me" (footer, contact page)
+            'email' => 'contact@smileagile.io' // The feedback, the ideas: "Contact me" (footer, contact page)
         ],
         'mail' => [
             'host' => 'email-smtp.us-east-1.amazonaws.com',
             'port' => 587,
-            'from' => 'no-reply@smileagile.io'
+            'from' => 'no-reply@smileagile.io',
+            'reply_to' => 'support@smileagile.io' // The answers to the app's emails: no-reply@ receives nothing
         ],
         'service' => [
             'name' => 'SmileAgile'
