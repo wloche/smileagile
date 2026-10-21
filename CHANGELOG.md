@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
 - [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
+- [#1089]: Critical PHP core interpreter vulnerabilities (CVE-2026-109618 and CVE-2026-109619) by @wloche | DevOps, bug, security
 
 ## [1.5.0] - 2026-10-16
 > Team pictures are not dependent on Git Repo
