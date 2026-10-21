@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 
 ## [1.5.x] - 2026-10-xx
-> Registration workflow improvements
-> Contact and support are smileagile.io addresses
+> - Registration workflow improvements
+> - Contact and support are smileagile.io addresses
 
 ### Added
 - [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
+- [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
 
 ## [1.5.0] - 2026-10-16
 > Team pictures are not dependent on Git Repo
