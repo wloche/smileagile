@@ -1785,8 +1785,8 @@ msgid ": will be replaced by the last found index, incremented"
 msgstr " : sera remplacé par le dernier index, incrémenté"
 
 #: /tmp/cache/i18n/team.html.php:118
-msgid ": will be replaced by the last found index, incremented twice"
-msgstr " : sera remplacé par le dernier index, incrémenté deux fois"
+msgid ": will be replaced by the last found index, incremented by n"
+msgstr " : sera remplacé par le dernier index, incrémenté de n"
 
 #: /tmp/cache/i18n/team.html.php:125
 msgid "Here are some examples:"
@@ -4674,8 +4674,8 @@ msgstr "La configuration d'une nouvelle équipe"
 msgid "The surveys' pattern names each one: %s gives Phoenix Sprint 29. Its info icon lists the patterns."
 msgstr "Le nommage des sondages nomme chacun d'eux : %s donne Phoenix Sprint 29. Son icône d'information liste les motifs."
 
-msgid "On the team's card, click Start a new survey: its name is ready, submit it."
-msgstr "Sur la carte de l'équipe, clique sur Lancer un nouveau sondage : son nom est prêt, valide-le."
+msgid "On the team's card, click Start a new survey: a window opens, its name ready from the team's pattern. Start it."
+msgstr "Sur la carte de l'équipe, clique sur Lancer un nouveau sondage : une fenêtre s'ouvre, son nom prêt selon le nommage de l'équipe. Lance-le."
 
 msgid "A new survey"
 msgstr "Un nouveau sondage"
@@ -4919,3 +4919,27 @@ msgstr "%s : un nouveau compte a été activé immédiatement"
 
 msgid "%s: a new account awaits your activation"
 msgstr "%s : un nouveau compte attend ton activation"
+
+msgid "Start a survey"
+msgstr "Lancer un sondage"
+
+msgid "the team's settings"
+msgstr "les paramètres de l'équipe"
+
+msgid "From the pattern %s. Its tokens: %s the team, %s, %s (or %s), %s the last survey's number plus n. Change it in %s."
+msgstr "Selon le nommage %s. Ses motifs : %s l'équipe, %s, %s (ou %s), %s le numéro du dernier sondage plus n. Change-le dans %s."
+
+msgid "No pattern: set one in %s, the surveys are then named for you."
+msgstr "Aucun nommage : définis-en un dans %s, les sondages sont alors nommés pour toi."
+
+msgid "The survey's name is required."
+msgstr "Le nom du sondage est obligatoire."
+
+msgid "This team already has a survey with this name: change it."
+msgstr "Cette équipe a déjà un sondage de ce nom : change-le."
+
+msgid "Sorry, the survey could not be started: retry in a few minutes."
+msgstr "Désolé, le sondage n'a pas pu être lancé : réessaie dans quelques minutes."
+
+msgid "Start the survey"
+msgstr "Lancer le sondage"

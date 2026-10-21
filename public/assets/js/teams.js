@@ -1,9 +1,49 @@
 /**
- * A team's survey: closed (confirmed first) or reopened
+ * A team's survey: started (its name in a modal), closed (confirmed first) or reopened
  *
  * @namespace Teams
  */
 class Surveys {
+    /**
+     * A new survey, from Start a survey's modal: its name sent; an error said in the modal
+     */
+    start() {
+        const modal = $("#modal-start-survey");
+        const input = $("#start-survey-name");
+        const name = input.val().trim();
+        const teamId = Teams.starting;
+
+        modal.find(".help.is-danger").addClass('is-hidden');
+        input.removeClass('is-danger');
+        if (name === '') {
+            Surveys.startError('required');
+            return;
+        }
+
+        const button = modal.find("button.start").addClass('is-loading').prop('disabled', true);
+        $.ajax({
+            url: "/api/teams/" + teamId + "/surveys",
+            type: "POST",
+            data: JSON.stringify({name: name}),
+            contentType: "application/json; charset=utf-8"
+        }).done(function () {
+            window.location.href = "/views/teams?survey_op=created&updated_team=" + teamId;
+        }).fail(function (jqXHR) {
+            Surveys.startError([409, 429].includes(jqXHR.status) ? String(jqXHR.status) : 'other');
+            button.removeClass('is-loading').prop('disabled', false);
+        });
+    }
+
+    /**
+     * Start a survey's modal: an error under the name, the name focused
+     *
+     * @param {string} error required, 409 (the name taken), 429 (the day's limit), other
+     */
+    static startError(error) {
+        $('#modal-start-survey [data-error="' + error + '"]').removeClass('is-hidden');
+        $("#start-survey-name").addClass('is-danger').trigger('focus');
+    }
+
     revert(button) {
         this.patch(button, 0);
     }
@@ -47,8 +87,18 @@ class Teams {
             new Teams().favorite($(this));
         });
 
+        //--- Starting a survey: its name from the team's pattern, in the modal
         $("button.add-survey").click(function () {
-            window.location.href = "/views/teams/" + Teams.getTeamId($(this)) + "/surveys";
+            Teams.openStartSurvey($(this));
+        });
+        $("#modal-start-survey button.start").click(function () {
+            new Surveys().start();
+        });
+        $("#start-survey-name").keydown(function (e) {
+            if (e.which == 13) {
+                e.preventDefault();
+                new Surveys().start();
+            }
         });
 
         $("button.revert-survey").click(function () {
@@ -76,7 +126,7 @@ class Teams {
         });
         $("body").keydown(function (e) {
             if (e.which == 27) {
-                $("#modal-close-survey").removeClass('is-active');
+                $(".modal.is-active").removeClass('is-active');
             }
         });
 
@@ -97,6 +147,8 @@ class Teams {
                 Teams.flash(this, 'has-succeeded');
             }
         });
+
+        Teams.showUpdated();
 
         //--- The order of the cards
         $("#teams-sort").change(function () {
@@ -202,6 +254,47 @@ class Teams {
      * @param element
      * @returns {string}
      */
+    /**
+     * Start a survey's modal, for a card's button: the team, the next survey's name (selected: kept or retyped), the
+     * team's pattern and the link to its settings (or: no pattern)
+     *
+     * @param {jQuery} button The card's Start a survey, its data-survey-name and data-survey-pattern
+     */
+    static openStartSurvey(button) {
+        const modal = $("#modal-start-survey");
+        const teamId = Teams.getTeamId(button);
+        const pattern = button.attr('data-survey-pattern') || '';
+        Teams.starting = teamId;
+
+        $("#team-start-survey").text(button.closest('.team-card').find('.team-card-name').text().trim());
+        $("#start-survey-pattern-value").text(pattern);
+        $("#start-survey-pattern").toggleClass('is-hidden', pattern === '');
+        $("#start-survey-no-pattern").toggleClass('is-hidden', pattern !== '');
+        modal.find(".start-survey-settings").attr('href', '/views/teams/' + teamId + '#survey_pattern');
+        modal.find(".help.is-danger").addClass('is-hidden');
+        modal.find("button.start").removeClass('is-loading').prop('disabled', false);
+
+        const input = $("#start-survey-name").removeClass('is-danger').val(button.attr('data-survey-name') || '');
+        modal.addClass('is-active');
+        input.trigger('focus').trigger('select');
+    }
+
+    /**
+     * The card just updated (?updated_team=): scrolled into view if it isn't (just enough: the notice above may stay in
+     * view), its flash done by the CSS (.team-card.is-updated)
+     */
+    static showUpdated() {
+        const card = document.querySelector('.team-card.is-updated');
+        if (card === null || card.offsetParent === null) {
+            return;
+        }
+        const rect = card.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            card.scrollIntoView({block: 'nearest', behavior: reduced ? 'auto' : 'smooth'});
+        }
+    }
+
     static getTeamId(element) {
         return $(element).closest('.team-card').attr('data-id');
     }

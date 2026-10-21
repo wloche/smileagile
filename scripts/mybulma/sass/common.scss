@@ -1134,6 +1134,13 @@ img.screenshot {
 .team-card {
   margin-bottom: 0;
 }
+/* Start a survey's modal (teams.html): the pattern's tokens, quiet in the hint (Bulma's code is red, an error's color) */
+#start-survey-pattern code {
+  color: inherit;
+  font-size: 0.9em;
+  padding: 0.1em 0.3em;
+  white-space: nowrap;
+}
 .team-card {
   display: flex;
   flex-direction: column;
@@ -1143,8 +1150,24 @@ img.screenshot {
 .team-card.is-readonly {
   border-top-color: var(--bulma-border);
 }
+/* The card just updated (?updated_team=): a gentle flash, twice, then a quiet ring that stays; for who asked for less
+   motion, the ring only */
+@keyframes team-card-updated {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bulma-primary) 35%, transparent), var(--bulma-shadow);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--bulma-primary) 85%, transparent), var(--bulma-shadow);
+  }
+}
 .team-card.is-updated {
-  box-shadow: 0 0 0 3px var(--bulma-primary-light), var(--bulma-shadow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bulma-primary) 35%, transparent), var(--bulma-shadow);
+  animation: team-card-updated 1.2s ease-in-out 0.4s 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-card.is-updated {
+    animation: none;
+  }
 }
 .team-card-header {
   display: flex;

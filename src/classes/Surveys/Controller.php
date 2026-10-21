@@ -96,8 +96,10 @@ class Controller extends \Core\Controller
             throw new NotFound( "Team does not exist");
         }
 
-        //--- Its creator's daily limit (Users\Limits)
-        (new \Users\Limits($this->getModule('db')))->consume((int) $request->getAttribute('loggedUserId'), \Users\Limits::SURVEY);
+        //--- Its creator's daily limit (Users\Limits): checked now, counted once created (not a name taken)
+        $userId = (int) $request->getAttribute('loggedUserId');
+        $limits = new \Users\Limits($this->getModule('db'));
+        $limits->check($userId, \Users\Limits::SURVEY);
 
         /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
@@ -114,6 +116,7 @@ class Controller extends \Core\Controller
 
             throw $e;
         }
+        $limits->count($userId, \Users\Limits::SURVEY);
 
         $response->getBody()->write($newSurvey->toJson());
 

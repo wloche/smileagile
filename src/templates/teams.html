@@ -107,6 +107,43 @@ List the teams
     </div>
 </div>
 
+{#- Starting a survey: its name, from the team's pattern (on the card's button), editable; the errors in the modal -#}
+<div class="modal" id="modal-start-survey">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">{% trans "Start a survey" %}</p>
+            <button class="delete" type="button" aria-label="{% trans 'close' %}"></button>
+        </header>
+        <section class="modal-card-body">
+            <p class="mb-4"><strong id="team-start-survey"></strong></p>
+            <div class="field">
+                <label class="label" for="start-survey-name">{% trans "Survey's name" %}</label>
+                <div class="control">
+                    <input class="input" type="text" id="start-survey-name" maxlength="45" autocomplete="off">
+                </div>
+                {#- The errors, under the name -#}
+                <p class="help is-danger is-hidden" data-error="required">{% trans "The survey's name is required." %}</p>
+                <p class="help is-danger is-hidden" data-error="409">{% trans "This team already has a survey with this name: change it." %}</p>
+                <p class="help is-danger is-hidden" data-error="429">{% trans "You've reached today's limit of surveys: retry tomorrow." %}</p>
+                <p class="help is-danger is-hidden" data-error="other">{% trans "Sorry, the survey could not be started: retry in a few minutes." %}</p>
+                {#- The pattern's tokens, summed up: the team's settings list them all, with examples -#}
+                {% set settings_link %}<a class="start-survey-settings" href="#">{% trans "the team's settings" %}</a>{% endset %}
+                {% set pattern_hint %}{% trans "From the pattern %s. Its tokens: %s the team, %s, %s (or %s), %s the last survey's number plus n. Change it in %s." %}{% endset %}
+                <p class="help" id="start-survey-pattern">{{ pattern_hint|trim|format('<code id="start-survey-pattern-value"></code>', '<code>%%TEAM%%</code>', '<code>%%YEAR%%</code>', '<code>%%WEEK%%</code>', '<code>%%WEEK-1%%</code>', '<code>%%LAST+n%%</code>', settings_link|trim)|raw }}</p>
+                {% set no_pattern_hint %}{% trans "No pattern: set one in %s, the surveys are then named for you." %}{% endset %}
+                <p class="help is-hidden" id="start-survey-no-pattern">{{ no_pattern_hint|trim|format(settings_link|trim)|raw }}</p>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <div class="buttons">
+                <button class="button start is-primary" type="button">{% trans "Start the survey" %}</button>
+                <button class="button cancel" type="button">{% trans "Cancel" %}</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
 <div class="level teams-toolbar">
     <div class="level-left">
         <p class="subtitle is-5">{% trans "Morale, surveys and the next step of each of your teams" %}</p>

@@ -57,6 +57,21 @@ final class Limits
      */
     public function consume(int $userId, string $action): void
     {
+        $this->check($userId, $action);
+        $this->count($userId, $action);
+    }
+
+    /**
+     * Refused over the day's limit, not counted yet: the action may still fail (f.e. a survey's name taken), then
+     * {@see count()} once done
+     *
+     * @param int $userId
+     * @param string $action {@see self::DAILY}
+     *
+     * @throws TooManyRequests The day's limit reached
+     */
+    public function check(int $userId, string $action): void
+    {
         if ($this->isAdministrator($userId)) {
             return;
         }
@@ -64,6 +79,19 @@ final class Limits
         $limit = self::DAILY[$action];
         if ($this->getTodayCount($userId, $action) >= $limit) {
             throw new TooManyRequests("Daily limit reached: $limit {$action}s a day, retry tomorrow");
+        }
+    }
+
+    /**
+     * One more action done today (not counted for a users' administrator)
+     *
+     * @param int $userId
+     * @param string $action {@see self::DAILY}
+     */
+    public function count(int $userId, string $action): void
+    {
+        if ($this->isAdministrator($userId)) {
+            return;
         }
 
         $this->db->prepare('insert into user_daily_count (user_id, action, day, count) values (:user_id, :action, CURDATE(), 1)

@@ -111,9 +111,9 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
         {#- 3. Start a survey and share it -#}
         <section class="box docs-section" id="add-survey">
             <h2 class="title is-3"><span class="docs-step">3</span> {{ step_survey|trim }}</h2>
-            <p>{% trans "On the team's card, click Start a new survey: its name is ready, submit it." %}</p>
+            <p>{% trans "On the team's card, click Start a new survey: a window opens, its name ready from the team's pattern. Start it." %}</p>
             {% set alt %}{% trans "A new survey" %}{% endset %}
-            {{ docs.shot('survey-new', [363, 363], alt|trim, shots_language) }}
+            {{ docs.shot('survey-new', [510, 510], alt|trim, shots_language) }}
 
             <h3 class="title is-4" id="share-survey">{% trans "Share the survey" %}</h3>
             <p>{% trans "Back on My teams, the card shows the open survey: copy its vote link and share it with your team, in your chat or during a sprint ceremony." %}</p>

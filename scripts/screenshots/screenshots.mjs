@@ -196,10 +196,13 @@ const shots = {
     },
     // A survey, from its creation to its closing: a real one on Phoenix, deleted afterwards
     survey: async () => {
-        await open(`/views/teams/${ids.team}/surveys`);
-        await capture('survey-new', '#button-submit');
-        await evaluate(`document.querySelector('#button-submit').click()`);
-        await sleep(3000); // Created, back to My teams
+        await open('/views/teams');
+        await demoOnly(['phoenix']);
+        await evaluate(`document.querySelector('.team-card[data-name="phoenix"] .add-survey').click()`);
+        await sleep(800); // The modal, its name selected
+        await capture('survey-new', '#modal-start-survey .modal-card', '#modal-start-survey .modal-card');
+        await evaluate(`document.querySelector('#modal-start-survey button.start').click()`);
+        await sleep(3000); // Created, My teams reloaded
         const uuid = await evaluate(`document.querySelector('.team-card[data-name="phoenix"] .close-survey')?.dataset.uuid`);
         if (!uuid) {
             throw new Error('The survey was not created');
