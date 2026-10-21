@@ -5,7 +5,8 @@ zips/
 # .DS_Store files
 .DS_Store
 # Ignore temp or generated folder
-logs/
+/logs/*
+!/logs/.gitkeep
 /cache/*
 /docs/coverage-report/*
 /docs/php/*
@@ -48,3 +49,18 @@ logs/
 
 # AWS Elastic Beanstalk CLI installer (separate git clone)
 /scripts/aws-elastic-beanstalk-cli-setup/
+
+# Secrets and credentials: the environment files (not their templates), the keys and certificates
+.env
+.env.*
+*.env
+!*.dist
+!*.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python caches (scripts/aws/mail-forward)
+__pycache__/
+*.pyc
