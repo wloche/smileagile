@@ -105,7 +105,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:140
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
-#: /tmp/cache/i18n/layout.html.php:334 /tmp/cache/i18n/teams.html.php:590
+#: /tmp/cache/i18n/layout.html.php:334 /tmp/cache/i18n/teams.html.php:673
 #: src/classes/Guest/ViewsController.php:60
 msgid "Documentation"
 msgstr ""
@@ -166,7 +166,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
 #: /tmp/cache/i18n/layout.html.php:501 src/classes/Admin/ApiController.php:43
-#: src/classes/Core/Locale.php:242
+#: src/classes/Core/Locale.php:244
 msgid "by"
 msgstr ""
 
@@ -843,7 +843,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:171
 #: /tmp/cache/i18n/guest.home.html.php:244
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:147
-#: /tmp/cache/i18n/teams.html.php:580 src/classes/Guest/ViewsController.php:78
+#: /tmp/cache/i18n/teams.html.php:663 src/classes/Guest/ViewsController.php:78
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -2548,7 +2548,7 @@ msgid "Terms and conditions"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:89
-#: src/classes/Teams/ViewsController.php:161
+#: src/classes/Teams/ViewsController.php:187
 msgid "Create a team"
 msgstr ""
 
@@ -2642,7 +2642,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:384
 msgid ""
-"On the team's card, click Start a new survey: its name is ready, submit it."
+"On the team's card, click Start a new survey: a window opens, its name ready "
+"from the team's pattern. Start it."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:390
@@ -2886,8 +2887,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:362
 #: /tmp/cache/i18n/teams.comments.html.php:120
-#: /tmp/cache/i18n/teams.html.php:405 /tmp/cache/i18n/teams.morale.html.php:91
-#: src/classes/Teams/ViewsController.php:96
+#: /tmp/cache/i18n/teams.html.php:488 /tmp/cache/i18n/teams.morale.html.php:91
+#: src/classes/Teams/ViewsController.php:101
 msgid "My teams"
 msgstr ""
 
@@ -2999,8 +3000,7 @@ msgstr ""
 msgid "Usual range"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:226 /tmp/cache/i18n/survey.html.php:129
-#: /tmp/cache/i18n/survey.html.php:143
+#: /tmp/cache/i18n/morale.html.php:226
 msgid "Survey"
 msgstr ""
 
@@ -3118,7 +3118,7 @@ msgstr ""
 msgid "Sorry, an error occurred when updating this department."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:91 /tmp/cache/i18n/survey.html.php:107
+#: /tmp/cache/i18n/organization.html.php:91
 #: /tmp/cache/i18n/team.export-import.html.php:91
 #: /tmp/cache/i18n/team.html.php:111 /tmp/cache/i18n/teams.html.php:218
 #: /tmp/cache/i18n/teams.html.php:261 /tmp/cache/i18n/user.html.php:123
@@ -3198,18 +3198,17 @@ msgstr ""
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:284
-#: /tmp/cache/i18n/survey.html.php:267 /tmp/cache/i18n/team.html.php:491
-#: /tmp/cache/i18n/teams.html.php:292 /tmp/cache/i18n/user.html.php:667
-#: /tmp/cache/i18n/user.html.php:680
+#: /tmp/cache/i18n/organization.html.php:284 /tmp/cache/i18n/team.html.php:491
+#: /tmp/cache/i18n/teams.html.php:292 /tmp/cache/i18n/teams.html.php:375
+#: /tmp/cache/i18n/user.html.php:667 /tmp/cache/i18n/user.html.php:680
 #: /tmp/cache/i18n/users.forgotten-password.html.php:117
 msgid "Cancel"
 msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:289
-#: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/survey.html.php:274
-#: /tmp/cache/i18n/team.html.php:496 /tmp/cache/i18n/user.html.php:672
-#: /tmp/cache/i18n/user.html.php:729 /tmp/cache/i18n/users.auth.html.php:178
+#: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/team.html.php:496
+#: /tmp/cache/i18n/user.html.php:672 /tmp/cache/i18n/user.html.php:729
+#: /tmp/cache/i18n/users.auth.html.php:178
 #: /tmp/cache/i18n/users.forgotten-password.html.php:122
 #: /tmp/cache/i18n/users.reset-password.html.php:232
 #: /tmp/cache/i18n/users.sub-auth.html.php:137
@@ -3218,13 +3217,13 @@ msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:104
 #: /tmp/cache/i18n/organizations-card.html.php:262
-#: /tmp/cache/i18n/teams-card.html.php:211 /tmp/cache/i18n/teams.html.php:371
+#: /tmp/cache/i18n/teams-card.html.php:211 /tmp/cache/i18n/teams.html.php:454
 msgid "Above the usual range"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:111
 #: /tmp/cache/i18n/organizations-card.html.php:266
-#: /tmp/cache/i18n/teams-card.html.php:218 /tmp/cache/i18n/teams.html.php:375
+#: /tmp/cache/i18n/teams-card.html.php:218 /tmp/cache/i18n/teams.html.php:458
 msgid "Below the usual range"
 msgstr ""
 
@@ -3264,7 +3263,7 @@ msgid "%d teams"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:252
-#: /tmp/cache/i18n/teams.html.php:382
+#: /tmp/cache/i18n/teams.html.php:465
 msgid "Fewer than 3 votes"
 msgstr ""
 
@@ -3273,7 +3272,7 @@ msgid "No team yet: attach teams in its settings."
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:313
-#: /tmp/cache/i18n/teams-card.html.php:538
+#: /tmp/cache/i18n/teams-card.html.php:546
 #: /tmp/cache/i18n/teams.comments.html.php:130
 msgid "Morale"
 msgstr ""
@@ -3301,7 +3300,7 @@ msgid "All departments (admin)"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.html.php:139
-#: /tmp/cache/i18n/teams.html.php:460
+#: /tmp/cache/i18n/teams.html.php:543
 msgid "Admin"
 msgstr ""
 
@@ -3431,64 +3430,6 @@ msgstr ""
 msgid "Report an issue"
 msgstr ""
 
-#: /tmp/cache/i18n/survey.html.php:99 /tmp/cache/i18n/teams.html.php:210
-msgid "You are not allowed to update this survey!"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:104 /tmp/cache/i18n/teams.html.php:215
-msgid "Sorry, an error occurred when updating this survey."
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:114
-#, php-format
-msgid "There is already one opened survey."
-msgid_plural "There are already %count% opened surveys."
-msgstr[0] ""
-msgstr[1] ""
-
-#: /tmp/cache/i18n/survey.html.php:121
-msgid "Click to see the survey:"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:133 /tmp/cache/i18n/survey.html.php:147
-msgid "Votes #"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:195 /tmp/cache/i18n/users.auth.html.php:78
-#: /tmp/cache/i18n/users.forgotten-password.html.php:78
-#: /tmp/cache/i18n/users.reset-password.html.php:129
-#: /tmp/cache/i18n/users.signup.html.php:364
-#: /tmp/cache/i18n/users.sub-auth.html.php:67
-msgid ""
-"Sorry, an error occurred. Please, contact your admin for some investigation "
-"and/or try in a few minutes!"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:201
-msgid "This survey already exist. Please, try another name."
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:207
-msgid "You've reached today's limit of surveys: retry tomorrow."
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:214
-msgid "Create a survey for this team."
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:221
-msgid "The survey name is is required."
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:228 /tmp/cache/i18n/user.html.php:537
-#: /tmp/cache/i18n/user.html.php:565
-msgid "Team"
-msgstr ""
-
-#: /tmp/cache/i18n/survey.html.php:247
-msgid "Survey's name"
-msgstr ""
-
 #: /tmp/cache/i18n/team.export-import.html.php:78
 #: /tmp/cache/i18n/team.html.php:82
 msgid ""
@@ -3590,7 +3531,7 @@ msgid ": will be replaced by the last found index, incremented"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:143
-msgid ": will be replaced by the last found index, incremented twice"
+msgid ": will be replaced by the last found index, incremented by n"
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:150
@@ -3772,31 +3713,31 @@ msgstr ""
 msgid "Closed"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:464
+#: /tmp/cache/i18n/teams-card.html.php:468
 msgid "Start a new survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:474
+#: /tmp/cache/i18n/teams-card.html.php:478
 msgid "Reopen the last survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:478
+#: /tmp/cache/i18n/teams-card.html.php:482
 msgid "Reopen"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:490
+#: /tmp/cache/i18n/teams-card.html.php:494
 msgid "No survey yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:507
+#: /tmp/cache/i18n/teams-card.html.php:515
 msgid "Start the first survey"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:528
+#: /tmp/cache/i18n/teams-card.html.php:536
 msgid "Add the team to your list"
 msgstr ""
 
-#: /tmp/cache/i18n/teams-card.html.php:544
+#: /tmp/cache/i18n/teams-card.html.php:552
 #: /tmp/cache/i18n/teams.morale.html.php:101
 msgid "All comments"
 msgstr ""
@@ -3865,12 +3806,20 @@ msgstr ""
 msgid "The survey has been reopened."
 msgstr ""
 
+#: /tmp/cache/i18n/teams.html.php:210
+msgid "You are not allowed to update this survey!"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:215
+msgid "Sorry, an error occurred when updating this survey."
+msgstr ""
+
 #: /tmp/cache/i18n/teams.html.php:227
 #, php-format
 msgid "Your session has expired, please log in to try again: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:274
+#: /tmp/cache/i18n/teams.html.php:274 /tmp/cache/i18n/teams.html.php:309
 msgid "close"
 msgstr ""
 
@@ -3878,83 +3827,127 @@ msgstr ""
 msgid "Are you sure to close the current survey for the following team?"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:303
+#: /tmp/cache/i18n/teams.html.php:305
+msgid "Start a survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:317
+msgid "Survey's name"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:326
+msgid "the team's settings"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:333
+#, php-format
+msgid ""
+"From the pattern %s. Its tokens: %s the team, %s, %s (or %s), %s the last "
+"survey's number plus n. Change it in %s."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:343
+#, php-format
+msgid "No pattern: set one in %s, the surveys are then named for you."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:351
+msgid "The survey's name is required."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:355
+msgid "This team already has a survey with this name: change it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:359
+msgid "You've reached today's limit of surveys: retry tomorrow."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:363
+msgid "Sorry, the survey could not be started: retry in a few minutes."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:371
+msgid "Start the survey"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:386
 msgid "Morale, surveys and the next step of each of your teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:317 /tmp/cache/i18n/teams.html.php:327
-#: /tmp/cache/i18n/teams.html.php:564 /tmp/cache/i18n/teams.html.php:570
+#: /tmp/cache/i18n/teams.html.php:400 /tmp/cache/i18n/teams.html.php:410
+#: /tmp/cache/i18n/teams.html.php:647 /tmp/cache/i18n/teams.html.php:653
 msgid "New team"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:341
+#: /tmp/cache/i18n/teams.html.php:424
 msgid "Your departments:"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:409
+#: /tmp/cache/i18n/teams.html.php:492
 msgid "Mine"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:426
+#: /tmp/cache/i18n/teams.html.php:509
 msgid "Teams from my teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:430
+#: /tmp/cache/i18n/teams.html.php:513
 msgid "Teammates"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:456
+#: /tmp/cache/i18n/teams.html.php:539
 msgid "All teams (admin)"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:476
+#: /tmp/cache/i18n/teams.html.php:559
 msgid "Sort the teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:480
+#: /tmp/cache/i18n/teams.html.php:563
 msgid "Needs action first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:484
+#: /tmp/cache/i18n/teams.html.php:567
 msgid "Latest activity first"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:488
+#: /tmp/cache/i18n/teams.html.php:571
 msgid "By name"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:546
+#: /tmp/cache/i18n/teams.html.php:629
 msgid "Welcome to SmileAgile!"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:549
+#: /tmp/cache/i18n/teams.html.php:632
 msgid ""
 "Create your first team, then a survey per sprint: its link to share, the "
 "votes are anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:553
+#: /tmp/cache/i18n/teams.html.php:636
 msgid ""
 "New here? The Scrum Master's guide walks you through it, from your first "
 "team to your first retrospective."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:651
+#: /tmp/cache/i18n/teams.html.php:734
 #, php-format
 msgid ""
 "Make sure your teammates check <em>'%s'</em> in their profiles and you are "
 "using the same domain name in your emails."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:657 /tmp/cache/i18n/user.html.php:363
+#: /tmp/cache/i18n/teams.html.php:740 /tmp/cache/i18n/user.html.php:363
 msgid "I allow my peers to manage my teams"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:663
+#: /tmp/cache/i18n/teams.html.php:746
 msgid "There are no shared teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:684
+#: /tmp/cache/i18n/teams.html.php:767
 msgid ""
 "As an administrator, you see the other users' teams: you can change their "
 "settings (the gear), Export/Import included; their owners act on their "
@@ -4143,6 +4136,10 @@ msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:502
 msgid "User is NOT active."
+msgstr ""
+
+#: /tmp/cache/i18n/user.html.php:537 /tmp/cache/i18n/user.html.php:565
+msgid "Team"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:552 /tmp/cache/i18n/user.html.php:623
@@ -4421,6 +4418,16 @@ msgstr ""
 #: /tmp/cache/i18n/users.account-workflow.html.php:257
 #, php-format
 msgid "Your account is already active. You can proceed and Log in: %s."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:78
+#: /tmp/cache/i18n/users.forgotten-password.html.php:78
+#: /tmp/cache/i18n/users.reset-password.html.php:129
+#: /tmp/cache/i18n/users.signup.html.php:364
+#: /tmp/cache/i18n/users.sub-auth.html.php:67
+msgid ""
+"Sorry, an error occurred. Please, contact your admin for some investigation "
+"and/or try in a few minutes!"
 msgstr ""
 
 #: /tmp/cache/i18n/users.auth.html.php:83
@@ -4744,104 +4751,104 @@ msgstr ""
 msgid "Departments Administrator"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:307
 msgid "January"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:307
 msgid "February"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:307
 msgid "March"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:307
 msgid "April"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305 src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:307 src/classes/Core/Locale.php:330
 msgid "May"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:307
 msgid "June"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "July"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "August"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "September"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "October"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "November"
 msgstr ""
 
-#: src/classes/Core/Locale.php:306
+#: src/classes/Core/Locale.php:308
 msgid "December"
 msgstr ""
 
-#: src/classes/Core/Locale.php:310
+#: src/classes/Core/Locale.php:312
 #, php-format
 msgid "%1$s %2$d, %3$d"
 msgstr ""
 
-#: src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:330
 msgid "Jan"
 msgstr ""
 
-#: src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:330
 msgid "Feb"
 msgstr ""
 
-#: src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:330
 msgid "Mar"
 msgstr ""
 
-#: src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:330
 msgid "Apr"
 msgstr ""
 
-#: src/classes/Core/Locale.php:328
+#: src/classes/Core/Locale.php:330
 msgid "Jun"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Jul"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Aug"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Sep"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Oct"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Nov"
 msgstr ""
 
-#: src/classes/Core/Locale.php:329
+#: src/classes/Core/Locale.php:331
 msgid "Dec"
 msgstr ""
 
-#: src/classes/Core/Locale.php:333
+#: src/classes/Core/Locale.php:335
 #, php-format
 msgid "%1$s %2$d"
 msgstr ""

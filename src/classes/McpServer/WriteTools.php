@@ -150,9 +150,10 @@ class WriteTools
             throw new ToolCallException('The survey name is too long: ' . self::MAX_NAME_LENGTH . ' characters maximum');
         }
 
-        //--- The user's daily limit, as in the app (Users\Limits)
+        //--- The user's daily limit, as in the app (Users\Limits): checked now, counted once created (not a name taken)
+        $limits = new \Users\Limits($this->db);
         try {
-            (new \Users\Limits($this->db))->consume($this->access->getUserId(), \Users\Limits::SURVEY);
+            $limits->check($this->access->getUserId(), \Users\Limits::SURVEY);
         } catch (\Core\Exception\TooManyRequests $e) {
             throw new ToolCallException($e->getMessage());
         }
@@ -165,6 +166,7 @@ class WriteTools
             }
             throw $e;
         }
+        $limits->count($this->access->getUserId(), \Users\Limits::SURVEY);
 
         $this->log('create_survey', (int) $survey->getId(), $teamId);
 

@@ -22,7 +22,8 @@ use Users\Limits;
  *
  * What an account can create (Users\Limits):
  * - an auto-activated account owns 3 teams until an administrator confirms it (the user's page: Confirm), then more
- * - every account: the day's teams, surveys (429 over the limit); not the users' administrators
+ * - every account: the day's teams, surveys (429 over the limit; a survey refused, its name taken, not counted); not
+ *   the users' administrators
  * - My teams: a limit reached is said, its buttons (New team, Start a survey) disabled with the reason as their title
  *
  * Fixtures: a Scrum Master with a `user-limits-test-` email, auto-activated, and its teams `user-limits-test-`, deleted
@@ -130,6 +131,24 @@ class UserLimitsTest extends IntegrationTest
     }
 
     /**
+     * A survey refused (its name taken: 409) isn't counted: only the ones created
+     */
+    #[Test]
+    public function duplicateSurveyNotCounted(): void
+    {
+        $user = self::createUser('duplicate');
+        $jwt = self::jwt($user->getId());
+        $team = json_decode((string) self::postTeam($jwt, 'duplicate')->getBody(), true);
+        $post = fn () => self::guest()->post('/api/teams/' . $team['team_id'] . '/surveys', ['headers' => ['Cookie' => 'token=' . $jwt], 'json' => ['name' => self::PREFIX . 'sprint 1']]);
+
+        $this->assertEquals(201, $post()->getStatusCode());
+        $this->assertEquals(1, self::todayCount($user->getId(), Limits::SURVEY));
+        $this->assertEquals(409, $post()->getStatusCode());
+        $this->assertEquals(409, $post()->getStatusCode());
+        $this->assertEquals(1, self::todayCount($user->getId(), Limits::SURVEY), 'The duplicates not counted');
+    }
+
+    /**
      * The users' administrators: no daily limits, nothing counted
      */
     #[Test]
@@ -164,7 +183,8 @@ class UserLimitsTest extends IntegrationTest
             $this->assertStringContainsString('<button type="button" class="button is-primary new-team" ' . $title($team) . '>', $page);
         }
 
-        $buttons = preg_match_all('/<button type="button" class="button is-primary add-survey"([^>]*)>/', $page, $matches);
+        //--- Start a survey: its name and its pattern for the modal, then disabled with the reason, or not
+        $buttons = preg_match_all('/<button type="button" class="button is-primary add-survey" data-survey-name="[^"]*" data-survey-pattern="[^"]*"([^>]*)>/', $page, $matches);
         $disabled = count(array_filter($matches[1], static fn (string $attributes) => $attributes !== ''));
         if ($survey === null) {
             $this->assertEquals(0, $disabled, 'Start a survey enabled');

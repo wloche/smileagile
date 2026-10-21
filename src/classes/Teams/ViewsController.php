@@ -92,6 +92,11 @@ class ViewsController extends \Core\Controller\Views
             array_merge($mine, $administered, $shared)
         ));
 
+        //--- Start a survey (its modal): the next survey's name, from the team's pattern and its last survey
+        foreach ($mine as $team) {
+            $team->setAttribute('next_survey_name', self::nextSurveyName($team, $cards[$team->getId()]['last'] ?? null));
+        }
+
         $this->getModule('view')->render($response, 'teams.html', [
             'page_title'   => _('My teams'),
             'teams'        => self::sortByAction($mine, $cards),
@@ -109,6 +114,27 @@ class ViewsController extends \Core\Controller\Views
         ]);
 
         return $response;
+    }
+
+    /**
+     * The next survey's name, from the team's pattern (Surveys\SurveyPattern) and its last survey: none without a
+     * pattern, or with an unknown token
+     *
+     * @param Entity $team
+     * @param array|null $last Its last survey, its name ({@see Dashboard::getCards()})
+     *
+     * @return string
+     */
+    public static function nextSurveyName(Entity $team, ?array $last): string
+    {
+        if (trim($team->getSurveyPattern()) === '') {
+            return '';
+        }
+        try {
+            return trim((new \Surveys\SurveyPattern($team, $last ? new \Surveys\Entity(['team_id' => $team->getId(), 'name' => $last['name']]) : null))->getProcessed());
+        } catch (Runtime $e) {
+            return '';
+        }
     }
 
     /**

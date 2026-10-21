@@ -12,7 +12,6 @@ use Core\Routes\Abstracts;
 use Teams\ViewsController as TeamsViewsController;
 use Teams\ApiController as TeamsApiController;
 
-use Surveys\ViewsController as SurveysViewsController;
 use Surveys\Controller      as SurveysApiController;
 
 use Votes\ViewsController as VotesViewsController;
@@ -45,11 +44,6 @@ class Routes extends Abstracts
         /* @uses \Teams\ViewsController::exportImport() */
         $group->get('/teams/{team_id:[0-9]+}/exportImport', TeamsViewsController::class . ':exportImport')
             ->setArgument('permission', 'teams.canUpdateOwn');
-
-        //- Surveys management (hence based on the team resource to fetch the ownership)
-        /* @uses \Surveys\ViewsController::form() */
-        $group->get('/teams/{team_id:[0-9]+}/surveys', SurveysViewsController::class . ':form')
-            ->setArgument('permission', 'teams.surveys.canCreateOwn');
 
         /* @uses VotesViewsController::comments() */
         $group->get('/teams/{team_id:[0-9]+}/comments', VotesViewsController::class . ':comments')
