@@ -210,6 +210,10 @@ the privacy, the troubleshooting
             <pre class="docs-code" {{ copy_labels|trim|raw }}>/mcp__smileagile__prepare_retrospective Phoenix</pre>
             <h3 class="title is-4">{% trans "Resources" %}</h3>
             <p>{% trans "A team's morale chart, as an image, and this documentation." %}</p>
+            <h3 class="title is-4">{% trans "Skills" %}</h3>
+            {% set skills_hint %}{% trans "Teach your assistant a method, f.e. a minute-by-minute retrospective script or SMART action items, from your teams' data: %s." %}{% endset %}
+            {% set skills_link %}<a href="{{ url_for('guest.skillsStepByStep') }}">{% trans "AI skills: Step by step" %}</a>{% endset %}
+            <p>{{ skills_hint|trim|format(skills_link|trim)|raw }}</p>
         </section>
 
         {#- 5. A sprint with your AI assistant -#}

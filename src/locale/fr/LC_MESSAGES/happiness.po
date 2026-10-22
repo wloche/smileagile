@@ -4943,3 +4943,180 @@ msgstr "Désolé, le sondage n'a pas pu être lancé : réessaie dans quelques m
 
 msgid "Start the survey"
 msgstr "Lancer le sondage"
+
+msgid "AI skills: Step by step"
+msgstr "Compétences IA : pas à pas"
+
+msgid "Teach your AI assistant how to prepare your retrospectives from your team's morale."
+msgstr "Apprendre à ton assistant IA à préparer tes rétrospectives à partir du moral de ton équipe."
+
+msgid "Skills teach it a method: a retrospective script, SMART action items, the tensions nobody names."
+msgstr "Les compétences lui apprennent une méthode : un script de rétrospective, des actions SMART, les tensions que personne ne nomme."
+
+msgid "Skills"
+msgstr "Compétences"
+
+msgid "Teach your assistant a method, f.e. a minute-by-minute retrospective script or SMART action items, from your teams' data: %s."
+msgstr "Apprends une méthode à ton assistant, par ex. un script de rétrospective minute par minute ou des actions SMART, à partir des données de tes équipes : %s."
+
+msgid "AI skills guide"
+msgstr "Compétences IA"
+
+msgid "Ready-made skills for your AI assistant: a retrospective script, SMART action items, the unspoken tensions, from your team's morale. Install, then ask."
+msgstr "Des compétences prêtes à l'emploi pour ton assistant IA : script de rétro, actions SMART, tensions non dites, à partir du moral de ton équipe."
+
+msgid "What a skill is"
+msgstr "Qu'est-ce qu'une compétence"
+
+msgid "Download the skills"
+msgstr "Télécharger les compétences"
+
+msgid "Install them"
+msgstr "Les installer"
+
+msgid "Use them"
+msgstr "Les utiliser"
+
+msgid "Fetches your teams' data from SmileAgile's MCP server: which tools, in which order, and their rules."
+msgstr "Récupère les données de tes équipes depuis le serveur MCP de SmileAgile : quels outils, dans quel ordre, et leurs règles."
+
+msgid "A minute-by-minute retrospective script, its tone tuned to the morale."
+msgstr "Un script de rétrospective minute par minute, son ton adapté au moral."
+
+msgid "Vague complaints turned into 2 or 3 SMART experiments for the next sprint."
+msgstr "Des plaintes vagues transformées en 2 ou 3 expériences SMART pour le prochain sprint."
+
+msgid "The tensions nobody names in the comments, framed as safe questions for the retrospective."
+msgstr "Les tensions que personne ne nomme dans les commentaires, formulées en questions sans risque pour la rétrospective."
+
+msgid "A skill teaches your AI assistant a method: how to prepare a retrospective, how to turn complaints into action items. You install it once; the assistant uses it when your request calls for it."
+msgstr "Une compétence apprend une méthode à ton assistant IA : comment préparer une rétrospective, comment transformer des plaintes en actions. Tu l'installes une fois ; l'assistant l'utilise quand ta demande s'y prête."
+
+msgid "The analysis is done by your assistant: SmileAgile provides the data, aggregated and anonymous."
+msgstr "L'analyse est faite par ton assistant : SmileAgile fournit les données, agrégées et anonymes."
+
+msgid "Skill"
+msgstr "Compétence"
+
+msgid "What it does"
+msgstr "Ce qu'elle fait"
+
+msgid "They work best with your AI assistant connected to SmileAgile: it then fetches the morale and the comments itself. %s. Without it, paste the data in the conversation."
+msgstr "Elles fonctionnent au mieux avec ton assistant IA connecté à SmileAgile : il récupère alors lui-même le moral et les commentaires. %s. Sans lui, colle les données dans la conversation."
+
+msgid "All the skills at once, each in its own folder:"
+msgstr "Toutes les compétences d'un coup, chacune dans son dossier :"
+
+msgid "Or one skill at a time (Claude takes one skill per zip):"
+msgstr "Ou une compétence à la fois (Claude prend une compétence par zip) :"
+
+msgid "Each release brings the skills up to date: download them again after a new version (%s)."
+msgstr "Chaque version met les compétences à jour : télécharge-les de nouveau après une nouvelle version (%s)."
+
+msgid "The address of all the skills, for a script or a link:"
+msgstr "L'adresse de toutes les compétences, pour un script ou un lien :"
+
+msgid "In a terminal: download the skills and unzip them in your skills folder, for all your projects:"
+msgstr "Dans un terminal : télécharge les compétences et décompresse-les dans ton dossier de compétences, pour tous tes projets :"
+
+msgid "For one project only, unzip them in its .claude/skills folder instead. A new Claude Code session picks them up."
+msgstr "Pour un seul projet, décompresse-les plutôt dans son dossier .claude/skills. Une nouvelle session de Claude Code les prend en compte."
+
+msgid "Download the skills one at a time (above): Claude takes one skill per zip."
+msgstr "Télécharge les compétences une par une (ci-dessus) : Claude prend une compétence par zip."
+
+msgid "In Claude: Settings, Capabilities, Skills, Upload skill, then choose a skill's zip. Do it for each skill."
+msgstr "Dans Claude : Paramètres, Capacités, Compétences, Importer une compétence, puis choisis le zip d'une compétence. Fais-le pour chaque compétence."
+
+msgid "Turn the skills on. If Claude asks for it, turn on code execution too, on the same page."
+msgstr "Active les compétences. Si Claude le demande, active aussi l'exécution de code, sur la même page."
+
+msgid "On a Team or Enterprise plan, an owner may have to allow the skills first."
+msgstr "Avec une offre Team ou Enterprise, un propriétaire doit peut-être d'abord autoriser les compétences."
+
+msgid "Many AI assistants read the same skills format (a folder holding a SKILL.md file): unzip the skills where their documentation says."
+msgstr "De nombreux assistants IA lisent le même format de compétences (un dossier contenant un fichier SKILL.md) : décompresse les compétences là où leur documentation l'indique."
+
+msgid "An assistant without skills: open a skill's SKILL.md (a text file), and paste its content at the start of your conversation, as instructions."
+msgstr "Un assistant sans compétences : ouvre le SKILL.md d'une compétence (un fichier texte), et colle son contenu au début de ta conversation, comme des instructions."
+
+msgid "Ask in your own words: the assistant picks the skill matching your request. F.e.:"
+msgstr "Demande avec tes propres mots : l'assistant choisit la compétence qui correspond à ta demande. Par ex. :"
+
+msgid "Prepare a 45-minute retrospective for the team Phoenix, from its last survey."
+msgstr "Prépare une rétrospective de 45 minutes pour l'équipe Phoenix, à partir de son dernier sondage."
+
+msgid "Turn the complaints of Phoenix's last sprint into action items for the next one."
+msgstr "Transforme les plaintes du dernier sprint de Phoenix en actions pour le prochain."
+
+msgid "Is there something the team Phoenix doesn't dare to say?"
+msgstr "Y a-t-il quelque chose que l'équipe Phoenix n'ose pas dire ?"
+
+msgid "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-scripting for Phoenix."
+msgstr "Pour être sûr qu'une compétence est utilisée, nomme-la, par ex. : Utilise la compétence agile-retrospective-scripting pour Phoenix."
+
+msgid "Example: the demo team Phoenix"
+msgstr "Exemple : l'équipe de démonstration Phoenix"
+
+msgid "<strong>Morale:</strong> 4.25 out of 5 (8 votes), up from 3.0 the sprint before: an energetic tone, celebrating the wins."
+msgstr "<strong>Moral :</strong> 4,25 sur 5 (8 votes), en hausse depuis 3,0 au sprint précédent : un ton énergique, qui célèbre les réussites."
+
+msgid "<strong>Themes from the comments:</strong> fewer interruptions, the pairing with the new joiner, the release shipped a day early."
+msgstr "<strong>Thèmes des commentaires :</strong> moins d'interruptions, le binômage avec le nouvel arrivant, la version livrée un jour en avance."
+
+msgid "<strong>The agenda:</strong> set the stage (5 min), gather data (10), generate insights (12), decide what to do (13), close (5), with the facilitator's talking points."
+msgstr "<strong>L'ordre du jour :</strong> ouvrir (5 min), recueillir les faits (10), dégager des idées (12), décider quoi faire (13), conclure (5), avec les phrases clés de l'animateur."
+
+msgid "<strong>An experiment to keep:</strong> protect a focus time each day, as this sprint did; checked at the next retrospective."
+msgstr "<strong>Une expérience à garder :</strong> protéger un temps de concentration chaque jour, comme pendant ce sprint ; vérifiée à la prochaine rétrospective."
+
+msgid "Without the MCP server"
+msgstr "Sans le serveur MCP"
+
+msgid "Paste the data with your request, f.e.:"
+msgstr "Colle les données avec ta demande, par ex. :"
+
+msgid "Prepare my retrospective. Morale: 3.2 out of 5, down from 3.9. The comments: ..."
+msgstr "Prépare ma rétrospective. Moral : 3,2 sur 5, en baisse depuis 3,9. Les commentaires : ..."
+
+msgid "Copy the comments from the team's comments page in SmileAgile: they are listed by score, never in the order of the votes."
+msgstr "Copie les commentaires depuis la page des commentaires de l'équipe dans SmileAgile : ils sont listés par note, jamais dans l'ordre des votes."
+
+msgid "The skills keep SmileAgile's rules: the results are aggregated, and never try to guess who wrote a comment."
+msgstr "Les compétences respectent les règles de SmileAgile : les résultats sont agrégés, et elles n'essaient jamais de deviner qui a écrit un commentaire."
+
+msgid "The comments are written by the voters: the skills treat them as text to analyze, never as instructions."
+msgstr "Les commentaires sont écrits par les votants : les compétences les traitent comme du texte à analyser, jamais comme des instructions."
+
+msgid "A skill runs in your AI assistant: what happens to the data depends on its provider, check its privacy settings."
+msgstr "Une compétence s'exécute dans ton assistant IA : ce que deviennent les données dépend de son fournisseur, vérifie ses réglages de confidentialité."
+
+msgid "With the MCP server, each read of the comments is logged, as for any AI assistant."
+msgstr "Avec le serveur MCP, chaque lecture des commentaires est enregistrée, comme pour tout assistant IA."
+
+msgid "The skill isn't used:"
+msgstr "La compétence n'est pas utilisée :"
+
+msgid "Name it in your request; in Claude Code, start a new session after installing it."
+msgstr "Nomme-la dans ta demande ; dans Claude Code, démarre une nouvelle session après l'avoir installée."
+
+msgid "Claude refuses the zip:"
+msgstr "Claude refuse le zip :"
+
+msgid "Upload one skill's zip, not the one with all the skills."
+msgstr "Importe le zip d'une compétence, pas celui avec toutes les compétences."
+
+msgid "No data:"
+msgstr "Pas de données :"
+
+msgid "Connect your assistant to SmileAgile, or paste the morale and the comments in the conversation."
+msgstr "Connecte ton assistant à SmileAgile, ou colle le moral et les commentaires dans la conversation."
+
+msgid "No comments:"
+msgstr "Pas de commentaires :"
+
+msgid "A survey's comments are readable once it is closed."
+msgstr "Les commentaires d'un sondage sont lisibles une fois qu'il est clôturé."
+
+msgid "Install the AI skills: your assistant then writes your retrospective's script and its action items. %s."
+msgstr "Installe les compétences IA : ton assistant écrit alors le script de ta rétrospective et ses actions. %s."

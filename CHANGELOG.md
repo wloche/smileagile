@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1069]: AWS: receive and answer the smileagile.io emails by @wloche | DevOps, documentation, messages
 - [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
 - [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
+- [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
 
 ### Changed
 - [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users

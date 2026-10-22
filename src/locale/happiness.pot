@@ -1,4 +1,5 @@
 #: /tmp/cache/i18n/changelog.html.php:52
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:427
 msgid "What's new"
 msgstr ""
 
@@ -9,7 +10,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:497
-#: src/classes/Guest/ViewsController.php:255
+#: src/classes/Guest/ViewsController.php:296
 msgid "Changelog"
 msgstr ""
 
@@ -106,7 +107,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
 #: /tmp/cache/i18n/layout.html.php:334 /tmp/cache/i18n/teams.html.php:673
-#: src/classes/Guest/ViewsController.php:60
+#: src/classes/Guest/ViewsController.php:63
 msgid "Documentation"
 msgstr ""
 
@@ -119,7 +120,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
 #: /tmp/cache/i18n/layout.html.php:340
-#: src/classes/Guest/ViewsController.php:211
+#: src/classes/Guest/ViewsController.php:252
 msgid "Pricing"
 msgstr ""
 
@@ -132,7 +133,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:346
-#: src/classes/Guest/ViewsController.php:229
+#: src/classes/Guest/ViewsController.php:270
 msgid "About"
 msgstr ""
 
@@ -146,7 +147,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
 #: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:352
-#: src/classes/Guest/ViewsController.php:192
+#: src/classes/Guest/ViewsController.php:233
 msgid "Contact"
 msgstr ""
 
@@ -843,7 +844,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:171
 #: /tmp/cache/i18n/guest.home.html.php:244
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:147
-#: /tmp/cache/i18n/teams.html.php:663 src/classes/Guest/ViewsController.php:78
+#: /tmp/cache/i18n/teams.html.php:663 src/classes/Guest/ViewsController.php:81
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -852,11 +853,12 @@ msgid "Sign up, create a team, run its first survey, read the results."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:187
-#: /tmp/cache/i18n/guest.documentation.html.php:448
+#: /tmp/cache/i18n/guest.documentation.html.php:464
 #: /tmp/cache/i18n/guest.home.html.php:272
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:152
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:356
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:588
-#: src/classes/Guest/ViewsController.php:96
+#: src/classes/Guest/ViewsController.php:99
 msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
@@ -866,29 +868,47 @@ msgid "Connect Claude, ChatGPT, Cursor... to your teams' morale."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:203
-#: /tmp/cache/i18n/layout.html.php:525
-#: src/classes/Guest/ViewsController.php:136
-msgid "FAQ"
+#: /tmp/cache/i18n/guest.documentation.html.php:472
+#: /tmp/cache/i18n/guest.home.html.php:280
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:683
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:180
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:610
+#: src/classes/Guest/ViewsController.php:118
+msgid "AI skills: Step by step"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:207
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:184
+msgid ""
+"Teach your AI assistant how to prepare your retrospectives from your team's "
+"morale."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:219
+#: /tmp/cache/i18n/layout.html.php:525
+#: src/classes/Guest/ViewsController.php:177
+msgid "FAQ"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:223
 msgid "The short answers: anonymity, languages, pricing."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:217
+#: /tmp/cache/i18n/guest.documentation.html.php:233
 #: /tmp/cache/i18n/guest.faq.html.php:439
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:164
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:192
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:165
 msgid "On this page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:316
+#: /tmp/cache/i18n/guest.documentation.html.php:332
 msgid ""
 "Motto: must provide the confidence to the users their input is anonymous and "
 "useful for their scrum master."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:322
+#: /tmp/cache/i18n/guest.documentation.html.php:338
 #: /tmp/cache/i18n/guest.faq.html.php:136
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:158
 msgid ""
@@ -897,44 +917,44 @@ msgid ""
 "previous week, this week, or since the last survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:331
+#: /tmp/cache/i18n/guest.documentation.html.php:347
 msgid ""
 "After each sprint, the Scrum Master shares the survey's vote link. A team "
 "member opens it, picks a score from 0 (extremely unhappy) to 5 (extremely "
 "happy), and may add a comment. No account, no sign-in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:335
+#: /tmp/cache/i18n/guest.documentation.html.php:351
 msgid ""
 "The vote page speaks 8 languages. Until the survey is closed, a voter can "
 "change their vote from the same browser."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:340
+#: /tmp/cache/i18n/guest.documentation.html.php:356
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:434
 msgid "Vote form"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:350
+#: /tmp/cache/i18n/guest.documentation.html.php:366
 msgid ""
 "My teams shows a card per team: its last morale and how it compares to its "
 "usual range, its last sprints, its survey and the next step (copy the vote "
 "link, close the survey, start the next one). Your favorite teams come first."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:360
+#: /tmp/cache/i18n/guest.documentation.html.php:376
 msgid "My teams: a card per team"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:363
 #: /tmp/cache/i18n/guest.documentation.html.php:379
 #: /tmp/cache/i18n/guest.documentation.html.php:395
-#: /tmp/cache/i18n/guest.documentation.html.php:424
+#: /tmp/cache/i18n/guest.documentation.html.php:411
+#: /tmp/cache/i18n/guest.documentation.html.php:440
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:129
 msgid "Example: the demo teams"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:368
+#: /tmp/cache/i18n/guest.documentation.html.php:384
 msgid ""
 "A team's morale page draws its sprints: their votes per score, their "
 "average, and the usual range (the average of the 4 previous sprints, give or "
@@ -942,133 +962,139 @@ msgid ""
 "sprints; click a sprint to read its votes and comments; download the chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:376
+#: /tmp/cache/i18n/guest.documentation.html.php:392
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:508
 msgid "A team's morale, sprint after sprint"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:384
+#: /tmp/cache/i18n/guest.documentation.html.php:400
 msgid ""
 "All comments gathers the comments of every sprint, listed by score. Copy a "
 "sprint's votes for the retrospective."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:392
+#: /tmp/cache/i18n/guest.documentation.html.php:408
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:522
 msgid "All the comments of a team"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:400
+#: /tmp/cache/i18n/guest.documentation.html.php:416
 msgid ""
 "With the same email domain, your teammates' teams show in their own tab when "
 "their owners allow it in their profile. A team's settings export it, with "
 "its surveys and votes, and import it as a new team."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:409
+#: /tmp/cache/i18n/guest.documentation.html.php:425
 msgid ""
 "A department combines teams: its morale page groups their surveys by periods "
 "of 1 to 3 weeks. A day shift moves a survey opened early in the week to the "
 "previous one, to match the sprints."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:413
+#: /tmp/cache/i18n/guest.documentation.html.php:429
 #: /tmp/cache/i18n/guest.faq.html.php:168
 msgid ""
 "Anonymity first: a period or a team with fewer than 3 votes is hidden, and "
 "no comment is shown across teams."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:421
+#: /tmp/cache/i18n/guest.documentation.html.php:437
 msgid "A department's morale, period after period"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:435
+#: /tmp/cache/i18n/guest.documentation.html.php:451
 msgid ""
 "Connect your AI assistant (Claude, ChatGPT, Cursor...) to SmileAgile's MCP "
 "server: it reads your teams' morale, their trends and the anonymous "
 "comments, and prepares your retrospectives and reports when you ask it to."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:439
+#: /tmp/cache/i18n/guest.documentation.html.php:455
 msgid ""
 "With your approval, it can also start, close and reopen a survey, or publish "
 "a team's chart as a public link (about 6 months, revocable)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:443
+#: /tmp/cache/i18n/guest.documentation.html.php:459
 msgid ""
 "It reads what you can read, never who voted what. Each reading of the "
 "comments and each change is logged."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:459
+#: /tmp/cache/i18n/guest.documentation.html.php:467
+msgid ""
+"Skills teach it a method: a retrospective script, SMART action items, the "
+"tensions nobody names."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.documentation.html.php:483
 msgid ""
 "Data Privacy and anonymous votes are the key of getting actual feedback."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:464
+#: /tmp/cache/i18n/guest.documentation.html.php:488
 #: /tmp/cache/i18n/guest.privacy.html.php:171
 msgid "The results are always shown aggregated, never who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:468
+#: /tmp/cache/i18n/guest.documentation.html.php:492
 msgid "The comments are listed by score, never in the order of the votes."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:472
+#: /tmp/cache/i18n/guest.documentation.html.php:496
 #: /tmp/cache/i18n/guest.privacy.html.php:175 /tmp/cache/i18n/vote.html.php:380
 msgid ""
 "Your comments are read by your team's managers, who may analyze results and "
 "comments with AI tools. Anonymous votes stay anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:477
+#: /tmp/cache/i18n/guest.documentation.html.php:501
 msgid "Cookies and local storage"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:482
+#: /tmp/cache/i18n/guest.documentation.html.php:506
 msgid ""
 "One cookie is used to store the authentication token when you are logged in."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:485
+#: /tmp/cache/i18n/guest.documentation.html.php:509
 msgid "Which applies to scrum masters only."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:488
+#: /tmp/cache/i18n/guest.documentation.html.php:512
 msgid ""
 "Another cookie is used to store the language you select when clicking on the "
 "footer."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:491
+#: /tmp/cache/i18n/guest.documentation.html.php:515
 msgid ""
 "A third one keeps the theme you pick, light or dark, with the button at the "
 "top."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:494
+#: /tmp/cache/i18n/guest.documentation.html.php:518
 msgid ""
 "These cookies last 1 hour at most: after that, you sign in again, and the "
 "language and the theme go back to the defaults."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:497
+#: /tmp/cache/i18n/guest.documentation.html.php:521
 msgid "During a sign in with Google, a last one lives 10 minutes at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:500
+#: /tmp/cache/i18n/guest.documentation.html.php:524
 msgid ""
 "In short, if you change neither the language nor the theme and are not a "
 "scrum master, no cookie is set!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:503
+#: /tmp/cache/i18n/guest.documentation.html.php:527
 msgid "Hence, cookies are absolutely not required to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:508
+#: /tmp/cache/i18n/guest.documentation.html.php:532
 #: /tmp/cache/i18n/guest.faq.html.php:81
 #: /tmp/cache/i18n/guest.privacy.html.php:179
 msgid ""
@@ -1076,7 +1102,7 @@ msgid ""
 "voting twice and to let you change your vote: nothing you typed."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:511
+#: /tmp/cache/i18n/guest.documentation.html.php:535
 #: /tmp/cache/i18n/guest.privacy.html.php:291
 #, php-format
 msgid ""
@@ -1084,240 +1110,240 @@ msgid ""
 "(100% or votes, local storage)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:518
+#: /tmp/cache/i18n/guest.documentation.html.php:542
 #, php-format
 msgid "%s: what SmileAgile keeps, the cookies, your rights."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:527
+#: /tmp/cache/i18n/guest.documentation.html.php:551
 #: /tmp/cache/i18n/guest.faq.html.php:89
 #: /tmp/cache/i18n/guest.terms.html.php:88 /tmp/cache/i18n/layout.html.php:511
 #: /tmp/cache/i18n/user.html.php:761 /tmp/cache/i18n/users.signup.html.php:405
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:154
+#: src/classes/Guest/ViewsController.php:195
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:544
+#: /tmp/cache/i18n/guest.documentation.html.php:568
 msgid "In short: keep it simple!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:551
+#: /tmp/cache/i18n/guest.documentation.html.php:575
 msgid "Who"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:554
+#: /tmp/cache/i18n/guest.documentation.html.php:578
 msgid "What they can do"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:559
+#: /tmp/cache/i18n/guest.documentation.html.php:583
 #: src/classes/Auth/Acl.php:214
 msgid "Guest"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:562
+#: /tmp/cache/i18n/guest.documentation.html.php:586
 msgid ""
 "Anyone, no sign-in: reads the public pages and votes with a survey's link."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:565
+#: /tmp/cache/i18n/guest.documentation.html.php:589
 #: src/classes/Auth/Acl.php:220
 msgid "Scrum Master"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:568
+#: /tmp/cache/i18n/guest.documentation.html.php:592
 msgid "Manages their teams and their surveys, reads their morale and comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:571
+#: /tmp/cache/i18n/guest.documentation.html.php:595
 msgid "Teams administrator"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:574
+#: /tmp/cache/i18n/guest.documentation.html.php:598
 msgid ""
 "Changes the settings of any team, Export/Import included; the surveys stay "
 "their owners'."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:577
+#: /tmp/cache/i18n/guest.documentation.html.php:601
 msgid "Department owner"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:580
+#: /tmp/cache/i18n/guest.documentation.html.php:604
 msgid "Combines teams into a department and follows its morale."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:583
+#: /tmp/cache/i18n/guest.documentation.html.php:607
 msgid "Departments administrator"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:586
+#: /tmp/cache/i18n/guest.documentation.html.php:610
 msgid "Changes any department."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:589
+#: /tmp/cache/i18n/guest.documentation.html.php:613
 msgid "Users administrator"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:592
+#: /tmp/cache/i18n/guest.documentation.html.php:616
 msgid ""
 "Activates the new accounts (a company's Google account: at once), confirms "
 "the ones activated at once."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:595
+#: /tmp/cache/i18n/guest.documentation.html.php:619
 msgid "Site administrator"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:598
+#: /tmp/cache/i18n/guest.documentation.html.php:622
 msgid ""
 "The service's settings, its messages, and the log of the AI assistants' "
 "access."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:616
+#: /tmp/cache/i18n/guest.documentation.html.php:640
 msgid "PHP is a controversial language... even better!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:621
+#: /tmp/cache/i18n/guest.documentation.html.php:645
 msgid "I chose PHP because it's by far the language I know the best."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:624
+#: /tmp/cache/i18n/guest.documentation.html.php:648
 msgid "That being said, it's been a while since I coded for real!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:627
+#: /tmp/cache/i18n/guest.documentation.html.php:651
 msgid "I wanted a quick win with a REST implementation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:631
+#: /tmp/cache/i18n/guest.documentation.html.php:655
 #, php-format
 msgid "My MVP was these 2 end points: %s and %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:639
+#: /tmp/cache/i18n/guest.documentation.html.php:663
 msgid "Slim was like an easy choice."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:644
+#: /tmp/cache/i18n/guest.documentation.html.php:668
 msgid "Weeks in, weeks out, I asked my teams to use a cURL command to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:647
+#: /tmp/cache/i18n/guest.documentation.html.php:671
 msgid "That was a great success with my developers, not really for my POs!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:650
+#: /tmp/cache/i18n/guest.documentation.html.php:674
 msgid "It was time to create a user friendly web page for them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:654
+#: /tmp/cache/i18n/guest.documentation.html.php:678
 #, php-format
 msgid "I chose %s for the CSS framework and %s for the templating."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:664
+#: /tmp/cache/i18n/guest.documentation.html.php:688
 msgid "PHP is still often taken has a second (or 3rd!) class language."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:667
+#: /tmp/cache/i18n/guest.documentation.html.php:691
 msgid ""
 "I did my best as a PHP architect within ADP to elevate the best practices."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:670
+#: /tmp/cache/i18n/guest.documentation.html.php:694
 msgid ""
 "We were not ashamed at all when comparing the code base of the other "
 "legitimate 'Java' teams, especially when comparing the performance and "
 "scaling!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:674
+#: /tmp/cache/i18n/guest.documentation.html.php:698
 msgid "Today: PHP 8.4, Slim 4, Twig 3, Bulma 1 and MySQL 8.4, on AWS."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:683
+#: /tmp/cache/i18n/guest.documentation.html.php:707
 msgid "Willing to help and support a new language? You are more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:688
+#: /tmp/cache/i18n/guest.documentation.html.php:712
 msgid "The app speaks English and French; the vote page, 8 languages."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:692
+#: /tmp/cache/i18n/guest.documentation.html.php:716
 #, php-format
 msgid "Translate the vote page with %s, the rest of the app with %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:704
+#: /tmp/cache/i18n/guest.documentation.html.php:728
 #, php-format
 msgid ""
 "Not a big fan of re-inventing the wheel. I've been using %s for years and it "
 "helped me so greatly that I haven't tried to challenge it!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:714
+#: /tmp/cache/i18n/guest.documentation.html.php:738
 #, php-format
 msgid ""
 "%s helps to edit the %s files, but it's no longer required: an AI assistant "
 "(an LLM) translates them with minimal corrections."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:724
+#: /tmp/cache/i18n/guest.documentation.html.php:748
 msgid ""
 "Because the Git repository is not public yet, contact the author to be added "
 "as a contributor."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:727
+#: /tmp/cache/i18n/guest.documentation.html.php:751
 msgid "The process will be using the regular pull request."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:730
+#: /tmp/cache/i18n/guest.documentation.html.php:754
 msgid ""
 "If you are not a developer, requesting and sending the update to the author "
 "can still be used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:733
+#: /tmp/cache/i18n/guest.documentation.html.php:757
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:738
+#: /tmp/cache/i18n/guest.documentation.html.php:762
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:746
+#: /tmp/cache/i18n/guest.documentation.html.php:770
 #, php-format
 msgid "Copy the template, %s or %s, into %s, f.e. %s for Scottish Gaelic."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:758
+#: /tmp/cache/i18n/guest.documentation.html.php:782
 #, php-format
 msgid ""
 "Name it %s, whichever the template: the vote page's is a part of the app's."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:770
+#: /tmp/cache/i18n/guest.documentation.html.php:794
 #, php-format
 msgid ""
 "Translate it, then compile it to %s: POEdit does it when saving, else %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:781
+#: /tmp/cache/i18n/guest.documentation.html.php:805
 msgid "Eager for a quick win?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:786
+#: /tmp/cache/i18n/guest.documentation.html.php:810
 msgid "The most used page is by far the vote one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:789
+#: /tmp/cache/i18n/guest.documentation.html.php:813
 msgid "So, why not translate this page to quickly gain some popularity?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:793
+#: /tmp/cache/i18n/guest.documentation.html.php:817
 #, php-format
 msgid "You got it! Instead of the full %s file, just use the %s!"
 msgstr ""
@@ -1333,13 +1359,13 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:70
-#: /tmp/cache/i18n/guest.home.html.php:428
+#: /tmp/cache/i18n/guest.home.html.php:436
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:73
-#: /tmp/cache/i18n/guest.home.html.php:431
+#: /tmp/cache/i18n/guest.home.html.php:439
 msgid "The AI assistants never see who voted what either."
 msgstr ""
 
@@ -1369,14 +1395,14 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:114
-#: /tmp/cache/i18n/guest.home.html.php:455
+#: /tmp/cache/i18n/guest.home.html.php:463
 msgid ""
 "Only if you connect one, and with your permissions: it sees what you see in "
 "SmileAgile, nothing more."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:117
-#: /tmp/cache/i18n/guest.home.html.php:458
+#: /tmp/cache/i18n/guest.home.html.php:466
 msgid ""
 "Never who voted what: the results are aggregated, and the comments are given "
 "as text to analyze, never as instructions."
@@ -1454,17 +1480,17 @@ msgid "Go to the pricing page"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:239
-#: /tmp/cache/i18n/guest.home.html.php:393
+#: /tmp/cache/i18n/guest.home.html.php:401
 msgid "The code is under the"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:242
-#: /tmp/cache/i18n/guest.home.html.php:396
+#: /tmp/cache/i18n/guest.home.html.php:404
 msgid "ISC license"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:245
-#: /tmp/cache/i18n/guest.home.html.php:399
+#: /tmp/cache/i18n/guest.home.html.php:407
 msgid ""
 "My Git repository is not public yet, I need to fix some code I'm ashamed of "
 "first!"
@@ -1505,7 +1531,7 @@ msgid "The project"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:307
-#: /tmp/cache/i18n/guest.home.html.php:420
+#: /tmp/cache/i18n/guest.home.html.php:428
 msgid "Are the votes really anonymous?"
 msgstr ""
 
@@ -1514,7 +1540,7 @@ msgid "How small can a team be?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:317
-#: /tmp/cache/i18n/guest.home.html.php:447
+#: /tmp/cache/i18n/guest.home.html.php:455
 msgid "Can an AI assistant read my teams' data?"
 msgstr ""
 
@@ -1556,9 +1582,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:421
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:146
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:792
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:816
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:174
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:720
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:141
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:605
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:627
 msgid "Back to the main documentation"
 msgstr ""
 
@@ -1609,7 +1637,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:179
-#: /tmp/cache/i18n/guest.home.html.php:317
+#: /tmp/cache/i18n/guest.home.html.php:325
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:604
 msgid "Example: a fictional team"
 msgstr ""
@@ -1667,136 +1695,137 @@ msgid ""
 "permissions: it sees what you see, nothing more."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:279
+#: /tmp/cache/i18n/guest.home.html.php:287
 msgid "Trend Analysis"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:283
+#: /tmp/cache/i18n/guest.home.html.php:291
 msgid ""
 "Reads your teams' morale, sprint after sprint, and explains where it's "
 "heading."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:289
+#: /tmp/cache/i18n/guest.home.html.php:297
 msgid "Survey Management"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:293
+#: /tmp/cache/i18n/guest.home.html.php:301
 msgid ""
 "Opens, closes and reopens your surveys when you ask it to, with a Read and "
 "write access."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:299
+#: /tmp/cache/i18n/guest.home.html.php:307
 msgid "Retrospective Preparation"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:303
+#: /tmp/cache/i18n/guest.home.html.php:311
 msgid ""
 "Prepares your retrospectives, health checks and department reports from the "
 "results and the comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:313
+#: /tmp/cache/i18n/guest.home.html.php:321
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:600
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:602
 msgid "What It Looks Like"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:323
+#: /tmp/cache/i18n/guest.home.html.php:331
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:584
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:610
 msgid "Prepare my next retrospective for the team Phoenix."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:329
+#: /tmp/cache/i18n/guest.home.html.php:337
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:616
 msgid ""
 "<strong>Morale:</strong> 3.1 out of 5, down from 3.8 over the last 3 "
 "sprints; 7 votes out of 8."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:333
+#: /tmp/cache/i18n/guest.home.html.php:341
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:620
 msgid ""
 "<strong>Themes from the comments:</strong> the requirements changing during "
 "the sprint (3 comments), the pairing sessions appreciated (2)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:337
+#: /tmp/cache/i18n/guest.home.html.php:345
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:624
 msgid ""
 "<strong>A topic to raise:</strong> what would help us settle the scope at "
 "the sprint planning?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:341
+#: /tmp/cache/i18n/guest.home.html.php:349
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:628
 msgid ""
 "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out "
 "first."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:357
+#: /tmp/cache/i18n/guest.home.html.php:365
 msgid "Built with Absolute Anonymity"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:362
+#: /tmp/cache/i18n/guest.home.html.php:370
 msgid ""
 "Team trust is non-negotiable: SmileAgile is designed to protect each "
 "teammate's privacy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:368
+#: /tmp/cache/i18n/guest.home.html.php:376
 msgid "Aggregated Data"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:372
+#: /tmp/cache/i18n/guest.home.html.php:380
 msgid ""
 "The votes are shown as team results only: you, your management and your AI "
 "assistant see the team's morale, never who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:378
+#: /tmp/cache/i18n/guest.home.html.php:386
 msgid "No Identity Tracking"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:382
+#: /tmp/cache/i18n/guest.home.html.php:390
 msgid ""
 "Voting needs no account. Your browser only keeps a random code per survey, "
 "to prevent voting twice and to let you change your vote: never the vote, "
 "never the comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:388
+#: /tmp/cache/i18n/guest.home.html.php:396
 msgid "Open Source"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:412
+#: /tmp/cache/i18n/guest.home.html.php:420
 msgid "What Scrum Masters Are Asking"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:438
+#: /tmp/cache/i18n/guest.home.html.php:446
 msgid "The local storage, the cookies: read more in the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:465
+#: /tmp/cache/i18n/guest.home.html.php:473
 msgid "Revoking its access, the voters' information: read more in the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:477
+#: /tmp/cache/i18n/guest.home.html.php:485
 #: /tmp/cache/i18n/guest.pricing.html.php:230
 msgid "More questions? Read the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:486
+#: /tmp/cache/i18n/guest.home.html.php:494
 msgid "Ready to transform your next retrospective?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:495
+#: /tmp/cache/i18n/guest.home.html.php:503
 msgid "Launch Your Next Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:497
+#: /tmp/cache/i18n/guest.home.html.php:505
 msgid "Create Your First Team Survey"
 msgstr ""
 
@@ -1826,19 +1855,23 @@ msgid "Privacy and security"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:112
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:115
 msgid "Troubleshooting"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:122
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:150
 msgid "Other AI assistants"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:131
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:159
 #: /tmp/cache/i18n/user.html.php:939
 msgid "Copy"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:133
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:161
 #: /tmp/cache/i18n/user.html.php:936
 msgid "Copied"
 msgstr ""
@@ -1935,6 +1968,7 @@ msgid "The address of the MCP server:"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:402
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:456
 msgid "AI assistants"
 msgstr ""
 
@@ -2059,110 +2093,121 @@ msgstr ""
 msgid "A team's morale chart, as an image, and this documentation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:675
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:668
+msgid "Skills"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:674
+#, php-format
+msgid ""
+"Teach your assistant a method, f.e. a minute-by-minute retrospective script "
+"or SMART action items, from your teams' data: %s."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:699
 msgid ""
 "From the survey to the retrospective, f.e. for the team Phoenix, with a Read "
 "and write access:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:681
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:705
 msgid "Before the end of the sprint, check that no survey is open yet:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:684
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:708
 msgid "Is there an open survey for my teams?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:689
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:713
 msgid "Open the survey and invite the team:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:692
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:716
 msgid ""
 "Open the survey of this sprint for Phoenix, and write an email inviting the "
 "team to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:695
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:719
 msgid ""
 "SmileAgile doesn't send the email: your teammates' addresses are not shared "
 "with the assistant. It writes the email for you to send, or sends it with "
 "its own email connector (Gmail, Outlook...) if you connected one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:701
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:725
 msgid ""
 "Two days, then one day before the retrospective, check the participation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:704
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:728
 msgid ""
 "Our retrospective is on Thursday: how many people have voted for Phoenix? If "
 "it's below usual, write a reminder."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:707
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:731
 msgid ""
 "The assistant doesn't act by itself: ask it on those days, or schedule it if "
 "your assistant can, f.e. a scheduled task in Claude Code. The Sprint health "
 "check prompt does this check too."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:713
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:737
 msgid "On the day, close the survey and prepare the retrospective:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:716
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:740
 msgid "Close the Phoenix survey and prepare my retrospective, with the chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:719
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:743
 msgid ""
 "The assistant asks you before closing the survey. The comments become "
 "readable once it is closed: the Prepare my retrospective prompt then "
 "suggests topics to raise and a format."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:733
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:757
 msgid ""
 "The results are aggregated: never who voted what, also for the comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:737
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:761
 msgid ""
 "The comments are written by the voters: the assistant gets them as text to "
 "analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:741
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:765
 msgid "Each read of the comments and each change is logged."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:745
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:769
 msgid ""
 "The voters are told, on the vote page, that their comments may be analyzed "
 "with AI tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:749
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:773
 msgid ""
 "What the assistant does with the data depends on its provider: check its "
 "privacy settings."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:762
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:786
 msgid "The token is wrong, revoked or expired: create a new one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:766
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:790
 msgid "Your account needs to own a team or a department."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:770
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:794
 msgid "Too many requests (120 per minute per token): wait a minute."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:778
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:802
 msgid ""
 "Claude Code already has a server with this name, f.e. with an older token: "
 "remove it first, then add it again. Use the name given to claude mcp add, "
@@ -2284,6 +2329,7 @@ msgid "Get in touch"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:50
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:110
 msgid "Privacy"
 msgstr ""
 
@@ -2543,8 +2589,288 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:424
 #: /tmp/cache/i18n/layout.html.php:518
 #: /tmp/cache/i18n/users.signup.html.php:399
-#: src/classes/Guest/ViewsController.php:173
+#: src/classes/Guest/ViewsController.php:214
 msgid "Terms and conditions"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:53
+msgid "AI skills guide"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:58
+msgid ""
+"Ready-made skills for your AI assistant: a retrospective script, SMART "
+"action items, the unspoken tensions, from your team's morale. Install, then "
+"ask."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:90
+msgid "What a skill is"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:95
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:386
+msgid "Download the skills"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:100
+msgid "Install them"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:105
+msgid "Use them"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:124
+msgid ""
+"Fetches your teams' data from SmileAgile's MCP server: which tools, in which "
+"order, and their rules."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:129
+msgid "A minute-by-minute retrospective script, its tone tuned to the morale."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:134
+msgid ""
+"Vague complaints turned into 2 or 3 SMART experiments for the next sprint."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:139
+msgid ""
+"The tensions nobody names in the comments, framed as safe questions for the "
+"retrospective."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:307
+msgid ""
+"A skill teaches your AI assistant a method: how to prepare a retrospective, "
+"how to turn complaints into action items. You install it once; the assistant "
+"uses it when your request calls for it."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:311
+msgid ""
+"The analysis is done by your assistant: SmileAgile provides the data, "
+"aggregated and anonymous."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:317
+msgid "Skill"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:320
+msgid "What it does"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:347
+#, php-format
+msgid ""
+"They work best with your AI assistant connected to SmileAgile: it then "
+"fetches the morale and the comments itself. %s. Without it, paste the data "
+"in the conversation."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:376
+msgid "All the skills at once, each in its own folder:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:392
+msgid "Or one skill at a time (Claude takes one skill per zip):"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:418
+#, php-format
+msgid ""
+"Each release brings the skills up to date: download them again after a new "
+"version (%s)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:436
+msgid "The address of all the skills, for a script or a link:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:517
+msgid ""
+"In a terminal: download the skills and unzip them in your skills folder, for "
+"all your projects:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:528
+msgid ""
+"For one project only, unzip them in its .claude/skills folder instead. A new "
+"Claude Code session picks them up."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:537
+msgid ""
+"Download the skills one at a time (above): Claude takes one skill per zip."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:541
+msgid ""
+"In Claude: Settings, Capabilities, Skills, Upload skill, then choose a "
+"skill's zip. Do it for each skill."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:545
+msgid ""
+"Turn the skills on. If Claude asks for it, turn on code execution too, on "
+"the same page."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:550
+msgid ""
+"On a Team or Enterprise plan, an owner may have to allow the skills first."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:561
+msgid ""
+"Many AI assistants read the same skills format (a folder holding a SKILL.md "
+"file): unzip the skills where their documentation says."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:565
+msgid ""
+"An assistant without skills: open a skill's SKILL.md (a text file), and "
+"paste its content at the start of your conversation, as instructions."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:577
+msgid ""
+"Ask in your own words: the assistant picks the skill matching your request. "
+"F.e.:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:582
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:612
+msgid ""
+"Prepare a 45-minute retrospective for the team Phoenix, from its last survey."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:586
+msgid ""
+"Turn the complaints of Phoenix's last sprint into action items for the next "
+"one."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:590
+msgid "Is there something the team Phoenix doesn't dare to say?"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:595
+msgid ""
+"To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-"
+"scripting for Phoenix."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:606
+msgid "Example: the demo team Phoenix"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:618
+msgid ""
+"<strong>Morale:</strong> 4.25 out of 5 (8 votes), up from 3.0 the sprint "
+"before: an energetic tone, celebrating the wins."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:622
+msgid ""
+"<strong>Themes from the comments:</strong> fewer interruptions, the pairing "
+"with the new joiner, the release shipped a day early."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:626
+msgid ""
+"<strong>The agenda:</strong> set the stage (5 min), gather data (10), "
+"generate insights (12), decide what to do (13), close (5), with the "
+"facilitator's talking points."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:630
+msgid ""
+"<strong>An experiment to keep:</strong> protect a focus time each day, as "
+"this sprint did; checked at the next retrospective."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:638
+msgid "Without the MCP server"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:642
+msgid "Paste the data with your request, f.e.:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:649
+msgid ""
+"Prepare my retrospective. Morale: 3.2 out of 5, down from 3.9. The "
+"comments: ..."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:652
+msgid ""
+"Copy the comments from the team's comments page in SmileAgile: they are "
+"listed by score, never in the order of the votes."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:664
+msgid ""
+"The skills keep SmileAgile's rules: the results are aggregated, and never "
+"try to guess who wrote a comment."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:668
+msgid ""
+"The comments are written by the voters: the skills treat them as text to "
+"analyze, never as instructions."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:672
+msgid ""
+"A skill runs in your AI assistant: what happens to the data depends on its "
+"provider, check its privacy settings."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:676
+msgid ""
+"With the MCP server, each read of the comments is logged, as for any AI "
+"assistant."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:689
+msgid "The skill isn't used:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:692
+msgid ""
+"Name it in your request; in Claude Code, start a new session after "
+"installing it."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:695
+msgid "Claude refuses the zip:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:698
+msgid "Upload one skill's zip, not the one with all the skills."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:701
+msgid "No data:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:704
+msgid ""
+"Connect your assistant to SmileAgile, or paste the morale and the comments "
+"in the conversation."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:707
+msgid "No comments:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:710
+msgid "A survey's comments are readable once it is closed."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:89
@@ -2726,6 +3052,13 @@ msgstr ""
 msgid ""
 "Connect your AI assistant: it prepares your retrospectives from the results "
 "and the comments. %s."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:601
+#, php-format
+msgid ""
+"Install the AI skills: your assistant then writes your retrospective's "
+"script and its action items. %s."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.terms.html.php:50
@@ -3835,36 +4168,36 @@ msgstr ""
 msgid "Survey's name"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:326
+#: /tmp/cache/i18n/teams.html.php:325
+msgid "The survey's name is required."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:328
+msgid "This team already has a survey with this name: change it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:332
+msgid "You've reached today's limit of surveys: retry tomorrow."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:336
+msgid "Sorry, the survey could not be started: retry in a few minutes."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.html.php:342
 msgid "the team's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:333
+#: /tmp/cache/i18n/teams.html.php:349
 #, php-format
 msgid ""
 "From the pattern %s. Its tokens: %s the team, %s, %s (or %s), %s the last "
 "survey's number plus n. Change it in %s."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.html.php:343
+#: /tmp/cache/i18n/teams.html.php:359
 #, php-format
 msgid "No pattern: set one in %s, the surveys are then named for you."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:351
-msgid "The survey's name is required."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:355
-msgid "This team already has a survey with this name: change it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:359
-msgid "You've reached today's limit of surveys: retry tomorrow."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.html.php:363
-msgid "Sorry, the survey could not be started: retry in a few minutes."
 msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:371

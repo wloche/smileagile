@@ -1,0 +1,228 @@
+{#
+The agent skills' guide, step by step: what a skill is, the download, installing them, using them, the privacy, the
+troubleshooting
+- The skills: skills/<name>/SKILL.md, zipped by scripts/source/skills-zip.sh (/skills.zip, versioned by asset())
+- The documentation's look (guest.documentation.html): a table of contents sticky on a desktop (guest.documentation.js),
+  jump links on a phone; a tab per AI assistant, the commands with a copy button (guest.documentation.js)
+#}
+{% set no_page_header = true %}
+{% set seo_label %}{% trans "AI skills guide" %}{% endset %}
+{% set og_description %}{% trans "Ready-made skills for your AI assistant: a retrospective script, SMART action items, the unspoken tensions, from your team's morale. Install, then ask." %}{% endset %}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script defer src="{{ asset('/assets/js/guest.documentation.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% set section_what %}{% trans "What a skill is" %}{% endset %}
+{% set section_download %}{% trans "Download the skills" %}{% endset %}
+{% set section_install %}{% trans "Install them" %}{% endset %}
+{% set section_use %}{% trans "Use them" %}{% endset %}
+{% set section_privacy %}{% trans "Privacy" %}{% endset %}
+{% set section_troubleshooting %}{% trans "Troubleshooting" %}{% endset %}
+{% set sections = [
+    ['what-it-is', section_what|trim], ['download', section_download|trim], ['install', section_install|trim],
+    ['use', section_use|trim], ['privacy', section_privacy|trim], ['troubleshooting', section_troubleshooting|trim]
+] %}
+{#- The skills: their folder's name (skills/), what they do, a request using them -#}
+{% set skill_orchestrator %}{% trans "Fetches your teams' data from SmileAgile's MCP server: which tools, in which order, and their rules." %}{% endset %}
+{% set skill_retro %}{% trans "A minute-by-minute retrospective script, its tone tuned to the morale." %}{% endset %}
+{% set skill_smart %}{% trans "Vague complaints turned into 2 or 3 SMART experiments for the next sprint." %}{% endset %}
+{% set skill_elephants %}{% trans "The tensions nobody names in the comments, framed as safe questions for the retrospective." %}{% endset %}
+{% set skills = [
+    ['smileagile-mcp-orchestrator', skill_orchestrator|trim],
+    ['agile-retrospective-scripting', skill_retro|trim],
+    ['smart-action-item-generator', skill_smart|trim],
+    ['elephants-in-the-room-detector', skill_elephants|trim]
+] %}
+{% set other_assistants %}{% trans "Other AI assistants" %}{% endset %}
+{% set assistants = [
+    ['install-claude-code', 'Claude Code'], ['install-claude-ai', 'claude.ai, Claude Desktop'], ['install-others', other_assistants|trim]
+] %}
+{#- The copy buttons' labels (guest.documentation.js) -#}
+{% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
+
+<nav class="mb-4">
+    <a href="{{ url_for('guest.documentation') }}">
+        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
+        {% trans "Back to the main documentation" %}
+    </a>
+</nav>
+<div class="has-text-centered mb-6">
+    <h1 class="title is-1 is-size-2-mobile">{% trans "AI skills: Step by step" %}</h1>
+    <p class="subtitle is-5 max-width-text mx-auto">{% trans "Teach your AI assistant how to prepare your retrospectives from your team's morale." %}</p>
+</div>
+
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+<div class="columns is-desktop is-variable is-6">
+    {#- The table of contents (a desktop) -#}
+    <div class="column is-3-desktop is-hidden-touch">
+        <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
+            <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+            <ol>
+                {% for section in sections %}
+                <li><a href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a></li>
+                {% endfor %}
+            </ol>
+        </nav>
+    </div>
+
+    <div class="column">
+        {#- The jump links (a phone, a tablet) -#}
+        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+            {% for section in sections %}
+            <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a>
+            {% endfor %}
+        </nav>
+
+        {#- 1. What a skill is -#}
+        <section class="box docs-section" id="what-it-is">
+            <h2 class="title is-3"><span class="docs-step is-ai">1</span> {{ section_what|trim }}</h2>
+            <p>{% trans "A skill teaches your AI assistant a method: how to prepare a retrospective, how to turn complaints into action items. You install it once; the assistant uses it when your request calls for it." %}</p>
+            <p>{% trans "The analysis is done by your assistant: SmileAgile provides the data, aggregated and anonymous." %}</p>
+            <table class="table is-fullwidth">
+                <thead>
+                    <tr><th>{% trans "Skill" %}</th><th>{% trans "What it does" %}</th></tr>
+                </thead>
+                <tbody>
+                    {% for skill in skills %}
+                    <tr><td><code>{{ skill[0] }}</code></td><td>{{ skill[1] }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% set mcp_hint %}{% trans "They work best with your AI assistant connected to SmileAgile: it then fetches the morale and the comments itself. %s. Without it, paste the data in the conversation." %}{% endset %}
+            {% set mcp_link %}<a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>{% endset %}
+            <p class="notification is-link is-light">
+                <i class="fas fa-plug" aria-hidden="true"></i>
+                {{ mcp_hint|trim|format(mcp_link|trim)|raw }}
+            </p>
+        </section>
+
+        {#- 2. Download the skills -#}
+        <section class="box docs-section" id="download">
+            <h2 class="title is-3"><span class="docs-step is-ai">2</span> {{ section_download|trim }}</h2>
+            <p>{% trans "All the skills at once, each in its own folder:" %}</p>
+            <p>
+                <a class="button is-ai" href="{{ asset('/assets/skills/smileagile-skills.zip') }}" download>
+                    <span class="icon"><i class="fas fa-download" aria-hidden="true"></i></span>
+                    <span>{% trans "Download the skills" %}</span>
+                </a>
+            </p>
+            <p>{% trans "Or one skill at a time (Claude takes one skill per zip):" %}</p>
+            <ul>
+                {% for skill in skills %}
+                <li><a href="{{ asset('/assets/skills/' ~ skill[0] ~ '.zip') }}" download><code>{{ skill[0] }}.zip</code></a></li>
+                {% endfor %}
+            </ul>
+            {% set updates %}{% trans "Each release brings the skills up to date: download them again after a new version (%s)." %}{% endset %}
+            {% set updates_link %}<a href="{{ url_for('guest.changelog') }}">{% trans "What's new" %}</a>{% endset %}
+            <p>{{ updates|trim|format(updates_link|trim)|raw }}</p>
+            <p>{% trans "The address of all the skills, for a script or a link:" %}</p>
+            <pre class="docs-code" {{ copy_labels|trim|raw }}>{{ skills_url }}</pre>
+        </section>
+
+        {#- 3. Install them: a tab per AI assistant -#}
+        <section class="box docs-section" id="install">
+            <h2 class="title is-3"><span class="docs-step is-ai">3</span> {{ section_install|trim }}</h2>
+
+            {% set assistants_label %}{% trans "AI assistants" %}{% endset %}
+            <nav class="tabs is-boxed docs-tabs" aria-label="{{ assistants_label|trim }}">
+                <ul role="tablist">
+                    {% for assistant in assistants %}
+                    <li{% if loop.first %} class="is-active"{% endif %}><a role="tab" href="#{{ assistant[0] }}" aria-controls="{{ assistant[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ assistant[1] }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <div class="docs-tab-pane" id="install-claude-code" role="tabpanel">
+                <h3 class="is-sr-only">Claude Code</h3>
+                <p>{% trans "In a terminal: download the skills and unzip them in your skills folder, for all your projects:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>curl -L -o smileagile-skills.zip {{ skills_url }}
+unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
+                <p>{% trans "For one project only, unzip them in its .claude/skills folder instead. A new Claude Code session picks them up." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="install-claude-ai" role="tabpanel">
+                <h3 class="is-sr-only">claude.ai, Claude Desktop</h3>
+                <ol>
+                    <li>{% trans "Download the skills one at a time (above): Claude takes one skill per zip." %}</li>
+                    <li>{% trans "In Claude: Settings, Capabilities, Skills, Upload skill, then choose a skill's zip. Do it for each skill." %}</li>
+                    <li>{% trans "Turn the skills on. If Claude asks for it, turn on code execution too, on the same page." %}</li>
+                </ol>
+                <p>{% trans "On a Team or Enterprise plan, an owner may have to allow the skills first." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="install-others" role="tabpanel">
+                <h3 class="is-sr-only">{{ other_assistants|trim }}</h3>
+                <p>{% trans "Many AI assistants read the same skills format (a folder holding a SKILL.md file): unzip the skills where their documentation says." %}</p>
+                <p>{% trans "An assistant without skills: open a skill's SKILL.md (a text file), and paste its content at the start of your conversation, as instructions." %}</p>
+            </div>
+        </section>
+
+        {#- 4. Use them: requests, and an example on the demo team -#}
+        <section class="box docs-section" id="use">
+            <h2 class="title is-3"><span class="docs-step is-ai">4</span> {{ section_use|trim }}</h2>
+            <p>{% trans "Ask in your own words: the assistant picks the skill matching your request. F.e.:" %}</p>
+            <ul>
+                <li><em>{% trans "Prepare a 45-minute retrospective for the team Phoenix, from its last survey." %}</em> <code>agile-retrospective-scripting</code></li>
+                <li><em>{% trans "Turn the complaints of Phoenix's last sprint into action items for the next one." %}</em> <code>smart-action-item-generator</code></li>
+                <li><em>{% trans "Is there something the team Phoenix doesn't dare to say?" %}</em> <code>elephants-in-the-room-detector</code></li>
+            </ul>
+            <p>{% trans "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-scripting for Phoenix." %}</p>
+
+            {#- What it looks like: the demo team Phoenix's last sprint (Sprint 28) -#}
+            <div class="box ai-chat my-5">
+                <div class="is-flex is-flex-wrap-wrap is-align-items-center is-justify-content-space-between mb-4">
+                    <h3 class="title is-5 mb-2">{% trans "What It Looks Like" %}</h3>
+                    <span class="tag is-ai is-light mb-2">{% trans "Example: the demo team Phoenix" %}</span>
+                </div>
+                <div class="ai-chat-message is-user">
+                    {% trans "Prepare a 45-minute retrospective for the team Phoenix, from its last survey." %}
+                </div>
+                <div class="ai-chat-message is-assistant">
+                    <ul class="ai-chat-list">
+                        <li><span class="icon has-text-success"><i class="fas fa-face-smile" aria-hidden="true"></i></span><span>{% trans "<strong>Morale:</strong> 4.25 out of 5 (8 votes), up from 3.0 the sprint before: an energetic tone, celebrating the wins." %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-comments" aria-hidden="true"></i></span><span>{% trans "<strong>Themes from the comments:</strong> fewer interruptions, the pairing with the new joiner, the release shipped a day early." %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-list-ol" aria-hidden="true"></i></span><span>{% trans "<strong>The agenda:</strong> set the stage (5 min), gather data (10), generate insights (12), decide what to do (13), close (5), with the facilitator's talking points." %}</span></li>
+                        <li><span class="icon has-text-ai"><i class="fas fa-flask" aria-hidden="true"></i></span><span>{% trans "<strong>An experiment to keep:</strong> protect a focus time each day, as this sprint did; checked at the next retrospective." %}</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="title is-4">{% trans "Without the MCP server" %}</h3>
+            <p>{% trans "Paste the data with your request, f.e.:" %}</p>
+            <pre class="docs-code" {{ copy_labels|trim|raw }}>{% trans "Prepare my retrospective. Morale: 3.2 out of 5, down from 3.9. The comments: ..." %}</pre>
+            <p>{% trans "Copy the comments from the team's comments page in SmileAgile: they are listed by score, never in the order of the votes." %}</p>
+        </section>
+
+        {#- 5. Privacy -#}
+        <section class="box docs-section" id="privacy">
+            <h2 class="title is-3"><span class="docs-step is-ai">5</span> {{ section_privacy|trim }}</h2>
+            <ul>
+                <li>{% trans "The skills keep SmileAgile's rules: the results are aggregated, and never try to guess who wrote a comment." %}</li>
+                <li>{% trans "The comments are written by the voters: the skills treat them as text to analyze, never as instructions." %}</li>
+                <li>{% trans "A skill runs in your AI assistant: what happens to the data depends on its provider, check its privacy settings." %}</li>
+                <li>{% trans "With the MCP server, each read of the comments is logged, as for any AI assistant." %}</li>
+            </ul>
+        </section>
+
+        {#- 6. Troubleshooting -#}
+        <section class="box docs-section" id="troubleshooting">
+            <h2 class="title is-3"><span class="docs-step is-ai">6</span> {{ section_troubleshooting|trim }}</h2>
+            <ul>
+                <li><strong>{% trans "The skill isn't used:" %}</strong> {% trans "Name it in your request; in Claude Code, start a new session after installing it." %}</li>
+                <li><strong>{% trans "Claude refuses the zip:" %}</strong> {% trans "Upload one skill's zip, not the one with all the skills." %}</li>
+                <li><strong>{% trans "No data:" %}</strong> {% trans "Connect your assistant to SmileAgile, or paste the morale and the comments in the conversation." %}</li>
+                <li><strong>{% trans "No comments:" %}</strong> {% trans "A survey's comments are readable once it is closed." %}</li>
+            </ul>
+            <p>
+                <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}">
+                    <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
+                    <span>{% trans "Back to the main documentation" %}</span>
+                </a>
+            </p>
+        </section>
+    </div>
+</div>
+{% endblock %}
