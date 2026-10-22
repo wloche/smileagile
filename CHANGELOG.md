@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1089]: Critical PHP core interpreter vulnerabilities (CVE-2026-109618 and CVE-2026-109619) by @wloche | DevOps, bug, security
 - [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
 
-## [1.5.x] - 2026-10-xx
+## [1.5.x] - 2026-10-19
 > - Registration workflow improvements
 > - Contact and support are smileagile.io addresses
 
