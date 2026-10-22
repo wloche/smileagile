@@ -4,8 +4,8 @@
 [SmileAgile](https://www.smileagile.io): they teach an assistant how to prepare a retrospective from a team's morale and
 anonymous comments, and how to fetch them from SmileAgile's MCP server.
 
-The analysis is done by the assistant running a skill: SmileAgile's server only returns the data (aggregated results,
-comments), it never summarizes them.
+SmileAgile's server provides the data (aggregated results, comments); the assistant running a skill does the
+analysis.
 
 | Skill | What it does |
 |-|-|
@@ -19,6 +19,8 @@ SmileAgile's rules: the data is aggregated, nobody is singled out, and the voter
 instructions.
 
 ## Install
+
+The step by step, with examples: [AI skills: Step by step](https://www.smileagile.io/views/guest/documentation/Skills-StepByStep).
 
 **Download them**: [`https://www.smileagile.io/skills.zip`](https://www.smileagile.io/skills.zip), all the skills of the
 current version at once, each skill's folder at the zip's root. Each skill alone:

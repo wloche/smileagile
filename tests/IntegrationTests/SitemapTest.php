@@ -36,7 +36,7 @@ class SitemapTest extends IntegrationTest
         }
 
         foreach (['/', '/views/guest/documentation', '/views/guest/documentation/ScrumMaster-StepByStep',
-                     '/views/guest/documentation/MCP-StepByStep', '/views/guest/faq', '/views/guest/pricing',
+                     '/views/guest/documentation/MCP-StepByStep', '/views/guest/documentation/Skills-StepByStep', '/views/guest/faq', '/views/guest/pricing',
                      '/views/guest/about', '/views/guest/contact', '/views/guest/changelog', '/views/guest/privacy',
                      '/views/guest/terms', '/views/users/signup'] as $page) {
             $this->assertContains($page, $paths);

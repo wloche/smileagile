@@ -45,23 +45,30 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
     <p class="subtitle is-5 max-width-text mx-auto">{% trans "How SmileAgile works for the voters, the Scrum Masters and their departments, how it keeps the votes anonymous, and how to contribute." %}</p>
 </div>
 
-{#- Get started: the guides -#}
-<div class="columns is-variable is-5 mb-6" id="get-started">
-    <div class="column">
+{#- Get started: the guides; two by two on a tablet -#}
+<div class="columns is-multiline is-variable is-5 mb-6" id="get-started">
+    <div class="column is-half-tablet is-one-quarter-desktop">
         <a class="box docs-start" href="{{ url_for('guest.smStepByStep') }}">
             <span class="icon is-medium has-text-primary"><i class="fas fa-shoe-prints fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "Scrum Master: Step by step" %}</strong>
             <span class="has-text-grey">{% trans "Sign up, create a team, run its first survey, read the results." %}</span>
         </a>
     </div>
-    <div class="column">
+    <div class="column is-half-tablet is-one-quarter-desktop">
         <a class="box docs-start is-ai" href="{{ url_for('guest.mcpStepByStep') }}">
             <span class="icon is-medium has-text-ai"><i class="fas fa-robot fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "AI assistants (MCP): Step by step" %}</strong>
             <span class="has-text-grey">{% trans "Connect Claude, ChatGPT, Cursor... to your teams' morale." %}</span>
         </a>
     </div>
-    <div class="column">
+    <div class="column is-half-tablet is-one-quarter-desktop">
+        <a class="box docs-start is-ai" href="{{ url_for('guest.skillsStepByStep') }}">
+            <span class="icon is-medium has-text-ai"><i class="fas fa-wand-magic-sparkles fa-lg" aria-hidden="true"></i></span>
+            <strong class="docs-start-title">{% trans "AI skills: Step by step" %}</strong>
+            <span class="has-text-grey">{% trans "Teach your AI assistant how to prepare your retrospectives from your team's morale." %}</span>
+        </a>
+    </div>
+    <div class="column is-half-tablet is-one-quarter-desktop">
         <a class="box docs-start" href="{{ url_for('guest.faq') }}">
             <span class="icon is-medium has-text-primary"><i class="fas fa-circle-question fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "FAQ" %}</strong>
@@ -147,7 +154,8 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
             <div class="ai-feature-card">
                 <p class="mb-3">{% trans "Connect your AI assistant (Claude, ChatGPT, Cursor...) to SmileAgile's MCP server: it reads your teams' morale, their trends and the anonymous comments, and prepares your retrospectives and reports when you ask it to." %}</p>
                 <p class="mb-3">{% trans "With your approval, it can also start, close and reopen a survey, or publish a team's chart as a public link (about 6 months, revocable)." %}</p>
-                <p>{% trans "It reads what you can read, never who voted what. Each reading of the comments and each change is logged." %} <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a></p>
+                <p class="mb-3">{% trans "It reads what you can read, never who voted what. Each reading of the comments and each change is logged." %} <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a></p>
+                <p>{% trans "Skills teach it a method: a retrospective script, SMART action items, the tensions nobody names." %} <a href="{{ url_for('guest.skillsStepByStep') }}">{% trans "AI skills: Step by step" %}</a></p>
             </div>
         </section>
 

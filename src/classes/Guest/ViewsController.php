@@ -104,6 +104,26 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The agent skills' guide, step by step: what they are, the download, installing them, using them
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function skillsStepByStep(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.skills-step-by-step.html', [
+            'page_title' => _('AI skills: Step by step'),
+            'mcp_url'    => \Core\Request::baseUrl($request) . '/mcp',
+            'skills_url' => \Core\Request::baseUrl($request) . '/skills.zip',
+        ]);
+
+        return $response;
+    }
+
+    /**
      * All the agent skills at once: a stable address (the skills' README, a post), redirected to the current version's
      * zip, versioned as the CSS and the JS (long cached); the redirect itself isn't, a release changes it
      *

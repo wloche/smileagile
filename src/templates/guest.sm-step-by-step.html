@@ -175,6 +175,11 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
                     {% set assistant_link %}<a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "AI assistants (MCP): Step by step" %}</a>{% endset %}
                     {{ assistant|trim|format(assistant_link|trim)|raw }}
                 </li>
+                <li>
+                    {% set skills %}{% trans "Install the AI skills: your assistant then writes your retrospective's script and its action items. %s." %}{% endset %}
+                    {% set skills_link %}<a href="{{ url_for('guest.skillsStepByStep') }}">{% trans "AI skills: Step by step" %}</a>{% endset %}
+                    {{ skills|trim|format(skills_link|trim)|raw }}
+                </li>
             </ul>
             <p>
                 <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}">
