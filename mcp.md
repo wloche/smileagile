@@ -5,6 +5,8 @@ SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI as
 
 **For the users**: the public page [`/views/guest/documentation/MCP-StepByStep`](https://www.smileagile.io/views/guest/documentation/MCP-StepByStep) (create a token, connect Claude Code, Cursor, claude.ai, what to ask, privacy, troubleshooting). This file is for the developers. Deploying 1.2: `aws-deployment.md`, section 8.
 
+**Skills**: [`skills/`](skills/README.md), agent skills using this server (a retrospective script, SMART action items, the unspoken tensions, the server's tools and rules): they call the tools below by their names, so a tool renamed or removed is a skill to update.
+
 ## Overview
 | | |
 |---|---|
