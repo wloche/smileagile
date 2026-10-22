@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
 - [#1069]: AWS: receive and answer the smileagile.io emails by @wloche | DevOps, documentation, messages
 - [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
+- [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
 
 ### Changed
 - [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
