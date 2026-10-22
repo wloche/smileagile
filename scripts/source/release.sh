@@ -137,7 +137,10 @@ mkdir -p ${ZIP_FOLDER}
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
 zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
-zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml
+# Without the Photoshop sources (f.e. src/images/*.psd): versioned in the repository, never read in production
+zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml \
+  -x '*.psd' '*.PSD' || die "zip failed"
+unzip -l "${ZIP_FOLDER}/${zip_file}" | grep -qiE '\.psd$' && die "A .psd file is in ${zip_file}"
 echo "ZIP available here: "; tput bold; echo "${HOST_ZIP_FOLDER}/${zip_file}"; tput sgr0
 
 # Clean-up
