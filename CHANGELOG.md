@@ -8,28 +8,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 
-## [1.5.x] - 2026-10-xx
-> - Registration workflow improvements
-> - Contact and support are smileagile.io addresses
-> - Epic: Skills
+## [1.6.0] - 2026-10-22
+> - Skills
+> - Security: AWS EB upgrade
 
 ### Added
-- [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
-- [#1069]: AWS: receive and answer the smileagile.io emails by @wloche | DevOps, documentation, messages
 - [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
 - [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
 - [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
 
 ### Changed
-- [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
-- [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails by @wloche | UX, documentation, enhancement
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
 ### Fixed
-- [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
-- [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
 - [#1089]: Critical PHP core interpreter vulnerabilities (CVE-2026-109618 and CVE-2026-109619) by @wloche | DevOps, bug, security
+- [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
+
+## [1.5.x] - 2026-10-xx
+> - Registration workflow improvements
+> - Contact and support are smileagile.io addresses
+
+### Added
+- [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
+- [#1069]: AWS: receive and answer the smileagile.io emails by @wloche | DevOps, documentation, messages
+
+### Changed
+- [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
+- [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails by @wloche | UX, documentation, enhancement
+
+### Fixed
+- [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
 
 ## [1.5.0] - 2026-10-16
 > Team pictures are not dependent on Git Repo
