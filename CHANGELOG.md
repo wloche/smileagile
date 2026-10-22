@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
 - [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails by @wloche | UX, documentation, enhancement
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
+- [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
 ### Fixed
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
