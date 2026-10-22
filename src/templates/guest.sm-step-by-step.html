@@ -4,8 +4,14 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
   highlighted (guest.documentation.js), jump links on a phone; the next step at the end of each one. The <nav> are left
   out of the AI assistants' Markdown (McpServer\Resources)
 - The screenshots: the demo team Phoenix, in the page's language, taken by scripts/screenshots/screenshots.sh
+- The documentation's sub pages: a bar recalling the documentation, on top (documentation-nav.html)
+- Its sharing image: og-SmileAgile-v5-scrum-master-{en,fr}.png (scripts/og-images)
 #}
 {% set no_page_header = true %}
+{% set seo_label %}{% trans "Getting started" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "scrum-master" %}
+{% set og_description %}{% trans "Sign up, create a team, run its first anonymous survey, read the morale, prepare the retrospective: the Scrum Master's guide, step by step." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block javascript %}
@@ -38,12 +44,9 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
 {% set next_format %}{% trans "Next: %s" %}{% endset %}
 {% set example %}{% trans "Example: the demo teams" %}{% endset %}
 
-<nav class="mb-4">
-    <a href="{{ url_for('guest.documentation') }}">
-        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
-        {% trans "Back to the main documentation" %}
-    </a>
-</nav>
+{#- The documentation's sub pages: a bar recalling the documentation (documentation-nav.html) -#}
+{% set docs_page = 'scrum-master' %}
+{% include 'documentation-nav.html' %}
 <div class="has-text-centered mb-6">
     <h1 class="title is-1 is-size-2-mobile">{% trans "Scrum Master: Step by step" %}</h1>
     <p class="subtitle is-5 max-width-text mx-auto">{% trans "From signing up to your first retrospective with SmileAgile, in 7 steps." %}</p>
@@ -181,12 +184,6 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
                     {{ skills|trim|format(skills_link|trim)|raw }}
                 </li>
             </ul>
-            <p>
-                <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}">
-                    <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
-                    <span>{% trans "Back to the main documentation" %}</span>
-                </a>
-            </p>
         </section>
     </div>
 </div>

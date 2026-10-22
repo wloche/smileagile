@@ -1,7 +1,7 @@
 {#
 FAQ: every question with its full answer (the home has the short ones), grouped by topic: the documentation's pages'
-structure, the back link, a table of contents sticky on a desktop (the topics and their questions,
-guest.documentation.js), jump links on a phone, a box per topic, every answer shown
+structure, the bar recalling the documentation (documentation-nav.html), a table of contents sticky on a desktop (the
+topics and their questions, guest.documentation.js), jump links on a phone, a box per topic, every answer shown
 - The questions are data (faq): the page's questions and its structured data (layout-ld.html, a FAQPage) come from
   them, rendered by the server
 - The cookies and the local storage: one short answer, the details in the privacy policy (no copy to keep in line)
@@ -149,12 +149,9 @@ guest.documentation.js), jump links on a phone, a box per topic, every answer sh
 {% endblock %}
 
 {% block content %}
-<nav class="mb-4">
-    <a href="{{ url_for('guest.documentation') }}">
-        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
-        {% trans "Back to the main documentation" %}
-    </a>
-</nav>
+{#- The documentation's sub pages: a bar recalling the documentation (documentation-nav.html) -#}
+{% set docs_page = 'faq' %}
+{% include 'documentation-nav.html' %}
 <div class="has-text-centered mb-6">
     <h1 class="title is-1 is-size-2-mobile">{{ seo_label|trim }}</h1>
     <p class="subtitle is-5 max-width-text mx-auto">{{ og_description|trim }}</p>

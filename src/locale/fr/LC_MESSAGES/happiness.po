@@ -5120,3 +5120,15 @@ msgstr "Les commentaires d'un sondage sont lisibles une fois qu'il est clôturé
 
 msgid "Install the AI skills: your assistant then writes your retrospective's script and its action items. %s."
 msgstr "Installe les compétences IA : ton assistant écrit alors le script de ta rétrospective et ses actions. %s."
+
+msgid "AI skills"
+msgstr "Compétences IA"
+
+msgid "Getting started"
+msgstr "Bien démarrer"
+
+msgid "Sign up, create a team, run its first anonymous survey, read the morale, prepare the retrospective: the Scrum Master's guide, step by step."
+msgstr "S'inscrire, créer une équipe, lancer son premier sondage anonyme, lire le moral, préparer la rétrospective : le guide du Scrum Master, pas à pas."
+
+msgid "Connect Claude, ChatGPT or Cursor to your teams' morale with SmileAgile's MCP server: a token, the setup, what to ask, privacy."
+msgstr "Connecter Claude, ChatGPT ou Cursor au moral de tes équipes avec le serveur MCP de SmileAgile : un jeton, la configuration, quoi demander."

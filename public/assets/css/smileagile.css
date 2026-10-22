@@ -33216,6 +33216,84 @@ img.screenshot {
   top: calc(var(--bulma-navbar-height) + 1.5rem);
 }
 
+/* The documentation's sub pages (documentation-nav.html): a bar recalling the documentation, sticky (under the navbar
+   on a desktop, where the navbar sticks); on a phone, its entries scroll sideways. The anchors land under it, and the
+   table of contents sticks under it */
+:root {
+  --docs-nav-height: 3.25rem;
+}
+
+.docs-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 0.25rem;
+  height: var(--docs-nav-height);
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background-color: var(--bulma-scheme-main);
+  border: 1px solid var(--bulma-border-weak);
+  border-radius: var(--bulma-radius-large);
+  box-shadow: var(--bulma-shadow);
+}
+
+.docs-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.content .docs-nav-item,
+.docs-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--bulma-radius);
+  color: var(--bulma-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.docs-nav-item .icon {
+  color: var(--bulma-primary);
+}
+
+.docs-nav-item.is-ai .icon {
+  color: var(--bulma-ai);
+}
+
+.content .docs-nav-item:hover,
+.docs-nav-item:hover {
+  background-color: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
+}
+
+.content .docs-nav-item.is-active,
+.docs-nav-item.is-active {
+  background-color: var(--bulma-scheme-main-ter);
+  color: var(--bulma-text-strong);
+  font-weight: var(--bulma-weight-semibold);
+}
+
+html:has(.docs-nav) {
+  scroll-padding-top: calc(var(--docs-nav-height) + 0.75rem);
+}
+
+@media screen and (min-width: 1024px) {
+  .docs-nav {
+    top: var(--bulma-navbar-height);
+  }
+  html:has(.docs-nav) {
+    scroll-padding-top: calc(var(--bulma-navbar-height) + var(--docs-nav-height) + 0.75rem);
+  }
+  .docs-nav ~ .columns .docs-toc {
+    top: calc(var(--bulma-navbar-height) + var(--docs-nav-height) + 1.5rem);
+  }
+}
 .docs-toc-label {
   color: var(--bulma-text-weak);
   font-size: 0.75rem;

@@ -4,9 +4,13 @@ troubleshooting
 - The skills: skills/<name>/SKILL.md, zipped by scripts/source/skills-zip.sh (/skills.zip, versioned by asset())
 - The documentation's look (guest.documentation.html): a table of contents sticky on a desktop (guest.documentation.js),
   jump links on a phone; a tab per AI assistant, the commands with a copy button (guest.documentation.js)
+- The documentation's sub pages: a bar recalling the documentation, on top (documentation-nav.html)
+- Its sharing image: og-SmileAgile-v5-skills-{en,fr}.png (scripts/og-images)
 #}
 {% set no_page_header = true %}
 {% set seo_label %}{% trans "AI skills guide" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "skills" %}
 {% set og_description %}{% trans "Ready-made skills for your AI assistant: a retrospective script, SMART action items, the unspoken tensions, from your team's morale. Install, then ask." %}{% endset %}
 {% extends "layout.html" %}
 
@@ -43,12 +47,9 @@ troubleshooting
 {#- The copy buttons' labels (guest.documentation.js) -#}
 {% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
 
-<nav class="mb-4">
-    <a href="{{ url_for('guest.documentation') }}">
-        <span class="icon is-small"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
-        {% trans "Back to the main documentation" %}
-    </a>
-</nav>
+{#- The documentation's sub pages: a bar recalling the documentation (documentation-nav.html) -#}
+{% set docs_page = 'skills' %}
+{% include 'documentation-nav.html' %}
 <div class="has-text-centered mb-6">
     <h1 class="title is-1 is-size-2-mobile">{% trans "AI skills: Step by step" %}</h1>
     <p class="subtitle is-5 max-width-text mx-auto">{% trans "Teach your AI assistant how to prepare your retrospectives from your team's morale." %}</p>
@@ -216,12 +217,6 @@ unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
                 <li><strong>{% trans "No data:" %}</strong> {% trans "Connect your assistant to SmileAgile, or paste the morale and the comments in the conversation." %}</li>
                 <li><strong>{% trans "No comments:" %}</strong> {% trans "A survey's comments are readable once it is closed." %}</li>
             </ul>
-            <p>
-                <a class="button is-primary is-outlined" href="{{ url_for('guest.documentation') }}">
-                    <span class="icon"><i class="fas fa-book" aria-hidden="true"></i></span>
-                    <span>{% trans "Back to the main documentation" %}</span>
-                </a>
-            </p>
         </section>
     </div>
 </div>

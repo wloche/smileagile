@@ -1,5 +1,5 @@
 /**
- * The documentation's pages (the documentation, the Scrum Master's and the AI assistants' guides): their table of
+ * The documentation's pages (the documentation, the guides, the FAQ): their table of
  * contents highlights the section in view, and its subsection (a desktop); their tabs show one pane (the first, or
  * the one in the address); their code blocks get a copy button
  *
@@ -10,6 +10,20 @@ class Documentation {
         this.initTabs();
         this.initCopy();
         this.initToc();
+        this.initNav();
+    }
+
+    /**
+     * The bar recalling the documentation (documentation-nav.html): on a narrow screen, its entries scroll sideways, the
+     * page's own entry brought into view (the bar scrolled, not the page)
+     */
+    initNav() {
+        const nav = document.querySelector('.docs-nav');
+        const current = nav?.querySelector('[aria-current="page"]');
+        if (!current || nav.scrollWidth <= nav.clientWidth) {
+            return;
+        }
+        nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
     }
 
     /**
