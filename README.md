@@ -31,3 +31,7 @@ Finally, especially when starting a team from scratch, the team is not stabilize
 # Installation
 * [Installation](installation.md)
 * [MCP server](mcp.md)
+
+# AI assistants
+* [Skills](skills/README.md): for the assistants of Scrum Masters and Agile Coaches, f.e. a retrospective script from a
+  team's morale and comments, with SmileAgile's MCP server
