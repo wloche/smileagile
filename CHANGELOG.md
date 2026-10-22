@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
 - [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
 - [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
+- [#1100]: Release: leave the .psd files out of the release zip by @wloche | DevOps, enhancement
 
 ### Changed
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
