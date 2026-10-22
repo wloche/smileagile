@@ -46,6 +46,8 @@ zips/
 
 # Team pictures uploaded via the app (<team_id>_<hash>.<ext>), the demo ones are tracked
 /public/assets/images/teams/[0-9]*_*
+# The skills' zips: built by scripts/source/skills-zip.sh (release.sh, or by hand in dev)
+/public/assets/skills/
 
 # AWS Elastic Beanstalk CLI installer (separate git clone)
 /scripts/aws-elastic-beanstalk-cli-setup/

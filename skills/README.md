@@ -20,20 +20,24 @@ instructions.
 
 ## Install
 
-A skill is a folder holding its `SKILL.md`; copy the folder, keep its name.
+**Download them**: [`https://www.smileagile.io/skills.zip`](https://www.smileagile.io/skills.zip), all the skills of the
+current version at once, each skill's folder at the zip's root. Each skill alone:
+`https://www.smileagile.io/assets/skills/<version>/<name>.zip` (the version is in the address `/skills.zip` leads to).
 
 **Claude Code**: for all your projects, in `~/.claude/skills/`; for one project, in its `.claude/skills/`:
 ```bash
-cp -R skills/agile-retrospective-scripting ~/.claude/skills/
+curl -L -o smileagile-skills.zip https://www.smileagile.io/skills.zip
+unzip smileagile-skills.zip -d ~/.claude/skills
 ```
 
-**Claude (claude.ai, the desktop app)**: zip the skill's folder, then upload the zip in Settings, Capabilities, Skills:
-```bash
-cd skills && zip -r agile-retrospective-scripting.zip agile-retrospective-scripting
-```
+**Claude (claude.ai, the desktop app)**: one skill per zip: upload a skill's zip in Settings, Capabilities, Skills.
 
 **Other assistants** supporting agent skills: see their documentation; the folders follow the standard layout
 (`<name>/SKILL.md`, its `name` the folder's).
+
+**From the repository**: a skill is a folder holding its `SKILL.md`; copy the folder, keep its name
+(`cp -R skills/agile-retrospective-scripting ~/.claude/skills/`). The zips are built by
+[`scripts/source/skills-zip.sh`](../scripts/source/skills-zip.sh), at each release.
 
 ## Connect SmileAgile's MCP server
 

@@ -122,10 +122,14 @@ class AclMiddleware implements MiddlewareInterface
             }
 
             if (!$this->isLogged) {
-                //--- The page differs once logged in (menu): the cache must know it depends on the cookies
-                return $handler->handle($request)
-                    ->withHeader('Cache-Control', CacheControl::public(Settings::getInstance()->http_cache->max_age))
-                    ->withHeader('Vary', 'Cookie');
+                //--- The page differs once logged in (menu): the cache must know it depends on the cookies. A route
+                //--- may set its own (f.e. a redirect a release changes: not cached)
+                $response = $handler->handle($request);
+                if (!$response->hasHeader('Cache-Control')) {
+                    $response = $response->withHeader('Cache-Control', CacheControl::public(Settings::getInstance()->http_cache->max_age));
+                }
+
+                return $response->withHeader('Vary', 'Cookie');
             }
 
             //--- Logged in: the menu (teams, organizations...) is personalized, nothing is cached

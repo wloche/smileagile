@@ -20,7 +20,10 @@ namespace Auth;
 final class CacheControl
 {
     /** Per-user content: neither stored by browsers nor by shared caches (CDN) */
-    public const PRIVATE_NO_STORE = 'private, no-store';
+    public const string PRIVATE_NO_STORE = 'private, no-store';
+
+    /** Stored, but checked again each time: f.e. a redirect a release changes (/skills.zip) */
+    public const string NO_CACHE = 'no-cache';
 
     /**
      * Content that anybody can store, browsers and shared caches (CDN) for $maxAge seconds
