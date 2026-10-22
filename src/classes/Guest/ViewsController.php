@@ -24,7 +24,10 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /** @var string Last update of the privacy policy and the terms and conditions: change it with their texts */
-    public const LEGAL_LAST_UPDATE = '2026-10-19';
+    public const string LEGAL_LAST_UPDATE = '2026-10-19';
+
+    /** @var string All the agent skills at once (scripts/source/skills-zip.sh), versioned by asset() */
+    public const string SKILLS_ZIP = '/assets/skills/smileagile-skills.zip';
 
     /**
      * Show the home
@@ -98,6 +101,24 @@ class ViewsController extends \Core\Controller\Views
         ]);
 
         return $response;
+    }
+
+    /**
+     * All the agent skills at once: a stable address (the skills' README, a post), redirected to the current version's
+     * zip, versioned as the CSS and the JS (long cached); the redirect itself isn't, a release changes it
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function skills(Request $request, Response $response, array $args): Response
+    {
+        return $response
+            ->withHeader('Location', (new \Core\Twig\AssetExtension())->asset(self::SKILLS_ZIP))
+            ->withHeader('Cache-Control', \Auth\CacheControl::NO_CACHE)
+            ->withStatus(302);
     }
 
     /**

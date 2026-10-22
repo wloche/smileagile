@@ -125,13 +125,17 @@ tput bold; echo "Clean-up non minified files"; tput sgr0
 rm public/assets/js/*.js
 rm public/assets/css/*.css
 
+# The skills' zips, versioned as the CSS and the JS (AssetExtension::asset()): /assets/skills/<version>/
+version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
+tput bold; echo "Skills' zips"; tput sgr0
+bash ./scripts/source/skills-zip.sh "public/assets/skills/${version}" || die "skills-zip failed"
+
 # Zip it
 tput bold; echo "ZIP"; tput sgr0
 mkdir -p ${ZIP_FOLDER}
 
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
-version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'`
 zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
 zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml
 echo "ZIP available here: "; tput bold; echo "${HOST_ZIP_FOLDER}/${zip_file}"; tput sgr0
