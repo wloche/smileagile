@@ -1,0 +1,27 @@
+{#
+The documentation's sub pages (the guides, the FAQ): a bar recalling the documentation (guest.documentation.html, its
+start boxes, smaller), sticky under the navbar; the page's entry highlighted
+- docs_page: the current page: scrum-master, ai-assistants, skills, faq
+A new guide: its entry here, and its start box on the documentation (guest.documentation.html)
+#}
+{% set docs_label %}{% trans "Documentation" %}{% endset %}
+{% set docs_sm %}{% trans "Scrum Master" %}{% endset %}
+{% set docs_ai %}{% trans "AI assistants" %}{% endset %}
+{% set docs_skills %}{% trans "AI skills" %}{% endset %}
+{% set docs_faq %}{% trans "FAQ" %}{% endset %}
+{#- [the page, its address, its icon, its label, an AI feature (its color)] -#}
+{% set docs_entries = [
+    ['documentation', url_for('guest.documentation'), 'fa-book', docs_label|trim, false],
+    ['scrum-master', url_for('guest.smStepByStep'), 'fa-shoe-prints', docs_sm|trim, false],
+    ['ai-assistants', url_for('guest.mcpStepByStep'), 'fa-robot', docs_ai|trim, true],
+    ['skills', url_for('guest.skillsStepByStep'), 'fa-wand-magic-sparkles', docs_skills|trim, true],
+    ['faq', url_for('guest.faq'), 'fa-circle-question', docs_faq|trim, false]
+] %}
+<nav class="docs-nav" aria-label="{{ docs_label|trim }}">
+    {% for entry in docs_entries %}
+    <a class="docs-nav-item{% if entry[4] %} is-ai{% endif %}{% if entry[0] == docs_page %} is-active{% endif %}" href="{{ entry[1] }}"{% if entry[0] == docs_page %} aria-current="page"{% endif %}>
+        <span class="icon is-small"><i class="fas {{ entry[2] }}" aria-hidden="true"></i></span>
+        <span>{{ entry[3] }}</span>
+    </a>
+    {% endfor %}
+</nav>
