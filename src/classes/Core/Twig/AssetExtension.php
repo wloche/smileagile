@@ -56,7 +56,9 @@ class AssetExtension extends AbstractExtension
     }
 
     /**
-     * Return the path of the asset
+     * Return the path of the asset, versioned: a new address when it changes, the browsers keep the assets a month
+     * - production: the release's version in the path (release.sh copies the minified files there)
+     * - dev: the source file (not its .min one), its modification time as a parameter (?v=)
      *
      * @param string $file File
      * @return string
@@ -71,16 +73,16 @@ class AssetExtension extends AbstractExtension
         }
 
         if (Env::isDev()) {
-            //### Check if the non .min exists
-
-            $fm = dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'public' . $file;
-            $ff = str_replace('.min.', '.', $fm);
-
-            if (file_exists($ff)) {
-                return str_replace('.min.', '.', $file);
+            //--- The source file when it exists (not its .min one), its modification time in the address: the browsers
+            //--- keep the assets a month, a changed file gets a new address (production: the release's version, below)
+            $public = dirname(__DIR__, 4) . DIRECTORY_SEPARATOR . 'public';
+            $source = str_replace('.min.', '.', $file);
+            if (file_exists($public . $source)) {
+                $file = $source;
             }
+            $modified = @filemtime($public . $file);
 
-            return $file;
+            return $modified ? $file . '?v=' . $modified : $file;
         }
 
         $info = pathinfo($file);

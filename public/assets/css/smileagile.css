@@ -33054,8 +33054,7 @@ div.field p.control {
   margin: 0 0.5em 0 0.5em;
 }
 
-#languages li.is-link {
-  cursor: pointer;
+#languages a {
   color: var(--bulma-link-dark);
 }
 

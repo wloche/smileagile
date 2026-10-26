@@ -263,3 +263,6 @@ msgstr "सर्बियाई"
 
 msgid "Time to go voting!"
 msgstr "वोट करने का समय!"
+
+msgid "Telugu"
+msgstr "तेलुगु"

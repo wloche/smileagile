@@ -1434,3 +1434,6 @@ msgstr "Сербский"
 
 msgid "Time to go voting!"
 msgstr "Пора голосовать!"
+
+msgid "Telugu"
+msgstr "Телугу"
