@@ -28,9 +28,10 @@ The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`)
 | Documentation screenshots | `scripts/screenshots/screenshots.sh [shot ...]` (Chrome headless, the dev stack's demo data) |
 | Skills' zips (`/skills.zip` in dev) | `docker exec -w /var/www/src smileagile-web-dev ./scripts/source/skills-zip.sh public/assets/skills` (`release.sh`: versioned) |
 
-In dev, `asset()` serves `public/assets/js/*.js` without a version (the `.min.js` files are built by `make build`,
-`scripts/source/release.sh`): the browser caches them, and the CSS, for 30 days, and the guest pages for a day (`Cache-Control: public, max-age=86400`).
-A change that "doesn't work" is often a stale file: hard reload.
+In dev, `asset()` serves `public/assets/js/*.js`, not their `.min.js` (built by `make build`, `scripts/source/release.sh`),
+their modification time in the address (`?v=`): a changed JS or CSS file is fetched again, though the browser keeps them
+30 days. The guest pages are kept a day (`Cache-Control: public, max-age=86400`): a template change that "doesn't work"
+is often a stale page: hard reload.
 
 ## Languages
 - The app: English and French. Every new string gets its French translation in

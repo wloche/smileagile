@@ -5132,3 +5132,9 @@ msgstr "S'inscrire, créer une équipe, lancer son premier sondage anonyme, lire
 
 msgid "Connect Claude, ChatGPT or Cursor to your teams' morale with SmileAgile's MCP server: a token, the setup, what to ask, privacy."
 msgstr "Connecter Claude, ChatGPT ou Cursor au moral de tes équipes avec le serveur MCP de SmileAgile : un jeton, la configuration, quoi demander."
+
+msgid "Telugu"
+msgstr "Télougou"
+
+msgid "Create your free SmileAgile account: anonymous morale surveys for your agile team, your retrospectives prepared, with or without your AI assistant."
+msgstr "Crée ton compte SmileAgile gratuit : des sondages d'humeur anonymes pour ton équipe agile, tes rétrospectives préparées, avec ou sans ton assistant IA."

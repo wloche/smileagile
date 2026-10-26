@@ -301,20 +301,32 @@ if (window.addEventListener) {
         </p>
     </div>
     <div class="content has-text-left">
+        {#- The language switch: a link per other language (the server switches on ?lang=, keeps the choice in its
+            cookie), relative to the page: crawlable, every page links to its versions in the other languages (the French
+            pages' canonical address, ?lang=fr); the current one not a link. The vote page: its 8 languages -#}
+        {%- set footer_language = (currentLocale()|lower|replace({'_': '-'})|split('-'))|first -%}
+        {%- set title_de %}{% trans 'German' %}{% endset -%}
+        {%- set title_en %}{% trans 'English' %}{% endset -%}
+        {%- set title_es %}{% trans 'Spanish' %}{% endset -%}
+        {%- set title_fr %}{% trans 'French' %}{% endset -%}
+        {%- set title_hi %}{% trans 'Hindi' %}{% endset -%}
+        {%- set title_ru %}{% trans 'Russian' %}{% endset -%}
+        {%- set title_sr %}{% trans 'Serbian' %}{% endset -%}
+        {%- set title_te %}{% trans 'Telugu' %}{% endset -%}
+        {%- set footer_languages = show_all_languages
+            ? [['de', 'Deutsch', title_de], ['en', 'English', title_en], ['es', 'Español', title_es], ['fr', 'Français', title_fr],
+               ['hi', 'हिन्दी', title_hi], ['ru', 'Русский', title_ru], ['sr', 'Српски', title_sr], ['te', 'తెలుగు', title_te]]
+            : [['en', 'English', title_en], ['fr', 'Français', title_fr]] %}
         <ul id="languages">
-            {% if show_all_languages %}
-            <li value="de" title="{% trans 'German' %}">Deutsch</li>
-            {% endif %}
-            <li value="en" title="{% trans 'English' %}">English</li>
-            {% if show_all_languages %}
-            <li value="es" title="{% trans 'Spanish' %}">Español</li>
-            {% endif %}
-            <li value="fr" title="{% trans 'French' %}">Français</li>
-            {% if show_all_languages %}
-            <li value="hi" title="{% trans 'Hindi' %}">हिन्दी</li>
-            <li value="ru" title="{% trans 'Russian' %}">Pусский</li>
-            <li value="sr" title="{% trans 'Serbian' %}">Српски</li>
-            {% endif %}
+            {% for language in footer_languages %}
+            <li>
+                {%- if language[0] == footer_language -%}
+                <span aria-current="true" title="{{ language[2]|trim }}">{{ language[1] }}</span>
+                {%- else -%}
+                <a href="?lang={{ language[0] }}" hreflang="{{ language[0] }}" lang="{{ language[0] }}" title="{{ language[2]|trim }}">{{ language[1] }}</a>
+                {%- endif -%}
+            </li>
+            {% endfor %}
         </ul>
     </div>
 </footer>

@@ -263,3 +263,6 @@ msgstr "సెర్బియన్"
 
 msgid "Time to go voting!"
 msgstr "ఓటు వేసే సమయం!"
+
+msgid "Telugu"
+msgstr "తెలుగు"

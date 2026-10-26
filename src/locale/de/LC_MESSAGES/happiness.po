@@ -311,3 +311,6 @@ msgstr "FAQ"
 
 msgid "Time to go voting!"
 msgstr "Zeit zum Abstimmen!"
+
+msgid "Telugu"
+msgstr "Telugu"

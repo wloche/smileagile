@@ -76,9 +76,6 @@ class Main {
         if ($('#theme')) {
             this.initTheme();
         }
-        if ($('#languages')) {
-            this.initLanguages();
-        }
     }
 
     initTheme() {
@@ -127,26 +124,6 @@ class Main {
         }).fail(function (jqXHR) {
             console.error("The theme could not stored in cookie: " + theme);
         });
-    }
-
-    initLanguages() {
-        const lang = $("html").attr("lang").split("-")[0];
-
-        $('#languages li').each(
-            function( index ) {
-                if ($(this).attr("value") == lang) {
-                    $(this).addClass("is-selected");
-                } else {
-                    $(this).addClass("is-link ");
-                    $(this).click(
-                        function () {
-                            window.location.href = window.location.pathname + "?lang=" + $(this).attr("value");
-                        }
-                    );
-                }
-            }
-        );
-
     }
 
     /**

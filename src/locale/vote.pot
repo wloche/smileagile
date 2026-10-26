@@ -264,32 +264,36 @@ msgstr ""
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:546
+#: /tmp/cache/i18n/layout.html.php:544
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:552
+#: /tmp/cache/i18n/layout.html.php:549
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:559
+#: /tmp/cache/i18n/layout.html.php:554
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:565
+#: /tmp/cache/i18n/layout.html.php:559
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:572
+#: /tmp/cache/i18n/layout.html.php:564
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:575
+#: /tmp/cache/i18n/layout.html.php:569
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:579
+#: /tmp/cache/i18n/layout.html.php:574
 msgid "Serbian"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:579
+msgid "Telugu"
 msgstr ""
 
 #: /tmp/cache/i18n/vote-og.html.php:53

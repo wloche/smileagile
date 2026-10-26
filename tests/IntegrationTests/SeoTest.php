@@ -90,7 +90,8 @@ class SeoTest extends IntegrationTest
     {
         foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog', '/views/guest/pricing',
                   '/views/guest/about', '/views/guest/contact', '/views/guest/documentation/Skills-StepByStep',
-                  '/views/guest/documentation/ScrumMaster-StepByStep', '/views/guest/documentation/MCP-StepByStep'] as $path) {
+                  '/views/guest/documentation/ScrumMaster-StepByStep', '/views/guest/documentation/MCP-StepByStep',
+                  '/views/users/signup'] as $path) {
             foreach (['en', 'fr'] as $language) {
                 $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
                 preg_match('#<title>([^<]+)</title>#', $html, $title);
