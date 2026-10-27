@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
+- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first by @wloche | documentation
 
 ## [1.6.0] - 2026-10-22
 > - Skills
