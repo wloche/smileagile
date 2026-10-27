@@ -9,8 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 
-## [1.6.x] - 2026-10-26
-> Minor improvements
+## [1.6.x] - 2026-10-27
+> - Minor improvements
+> - Upgrading to Keep a Changelog 2.0.0
+
+### Changed
+- [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
 
 ### Fixed
 - [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
