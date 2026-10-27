@@ -12,7 +12,7 @@ exact version is in the tags (`vX.Y.Z`) and the site's footer.
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 
 ## [1.6.x] - 2026-10-27
-Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.x](https://github.com/wloche/team_happiness_service/milestone/83)
+Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83), [V1.6.2](https://github.com/wloche/team_happiness_service/milestone/84)
 > - Security: AWS EB upgrade
 > - [#1085]: Propose skills to ease reusability
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
@@ -55,7 +55,7 @@ Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
 
 ## [1.4.x] - 2026-10-15
-Milestones: [V1.4](https://github.com/wloche/team_happiness_service/milestone/76), [V1.4.1](https://github.com/wloche/team_happiness_service/milestone/77), [V1.4.2](https://github.com/wloche/team_happiness_service/milestone/78), [V1.4.3](https://github.com/wloche/team_happiness_service/milestone/79)
+Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/76), [V1.4.1](https://github.com/wloche/team_happiness_service/milestone/77), [V1.4.2](https://github.com/wloche/team_happiness_service/milestone/78), [V1.4.3](https://github.com/wloche/team_happiness_service/milestone/79)
 > - [#990] Rebranding
 > - Morale charts refreshed
 > - Documentation updated, consistent, and easy to read
@@ -112,7 +112,7 @@ Milestones: [V1.4](https://github.com/wloche/team_happiness_service/milestone/76
 - [#1000]: My teams: tagging another user's team as a favorite fails (404) for a TEAMS.ADMIN by @wloche | bug, teams, UI
 
 ## [1.2.x] - 2026-10-05
-Milestones: [V1.2](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
+Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
 > - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
 > - MCP server enhancements

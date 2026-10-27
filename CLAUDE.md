@@ -76,4 +76,4 @@ No release branch (it fails the deployment): the release commit goes on `master`
 `Core\Env::VERSION_*`.
 
 `CHANGELOG.md` has a section per minor version, `[X.Y.x]`: a new minor opens its section, its patches add to it and
-move its date to the latest release.
+move its date to the latest release. The section links its GitHub milestones, one per version (`VX.Y.0`, `VX.Y.1`...).
