@@ -1,0 +1,64 @@
+<?php
+/**
+ * Class ChangelogPageTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+namespace Tests\IntegrationTests;
+
+use GuzzleHttp\Client;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class ChangelogPageTest
+ *
+ * The changelog page (Guest\Changelog, changelog.html) reads CHANGELOG.md, written as Keep a Changelog says: its
+ * preamble (the conventions it follows), then a release per version heading. A change to the file's format keeps the
+ * page whole.
+ *
+ * @package Tests\IntegrationTests
+ */
+class ChangelogPageTest extends IntegrationTest
+{
+
+    /**
+     * The preamble: Keep a Changelog's version, Semantic Versioning
+     */
+    #[Test]
+    public function preamble(): void
+    {
+        $page = self::page();
+
+        $this->assertStringContainsString('href="https://keepachangelog.com/en/2.0.0/"', $page);
+        $this->assertStringContainsString('href="https://semver.org/spec/v2.0.0.html"', $page);
+    }
+
+    /**
+     * Every version heading of the file (`## [x.y.z] - YYYY-MM-DD`): a release on the page
+     */
+    #[Test]
+    public function releases(): void
+    {
+        preg_match_all('/^## \[([0-9]+\.[0-9]+\.[0-9a-z]+)\] - /m', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $versions);
+        $this->assertNotEmpty($versions[1]);
+
+        $page = self::page();
+        foreach ($versions[1] as $version) {
+            $this->assertStringContainsString('[' . $version . '] - ', $page, $version);
+        }
+    }
+
+    /**
+     * @return string The changelog page
+     */
+    private static function page(): string
+    {
+        $response = (new Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))->get('/views/guest/changelog');
+        self::assertEquals(200, $response->getStatusCode());
+
+        return (string) $response->getBody();
+    }
+
+}
