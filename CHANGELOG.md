@@ -832,11 +832,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Can create a new team (w/o SQL file!!). Enforce sanitizing the data on voting
 
 ## [0.3.x] - 2019-09-23
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/4)
-> First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
-
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/3)
-> Implement the Counts on Votes
-
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/2)
-> Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
+> - Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
+> - Implement the Counts on Votes
+> - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
