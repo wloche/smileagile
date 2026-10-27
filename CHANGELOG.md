@@ -113,7 +113,7 @@ Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ## [1.2.x] - 2026-10-05
 Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
-> - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
+> - [#919] MCP server for SmileAgile: AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
 > - MCP server enhancements
 
