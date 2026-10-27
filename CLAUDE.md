@@ -74,3 +74,6 @@ is often a stale page: hard reload.
 No release branch (it fails the deployment): the release commit goes on `master`, then the version is tagged
 (`scripts/source/release-tag.sh`), built (`make build`) and deployed with the EB CLI. The version is in
 `Core\Env::VERSION_*`.
+
+`CHANGELOG.md` has a section per minor version, `[X.Y.x]`: a new minor opens its section, its patches add to it and
+move its date to the latest release. The section links its GitHub milestones, one per version (`VX.Y.0`, `VX.Y.1`...).

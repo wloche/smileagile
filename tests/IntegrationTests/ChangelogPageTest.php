@@ -51,6 +51,36 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * Every milestone link of the file: on the page, opening in a new tab, as the issues' links
+     */
+    #[Test]
+    public function milestones(): void
+    {
+        preg_match_all('/\[([^\]]+)\]\((https:\/\/github\.com\/[^)]+\/milestone\/[0-9]+)\)/', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $links, PREG_SET_ORDER);
+        $this->assertNotEmpty($links);
+
+        $page = self::page();
+        foreach ($links as [, $text, $link]) {
+            $this->assertStringContainsString('<a href="' . $link . '" rel="noreferrer" target="_blank" class="is-link">' . $text . '</a>', $page, $link);
+        }
+    }
+
+    /**
+     * Every issue of a release's summary (an epic): a link, as the entries' issues
+     */
+    #[Test]
+    public function summaryIssues(): void
+    {
+        preg_match_all('/^> .*?#([0-9]+)/m', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $issues);
+        $this->assertNotEmpty($issues[1]);
+
+        $page = self::page();
+        foreach ($issues[1] as $issue) {
+            $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
+        }
+    }
+
+    /**
      * @return string The changelog page
      */
     private static function page(): string

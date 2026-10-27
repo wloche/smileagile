@@ -233,7 +233,10 @@ XML;
     public function getHtml(): string
     {
         $parseDown = new Parsedown();
-        return $parseDown->text(file_get_contents((string) $this->file));
+        $html = $parseDown->text(file_get_contents((string) $this->file));
+
+        //--- The external links (the milestones, the preamble's) open in a new tab, as the issues' ones
+        return preg_replace('/<a href="(https?:\/\/[^"]+)">/', '<a href="$1" rel="noreferrer" target="_blank" class="is-link">', $html);
     }
 
 }

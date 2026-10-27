@@ -179,7 +179,8 @@ class ChangelogSection
      */
     public function addDescription($description): self
     {
-        $this->description[] = $description;
+        //--- Its issues (an epic) linked; not the users nor the tags: a summary may hold an email, a "|"
+        $this->description[] = $this->issueLinks($description);
         return $this;
     }
 
@@ -280,7 +281,7 @@ class ChangelogSection
     private function gheReplace($s): string
     {
         //--- #nnn pattern => issue
-        $s = preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">#\\1</a>", $s);
+        $s = $this->issueLinks($s);
         //--- @xxx pattern => username
         $s = preg_replace('/@([a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38})/i', "<a href=\"{$this->accountLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">@\\1</a>", $s);
 
@@ -312,5 +313,16 @@ class ChangelogSection
         $s = str_replace('<em>(WIP)</em>', '<span class="tag is-warning">' . _('WIP') . '</span>', $s);
 
         return $s;
+    }
+
+    /**
+     * #nnn => issue link
+     *
+     * @param string $s
+     * @return string
+     */
+    private function issueLinks($s): string
+    {
+        return preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">#\\1</a>", $s);
     }
 }

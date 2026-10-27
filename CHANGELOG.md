@@ -4,25 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Each section covers a minor version and its patches (`1.6.x`: 1.6.0, 1.6.1…), dated with its latest release; the
+exact version is in the tags (`vX.Y.Z`) and the site's footer.
 
 
 ## Unreleased
 - [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
 
 ## [1.6.x] - 2026-10-27
-> - Minor improvements
-> - Upgrading to Keep a Changelog 2.0.0
-
-### Changed
-- [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
-
-### Fixed
-- [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
-- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first by @wloche | documentation
-
-## [1.6.0] - 2026-10-22
-> - Skills
+Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83), [V1.6.2](https://github.com/wloche/team_happiness_service/milestone/84)
 > - Security: AWS EB upgrade
+> - [#1085]: Propose skills to ease reusability
+> - [#1104]: Upgrading to Keep a Changelog 2.0.0
 
 ### Added
 - [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
@@ -31,14 +24,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1100]: Release: leave the .psd files out of the release zip by @wloche | DevOps, enhancement
 
 ### Changed
+- [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
+- [#1110]: CHANGELOG: a section per minor's series, `[MAJOR.MINOR.x]` by @wloche | documentation
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
 ### Fixed
+- [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
+- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first by @wloche | documentation
 - [#1089]: Critical PHP core interpreter vulnerabilities (CVE-2026-109618 and CVE-2026-109619) by @wloche | DevOps, bug, security
 - [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
 
 ## [1.5.x] - 2026-10-19
+Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/80), [V1.5.1](https://github.com/wloche/team_happiness_service/milestone/81)
+> - Team pictures are not dependent on Git Repo
 > - Registration workflow improvements
 > - Contact and support are smileagile.io addresses
 
@@ -49,25 +48,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
 - [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails by @wloche | UX, documentation, enhancement
+- [#383]: Team pictures: store them in S3 (production), 1200×630 by @wloche | DevOps, refactoring, teams
+- [#1065]: CloudFront: combine the CSS, the JS, and the images under one `/assets/` prefix, one behavior by @wloche | DevOps, refactoring
 
 ### Fixed
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
 
-## [1.5.0] - 2026-10-16
-> Team pictures are not dependent on Git Repo
-
-### Changed
-- [#383]: Team pictures: store them in S3 (production), 1200×630 by @wloche | DevOps, refactoring, teams
-- [#1065]: CloudFront: combine the CSS, the JS, and the images under one `/assets/` prefix, one behavior by @wloche | DevOps, refactoring
-
 ## [1.4.x] - 2026-10-15
-> - Rebranding enhancements
+Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/76), [V1.4.1](https://github.com/wloche/team_happiness_service/milestone/77), [V1.4.2](https://github.com/wloche/team_happiness_service/milestone/78), [V1.4.3](https://github.com/wloche/team_happiness_service/milestone/79)
+> - [#990] Rebranding
 > - Morale charts refreshed
 > - Documentation updated, consistent, and easy to read
 
 ### Added
 - [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
 - [#1049]: Demo data: the department "Mythical Creatures", its teams Phoenix, Griffin and Chimère (upgrade 00022) by @wloche | data-set, enhancement, teams, organizations
+- [#997]: Rebranding: upgrade Bulma.io by @wloche | DevOps, UI, UX, enhancement
+- [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate by @wloche | enhancement
+- [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") by @wloche | enhancement, UI, UX
+- [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective by @wloche | enhancement
+- [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop by @wloche | enhancement
+- [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
+- [#1012]: A sitemap for the search engines (/sitemap.xml): English and French, built from the routes and robots.txt @wloche | SEO
+- [#1013]: Rebranding: the new logo in the emails (a PNG, retina), their navbar as the website's, the "Agile Serenity" colors by @wloche | enhancement, UI
+- [#1014]: Rebranding: the new social sharing images and custom image and summary on X by @wloche | enhancement, UI
+- [#1017]: Rebranding: "Contact me", an email for the feedback and the ideas, prefilled (English, French): the footer's "by Webmaster", the contact page by @wloche | enhancement, UX
 
 ### Changed
 - [#1024]: Rebranding: refresh the About page by @wloche | SEO, UX, documentation, enhancement
@@ -89,28 +94,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
 - [#1051]: Teams: an administrator can't reach an administered team's settings nor its Export/Import by @wloche | UX, bug, teams
 - [#1054]: Privacy: the documentation, the FAQ and the privacy policy miss the theme cookie and the vote's undo token by @wloche | bug, documentation, security
-
-## [1.4.0] - 2026-10-14
-> - Rebranding
-
-### Added
-- [#997]: Rebranding: upgrade Bulma.io by @wloche | DevOps, UI, UX, enhancement
-- [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate by @wloche | enhancement
-- [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") by @wloche | enhancement, UI, UX
-- [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective by @wloche | enhancement
-- [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop by @wloche | enhancement
-- [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
-- [#1012]: A sitemap for the search engines (/sitemap.xml): English and French, built from the routes and robots.txt @wloche | SEO
-- [#1013]: Rebranding: the new logo in the emails (a PNG, retina), their navbar as the website's, the "Agile Serenity" colors by @wloche | enhancement, UI
-- [#1014]: Rebranding: the new social sharing images and custom image and summary on X by @wloche | enhancement, UI
-- [#1017]: Rebranding: "Contact me", an email for the feedback and the ideas, prefilled (English, French): the footer's "by Webmaster", the contact page by @wloche | enhancement, UX
-
-### Fixed
 - [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts by @wloche | bug, UI, UX
 - [#1016]: "Report an issue" was a placeholder page: now an email to the support, prefilled to describe the bug (English, French); the page removed; signing in before validating the email leads to the account workflow, no longer to that page by @wloche | bug, onboarding
 
-## [1.3.0] - 2026-10-13
-> - Social login (#977): sign up and sign in with Google, then Apple and Microsoft
+## [1.3.x] - 2026-10-13
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/74)
+> - [#977] Social login: sign up and sign in with Google, then Apple and Microsoft
 
 ### Added
 - [#978]: Social login with Google: sign up (an admin still activates the account), sign in, link an existing account, My Profile's connected accounts by @wloche | enhancement, security, users, onboarding
@@ -123,23 +112,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1000]: My teams: tagging another user's team as a favorite fails (404) for a TEAMS.ADMIN by @wloche | bug, teams, UI
 
 ## [1.2.x] - 2026-10-05
+Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
+> - [#919] MCP server for SmileAgile: AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
+> - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
 > - MCP server enhancements
 
 ### Added
 - [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) by @wloche | enhancement, MCP, UX
 - [#974]: MCP step-by-step page: a SmileAgile account with a team comes first by @wloche | MCP, UX, documentation
-
-### Fixed
-- [#967]: MCP get_team: owners sharing a name looked duplicated; each owner now comes with their user ID (never the email) by @wloche | bug, MCP, teams
-- [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text by @wloche | bug, users, teams, MCP
-- [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average by @wloche | bug, Surveys, MCP, analytics
-- [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
-
-## [1.2.0] - 2026-10-03
-> - MCP server for SmileAgile (#919): AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
-> - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
-
-### Added
 - [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
 - [#921]: MCP phase 1: personal access tokens by @wloche | MCP, enhancement, security
 - [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) by @wloche | MCP, enhancement, teams, organizations
@@ -154,6 +134,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#951]: Homepage: the AI assistants (MCP) of 1.2, a link to their step by step page, and an FAQ on what they can read by @wloche | documentation, UX, MCP, SEO
 
 ### Fixed
+- [#967]: MCP get_team: owners sharing a name looked duplicated; each owner now comes with their user ID (never the email) by @wloche | bug, MCP, teams
+- [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text by @wloche | bug, users, teams, MCP
+- [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average by @wloche | bug, Surveys, MCP, analytics
+- [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
 - [#932]: Fixed a leak on forgotten password feature by @wloche | bug, security, users
 - [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
 - [#948]: The link to vote was hard-coded to www.smileagile.io (My teams, the MCP create_survey tool): it now points to the environment serving the request, f.e. localhost in dev by @wloche | bug, Surveys, MCP
@@ -161,6 +145,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) by @wloche | bug, security
 
 ## [1.1.x] - 2026-09-30
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/71)
 > - PHP 8.3 to PHP 8.4
 > - MySQL 8.0.42 to 8.4.9
 > - PHPUnit 10.5 to 13: attributes instead of annotations
@@ -536,7 +521,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#586] Support XCode 3.x by @wloche | bug
 
 ## [0.41.x] - 2020-09-03
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
+[Milestone](https://github.com/wloche/team_happiness_service/milestone/42)
 > - Large rework of the teams' list.
 > - Optimizations based on Lighthouse's report
 > - UX and UI tweaks
