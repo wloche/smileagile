@@ -26,6 +26,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Changed
 - [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
 - [#1110]: CHANGELOG: a section per minor's series, `[MAJOR.MINOR.x]` by @wloche | documentation
+- [#1113]: CHANGELOG: date each series with its latest deployment by @wloche | documentation
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
