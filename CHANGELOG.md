@@ -23,6 +23,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
 - [#1100]: Release: leave the .psd files out of the release zip by @wloche | DevOps, enhancement
 - [#1107]: CHANGELOG: use the Security and Removed types by @wloche | documentation
+- [#1119]: CHANGELOG: search a ticket or a text, the accordions opened on a match by @wloche | UX, enhancement
 
 ### Changed
 - [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
@@ -916,6 +917,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1120]: https://github.com/wloche/team_happiness_service/issues/1120
+[#1119]: https://github.com/wloche/team_happiness_service/issues/1119
 [#1117]: https://github.com/wloche/team_happiness_service/issues/1117
 [#1113]: https://github.com/wloche/team_happiness_service/issues/1113
 [#1110]: https://github.com/wloche/team_happiness_service/issues/1110
