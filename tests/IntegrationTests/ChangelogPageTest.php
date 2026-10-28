@@ -81,6 +81,20 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * The references defined at the bottom of the file (`[1.6.x]: …/compare/…`, `[#1071]: …/issues/1071`): not shown,
+     * and an issue linked once, never a link in a link
+     */
+    #[Test]
+    public function referenceDefinitions(): void
+    {
+        $page = self::page();
+
+        $this->assertStringNotContainsString(']: https://github.com/wloche/team_happiness_service/', $page);
+        $this->assertDoesNotMatchRegularExpression('/<a [^>]*>[^<]*<a /', $page);
+        $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/1071" rel="noreferrer" target="_blank" class="is-link">#1071</a>', $page);
+    }
+
+    /**
      * @return string The changelog page
      */
     private static function page(): string

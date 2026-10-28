@@ -89,10 +89,11 @@ class ChangelogSection
      */
     public function explodeTitle($title): self
     {
-        $title = trim(strip_tags($title, '<a>'));
+        $title = trim(strip_tags($title));
 
+        //--- The version as a link (its definition at the bottom of CHANGELOG.md, no brackets), or as text
         $matches = [];
-        preg_match('/\[([0-9]+\.[0-9]+\.[0-9a-z]+)\] - ([0-9]+)-([0-9]+)-([0-9a-z]+)( \[YANKED\])?/', $title, $matches);
+        preg_match('/\[?([0-9]+\.[0-9]+\.[0-9a-z]+)\]? - ([0-9]+)-([0-9]+)-([0-9a-z]+)( \[YANKED\])?/', $title, $matches);
         @list(, $version, $year, $month, $day, $yanked) = $matches;
 
         $this->setVersion($version);
@@ -316,13 +317,13 @@ class ChangelogSection
     }
 
     /**
-     * #nnn => issue link
+     * #nnn => issue link; not when it's a link already (`[#nnn]`, defined at the bottom of CHANGELOG.md)
      *
      * @param string $s
      * @return string
      */
     private function issueLinks($s): string
     {
-        return preg_replace('/#([0-9]+)/', "<a href=\"{$this->issuesLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">#\\1</a>", $s);
+        return preg_replace('/#([0-9]+)(?![0-9])(?!<\/a>)/',"<a href=\"{$this->issuesLink}\\1\" rel=\"noreferrer\" target=\"_blank\" class=\"is-link\">#\\1</a>", $s);
     }
 }

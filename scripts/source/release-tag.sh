@@ -15,6 +15,8 @@ cd ../..
 version=`php -r 'require "./src/classes/Core/Env.php"; echo \Core\Env::getVersion();'` || die "Cannot retrieve Env::getVersion()"
 echo "Version from local Env.php: $version"
 
+php scripts/source/changelog-links.php --check || echo "WARNING: CHANGELOG.md's links are not up to date (php scripts/source/changelog-links.php)"
+
 git tag -f "v${version}" || die "Cannot tag v${version}"
 git push origin "v${version}" || die "Cannot push the tag v${version}"
 
