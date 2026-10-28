@@ -209,7 +209,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
 - [#875] Email validation bug users by @wloche | bug users
 
-## [0.68.x] - 2023-06-12
+## [0.68.x] - 2023-06-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
 > - Bugfix on user deletion + French localization
 > - Happy BDay to me!!
@@ -301,7 +301,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#792] Update jQuery by @wloche | DevOps
 - [#794] AWS ELB error: Severe status on health by @wloche | DevOps
 
-## [0.61.x] - 2022-06-18
+## [0.61.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
 > - Finalize AWS Graviton
 > - Instead of the open the link, copy the survey URL
@@ -313,7 +313,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Fixed
 - [#789] JS Minifiy error by @wloche | bug, DevOps
 
-## [0.60.x] - 2022-05-26
+## [0.60.x] - 2022-05-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
 > - Send messages (emails) to users
 > - Forced migration to AWS Graviton!
@@ -371,7 +371,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#720] Add SpotOn team images by @wloche | data-set, teams
 - [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
 
-## [0.55.x] - 2022-02-06
+## [0.55.x] - 2022-02-04
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/56)
 > - Image for a SpotOn team
 
@@ -389,7 +389,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Fixed
 - [#705] Organization 2 weeks aggregation: X axis is wrong by @wloche | bug, chart, organization
 
-## [0.53.x] - 2022-01-01 ~ 2022-01-03
+## [0.53.x] - 2022-01-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
 > - !!Happy New Year!!
 > - No longer adds a note on missed podium
@@ -412,7 +412,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Added
 - [#687] I can update my user profile by @wloche | enhancement, users
 
-## [0.51.x] - 2021-12-12
+## [0.51.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/52)
 > - Implementing CRUD API on organizations.
 
@@ -430,7 +430,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Changed
 - [#672] Discard the step 3 from the registration by @wloche | users
 
-## [0.49.x] - 2021-10-12
+## [0.49.x] - 2021-10-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/50)
 > - Bug bix on favorite teams
 > - Celebrating 1 year at [SpotOn](https://www.spoton.com/)!
@@ -440,7 +440,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#666] Tagging a team as favorite not working for all users by @wloche | bug, teams, users
 - [#670] Broken Javascripts by @wloche | bug, DevOps
 
-## [0.48.x] - 2021-09-12
+## [0.48.x] - 2021-09-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/49)
 > - Got too many teams (because of the organizations), flag your favorite ones to rank them up!
 
@@ -458,7 +458,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#656] No longer hard code the last 10 sprints/surveys by @wloche | charts
 - [#657] Add icon for Core team data-set teams by @wloche | data-set, teams
 
-## [0.46.x] - 2021-09-01
+## [0.46.x] - 2021-09-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
 > - Removed the AWS registration Watch Out message
 > - Expose supported languages (fixed)
@@ -495,14 +495,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#622] Manage dupe errors on orgs creation by @wloche | bug, organization
 - [#627] Add the scoring in front of the answers by @wloche | votes
 
-## [0.43.x] - 2021-07-31
+## [0.43.x] - 2021-08-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/44)
 > - Adding the UI to create an organization
 
 ### Added
 - [#619] Organization creation via the UI by @wloche | enhancement, organization
 
-## [0.42.x] - 2021-03-27
+## [0.42.x] - 2021-03-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/43)
 > - Note on registration to make sure the newcomer already is known from AWS
 > - Add a (missing!) check on team_id <> survey
@@ -622,7 +622,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Added
 - [#461] Changelog: nicer layout by @wloche | organization
 
-## [0.33.x] - 2020-05-29
+## [0.33.x] - 2020-06-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/34)
 > Edit an organization
 
@@ -727,11 +727,11 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#386] Put back personal email on the footer! by @wloche | SEO, bug, documentation
 
 
-## [0.25.x] - 2020-04-05
+## [0.25.x] - 2020-03-27
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/26)
 > Export data
 
-## [0.24.x] - 2020-04-05
+## [0.24.x] - 2020-03-26
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/25)
 > Add an image to the teams
 
@@ -787,11 +787,13 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ## [0.11.x] - 2019-12-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/12)
-> ??Permissions??
+> - Permissions: authorizations, a logout button
+> - HTTPS on AWS
+> - Surveys: the votes count on the open ones, a better helper to create one
 
 ## [0.10.x] - 2019-12-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/11)
-> ??Permissions??
+> Provide a helper when creating a survey
 
 ## [0.9.x] - 2019-11-06
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/10)
