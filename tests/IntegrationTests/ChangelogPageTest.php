@@ -37,6 +37,24 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * The credits: the maintainer, the default author, named once in the preamble; an external contributor
+     * (`by @handle`) linked on their entries
+     */
+    #[Test]
+    public function credits(): void
+    {
+        $file = (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md');
+        $this->assertSame(0, preg_match_all('/^- .*@wloche/m', $file));
+        $this->assertGreaterThan(0, preg_match_all('/ by @([a-z\d-]+) \|/im', $file, $handles));
+
+        $page = self::page();
+        $this->assertStringContainsString('<a href="https://github.com/wloche" rel="noreferrer" target="_blank" class="is-link">@wloche</a>', $page);
+        foreach (array_unique($handles[1]) as $handle) {
+            $this->assertStringContainsString('by <a href="https://github.com/' . $handle . '" rel="noreferrer" target="_blank" class="is-link">@' . $handle . '</a>', $page, $handle);
+        }
+    }
+
+    /**
      * Every version heading of the file (`## [x.y.z] - YYYY-MM-DD`): a release on the page
      */
     #[Test]

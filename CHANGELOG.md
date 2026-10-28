@@ -9,6 +9,8 @@ exact version is in the tags (`vX.Y.Z`) and the site's footer.
 The version covers the interfaces other programs rely on: the MCP server's tools (their names, parameters and
 results) and the API, not the web pages. A new major version may break them, a new minor adds to them; an entry that
 breaks them is marked **Breaking**.
+The entries are by the maintainer, [@wloche](https://github.com/wloche), unless they credit another contributor
+(`by @handle`).
 
 
 ## [Unreleased]
@@ -21,35 +23,35 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
 
 ### Added
-- [#1090]: Skills: Add them to GitHub by @wloche | Skills, enhancement
-- [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
-- [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
-- [#1100]: Release: leave the .psd files out of the release zip by @wloche | DevOps, enhancement
-- [#1107]: CHANGELOG: use the Security and Removed types by @wloche | documentation
-- [#1119]: CHANGELOG: search a ticket or a text, the accordions opened on a match by @wloche | UX, enhancement
-- [#1122]: CHANGELOG: an "On this page" box, the 1.x series and the 0.x years by @wloche | UX, enhancement
+- [#1090]: Skills: Add them to GitHub | Skills, enhancement
+- [#1093]: Skills: URL to download the skills | Skills, enhancement
+- [#1094]: Skills: Documentation | Skills, documentation, enhancement
+- [#1100]: Release: leave the .psd files out of the release zip | DevOps, enhancement
+- [#1107]: CHANGELOG: use the Security and Removed types | documentation
+- [#1119]: CHANGELOG: search a ticket or a text, the accordions opened on a match | UX, enhancement
+- [#1122]: CHANGELOG: an "On this page" box, the 1.x series and the 0.x years | UX, enhancement
 
 ### Changed
-- [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
-- [#1110]: CHANGELOG: a section per minor's series, `[MAJOR.MINOR.x]` by @wloche | documentation
-- [#1113]: CHANGELOG: date each series with its latest deployment by @wloche | documentation
-- [#1106]: CHANGELOG: resolve the version and issue references (compare links) by @wloche | documentation
-- [#1120]: CHANGELOG: scroll to the release just opened, when the one above closes by @wloche | UX, enhancement
-- [#1117]: CHANGELOG: link the Unreleased section, `[Unreleased]` by @wloche | documentation
-- [#1118]: CHANGELOG: mark the breaking changes, name the versioned interface by @wloche | documentation
-- [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
-- [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
+- [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble | documentation
+- [#1110]: CHANGELOG: a section per minor's series, `[MAJOR.MINOR.x]` | documentation
+- [#1113]: CHANGELOG: date each series with its latest deployment | documentation
+- [#1106]: CHANGELOG: resolve the version and issue references (compare links) | documentation
+- [#1120]: CHANGELOG: scroll to the release just opened, when the one above closes | UX, enhancement
+- [#1117]: CHANGELOG: link the Unreleased section, `[Unreleased]` | documentation
+- [#1118]: CHANGELOG: mark the breaking changes, name the versioned interface | documentation
+- [#1078]: Rebranding: Create a survey | Surveys, UI, UX, enhancement, teams
+- [#1097]: Rebranding: Sub header on documentation pages | SEO, Skills, documentation, enhancement
 
 ### Removed
-- [#1078]: The former page to start a survey, `/views/teams/{id}/surveys` (404): a modal on My teams instead by @wloche | Surveys, UI, UX
+- [#1078]: The former page to start a survey, `/views/teams/{id}/surveys` (404): a modal on My teams instead | Surveys, UI, UX
 
 ### Fixed
-- [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
-- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first by @wloche | documentation
+- [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed | SEO, bug, enhancement
+- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first | documentation
 
 ### Security
-- [#1089]: CVE-2026-109618, CVE-2026-109619: critical PHP core interpreter vulnerabilities, PHP 8.4.27 (the Elastic Beanstalk platform update) by @wloche | DevOps, bug, security
-- [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
+- [#1089]: CVE-2026-109618, CVE-2026-109619: critical PHP core interpreter vulnerabilities, PHP 8.4.27 (the Elastic Beanstalk platform update) | DevOps, bug, security
+- [#1087]: Ignore the local secret and credential files | DevOps, bug, security
 
 ## [1.5.x] - 2026-10-19
 Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/80), [V1.5.1](https://github.com/wloche/team_happiness_service/milestone/81)
@@ -58,17 +60,17 @@ Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Contact and support are smileagile.io addresses
 
 ### Added
-- [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated by @wloche | enhancement, messages, onboarding, users
-- [#1069]: AWS: receive and answer the smileagile.io emails by @wloche | DevOps, documentation, messages
+- [#1070]: Users: email the administrators when a new account awaits activation, or was auto-activated | enhancement, messages, onboarding, users
+- [#1069]: AWS: receive and answer the smileagile.io emails | DevOps, documentation, messages
 
 ### Changed
-- [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails by @wloche | enhancement, onboarding, security, users
-- [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails by @wloche | UX, documentation, enhancement
-- [#383]: Team pictures: store them in S3 (production), 1200×630 by @wloche | DevOps, refactoring, teams
-- [#1065]: CloudFront: combine the CSS, the JS, and the images under one `/assets/` prefix, one behavior by @wloche | DevOps, refactoring
+- [#1071]: Users: auto-activate the Google Workspace sign-ups, with guardrails | enhancement, onboarding, security, users
+- [#1081]: Contact and support: the smileagile.io addresses on the pages and in the emails | UX, documentation, enhancement
+- [#383]: Team pictures: store them in S3 (production), 1200×630 | DevOps, refactoring, teams
+- [#1065]: CloudFront: combine the CSS, the JS, and the images under one `/assets/` prefix, one behavior | DevOps, refactoring
 
 ### Fixed
-- [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team by @wloche | UX, bug, onboarding, users
+- [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team | UX, bug, onboarding, users
 
 ## [1.4.x] - 2026-10-15
 Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/76), [V1.4.1](https://github.com/wloche/team_happiness_service/milestone/77), [V1.4.2](https://github.com/wloche/team_happiness_service/milestone/78), [V1.4.3](https://github.com/wloche/team_happiness_service/milestone/79)
@@ -77,57 +79,57 @@ Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Documentation updated, consistent, and easy to read
 
 ### Added
-- [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) by @wloche | SEO, enhancement
-- [#1049]: Demo data: the department "Mythical Creatures", its teams Phoenix, Griffin and Chimère (upgrade 00022) by @wloche | data-set, enhancement, teams, organizations
-- [#997]: Rebranding: upgrade Bulma.io by @wloche | DevOps, UI, UX, enhancement
-- [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate by @wloche | enhancement
-- [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") by @wloche | enhancement, UI, UX
-- [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective by @wloche | enhancement
-- [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop by @wloche | enhancement
-- [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) by @wloche | UI, UX
-- [#1012]: A sitemap for the search engines (/sitemap.xml): English and French, built from the routes and robots.txt @wloche | SEO
-- [#1013]: Rebranding: the new logo in the emails (a PNG, retina), their navbar as the website's, the "Agile Serenity" colors by @wloche | enhancement, UI
-- [#1014]: Rebranding: the new social sharing images and custom image and summary on X by @wloche | enhancement, UI
-- [#1017]: Rebranding: "Contact me", an email for the feedback and the ideas, prefilled (English, French): the footer's "by Webmaster", the contact page by @wloche | enhancement, UX
+- [#1025]: SEO: the canonical address of every page, richer titles (the brand, what SmileAgile is), the structured data (JSON-LD) | SEO, enhancement
+- [#1049]: Demo data: the department "Mythical Creatures", its teams Phoenix, Griffin and Chimère (upgrade 00022) | data-set, enhancement, teams, organizations
+- [#997]: Rebranding: upgrade Bulma.io | DevOps, UI, UX, enhancement
+- [#991]: Rebranding: the "Agile Serenity" palette, the Inter font, a graphite dark theme replacing Slate | enhancement
+- [#993]: Rebranding: a new home page (the value first, how it works, the AI assistants, the anonymity, the FAQ), a simpler navbar (Pricing, About, Contact at the top, Changelog and Report an issue in the footer, "Get Started Free") | enhancement, UI, UX
+- [#996]: Rebranding: the AI assistants on the home, a sample conversation preparing a retrospective | enhancement
+- [#995]: Rebranding: a FAQ page (every question in full; the home keeps the anonymity and the AI ones, short), the Scrum Master guide linked from the home, the navbar sticky on a desktop | enhancement
+- [#1009]: Rebranding: a new logo, a spark in an indigo circle (animated) and "SmileAgile" with "Agile" in indigo, no more image per theme; new favicons (SVG, PNGs, Apple touch icons) | UI, UX
+- [#1012]: A sitemap for the search engines (/sitemap.xml): English and French, built from the routes and robots.txt | SEO
+- [#1013]: Rebranding: the new logo in the emails (a PNG, retina), their navbar as the website's, the "Agile Serenity" colors | enhancement, UI
+- [#1014]: Rebranding: the new social sharing images and custom image and summary on X | enhancement, UI
+- [#1017]: Rebranding: "Contact me", an email for the feedback and the ideas, prefilled (English, French): the footer's "by Webmaster", the contact page | enhancement, UX
 
 ### Changed
-- [#1024]: Rebranding: refresh the About page by @wloche | SEO, UX, documentation, enhancement
-- [#1023]: Rebranding: refresh Contact page; the French translation reviewed page by page by @wloche | enhancement, localization, UX
-- [#1028]: Rebranding: refresh the vote page with its 8 supported languages by @wloche | enhancement, UX, votes
-- [#1032]: Rebranding: refresh the pricing page by @wloche | SEO, documentation, enhancement
-- [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages by @wloche | SEO, enhancement, localization
-- [#994]: Rebranding: 📊 Redesigning the Core Feature: The Morale Chart by @wloche | UI, UX, enhancement
-- [#1038]: Rebranding: refresh the team's comments page, as the morale page by @wloche | UI, UX, enhancement
-- [#992]: Rebranding: 🎨 Visual & Aesthetic Refresh, Hero Section Cleanup by @wloche | SEO, UI, UX, enhancement
-- [#1044]: Rebranding: refresh /views/teams, a team card per team, its morale first by @wloche | UX, enhancement, teams
-- [#1045]: Rebranding: refresh /views/organizations, as the teams' cards and the morale page by @wloche | UX, enhancement, organization
-- [#1041]: Rebranding: refresh the documentation page; "department" everywhere a person reads it in English by @wloche | SEO, UI, UX, documentation, enhancement
-- [#1057]: Rebranding: refresh the Scrum Master step-by-step guide by @wloche | SEO, UI, UX, documentation, enhancement
-- [#1058]: Rebranding: refresh the AI assistants (MCP) step-by-step guide by @wloche | SEO, UI, UX, documentation, enhancement
-- [#1059]: Rebranding: refresh the FAQ by @wloche | SEO, UI, UX, documentation, enhancement
+- [#1024]: Rebranding: refresh the About page | SEO, UX, documentation, enhancement
+- [#1023]: Rebranding: refresh Contact page; the French translation reviewed page by page | enhancement, localization, UX
+- [#1028]: Rebranding: refresh the vote page with its 8 supported languages | enhancement, UX, votes
+- [#1032]: Rebranding: refresh the pricing page | SEO, documentation, enhancement
+- [#1031]: SEO: About, Contact and Changelog sharing tags, og:locale for the vote languages | SEO, enhancement, localization
+- [#994]: Rebranding: 📊 Redesigning the Core Feature: The Morale Chart | UI, UX, enhancement
+- [#1038]: Rebranding: refresh the team's comments page, as the morale page | UI, UX, enhancement
+- [#992]: Rebranding: 🎨 Visual & Aesthetic Refresh, Hero Section Cleanup | SEO, UI, UX, enhancement
+- [#1044]: Rebranding: refresh /views/teams, a team card per team, its morale first | UX, enhancement, teams
+- [#1045]: Rebranding: refresh /views/organizations, as the teams' cards and the morale page | UX, enhancement, organization
+- [#1041]: Rebranding: refresh the documentation page; "department" everywhere a person reads it in English | SEO, UI, UX, documentation, enhancement
+- [#1057]: Rebranding: refresh the Scrum Master step-by-step guide | SEO, UI, UX, documentation, enhancement
+- [#1058]: Rebranding: refresh the AI assistants (MCP) step-by-step guide | SEO, UI, UX, documentation, enhancement
+- [#1059]: Rebranding: refresh the FAQ | SEO, UI, UX, documentation, enhancement
 
 ### Fixed
-- [#1036]: Vote: the form flickers before the "already voted" state by @wloche | UX, bug, votes
-- [#1051]: Teams: an administrator can't reach an administered team's settings nor its Export/Import by @wloche | UX, bug, teams
-- [#1054]: Privacy: the documentation, the FAQ and the privacy policy miss the theme cookie and the vote's undo token by @wloche | bug, documentation, security
-- [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts by @wloche | bug, UI, UX
-- [#1016]: "Report an issue" was a placeholder page: now an email to the support, prefilled to describe the bug (English, French); the page removed; signing in before validating the email leads to the account workflow, no longer to that page by @wloche | bug, onboarding
+- [#1036]: Vote: the form flickers before the "already voted" state | UX, bug, votes
+- [#1051]: Teams: an administrator can't reach an administered team's settings nor its Export/Import | UX, bug, teams
+- [#1054]: Privacy: the documentation, the FAQ and the privacy policy miss the theme cookie and the vote's undo token | bug, documentation, security
+- [#1011]: Rebranding: the system theme (light or dark) was not followed without a theme chosen; no more flicker when changing page; Font Awesome self-hosted as CSS and web fonts | bug, UI, UX
+- [#1016]: "Report an issue" was a placeholder page: now an email to the support, prefilled to describe the bug (English, French); the page removed; signing in before validating the email leads to the account workflow, no longer to that page | bug, onboarding
 
 ## [1.3.x] - 2026-10-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/74)
 > - [#977] Social login: sign up and sign in with Google, then Apple and Microsoft
 
 ### Added
-- [#978]: Social login with Google: sign up (an admin still activates the account), sign in, link an existing account, My Profile's connected accounts by @wloche | enhancement, security, users, onboarding
-- [#983]: A privacy policy page: what SmileAgile keeps, the cookies, the processors, your rights; linked from the footer (vote page included), the sign up and the Documentation by @wloche | documentation, security, users, localization
-- [#984]: A terms and conditions page, accepted when signing up by @wloche | documentation, users, onboarding, localization
-- [#985]: Delete my own account (My Profile), confirmed with the email: the teams and organizations shared stay with their other owners, the others are deleted after an export offer (in production too); the user is emailed by @wloche | enhancement, users, security, localization
+- [#978]: Social login with Google: sign up (an admin still activates the account), sign in, link an existing account, My Profile's connected accounts | enhancement, security, users, onboarding
+- [#983]: A privacy policy page: what SmileAgile keeps, the cookies, the processors, your rights; linked from the footer (vote page included), the sign up and the Documentation | documentation, security, users, localization
+- [#984]: A terms and conditions page, accepted when signing up | documentation, users, onboarding, localization
+- [#985]: Delete my own account (My Profile), confirmed with the email: the teams and organizations shared stay with their other owners, the others are deleted after an export offer (in production too); the user is emailed | enhancement, users, security, localization
 
 ### Fixed
-- [#1000]: My teams: tagging another user's team as a favorite fails (404) for a TEAMS.ADMIN by @wloche | bug, teams, UI
+- [#1000]: My teams: tagging another user's team as a favorite fails (404) for a TEAMS.ADMIN | bug, teams, UI
 
 ### Security
-- [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves by @wloche | bug, security, users, MCP
+- [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves | bug, security, users, MCP
 
 ## [1.2.x] - 2026-10-05
 Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
@@ -136,33 +138,33 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - MCP server enhancements
 
 ### Added
-- [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) by @wloche | enhancement, MCP, UX
-- [#974]: MCP step-by-step page: a SmileAgile account with a team comes first by @wloche | MCP, UX, documentation
-- [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) by @wloche | MCP, enhancement
-- [#921]: MCP phase 1: personal access tokens by @wloche | MCP, enhancement, security
-- [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) by @wloche | MCP, enhancement, teams, organizations
-- [#923]: MCP phase 2: comments tool (untrusted text, access log, API for the admins) by @wloche | MCP, enhancement, security
-- [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) by @wloche | MCP, enhancement
-- [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey; create, revoke a public chart link) by @wloche | MCP, enhancement, security
-- [#926]: MCP phase 5: OAuth 2.1 for the web connectors (discovery, dynamic client registration, consent, PKCE) by @wloche | MCP, enhancement, security
-- [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) by @wloche | localization, UX, MCP
-- [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) by @wloche | documentation, DevOps, MCP
-- [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page by @wloche | translations, localization, MCP
-- [#949]: MCP page: a real-world scenario, a sprint with your AI assistant (open the survey, check the participation, close it and prepare the retrospective) by @wloche | documentation, MCP
-- [#951]: Homepage: the AI assistants (MCP) of 1.2, a link to their step by step page, and an FAQ on what they can read by @wloche | documentation, UX, MCP, SEO
+- [#968]: MCP connector: the server describes itself (title, description, icon, website) and gives the assistant its rules (instructions) | enhancement, MCP, UX
+- [#974]: MCP step-by-step page: a SmileAgile account with a team comes first | MCP, UX, documentation
+- [#920]: MCP phase 0: spike, official PHP SDK on /mcp (go/no-go) | MCP, enhancement
+- [#921]: MCP phase 1: personal access tokens | MCP, enhancement, security
+- [#922]: MCP phase 2: read-only tools (teams, surveys, aggregated results, morale trend, organizations) | MCP, enhancement, teams, organizations
+- [#923]: MCP phase 2: comments tool (untrusted text, access log, API for the admins) | MCP, enhancement, security
+- [#924]: MCP phase 3: resources (team chart, documentation) and prompts (retrospective, sprint health check, organization report) | MCP, enhancement
+- [#925]: MCP phase 4: write tools for a "write" token (create, close, reopen a survey; create, revoke a public chart link) | MCP, enhancement, security
+- [#926]: MCP phase 5: OAuth 2.1 for the web connectors (discovery, dynamic client registration, consent, PKCE) | MCP, enhancement, security
+- [#928]: Voters are told who reads their comments, and that they may be analyzed with AI tools (vote page, documentation) | localization, UX, MCP
+- [#927]: MCP phase 6: documentation (AI assistants step by step, public) and release (`aws-deployment.md`) | documentation, DevOps, MCP
+- [#935]: The MCP texts in French: My Profile, AI assistants (MCP), and the OAuth consent page | translations, localization, MCP
+- [#949]: MCP page: a real-world scenario, a sprint with your AI assistant (open the survey, check the participation, close it and prepare the retrospective) | documentation, MCP
+- [#951]: Homepage: the AI assistants (MCP) of 1.2, a link to their step by step page, and an FAQ on what they can read | documentation, UX, MCP, SEO
 
 ### Fixed
-- [#967]: MCP get_team: owners sharing a name looked duplicated; each owner now comes with their user ID (never the email) by @wloche | bug, MCP, teams
-- [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text by @wloche | bug, users, teams, MCP
-- [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average by @wloche | bug, Surveys, MCP, analytics
-- [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
-- [#948]: The link to vote was hard-coded to www.smileagile.io (My teams, the MCP create_survey tool): it now points to the environment serving the request, f.e. localhost in dev by @wloche | bug, Surveys, MCP
-- [#954]: Emails not sent in production: the SES domain identity was `FAILED` since a DNS error (fixed in SES); `aws-deployment.md` describes the emails through SES, the checks and the fix by @wloche | bug, documentation, DevOps
+- [#967]: MCP get_team: owners sharing a name looked duplicated; each owner now comes with their user ID (never the email) | bug, MCP, teams
+- [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text | bug, users, teams, MCP
+- [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average | bug, Surveys, MCP, analytics
+- [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error | bug, DevOps, MCP, security
+- [#948]: The link to vote was hard-coded to www.smileagile.io (My teams, the MCP create_survey tool): it now points to the environment serving the request, f.e. localhost in dev | bug, Surveys, MCP
+- [#954]: Emails not sent in production: the SES domain identity was `FAILED` since a DNS error (fixed in SES); `aws-deployment.md` describes the emails through SES, the checks and the fix | bug, documentation, DevOps
 
 ### Security
-- [#932]: Fixed a leak on forgotten password feature by @wloche | bug, security, users
-- [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
-- [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) by @wloche | bug, security
+- [#932]: Fixed a leak on forgotten password feature | bug, security, users
+- [#916]: Revoked public chart links kept working until they expired | bug, security, teams, chart
+- [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) | bug, security
 
 ## [1.1.x] - 2026-09-30
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/71)
@@ -175,42 +177,42 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Carries over all 1.0.0 tickets
 
 ### Added
-- [#890] `GET /.well-known/appspecific/com.chrome.devtools.json`: 404 by @wloche | enhancement
+- [#890] `GET /.well-known/appspecific/com.chrome.devtools.json`: 404 | enhancement
 
 ### Changed
-- [#784] Supporting (AWS Graviton) PHP 8.3 by @wloche | DevOps
-- [#784] `mjml` pinned to 4.12.0, with a Docker fallback when mjml isn't installed (`composer emails`) by @wloche | DevOps
-- [#784] Supporting (AWS Graviton) PHP 8.4 by @wloche | DevOps
-- [#784] Dependencies upgraded: `Slim 4.15`, `Twig 3`, `lcobucci/jwt 5`, `Monolog 3`, `Guzzle 8`, `PHPMailer 7`, `php-svg 0.16`, `PHPUnit 13` by @wloche | DevOps
-- [#784] `composer.lock` is committed and part of the release zip: the tested versions are deployed by @wloche | DevOps
-- [#870] `PDOException: SQLSTATE[08004] [1040] Too many connections` by @wloche | bug
-- [#873] Investigate RDS drastic price increase by @wloche | DevOps
-- [#884] Supporting AWS PHP 8.4 by @wloche | DevOps
-- [#888] `MySQL 8.0` is past its end of standard support on RDS (DEV) by @wloche | DevOps
-- [#897] `MySQL 8.0` is past its end of standard support on RDS (PROD) by @wloche | DevOps
+- [#784] Supporting (AWS Graviton) PHP 8.3 | DevOps
+- [#784] `mjml` pinned to 4.12.0, with a Docker fallback when mjml isn't installed (`composer emails`) | DevOps
+- [#784] Supporting (AWS Graviton) PHP 8.4 | DevOps
+- [#784] Dependencies upgraded: `Slim 4.15`, `Twig 3`, `lcobucci/jwt 5`, `Monolog 3`, `Guzzle 8`, `PHPMailer 7`, `php-svg 0.16`, `PHPUnit 13` | DevOps
+- [#784] `composer.lock` is committed and part of the release zip: the tested versions are deployed | DevOps
+- [#870] `PDOException: SQLSTATE[08004] [1040] Too many connections` | bug
+- [#873] Investigate RDS drastic price increase | DevOps
+- [#884] Supporting AWS PHP 8.4 | DevOps
+- [#888] `MySQL 8.0` is past its end of standard support on RDS (DEV) | DevOps
+- [#897] `MySQL 8.0` is past its end of standard support on RDS (PROD) | DevOps
 
 ### Fixed
-- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps by @wloche | DevOps
-- [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
-- [#875] Email validation bug users by @wloche | bug users
-- [#879] `make build` is failing by @wloche | DevOps
-- [#784] German, Spanish, Hindi, Russian, Serbian and Telugu pages were displayed in English (missing system locales) by @wloche | bug localization
-- [#784] PHP 8.4 deprecations: `ArrayAccess`/`Iterator` return types, implicitly nullable parameters by @wloche | bug
-- [#784] PHP documentation: the class diagram failed on a class without namespace by @wloche | bug
-- [#784] `mysql` client in the dev container: `ERROR 2026 (HY000): TLS/SSL error` by @wloche | DevOps
-- [#887] Restoring the prod database by @wloche | DevOps
-- [#893] Make build: .elasticbeanstalk/config.yml used hardcoded path by @wloche | DevOps, bug
-- [#900] `AclMiddleware`: `max-age` was sent as a header of its own instead of `Cache-Control: max-age=N`; protected pages and the pages of a logged in user are `private, no-store`; the guest pages `Vary: Cookie` by @wloche | bug, security
-- [#904] `GET /health` was a 500 when the database is not reachable: it answers `503` with the report, `is_under_maintenance` is `null` (unknown) by @wloche | bug, DevOps
-- [#908] PHP 8.4: implicitly nullable parameters are deprecated (`AppExtension`, `SurveyPattern`, `TransNode`) by @wloche | refactoring
-- [#910] `aws-deployment.md`: a restricted IAM user to deploy, instead of the root user by @wloche | documentation, DevOps
-- [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int); the text around the placeholder is literal in the regular expression (`preg_quote()`) by @wloche | bug, UI
-- [#865] OG tags of the votes page: the image of a team without picture was empty (the site root), it is the default image of the site; `og:image` is an absolute URL; `og:site_name` by @wloche | bug, UI
+- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps | DevOps
+- [#867] [ 4/14] RUN pecl install xdebug: install failed | bug
+- [#875] Email validation bug users | bug users
+- [#879] `make build` is failing | DevOps
+- [#784] German, Spanish, Hindi, Russian, Serbian and Telugu pages were displayed in English (missing system locales) | bug localization
+- [#784] PHP 8.4 deprecations: `ArrayAccess`/`Iterator` return types, implicitly nullable parameters | bug
+- [#784] PHP documentation: the class diagram failed on a class without namespace | bug
+- [#784] `mysql` client in the dev container: `ERROR 2026 (HY000): TLS/SSL error` | DevOps
+- [#887] Restoring the prod database | DevOps
+- [#893] Make build: .elasticbeanstalk/config.yml used hardcoded path | DevOps, bug
+- [#900] `AclMiddleware`: `max-age` was sent as a header of its own instead of `Cache-Control: max-age=N`; protected pages and the pages of a logged in user are `private, no-store`; the guest pages `Vary: Cookie` | bug, security
+- [#904] `GET /health` was a 500 when the database is not reachable: it answers `503` with the report, `is_under_maintenance` is `null` (unknown) | bug, DevOps
+- [#908] PHP 8.4: implicitly nullable parameters are deprecated (`AppExtension`, `SurveyPattern`, `TransNode`) | refactoring
+- [#910] `aws-deployment.md`: a restricted IAM user to deploy, instead of the root user | documentation, DevOps
+- [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int); the text around the placeholder is literal in the regular expression (`preg_quote()`) | bug, UI
+- [#865] OG tags of the votes page: the image of a team without picture was empty (the site root), it is the default image of the site; `og:image` is an absolute URL; `og:site_name` | bug, UI
 
 ### Security
-- [#902] The JWT was decoded without verifying its signature (public chart link, `AclMiddleware`, `UserProfile`): `Auth\Jwt::parse()` verifies it; dead code removed from `Auth\Jwt` (`_getRoles()`, `withDb()`) by @wloche | bug, security
-- [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
-- [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only by @wloche | bug, security
+- [#902] The JWT was decoded without verifying its signature (public chart link, `AclMiddleware`, `UserProfile`): `Auth\Jwt::parse()` verifies it; dead code removed from `Auth\Jwt` (`_getRoles()`, `withDb()`) | bug, security
+- [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public | bug, security
+- [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only | bug, security
 
 ## [1.0.x] - 2024-08-16 [YANKED]
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
@@ -221,15 +223,15 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - ~~twig/extensions: replaced by symfony/twig-bridge~~ => v1.1.0
 
 ### Added
-- [#873] Investigate RDS drastic price increase by @wloche | DevOps
-- [#784] Supporting (AWS Graviton) PHP 8.3 by @wloche | DevOps
-- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections by @wloche | bug
-- [#879] `make build` is failing by @wloche | DevOps
+- [#873] Investigate RDS drastic price increase | DevOps
+- [#784] Supporting (AWS Graviton) PHP 8.3 | DevOps
+- [#870] PDOException: SQLSTATE[08004] [1040] Too many connections | bug
+- [#879] `make build` is failing | DevOps
 
 ### Fixed
-- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps by @wloche | DevOps
-- [#867] [ 4/14] RUN pecl install xdebug: install failed @wloche | bug
-- [#875] Email validation bug users by @wloche | bug users
+- [#872] [Action required] Update Your Amazon RDS and Amazon Aurora SSL/TLS Certificates by August 22, 2024 DevOps | DevOps
+- [#867] [ 4/14] RUN pecl install xdebug: install failed | bug
+- [#875] Email validation bug users | bug users
 
 ## [0.68.x] - 2023-06-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
@@ -237,19 +239,19 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Happy BDay to me!!
 
 ### Added
-- [#855] mél => Courriel by @wloche | localization
-- [#859] Service not running on Apple M1 by @wloche | DevOps
+- [#855] mél => Courriel | localization
+- [#859] Service not running on Apple M1 | DevOps
 
 ### Fixed
-- [#854] Cannot delete a user (PROD) by @wloche | bug, users
-- [#862] User email validation: BE works but UI hangs ny @wloche | bug, users
+- [#854] Cannot delete a user (PROD) | bug, users
+- [#862] User email validation: BE works but UI hangs | bug, users
 
 ## [0.67.x] - 2022-10-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
 > - Publish a chart publicly (via API only)
 
 ### Added
-- [#838] [API] Publish a chart publicly by @wloche | chart, teams
+- [#838] [API] Publish a chart publicly | chart, teams
 
 ## [0.66.x] - 2022-10-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
@@ -258,16 +260,16 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Celebrating 2 years at [SpotOn](https://www.spoton.com/)!
 
 ### Added
-- [#827] Changelog: localize the release day by @wloche | documentation, SEO
-- [#835] Changelog: Changelog: auto article:published_time by @wloche | documentation, SEO
-- [#832] Save a team no longer redirect to the list by @wloche | bug, teams
-- [#840] Make the survey creation/closure faster! by @wloche | Surveys
-- [#842] Can re-open a survey! by @wloche | Surveys
-- [#844] Discard the confirm dialog on survey closure by @wloche | Surveys
+- [#827] Changelog: localize the release day | documentation, SEO
+- [#835] Changelog: Changelog: auto article:published_time | documentation, SEO
+- [#832] Save a team no longer redirect to the list | bug, teams
+- [#840] Make the survey creation/closure faster! | Surveys
+- [#842] Can re-open a survey! | Surveys
+- [#844] Discard the confirm dialog on survey closure | Surveys
 
 ### Fixed
-- [#833] Follow-up on dark/light logo @wloche | bug, UI
-- [#845] Review the active team @wloche | bug, teams, UI
+- [#833] Follow-up on dark/light logo | bug, UI
+- [#845] Review the active team | bug, teams, UI
 
 ## [0.65.x] - 2022-09-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/66)
@@ -276,52 +278,52 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Mandate PHP 7.4 (Already using it for quite some time!)
 
 ### Added
-- [#312] Can delete a User by @wloche | enhancement, users
+- [#312] Can delete a User | enhancement, users
 - [#823] 403-Forbidden when using Zscaler security (big thanks @Jmeza081 for pinpointing it) by @Jmeza081 | security
-- [#811] Mandate PHP 7.4 by @wloche | DevOps, security
+- [#811] Mandate PHP 7.4 | DevOps, security
 
 ### Changed
-- [#809] Increase Code Coverage _(WIP)_ by @wloche | enhancement, refactoring
-- [#690] Upgrade lcobucci/jwt to version 4.0.4 or later (via #811) by @wloche | DevOps, security
+- [#809] Increase Code Coverage _(WIP)_ | enhancement, refactoring
+- [#690] Upgrade lcobucci/jwt to version 4.0.4 or later (via #811) | DevOps, security
 
 ### Fixed
-- [#820] Dark mode: logo by @wloche | bug, UI
-- [#825] Cannot remove all roles on a user by @wloche | bug, users
-- [#830] Production failure: cannot login by @wloche | bug, DevOps, security, users
+- [#820] Dark mode: logo | bug, UI
+- [#825] Cannot remove all roles on a user | bug, users
+- [#830] Production failure: cannot login | bug, DevOps, security, users
 
 ## [0.64.x] - 2022-09-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
 > - Dark mode!
 
 ### Added
-- [#803] Dark Mode support @wloche | enhancement, UI
+- [#803] Dark Mode support | enhancement, UI
 
 ### Changed
-- [#807] Amazon Linux 2/3.3.13 is Deprecated by @wloche | DevOps
+- [#807] Amazon Linux 2/3.3.13 is Deprecated | DevOps
 
 ### Fixed
-- [#812] CSS not passing with v0.64.0!! by @wloche | bug, UI
-- [#814] Dark Mode support: debug on initial load by @wloche | bug, UI
+- [#812] CSS not passing with v0.64.0!! | bug, UI
+- [#814] Dark Mode support: debug on initial load | bug, UI
 
 ## [0.63.x] - 2022-08-22
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
 > - Re-Vote!
 
 ### Added
-- [#612] Generate an SVG for the happiness chart by @wloche | chart, enhancement
-- [#359] Possible to "undo" a vote by @wloche | enhancement, votes
+- [#612] Generate an SVG for the happiness chart | chart, enhancement
+- [#359] Possible to "undo" a vote | enhancement, votes
 
 ### Fixed
-- [#798] Get locales no longer work by @wloche | bug, DevOps
-- [#797] Change webmaster@smileagile.com by @wloche | bug, DevOps
+- [#798] Get locales no longer work | bug, DevOps
+- [#797] Change webmaster@smileagile.com | bug, DevOps
 
 ## [0.62.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
 > - Maintenance
 
 ### Changed
-- [#792] Update jQuery by @wloche | DevOps
-- [#794] AWS ELB error: Severe status on health by @wloche | DevOps
+- [#792] Update jQuery | DevOps
+- [#794] AWS ELB error: Severe status on health | DevOps
 
 ## [0.61.x] - 2022-06-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
@@ -329,11 +331,11 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Instead of the open the link, copy the survey URL
 
 ### Added
-- [#780] Auto schema update: get_database-version.sh by @wloche | DevOps
-- [#613] Instead of the open the link, copy the survey link by @wloche | enhancement, Surveys
+- [#780] Auto schema update: get_database-version.sh | DevOps
+- [#613] Instead of the open the link, copy the survey link | enhancement, Surveys
 
 ### Fixed
-- [#789] JS Minifiy error by @wloche | bug, DevOps
+- [#789] JS Minifiy error | bug, DevOps
 
 ## [0.60.x] - 2022-05-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
@@ -341,35 +343,35 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Forced migration to AWS Graviton!
 
 ### Added
-- [#774] Create an API to store and send messages by @wloche | messages, users
-- [#584] AWS: upgrade to PHP 7.4, done via #623 by @wloche | DevOps
+- [#774] Create an API to store and send messages | messages, users
+- [#584] AWS: upgrade to PHP 7.4, done via #623 | DevOps
 
 ### Fixed
-- [#772] Deployment script not up to date by @wloche | bug, DevOps
-- [#776] prod env screwed up :( by @wloche | bug, DevOps
+- [#772] Deployment script not up to date | bug, DevOps
+- [#776] prod env screwed up :( | bug, DevOps
 
 ## [0.59.x] - 2022-05-20
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/60)
 > - Run on AWS Graviton platform (Prep work)
 
 ### Added
-- [#623] AWS: Your environment is using a deprecated platform branch (bis!) _(WIP)_ by @wloche | DevOps, refactoring
-- [#362] Service is in maintenance by @wloche | DevOps, enhancement
-- [#762] UI enhancement on changelog by @wloche | documentation, UI
-- [#764] CRUD on /settings by @wloche | DevOps, enhancement
+- [#623] AWS: Your environment is using a deprecated platform branch (bis!) _(WIP)_ | DevOps, refactoring
+- [#362] Service is in maintenance | DevOps, enhancement
+- [#762] UI enhancement on changelog | documentation, UI
+- [#764] CRUD on /settings | DevOps, enhancement
 
 ## [0.58.x] - 2022-04-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/59)
 > - Dev environment fully operational
 
 ### Added
-- [#743] Refactor the docker compose for dev by @wloche | DevOps, onboarding
-- [#745] Follow-up for dev env by @wloche | DevOps, onboarding
-- [#748] Improve Test Coverage by @wloche | testing
-- [#751] Add advise on email during registration by @wloche | documentation, enhancement, users
+- [#743] Refactor the docker compose for dev | DevOps, onboarding
+- [#745] Follow-up for dev env | DevOps, onboarding
+- [#748] Improve Test Coverage | testing
+- [#751] Add advise on email during registration | documentation, enhancement, users
 
 ### Changed
-- [#752] Update homepage wording by @wloche | documentation
+- [#752] Update homepage wording | documentation
 
 ## [0.57.x] - 2022-02-14
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
@@ -378,38 +380,38 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Docker image for UAT: 100% passing
 
 ### Added
-- [#728] Make /health resilient by @wloche | bug, DevOps
-- [#735] Make Tests passing in Docker by @wloche | DevOps, testing
-- [#723] Add a team image by @wloche | data-set, teams
+- [#728] Make /health resilient | bug, DevOps
+- [#735] Make Tests passing in Docker | DevOps, testing
+- [#723] Add a team image | data-set, teams
 
 ### Changed
-- [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
+- [#718] build a docker image for tests _(WIP)_ | DevOps
 
 ## [0.56.x] - 2022-02-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/57)
 > - Images for a SpotOn teams
 
 ### Added
-- [#720] Add SpotOn team images by @wloche | data-set, teams
-- [#718] build a docker image for tests _(WIP)_ by @wloche | DevOps
+- [#720] Add SpotOn team images | data-set, teams
+- [#718] build a docker image for tests _(WIP)_ | DevOps
 
 ## [0.55.x] - 2022-02-04
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/56)
 > - Image for a SpotOn team
 
 ### Added
-- [#712] Add a team image for WCL@SpotOn by @wloche | data-set, teams
-- [#708] Playing around Dockerfiles: bundle the app via a container by @wloche | DevOps
+- [#712] Add a team image for WCL@SpotOn | data-set, teams
+- [#708] Playing around Dockerfiles: bundle the app via a container | DevOps
 
 ## [0.54.x] - 2022-01-06
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/55)
 > - Add a parameter to combine orgs chars within the same/consecutive weeks
 
 ### Added
-- [#702] Add a parameter to combine orgs chars within the same/consecutive weeks by @wloche | chart, enhancement, organization
+- [#702] Add a parameter to combine orgs chars within the same/consecutive weeks | chart, enhancement, organization
 
 ### Fixed
-- [#705] Organization 2 weeks aggregation: X axis is wrong by @wloche | bug, chart, organization
+- [#705] Organization 2 weeks aggregation: X axis is wrong | bug, chart, organization
 
 ## [0.53.x] - 2022-01-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
@@ -418,39 +420,39 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - You can share your teams within your company!
 
 ### Changed
-- [#691] Discard the "miss the podium" message by @wloche | votes
+- [#691] Discard the "miss the podium" message | votes
 
 ### Added
-- [#685] Setting to allow team co-ownership within the same company by @wloche | enhancement, teams
-- [#693] Add teams that are shared by teammates by @wloche | enhancement, teams
+- [#685] Setting to allow team co-ownership within the same company | enhancement, teams
+- [#693] Add teams that are shared by teammates | enhancement, teams
 
 ### Fixed
-- [#700] (v0.53.1) My profile update error when coming from home by @wloche | bug, users
+- [#700] (v0.53.1) My profile update error when coming from home | bug, users
 
 ## [0.52.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/53)
 > - A user can update her/his profile.
 
 ### Added
-- [#687] I can update my user profile by @wloche | enhancement, users
+- [#687] I can update my user profile | enhancement, users
 
 ## [0.51.x] - 2021-12-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/52)
 > - Implementing CRUD API on organizations.
 
 ### Added
-- [#674] Implements `GET /api/organizations` by @wloche | enhancement, organization
-- [#676] Implements `DELETE /api/organizations` by @wloche | enhancement, organization
-- [#679] See my profile by @wloche | enhancement, users
-- [#681] An organization owner can edit the attached teams by @wloche | enhancement, organization
-- [#407] EPIC: Can manage an organization via the web site by @wloche | organization, teams
+- [#674] Implements `GET /api/organizations` | enhancement, organization
+- [#676] Implements `DELETE /api/organizations` | enhancement, organization
+- [#679] See my profile | enhancement, users
+- [#681] An organization owner can edit the attached teams | enhancement, organization
+- [#407] EPIC: Can manage an organization via the web site | organization, teams
 
 ## [0.50.x] - 2021-11-12
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/51)
 > - Explain the pricing strategy to come: propose a sponsorship. Discarding any pricing plan on user accounts.
 
 ### Changed
-- [#672] Discard the step 3 from the registration by @wloche | users
+- [#672] Discard the step 3 from the registration | users
 
 ## [0.49.x] - 2021-10-11
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/50)
@@ -458,27 +460,27 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Celebrating 1 year at [SpotOn](https://www.spoton.com/)!
 
 ### Fixed
-- [#665] All teams are reported as "Single Owner" by @wloche | bug, teams, users
-- [#666] Tagging a team as favorite not working for all users by @wloche | bug, teams, users
-- [#670] Broken Javascripts by @wloche | bug, DevOps
+- [#665] All teams are reported as "Single Owner" | bug, teams, users
+- [#666] Tagging a team as favorite not working for all users | bug, teams, users
+- [#670] Broken Javascripts | bug, DevOps
 
 ## [0.48.x] - 2021-09-13
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/49)
 > - Got too many teams (because of the organizations), flag your favorite ones to rank them up!
 
 ### Added
-- [#626] Teams can be tagged as favorite by @wloche | enhancement, teams
+- [#626] Teams can be tagged as favorite | enhancement, teams
 
 ### Fixed
-- [#663] Be resilient on wrong JWT format by @wloche | bug, security
+- [#663] Be resilient on wrong JWT format | bug, security
 
 ## [0.47.x] - 2021-09-09
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
 > - It's possible to tweak the charts: /views/teams/:team_id/chart?nb_sprints=15
 
 ### Added
-- [#656] No longer hard code the last 10 sprints/surveys by @wloche | charts
-- [#657] Add icon for Core team data-set teams by @wloche | data-set, teams
+- [#656] No longer hard code the last 10 sprints/surveys | charts
+- [#657] Add icon for Core team data-set teams | data-set, teams
 
 ## [0.46.x] - 2021-09-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
@@ -489,8 +491,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#615] Removed the AWS registration message when signing up [#602] by @3ythan | users
 
 ### Fixed
-- [#645] Cannot see errors in production by @wloche | bug
-- [#629] Expose supported languages by the platform by @wloche | localization, refactoring
+- [#645] Cannot see errors in production | bug
+- [#629] Expose supported languages by the platform | localization, refactoring
 
 ## [0.45.x] - 2021-08-26
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
@@ -498,15 +500,15 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Expose supported languages by the platform
 
 ### Added
-- [#630] Refactor the roles as constants by @wloche | documentation, refactoring, security
-- [#632] Create and expose the ADMIN role by @wloche | security, users
-- [#629] Expose supported languages by the platform by @wloche | localization, refactoring
-- [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission by @wloche | refactoring, security
-- [#634] Cleanup the logs by @wloche | refactoring
-- [#639] Add icon for Omnichannel team and discard ext-exif dependency by @wloche | data-set, teams, UX
+- [#630] Refactor the roles as constants | documentation, refactoring, security
+- [#632] Create and expose the ADMIN role | security, users
+- [#629] Expose supported languages by the platform | localization, refactoring
+- [#170] \Auth\Acl::PRIVILEGE_GUEST as default permission | refactoring, security
+- [#634] Cleanup the logs | refactoring
+- [#639] Add icon for Omnichannel team and discard ext-exif dependency | data-set, teams, UX
 
 ### Fixed
-- [#641] PHP Deprecated after Lcobucci\JWT upgrade by @wloche | bug, refactoring
+- [#641] PHP Deprecated after Lcobucci\JWT upgrade | bug, refactoring
 
 ## [0.44.x] - 2021-08-19
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
@@ -514,15 +516,15 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Prefixing the answers with the scoring (0 to 5). Thanks Michael for your feedback!
 
 ### Added
-- [#622] Manage dupe errors on orgs creation by @wloche | bug, organization
-- [#627] Add the scoring in front of the answers by @wloche | votes
+- [#622] Manage dupe errors on orgs creation | bug, organization
+- [#627] Add the scoring in front of the answers | votes
 
 ## [0.43.x] - 2021-08-01
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/44)
 > - Adding the UI to create an organization
 
 ### Added
-- [#619] Organization creation via the UI by @wloche | enhancement, organization
+- [#619] Organization creation via the UI | enhancement, organization
 
 ## [0.42.x] - 2021-03-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/43)
@@ -531,16 +533,16 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Added
 - [#602] Note on registration to make sure the newcomer already is known from AWS by @3ythan | documentation, users
-- [#594] Create a docker setup by @wloche | DevOps, enhancement
+- [#594] Create a docker setup | DevOps, enhancement
 
 ### Fixed
-- [#597] No team_id <> survey check by @wloche | bug, security
+- [#597] No team_id <> survey check | bug, security
 - [#605] Fixing screenshots on the documentation by @3ythan | bug, documentation
-- [#607] Docker image doesn't allow fr_FR by @wloche | locale, bug, localization
-- [#592] Example teams fail by @wloche | bug, data-set
-- [#590] The initial User has not enough rights by @wloche | bug, data-set
-- [#588] PHP Error reported on writing coverage file by @wloche | bug
-- [#586] Support XCode 3.x by @wloche | bug
+- [#607] Docker image doesn't allow fr_FR | locale, bug, localization
+- [#592] Example teams fail | bug, data-set
+- [#590] The initial User has not enough rights | bug, data-set
+- [#588] PHP Error reported on writing coverage file | bug
+- [#586] Support XCode 3.x | bug
 
 ## [0.41.x] - 2020-09-03
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/42)
@@ -549,115 +551,115 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - UX and UI tweaks
 
 ### Added
-- [#546] Adding E2E tests on HTML pages by @wloche | enhancement, testing
-- [#552] Provide the "escape" shortcut on modals by @wloche | UX, enhancement, teams
-- [#403] Make the Team screen better on small screens by @wloche | UI, enhancement, teams
-- [#562] Show the # of votes on the last survey by @wloche | enhancement, teams
-- [#568] Show the teams and organizations a user owns by @wloche | enhancement, organization, teams, users
+- [#546] Adding E2E tests on HTML pages | enhancement, testing
+- [#552] Provide the "escape" shortcut on modals | UX, enhancement, teams
+- [#403] Make the Team screen better on small screens | UI, enhancement, teams
+- [#562] Show the # of votes on the last survey | enhancement, teams
+- [#568] Show the teams and organizations a user owns | enhancement, organization, teams, users
 
 ### Changed
-- [#543] Fixes Lighthouse's report by @wloche | DevOps, enhancement, refactoring
-- [#549] Update Bulma by @wloche | UI, enhancement, refactoring
-- [#555] Eliminate render-blocking resources by @wloche | UI, enhancement, refactoring
-- [#556] Update documentation by @wloche | documentation
+- [#543] Fixes Lighthouse's report | DevOps, enhancement, refactoring
+- [#549] Update Bulma | UI, enhancement, refactoring
+- [#555] Eliminate render-blocking resources | UI, enhancement, refactoring
+- [#556] Update documentation | documentation
 
 ### Fixed
-- [#548] UI / HTML consistency by @wloche | UI, bug, enhancement, refactoring
-- [#558] Undefined index: HTTP_USER_AGENT by @wloche | DevOps, bug
+- [#548] UI / HTML consistency | UI, bug, enhancement, refactoring
+- [#558] Undefined index: HTTP_USER_AGENT | DevOps, bug
 
 ## [0.40.x] - 2020-07-16
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
 > Allow deletion of a survey with no votes
 
 ### Added
-- [#539] Button to export/import surveys and votes by @wloche | enhancement, teams
+- [#539] Button to export/import surveys and votes | enhancement, teams
 
 ### Changed
-- [#536] Allow deletion of a survey with no votes by @wloche | enhancement, Surveys
+- [#536] Allow deletion of a survey with no votes | enhancement, Surveys
 
 ## [0.39.x] - 2020-07-10
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/40)
 > Team creation debugging (Thx a lot [Phil](https://www.linkedin.com/in/philip-jones-03938190/) for that!)
 
 ### Fixed
-- [#534] Cannot create a team! by @wloche | bug, teams
+- [#534] Cannot create a team! | bug, teams
 
 ## [0.38.x] - 2020-07-05
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/39)
 > Rewarding the first 3 voters
 
 ### Added
-- [#523] Rewarding the first 3 voters by @wloche | UX, enhancement, votes
+- [#523] Rewarding the first 3 voters | UX, enhancement, votes
 
 ## [0.37.x] - 2020-07-05
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/38)
 > "Forgot your password?" flow
 
 ### Added
-- [#338] Add a link "Forgot your password?" by @wloche | UI, security
+- [#338] Add a link "Forgot your password?" | UI, security
 
 ### Changed
-- [#526]Tech Debt: refactoring by @wloche | refactoring
+- [#526]Tech Debt: refactoring | refactoring
 
 ### Fixed
-- [#524] French translation by @wloche | bug, documentation, translations
-- [#522] JS error on MSIE 11 by @wloche | bug
+- [#524] French translation | bug, documentation, translations
+- [#522] JS error on MSIE 11 | bug
 
 ## [0.36.x] - 2020-06-25
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/37)
 > API to add an organization
 
 ### Added
-- [#514] API POST /api/organizations by @wloche | enhancement, organization
+- [#514] API POST /api/organizations | enhancement, organization
 
 ### Changed
-- [#492] Update the YAML extension on release by @wloche | DevOps, enhancement
+- [#492] Update the YAML extension on release | DevOps, enhancement
 
 ### Fixed
-- [#512] health endpoint by @wloche | DevOps, bug
-- [#518] HTML error on MSIE 11 by @wloche | bug
+- [#512] health endpoint | DevOps, bug
+- [#518] HTML error on MSIE 11 | bug
 
 ## [0.35.x] - 2020-06-24
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/36)
 > Allow multiple owners on a team
 
 ### Added
-- [#169] Allow multiple team owners by @wloche | enhancement, teams
-- [#479] Tests on co-owners by @wloche | enhancement
-- [#482] Teams in the list are unsorted by @wloche | enhancement, organization, teams
-- [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
-- [#485] REST API on ownership owner to a team by @wloche | enhancement, teams
-- [#473] What's in it for me (thx a lot [Joel Bancroft-Connors](https://www.linkedin.com/in/joelbc) for the tip) by @wloche | enhancement, teams
-- [#438] Email focus on the login page by @wloche | UX, enhancement
-- [#497] Get the code coverage from Functional Tests by @wloche | enhancement, testing
-- [#499] Aggregate code coverage from Functional Tests and Unit Tests by @wloche | enhancement, testing
+- [#169] Allow multiple team owners | enhancement, teams
+- [#479] Tests on co-owners | enhancement
+- [#482] Teams in the list are unsorted | enhancement, organization, teams
+- [#485] REST API on ownership owner to a team | enhancement, teams
+- [#485] REST API on ownership owner to a team | enhancement, teams
+- [#473] What's in it for me (thx a lot [Joel Bancroft-Connors](https://www.linkedin.com/in/joelbc) for the tip) | enhancement, teams
+- [#438] Email focus on the login page | UX, enhancement
+- [#497] Get the code coverage from Functional Tests | enhancement, testing
+- [#499] Aggregate code coverage from Functional Tests and Unit Tests | enhancement, testing
 
 ### Fixed
-- [#488] Typo on the homepage! by @wloche | bug, documentation
-- [#476] Can access a protected page even after the JWT is expired by @wloche | bug, security
-- [#504] Cannot deploy 0.35.0 by @wloche | bug, DevOps
+- [#488] Typo on the homepage! | bug, documentation
+- [#476] Can access a protected page even after the JWT is expired | bug, security
+- [#504] Cannot deploy 0.35.0 | bug, DevOps
 
 ## [0.34.x] - 2020-06-07
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
 > Changelog: nicer layout
 
 ### Added
-- [#461] Changelog: nicer layout by @wloche | organization
+- [#461] Changelog: nicer layout | organization
 
 ## [0.33.x] - 2020-06-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/34)
 > Edit an organization
 
 ### Added
-- [#449] Edit an organization by @wloche | organization
-- [#458] Change log by @wloche | documentation
-- [#460] Discard any price information by @wloche | documentation, SEO
-- [#468] Add og metas to changelog by @wloche | SEO
+- [#449] Edit an organization | organization
+- [#458] Change log | documentation
+- [#460] Discard any price information | documentation, SEO
+- [#468] Add og metas to changelog | SEO
 
 ### Fixed
-- [#451] Fail-over on team picture by @wloche | bug, teams
-- [#463] Typo: Contact-me by @wloche | bug, documentation
-- [#464] Wording: remove "over" in "how happy were you over the previous week?" by @wloche | bug, Surveys, documentation
+- [#451] Fail-over on team picture | bug, teams
+- [#463] Typo: Contact-me | bug, documentation
+- [#464] Wording: remove "over" in "how happy were you over the previous week?" | bug, Surveys, documentation
 
 
 ## [0.32.x] - 2020-04-25
@@ -665,10 +667,10 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > List the organizations
 
 ### Added
-- [#446] [Organization] List by @wloche | organization
+- [#446] [Organization] List | organization
 
 ### Fixed
-- [#410] 404 errors no longer handled properly by @wloche | bug
+- [#410] 404 errors no longer handled properly | bug
 
 
 ## [0.31.x] - 2020-04-21
@@ -676,11 +678,11 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Debug user registration and team creation
 
 ### Added
-- [#421] [Organization] ACLs enhancement organization by @wloche | enhancement, organization
+- [#421] [Organization] ACLs enhancement organization | enhancement, organization
 
 ### Fixed
-- [#439] User's registration is failing by @wloche | bug
-- [#442] Cannot create a team by @wloche | bug, teams
+- [#439] User's registration is failing | bug
+- [#442] Cannot create a team | bug, teams
 
 
 ## [0.30.x] - 2020-04-17 [YANKED]
@@ -689,7 +691,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Mount an EFS as a shared container
 
 ### Fixed
-- [#436] Hardcoded wording based on sprints (bis) by @wloche | Surveys, UI, bug
+- [#436] Hardcoded wording based on sprints (bis) | Surveys, UI, bug
 
 
 ## [0.29.x] - 2020-04-17
@@ -699,11 +701,11 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Mount an EFS as a shared container
 
 ### Added
-- [#428] Import Data by @wloche | DevOps, enhancement
+- [#428] Import Data | DevOps, enhancement
 
 ### Fixed
-- [#425] When updating the valid_from on surveys, discrepancies appear by @wloche | Surveys, bug
-- [#405] Hardcoded wording based on sprints by @wloche | Surveys, UX, enhancement
+- [#425] When updating the valid_from on surveys, discrepancies appear | Surveys, bug
+- [#405] Hardcoded wording based on sprints | Surveys, UX, enhancement
 
 
 ## [0.28.x] - 2020-04-08
@@ -711,8 +713,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Update name and valid_from of a survey
 
 ### Added
-- [#419] Can update/patch the name of a survey by @wloche | Surveys, enhancement
-- [#415] Can update/patch the valid_from of a survey by @wloche | Surveys, enhancement
+- [#419] Can update/patch the name of a survey | Surveys, enhancement
+- [#415] Can update/patch the valid_from of a survey | Surveys, enhancement
 
 
 ## [0.27.x] - 2020-04-08
@@ -720,16 +722,16 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Organizations: implement the charts
 
 ### Added
-- [#416] On 401 error on /apis, do not show the login page by @wloche | refactoring
-- [#408] [Organization] Implement chart by @wloche | organization
-- [#384] [Organization] Create the tables by @wloche | enhancement, organization, teams
+- [#416] On 401 error on /apis, do not show the login page | refactoring
+- [#408] [Organization] Implement chart | organization
+- [#384] [Organization] Create the tables | enhancement, organization, teams
 
 ### Changed
-- [#416] On 401 error on /apis, do not show the login page by @wloche | refactoring
+- [#416] On 401 error on /apis, do not show the login page | refactoring
 
 ### Fixed
-- [#348] PHP Warning logs in prod by @wloche | DevOps, bug
-- [#142] 401 should not redirect to the view on API calls by @wloche | bug
+- [#348] PHP Warning logs in prod | DevOps, bug
+- [#142] 401 should not redirect to the view on API calls | bug
 
 ## [0.26.x] - 2020-04-05
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/27)
@@ -738,15 +740,15 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > Use webmaster@smileagile.com which works
 
 ### Added
-- [#398] Use eb deploy command by @wloche | DevOps
+- [#398] Use eb deploy command | DevOps
 
 ### Changed
-- [#389] Refactoring of Assets by @wloche | refactoring
-- [#387] Enhance the comments experience by @wloche | enhancement
+- [#389] Refactoring of Assets | refactoring
+- [#387] Enhance the comments experience | enhancement
 
 ### Fixed
-- [#354] Stats on surveys by @wloche | bug
-- [#386] Put back personal email on the footer! by @wloche | SEO, bug, documentation
+- [#354] Stats on surveys | bug
+- [#386] Put back personal email on the footer! | SEO, bug, documentation
 
 
 ## [0.25.x] - 2020-03-27
@@ -795,6 +797,12 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/16)
 > Translations focus and auto-promotion
 
+### Added
+- [#230] Hindi and Telugu translations by @v-Muddu | translations
+
+### Changed
+- [#233] Russian translations updated by @ezmeev | translations
+
 ## [0.14.x] - 2020-01-08
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/15)
 > See the comments on votes, Dashboard with all my teams, Documentation to prepare a launch
@@ -824,6 +832,9 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 ## [0.8.x] - 2019-11-02
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/9)
 > Implement the translations on the Vote view (the only one so far!)
+
+### Changed
+- [#82] Russian translations improved by @ezmeev | translations
 
 ## [0.7.x] - 2019-10-29
 [Milestone](https://github.com/wloche/team_happiness_service/milestone/8)
@@ -1191,6 +1202,9 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#348]: https://github.com/wloche/team_happiness_service/issues/348
 [#338]: https://github.com/wloche/team_happiness_service/issues/338
 [#312]: https://github.com/wloche/team_happiness_service/issues/312
+[#233]: https://github.com/wloche/team_happiness_service/issues/233
+[#230]: https://github.com/wloche/team_happiness_service/issues/230
 [#170]: https://github.com/wloche/team_happiness_service/issues/170
 [#169]: https://github.com/wloche/team_happiness_service/issues/169
 [#142]: https://github.com/wloche/team_happiness_service/issues/142
+[#82]: https://github.com/wloche/team_happiness_service/issues/82
