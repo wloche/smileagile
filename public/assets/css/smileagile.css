@@ -32781,6 +32781,10 @@ readers do not read off random characters that represent icons */
   --bulma-message-color-l: var(--bulma-ai-dark-l);
 }
 
+:root {
+  --bulma-navbar-height: 3.5rem;
+}
+
 .navbar {
   --bulma-navbar-burger-color: var(--bulma-text);
 }

@@ -80,6 +80,12 @@ $shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
   }
 }
 
+// The navbar's real height: its items' padding around the logo and the buttons (40px), not Bulma's 3.25rem; the sticky
+// bars under it and the anchors' scroll padding use it
+:root {
+  --bulma-navbar-height: 3.5rem;
+}
+
 // The navbar's burger (mobile): the text's color, not the link's
 .navbar {
   --bulma-navbar-burger-color: var(--bulma-text);
