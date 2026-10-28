@@ -1,8 +1,9 @@
 <?php
 /**
- * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[1.6.x]`) and its issues
- * (`[#1071]`) are links on GitHub
+ * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[Unreleased]`, `[1.6.x]`) and its
+ * issues (`[#1071]`) are links on GitHub
  *
+ * - `[Unreleased]`: compared from the last tag to HEAD, what's merged since
  * - A series `[X.Y.x]`: compared from the previous series' last tag to its own last tag; tagged, but the previous
  *   series not: its tag; no tag: its milestone (the section's first milestone link)
  * - The current version (Env::getVersion()) counts as its series' last tag, even before it's tagged: run it for the
@@ -64,6 +65,13 @@ foreach ($headings as $heading) {
 
 $definitions = [];
 $versions = array_keys($series);
+
+//--- Unreleased: since the newest series' last tag
+$lastTag = $versions ? ($lastTags[$versions[0]][0] ?? null) : null;
+if (preg_match('/^## \[Unreleased\]/m', $content) && $lastTag !== null) {
+    $definitions[] = '[Unreleased]: ' . REPOSITORY . "/compare/$lastTag...HEAD";
+}
+
 foreach ($versions as $i => $version) {
     $tag = $lastTags[$version][0] ?? null;
     $previous = $versions[$i + 1] ?? null;

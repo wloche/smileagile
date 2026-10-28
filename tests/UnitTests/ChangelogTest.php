@@ -17,7 +17,7 @@ use Tests\Core\UnitTest;
  * Class ChangelogTest
  *
  * Keep a Changelog's six change types (Added, Changed, Deprecated, Removed, Fixed, Security): each one a part of its
- * release, not of its description
+ * release, not of its description; the Unreleased section, not a release
  *
  * @package Tests\UnitTests
  */
@@ -29,6 +29,9 @@ class ChangelogTest extends UnitTest
         # Changelog
 
         The preamble.
+
+        ## [Unreleased]
+        - [#8]: an idea | security
 
         ## [1.7.x] - 2026-11-02
         > A summary
@@ -55,6 +58,8 @@ class ChangelogTest extends UnitTest
 
         ### Fixed
         - [#7]: an older fix
+
+        [Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...HEAD
         MD;
 
     /**
@@ -112,14 +117,46 @@ class ChangelogTest extends UnitTest
     }
 
     /**
+     * The Unreleased section, its heading a link (defined) or not: its entries rendered as a release's, the releases
+     * after it
+     */
+    #[Test]
+    public function unreleased(): void
+    {
+        $linked = self::changelog(self::CHANGELOG);
+        $plain = self::changelog(str_replace('## [Unreleased]', '## Unreleased', self::CHANGELOG));
+
+        foreach (['linked' => $linked, 'plain' => $plain] as $heading => $changelog) {
+            $unreleased = $changelog->getUnreleased();
+            $this->assertStringContainsString('issues/8"', $unreleased, $heading);
+            $this->assertStringContainsString('<span class="tag is-warning">security</span>', $unreleased, $heading);
+            $this->assertStringNotContainsString('older fix', $unreleased, $heading);
+
+            $releases = $changelog->getReleases();
+            $this->assertCount(2, $releases, $heading);
+            $this->assertSame('1.7.x', $releases[0]->getVersion(), $heading);
+            $this->assertTrue($releases[0]->getIsLast(), $heading);
+        }
+    }
+
+    /**
      * @return ChangelogSection[] The releases of {@link self::CHANGELOG}
      */
     private function releases(): array
     {
+        return self::changelog(self::CHANGELOG)->getReleases();
+    }
+
+    /**
+     * @param string $markdown A CHANGELOG.md
+     * @return Changelog It, parsed
+     */
+    private static function changelog(string $markdown): Changelog
+    {
         $path = tempnam(sys_get_temp_dir(), 'changelog-test-');
-        file_put_contents($path, self::CHANGELOG);
+        file_put_contents($path, $markdown);
         try {
-            return (new Changelog(new SplFileInfo($path)))->parse()->getReleases();
+            return (new Changelog(new SplFileInfo($path)))->parse();
         } finally {
             unlink($path);
         }

@@ -364,9 +364,10 @@ class ChangelogSection
      * @param string $s
      * @return string
      * @see https://github.com/shinnn/github-username-regex
+     * @usedBy Changelog (the Unreleased entries)
      * @todo How to discard the dupes in the tags pattern
      */
-    private function gheReplace($s): string
+    public function gheReplace($s): string
     {
         //--- #nnn pattern => issue
         $s = $this->issueLinks($s);

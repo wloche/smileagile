@@ -8,8 +8,8 @@ Each section covers a minor version and its patches (`1.6.x`: 1.6.0, 1.6.1…), 
 exact version is in the tags (`vX.Y.Z`) and the site's footer.
 
 
-## Unreleased
-- [#437](https://github.com/wloche/team_happiness_service/issues/437): Provide 2FA
+## [Unreleased]
+- [#437]: Provide 2FA | security
 
 ## [1.6.x] - 2026-10-27
 Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83), [V1.6.2](https://github.com/wloche/team_happiness_service/milestone/84)
@@ -30,6 +30,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1113]: CHANGELOG: date each series with its latest deployment by @wloche | documentation
 - [#1106]: CHANGELOG: resolve the version and issue references (compare links) by @wloche | documentation
 - [#1120]: CHANGELOG: scroll to the release just opened, when the one above closes by @wloche | UX, enhancement
+- [#1117]: CHANGELOG: link the Unreleased section, `[Unreleased]` by @wloche | documentation
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
@@ -840,6 +841,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.6.2...HEAD
 [1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.2
 [1.5.x]: https://github.com/wloche/team_happiness_service/compare/v1.4.3...v1.5.1
 [1.4.x]: https://github.com/wloche/team_happiness_service/compare/v1.3.0...v1.4.3
@@ -914,6 +916,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1120]: https://github.com/wloche/team_happiness_service/issues/1120
+[#1117]: https://github.com/wloche/team_happiness_service/issues/1117
 [#1113]: https://github.com/wloche/team_happiness_service/issues/1113
 [#1110]: https://github.com/wloche/team_happiness_service/issues/1110
 [#1108]: https://github.com/wloche/team_happiness_service/issues/1108
