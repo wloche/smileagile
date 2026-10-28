@@ -34905,3 +34905,21 @@ html:has(.docs-nav) {
   border-color: var(--bulma-danger);
   color: var(--bulma-danger-dark);
 }
+
+.changelog-search {
+  margin-top: var(--bulma-block-spacing);
+}
+
+.accordions [hidden]:not([hidden=until-found]) {
+  display: none !important;
+}
+.accordions li.is-match {
+  background-color: color-mix(in srgb, var(--bulma-primary) 12%, transparent);
+  box-shadow: -0.75em 0 0 color-mix(in srgb, var(--bulma-primary) 12%, transparent), -1em 0 0 var(--bulma-primary);
+  border-radius: 0 var(--bulma-radius-small) var(--bulma-radius-small) 0;
+}
+.accordions mark {
+  background-color: color-mix(in srgb, var(--bulma-primary) 25%, transparent);
+  color: inherit;
+  border-radius: var(--bulma-radius-small);
+}

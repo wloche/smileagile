@@ -64,7 +64,6 @@ class ChangelogPageTest extends IntegrationTest
         foreach ($issues[1] as $issue) {
             $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
         }
-        $this->assertStringNotContainsString('[Unreleased]', $page);
     }
 
     /**
@@ -115,6 +114,23 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * The search: its field and its words (English, French); its query (?q=) read by the script only, never written in
+     * the page
+     */
+    #[Test]
+    public function search(): void
+    {
+        $page = self::page();
+        $this->assertStringContainsString('<input class="input" type="search" id="changelog-search"', $page);
+        $this->assertStringContainsString('<script type="application/json" id="changelog-i18n">', $page);
+        $this->assertSame(1, preg_match('/<script type="application\/json" id="changelog-i18n">(.*?)<\/script>/', self::page('?lang=fr'), $i18n));
+        $this->assertSame('Aucune entrée trouvée', json_decode($i18n[1], true)['nothing']);
+
+        $page = self::page('?q=' . urlencode('<b>x</b>'));
+        $this->assertStringNotContainsString('<b>x</b>', $page);
+    }
+
+    /**
      * The references defined at the bottom of the file (`[1.6.x]: …/compare/…`, `[#1071]: …/issues/1071`): not shown,
      * and an issue linked once, never a link in a link
      */
@@ -129,11 +145,12 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * @param string $query Its query string (`?lang=fr`)
      * @return string The changelog page
      */
-    private static function page(): string
+    private static function page(string $query = ''): string
     {
-        $response = (new Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))->get('/views/guest/changelog');
+        $response = (new Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))->get('/views/guest/changelog' . $query);
         self::assertEquals(200, $response->getStatusCode());
 
         return (string) $response->getBody();

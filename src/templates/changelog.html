@@ -56,6 +56,33 @@ Changelog template
 </article>
 {% endfor #}
 
+{#- The search: a ticket (its release opened, its entry highlighted) or words (the entries holding them all); ?q= -#}
+{% set search_label %}{% trans "Search the changelog" %}{% endset %}
+{% set search_placeholder %}{% trans "A ticket (#1081) or words" %}{% endset %}
+<div class="field changelog-search" role="search">
+    <label class="label is-sr-only" for="changelog-search">{{ search_label|trim }}</label>
+    <p class="control has-icons-left">
+        <input class="input" type="search" id="changelog-search" placeholder="{{ search_placeholder|trim }}" autocomplete="off" spellcheck="false">
+        <span class="icon is-left"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+    </p>
+    <p class="help" id="changelog-search-count" aria-live="polite"></p>
+</div>
+{% set entry %}{% trans "%d entry" %}{% endset %}
+{% set entries %}{% trans "%d entries" %}{% endset %}
+{% set release_one %}{% trans "%d release" %}{% endset %}
+{% set releases %}{% trans "%d releases" %}{% endset %}
+{% set found %}{% trans "%1$s in %2$s" %}{% endset %}
+{% set nothing %}{% trans "No entry found" %}{% endset %}
+{% set i18n = {
+    'entry': entry|trim,
+    'entries': entries|trim,
+    'release': release_one|trim,
+    'releases': releases|trim,
+    'found': found|trim,
+    'nothing': nothing|trim
+} %}
+<script type="application/json" id="changelog-i18n">{{ i18n|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
+
 <section class="accordions">
     {% for release in changelog.getReleases() %}
     <article class="accordion{% if release.isLast() %} is-active{% endif %}{% if release.getIsYanked() %} is-danger{% endif %}">

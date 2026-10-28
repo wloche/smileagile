@@ -57,6 +57,43 @@ msgstr "Obsolètes"
 msgid "Removed"
 msgstr "Supprimés"
 
+#: /tmp/cache/i18n/changelog.html.php:148
+msgid "Search the changelog"
+msgstr "Rechercher dans le changelog"
+
+#: /tmp/cache/i18n/changelog.html.php:153
+msgid "A ticket (#1081) or words"
+msgstr "Un ticket (#1081) ou des mots"
+
+#: /tmp/cache/i18n/changelog.html.php:174
+#, php-format
+msgid "%d entry"
+msgstr "%d entrée"
+
+#: /tmp/cache/i18n/changelog.html.php:179
+#, php-format
+msgid "%d entries"
+msgstr "%d entrées"
+
+#: /tmp/cache/i18n/changelog.html.php:184
+#, php-format
+msgid "%d release"
+msgstr "%d version"
+
+#: /tmp/cache/i18n/changelog.html.php:189
+#, php-format
+msgid "%d releases"
+msgstr "%d versions"
+
+#: /tmp/cache/i18n/changelog.html.php:194
+#, php-format
+msgid "%1$s in %2$s"
+msgstr "%1$s dans %2$s"
+
+#: /tmp/cache/i18n/changelog.html.php:199
+msgid "No entry found"
+msgstr "Aucune entrée trouvée"
+
 #: /tmp/cache/i18n/changelog-og.html.php:51
 msgid "The SmileAgile.io Changelog"
 msgstr "Les changements sur SmileAgile.io"
