@@ -86,3 +86,5 @@ with its CVE when there is one (`CVE-2026-109618: ...`). Removed: a feature, a p
 gone; Deprecated: one announced to go. A bug that isn't a vulnerability stays under Fixed.
 The version covers the MCP tools (names, parameters, results) and the API, not the web pages: an entry that breaks
 them starts with `**Breaking:**` (a new major), shown as a red tag on the changelog page.
+An entry credits an external contributor only (`by @handle`, before its labels): the preamble names the maintainer as
+the default author.
