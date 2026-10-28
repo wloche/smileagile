@@ -49,6 +49,14 @@ msgstr "Corrigés"
 msgid "Changed"
 msgstr "Modifiés"
 
+#: /tmp/cache/i18n/changelog.html.php:250
+msgid "Deprecated"
+msgstr "Obsolètes"
+
+#: /tmp/cache/i18n/changelog.html.php:270
+msgid "Removed"
+msgstr "Supprimés"
+
 #: /tmp/cache/i18n/changelog-og.html.php:51
 msgid "The SmileAgile.io Changelog"
 msgstr "Les changements sur SmileAgile.io"

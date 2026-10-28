@@ -200,9 +200,12 @@ class Changelog
             }
 
             switch ($currentContent) {
-                case 'Added':   $release->setAdded($item->asXml());   break;
-                case 'Fixed':   $release->setFixed($item->asXml());   break;
-                case 'Changed': $release->setChanged($item->asXml()); break;
+                case 'Added':      $release->setAdded($item->asXml());      break;
+                case 'Fixed':      $release->setFixed($item->asXml());      break;
+                case 'Changed':    $release->setChanged($item->asXml());    break;
+                case 'Deprecated': $release->setDeprecated($item->asXml()); break;
+                case 'Removed':    $release->setRemoved($item->asXml());    break;
+                case 'Security':   $release->setSecurity($item->asXml());   break;
                 default:
                     $release->addDescription($item->asXml());
             }
