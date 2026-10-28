@@ -8,7 +8,7 @@ Each section covers a minor version and its patches (`1.6.x`: 1.6.0, 1.6.1…), 
 exact version is in the tags (`vX.Y.Z`) and the site's footer.
 The version covers the interfaces other programs rely on: the MCP server's tools (their names, parameters and
 results) and the API, not the web pages. A new major version may break them, a new minor adds to them; an entry that
-breaks them starts with **Breaking:**.
+breaks them is marked **Breaking**.
 
 
 ## [Unreleased]
