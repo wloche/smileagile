@@ -39,6 +39,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1120]: CHANGELOG: scroll to the release just opened, when the one above closes | UX, enhancement
 - [#1117]: CHANGELOG: link the Unreleased section, `[Unreleased]` | documentation
 - [#1118]: CHANGELOG: mark the breaking changes, name the versioned interface | documentation
+- [#1128]: CHANGELOG: credit the external contributors only, the maintainer by default | documentation
 - [#1078]: Rebranding: Create a survey | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages | SEO, Skills, documentation, enhancement
 
@@ -932,6 +933,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1128]: https://github.com/wloche/team_happiness_service/issues/1128
 [#1122]: https://github.com/wloche/team_happiness_service/issues/1122
 [#1120]: https://github.com/wloche/team_happiness_service/issues/1120
 [#1119]: https://github.com/wloche/team_happiness_service/issues/1119
