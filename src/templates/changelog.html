@@ -18,6 +18,33 @@ Changelog template
 
 {% block content %}
 
+{#- The table of contents, built from the releases (a new series or year appears by itself): the series from 1.x on, a
+link each; the 0.x history by year, a link to its newest release. A link opens its release (guest.changelog.js) -#}
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+{% set toc = changelog.getToc() %}
+<div class="columns is-desktop is-variable is-6">
+<div class="column is-2-desktop is-hidden-touch">
+    <nav class="docs-toc changelog-toc" aria-label="{{ on_this_page|trim }}">
+        <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+        <ul>
+            {% for version in toc.series %}
+            <li><a href="#{{ version }}">{{ version }}</a></li>
+            {% endfor %}
+            {% if toc.years is not empty %}
+            <li>
+                <a href="#{{ toc.years|first }}">0.x</a>
+                <ul>
+                    {% for year, version in toc.years %}
+                    <li><a href="#{{ version }}">{{ year }}</a></li>
+                    {% endfor %}
+                </ul>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+
+<div class="column">
 <article class="message is-info changelog">
     <div class="message-header">
         <p>
@@ -83,9 +110,19 @@ Changelog template
 } %}
 <script type="application/json" id="changelog-i18n">{{ i18n|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP') b-or constant('JSON_HEX_APOS') b-or constant('JSON_HEX_QUOT'))|raw }}</script>
 
+{#- The table of contents' links (a phone, a tablet) -#}
+<nav class="tags docs-jump changelog-toc is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+    {% for version in toc.series %}
+    <a class="tag is-medium is-rounded" href="#{{ version }}">{{ version }}</a>
+    {% endfor %}
+    {% for year, version in toc.years %}
+    <a class="tag is-medium is-rounded" href="#{{ version }}">{{ year }}</a>
+    {% endfor %}
+</nav>
+
 <section class="accordions">
     {% for release in changelog.getReleases() %}
-    <article class="accordion{% if release.isLast() %} is-active{% endif %}{% if release.getIsYanked() %} is-danger{% endif %}">
+    <article class="accordion{% if release.isLast() %} is-active{% endif %}{% if release.getIsYanked() %} is-danger{% endif %}" id="{{ release.getVersion() }}">
         <div class="accordion-header toggle">
             <p>
                 <span class="icon">
@@ -163,4 +200,6 @@ Changelog template
     </article>
     {% endfor %}
 </section>
+</div>
+</div>
 {% endblock %}

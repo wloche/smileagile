@@ -184,6 +184,31 @@ class Changelog {
     }
 
     /**
+     * A release of the table of contents (or the address, #1.1.x): opened, the other one closed, its header at the top;
+     * a search shown is cleared first (it may hide the release)
+     *
+     * @param {string} id Its version (`1.1.x`)
+     * @returns {boolean} Whether it's a release
+     */
+    static openRelease(id) {
+        const accordion = document.getElementById(id);
+        if (accordion === null || !accordion.classList.contains('accordion')) {
+            return false;
+        }
+        const input = document.getElementById('changelog-search');
+        if (input.value.trim() !== '') {
+            input.value = '';
+            Changelog.search('', false);
+            Changelog.remember('');
+        }
+        document.querySelectorAll('.accordions .accordion.is-active').forEach(a => a.classList.remove('is-active'));
+        accordion.classList.add('is-active');
+        Changelog.syncFound();
+        Changelog.scrollTo(accordion.querySelector('.accordion-header'), 'start');
+        return true;
+    }
+
+    /**
      * The query in the address (?q=), to share the search
      *
      * @param {string} query
@@ -226,9 +251,24 @@ window.addEventListener('load', function () {
             Changelog.remember(input.value);
         }, 300);
     });
+
+    //--- The table of contents: its release opened, the address keeping it (#1.1.x) to share it
+    $(document).on('click', '.changelog-toc a[href^="#"]', function (e) {
+        const id = decodeURIComponent(this.getAttribute('href').slice(1));
+        if (Changelog.openRelease(id)) {
+            e.preventDefault();
+            const url = new URL(window.location.href);
+            url.hash = id;
+            window.history.replaceState(null, '', url);
+        }
+    });
+
+    //--- From the address: a search (?q=), else a release (#1.1.x)
     const q = new URLSearchParams(window.location.search).get('q');
     if (q) {
         input.value = q;
         Changelog.search(q, true);
+    } else if (window.location.hash.length > 1) {
+        Changelog.openRelease(decodeURIComponent(window.location.hash.slice(1)));
     }
 })
