@@ -16,17 +16,11 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.6.x] - 2026-10-27
-Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83), [V1.6.2](https://github.com/wloche/team_happiness_service/milestone/84)
-> - Security: AWS EB upgrade
-> - [#1085]: Propose skills to ease reusability
+## [1.7.x] - 2026-10-28
+Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
 
 ### Added
-- [#1090]: Skills: Add them to GitHub | Skills, enhancement
-- [#1093]: Skills: URL to download the skills | Skills, enhancement
-- [#1094]: Skills: Documentation | Skills, documentation, enhancement
-- [#1100]: Release: leave the .psd files out of the release zip | DevOps, enhancement
 - [#1107]: CHANGELOG: use the Security and Removed types | documentation
 - [#1119]: CHANGELOG: search a ticket or a text, the accordions opened on a match | UX, enhancement
 - [#1122]: CHANGELOG: an "On this page" box, the 1.x series and the 0.x years | UX, enhancement
@@ -40,6 +34,22 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1117]: CHANGELOG: link the Unreleased section, `[Unreleased]` | documentation
 - [#1118]: CHANGELOG: mark the breaking changes, name the versioned interface | documentation
 - [#1128]: CHANGELOG: credit the external contributors only, the maintainer by default | documentation
+
+### Fixed
+- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first | documentation
+
+## [1.6.x] - 2026-10-27
+Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83)
+> - Security: AWS EB upgrade
+> - [#1085]: Propose skills to ease reusability
+
+### Added
+- [#1090]: Skills: Add them to GitHub | Skills, enhancement
+- [#1093]: Skills: URL to download the skills | Skills, enhancement
+- [#1094]: Skills: Documentation | Skills, documentation, enhancement
+- [#1100]: Release: leave the .psd files out of the release zip | DevOps, enhancement
+
+### Changed
 - [#1078]: Rebranding: Create a survey | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages | SEO, Skills, documentation, enhancement
 
@@ -48,7 +58,6 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Fixed
 - [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed | SEO, bug, enhancement
-- [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first | documentation
 
 ### Security
 - [#1089]: CVE-2026-109618, CVE-2026-109619: critical PHP core interpreter vulnerabilities, PHP 8.4.27 (the Elastic Beanstalk platform update) | DevOps, bug, security
@@ -859,8 +868,9 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.6.2...HEAD
-[1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.2
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...HEAD
+[1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
+[1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
 [1.5.x]: https://github.com/wloche/team_happiness_service/compare/v1.4.3...v1.5.1
 [1.4.x]: https://github.com/wloche/team_happiness_service/compare/v1.3.0...v1.4.3
 [1.3.x]: https://github.com/wloche/team_happiness_service/compare/v1.2.2...v1.3.0
