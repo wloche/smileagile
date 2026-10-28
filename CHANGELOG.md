@@ -22,6 +22,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1093]: Skills: URL to download the skills by @wloche | Skills, enhancement
 - [#1094]: Skills: Documentation by @wloche | Skills, documentation, enhancement
 - [#1100]: Release: leave the .psd files out of the release zip by @wloche | DevOps, enhancement
+- [#1107]: CHANGELOG: use the Security and Removed types by @wloche | documentation
 
 ### Changed
 - [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble by @wloche | documentation
@@ -914,6 +915,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1113]: https://github.com/wloche/team_happiness_service/issues/1113
 [#1110]: https://github.com/wloche/team_happiness_service/issues/1110
 [#1108]: https://github.com/wloche/team_happiness_service/issues/1108
+[#1107]: https://github.com/wloche/team_happiness_service/issues/1107
 [#1106]: https://github.com/wloche/team_happiness_service/issues/1106
 [#1105]: https://github.com/wloche/team_happiness_service/issues/1105
 [#1104]: https://github.com/wloche/team_happiness_service/issues/1104
