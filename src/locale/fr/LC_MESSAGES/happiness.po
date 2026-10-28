@@ -2612,6 +2612,10 @@ msgstr "Le fichier \"%s\" est manquant et par conséquent ne peut être lu."
 msgid "WIP"
 msgstr "En cours"
 
+#: src/classes/Guest/ChangelogSection.php:408
+msgid "Breaking"
+msgstr "Incompatible"
+
 #: src/classes/Guest/ViewsController.php:94
 msgid "SM step by step"
 msgstr "SM pas à pas"

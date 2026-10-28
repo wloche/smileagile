@@ -24,7 +24,7 @@ class ChangelogPageTest extends IntegrationTest
 {
 
     /**
-     * The preamble: Keep a Changelog's version, Semantic Versioning
+     * The preamble: Keep a Changelog's version, Semantic Versioning and the interface it covers
      */
     #[Test]
     public function preamble(): void
@@ -33,6 +33,7 @@ class ChangelogPageTest extends IntegrationTest
 
         $this->assertStringContainsString('href="https://keepachangelog.com/en/2.0.0/"', $page);
         $this->assertStringContainsString('href="https://semver.org/spec/v2.0.0.html"', $page);
+        $this->assertStringContainsString("the MCP server's tools", $page);
     }
 
     /**

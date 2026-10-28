@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Each section covers a minor version and its patches (`1.6.x`: 1.6.0, 1.6.1…), dated with its latest release; the
 exact version is in the tags (`vX.Y.Z`) and the site's footer.
+The version covers the interfaces other programs rely on: the MCP server's tools (their names, parameters and
+results) and the API, not the web pages. A new major version may break them, a new minor adds to them; an entry that
+breaks them starts with **Breaking:**.
 
 
 ## [Unreleased]
