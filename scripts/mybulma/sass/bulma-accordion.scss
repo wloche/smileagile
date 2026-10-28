@@ -132,8 +132,9 @@
       .accordion-header .toggle::before {
         content: "-";
       }
+      // No cap: a long release (or any on a phone) was cut; it opens without the transition
       .accordion-body {
-        max-height: 100em;
+        max-height: none;
       }
     }
 

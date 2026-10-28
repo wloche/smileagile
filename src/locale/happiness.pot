@@ -39,11 +39,25 @@ msgid "Added"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:230
-msgid "Fixed"
+msgid "Changed"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:250
-msgid "Changed"
+msgid "Deprecated"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:270
+msgid "Removed"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:290
+msgid "Fixed"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:310
+#: /tmp/cache/i18n/guest.privacy.html.php:126
+#: /tmp/cache/i18n/guest.privacy.html.php:389 /tmp/cache/i18n/user.html.php:344
+msgid "Security"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog-og.html.php:69
@@ -2388,11 +2402,6 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:122
 #: /tmp/cache/i18n/guest.privacy.html.php:353
 msgid "Your rights"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.privacy.html.php:126
-#: /tmp/cache/i18n/guest.privacy.html.php:389 /tmp/cache/i18n/user.html.php:344
-msgid "Security"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:130
@@ -5251,7 +5260,7 @@ msgstr ""
 msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr ""
 
-#: src/classes/Guest/ChangelogSection.php:312
+#: src/classes/Guest/ChangelogSection.php:401
 msgid "WIP"
 msgstr ""
 

@@ -79,3 +79,8 @@ No release branch (it fails the deployment): the release commit goes on `master`
 move its date to the latest release. The section links its GitHub milestones, one per version (`VX.Y.0`, `VX.Y.1`...).
 The links at its bottom (a series to its `compare`, an issue to its page) are generated: `php scripts/source/changelog-links.php`
 for the release commit (the version in `Env.php` counts as tagged); `release-tag.sh` warns when they're not up to date.
+
+A release's entries go under Keep a Changelog's six types, in this order: Added, Changed, Deprecated, Removed, Fixed,
+Security (the changelog page shows each one). Security: a vulnerability fixed, a secret protected; the entry leads
+with its CVE when there is one (`CVE-2026-109618: ...`). Removed: a feature, a page, an endpoint or an MCP tool that's
+gone; Deprecated: one announced to go. A bug that isn't a vulnerability stays under Fixed.

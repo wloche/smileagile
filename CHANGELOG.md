@@ -31,10 +31,15 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1078]: Rebranding: Create a survey by @wloche | Surveys, UI, UX, enhancement, teams
 - [#1097]: Rebranding: Sub header on documentation pages by @wloche | SEO, Skills, documentation, enhancement
 
+### Removed
+- [#1078]: The former page to start a survey, `/views/teams/{id}/surveys` (404): a modal on My teams instead by @wloche | Surveys, UI, UX
+
 ### Fixed
 - [#1102]: SEO: the language switch as crawlable links, so the French pages get indexed by @wloche | SEO, bug, enhancement
 - [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first by @wloche | documentation
-- [#1089]: Critical PHP core interpreter vulnerabilities (CVE-2026-109618 and CVE-2026-109619) by @wloche | DevOps, bug, security
+
+### Security
+- [#1089]: CVE-2026-109618, CVE-2026-109619: critical PHP core interpreter vulnerabilities, PHP 8.4.27 (the Elastic Beanstalk platform update) by @wloche | DevOps, bug, security
 - [#1087]: Ignore the local secret and credential files by @wloche | DevOps, bug, security
 
 ## [1.5.x] - 2026-10-19
@@ -110,8 +115,10 @@ Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#985]: Delete my own account (My Profile), confirmed with the email: the teams and organizations shared stay with their other owners, the others are deleted after an export offer (in production too); the user is emailed by @wloche | enhancement, users, security, localization
 
 ### Fixed
-- [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves by @wloche | bug, security, users, MCP
 - [#1000]: My teams: tagging another user's team as a favorite fails (404) for a TEAMS.ADMIN by @wloche | bug, teams, UI
+
+### Security
+- [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves by @wloche | bug, security, users, MCP
 
 ## [1.2.x] - 2026-10-05
 Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
@@ -140,10 +147,12 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#966]: Accents shown double-encoded (`AmÃ©lie`), and what latin1 can't hold (Cyrillic, Hindi, emoji…) saved as `?`: the production database was latin1; database version 19 converts it to utf8mb4 and repairs the text by @wloche | bug, users, teams, MCP
 - [#965]: Team vote statistics (My teams, the MCP get_team tool) ignored the closed surveys without votes: null or a wrong minimum and average by @wloche | bug, Surveys, MCP, analytics
 - [#964]: OAuth: `/oauth/authorize` failed (`Invalid key supplied`), systemd altering the private key's `\n`; the key can now be stored base64-encoded, and an invalid one gets a clear error by @wloche | bug, DevOps, MCP, security
-- [#932]: Fixed a leak on forgotten password feature by @wloche | bug, security, users
-- [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
 - [#948]: The link to vote was hard-coded to www.smileagile.io (My teams, the MCP create_survey tool): it now points to the environment serving the request, f.e. localhost in dev by @wloche | bug, Surveys, MCP
 - [#954]: Emails not sent in production: the SES domain identity was `FAILED` since a DNS error (fixed in SES); `aws-deployment.md` describes the emails through SES, the checks and the fix by @wloche | bug, documentation, DevOps
+
+### Security
+- [#932]: Fixed a leak on forgotten password feature by @wloche | bug, security, users
+- [#916]: Revoked public chart links kept working until they expired by @wloche | bug, security, teams, chart
 - [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) by @wloche | bug, security
 
 ## [1.1.x] - 2026-09-30
@@ -183,12 +192,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#887] Restoring the prod database by @wloche | DevOps
 - [#893] Make build: .elasticbeanstalk/config.yml used hardcoded path by @wloche | DevOps, bug
 - [#900] `AclMiddleware`: `max-age` was sent as a header of its own instead of `Cache-Control: max-age=N`; protected pages and the pages of a logged in user are `private, no-store`; the guest pages `Vary: Cookie` by @wloche | bug, security
-- [#902] The JWT was decoded without verifying its signature (public chart link, `AclMiddleware`, `UserProfile`): `Auth\Jwt::parse()` verifies it; dead code removed from `Auth\Jwt` (`_getRoles()`, `withDb()`) by @wloche | bug, security
 - [#904] `GET /health` was a 500 when the database is not reachable: it answers `503` with the report, `is_under_maintenance` is `null` (unknown) by @wloche | bug, DevOps
 - [#908] PHP 8.4: implicitly nullable parameters are deprecated (`AppExtension`, `SurveyPattern`, `TransNode`) by @wloche | refactoring
 - [#910] `aws-deployment.md`: a restricted IAM user to deploy, instead of the root user by @wloche | documentation, DevOps
 - [#913] Creating a survey was a 500 for a team with a `%%LAST+N%%` survey pattern and a previous survey: `TypeError` in `SurveyPattern` (`str_replace()` with an int); the text around the placeholder is literal in the regular expression (`preg_quote()`) by @wloche | bug, UI
 - [#865] OG tags of the votes page: the image of a team without picture was empty (the site root), it is the default image of the site; `og:image` is an absolute URL; `og:site_name` by @wloche | bug, UI
+
+### Security
+- [#902] The JWT was decoded without verifying its signature (public chart link, `AclMiddleware`, `UserProfile`): `Auth\Jwt::parse()` verifies it; dead code removed from `Auth\Jwt` (`_getRoles()`, `withDb()`) by @wloche | bug, security
 - [#906] `Acl::PRIVILEGE_GUEST_LOCAL` trusted the `Host` header (`SERVER_NAME`): it checks the network peer (loopback); `/backdoor/info` and `/backdoor/password` are `Acl::PRIVILEGE_GUEST_LOCAL`, they were public by @wloche | bug, security
 - [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only by @wloche | bug, security
 

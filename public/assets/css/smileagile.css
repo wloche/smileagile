@@ -34833,7 +34833,7 @@ html:has(.docs-nav) {
   content: "-";
 }
 .accordions .accordion.is-active .accordion-body {
-  max-height: 100em;
+  max-height: none;
 }
 .accordions .accordion.is-primary {
   background-color: var(--bulma-primary-light);

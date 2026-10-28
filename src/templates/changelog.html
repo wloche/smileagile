@@ -86,6 +86,33 @@ Changelog template
                 </div>
                 {% endif %}
 
+                {% if release.hasChanged() %}
+                <div class="content">
+                    <p class="subtitle is-5">{% trans "Changed" %}</p>
+                    <p>
+                        {{ release.getChanged()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if release.hasDeprecated() %}
+                <div class="content">
+                    <p class="subtitle is-5">{% trans "Deprecated" %}</p>
+                    <p>
+                        {{ release.getDeprecated()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if release.hasRemoved() %}
+                <div class="content">
+                    <p class="subtitle is-5">{% trans "Removed" %}</p>
+                    <p>
+                        {{ release.getRemoved()|raw }}
+                    </p>
+                </div>
+                {% endif %}
+
                 {% if release.hasFixed() %}
                 <div class="content">
                     <p class="subtitle is-5">{% trans "Fixed" %}</p>
@@ -95,11 +122,11 @@ Changelog template
                 </div>
                 {% endif %}
 
-                {% if release.hasChanged() %}
+                {% if release.hasSecurity() %}
                 <div class="content">
-                    <p class="subtitle is-5">{% trans "Changed" %}</p>
+                    <p class="subtitle is-5">{% trans "Security" %}</p>
                     <p>
-                        {{ release.getChanged()|raw }}
+                        {{ release.getSecurity()|raw }}
                     </p>
                 </div>
                 {% endif %}

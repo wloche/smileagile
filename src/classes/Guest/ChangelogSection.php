@@ -39,6 +39,12 @@ class ChangelogSection
     private $fixed = '';
     /** @var string Changed */
     private $changed = '';
+    /** @var string Deprecated */
+    private $deprecated = '';
+    /** @var string Removed */
+    private $removed = '';
+    /** @var string Security */
+    private $security = '';
 
     /** @var string GitHub link to issue */
     private $issuesLink = 'https://github.com/wloche/team_happiness_service/issues/';
@@ -266,6 +272,87 @@ class ChangelogSection
         return $this;
     }
 
+
+    /**
+     * @return bool
+     */
+    public function hasDeprecated(): bool
+    {
+        return $this->deprecated !== '';
+    }
+
+    /**
+     * @return string
+     */
+    public function getDeprecated(): string
+    {
+        return $this->deprecated;
+    }
+
+    /**
+     * @param $deprecated
+     * @return $this
+     */
+    public function setDeprecated($deprecated): self
+    {
+        $this->deprecated = $this->gheReplace($deprecated);
+        return $this;
+    }
+
+
+    /**
+     * @return bool
+     */
+    public function hasRemoved(): bool
+    {
+        return $this->removed !== '';
+    }
+
+    /**
+     * @return string
+     */
+    public function getRemoved(): string
+    {
+        return $this->removed;
+    }
+
+    /**
+     * @param $removed
+     * @return $this
+     */
+    public function setRemoved($removed): self
+    {
+        $this->removed = $this->gheReplace($removed);
+        return $this;
+    }
+
+
+    /**
+     * @return bool
+     */
+    public function hasSecurity(): bool
+    {
+        return $this->security !== '';
+    }
+
+    /**
+     * @return string
+     */
+    public function getSecurity(): string
+    {
+        return $this->security;
+    }
+
+    /**
+     * @param $security
+     * @return $this
+     */
+    public function setSecurity($security): self
+    {
+        $this->security = $this->gheReplace($security);
+        return $this;
+    }
+
     /**
      * Replaces using GigHub patterns
      *
@@ -296,10 +383,12 @@ class ChangelogSection
                 $r = '';
                 foreach ($matches as $match) {
                     $m = trim($match, ', ');
-                    if ($m === 'MCP') {
+                    if ($m === 'MCP' || $m === 'Skills') {
                         $r .= " <span class=\"tag is-ai\">$m</span>";
                     } elseif ($m === 'bug') {
                         $r .= " <span class=\"tag is-danger\">$m</span>";
+                    } elseif ($m === 'security') {
+                        $r .= " <span class=\"tag is-warning\">$m</span>";
                     } else {
                         $r .= " <span class=\"tag is-dark\">$m</span>";
                     }

@@ -81,6 +81,23 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * Every change type of the file (`### Security`): a part of its release on the page
+     */
+    #[Test]
+    public function changeTypes(): void
+    {
+        preg_match_all('/^### (.+)$/m', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $types);
+        $types = array_unique($types[1]);
+        $this->assertContains('Security', $types);
+        $this->assertContains('Removed', $types);
+
+        $page = self::page();
+        foreach ($types as $type) {
+            $this->assertStringContainsString('<p class="subtitle is-5">' . $type . '</p>', $page, $type);
+        }
+    }
+
+    /**
      * The references defined at the bottom of the file (`[1.6.x]: …/compare/…`, `[#1071]: …/issues/1071`): not shown,
      * and an issue linked once, never a link in a link
      */
