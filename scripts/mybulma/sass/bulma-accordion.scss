@@ -155,3 +155,26 @@
     }
   }
 }
+
+// The changelog's search: the field above the releases; a ticket's entry highlighted, the words marked (the brand's
+// color over the page's, visible in both themes)
+.changelog-search {
+  margin-top: var(--bulma-block-spacing);
+}
+.accordions {
+  // What the search hides (the releases, the entries without a match): the accordion's display wins over [hidden]; a
+  // closed release's body, hidden "until found" (the browser's search), keeps its own
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+  li.is-match {
+    background-color: color-mix(in srgb, var(--bulma-primary) 12%, transparent);
+    box-shadow: -0.75em 0 0 color-mix(in srgb, var(--bulma-primary) 12%, transparent), -1em 0 0 var(--bulma-primary);
+    border-radius: 0 var(--bulma-radius-small) var(--bulma-radius-small) 0;
+  }
+  mark {
+    background-color: color-mix(in srgb, var(--bulma-primary) 25%, transparent);
+    color: inherit;
+    border-radius: var(--bulma-radius-small);
+  }
+}

@@ -26,35 +26,72 @@ msgstr ""
 msgid "Unreleased"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:171
+#: /tmp/cache/i18n/changelog.html.php:148
+msgid "Search the changelog"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:153
+msgid "A ticket (#1081) or words"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:174
+#, php-format
+msgid "%d entry"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:179
+#, php-format
+msgid "%d entries"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:184
+#, php-format
+msgid "%d release"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:189
+#, php-format
+msgid "%d releases"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:194
+#, php-format
+msgid "%1$s in %2$s"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:199
+msgid "No entry found"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:238
 msgid "Book out of order"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:177
+#: /tmp/cache/i18n/changelog.html.php:244
 msgid "Book"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:210
+#: /tmp/cache/i18n/changelog.html.php:277
 msgid "Added"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:230
+#: /tmp/cache/i18n/changelog.html.php:297
 msgid "Changed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:250
+#: /tmp/cache/i18n/changelog.html.php:317
 msgid "Deprecated"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:270
+#: /tmp/cache/i18n/changelog.html.php:337
 msgid "Removed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:290
+#: /tmp/cache/i18n/changelog.html.php:357
 msgid "Fixed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:310
+#: /tmp/cache/i18n/changelog.html.php:377
 #: /tmp/cache/i18n/guest.privacy.html.php:126
 #: /tmp/cache/i18n/guest.privacy.html.php:389 /tmp/cache/i18n/user.html.php:344
 msgid "Security"
@@ -5255,12 +5292,12 @@ msgstr ""
 msgid "%s: a new account awaits your activation"
 msgstr ""
 
-#: src/classes/Guest/Changelog.php:45
+#: src/classes/Guest/Changelog.php:43
 #, php-format
 msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr ""
 
-#: src/classes/Guest/ChangelogSection.php:401
+#: src/classes/Guest/ChangelogSection.php:404
 msgid "WIP"
 msgstr ""
 
