@@ -51,6 +51,23 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * The Unreleased section (`## [Unreleased]`, a link on GitHub): its entries' issues linked as a release's
+     */
+    #[Test]
+    public function unreleased(): void
+    {
+        $this->assertSame(1, preg_match('/^## \[Unreleased\]\n(.*?)\n## /ms', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $section));
+        preg_match_all('/\[#([0-9]+)\]/', $section[1], $issues);
+        $this->assertNotEmpty($issues[1]);
+
+        $page = self::page();
+        foreach ($issues[1] as $issue) {
+            $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
+        }
+        $this->assertStringNotContainsString('[Unreleased]', $page);
+    }
+
+    /**
      * Every milestone link of the file: on the page, opening in a new tab, as the issues' links
      */
     #[Test]

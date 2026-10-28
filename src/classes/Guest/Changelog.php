@@ -16,8 +16,6 @@ use Parsedown;
 /**
  * Class Changelog
  * @package Guest
- *
- * @todo Known issue on Unreleased: patterns are not parsed
  */
 class Changelog
 {
@@ -103,6 +101,8 @@ class Changelog
     }
 
     /**
+     * Its entries (and their types, if any), the patterns (issues, handles, labels) rendered as a release's
+     *
      * @param SimpleXMLIterator $xml
      * @return $this
      */
@@ -112,7 +112,7 @@ class Changelog
 
         /* @var $item SimpleXMLElement */
         foreach ($xml as $tag => $item) {
-            if ($tag === 'h2' && (string) $item === 'Unreleased') {
+            if ($tag === 'h2' && self::isUnreleased($item)) {
                 $unreleasedContent = true;
                 continue;
             }
@@ -122,15 +122,27 @@ class Changelog
             }
 
             if ($tag === 'h2') {
-                return $this;
+                break;
             }
 
-            if ($tag === 'ul') {
-                $this->unreleased = $item->asXml();
-            }
+            $this->unreleased .= $item->asXml();
         }
 
+        $this->unreleased = (new ChangelogSection())->gheReplace($this->unreleased);
+
         return $this;
+    }
+
+    /**
+     * The Unreleased heading: `## [Unreleased]`, a link once defined at the bottom of CHANGELOG.md (its text in an
+     * `<a>`), or `## Unreleased`
+     *
+     * @param SimpleXMLElement $h2
+     * @return bool
+     */
+    private static function isUnreleased(SimpleXMLElement $h2): bool
+    {
+        return trim(strip_tags((string) $h2->asXml()), " []\n") === 'Unreleased';
     }
 
     /**
@@ -175,7 +187,7 @@ class Changelog
             if ($tag === 'h2') {
                 if ($releasedContent) {
                     $this->releases[] = $release;
-                } elseif ((string) $item === 'Unreleased') {
+                } elseif (self::isUnreleased($item)) {
                     continue;
                 } else {
                     $releasedContent = true;
