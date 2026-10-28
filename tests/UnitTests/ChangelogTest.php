@@ -46,7 +46,7 @@ class ChangelogTest extends UnitTest
         - [#3]: a deprecation
 
         ### Removed
-        - [#4]: a removal
+        - [#4]: **Breaking:** a removal
 
         ### Fixed
         - [#5]: a fix
@@ -100,6 +100,18 @@ class ChangelogTest extends UnitTest
         $this->assertStringContainsString('<span class="tag is-danger">bug</span>', $added);
         $this->assertStringContainsString('<span class="tag is-warning">security</span>', $added);
         $this->assertStringContainsString('<span class="tag is-dark">teams</span>', $added);
+    }
+
+    /**
+     * A change breaking the versioned interface (`**Breaking:**`): the danger tag, its icon
+     */
+    #[Test]
+    public function breaking(): void
+    {
+        $removed = $this->releases()[0]->getRemoved();
+
+        $this->assertStringContainsString('<span class="tag is-danger is-breaking"><span class="icon is-small"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span><span>Breaking</span></span> a removal', $removed);
+        $this->assertStringNotContainsString('<strong>', $removed);
     }
 
     /**

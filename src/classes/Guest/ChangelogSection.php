@@ -360,6 +360,7 @@ class ChangelogSection
      * - @xxx => username
      * | xxx[, xxx]* => tags
      * _(WIP)_ => warning tag
+     * **Breaking:** => danger tag
      *
      * @param string $s
      * @return string
@@ -402,6 +403,9 @@ class ChangelogSection
 
         //--- _(WIP)_ => warning tag
         $s = str_replace('<em>(WIP)</em>', '<span class="tag is-warning">' . _('WIP') . '</span>', $s);
+
+        //--- **Breaking:** => a change breaking the versioned interface (the MCP tools, the API), the danger tag
+        $s = str_replace('<strong>Breaking:</strong>', '<span class="tag is-danger is-breaking"><span class="icon is-small"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span><span>' . _('Breaking') . '</span></span>', $s);
 
         return $s;
     }

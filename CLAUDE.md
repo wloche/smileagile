@@ -84,3 +84,5 @@ A release's entries go under Keep a Changelog's six types, in this order: Added,
 Security (the changelog page shows each one). Security: a vulnerability fixed, a secret protected; the entry leads
 with its CVE when there is one (`CVE-2026-109618: ...`). Removed: a feature, a page, an endpoint or an MCP tool that's
 gone; Deprecated: one announced to go. A bug that isn't a vulnerability stays under Fixed.
+The version covers the MCP tools (names, parameters, results) and the API, not the web pages: an entry that breaks
+them starts with `**Breaking:**` (a new major), shown as a red tag on the changelog page.

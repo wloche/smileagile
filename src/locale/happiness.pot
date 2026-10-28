@@ -9,89 +9,98 @@ msgid ""
 "improvements and the fixes, each with its ticket."
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:110 /tmp/cache/i18n/layout.html.php:497
+#: /tmp/cache/i18n/changelog.html.php:105
+#: /tmp/cache/i18n/guest.documentation.html.php:233
+#: /tmp/cache/i18n/guest.faq.html.php:432
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:170
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:188
+#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:171
+msgid "On this page"
+msgstr ""
+
+#: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:497
 #: src/classes/Guest/ViewsController.php:296
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:128
+#: /tmp/cache/i18n/changelog.html.php:200
 msgid "Ideas"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:131
+#: /tmp/cache/i18n/changelog.html.php:203
 msgid "Light bulb"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:135
+#: /tmp/cache/i18n/changelog.html.php:207
 msgid "Unreleased"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:148
+#: /tmp/cache/i18n/changelog.html.php:220
 msgid "Search the changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:153
+#: /tmp/cache/i18n/changelog.html.php:225
 msgid "A ticket (#1081) or words"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:174
+#: /tmp/cache/i18n/changelog.html.php:246
 #, php-format
 msgid "%d entry"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:179
+#: /tmp/cache/i18n/changelog.html.php:251
 #, php-format
 msgid "%d entries"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:184
+#: /tmp/cache/i18n/changelog.html.php:256
 #, php-format
 msgid "%d release"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:189
+#: /tmp/cache/i18n/changelog.html.php:261
 #, php-format
 msgid "%d releases"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:194
+#: /tmp/cache/i18n/changelog.html.php:266
 #, php-format
 msgid "%1$s in %2$s"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:199
+#: /tmp/cache/i18n/changelog.html.php:271
 msgid "No entry found"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:238
+#: /tmp/cache/i18n/changelog.html.php:352
 msgid "Book out of order"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:244
+#: /tmp/cache/i18n/changelog.html.php:358
 msgid "Book"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:277
+#: /tmp/cache/i18n/changelog.html.php:391
 msgid "Added"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:297
+#: /tmp/cache/i18n/changelog.html.php:411
 msgid "Changed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:317
+#: /tmp/cache/i18n/changelog.html.php:431
 msgid "Deprecated"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:337
+#: /tmp/cache/i18n/changelog.html.php:451
 msgid "Removed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:357
+#: /tmp/cache/i18n/changelog.html.php:471
 msgid "Fixed"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:377
+#: /tmp/cache/i18n/changelog.html.php:491
 #: /tmp/cache/i18n/guest.privacy.html.php:126
 #: /tmp/cache/i18n/guest.privacy.html.php:389 /tmp/cache/i18n/user.html.php:344
 msgid "Security"
@@ -962,14 +971,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:223
 msgid "The short answers: anonymity, languages, pricing."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.documentation.html.php:233
-#: /tmp/cache/i18n/guest.faq.html.php:432
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:170
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:188
-#: /tmp/cache/i18n/guest.sm-step-by-step.html.php:171
-msgid "On this page"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:332
@@ -5297,8 +5298,12 @@ msgstr ""
 msgid "The file \"%s\" is missing, hence cannot be parsed."
 msgstr ""
 
-#: src/classes/Guest/ChangelogSection.php:404
+#: src/classes/Guest/ChangelogSection.php:405
 msgid "WIP"
+msgstr ""
+
+#: src/classes/Guest/ChangelogSection.php:408
+msgid "Breaking"
 msgstr ""
 
 #: src/classes/Organizations/Periods.php:108
