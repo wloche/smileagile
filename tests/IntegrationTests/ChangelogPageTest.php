@@ -131,6 +131,40 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
+     * The table of contents, built from the file: every series from 1.x on, every year of the 0.x history (its newest
+     * release); each link to a release of the page
+     */
+    #[Test]
+    public function tableOfContents(): void
+    {
+        preg_match_all('/^## \[([0-9]+)\.([0-9]+)\.x\] - ([0-9]{4})-/m', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $headings, PREG_SET_ORDER);
+        $series = [];
+        $years = [];
+        foreach ($headings as [, $major, $minor, $year]) {
+            if ($major === '0') {
+                $years[$year] ??= "0.$minor.x";
+            } else {
+                $series[] = "$major.$minor.x";
+            }
+        }
+        $this->assertNotEmpty($series);
+        $this->assertNotEmpty($years);
+
+        $page = self::page();
+        $this->assertSame(1, preg_match('/<nav class="docs-toc changelog-toc".*?<\/nav>/s', $page, $toc));
+        foreach ($series as $version) {
+            $this->assertStringContainsString('<a href="#' . $version . '">' . $version . '</a>', $toc[0], $version);
+        }
+        foreach ($years as $year => $version) {
+            $this->assertStringContainsString('<a href="#' . $version . '">' . $year . '</a>', $toc[0], (string) $year);
+        }
+        preg_match_all('/href="#([^"]+)"/', $toc[0], $links);
+        foreach (array_unique($links[1]) as $id) {
+            $this->assertStringContainsString('id="' . $id . '"', $page, $id);
+        }
+    }
+
+    /**
      * The references defined at the bottom of the file (`[1.6.x]: …/compare/…`, `[#1071]: …/issues/1071`): not shown,
      * and an issue linked once, never a link in a link
      */

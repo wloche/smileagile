@@ -155,6 +155,29 @@ class Changelog
     }
 
     /**
+     * The table of contents, from the releases: the series from 1.x on, a link each; the 0.x history by year (the
+     * releases' day), its newest release
+     *
+     * @return array{series: string[], years: array<string, string>} The years: year => its newest version
+     * @usedBy src/templates/changelog.html
+     */
+    public function getToc(): array
+    {
+        $toc = ['series' => [], 'years' => []];
+        /* @var ChangelogSection $release */
+        foreach ($this->releases as $release) {
+            $version = $release->getVersion();
+            if (!str_starts_with($version, '0.')) {
+                $toc['series'][] = $version;
+                continue;
+            }
+            $toc['years'][substr($release->getIsoDay(), 0, 4)] ??= $version;
+        }
+
+        return $toc;
+    }
+
+    /**
      * Get the latest release date in ISO format
      * @return string
      */
