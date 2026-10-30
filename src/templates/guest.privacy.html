@@ -150,6 +150,17 @@ the Voters section must say so.
             <li>{% trans "The passwords and the access tokens are stored hashed." %}</li>
             <li>{% trans "An administrator activates every new account, to keep fake profiles out; signing up with your company's Google account, it's active at once." %}</li>
         </ul>
+        {# Reporting a vulnerability: the same address and subject as /.well-known/security.txt, whose Policy is here #}
+        <p>
+            {% trans "Found a vulnerability? Write to:" %}
+            <a href="mailto:{{ security_email }}?subject={{ security_subject | url_encode }}">{{ security_email }}</a>.
+        </p>
+        <ul>
+            <li>{% trans "Tell what you found, and how to reproduce it." %}</li>
+            <li>{% trans "Don't access nor change other people's data, and keep the flaw private until it's fixed." %}</li>
+            <li>{% trans "You get an answer within two weeks." %}</li>
+        </ul>
+        <p>{% trans "The same contact, for the security tools:" %} <a href="/.well-known/security.txt">security.txt</a></p>
     </div>
 </article>
 

@@ -179,6 +179,16 @@ class Env
     }
 
     /**
+     * Get the security's email: the vulnerability reports (security.txt, the privacy policy)
+     *
+     * @return string
+     */
+    public static function getSecurityEmail(): string
+    {
+        return Settings::getInstance()->contact_security->email;
+    }
+
+    /**
      * Get the feedback's email: the general feedback, the ideas ("Contact me")
      *
      * @return string

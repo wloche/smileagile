@@ -3484,7 +3484,7 @@ msgid "Write to:"
 msgstr "Écris à :"
 
 msgid "You get an answer within one month."
-msgstr "Tu obtiens une réponse sous un mois."
+msgstr "Tu auras une réponse sous un mois."
 
 msgid "In the European Union, you can also complain to your data protection authority."
 msgstr "Dans l'Union européenne, tu peux aussi déposer une réclamation auprès de ton autorité de protection des données (en France, la CNIL)."
@@ -3497,6 +3497,21 @@ msgstr "Les mots de passe et les jetons d'accès sont stockés sous forme d'empr
 
 msgid "An administrator activates every new account, to keep fake profiles out; signing up with your company's Google account, it's active at once."
 msgstr "Un administrateur active chaque nouveau compte pour éviter les faux profils. Toutefois, en t'inscrivant avec le compte Google de ton entreprise, il est activé immédiatement."
+
+msgid "Found a vulnerability? Write to:"
+msgstr "Tu as trouvé une faille de sécurité ? Écris à :"
+
+msgid "Tell what you found, and how to reproduce it."
+msgstr "Décris ce que tu as trouvé, et comment le reproduire."
+
+msgid "Don't access nor change other people's data, and keep the flaw private until it's fixed."
+msgstr "N'accède pas aux données des autres et ne les modifie pas ; garde la faille confidentielle jusqu'à sa correction."
+
+msgid "You get an answer within two weeks."
+msgstr "Tu auras une réponse sous deux semaines."
+
+msgid "The same contact, for the security tools:"
+msgstr "Le même contact, pour les outils de sécurité :"
 
 msgid "This policy may change with the product: the date above tells the last update, and the significant changes are announced in the app."
 msgstr "Cette politique peut évoluer avec le produit : la date ci-dessus indique la dernière mise à jour, et les changements importants sont annoncés dans l'application."

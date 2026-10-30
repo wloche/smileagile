@@ -24,7 +24,10 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /** @var string Last update of the privacy policy and the terms and conditions: change it with their texts */
-    public const string LEGAL_LAST_UPDATE = '2026-10-19';
+    public const string LEGAL_LAST_UPDATE = '2026-10-29';
+
+    /** @var int security.txt's expiry, in days: RFC 9116 recommends less than a year, generated so it never goes stale */
+    public const int SECURITY_TXT_DAYS = 180;
 
     /** @var string All the agent skills at once (scripts/source/skills-zip.sh), versioned by asset() */
     public const string SKILLS_ZIP = '/assets/skills/smileagile-skills.zip';
@@ -163,6 +166,41 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The contacts for the vulnerability reports (RFC 9116): the security address, as the privacy policy, whose Security
+     * section is the policy
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function securityTxt(Request $request, Response $response, array $args): Response
+    {
+        $baseUrl = \Core\Request::baseUrl($request);
+        //--- Midnight UTC: the same file all day long
+        $expires = (new \DateTimeImmutable('today', new \DateTimeZone('UTC')))->modify('+' . self::SECURITY_TXT_DAYS . ' days');
+
+        $response->getBody()->write(implode("\n", [
+            'Contact: mailto:' . Env::getSecurityEmail() . '?subject=' . rawurlencode(self::securitySubject()),
+            'Expires: ' . $expires->format('Y-m-d\TH:i:s\Z'),
+            'Preferred-Languages: en, fr',
+            'Canonical: ' . $baseUrl . '/.well-known/security.txt',
+            'Policy: ' . $baseUrl . '/views/guest/privacy#security',
+        ]) . "\n");
+
+        return $response->withHeader('Content-Type', 'text/plain; charset=utf-8');
+    }
+
+    /**
+     * @return string The subject of a vulnerability report (security.txt, the privacy policy)
+     */
+    public static function securitySubject(): string
+    {
+        return Env::getAdminEmailSubject() . ': security report';
+    }
+
+    /**
      * Show the FAQ: every question with its full answer (the home has the short ones)
      *
      * @param Request  $request
@@ -192,8 +230,10 @@ class ViewsController extends \Core\Controller\Views
     public function privacy(Request $request, Response $response, array $args): Response
     {
         $this->getModule('view')->render($response, 'guest.privacy.html', [
-            'page_title'  => _('Privacy policy'),
-            'last_update' => self::LEGAL_LAST_UPDATE,
+            'page_title'       => _('Privacy policy'),
+            'last_update'      => self::LEGAL_LAST_UPDATE,
+            'security_email'   => Env::getSecurityEmail(),
+            'security_subject' => self::securitySubject(),
         ]);
 
         return $response;
