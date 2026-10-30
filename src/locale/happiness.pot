@@ -19,7 +19,7 @@ msgid "On this page"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:497
-#: src/classes/Guest/ViewsController.php:296
+#: src/classes/Guest/ViewsController.php:335
 msgid "Changelog"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
 #: /tmp/cache/i18n/layout.html.php:334 /tmp/cache/i18n/teams.html.php:673
-#: src/classes/Guest/ViewsController.php:63
+#: src/classes/Guest/ViewsController.php:66
 msgid "Documentation"
 msgstr ""
 
@@ -192,7 +192,7 @@ msgstr ""
 #: /tmp/cache/i18n/documentation-nav.html.php:65
 #: /tmp/cache/i18n/guest.documentation.html.php:219
 #: /tmp/cache/i18n/layout.html.php:525
-#: src/classes/Guest/ViewsController.php:177
+#: src/classes/Guest/ViewsController.php:215
 msgid "FAQ"
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
 #: /tmp/cache/i18n/layout.html.php:340
-#: src/classes/Guest/ViewsController.php:252
+#: src/classes/Guest/ViewsController.php:291
 msgid "Pricing"
 msgstr ""
 
@@ -218,7 +218,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:346
-#: src/classes/Guest/ViewsController.php:270
+#: src/classes/Guest/ViewsController.php:309
 msgid "About"
 msgstr ""
 
@@ -232,7 +232,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
 #: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:352
-#: src/classes/Guest/ViewsController.php:233
+#: src/classes/Guest/ViewsController.php:272
 msgid "Contact"
 msgstr ""
 
@@ -929,7 +929,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:171
 #: /tmp/cache/i18n/guest.home.html.php:244
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:153
-#: /tmp/cache/i18n/teams.html.php:663 src/classes/Guest/ViewsController.php:81
+#: /tmp/cache/i18n/teams.html.php:663 src/classes/Guest/ViewsController.php:84
 msgid "Scrum Master: Step by step"
 msgstr ""
 
@@ -943,7 +943,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:158
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:352
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:594
-#: src/classes/Guest/ViewsController.php:99
+#: src/classes/Guest/ViewsController.php:102
 msgid "AI assistants (MCP): Step by step"
 msgstr ""
 
@@ -958,7 +958,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:689
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:176
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:616
-#: src/classes/Guest/ViewsController.php:118
+#: src/classes/Guest/ViewsController.php:121
 msgid "AI skills: Step by step"
 msgstr ""
 
@@ -1191,7 +1191,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.terms.html.php:88 /tmp/cache/i18n/layout.html.php:511
 #: /tmp/cache/i18n/user.html.php:761 /tmp/cache/i18n/users.signup.html.php:411
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:195
+#: src/classes/Guest/ViewsController.php:233
 msgid "Privacy policy"
 msgstr ""
 
@@ -2443,7 +2443,7 @@ msgid "Your rights"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:130
-#: /tmp/cache/i18n/guest.privacy.html.php:412
+#: /tmp/cache/i18n/guest.privacy.html.php:444
 #: /tmp/cache/i18n/guest.terms.html.php:118
 #: /tmp/cache/i18n/guest.terms.html.php:239
 msgid "Changes"
@@ -2632,16 +2632,38 @@ msgid ""
 "signing up with your company's Google account, it's active at once."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:417
+#: /tmp/cache/i18n/guest.privacy.html.php:411
+msgid "Found a vulnerability? Write to:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:423
+msgid "Tell what you found, and how to reproduce it."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:427
+msgid ""
+"Don't access nor change other people's data, and keep the flaw private until "
+"it's fixed."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:431
+msgid "You get an answer within two weeks."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:436
+msgid "The same contact, for the security tools:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:449
 msgid ""
 "This policy may change with the product: the date above tells the last "
 "update, and the significant changes are announced in the app."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:424
+#: /tmp/cache/i18n/guest.privacy.html.php:456
 #: /tmp/cache/i18n/layout.html.php:518
 #: /tmp/cache/i18n/users.signup.html.php:405
-#: src/classes/Guest/ViewsController.php:214
+#: src/classes/Guest/ViewsController.php:253
 msgid "Terms and conditions"
 msgstr ""
 
