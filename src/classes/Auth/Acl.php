@@ -184,8 +184,8 @@ class Acl extends LaminasAcl
             null,
             [
                 'locales.canRead',
-                'mcp.accessLogs.canRead', // MCP access log (#923)
-                'directoryReview.canReset', // The directory reviewer's copy of the demo, back to the demo's
+                'mcp.accessLogs.canRead',
+                'directoryReviewer.canReset', // The directory reviewer's copy of the demo, back to the demo's
             ]
         );
         $this->allow(

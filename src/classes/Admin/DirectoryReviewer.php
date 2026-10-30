@@ -1,6 +1,6 @@
 <?php
 /**
- * Class DirectoryReview
+ * Class DirectoryReviewer
  *
  * @package Admin
  */
@@ -11,7 +11,7 @@ namespace Admin;
 use PDO;
 
 /**
- * Class DirectoryReview
+ * Class DirectoryReviewer
  *
  * The directory reviewer's sample data (Anthropic's software directory): its account and its copy of the demo
  * department, built by datatest_organization_directory-review.sql. Its state, for the site administrators, and its
@@ -20,7 +20,7 @@ use PDO;
  *
  * @package Admin
  */
-class DirectoryReview
+class DirectoryReviewer
 {
 
     /** @var string The script: the account (created once), the copy (deleted, then copied again from the demo) */
@@ -52,7 +52,7 @@ class DirectoryReview
         //--- A missing script isn't an empty one: nothing replayed would pass for a reset
         $sql = is_readable($this->script) ? file_get_contents($this->script) : false;
         if ($sql === false || trim($sql) === '') {
-            throw new \RuntimeException("The directory review's script is missing or empty: {$this->script}");
+            throw new \RuntimeException("The directory reviewer's script is missing or empty: {$this->script}");
         }
 
         //--- One transaction: an error rolls the whole replay back, the copy as it was. The script's own commit (the
@@ -67,11 +67,11 @@ class DirectoryReview
                 }
                 //--- An error stops it, whatever the connection's error mode
                 if ($this->db->exec($statement) === false) {
-                    throw new \RuntimeException("The directory review's script failed: {$this->db->errorInfo()[2]}");
+                    throw new \RuntimeException("The directory reviewer's script failed: {$this->db->errorInfo()[2]}");
                 }
             }
             if (!$this->db->commit()) {
-                throw new \RuntimeException("The directory review's reset not committed: {$this->db->errorInfo()[2]}");
+                throw new \RuntimeException("The directory reviewer's reset not committed: {$this->db->errorInfo()[2]}");
             }
         } catch (\Throwable $e) {
             if ($this->db->inTransaction()) {
