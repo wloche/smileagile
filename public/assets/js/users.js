@@ -11,6 +11,30 @@ class Users {
                 new Users().goTo($(this));
             });
         });
+        $("#directory-review-reset").click(function () {
+            new Users().resetDirectoryReview($(this));
+        });
+    }
+
+    /**
+     * Reset the directory reviewer's copy of the demo (a site administrator), once confirmed: its counts updated
+     * @param button The reset button, its texts in its data attributes (the page's language)
+     */
+    resetDirectoryReview(button) {
+        if (!window.confirm(button.data("confirm"))) {
+            return;
+        }
+        const result = $("#directory-review-result");
+        button.addClass("is-loading");
+        fetch("/api/admin/directory-review/reset", {method: "POST", headers: {"Content-Type": "application/json"}})
+            .then(response => response.ok ? response.json() : Promise.reject(response.status))
+            .then(review => {
+                const copy = button.data("copy").replace("%1$d", review.teams).replace("%2$d", review.surveys).replace("%3$d", review.added_surveys);
+                $("#directory-review-copy").text(copy);
+                result.removeClass("is-danger").addClass("is-success").text(button.data("done"));
+            })
+            .catch(() => result.removeClass("is-success").addClass("is-danger").text(button.data("failed")))
+            .finally(() => button.removeClass("is-loading"));
     }
 
     /**

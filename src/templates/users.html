@@ -19,6 +19,41 @@ List the users
 </div>
 {% endif %}
 
+{#- The directory reviewer (Anthropic's software directory): its activity, its copy of the demo, its reset (users.js),
+for the site administrators -#}
+{% if hasRole('ADMIN') %}
+{% set review = directory_review %}
+{% set never %}{% trans "Never" %}{% endset %}
+<article class="message is-info" id="directory-review">
+    <div class="message-header">
+        <p>{% trans "Directory reviewer (Anthropic)" %}</p>
+    </div>
+    <div class="message-body content">
+        {% if review.user_id %}
+        <p>
+            <a href="/views/users/{{ review.user_id }}">{{ review.email }}</a><br>
+            {% trans "Last sign-in:" %} {{ review.connected_on ?: never|trim }}<br>
+            {% trans "Last AI assistant use:" %} {{ review.last_mcp_use ?: never|trim }}<br>
+            {% set copy %}{% trans "Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset" %}{% endset %}
+            <span id="directory-review-copy">{{ copy|trim|format(review.teams, review.surveys, review.added_surveys) }}</span>
+        </p>
+        {% set confirm %}{% trans "Reset the reviewer's data? Its copy of the demo goes back to the demo's, and what was added to it is deleted. The account stays." %}{% endset %}
+        {% set done %}{% trans "The reviewer's data has been reset." %}{% endset %}
+        {% set failed %}{% trans "The reset failed." %}{% endset %}
+        <button class="button is-warning" type="button" id="directory-review-reset"
+                data-confirm="{{ confirm|trim }}" data-done="{{ done|trim }}" data-failed="{{ failed|trim }}"
+                data-copy="{{ copy|trim }}">
+            <span class="icon"><i class="fas fa-rotate-left" aria-hidden="true"></i></span>
+            <span>{% trans "Reset its data" %}</span>
+        </button>
+        <p class="help" id="directory-review-result" aria-live="polite"></p>
+        {% else %}
+        <p>{% trans "No account yet: the database upgrade creates it." %}</p>
+        {% endif %}
+    </div>
+</article>
+{% endif %}
+
 {% if users|length %}
 <table class="table is-hoverable is-striped is-clickable" id="users">
     <thead>

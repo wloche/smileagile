@@ -30,6 +30,11 @@ class Routes extends Abstracts
         /* @uses TeamsApiController::getAll() */
         $group->get('/locales', ApiController::class . ':getLocales')
             ->setArgument('permission', 'locales.canRead');
+
+        //- The directory reviewer's data: its copy of the demo reset
+        /* @uses ApiController::resetDirectoryReview() */
+        $group->post('/admin/directory-review/reset', ApiController::class . ':resetDirectoryReview')
+            ->setArgument('permission', 'directoryReview.canReset');
     }
 
 }

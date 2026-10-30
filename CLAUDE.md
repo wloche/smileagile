@@ -71,7 +71,8 @@ is often a stale page: hard reload.
   19 closed sprints with votes and comments, owned by the first administrator: the same data in dev and production
 - The directory reviewer (Anthropic's software directory): an account without a password (set with "Forgot password")
   and its copy of the demo department, `demo1` uuids (`datatest_organization_directory-review.sql`, replayed to reset it
-  after a review; `upgrade-00024.sql`): the write tools never change the demo; see `mcp.md`
+  after a review, also from the users page: `Admin\DirectoryReview`; `upgrade-00024.sql`): the write tools never change
+  the demo; see `mcp.md`
 
 ## Release
 No release branch (it fails the deployment): the release commit goes on `master`, then the version is tagged

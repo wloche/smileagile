@@ -194,6 +194,8 @@ class ViewsController extends \Core\Controller\Views
             'users'        => $resource,
             'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null),
             'deleted_user' => \Core\Request::getQueryParam($request, 'deleted_user', \Core\Request::TYPE_INT, null),
+            //--- Shown to the site administrators only (users.html): its reset is theirs
+            'directory_review' => (new \Admin\DirectoryReview($this->getModule('db')))->status(),
         ]);
 
         return $response;

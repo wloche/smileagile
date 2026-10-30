@@ -7,6 +7,8 @@
 
 namespace Tests\IntegrationTests;
 
+use Admin\DirectoryReview;
+use Auth\Acl;
 use Core\Env;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Core\IntegrationTest;
@@ -14,20 +16,20 @@ use Tests\Core\IntegrationTest;
 /**
  * Class DirectoryReviewDataTest
  *
- * The directory reviewer's sample data (`datatest_organization_directory-review.sql`), run on the database: its account,
- * a copy of the demo department with the demo's surveys and votes, the demo itself untouched; a replay resets the copy,
- * what the reviewer added to it gone.
+ * The directory reviewer's sample data (`datatest_organization_directory-review.sql`, replayed by Admin\DirectoryReview):
+ * its account, a copy of the demo department with the demo's surveys and votes, the demo itself untouched; a reset
+ * brings the copy back, what the reviewer added to it gone. The reset from the app: a site administrator's only.
  *
  * @package Tests\IntegrationTests
  */
 class DirectoryReviewDataTest extends IntegrationTest
 {
 
-    /** @var string The script */
-    private const SCRIPT = __DIR__ . '/../../scripts/database/datatest_organization_directory-review.sql';
+    /** @var int A site administrator */
+    protected $_userId = 1;
 
-    /** @var string The reviewer's account */
-    private const EMAIL = 'smileagile.io+directory-review@gmail.com';
+    /** @var int A Scrum Master, no site administrator */
+    private const USER_2 = 2;
 
     /**
      * The account, its roles, its copy of the demo
@@ -37,11 +39,12 @@ class DirectoryReviewDataTest extends IntegrationTest
     {
         $demo = self::counts('demo0');
         $this->assertGreaterThan(0, $demo['surveys'], 'The demo data first (database.sql, upgrade-00022.sql)');
+        $this->assertStringContainsString("'" . DirectoryReview::EMAIL . "'", (string) file_get_contents(DirectoryReview::SCRIPT));
 
-        self::replay();
+        (new DirectoryReview(Env::getDb()))->reset();
         $db = Env::getDb();
 
-        $reviewer = $db->query("SELECT user_id, is_active FROM user WHERE email = '" . self::EMAIL . "'")->fetch(\PDO::FETCH_ASSOC);
+        $reviewer = $db->query("SELECT user_id, is_active FROM user WHERE email = '" . DirectoryReview::EMAIL . "'")->fetch(\PDO::FETCH_ASSOC);
         $this->assertSame(1, (int) $reviewer['is_active']);
         $roles = $db->query('SELECT role FROM role WHERE user_id = ' . (int) $reviewer['user_id'])->fetchAll(\PDO::FETCH_COLUMN);
         sort($roles);
@@ -59,42 +62,110 @@ class DirectoryReviewDataTest extends IntegrationTest
     }
 
     /**
-     * A replay: what the reviewer added (a survey, a vote, chart links) gone, the copy as the demo again, the account kept
+     * A reset: what the reviewer added (a survey, a vote, chart links) gone, the copy as the demo again, the account kept
      */
     #[Test]
-    public function replayResets(): void
+    public function resetRemovesTheReviewersAdditions(): void
     {
-        self::replay();
-        $db = Env::getDb();
-        $userId = (int) $db->query("SELECT user_id FROM user WHERE email = '" . self::EMAIL . "'")->fetchColumn();
-        $teamId = (int) $db->query("SELECT team_id FROM team WHERE uuid = 'demo1phoenix000000000000000000000000'")->fetchColumn();
-        $organizationId = (int) $db->query("SELECT organization_id FROM organization WHERE uuid LIKE 'demo1%'")->fetchColumn();
+        $directoryReview = new DirectoryReview(Env::getDb());
+        $directoryReview->reset();
+        $userId = $directoryReview->status()['user_id'];
+        self::addAsTheReviewer(true);
+        $this->assertSame(1, $directoryReview->status()['added_surveys']);
 
-        $db->exec("INSERT INTO survey (uuid, name, is_anonymous, team_id) VALUES (uuid(), 'Added by the reviewer', 1, $teamId)");
-        $db->exec('INSERT INTO vote (survey_id, happiness, comment) VALUES (' . (int) $db->lastInsertId() . ", 4, 'A reviewer''s vote')");
-        $db->exec("INSERT INTO token (resource, team_id, jwt) VALUES ('teams', $teamId, 'x')");
-        $db->exec("INSERT INTO token (resource, organization_id, jwt) VALUES ('organizations', $organizationId, 'x')");
-
-        self::replay();
+        $directoryReview->reset();
 
         $this->assertSame(self::counts('demo0'), self::counts('demo1'));
-        $this->assertSame(0, (int) $db->query("SELECT count(*) FROM survey WHERE name = 'Added by the reviewer'")->fetchColumn());
+        $this->assertSame(0, $directoryReview->status()['added_surveys']);
+        $db = Env::getDb();
         $this->assertSame(0, (int) $db->query("SELECT count(*) FROM token k LEFT JOIN team t USING (team_id)
             LEFT JOIN organization o ON o.organization_id = k.organization_id WHERE t.uuid LIKE 'demo1%' OR o.uuid LIKE 'demo1%'")->fetchColumn());
-        $this->assertSame($userId, (int) $db->query("SELECT user_id FROM user WHERE email = '" . self::EMAIL . "'")->fetchColumn(), 'The account kept');
+        $this->assertSame($userId, $directoryReview->status()['user_id'], 'The account kept');
     }
 
     /**
-     * Run the script, a statement at a time (an error isn't skipped)
+     * POST /api/admin/directory-review/reset: a site administrator resets the copy, its state returned
      */
-    private static function replay(): void
+    #[Test]
+    public function resetFromTheApp(): void
+    {
+        self::addAsTheReviewer();
+
+        $response = $this->getHttp()->post('/api/admin/directory-review/reset');
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $review = json_decode((string) $response->getBody(), true);
+        $this->assertSame(DirectoryReview::EMAIL, $review['email']);
+        $this->assertSame(0, $review['added_surveys']);
+        $this->assertSame(self::counts('demo0')['surveys'], $review['surveys']);
+    }
+
+    /**
+     * Not a site administrator (the other administrators' roles neither): refused, the copy unchanged
+     */
+    #[Test]
+    public function resetRefused(): void
+    {
+        self::addAsTheReviewer();
+        $this->_userId = self::USER_2;
+
+        $status = $this->withTemporaryRoles(
+            self::USER_2,
+            [Acl::ROLE_TEAMS_ADMIN, Acl::ROLE_ORGANIZATIONS_ADMIN, Acl::ROLE_USERS_ADMIN],
+            fn (): int => $this->getHttp()->post('/api/admin/directory-review/reset', ['http_errors' => false])->getStatusCode()
+        );
+
+        $this->assertEquals(403, $status);
+        $this->assertSame(1, (new DirectoryReview(Env::getDb()))->status()['added_surveys'], 'Unchanged');
+        (new DirectoryReview(Env::getDb()))->reset();
+    }
+
+    /**
+     * The users page: the reviewer's box and its reset button, for a site administrator
+     */
+    #[Test]
+    public function usersPage(): void
+    {
+        (new DirectoryReview(Env::getDb()))->reset();
+
+        $page = (string) $this->getHttp()->get('/views/users')->getBody();
+        $this->assertSame(1, preg_match('/<article class="message is-info" id="directory-review">.*?<\/article>/s', $page, $box));
+        $this->assertStringContainsString(DirectoryReview::EMAIL, $box[0]);
+        $this->assertStringContainsString('id="directory-review-reset"', $box[0]);
+        $this->assertStringContainsString(', 0 added since its reset', $box[0]);
+    }
+
+    /**
+     * A users' administrator only: the users page, without the reviewer's box
+     */
+    #[Test]
+    public function usersPageWithoutTheBox(): void
+    {
+        $this->_userId = self::USER_2;
+        $page = $this->withTemporaryRoles(
+            self::USER_2,
+            [Acl::ROLE_USERS_ADMIN],
+            fn (): string => (string) $this->getHttp()->get('/views/users')->getBody()
+        );
+        $this->assertStringContainsString('id="users"', $page, 'The users page');
+        $this->assertStringNotContainsString('id="directory-review"', $page);
+    }
+
+    /**
+     * What a reviewer adds to the copy: a survey and its vote; chart links too
+     *
+     * @param bool $chartLinks
+     */
+    private static function addAsTheReviewer(bool $chartLinks = false): void
     {
         $db = Env::getDb();
-        $sql = preg_replace('/^--.*$/m', '', (string) file_get_contents(self::SCRIPT));
-        foreach (preg_split('/;\s*\n/', $sql) as $statement) {
-            if (trim($statement) !== '') {
-                $db->exec($statement);
-            }
+        $teamId = (int) $db->query("SELECT team_id FROM team WHERE uuid = 'demo1phoenix000000000000000000000000'")->fetchColumn();
+        $db->exec("INSERT INTO survey (uuid, name, is_anonymous, team_id) VALUES (uuid(), 'Added by the reviewer', 1, $teamId)");
+        $db->exec('INSERT INTO vote (survey_id, happiness, comment) VALUES (' . (int) $db->lastInsertId() . ", 4, 'A reviewer''s vote')");
+        if ($chartLinks) {
+            $organizationId = (int) $db->query("SELECT organization_id FROM organization WHERE uuid LIKE 'demo1%'")->fetchColumn();
+            $db->exec("INSERT INTO token (resource, team_id, jwt) VALUES ('teams', $teamId, 'x')");
+            $db->exec("INSERT INTO token (resource, organization_id, jwt) VALUES ('organizations', $organizationId, 'x')");
         }
     }
 
