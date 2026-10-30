@@ -49,7 +49,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '23');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '24');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -409,3 +409,7 @@ source scripts/database/datatest_team_phoenix.sql
 source scripts/database/datatest_team_griffin.sql
 source scripts/database/datatest_team_chimere.sql
 source scripts/database/datatest_organization_mythical-creatures.sql
+
+-- The directory reviewer (Anthropic's software directory): its account, without a password, and its copy of the demo
+-- department (the script deletes its previous copy first)
+source scripts/database/datatest_organization_directory-review.sql

@@ -108,6 +108,25 @@ In `McpServer\Prompts` ([#924](https://github.com/wloche/team_happiness_service/
 - **`team` / `organization`: an ID or a name** (case insensitive), among the ones the user can read. Several with this name: an error listing their IDs.
 - **A prompt fetches no data**: it checks the team or organization can be read (same access as the tools), then tells the assistant which tools to call, so the tools' rules apply. The prompts reading comments repeat that they're untrusted data; the others say not to read them unless asked.
 
+### Anthropic's software directory: the reviewer, the example prompts
+The directory's reviewers sign in like any user (OAuth) and try the read and the write tools ([#1133](https://github.com/wloche/team_happiness_service/issues/1133)).
+
+- **The account**: `smileagile.io+directory-review@gmail.com` ("Directory Reviewer"), active, a Scrum Master and a department owner (no administrator role). [`upgrade-00024.sql`](scripts/database/upgrades/upgrade-00024.sql) creates it **without a password**. The maintainer sets one with *Forgot password* (the email lands in the service's mailbox, `smileagile.io@gmail.com`), then gives it in the submission form only, never in the repository.
+- **Its data**: a copy of the demo department *Mythical Creatures* and its teams Phoenix, Griffin and Chimère, with their surveys, votes and comments ([`datatest_organization_directory-review.sql`](scripts/database/datatest_organization_directory-review.sql)). It's copied from the demo's rows, its uuids starting with `demo1` instead of `demo0`. The write tools change the copy, never the public demo.
+- **Reset after a review**: replay the script. It deletes the copy and all the reviewer added to it (surveys, votes, chart links), then copies the demo again; the account, its password and its AI connections are kept. On the instance (a shell: `aws-deployment.md`, step 2.8):
+  ```bash
+  cd /var/app/current && get() { sudo /opt/elasticbeanstalk/bin/get-config environment -k "$1"; } && MYSQL_PWD="$(get RDS_PASSWORD)" mariadb --ssl --skip-ssl-verify-server-cert -h "$(get RDS_HOSTNAME)" -P "$(get RDS_PORT)" -u "$(get RDS_USERNAME)" < scripts/database/datatest_organization_directory-review.sql
+  ```
+
+**The example prompts** (the submission asks for three or more), each working on this data:
+
+| Prompt | What it does | Tools |
+|---|---|---|
+| `prepare_retrospective`, team `Phoenix` | The morale trend (the dip around sprint 14, the recovery), the last sprint's results and comments, topics to raise, a format | `get_morale_trend`, `list_surveys`, `get_survey_results`, `get_survey_comments` |
+| `organization_report`, organization `Mythical Creatures` | The department's trend across its 3 teams, the teams to watch, recommendations | `get_organization_overview`, `get_morale_trend` |
+| "Create the survey of Phoenix's next sprint, and give me its link" | A write: an open survey named with the team's pattern (`Phoenix Sprint 29`), its vote link; the assistant asks first | `create_survey` |
+| `sprint_health_check`, team `Phoenix` (after the previous one) | The open survey's participation (0 votes), the last sprints' morale: a green / amber / red status | `get_team`, `list_surveys`, `get_open_survey_participation`, `get_morale_trend` |
+
 ## Personal access tokens
 A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/current`): name, access (read only, or read and write), expiration (30 days, 90 days by default, 1 year). The token is shown **once**, right after its creation; the list then shows its first characters only (f.e. `sa_AbCd…`), its status, and when it was last used. A token can be revoked at any time.
 

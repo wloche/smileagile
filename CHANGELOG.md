@@ -23,6 +23,7 @@ Milestone: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/8
 ### Added
 - [#1131]: MCP: the tools' title in their annotations | MCP, enhancement
 - [#1132]: Security: a contact for the vulnerability reports, /.well-known/security.txt | security, enhancement
+- [#1133]: MCP directory: a reviewer account with sample data, the example prompts | MCP, documentation
 
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
@@ -952,6 +953,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1133]: https://github.com/wloche/team_happiness_service/issues/1133
 [#1132]: https://github.com/wloche/team_happiness_service/issues/1132
 [#1131]: https://github.com/wloche/team_happiness_service/issues/1131
 [#1130]: https://github.com/wloche/team_happiness_service/issues/1130
