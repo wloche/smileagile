@@ -166,8 +166,8 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * The contacts for the vulnerability reports (RFC 9116): the administrators' address, as the privacy policy, whose
-     * Security section is the policy
+     * The contacts for the vulnerability reports (RFC 9116): the security address, as the privacy policy, whose Security
+     * section is the policy
      *
      * @param Request  $request
      * @param Response $response
@@ -182,7 +182,7 @@ class ViewsController extends \Core\Controller\Views
         $expires = (new \DateTimeImmutable('today', new \DateTimeZone('UTC')))->modify('+' . self::SECURITY_TXT_DAYS . ' days');
 
         $response->getBody()->write(implode("\n", [
-            'Contact: mailto:' . Env::getAdminEmail() . '?subject=' . rawurlencode(self::securitySubject()),
+            'Contact: mailto:' . Env::getSecurityEmail() . '?subject=' . rawurlencode(self::securitySubject()),
             'Expires: ' . $expires->format('Y-m-d\TH:i:s\Z'),
             'Preferred-Languages: en, fr',
             'Canonical: ' . $baseUrl . '/.well-known/security.txt',
@@ -232,6 +232,7 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'guest.privacy.html', [
             'page_title'       => _('Privacy policy'),
             'last_update'      => self::LEGAL_LAST_UPDATE,
+            'security_email'   => Env::getSecurityEmail(),
             'security_subject' => self::securitySubject(),
         ]);
 

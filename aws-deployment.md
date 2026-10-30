@@ -917,7 +917,7 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
 
 ## 11. The smileagile.io mailboxes: receiving (SES), sending as contact@ and support@
-The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@` and `support@smileagile.io` (the people's), `dmarc@`, `postmaster@` and `abuse@` (the technical ones, never shown), stores each one in a private **S3 bucket**, and a **Lambda forwards** it to the service's Gmail mailbox, `smileagile.io@gmail.com`. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
+The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@`, `support@` and `security@smileagile.io` (the people's), `dmarc@`, `postmaster@` and `abuse@` (the technical ones, never shown), stores each one in a private **S3 bucket**, and a **Lambda forwards** it to the service's Gmail mailbox, `smileagile.io@gmail.com`. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).
 
 ```
 Sender ──MX──> SES (inbound-smtp.us-east-1) ──> S3 smileagile-mail/inbound/<id>   (kept 30 days)
@@ -1014,6 +1014,7 @@ One rule, `forward`: the listed addresses only (no catch-all: less spam), scanne
 |---|---|---|
 | `contact@` | The contact page, the terms, the privacy policy, the emails' footer (#1081) | The feedback, the sponsors, the data rights' requests |
 | `support@` | "Report an issue": the footer, the FAQ (#1081) | The users' questions, the bug reports; the answers to the app's emails (#1081: their `Reply-To`) |
+| `security@` | `/.well-known/security.txt`, the privacy policy's Security section (#1132) | The vulnerability reports (RFC 2142's name for them): an answer within two weeks, as the policy says |
 | `dmarc@` | Never | The DMARC reports (step 11.4) |
 | `postmaster@` | Never | A domain receiving emails must accept it (RFC 5321): the mail servers' notices about delivery problems |
 | `abuse@` | Never | The providers' complaints about the domain's emails (RFC 2142): one seen early protects SES's reputation, the app's emails with it |
@@ -1029,7 +1030,7 @@ aws ses create-receipt-rule --rule-set-name smileagile-inbound --region us-east-
   "Enabled": true,
   "TlsPolicy": "Optional",
   "ScanEnabled": true,
-  "Recipients": ["contact@smileagile.io", "support@smileagile.io", "dmarc@smileagile.io", "postmaster@smileagile.io", "abuse@smileagile.io"],
+  "Recipients": ["contact@smileagile.io", "support@smileagile.io", "security@smileagile.io", "dmarc@smileagile.io", "postmaster@smileagile.io", "abuse@smileagile.io"],
   "Actions": [
     {"S3Action": {"BucketName": "smileagile-mail", "ObjectKeyPrefix": "inbound/"}},
     {"LambdaAction": {"FunctionArn": "arn:aws:lambda:us-east-1:${ACCOUNT_ID}:function:smileagile-mail-forward", "InvocationType": "Event"}}
@@ -1039,7 +1040,14 @@ EOF
 )"
 aws ses set-active-receipt-rule-set --rule-set-name smileagile-inbound --region us-east-1
 ```
-Another address later: `aws ses describe-receipt-rule --rule-set-name smileagile-inbound --rule-name forward`, add it to `Recipients`, then `update-receipt-rule` with the whole rule. An email to an address not listed is refused by SES (`550`), not stored.
+Another address later (f.e. `security@`, added after the rule): `update-receipt-rule` takes the whole rule, so read it, add the address to `Recipients`, then write it back. The bucket, the Lambda and its permission stay as they are: the Lambda forwards every recipient alike.
+```bash
+aws ses describe-receipt-rule --rule-set-name smileagile-inbound --rule-name forward --region us-east-1 --query Rule > /tmp/rule.json
+python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); r["Recipients"]=sorted(set(r["Recipients"]+[sys.argv[2]])); print(json.dumps(r))' /tmp/rule.json security@smileagile.io > /tmp/rule-new.json
+aws ses update-receipt-rule --rule-set-name smileagile-inbound --rule file:///tmp/rule-new.json --region us-east-1
+aws ses describe-receipt-rule --rule-set-name smileagile-inbound --rule-name forward --region us-east-1 --query Rule.Recipients
+```
+An email to an address not listed is refused by SES (`550`), not stored.
 
 ### 11.4 The DNS records (Route 53)
 Hosted zone `smileagile.io`:
@@ -1075,6 +1083,7 @@ Gmail (the mailbox `smileagile.io@gmail.com`, where the emails land: step 11.2) 
 |---|---|
 | `contact@smileagile.io` | The feedback, the sponsors, the data rights' requests |
 | `support@smileagile.io` | The users' questions, the bug reports, the answers to the app's emails |
+| `security@smileagile.io` | Optional: the answers to the vulnerability reports (else from `contact@`) |
 
 `dmarc@`, `postmaster@` and `abuse@` only receive: no *Send mail as* for them.
 
@@ -1108,6 +1117,7 @@ SES is out of the sandbox (step 2.8): the emails reach any address. Its sending 
 | A new email from Gmail, From `support@smileagile.io`, to a personal address; then Show original | From `SmileAgile <support@smileagile.io>`; `SPF: PASS`, `DKIM: PASS` with domain `smileagile.io`, `DMARC: PASS` |
 | An answer to an email sent to `contact@` | From `contact@smileagile.io` (not the Gmail address), the same three `PASS` |
 | An email to `postmaster@smileagile.io`, then one to `abuse@smileagile.io` | Both in Gmail, forwarded |
+| An email to `security@smileagile.io` | In Gmail, forwarded; the Lambda's log: `forwarded, from <sender> to security@smileagile.io` |
 | An email to `nobody@smileagile.io` | Refused: the sender gets a bounce (`550`); nothing in the bucket |
 | An email from `contact@`, then one from `support@`, to [mail-tester.com](https://www.mail-tester.com)'s address | 9/10 or more |
 | The next day: an email from Google or Microsoft to `dmarc@` | The DMARC reports (a zip or gzip of XML): only SES's addresses, all `pass` |

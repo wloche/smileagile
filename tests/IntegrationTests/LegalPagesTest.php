@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Core\Env;
 use Core\Locale;
 use Guest\ViewsController;
 use PHPUnit\Framework\Attributes\Test;
@@ -74,7 +75,9 @@ class LegalPagesTest extends IntegrationTest
         $this->assertGreaterThan(new \DateTimeImmutable(), $expires);
         $this->assertLessThan(new \DateTimeImmutable('+1 year'), $expires);
 
-        $this->assertMatchesRegularExpression('/^mailto:[^@?]+@[^?]+\?subject=.+security/', $fields['Contact'][0] ?? '');
+        //--- The security address (Core\Settings' contact_security), apart from the general contact
+        $this->assertStringStartsWith('mailto:' . Env::getSecurityEmail() . '?subject=', $fields['Contact'][0] ?? '');
+        $this->assertStringContainsString('security', $fields['Contact'][0]);
         $this->assertSame(['en, fr'], $fields['Preferred-Languages'] ?? []);
         $this->assertStringEndsWith('/.well-known/security.txt', $fields['Canonical'][0] ?? '');
         $this->assertStringEndsWith('/views/guest/privacy#security', $fields['Policy'][0] ?? '');

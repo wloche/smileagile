@@ -103,6 +103,9 @@ final class Settings implements \ArrayAccess
         'contact_support' => [
             'email' => 'support@smileagile.io' // The bug reports: "Report an issue" (footer, FAQ)
         ],
+        'contact_security' => [
+            'email' => 'security@smileagile.io' // The vulnerability reports: security.txt, the privacy policy's Security section
+        ],
         'contact_feedback' => [
             'email' => 'contact@smileagile.io' // The feedback, the ideas: "Contact me" (footer, contact page)
         ],
