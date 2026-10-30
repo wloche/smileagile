@@ -24,6 +24,7 @@ Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1107]: CHANGELOG: use the Security and Removed types | documentation
 - [#1119]: CHANGELOG: search a ticket or a text, the accordions opened on a match | UX, enhancement
 - [#1122]: CHANGELOG: an "On this page" box, the 1.x series and the 0.x years | UX, enhancement
+- [#1131]: MCP: the tools' title in their annotations | MCP, enhancement
 
 ### Changed
 - [#1105]: CHANGELOG: cite Keep a Changelog 2.0.0 in the preamble | documentation
@@ -943,6 +944,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1131]: https://github.com/wloche/team_happiness_service/issues/1131
 [#1128]: https://github.com/wloche/team_happiness_service/issues/1128
 [#1122]: https://github.com/wloche/team_happiness_service/issues/1122
 [#1120]: https://github.com/wloche/team_happiness_service/issues/1120
