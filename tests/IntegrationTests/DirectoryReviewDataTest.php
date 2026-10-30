@@ -121,6 +121,92 @@ class DirectoryReviewDataTest extends IntegrationTest
     }
 
     /**
+     * The script missing or empty: an error, not a reset that ran nothing
+     */
+    #[Test]
+    public function resetWithoutItsScript(): void
+    {
+        $empty = (string) tempnam(sys_get_temp_dir(), 'review');
+        try {
+            foreach ([DirectoryReview::SCRIPT . '.missing', $empty] as $script) {
+                try {
+                    (new DirectoryReview(Env::getDb(), $script))->reset();
+                    $this->fail("No error: $script");
+                } catch (\RuntimeException $e) {
+                    $this->assertStringContainsString($script, $e->getMessage());
+                }
+            }
+        } finally {
+            unlink($empty);
+        }
+    }
+
+    /**
+     * A statement in error: an error, the next statements not run, the previous ones rolled back, with PDO's exceptions
+     * or without them
+     */
+    #[Test]
+    public function resetStoppedByAStatement(): void
+    {
+        $db = Env::getDb();
+        $db->exec('create temporary table review_test (id int) engine = InnoDB');
+        $script = (string) tempnam(sys_get_temp_dir(), 'review');
+        file_put_contents($script, "-- A test\ninsert into review_test values (1);\nselect * from no_such_table;\nset @review_after = 1;\ncommit;\n");
+        $mode = $db->getAttribute(\PDO::ATTR_ERRMODE);
+        try {
+            foreach ([\PDO::ERRMODE_EXCEPTION => \PDOException::class, \PDO::ERRMODE_SILENT => \RuntimeException::class] as $errorMode => $expected) {
+                $db->exec('set @review_after = null');
+                $db->setAttribute(\PDO::ATTR_ERRMODE, $errorMode);
+                try {
+                    (new DirectoryReview($db, $script))->reset();
+                    $this->fail("No error: mode $errorMode");
+                } catch (\RuntimeException | \PDOException $e) {
+                    $this->assertInstanceOf($expected, $e);
+                    $this->assertStringContainsString('no_such_table', $e->getMessage());
+                } finally {
+                    $db->setAttribute(\PDO::ATTR_ERRMODE, $mode);
+                }
+                $this->assertNull($db->query('select @review_after')->fetchColumn(), "Mode $errorMode: the next not run");
+                $this->assertSame(0, (int) $db->query('select count(*) from review_test')->fetchColumn(), "Mode $errorMode: rolled back");
+                $this->assertFalse($db->inTransaction(), "Mode $errorMode");
+            }
+        } finally {
+            unlink($script);
+            $db->exec('drop temporary table review_test');
+        }
+    }
+
+    /**
+     * The script stopped after its deletes: the copy and the reviewer's additions as they were; a reset again works
+     */
+    #[Test]
+    public function resetRolledBack(): void
+    {
+        $directoryReview = new DirectoryReview(Env::getDb());
+        $directoryReview->reset();
+        self::addAsTheReviewer();
+        $before = self::counts('demo1');
+        $script = (string) tempnam(sys_get_temp_dir(), 'review');
+        file_put_contents($script, str_replace("insert into team ", "select * from no_such_table;\ninsert into team ",
+            (string) file_get_contents(DirectoryReview::SCRIPT)));
+        try {
+            (new DirectoryReview(Env::getDb(), $script))->reset();
+            $this->fail('No error');
+        } catch (\PDOException $e) {
+            $this->assertStringContainsString('no_such_table', $e->getMessage());
+        } finally {
+            unlink($script);
+        }
+
+        $this->assertSame($before, self::counts('demo1'), 'Nothing deleted');
+        $this->assertSame(1, $directoryReview->status()['added_surveys']);
+
+        $directoryReview->reset();
+        $this->assertSame(0, $directoryReview->status()['added_surveys']);
+        $this->assertSame(self::counts('demo0'), self::counts('demo1'));
+    }
+
+    /**
      * The users page: the reviewer's box and its reset button, for a site administrator
      */
     #[Test]
