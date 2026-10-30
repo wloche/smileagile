@@ -1,6 +1,6 @@
 <?php
 /**
- * Class DirectoryReview
+ * Class DirectoryReviewer
  *
  * @package Admin
  */
@@ -11,15 +11,16 @@ namespace Admin;
 use PDO;
 
 /**
- * Class DirectoryReview
+ * Class DirectoryReviewer
  *
  * The directory reviewer's sample data (Anthropic's software directory): its account and its copy of the demo
  * department, built by datatest_organization_directory-review.sql. Its state, for the site administrators, and its
- * reset: the same script, replayed a statement at a time (an error stops it), never a copy of its SQL.
+ * reset: the same script, replayed a statement at a time in a transaction (an error rolls it back), never a copy of
+ * its SQL.
  *
  * @package Admin
  */
-class DirectoryReview
+class DirectoryReviewer
 {
 
     /** @var string The script: the account (created once), the copy (deleted, then copied again from the demo) */
@@ -33,23 +34,50 @@ class DirectoryReview
 
     /**
      * @param PDO $db
+     * @param string $script The script replayed (a test's own)
      */
-    public function __construct(private readonly PDO $db)
+    public function __construct(private readonly PDO $db, private readonly string $script = self::SCRIPT)
     {
     }
 
     /**
      * Replay the script: the copy back to the demo's, what the reviewer added to it gone; the account kept
      *
-     * @throws \PDOException A statement in error: the next ones not run (a replay starts over)
+     * @throws \RuntimeException The script missing or empty: nothing run; a statement in error (the connection
+     *                           without PDO's exceptions): the next ones not run, the replay rolled back
+     * @throws \PDOException A statement in error: the next ones not run, the replay rolled back
      */
     public function reset(): void
     {
-        $sql = preg_replace('/^--.*$/m', '', (string) file_get_contents(self::SCRIPT));
-        foreach (preg_split('/;\s*\n/', $sql) as $statement) {
-            if (trim($statement) !== '') {
-                $this->db->exec($statement);
+        //--- A missing script isn't an empty one: nothing replayed would pass for a reset
+        $sql = is_readable($this->script) ? file_get_contents($this->script) : false;
+        if ($sql === false || trim($sql) === '') {
+            throw new \RuntimeException("The directory reviewer's script is missing or empty: {$this->script}");
+        }
+
+        //--- One transaction: an error rolls the whole replay back, the copy as it was. The script's own commit (the
+        // mysql client's) is the transaction's
+        $sql = preg_replace('/^--.*$/m', '', $sql);
+        $this->db->beginTransaction();
+        try {
+            foreach (preg_split('/;\s*\n/', $sql) as $statement) {
+                $statement = trim($statement);
+                if ($statement === '' || strcasecmp($statement, 'commit') === 0) {
+                    continue;
+                }
+                //--- An error stops it, whatever the connection's error mode
+                if ($this->db->exec($statement) === false) {
+                    throw new \RuntimeException("The directory reviewer's script failed: {$this->db->errorInfo()[2]}");
+                }
             }
+            if (!$this->db->commit()) {
+                throw new \RuntimeException("The directory reviewer's reset not committed: {$this->db->errorInfo()[2]}");
+            }
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
         }
     }
 

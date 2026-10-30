@@ -32,9 +32,9 @@ class Routes extends Abstracts
             ->setArgument('permission', 'locales.canRead');
 
         //- The directory reviewer's data: its copy of the demo reset
-        /* @uses ApiController::resetDirectoryReview() */
-        $group->post('/admin/directory-review/reset', ApiController::class . ':resetDirectoryReview')
-            ->setArgument('permission', 'directoryReview.canReset');
+        /* @uses ApiController::resetDirectoryReviewer() */
+        $group->post('/admin/directory-reviewer/reset', ApiController::class . ':resetDirectoryReviewer')
+            ->setArgument('permission', 'directoryReviewer.canReset');
     }
 
 }

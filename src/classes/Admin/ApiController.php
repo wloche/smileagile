@@ -59,8 +59,8 @@ class ApiController extends \Core\Controller\Api
 
 
     /**
-     * POST /api/admin/directory-review/reset: the directory reviewer's copy of the demo back to the demo's, what the
-     * reviewer added to it gone, the account kept (DirectoryReview); no input
+     * POST /api/admin/directory-reviewer/reset: the directory reviewer's copy of the demo back to the demo's, what the
+     * reviewer added to it gone, the account kept (DirectoryReviewer); no input
      *
      * @param Request $request
      * @param Response $response
@@ -68,11 +68,11 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response The reviewer's state after the reset
      */
-    public function resetDirectoryReview(Request $request, Response $response, array $args): Response
+    public function resetDirectoryReviewer(Request $request, Response $response, array $args): Response
     {
-        $directoryReview = new DirectoryReview($this->getModule('db'));
-        $directoryReview->reset();
-        $status = $directoryReview->status();
+        $directoryReviewer = new DirectoryReviewer($this->getModule('db'));
+        $directoryReviewer->reset();
+        $status = $directoryReviewer->status();
         $this->getModule('logger')->info("RESET directory review by user #{$request->getAttribute('loggedUserId')}: {$status['surveys']} surveys");
 
         $response->getBody()->write((string) json_encode($status));

@@ -17,7 +17,8 @@ insert into user (email, uuid, api_key, firstname, lastname, language, hash, is_
 set @reviewer = (select user_id from user where email = 'smileagile.io+directory-review@gmail.com');
 insert ignore into role (user_id, role) values (@reviewer, 'TEAMS.OWNER'), (@reviewer, 'ORGANIZATIONS.OWNER');
 
--- The previous copy, if any
+-- The previous copy, if any (the temporary tables of a replay stopped by an error, in the same session, dropped first)
+drop temporary table if exists review_team, review_organization;
 create temporary table review_team as select team_id from team where uuid like 'demo1%';
 create temporary table review_organization as select organization_id from organization where uuid like 'demo1%';
 delete from organization_team where team_id in (select team_id from review_team)
