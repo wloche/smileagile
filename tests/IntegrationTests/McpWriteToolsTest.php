@@ -148,6 +148,31 @@ class McpWriteToolsTest extends IntegrationTest
     }
 
     /**
+     * Every tool (a `write` token lists them all): what Anthropic's directory asks, its title in its annotations too,
+     * the same as the tool's, its read-only and destructive hints, its name 64 characters at most
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function directoryAnnotations(array $fixtures): void
+    {
+        $token = $fixtures['write']['token'];
+        $tools = $this->mcpRequest($token, $this->mcpSession($token), 'tools/list')['result']['tools'];
+        $this->assertContains('get_survey_comments', array_column($tools, 'name'));
+        $this->assertContains('revoke_chart_link', array_column($tools, 'name'));
+
+        foreach ($tools as $tool) {
+            $name = $tool['name'];
+            $this->assertLessThanOrEqual(64, strlen($name), $name);
+            $this->assertNotEmpty($tool['title'], "$name: title");
+            $this->assertSame($tool['title'], $tool['annotations']['title'] ?? null, "$name: annotations.title");
+            $this->assertIsBool($tool['annotations']['readOnlyHint'] ?? null, "$name: readOnlyHint");
+            $this->assertIsBool($tool['annotations']['destructiveHint'] ?? null, "$name: destructiveHint");
+        }
+    }
+
+    /**
      * create_survey: named with the team's pattern, or as given; duplicates and a missing pattern refused; logged
      *
      * @param array $fixtures

@@ -30,6 +30,8 @@ use PDO;
 class ReadOnlyTools
 {
 
+    use AddsTools;
+
     /** @var int Maximum number of surveys or periods returned */
     public const MAX_LIMIT = 52;
     /** @var int Default number of surveys or periods */
@@ -82,86 +84,96 @@ class ReadOnlyTools
             'required' => $required,
         ]);
 
-        return $builder
-            ->addTool(
-                fn (): array => $this->listTeams(),
-                'list_teams',
-                'List my teams',
-                'Lists the teams the user can read in SmileAgile (the ones (s)he owns; all of them for a TEAMS.ADMIN): team ID and name.',
-                $readOnly,
-                $schema([])
-            )
-            ->addTool(
-                fn (int $team_id): array => $this->getTeam($team_id),
-                'get_team',
-                'Get a team',
-                'A team: name, owners (user ID and name, never the email: two owners may share a name), number of open and closed surveys, participation statistics of the closed surveys.',
-                $readOnly,
-                $schema(['team_id' => $teamId], ['team_id'])
-            )
-            ->addTool(
-                fn (int $team_id, string $status = 'all', int $limit = self::DEFAULT_LIMIT): array => $this->listSurveys($team_id, $status, $limit),
-                'list_surveys',
-                "List a team's surveys",
-                "A team's surveys (one per sprint), the most recent first: UUID, name, open or closed, anonymous or not, dates, number of votes.",
-                $readOnly,
-                $schema([
-                    'team_id' => $teamId,
-                    'status'  => ['type' => 'string', 'enum' => ['open', 'closed', 'all'], 'description' => 'Filter on the status (default all)'],
-                    'limit'   => $limit('surveys'),
-                ], ['team_id'])
-            )
-            ->addTool(
-                fn (string $survey_uuid): array => $this->getSurveyResults($survey_uuid),
-                'get_survey_results',
-                'Get the results of a closed survey',
-                'Aggregated results of a closed survey: number of votes, average happiness (0 = very unhappy to 5 = very happy) and how many votes per happiness value. Never who voted what. No comments: see get_survey_comments. An open survey is refused: use get_open_survey_participation.',
-                $readOnly,
-                $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
-            )
-            ->addTool(
-                fn (string $survey_uuid): array => $this->getSurveyComments($survey_uuid),
-                'get_survey_comments',
-                'Get the comments of a closed survey',
-                'The comments left with the votes of a closed survey, each with its happiness value (0 to 5), grouped by happiness. Never who wrote them. Only call it when the request needs the comments: each call is logged. ' . self::UNTRUSTED_NOTE . ' An open survey is refused.',
-                $readOnly,
-                $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
-            )
-            ->addTool(
-                fn (int $team_id, int $sprints = self::DEFAULT_LIMIT): array => $this->getMoraleTrend($team_id, $sprints),
-                'get_morale_trend',
-                "Get a team's morale trend",
-                "A team's morale over its last closed surveys (sprints), the oldest first: per survey, the number of votes and the average happiness (0 to 5). The data behind the team's chart.",
-                $readOnly,
-                $schema(['team_id' => $teamId, 'sprints' => $limit('sprints')], ['team_id'])
-            )
-            ->addTool(
-                fn (string $survey_uuid): array => $this->getOpenSurveyParticipation($survey_uuid),
-                'get_open_survey_participation',
-                'Get the participation of a survey',
-                'How many people have voted so far on a survey, f.e. an open one. No results: see get_survey_results once it is closed.',
-                $readOnly,
-                $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
-            )
-            ->addTool(
-                fn (): array => $this->listOrganizations(),
-                'list_organizations',
-                'List my organizations',
-                'Lists the organizations (groups of teams) the user can read (all of them for an ORGANIZATIONS.ADMIN): ID, name, number of teams.',
-                $readOnly,
-                $schema([])
-            )
-            ->addTool(
-                fn (int $organization_id, int $periods = self::DEFAULT_LIMIT): array => $this->getOrganizationOverview($organization_id, $periods),
-                'get_organization_overview',
-                "Get an organization's overview",
-                "An organization's teams, and its morale trend across them, the oldest period first: per period (its dates, as the organization's chart and morale page), the number of surveys, of votes and the average happiness (0 to 5; null under 3 votes, to keep the votes anonymous).",
-                $readOnly,
-                $schema([
-                    'organization_id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Organization ID, from list_organizations'],
-                    'periods'         => $limit('periods'),
-                ], ['organization_id'])
-            );
+        self::addTool(
+            $builder,
+            fn (): array => $this->listTeams(),
+            'list_teams',
+            'List my teams',
+            'Lists the teams the user can read in SmileAgile (the ones (s)he owns; all of them for a TEAMS.ADMIN): team ID and name.',
+            $readOnly,
+            $schema([])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id): array => $this->getTeam($team_id),
+            'get_team',
+            'Get a team',
+            'A team: name, owners (user ID and name, never the email: two owners may share a name), number of open and closed surveys, participation statistics of the closed surveys.',
+            $readOnly,
+            $schema(['team_id' => $teamId], ['team_id'])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id, string $status = 'all', int $limit = self::DEFAULT_LIMIT): array => $this->listSurveys($team_id, $status, $limit),
+            'list_surveys',
+            "List a team's surveys",
+            "A team's surveys (one per sprint), the most recent first: UUID, name, open or closed, anonymous or not, dates, number of votes.",
+            $readOnly,
+            $schema([
+                'team_id' => $teamId,
+                'status'  => ['type' => 'string', 'enum' => ['open', 'closed', 'all'], 'description' => 'Filter on the status (default all)'],
+                'limit'   => $limit('surveys'),
+            ], ['team_id'])
+        );
+        self::addTool(
+            $builder,
+            fn (string $survey_uuid): array => $this->getSurveyResults($survey_uuid),
+            'get_survey_results',
+            'Get the results of a closed survey',
+            'Aggregated results of a closed survey: number of votes, average happiness (0 = very unhappy to 5 = very happy) and how many votes per happiness value. Never who voted what. No comments: see get_survey_comments. An open survey is refused: use get_open_survey_participation.',
+            $readOnly,
+            $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (string $survey_uuid): array => $this->getSurveyComments($survey_uuid),
+            'get_survey_comments',
+            'Get the comments of a closed survey',
+            'The comments left with the votes of a closed survey, each with its happiness value (0 to 5), grouped by happiness. Never who wrote them. Only call it when the request needs the comments: each call is logged. ' . self::UNTRUSTED_NOTE . ' An open survey is refused.',
+            $readOnly,
+            $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id, int $sprints = self::DEFAULT_LIMIT): array => $this->getMoraleTrend($team_id, $sprints),
+            'get_morale_trend',
+            "Get a team's morale trend",
+            "A team's morale over its last closed surveys (sprints), the oldest first: per survey, the number of votes and the average happiness (0 to 5). The data behind the team's chart.",
+            $readOnly,
+            $schema(['team_id' => $teamId, 'sprints' => $limit('sprints')], ['team_id'])
+        );
+        self::addTool(
+            $builder,
+            fn (string $survey_uuid): array => $this->getOpenSurveyParticipation($survey_uuid),
+            'get_open_survey_participation',
+            'Get the participation of a survey',
+            'How many people have voted so far on a survey, f.e. an open one. No results: see get_survey_results once it is closed.',
+            $readOnly,
+            $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (): array => $this->listOrganizations(),
+            'list_organizations',
+            'List my organizations',
+            'Lists the organizations (groups of teams) the user can read (all of them for an ORGANIZATIONS.ADMIN): ID, name, number of teams.',
+            $readOnly,
+            $schema([])
+        );
+        self::addTool(
+            $builder,
+            fn (int $organization_id, int $periods = self::DEFAULT_LIMIT): array => $this->getOrganizationOverview($organization_id, $periods),
+            'get_organization_overview',
+            "Get an organization's overview",
+            "An organization's teams, and its morale trend across them, the oldest period first: per period (its dates, as the organization's chart and morale page), the number of surveys, of votes and the average happiness (0 to 5; null under 3 votes, to keep the votes anonymous).",
+            $readOnly,
+            $schema([
+                'organization_id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Organization ID, from list_organizations'],
+                'periods'         => $limit('periods'),
+            ], ['organization_id'])
+        );
+
+        return $builder;
     }
 
     /**
