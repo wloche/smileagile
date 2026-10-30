@@ -19,7 +19,7 @@ msgid "On this page"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:497
-#: src/classes/Guest/ViewsController.php:335
+#: src/classes/Guest/ViewsController.php:336
 msgid "Changelog"
 msgstr ""
 
@@ -174,7 +174,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/documentation-nav.html.php:50
 #: /tmp/cache/i18n/guest.documentation.html.php:589
-#: src/classes/Auth/Acl.php:220
+#: src/classes/Auth/Acl.php:221
 msgid "Scrum Master"
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:143
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:143
 #: /tmp/cache/i18n/layout.html.php:340
-#: src/classes/Guest/ViewsController.php:291
+#: src/classes/Guest/ViewsController.php:292
 msgid "Pricing"
 msgstr ""
 
@@ -218,7 +218,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:145
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:145
 #: /tmp/cache/i18n/layout.html.php:346
-#: src/classes/Guest/ViewsController.php:309
+#: src/classes/Guest/ViewsController.php:310
 msgid "About"
 msgstr ""
 
@@ -232,7 +232,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:147
 #: /tmp/cache/i18n/guest.terms.html.php:122
 #: /tmp/cache/i18n/guest.terms.html.php:252 /tmp/cache/i18n/layout.html.php:352
-#: src/classes/Guest/ViewsController.php:272
+#: src/classes/Guest/ViewsController.php:273
 msgid "Contact"
 msgstr ""
 
@@ -377,7 +377,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:333
 #: /tmp/cache/i18n/layout.html.php:409
-#: src/classes/Users/ViewsController.php:233
+#: src/classes/Users/ViewsController.php:235
 msgid "My Profile"
 msgstr ""
 
@@ -1208,7 +1208,7 @@ msgid "What they can do"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:583
-#: src/classes/Auth/Acl.php:214
+#: src/classes/Auth/Acl.php:215
 msgid "Guest"
 msgstr ""
 
@@ -2663,7 +2663,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:456
 #: /tmp/cache/i18n/layout.html.php:518
 #: /tmp/cache/i18n/users.signup.html.php:405
-#: src/classes/Guest/ViewsController.php:253
+#: src/classes/Guest/ViewsController.php:254
 msgid "Terms and conditions"
 msgstr ""
 
@@ -4442,7 +4442,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.auth.html.php:137
 #: /tmp/cache/i18n/users.auth.html.php:145
 #: /tmp/cache/i18n/users.forgotten-password.html.php:92
-#: /tmp/cache/i18n/users.html.php:117 /tmp/cache/i18n/users.html.php:164
+#: /tmp/cache/i18n/users.html.php:221 /tmp/cache/i18n/users.html.php:268
 #: /tmp/cache/i18n/users.reset-password.html.php:151
 #: /tmp/cache/i18n/users.reset-password.html.php:159
 #: /tmp/cache/i18n/users.signup.html.php:143
@@ -4467,7 +4467,7 @@ msgid "The email is mandatory"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:191 /tmp/cache/i18n/user.html.php:199
-#: /tmp/cache/i18n/users.html.php:105 /tmp/cache/i18n/users.html.php:152
+#: /tmp/cache/i18n/users.html.php:209 /tmp/cache/i18n/users.html.php:256
 #: /tmp/cache/i18n/users.signup.html.php:259
 #: /tmp/cache/i18n/users.signup.html.php:267
 msgid "First Name"
@@ -4478,14 +4478,14 @@ msgid "The first name is mandatory"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:215 /tmp/cache/i18n/user.html.php:223
-#: /tmp/cache/i18n/users.html.php:109 /tmp/cache/i18n/users.html.php:156
+#: /tmp/cache/i18n/users.html.php:213 /tmp/cache/i18n/users.html.php:260
 #: /tmp/cache/i18n/users.signup.html.php:281
 #: /tmp/cache/i18n/users.signup.html.php:289
 msgid "Middle Name"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:235 /tmp/cache/i18n/user.html.php:243
-#: /tmp/cache/i18n/users.html.php:113 /tmp/cache/i18n/users.html.php:160
+#: /tmp/cache/i18n/users.html.php:217 /tmp/cache/i18n/users.html.php:264
 #: /tmp/cache/i18n/users.signup.html.php:299
 #: /tmp/cache/i18n/users.signup.html.php:307
 msgid "Last Name"
@@ -4497,8 +4497,8 @@ msgstr ""
 msgid "The last Name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:259 /tmp/cache/i18n/users.html.php:121
-#: /tmp/cache/i18n/users.html.php:168 /tmp/cache/i18n/users.signup.html.php:321
+#: /tmp/cache/i18n/user.html.php:259 /tmp/cache/i18n/users.html.php:225
+#: /tmp/cache/i18n/users.html.php:272 /tmp/cache/i18n/users.signup.html.php:321
 msgid "Language"
 msgstr ""
 
@@ -4730,8 +4730,8 @@ msgstr ""
 msgid "No token yet."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1088 /tmp/cache/i18n/users.html.php:126
-#: /tmp/cache/i18n/users.html.php:173
+#: /tmp/cache/i18n/user.html.php:1088 /tmp/cache/i18n/users.html.php:230
+#: /tmp/cache/i18n/users.html.php:277
 msgid "Active"
 msgstr ""
 
@@ -4743,7 +4743,7 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:1100
+#: /tmp/cache/i18n/user.html.php:1100 /tmp/cache/i18n/users.html.php:101
 msgid "Never"
 msgstr ""
 
@@ -4900,27 +4900,67 @@ msgstr ""
 msgid "The user has been deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:131 /tmp/cache/i18n/users.html.php:178
+#: /tmp/cache/i18n/users.html.php:108
+msgid "Directory reviewer (Anthropic)"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:125
+msgid "Last sign-in:"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:131
+msgid "Last AI assistant use:"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:139
+#, php-format
+msgid ""
+"Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:150
+msgid ""
+"Reset the reviewer's data? Its copy of the demo goes back to the demo's, and "
+"what was added to it is deleted. The account stays."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:156
+msgid "The reviewer's data has been reset."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:162
+msgid "The reset failed."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:181
+msgid "Reset its data"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:190
+msgid "No account yet: the database upgrade creates it."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:235 /tmp/cache/i18n/users.html.php:282
 msgid "Created on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:135 /tmp/cache/i18n/users.html.php:182
+#: /tmp/cache/i18n/users.html.php:239 /tmp/cache/i18n/users.html.php:286
 msgid "Updated on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:139 /tmp/cache/i18n/users.html.php:186
+#: /tmp/cache/i18n/users.html.php:243 /tmp/cache/i18n/users.html.php:290
 msgid "Validated on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:143 /tmp/cache/i18n/users.html.php:190
+#: /tmp/cache/i18n/users.html.php:247 /tmp/cache/i18n/users.html.php:294
 msgid "Connected on"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:256
+#: /tmp/cache/i18n/users.html.php:360
 msgid "To confirm"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:301
+#: /tmp/cache/i18n/users.html.php:405
 msgid "There is not user yet... strange, isn't-it?!"
 msgstr ""
 
@@ -5158,23 +5198,23 @@ msgstr ""
 msgid "Time to go voting!"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:216
+#: src/classes/Auth/Acl.php:217
 msgid "Site Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:218
+#: src/classes/Auth/Acl.php:219
 msgid "Users Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:221
+#: src/classes/Auth/Acl.php:222
 msgid "Teams Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:223
+#: src/classes/Auth/Acl.php:224
 msgid "Department Owner"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:224
+#: src/classes/Auth/Acl.php:225
 msgid "Departments Administrator"
 msgstr ""
 
@@ -5402,6 +5442,6 @@ msgid "Email validation"
 msgstr ""
 
 #: src/classes/Users/ViewsController.php:193
-#: src/classes/Users/ViewsController.php:216
+#: src/classes/Users/ViewsController.php:218
 msgid "Users administration"
 msgstr ""

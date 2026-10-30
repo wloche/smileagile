@@ -2332,6 +2332,33 @@ msgstr "Ton courriel..."
 msgid "The user has been deleted."
 msgstr "L'utilisateur a été supprimé."
 
+msgid "Directory reviewer (Anthropic)"
+msgstr "Relecteur de l'annuaire (Anthropic)"
+
+msgid "Last sign-in:"
+msgstr "Dernière connexion :"
+
+msgid "Last AI assistant use:"
+msgstr "Dernière utilisation par un assistant IA :"
+
+msgid "Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset"
+msgstr "Sa copie de la démo : %1$d équipes, %2$d sondages, dont %3$d ajoutés depuis sa réinitialisation"
+
+msgid "Reset the reviewer's data? Its copy of the demo goes back to the demo's, and what was added to it is deleted. The account stays."
+msgstr "Réinitialiser les données du relecteur ? Sa copie de la démo redevient identique à la démo, et ce qui y a été ajouté est supprimé. Le compte reste."
+
+msgid "The reviewer's data has been reset."
+msgstr "Les données du relecteur ont été réinitialisées."
+
+msgid "The reset failed."
+msgstr "La réinitialisation a échoué."
+
+msgid "Reset its data"
+msgstr "Réinitialiser ses données"
+
+msgid "No account yet: the database upgrade creates it."
+msgstr "Pas encore de compte : la mise à jour de la base de données le crée."
+
 #: /tmp/cache/i18n/users.html.php:115 /tmp/cache/i18n/users.html.php:162
 msgid "Active"
 msgstr "Actif"
