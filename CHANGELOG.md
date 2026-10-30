@@ -16,6 +16,13 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.8.x] - 2026-10-29
+Milestone: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85)
+> - [#1130]: The MCP server, ready for Anthropic's software directory
+
+### Added
+- [#1131]: MCP: the tools' title in their annotations | MCP, enhancement
+
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
@@ -868,7 +875,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.8.0...HEAD
+[1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.0
 [1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
 [1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
 [1.5.x]: https://github.com/wloche/team_happiness_service/compare/v1.4.3...v1.5.1
@@ -943,6 +951,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1131]: https://github.com/wloche/team_happiness_service/issues/1131
+[#1130]: https://github.com/wloche/team_happiness_service/issues/1130
 [#1128]: https://github.com/wloche/team_happiness_service/issues/1128
 [#1122]: https://github.com/wloche/team_happiness_service/issues/1122
 [#1120]: https://github.com/wloche/team_happiness_service/issues/1120

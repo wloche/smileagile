@@ -34,6 +34,8 @@ use Psr\Http\Message\ServerRequestInterface;
 class WriteTools
 {
 
+    use AddsTools;
+
     /** @var int Maximum length of a survey name (`survey.name`) */
     public const MAX_NAME_LENGTH = 45;
 
@@ -81,50 +83,56 @@ class WriteTools
         $teamId = ['type' => 'integer', 'minimum' => 1, 'description' => 'Team ID, from list_teams'];
         $schema = static fn (array $properties, array $required): array => ['type' => 'object', 'properties' => $properties, 'required' => $required];
 
-        return $builder
-            ->addTool(
-                fn (int $team_id, ?string $name = null): array => $this->createSurvey($team_id, $name),
-                'create_survey',
-                'Create a survey',
-                "Creates an open survey for a team (f.e. for the current sprint), anonymous, and returns the link to share with the team to vote. Without a name, it's named with the team's naming pattern, as in the app.",
-                new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false),
-                $schema([
-                    'team_id' => $teamId,
-                    'name'    => ['type' => 'string', 'minLength' => 1, 'maxLength' => self::MAX_NAME_LENGTH, 'description' => "Survey name, unique in the team. Default: the team's naming pattern"],
-                ], ['team_id'])
-            )
-            ->addTool(
-                fn (string $survey_uuid): array => $this->setClosed($survey_uuid, true),
-                'close_survey',
-                'Close a survey',
-                'Closes an open survey: no more votes, and its results and comments become available. Can be undone with reopen_survey.',
-                new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
-                $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
-            )
-            ->addTool(
-                fn (string $survey_uuid): array => $this->setClosed($survey_uuid, false),
-                'reopen_survey',
-                'Reopen a survey',
-                'Reopens a closed survey, f.e. closed by mistake: the team can vote again, and its results are no longer available until it is closed.',
-                new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
-                $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
-            )
-            ->addTool(
-                fn (int $team_id): array => $this->createChartLink($team_id),
-                'create_chart_link',
-                'Create a public chart link',
-                "Publishes the team's morale chart: returns a link that anyone can open, without logging in, until it expires (about 6 months) or is revoked with revoke_chart_link. If the team already has one, returns it. Ask the user before sharing it.",
-                new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false),
-                $schema(['team_id' => $teamId], ['team_id'])
-            )
-            ->addTool(
-                fn (int $team_id): array => $this->revokeChartLink($team_id),
-                'revoke_chart_link',
-                'Revoke the public chart link',
-                "Revokes the team's public chart link: it no longer opens the chart. A new one can be created with create_chart_link.",
-                new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
-                $schema(['team_id' => $teamId], ['team_id'])
-            );
+        self::addTool(
+            $builder,
+            fn (int $team_id, ?string $name = null): array => $this->createSurvey($team_id, $name),
+            'create_survey',
+            'Create a survey',
+            "Creates an open survey for a team (f.e. for the current sprint), anonymous, and returns the link to share with the team to vote. Without a name, it's named with the team's naming pattern, as in the app.",
+            new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false),
+            $schema([
+                'team_id' => $teamId,
+                'name'    => ['type' => 'string', 'minLength' => 1, 'maxLength' => self::MAX_NAME_LENGTH, 'description' => "Survey name, unique in the team. Default: the team's naming pattern"],
+            ], ['team_id'])
+        );
+        self::addTool(
+            $builder,
+            fn (string $survey_uuid): array => $this->setClosed($survey_uuid, true),
+            'close_survey',
+            'Close a survey',
+            'Closes an open survey: no more votes, and its results and comments become available. Can be undone with reopen_survey.',
+            new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
+            $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (string $survey_uuid): array => $this->setClosed($survey_uuid, false),
+            'reopen_survey',
+            'Reopen a survey',
+            'Reopens a closed survey, f.e. closed by mistake: the team can vote again, and its results are no longer available until it is closed.',
+            new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
+            $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id): array => $this->createChartLink($team_id),
+            'create_chart_link',
+            'Create a public chart link',
+            "Publishes the team's morale chart: returns a link that anyone can open, without logging in, until it expires (about 6 months) or is revoked with revoke_chart_link. If the team already has one, returns it. Ask the user before sharing it.",
+            new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false),
+            $schema(['team_id' => $teamId], ['team_id'])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id): array => $this->revokeChartLink($team_id),
+            'revoke_chart_link',
+            'Revoke the public chart link',
+            "Revokes the team's public chart link: it no longer opens the chart. A new one can be created with create_chart_link.",
+            new ToolAnnotations(readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false),
+            $schema(['team_id' => $teamId], ['team_id'])
+        );
+
+        return $builder;
     }
 
     /**
