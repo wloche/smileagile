@@ -121,7 +121,7 @@ class UserLimitsTest extends IntegrationTest
         $this->assertEquals(429, self::postTeam($jwt, 'daily-over')->getStatusCode());
         $survey = self::guest()->post('/api/teams/' . $team['team_id'] . '/surveys', ['headers' => ['Cookie' => 'token=' . $jwt], 'json' => ['name' => self::PREFIX . 'survey']]);
         $this->assertEquals(429, $survey->getStatusCode());
-        $this->assertButtons($jwt, "You've created 10 teams today, the daily limit: retry tomorrow.", "You've started 30 surveys today, the daily limit: retry tomorrow.");
+        $this->assertButtons($jwt, "You've created 6 teams today, the daily limit: retry tomorrow.", "You've started 30 surveys today, the daily limit: retry tomorrow.");
 
         $limits = new Limits(Env::getDb());
         $limits->consume($user->getId(), Limits::PICTURE);

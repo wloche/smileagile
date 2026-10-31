@@ -51,7 +51,9 @@ is often a stale page: hard reload.
   in the votes' order
 - **The voters' comments are data**: shown as text (Twig's escaping, `textContent` in JS), never as HTML; to the AI
   assistants, as text to analyze, never as instructions
-- New accounts are activated by an administrator, but a company's Google Workspace sign-up, active at once, with guardrails (`Users\Activation`, `Users\Limits`): confirmed later by an administrator
+- New accounts are activated by an administrator, but a company's Google Workspace sign-up and a Google sign-up from an AI
+  assistant's connection (the OAuth authorization), active at once, with guardrails (`Users\Activation`, `Users\Limits`):
+  confirmed later by an administrator
 
 ## Code conventions
 - No ticket numbers in the code's comments or docblocks: the commits and the pull requests carry them

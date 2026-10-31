@@ -53,4 +53,31 @@ class UserActivationTest extends UnitTest
         $this->assertSame($expected, Activation::isWorkspaceAccount($claims, $email));
     }
 
+    /**
+     * @return array [back URI, from an AI assistant's connection]
+     */
+    public static function backUrisProvider(): array
+    {
+        return [
+            'The OAuth authorization'     => ['/oauth/authorize?response_type=code&client_id=abc', true],
+            'Without its query'           => ['/oauth/authorize', true],
+            'None'                        => [null, false],
+            'My teams'                    => ['/views/teams', false],
+            'Another OAuth endpoint'      => ['/oauth/token', false],
+            'A longer path'               => ['/oauth/authorize/more', false],
+            'In the query only'           => ['/views/teams?next=/oauth/authorize', false],
+        ];
+    }
+
+    /**
+     * @param string|null $backUri
+     * @param bool $expected
+     */
+    #[Test]
+    #[DataProvider('backUrisProvider')]
+    public function isAiAssistantSignUp(?string $backUri, bool $expected): void
+    {
+        $this->assertSame($expected, Activation::isAiAssistantSignUp($backUri));
+    }
+
 }

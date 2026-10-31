@@ -41,7 +41,7 @@ trait NewAccountLogTrait
      * @param int $size {@see logSize()}
      * @param int|string $userId
      *
-     * @return string[] Their "(kind, method[, surge])", f.e. "(awaiting, google)"
+     * @return string[] Their "(kind, method[, ai-assistant][, surge])", f.e. "(awaiting, google)"
      */
     private static function newAccountNotices(int $size, int|string $userId): array
     {

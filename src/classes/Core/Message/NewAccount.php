@@ -13,8 +13,8 @@ use Users\Entity as UsersEntity;
  * Class NewAccount
  *
  * To a users' administrator: a new account awaits the activation, or was activated at once (a Google Workspace
- * sign-up, Users\Activation): who, how they signed up, when, and a link to the user's page (Activate, Confirm,
- * Deactivate). Nothing secret. Sent by Users\NewAccountNotice.
+ * sign-up, or one from an AI assistant's connection, Users\Activation): who, how they signed up, when, and a link to
+ * the user's page (Activate, Confirm, Deactivate). Nothing secret. Sent by Users\NewAccountNotice.
  *
  * @package Core\Message
  */
@@ -48,23 +48,28 @@ class NewAccount extends Message
     /** @var string METHOD_* */
     private $method = self::METHOD_EMAIL;
 
-    /** @var bool A Workspace sign-up held back by a surge of sign-ups */
+    /** @var bool A sign-up to activate at once held back by a surge of sign-ups */
     private $surge = false;
+
+    /** @var bool Signed up from an AI assistant's connection */
+    private $assistant = false;
 
     /**
      * @param UsersEntity $account The new account
      * @param string $kind KIND_*
      * @param string $method METHOD_*
-     * @param bool $surge A Workspace sign-up held back by a surge of sign-ups (Users\Activation::isSurging())
+     * @param bool $surge A sign-up to activate at once held back by a surge of sign-ups (Users\Activation::isSurging())
+     * @param bool $assistant Signed up from an AI assistant's connection (Users\Activation::isAiAssistantSignUp())
      *
      * @return $this
      */
-    public function setAccount(UsersEntity $account, string $kind, string $method, bool $surge = false): self
+    public function setAccount(UsersEntity $account, string $kind, string $method, bool $surge = false, bool $assistant = false): self
     {
         $this->account = $account;
         $this->kind = $kind;
         $this->method = $method;
         $this->surge = $surge;
+        $this->assistant = $assistant;
         return $this;
     }
 
@@ -85,6 +90,7 @@ class NewAccount extends Message
             'kind'                  => $this->kind,
             'method'                => $this->method,
             'surge'                 => $this->surge,
+            'assistant'             => $this->assistant,
             'name'                  => trim((string) preg_replace('/\s+/', ' ', $this->account->getName())),
             'email'                 => $email,
             'is_public_domain'      => \Ownership\Rules::isRestrictedDomainNames($email),

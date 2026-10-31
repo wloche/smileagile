@@ -210,17 +210,20 @@ class ViewsController extends \Core\Controller\Views
                 $this->createIdentity($user, $provider, $claims['sub'], $email);
                 $this->getModule('logger')->info("User #{$user->getId()} signed up with {$provider->getName()}");
 
-                //--- A Google Workspace account: active at once, unless a surge of sign-ups (Users\Activation)
+                //--- A Google Workspace account, or from an AI assistant's connection: active at once, unless a surge
+                //--- of sign-ups (Users\Activation)
                 $activation = new \Users\Activation($db);
                 $workspace = \Users\Activation::isWorkspaceAccount($claims, $email);
+                $assistant = \Users\Activation::isAiAssistantSignUp($backUri);
                 $surge = false;
-                if ($workspace) {
+                if ($workspace || $assistant) {
                     $surge = $activation->isSurging();
                     if ($surge) {
                         $this->getModule('logger')->warning("User #{$user->getId()}: not auto-activated, too many auto-activations in the last hour");
                     } else {
                         $user = $activation->autoActivate($user);
-                        $this->getModule('logger')->info("User #{$user->getId()} auto-activated (hosted domain {$claims['hd']})");
+                        $why = $workspace ? "hosted domain {$claims['hd']}" : "an AI assistant's connection";
+                        $this->getModule('logger')->info("User #{$user->getId()} auto-activated ($why)");
                     }
                 }
 
@@ -230,7 +233,8 @@ class ViewsController extends \Core\Controller\Views
                     $user,
                     $user->getAutoActivatedOn() !== null ? \Core\Message\NewAccount::KIND_AUTO_ACTIVATED : \Core\Message\NewAccount::KIND_AWAITING,
                     $workspace ? \Core\Message\NewAccount::METHOD_WORKSPACE : \Core\Message\NewAccount::METHOD_GOOGLE,
-                    $surge
+                    $surge,
+                    $assistant
                 );
             }
         }

@@ -31,7 +31,7 @@ final class Limits
     public const PICTURE = 'picture';
 
     /** @var array<string, int> The actions' daily limits */
-    public const DAILY = [self::TEAM => 10, self::SURVEY => 30, self::PICTURE => 20];
+    public const DAILY = [self::TEAM => 6, self::SURVEY => 30, self::PICTURE => 10];
 
     /** @var int The teams an auto-activated account can own until an administrator confirms it */
     public const TEAMS_UNTIL_CONFIRMED = 3;

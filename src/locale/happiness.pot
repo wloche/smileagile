@@ -247,8 +247,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:65
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:169
 #: /tmp/cache/i18n/emails/users.identity-linked.txt.php:73
-#: /tmp/cache/i18n/emails/users.new-account.html.php:215
-#: /tmp/cache/i18n/emails/users.new-account.txt.php:119
+#: /tmp/cache/i18n/emails/users.new-account.html.php:227
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:165
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
 #: /tmp/cache/i18n/layout.html.php:501 src/classes/Admin/ApiController.php:43
@@ -325,7 +325,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.forgotten-password.mjml.php:49
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:47
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:45
-#: src/classes/Users/ViewsController.php:74
+#: src/classes/Users/ViewsController.php:76
 msgid "Forgotten Password"
 msgstr ""
 
@@ -377,7 +377,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:157
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:333
 #: /tmp/cache/i18n/layout.html.php:409
-#: src/classes/Users/ViewsController.php:235
+#: src/classes/Users/ViewsController.php:237
 msgid "My Profile"
 msgstr ""
 
@@ -453,14 +453,20 @@ msgid "an email and a password"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:100
-#: /tmp/cache/i18n/emails/users.new-account.html.php:179
-#: /tmp/cache/i18n/emails/users.new-account.txt.php:84
+#: /tmp/cache/i18n/emails/users.new-account.html.php:180
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:83
+msgid "from an AI assistant's connection"
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:104
+#: /tmp/cache/i18n/emails/users.new-account.html.php:183
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:88
 msgid "Date:"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:110
-#: /tmp/cache/i18n/emails/users.new-account.html.php:185
-#: /tmp/cache/i18n/emails/users.new-account.txt.php:94
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:115
+#: /tmp/cache/i18n/emails/users.new-account.html.php:190
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:99
 #, php-format
 msgid ""
 "A company's Google account: it's active already, as a Scrum Master, with %d "
@@ -468,32 +474,51 @@ msgid ""
 "it if it's a fake profile."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:115
-#: /tmp/cache/i18n/emails/users.new-account.html.php:190
-#: /tmp/cache/i18n/emails/users.new-account.txt.php:99
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:117
+#: /tmp/cache/i18n/emails/users.new-account.html.php:192
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:101
+#, php-format
+msgid ""
+"Signed up from an AI assistant's connection: it's active already, as a Scrum "
+"Master, with %d teams at most until you confirm it. Confirm it from its "
+"page, or deactivate it if it's a fake profile."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:123
+#: /tmp/cache/i18n/emails/users.new-account.html.php:198
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:107
 msgid "Make sure it's a real person, then activate the account from its page."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:118
-#: /tmp/cache/i18n/emails/users.new-account.html.php:193
-#: /tmp/cache/i18n/emails/users.new-account.txt.php:102
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:127
+#: /tmp/cache/i18n/emails/users.new-account.html.php:202
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:111
 msgid ""
 "A company's Google Workspace account, not activated at once: many accounts "
 "were activated in the last hour. Make sure it's not a wave of fake accounts."
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:127
-#: /tmp/cache/i18n/emails/users.new-account.html.php:200
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:129
+#: /tmp/cache/i18n/emails/users.new-account.html.php:204
+#: /tmp/cache/i18n/emails/users.new-account.txt.php:113
+msgid ""
+"Signed up from an AI assistant's connection, not activated at once: many "
+"accounts were activated in the last hour. Make sure it's not a wave of fake "
+"accounts."
+msgstr ""
+
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:139
+#: /tmp/cache/i18n/emails/users.new-account.html.php:212
 msgid "Confirm the account"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:129
-#: /tmp/cache/i18n/emails/users.new-account.html.php:202
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:141
+#: /tmp/cache/i18n/emails/users.new-account.html.php:214
 msgid "Activate the account"
 msgstr ""
 
-#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:133
-#: /tmp/cache/i18n/emails/users.new-account.html.php:205
+#: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:145
+#: /tmp/cache/i18n/emails/users.new-account.html.php:217
 msgid "Its page:"
 msgstr ""
 
@@ -1253,8 +1278,9 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:616
 msgid ""
-"Activates the new accounts (a company's Google account: at once), confirms "
-"the ones activated at once."
+"Activates the new accounts (a company's Google account, or a Google account "
+"signing up from an AI assistant: at once), confirms the ones activated at "
+"once."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:619
@@ -2629,7 +2655,8 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:403
 msgid ""
 "An administrator activates every new account, to keep fake profiles out; "
-"signing up with your company's Google account, it's active at once."
+"signing up with your company's Google account, or with a Google account "
+"while connecting an AI assistant, it's active at once."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:411
@@ -3210,8 +3237,9 @@ msgstr ""
 #: /tmp/cache/i18n/guest.terms.html.php:156
 msgid ""
 "An administrator activates every new account, but an account of a company's "
-"Google Workspace, active at once. The administrators may refuse, deactivate "
-"or delete an account, f.e. a fake or an abusive profile."
+"Google Workspace, or a Google account signing up while connecting an AI "
+"assistant, active at once. The administrators may refuse, deactivate or "
+"delete an account, f.e. a fake or an abusive profile."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.terms.html.php:160
@@ -3629,7 +3657,7 @@ msgstr ""
 #: /tmp/cache/i18n/organization.html.php:289
 #: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/team.html.php:496
 #: /tmp/cache/i18n/user.html.php:672 /tmp/cache/i18n/user.html.php:729
-#: /tmp/cache/i18n/users.auth.html.php:178
+#: /tmp/cache/i18n/users.auth.html.php:207
 #: /tmp/cache/i18n/users.forgotten-password.html.php:122
 #: /tmp/cache/i18n/users.reset-password.html.php:232
 #: /tmp/cache/i18n/users.sub-auth.html.php:137
@@ -4439,8 +4467,8 @@ msgid "Sorry, an error occurred when deleting this user."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:155 /tmp/cache/i18n/user.html.php:168
-#: /tmp/cache/i18n/users.auth.html.php:137
-#: /tmp/cache/i18n/users.auth.html.php:145
+#: /tmp/cache/i18n/users.auth.html.php:166
+#: /tmp/cache/i18n/users.auth.html.php:174
 #: /tmp/cache/i18n/users.forgotten-password.html.php:92
 #: /tmp/cache/i18n/users.html.php:221 /tmp/cache/i18n/users.html.php:268
 #: /tmp/cache/i18n/users.reset-password.html.php:151
@@ -4644,7 +4672,7 @@ msgid ""
 "your email too."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:886 /tmp/cache/i18n/users.auth.html.php:116
+#: /tmp/cache/i18n/user.html.php:886 /tmp/cache/i18n/users.auth.html.php:145
 #: /tmp/cache/i18n/users.reset-password.html.php:86
 #: /tmp/cache/i18n/users.reset-password.html.php:144
 msgid "Forgotten password"
@@ -4863,20 +4891,35 @@ msgstr ""
 msgid "Your account was deleted. Thank you for using SmileAgile!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:111
+#: /tmp/cache/i18n/users.auth.html.php:110
+msgid "Connecting an AI assistant to SmileAgile"
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:118
+msgid ""
+"No account yet? Continue with Google: your account is active at once. An "
+"account created with an email and a password waits for an administrator's "
+"activation."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:124
+msgid "No account yet? A new account waits for an administrator's activation."
+msgstr ""
+
+#: /tmp/cache/i18n/users.auth.html.php:140
 msgid "Don't remember your password?"
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:123
+#: /tmp/cache/i18n/users.auth.html.php:152
 msgid "Your email is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:130
+#: /tmp/cache/i18n/users.auth.html.php:159
 msgid "Your password is required."
 msgstr ""
 
-#: /tmp/cache/i18n/users.auth.html.php:157
-#: /tmp/cache/i18n/users.auth.html.php:165
+#: /tmp/cache/i18n/users.auth.html.php:186
+#: /tmp/cache/i18n/users.auth.html.php:194
 #: /tmp/cache/i18n/users.reset-password.html.php:179
 #: /tmp/cache/i18n/users.reset-password.html.php:187
 #: /tmp/cache/i18n/users.signup.html.php:203
@@ -5345,12 +5388,12 @@ msgstr ""
 msgid "%s: %s is now linked to your account"
 msgstr ""
 
-#: src/classes/Core/Message/NewAccount.php:75
+#: src/classes/Core/Message/NewAccount.php:80
 #, php-format
 msgid "%s: a new account was activated at once"
 msgstr ""
 
-#: src/classes/Core/Message/NewAccount.php:76
+#: src/classes/Core/Message/NewAccount.php:81
 #, php-format
 msgid "%s: a new account awaits your activation"
 msgstr ""
@@ -5425,23 +5468,23 @@ msgstr ""
 msgid "The sign in with %s failed, please try again."
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:56
+#: src/classes/Users/ViewsController.php:57
 msgid "Authentication"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:106
+#: src/classes/Users/ViewsController.php:108
 msgid "Reset Password"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:125
+#: src/classes/Users/ViewsController.php:127
 msgid "Signing up"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:171
+#: src/classes/Users/ViewsController.php:173
 msgid "Email validation"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:193
-#: src/classes/Users/ViewsController.php:218
+#: src/classes/Users/ViewsController.php:195
+#: src/classes/Users/ViewsController.php:220
 msgid "Users administration"
 msgstr ""
