@@ -60,13 +60,14 @@ final class NewAccountNotice
      * @param Entity $account The new account
      * @param string $kind NewAccount::KIND_*
      * @param string $method NewAccount::METHOD_*
-     * @param bool $surge A Workspace sign-up held back by a surge of sign-ups
+     * @param bool $surge A sign-up to activate at once held back by a surge of sign-ups
+     * @param bool $assistant Signed up from an AI assistant's connection (Activation::isAiAssistantSignUp())
      *
      * @return int The administrators emailed
      */
-    public function send(Request $request, Entity $account, string $kind, string $method, bool $surge = false): int
+    public function send(Request $request, Entity $account, string $kind, string $method, bool $surge = false, bool $assistant = false): int
     {
-        $label = "User #{$account->getId()}: new account ($kind, $method" . ($surge ? ', surge' : '') . ')';
+        $label = "User #{$account->getId()}: new account ($kind, $method" . ($assistant ? ', ai-assistant' : '') . ($surge ? ', surge' : '') . ')';
         $sent = 0;
         try {
             $recipients = $this->getRecipients();
@@ -78,7 +79,7 @@ final class NewAccountNotice
             foreach ($recipients as $administrator) {
                 try {
                     (new NewAccount($request, NewAccount::TRANSPORT_EMAIL))
-                        ->setAccount($account, $kind, $method, $surge)
+                        ->setAccount($account, $kind, $method, $surge, $assistant)
                         ->setToUSer($administrator)
                         ->send();
                     $sent++;

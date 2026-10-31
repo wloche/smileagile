@@ -22,7 +22,8 @@ use Tests\Core\IntegrationTest;
  * The social login, the whole flow as a browser does it, with the DEV fake provider (`/dev/oidc`): to the provider,
  * sign in there, back to the callback with the transaction cookie.
  * - sign up: a new account, its email validated, waiting for an admin's activation; then sign in once active
- * - sign up with a Google Workspace account: active at once, unless a surge
+ * - sign up with a Google Workspace account, or from an AI assistant's connection: active at once, unless a surge;
+ *   the sign in page, connecting an AI assistant: how
  * - the administrators told once: a new account awaiting the activation, or activated at once
  * - an existing account: linked when the provider asserts the email, refused otherwise
  * - My Profile: link (and not someone else's provider account), unlink (not the last way to sign in)
@@ -39,6 +40,9 @@ class SocialLoginTest extends IntegrationTest
 
     /** @var string Prefix of the fixtures' emails */
     private const EMAIL = 'social-login-test-';
+
+    /** @var string An AI assistant's connection: the OAuth authorization, where the sign in goes back to */
+    private const AUTHORIZATION = '/oauth/authorize?response_type=code&client_id=test&redirect_uri=https%3A%2F%2Fexample.com%2Fcb&state=s&code_challenge=c&code_challenge_method=S256';
 
     /**
      * Delete the fixtures (identities: on cascade)
@@ -179,16 +183,7 @@ class SocialLoginTest extends IntegrationTest
     #[Test]
     public function signUpWorkspaceAccountSurge(): void
     {
-        $db = Env::getDb();
-        $surge = [];
-        try {
-            for ($i = 0; $i < \Users\Activation::MAX_PER_HOUR; $i++) {
-                $surge[] = $id = (new \Users\Mapper($db))->save(new \Users\Entity([
-                    'email' => self::EMAIL . "surge-$i@acme.example", 'firstname' => 'Surge', 'lastname' => (string) $i,
-                ]))->getId();
-                $db->exec('UPDATE user SET is_email_validated = 1, is_active = 1, auto_activated_on = NOW() WHERE user_id = ' . (int) $id);
-            }
-
+        self::duringASurge(function (): void {
             $email = self::EMAIL . 'surge-next@acme.example';
             $size = self::logSize();
             $response = $this->flow(['email' => $email, 'sub' => 'surge-next', 'hd' => 'acme.example']);
@@ -197,9 +192,64 @@ class SocialLoginTest extends IntegrationTest
             $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
             $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']]);
             $this->assertEquals(['(awaiting, google-workspace, surge)'], self::newAccountNotices($size, $user['user_id']), 'The surge said');
-        } finally {
-            //--- Not counted by the next tests' sign-ups
-            $db->exec("UPDATE user SET auto_activated_on = NULL WHERE email LIKE '" . self::EMAIL . "surge-%'");
+        });
+    }
+
+    /**
+     * Sign up from an AI assistant's connection (back to the OAuth authorization), any Google account: active at once,
+     * a Scrum Master, awaiting an administrator's confirmation; signed in, back to the authorization
+     */
+    #[Test]
+    public function signUpFromAnAiAssistant(): void
+    {
+        $email = self::EMAIL . 'assistant@gmail.com';
+        $size = self::logSize();
+        $response = $this->flow(['email' => $email, 'sub' => 'assistant-1'], '/views/users/auth/dev?back_uri=' . rawurlencode(self::AUTHORIZATION));
+
+        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertStringContainsString('content="0;url=/oauth/authorize?', (string) $response->getBody(), 'Back to the authorization');
+        $this->assertNotEmpty(self::cookie($response, 'token'), 'Signed in');
+
+        $user = self::user($email);
+        $this->assertEquals([1, 1], [$user['is_email_validated'], $user['is_active']]);
+        $this->assertNotNull($user['auto_activated_on']);
+        $this->assertNull($user['confirmed_on']);
+        $this->assertEquals([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user['user_id'])->getRoles());
+        $this->assertEquals(['(auto-activated, google, ai-assistant)'], self::newAccountNotices($size, $user['user_id']), 'The administrators told');
+    }
+
+    /**
+     * A surge of sign-ups: from an AI assistant's connection too, the next ones wait for an administrator
+     */
+    #[Test]
+    public function signUpFromAnAiAssistantSurge(): void
+    {
+        self::duringASurge(function (): void {
+            $email = self::EMAIL . 'surge-assistant@gmail.com';
+            $size = self::logSize();
+            $response = $this->flow(['email' => $email, 'sub' => 'surge-assistant'], '/views/users/auth/dev?back_uri=' . rawurlencode(self::AUTHORIZATION));
+
+            $user = self::user($email);
+            $this->assertEquals('/views/users/account-workflow/' . $user['uuid'], $response->getHeaderLine('Location'));
+            $this->assertEquals([0, null], [$user['is_active'], $user['auto_activated_on']]);
+            $this->assertEquals(['(awaiting, google, ai-assistant, surge)'], self::newAccountNotices($size, $user['user_id']), 'The surge said');
+        });
+    }
+
+    /**
+     * The sign in page, connecting an AI assistant (back to the OAuth authorization): how to sign up and use it at
+     * once; not for another page
+     */
+    #[Test]
+    public function signInPageForAnAiAssistant(): void
+    {
+        $page = (string) self::guest()->get('/views/users/auth?back_uri=' . rawurlencode(self::AUTHORIZATION))->getBody();
+        $this->assertStringContainsString('id="ai-assistant-sign-in"', $page);
+        $this->assertStringContainsString('Continue with Google: your account is active at once', $page);
+        $this->assertStringContainsString('/views/users/auth/dev?back_uri=' . rawurlencode(self::AUTHORIZATION), $page, 'Its sign up goes back to it');
+
+        foreach (['/views/users/auth', '/views/users/auth?back_uri=%2Fviews%2Fteams'] as $uri) {
+            $this->assertStringNotContainsString('id="ai-assistant-sign-in"', (string) self::guest()->get($uri)->getBody(), $uri);
         }
     }
 
@@ -345,6 +395,29 @@ class SocialLoginTest extends IntegrationTest
         $this->flow(['email' => 'another-address@example.com', 'sub' => 'link-2'], '/views/users/auth/dev?mode=link', $jwt);
         $this->assertEquals(409, self::guest()->delete('/api/users/current/identities/dev', ['headers' => ['Cookie' => 'token=' . $jwt]])->getStatusCode());
         $this->assertArrayHasKey('dev', self::identities($user['user_id']));
+    }
+
+    /**
+     * Run $test during a surge of sign-ups: Users\Activation::MAX_PER_HOUR accounts auto-activated in the last hour
+     *
+     * @param callable $test
+     */
+    private static function duringASurge(callable $test): void
+    {
+        $db = Env::getDb();
+        try {
+            for ($i = 0; $i < \Users\Activation::MAX_PER_HOUR; $i++) {
+                $id = (new \Users\Mapper($db))->save(new \Users\Entity([
+                    'email' => self::EMAIL . "surge-$i@acme.example", 'firstname' => 'Surge', 'lastname' => (string) $i,
+                ]))->getId();
+                $db->exec('UPDATE user SET is_email_validated = 1, is_active = 1, auto_activated_on = NOW() WHERE user_id = ' . (int) $id);
+            }
+            $test();
+        } finally {
+            //--- Not counted by the next tests' sign-ups; the next surge's accounts created again
+            $db->exec("DELETE r FROM role r JOIN user u USING (user_id) WHERE u.email LIKE '" . self::EMAIL . "surge-%'");
+            $db->exec("DELETE FROM user WHERE email LIKE '" . self::EMAIL . "surge-%'");
+        }
     }
 
     /**

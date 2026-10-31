@@ -3522,8 +3522,8 @@ msgstr "HTTPS partout."
 msgid "The passwords and the access tokens are stored hashed."
 msgstr "Les mots de passe et les jetons d'accès sont stockés sous forme d'empreinte."
 
-msgid "An administrator activates every new account, to keep fake profiles out; signing up with your company's Google account, it's active at once."
-msgstr "Un administrateur active chaque nouveau compte pour éviter les faux profils. Toutefois, en t'inscrivant avec le compte Google de ton entreprise, il est activé immédiatement."
+msgid "An administrator activates every new account, to keep fake profiles out; signing up with your company's Google account, or with a Google account while connecting an AI assistant, it's active at once."
+msgstr "Un administrateur active chaque nouveau compte pour éviter les faux profils. Toutefois, en t'inscrivant avec le compte Google de ton entreprise, ou avec un compte Google en connectant un assistant IA, il est activé immédiatement."
 
 msgid "Found a vulnerability? Write to:"
 msgstr "Tu as trouvé une faille de sécurité ? Écris à :"
@@ -3574,8 +3574,8 @@ msgstr "Il est fourni en l'état : sa disponibilité n'est pas garantie, et ses 
 msgid "An account is for one person, with accurate information."
 msgstr "Un compte correspond à une seule personne, avec des informations exactes."
 
-msgid "An administrator activates every new account, but an account of a company's Google Workspace, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile."
-msgstr "Un administrateur active chaque nouveau compte, sauf un compte Google Workspace d'entreprise, activé immédiatement. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
+msgid "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile."
+msgstr "Un administrateur active chaque nouveau compte, sauf un compte Google Workspace d'entreprise, ou un compte Google qui s'inscrit en connectant un assistant IA, activé immédiatement. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
 
 msgid "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them."
 msgstr "Garde en sécurité ton mot de passe, tes jetons d'accès personnels et tes comptes connectés : tu es responsable de ce qui est fait avec."
@@ -4672,8 +4672,8 @@ msgstr "Modifie tout département."
 msgid "Users administrator"
 msgstr "Administrateur des utilisateurs"
 
-msgid "Activates the new accounts (a company's Google account: at once), confirms the ones activated at once."
-msgstr "Active les nouveaux comptes (un compte Google d'entreprise : immédiatement), confirme ceux activés immédiatement."
+msgid "Activates the new accounts (a company's Google account, or a Google account signing up from an AI assistant: at once), confirms the ones activated at once."
+msgstr "Active les nouveaux comptes (un compte Google d'entreprise, ou un compte Google qui s'inscrit depuis un assistant IA : immédiatement), confirme ceux activés immédiatement."
 
 msgid "Site administrator"
 msgstr "Administrateur"
@@ -5229,3 +5229,21 @@ msgstr "Télougou"
 
 msgid "Create your free SmileAgile account: anonymous morale surveys for your agile team, your retrospectives prepared, with or without your AI assistant."
 msgstr "Crée ton compte SmileAgile gratuit : des sondages d'humeur anonymes pour ton équipe agile, tes rétrospectives préparées, avec ou sans ton assistant IA."
+
+msgid "from an AI assistant's connection"
+msgstr "depuis la connexion d'un assistant IA"
+
+msgid "Signed up from an AI assistant's connection: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile."
+msgstr "Inscrit depuis la connexion d'un assistant IA : il est déjà actif, en tant que Scrum Master, avec %d équipes au plus jusqu'à ce que tu le confirmes. Confirme-le depuis sa page, ou désactive-le si c'est un faux profil."
+
+msgid "Signed up from an AI assistant's connection, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts."
+msgstr "Inscrit depuis la connexion d'un assistant IA, non activé immédiatement : de nombreux comptes ont été activés au cours de la dernière heure. Vérifie qu'il ne s'agit pas d'une vague de faux comptes."
+
+msgid "Connecting an AI assistant to SmileAgile"
+msgstr "Connexion d'un assistant IA à SmileAgile"
+
+msgid "No account yet? Continue with Google: your account is active at once. An account created with an email and a password waits for an administrator's activation."
+msgstr "Pas encore de compte ? Continue avec Google : ton compte est activé immédiatement. Un compte créé avec un courriel et un mot de passe attend l'activation d'un administrateur."
+
+msgid "No account yet? A new account waits for an administrator's activation."
+msgstr "Pas encore de compte ? Un nouveau compte attend l'activation d'un administrateur."

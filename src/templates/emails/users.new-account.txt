@@ -4,11 +4,11 @@
 
 {% trans "Name:" %} {{ name }}
 {% trans "Email:" %} {{ email }} ({% if is_public_domain %}{% trans "a public email domain" %}{% else %}{% trans "a company's domain" %}{% endif %})
-{% trans "Signed up with:" %} {% if method == 'google-workspace' %}{% trans "a company's Google Workspace account" %}{% elseif method == 'google' %}{% trans "a Google account" %}{% else %}{% trans "an email and a password" %}{% endif %}
+{% trans "Signed up with:" %} {% if method == 'google-workspace' %}{% trans "a company's Google Workspace account" %}{% elseif method == 'google' %}{% trans "a Google account" %}{% else %}{% trans "an email and a password" %}{% endif %}{% if assistant %}, {% trans "from an AI assistant's connection" %}{% endif %}
 
 {% trans "Date:" %} {{ date|long_date }}
 
-{% if kind == 'auto-activated' %}{% set quota_format %}{% trans "A company's Google account: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile." %}{% endset %}{{ quota_format|trim|format(teams_until_confirmed) }}{% else %}{% trans "Make sure it's a real person, then activate the account from its page." %}{% if surge %} {% trans "A company's Google Workspace account, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts." %}{% endif %}{% endif %}
+{% if kind == 'auto-activated' %}{% set quota_format %}{% if method == 'google-workspace' %}{% trans "A company's Google account: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile." %}{% else %}{% trans "Signed up from an AI assistant's connection: it's active already, as a Scrum Master, with %d teams at most until you confirm it. Confirm it from its page, or deactivate it if it's a fake profile." %}{% endif %}{% endset %}{{ quota_format|trim|format(teams_until_confirmed) }}{% else %}{% trans "Make sure it's a real person, then activate the account from its page." %}{% if surge %} {% if method == 'google-workspace' %}{% trans "A company's Google Workspace account, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts." %}{% else %}{% trans "Signed up from an AI assistant's connection, not activated at once: many accounts were activated in the last hour. Make sure it's not a wave of fake accounts." %}{% endif %}{% endif %}{% endif %}
 
 
 - {{ user_link }}

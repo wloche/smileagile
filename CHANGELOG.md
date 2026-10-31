@@ -26,6 +26,9 @@ Milestone: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1133]: MCP directory: a reviewer account with sample data, the example prompts | MCP, documentation
 - [#1140]: Admin: reset the directory reviewer's data from the app | MCP, enhancement
 
+### Changed
+- [#1134]: Users: a Google sign-up from an AI assistant's connection, active at once; the daily limits lowered | users, onboarding, MCP
+
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
@@ -955,6 +958,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1140]: https://github.com/wloche/team_happiness_service/issues/1140
+[#1134]: https://github.com/wloche/team_happiness_service/issues/1134
 [#1133]: https://github.com/wloche/team_happiness_service/issues/1133
 [#1132]: https://github.com/wloche/team_happiness_service/issues/1132
 [#1131]: https://github.com/wloche/team_happiness_service/issues/1131

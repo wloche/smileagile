@@ -10,8 +10,13 @@ namespace Users;
 /**
  * Class Activation
  *
- * The Google Workspace sign-ups activated at once, as a Scrum Master: a company's account (the ID token's `hd`, the
- * hosted domain, is the email's domain, not a public one); every other account waits for an administrator, as before.
+ * Activated at once, as a Scrum Master, a provider's sign-up (its email verified by the provider):
+ * - a Google Workspace account: a company's (the ID token's `hd`, the hosted domain, is the email's domain, not a
+ *   public one)
+ * - from an AI assistant's connection: signing up while authorizing it (the OAuth authorization, back once signed
+ *   in), so that its first connection works. A weak signal (anyone can start an authorization): the guardrails below
+ *   hold it
+ * Every other account waits for an administrator, as before (an email and a password: always).
  * A surge of sign-ups (MAX_PER_HOUR auto-activations in the last hour, all users together) falls back to the
  * administrator: no IP address kept. An auto-activated account is limited until an administrator confirms it
  * ({@see Limits}).
@@ -25,6 +30,9 @@ final class Activation
 
     /** @var string The role granted at the auto-activation, as an administrator would */
     public const ROLE = \Auth\Acl::ROLE_TEAMS_OWNER;
+
+    /** @var string The OAuth authorization (an AI assistant's connection): a sign-up going back to it, from an assistant */
+    public const AUTHORIZATION_PATH = '/oauth/authorize';
 
     /** @var \PDO */
     private $db;
@@ -55,6 +63,18 @@ final class Activation
 
         return strtolower($hostedDomain) === strtolower(substr($email, $at + 1))
             && !\Ownership\Rules::isRestrictedDomainNames($email);
+    }
+
+    /**
+     * A sign-up from an AI assistant's connection: once signed in, back to the OAuth authorization
+     *
+     * @param string|null $backUri Where the sign-up goes back to, checked ({@see \SocialLogin\ViewsController::backUri()})
+     *
+     * @return bool
+     */
+    public static function isAiAssistantSignUp(?string $backUri): bool
+    {
+        return $backUri !== null && parse_url($backUri, PHP_URL_PATH) === self::AUTHORIZATION_PATH;
     }
 
     /**

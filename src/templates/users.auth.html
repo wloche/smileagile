@@ -23,6 +23,18 @@ Authentication page
     <div class="message-body">{% trans "Your account was deleted. Thank you for using SmileAgile!" %}</div>
 </article>
 {% endif %}
+{% if ai_assistant %}
+<article class="message is-info" id="ai-assistant-sign-in">
+    <div class="message-body">
+        <strong>{% trans "Connecting an AI assistant to SmileAgile" %}</strong><br>
+        {% if social_providers %}
+        {% trans "No account yet? Continue with Google: your account is active at once. An account created with an email and a password waits for an administrator's activation." %}
+        {% else %}
+        {% trans "No account yet? A new account waits for an administrator's activation." %}
+        {% endif %}
+    </div>
+</article>
+{% endif %}
 {% include "users.social-login.html" %}
 
 <form name="auth">

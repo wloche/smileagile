@@ -52,9 +52,11 @@ class ViewsController extends \Core\Controller\Views
             return $response->withHeader('Location', '/views/users/auth' . ($query !== '' ? '?' . $query : ''))->withStatus(302);
         }
 
+        //--- Connecting an AI assistant (the OAuth authorization): how to sign up and use it at once (Activation)
         $this->getModule('view')->render($response, 'users.auth.html', [
             'page_title'      => _('Authentication'),
             'account_deleted' => \Core\Request::getQueryParam($request, 'account_deleted', \Core\Request::TYPE_BOOL, false),
+            'ai_assistant'    => Activation::isAiAssistantSignUp(\SocialLogin\ViewsController::backUri($params['back_uri'] ?? null)),
         ] + \SocialLogin\Views::signIn($request));
 
         return $response;

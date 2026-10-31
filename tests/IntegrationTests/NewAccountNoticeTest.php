@@ -72,7 +72,8 @@ class NewAccountNoticeTest extends IntegrationTest
     }
 
     /**
-     * @return array [kind, method, surge, language, expected in the subject and the bodies, not expected]
+     * @return array [kind, method, surge, language, expected in the subject and the bodies, not expected, from an AI
+     *               assistant's connection]
      */
     public static function emailsProvider(): array
     {
@@ -91,7 +92,17 @@ class NewAccountNoticeTest extends IntegrationTest
                 ['Confirm the account']],
             'Awaiting, Google, in French' => [NewAccount::KIND_AWAITING, NewAccount::METHOD_GOOGLE, false, 'fr_FR',
                 ['un nouveau compte attend ton activation', 'un compte Google', 'Activer le compte'],
-                ['Activate the account']],
+                ['Activate the account', 'assistant IA']],
+            'Activated at once, an AI assistant' => [NewAccount::KIND_AUTO_ACTIVATED, NewAccount::METHOD_GOOGLE, false, 'en_US',
+                ['a new account was activated at once', "a Google account, from an AI assistant's connection",
+                    "Signed up from an AI assistant's connection: it's active already", 'with 3 teams at most until you confirm it'],
+                ["A company's Google account", 'Activate the account'], true],
+            'Awaiting, the surge, an AI assistant' => [NewAccount::KIND_AWAITING, NewAccount::METHOD_GOOGLE, true, 'en_US',
+                ['a new account awaits your activation', "Signed up from an AI assistant's connection, not activated at once"],
+                ["A company's Google Workspace account, not activated"], true],
+            'Activated at once, an AI assistant, in French' => [NewAccount::KIND_AUTO_ACTIVATED, NewAccount::METHOD_GOOGLE, false, 'fr_FR',
+                ["un compte Google, depuis la connexion d'un assistant IA", "Inscrit depuis la connexion d'un assistant IA : il est déjà actif"],
+                ['Signed up from', "Un compte Google d'entreprise"], true],
         ];
     }
 
@@ -104,17 +115,18 @@ class NewAccountNoticeTest extends IntegrationTest
      * @param string $language
      * @param string[] $expected
      * @param string[] $notExpected
+     * @param bool $assistant
      */
     #[Test]
     #[DataProvider('emailsProvider')]
-    public function email(string $kind, string $method, bool $surge, string $language, array $expected, array $notExpected): void
+    public function email(string $kind, string $method, bool $surge, string $language, array $expected, array $notExpected, bool $assistant = false): void
     {
         $account = self::createUser('email-' . md5($kind . $method . $language), false, null, 'Ada <b>Lovelace</b>');
         $message = new class(new ServerRequest('GET', 'http://localhost:8080/views/users/auth/dev/callback'), NewAccount::TRANSPORT_EMAIL) extends NewAccount {
             public function subject(): string { return $this->getSubject(); }
             public function context(): array { return $this->getContext(); }
         };
-        $message->setAccount($account, $kind, $method, $surge);
+        $message->setAccount($account, $kind, $method, $surge, $assistant);
 
         $current = Locale::getLocale();
         Locale::setLocale(Locale::parseHttpAcceptLanguage($language));
