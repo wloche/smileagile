@@ -31,6 +31,9 @@ class Mapper extends \Core\Mapper
     /** @var int Days an OAuth consent lasts: the user consents again after */
     public const OAUTH_EXPIRATION_DAYS = 90;
 
+    /** @var int The rate limit's window, in seconds: its requests counted from the first one ({@see recordUse()}) */
+    public const RATE_WINDOW_SECONDS = 60;
+
     /**
      * Create a token
      *
@@ -224,7 +227,8 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Record a use of the token: `last_used_on`, and the number of requests in the current 1 minute window
+     * Record a use of the token: `last_used_on`, and the number of requests in the current window
+     * ({@see RATE_WINDOW_SECONDS})
      *
      * @param int $id
      *
@@ -234,14 +238,30 @@ class Mapper extends \Core\Mapper
     {
         // MySQL evaluates the assignments left to right: rate_window_start is reset last
         $stmt = $this->db->prepare('update api_token set
-                rate_window_count = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL 1 MINUTE, 1, rate_window_count + 1),
-                rate_window_start = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL 1 MINUTE, NOW(), rate_window_start),
+                rate_window_count = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL :window1 SECOND, 1, rate_window_count + 1),
+                rate_window_start = if(rate_window_start is null or rate_window_start <= NOW() - INTERVAL :window2 SECOND, NOW(), rate_window_start),
                 last_used_on = NOW()
             where api_token_id = :id');
-        $stmt->execute(['id' => $id]);
+        $stmt->execute(['id' => $id, 'window1' => self::RATE_WINDOW_SECONDS, 'window2' => self::RATE_WINDOW_SECONDS]);
 
         $stmt = $this->db->prepare('select rate_window_count from api_token where api_token_id = :id');
         $stmt->execute(['id' => $id]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * The seconds left in the token's current window: when its requests are accepted again, over the limit
+     *
+     * @param int $id
+     *
+     * @return int 1 at least
+     */
+    public function getRateWindowSecondsLeft(int $id): int
+    {
+        $stmt = $this->db->prepare('select greatest(1, :window - timestampdiff(SECOND, rate_window_start, NOW()))
+            from api_token where api_token_id = :id');
+        $stmt->execute(['id' => $id, 'window' => self::RATE_WINDOW_SECONDS]);
 
         return (int) $stmt->fetchColumn();
     }

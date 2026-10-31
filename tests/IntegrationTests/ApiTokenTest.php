@@ -208,19 +208,81 @@ class ApiTokenTest extends IntegrationTest
     }
 
     /**
-     * /mcp limits the requests per token and per minute
+     * /mcp limits the requests per token and per minute: under the limit, unchanged
      */
     #[Test]
-    public function mcpRateLimit(): void
+    public function mcpRateLimitUnder(): void
     {
-        $token = $this->createOneToken('ApiTokenTest rate limit');
-        Env::getDb()->prepare('update api_token set rate_window_start = NOW(), rate_window_count = :count where api_token_id = :id')
-            ->execute(['id' => $token['api_token_id'], 'count' => McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE]);
-
+        $token = $this->createOneToken('ApiTokenTest rate limit under');
         try {
+            self::setRateWindow($token['api_token_id'], 0, McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE - 1);
+
             $response = $this->mcp($token['token'], $this->initializeMessage());
-            $this->assertEquals(429, $response->getStatusCode());
-            $this->assertEquals('60', $response->getHeaderLine('Retry-After'));
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+            $this->assertArrayHasKey('result', self::jsonRpc($response), 'The last request of the window');
+        } finally {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        }
+    }
+
+    /**
+     * Over the limit: a JSON-RPC error for the request (HTTP 200), what happened and when to retry; a notification, a
+     * 429; a batch, an error per request
+     */
+    #[Test]
+    public function mcpRateLimitOver(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest rate limit over');
+        try {
+            self::setRateWindow($token['api_token_id'], 20, McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE);
+
+            $response = $this->mcp($token['token'], $this->initializeMessage());
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+            $retryAfter = (int) $response->getHeaderLine('Retry-After');
+            $this->assertGreaterThanOrEqual(39, $retryAfter, 'The window started 20 seconds ago');
+            $this->assertLessThanOrEqual(40, $retryAfter);
+            $error = self::jsonRpc($response);
+            $this->assertSame(1, $error['id']);
+            $this->assertSame(-32000, $error['error']['code']);
+            $this->assertSame(
+                sprintf('Rate limit reached: %d requests a minute per access (a personal access token or an OAuth connection). Retry in %d seconds.', McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE, $retryAfter),
+                $error['error']['message']
+            );
+            $this->assertSame(['retry_after' => $retryAfter], $error['error']['data']);
+
+            $notification = $this->mcp($token['token'], ['jsonrpc' => '2.0', 'method' => 'notifications/initialized']);
+            $this->assertEquals(StatusCodeInterface::STATUS_TOO_MANY_REQUESTS, $notification->getStatusCode());
+            $this->assertArrayNotHasKey('id', self::jsonRpc($notification), 'No request to answer');
+            $this->assertStringContainsString('Rate limit reached', self::jsonRpc($notification)['error']['message']);
+            $this->assertNotEmpty($notification->getHeaderLine('Retry-After'));
+
+            $batch = $this->mcp($token['token'], [
+                ['jsonrpc' => '2.0', 'id' => 'a', 'method' => 'tools/list'],
+                ['jsonrpc' => '2.0', 'method' => 'notifications/initialized'],
+                ['jsonrpc' => '2.0', 'id' => 7, 'method' => 'ping'],
+            ]);
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $batch->getStatusCode());
+            $this->assertSame(['a', 7], array_column(self::jsonRpc($batch), 'id'));
+        } finally {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        }
+    }
+
+    /**
+     * The window passed: accepted again, counted from 1
+     */
+    #[Test]
+    public function mcpRateLimitWindowPassed(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest rate limit window passed');
+        try {
+            self::setRateWindow($token['api_token_id'], 61, McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE + 5);
+
+            $response = $this->mcp($token['token'], $this->initializeMessage());
+            $this->assertArrayHasKey('result', self::jsonRpc($response));
+            $stmt = Env::getDb()->prepare('select rate_window_count from api_token where api_token_id = :id');
+            $stmt->execute(['id' => $token['api_token_id']]);
+            $this->assertEquals(1, $stmt->fetchColumn(), 'A new window');
         } finally {
             $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
         }
@@ -335,6 +397,36 @@ class ApiTokenTest extends IntegrationTest
         }
 
         return $this->client()->post('/mcp', ['headers' => $headers, 'body' => json_encode($message)]);
+    }
+
+    /**
+     * The token's rate window: started some seconds ago, its requests counted
+     *
+     * @param int $apiTokenId
+     * @param int $secondsAgo
+     * @param int $count
+     */
+    private static function setRateWindow(int $apiTokenId, int $secondsAgo, int $count): void
+    {
+        Env::getDb()->prepare('update api_token set rate_window_start = NOW() - INTERVAL :ago SECOND, rate_window_count = :count where api_token_id = :id')
+            ->execute(['id' => $apiTokenId, 'ago' => $secondsAgo, 'count' => $count]);
+    }
+
+    /**
+     * A JSON-RPC response's body, sent as JSON or as an SSE event
+     *
+     * @param ResponseInterface $response
+     *
+     * @return array
+     */
+    private static function jsonRpc(ResponseInterface $response): array
+    {
+        $body = (string) $response->getBody();
+        if (preg_match('/^data: (.+)$/m', $body, $matches)) {
+            $body = $matches[1];
+        }
+
+        return json_decode($body, true);
     }
 
     /**
