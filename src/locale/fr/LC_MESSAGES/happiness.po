@@ -3202,8 +3202,9 @@ msgstr "Le jeton est invalide, révoqué ou expiré : crées-en un nouveau."
 msgid "Your account needs to own a team or a department."
 msgstr "Ton compte doit posséder une équipe ou un département."
 
-msgid "Too many requests (120 per minute per token): wait a minute."
-msgstr "Trop de requêtes (120 par minute et par jeton) : attends une minute."
+#, php-format
+msgid "Too many requests: %d a minute per token or connection. The message says how many seconds to wait before retrying."
+msgstr "Trop de requêtes : %d par minute et par jeton ou connexion. Le message indique combien de secondes attendre avant de réessayer."
 
 msgid "How to connect an AI assistant, step by step"
 msgstr "Comment connecter un assistant IA, pas à pas"

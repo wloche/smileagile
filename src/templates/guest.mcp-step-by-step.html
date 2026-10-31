@@ -264,7 +264,12 @@ the privacy, the troubleshooting
             <ul>
                 <li><strong>401</strong> {% trans "The token is wrong, revoked or expired: create a new one." %}</li>
                 <li><strong>403</strong> {% trans "Your account needs to own a team or a department." %}</li>
-                <li><strong>429</strong> {% trans "Too many requests (120 per minute per token): wait a minute." %}</li>
+                <li>
+                    {# The server's message, read by the assistant: not translated #}
+                    {% set rate_limit_format %}{% trans "Too many requests: %d a minute per token or connection. The message says how many seconds to wait before retrying." %}{% endset %}
+                    <code>Rate limit reached</code>
+                    {{ rate_limit_format|trim|format(constant('Auth\\McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE')) }}
+                </li>
                 <li>
                     {# The message printed by Claude Code: not translated #}
                     <code>MCP server smileagile already exists in local config</code>

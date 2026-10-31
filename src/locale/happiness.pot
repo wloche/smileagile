@@ -2286,11 +2286,14 @@ msgstr ""
 msgid "Your account needs to own a team or a department."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:800
-msgid "Too many requests (120 per minute per token): wait a minute."
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:804
+#, php-format
+msgid ""
+"Too many requests: %d a minute per token or connection. The message says how "
+"many seconds to wait before retrying."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:808
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:819
 msgid ""
 "Claude Code already has a server with this name, f.e. with an older token: "
 "remove it first, then add it again. Use the name given to claude mcp add, "

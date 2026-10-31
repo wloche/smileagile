@@ -12,6 +12,7 @@ namespace Auth;
 use ApiTokens\Entity as ApiToken;
 use ApiTokens\Mapper as ApiTokensMapper;
 use JimTools\JwtAuth\Exceptions\AuthorizationException;
+use Mcp\Schema\JsonRpc\Error as JsonRpcError;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -41,7 +42,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     public const ATTRIBUTE = 'apiToken';
 
     /** @var int Requests per token and per minute */
-    public const RATE_LIMIT_PER_MINUTE = 120;
+    public const RATE_LIMIT_PER_MINUTE = 60;
 
     /** @var ContainerInterface */
     private $container;
@@ -81,12 +82,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
         }
 
         if ($mapper->recordUse($apiToken->getId()) > self::RATE_LIMIT_PER_MINUTE) {
-            $response = (new \Slim\Psr7\Factory\ResponseFactory())->createResponse(429);
-            $response->getBody()->write(json_encode(['error' => 'Too many requests, retry in a minute']));
-
-            return $response
-                ->withHeader('Content-Type', 'application/json')
-                ->withHeader('Retry-After', '60');
+            return self::tooManyRequests($request, $mapper->getRateWindowSecondsLeft($apiToken->getId()));
         }
 
         return $handler->handle(
@@ -94,6 +90,47 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
                 ->withAttribute('token', ['user-id' => $apiToken->getUserId(), 'scope' => $apiToken->getScope()])
                 ->withAttribute(self::ATTRIBUTE, $apiToken)
         );
+    }
+
+    /**
+     * Over the rate limit: what happened and when to retry, as a JSON-RPC error. A JSON-RPC request gets it for its id,
+     * as any other error (HTTP 200): the AI client hands it to the assistant, where a 429 may only fail the transport;
+     * anything else (a notification, GET, DELETE) gets a 429
+     *
+     * @param ServerRequestInterface $request
+     * @param int $retryAfter Seconds
+     *
+     * @return ResponseInterface
+     */
+    private static function tooManyRequests(ServerRequestInterface $request, int $retryAfter): ResponseInterface
+    {
+        $text = sprintf(
+            'Rate limit reached: %d requests a minute per access (a personal access token or an OAuth connection). Retry in %d seconds.',
+            self::RATE_LIMIT_PER_MINUTE,
+            $retryAfter
+        );
+
+        //--- The requests of the body (a batch: each of them), a notification and a response have no id to answer
+        $body = json_decode((string) $request->getBody(), true);
+        $batch = is_array($body) && array_is_list($body);
+        $messages = $batch ? $body : [$body];
+        $errors = [];
+        foreach ($messages as $message) {
+            if (is_array($message) && isset($message['method']) && (is_string($message['id'] ?? null) || is_int($message['id'] ?? null))) {
+                $errors[] = new JsonRpcError($message['id'], JsonRpcError::SERVER_ERROR, $text, ['retry_after' => $retryAfter]);
+            }
+        }
+
+        $response = (new \Slim\Psr7\Factory\ResponseFactory())->createResponse($errors ? 200 : 429);
+        $response->getBody()->write(json_encode(match (true) {
+            $errors === [] => new JsonRpcError(null, JsonRpcError::SERVER_ERROR, $text, ['retry_after' => $retryAfter]),
+            $batch => $errors,
+            default => $errors[0],
+        }));
+
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withHeader('Retry-After', (string) $retryAfter);
     }
 
     /**
