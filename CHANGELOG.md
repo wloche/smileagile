@@ -29,6 +29,7 @@ Milestone: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/8
 ### Changed
 - [#1134]: Users: a Google sign-up from an AI assistant's connection, active at once; the daily limits lowered | users, onboarding, MCP
 - [#1135]: MCP: the rate limit's error, a JSON-RPC error with its retry delay; 60 requests a minute | MCP, security, enhancement
+- [#1136]: Documentation: refresh the README | documentation
 
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
@@ -959,6 +960,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1140]: https://github.com/wloche/team_happiness_service/issues/1140
+[#1136]: https://github.com/wloche/team_happiness_service/issues/1136
 [#1135]: https://github.com/wloche/team_happiness_service/issues/1135
 [#1134]: https://github.com/wloche/team_happiness_service/issues/1134
 [#1133]: https://github.com/wloche/team_happiness_service/issues/1133
