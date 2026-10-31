@@ -1021,6 +1021,8 @@ One rule, `forward`: the listed addresses only (no catch-all: less spam), scanne
 
 **`no-reply@` is left out on purpose**: it only sends (the app's emails). A user answering one gets a bounce (`550`) until #1081 gives the app's emails a `Reply-To: support@smileagile.io`; after it, the answers reach `support@`. No `webmaster@`: #1081 points the webmaster setting to `contact@`.
 
+**First setup only**: the rule set and its rule exist since #1069, the commands below then fail (`AlreadyExists`); to add an address, see "Another address later" below. They need `${ACCOUNT_ID}` (set at the start of step 11, in the same shell): without it, the Lambda's ARN has no account (`InvalidLambdaFunction`).
+
 A region has **one active rule set**: check there's none first (`aws ses describe-active-receipt-rule-set --region us-east-1`), else add the rule to it.
 ```bash
 aws ses create-receipt-rule-set --rule-set-name smileagile-inbound --region us-east-1
