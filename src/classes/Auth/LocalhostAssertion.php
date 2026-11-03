@@ -34,6 +34,18 @@ class LocalhostAssertion implements AssertionInterface
         $peer = $_SERVER['REMOTE_ADDR'] ?? '';
         trigger_error(__METHOD__ . "(): $peer, $privilege", E_USER_NOTICE);
 
+        return self::isLoopback($peer);
+    }
+
+    /**
+     * Is the network peer the loopback address?
+     *
+     * @param string|null $peer `REMOTE_ADDR`
+     *
+     * @return bool
+     */
+    public static function isLoopback(?string $peer): bool
+    {
         return in_array($peer, self::LOOPBACK_ADDRESSES, true);
     }
 }

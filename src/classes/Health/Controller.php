@@ -81,6 +81,7 @@ class Controller extends \Core\Controller
      * -- type: @see Env::isDev(), Env::isUat(), Env::isProd()
      * -- up_time: string f.e. "up 34 minutes"
      * -- is_under_maintenance: boolean|null (unknown: the database cannot be read) @see Settings::isUnderMaintenance()
+     * -- maintenance_reason: "origin_secret_missing" (forced, @see Settings::isOriginSecretMissing()), "setting", or null
      *
      * @uses Env::getVersion()
      *
@@ -134,7 +135,10 @@ class Controller extends \Core\Controller
                     ? 'DEV'
                     : (Env::isUat() ? 'UAT' : 'PROD'),
                 'up_time'              => self::_getUpTime(),
-                'is_under_maintenance' => self::_orNull(static fn () => Settings::isUnderMaintenance())
+                'is_under_maintenance' => self::_orNull(static fn () => Settings::isUnderMaintenance()),
+                'maintenance_reason'   => Settings::isOriginSecretMissing()
+                    ? 'origin_secret_missing'
+                    : (self::_orNull(static fn () => Settings::isUnderMaintenance()) ? 'setting' : null)
             ]
         ];
         $response->getBody()->write(json_encode($health));
