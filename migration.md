@@ -63,7 +63,7 @@ container only has a self-signed one. PHP (PDO / mysqli) is not affected.
 | `phpmailer/phpmailer` | ^6.1 | 7.1.1 | |
 | `hansott/psr7-cookies` | ^3.0 | 4.0.0 | |
 | `laminas/laminas-permissions-acl` | ^2.7 | 2.18.0 | |
-| `tuupola/slim-basic-auth` | ^3.2 | 3.4.0 | |
+| `tuupola/slim-basic-auth` | ^3.2 | **removed** | Abandoned and unused: removed later, with `tuupola/http-factory` |
 | `tuupola/server-timing-middleware` | ^0.8.2 | 0.12.0 | |
 | `nikic/php-parser` | ^4.2 | ^5.9 | |
 | `phpunit/phpunit` (dev) | ^8 | 13.3.4 | Annotations removed, see §3.8 |
