@@ -37,6 +37,10 @@ class Controller extends \Core\Controller
 
     /** @var int Clients registered per IP and per hour */
     public const MAX_REGISTRATIONS_PER_HOUR = 20;
+    /** @var string Anthropic's outbound addresses: Claude's hosted apps (claude.ai, Desktop, mobile) register from them, every user's connection */
+    public const ANTHROPIC_RANGE = '160.79.104.0/21';
+    /** @var int Clients registered from Anthropic's range per hour, the whole range together */
+    public const MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR = 500;
     /** @var int Redirect URIs per client */
     public const MAX_REDIRECT_URIS = 5;
     /** @var int Length of a client name (`api_token.name`) */
@@ -141,9 +145,13 @@ class Controller extends \Core\Controller
         $name = is_string($body['client_name'] ?? null) ? trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $body['client_name'])) : '';
         $name = mb_substr($name !== '' ? $name : 'MCP client', 0, self::MAX_NAME_LENGTH);
 
+        //--- The limit per IP; Anthropic's range shared by all of Claude's users: its own limit, for the whole range
         $ip = self::clientIp($request);
         $clients = new Repositories\ClientRepository($this->getModule('db'));
-        if ($clients->countRecentByIp($ip) >= self::MAX_REGISTRATIONS_PER_HOUR) {
+        $tooMany = \Core\Request::ipInRange($ip, self::ANTHROPIC_RANGE)
+            ? $clients->countRecentInRange(self::ANTHROPIC_RANGE) >= self::MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR
+            : $clients->countRecentByIp($ip) >= self::MAX_REGISTRATIONS_PER_HOUR;
+        if ($tooMany) {
             return self::json($response, ['error' => 'too_many_requests', 'error_description' => 'Too many registrations, retry later'], 429)
                 ->withHeader('Retry-After', '3600');
         }
