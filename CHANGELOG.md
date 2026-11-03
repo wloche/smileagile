@@ -31,6 +31,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1135]: MCP: the rate limit's error, a JSON-RPC error with its retry delay; 60 requests a minute | MCP, security, enhancement
 - [#1136]: Documentation: refresh the README | documentation
 - [#1159]: Legal pages: a table of contents on the left, as the documentation's; the footer without the old logo, the emails' without quotes | UX, documentation
+- [#1165]: Dependencies: the abandoned `tuupola/slim-basic-auth`, unused, removed | DevOps
 
 ### Fixed
 - [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
@@ -966,6 +967,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1165]: https://github.com/wloche/team_happiness_service/issues/1165
 [#1162]: https://github.com/wloche/team_happiness_service/issues/1162
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
 [#1158]: https://github.com/wloche/team_happiness_service/issues/1158
