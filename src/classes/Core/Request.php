@@ -169,4 +169,39 @@ class Request
         return $scheme . '://' . $uri->getHost() . ($uri->getPort() ? ':' . $uri->getPort() : '');
     }
 
+    /**
+     * An IPv4 range's first and last addresses, f.e. 160.79.104.0/21 => 160.79.104.0, 160.79.111.255 (as integers)
+     *
+     * @param string $cidr
+     *
+     * @return array{int, int}
+     */
+    public static function ipv4Range(string $cidr): array
+    {
+        [$network, $bits] = explode('/', $cidr) + [1 => '32'];
+        $mask = $bits === '0' ? 0 : (~0 << (32 - (int) $bits)) & 0xFFFFFFFF;
+        $first = ip2long($network) & $mask;
+
+        return [$first, $first | (~$mask & 0xFFFFFFFF)];
+    }
+
+    /**
+     * Is an IPv4 address in a range? An IPv6 address, or none, isn't
+     *
+     * @param string|null $ip
+     * @param string $cidr F.e. 160.79.104.0/21
+     *
+     * @return bool
+     */
+    public static function ipInRange(?string $ip, string $cidr): bool
+    {
+        $long = $ip === null ? false : ip2long($ip);
+        if ($long === false) {
+            return false;
+        }
+        [$first, $last] = self::ipv4Range($cidr);
+
+        return $long >= $first && $long <= $last;
+    }
+
 }

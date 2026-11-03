@@ -80,4 +80,20 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
         return (int) $stmt->fetchColumn();
     }
 
+    /**
+     * Number of clients registered from an IPv4 range in the last hour
+     *
+     * @param string $cidr F.e. 160.79.104.0/21
+     *
+     * @return int
+     */
+    public function countRecentInRange(string $cidr): int
+    {
+        [$first, $last] = \Core\Request::ipv4Range($cidr);
+        $stmt = $this->db->prepare('select count(*) from oauth_client where inet_aton(created_ip) between :first and :last and created_on > NOW() - INTERVAL 1 HOUR');
+        $stmt->execute(['first' => $first, 'last' => $last]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
 }

@@ -8,6 +8,8 @@
 namespace Tests\IntegrationTests;
 
 use Core\Env;
+use OAuth\Controller;
+use OAuth\Repositories\ClientRepository;
 use GuzzleHttp\Client;
 use Tests\Core\IntegrationTest;
 use PHPUnit\Framework\Attributes\Depends;
@@ -93,6 +95,39 @@ class OAuthTest extends IntegrationTest
         $this->assertArrayNotHasKey('client_secret', $client);
 
         return $client;
+    }
+
+    /**
+     * The registrations per hour: 20 per IP; Anthropic's range (every claude.ai user) over it, up to its own limit for
+     * the whole range
+     */
+    #[Test]
+    #[Depends('register')]
+    public function registrationLimit(): void
+    {
+        $db = Env::getDb();
+        $register = fn(string $ip) => self::guest()->post('/oauth/register', [
+            'headers' => ['X-Forwarded-For' => $ip],
+            'json'    => ['client_name' => self::NAME . ' limit', 'redirect_uris' => [self::REDIRECT_URI]],
+        ]);
+
+        try {
+            self::insertClients($db, '192.0.2.10', Controller::MAX_REGISTRATIONS_PER_HOUR);
+            self::insertClients($db, '160.79.104.10', Controller::MAX_REGISTRATIONS_PER_HOUR);
+
+            $refused = $register('192.0.2.10');
+            $this->assertEquals(429, $refused->getStatusCode(), 'another address: limited');
+            $this->assertEquals('3600', $refused->getHeaderLine('Retry-After'));
+            $this->assertEquals(201, $register('192.0.2.11')->getStatusCode(), 'its neighbor: not');
+            $this->assertEquals(201, $register('160.79.104.10')->getStatusCode(), "Anthropic's range: over the limit per IP");
+
+            //--- The range's own limit, its addresses together
+            $count = (new ClientRepository($db))->countRecentInRange(Controller::ANTHROPIC_RANGE);
+            self::insertClients($db, '160.79.111.255', Controller::MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR - $count);
+            $this->assertEquals(429, $register('160.79.104.20')->getStatusCode(), "Anthropic's range: its own limit");
+        } finally {
+            $db->prepare('delete from oauth_client where name like :name')->execute(['name' => self::NAME . ' limit%']);
+        }
     }
 
     /**
@@ -458,6 +493,21 @@ class OAuthTest extends IntegrationTest
         $stmt->execute(['client_id' => $clientId]);
 
         return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Clients registered from an IP, now (the registration limit's fixtures)
+     *
+     * @param \PDO $db
+     * @param string $ip
+     * @param int $count
+     */
+    private static function insertClients(\PDO $db, string $ip, int $count): void
+    {
+        $insert = $db->prepare('insert into oauth_client (client_id, name, redirect_uris, created_ip) values (:client_id, :name, :redirect_uris, :ip)');
+        for ($i = 0; $i < $count; $i++) {
+            $insert->execute(['client_id' => bin2hex(random_bytes(16)), 'name' => self::NAME . ' limit', 'redirect_uris' => json_encode([self::REDIRECT_URI]), 'ip' => $ip]);
+        }
     }
 
     /**
