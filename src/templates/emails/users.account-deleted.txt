@@ -7,4 +7,4 @@
 {% trans "Thank you for using SmileAgile. You are welcome back anytime:" %}
 - {{ signup_link }}
 
-[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]
+[{{ serviceName() }} v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

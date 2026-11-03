@@ -10,6 +10,10 @@ To confirm by the owner before publishing: the governing law.
 {% set og_description %}{% trans "The service, your account, the acceptable use: the rules that keep the votes anonymous." %}{% endset %}
 {% extends "layout.html" %}
 
+{% block javascript %}
+<script defer src="{{ asset('/assets/js/guest.documentation.min.js') }}"></script>
+{% endblock %}
+
 {% block content %}
 {% set updated_on = last_update|long_date %}
 <p class="has-text-grey mb-4">{% trans %}Last update: {{ updated_on }}{% endtrans %}</p>
@@ -19,84 +23,116 @@ To confirm by the owner before publishing: the governing law.
         <a href="{{ url_for('guest.privacy') }}">{% trans "Privacy policy" %}</a></p>
 </div>
 
-<article class="panel is-link">
-    <a class="panel-block" href="#service">{% trans "The service" %}</a>
-    <a class="panel-block" href="#account">{% trans "Your account" %}</a>
-    <a class="panel-block" href="#use">{% trans "Acceptable use" %}</a>
-    <a class="panel-block" href="#content">{% trans "Your content" %}</a>
-    <a class="panel-block" href="#liability">{% trans "Liability" %}</a>
-    <a class="panel-block" href="#termination">{% trans "Termination" %}</a>
-    <a class="panel-block" href="#changes">{% trans "Changes" %}</a>
-    <a class="panel-block" href="#contact">{% trans "Contact" %}</a>
-</article>
-
-<article class="message is-info" id="service">
-    <div class="message-header">{% trans "The service" %}</div>
-    <div class="message-body content">
-        <p>{% trans "SmileAgile measures the morale of agile teams: anonymous surveys, their results and trends, and an MCP server for AI assistants." %}</p>
-        <p>{% trans "It is provided as is: its availability is not guaranteed, and its features may change. The plans are described on the Pricing page." %}</p>
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+{#- The sections: their id, their title -#}
+{% set toc_service %}{% trans "The service" %}{% endset %}
+{% set toc_account %}{% trans "Your account" %}{% endset %}
+{% set toc_use %}{% trans "Acceptable use" %}{% endset %}
+{% set toc_content %}{% trans "Your content" %}{% endset %}
+{% set toc_liability %}{% trans "Liability" %}{% endset %}
+{% set toc_termination %}{% trans "Termination" %}{% endset %}
+{% set toc_changes %}{% trans "Changes" %}{% endset %}
+{% set toc_contact %}{% trans "Contact" %}{% endset %}
+{% set sections = [
+    ['service', toc_service|trim],
+    ['account', toc_account|trim],
+    ['use', toc_use|trim],
+    ['content', toc_content|trim],
+    ['liability', toc_liability|trim],
+    ['termination', toc_termination|trim],
+    ['changes', toc_changes|trim],
+    ['contact', toc_contact|trim]
+] %}
+<div class="columns is-desktop is-variable is-6">
+    {#- The table of contents (a desktop) -#}
+    <div class="column is-3-desktop is-hidden-touch">
+        <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
+            <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+            <ul>
+                {% for section in sections %}
+                <li><a href="#{{ section[0] }}">{{ section[1] }}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
     </div>
-</article>
 
-<article class="message is-info" id="account">
-    <div class="message-header">{% trans "Your account" %}</div>
-    <div class="message-body content">
-        <ul>
-            <li>{% trans "An account is for one person, with accurate information." %}</li>
-            <li>{% trans "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile." %}</li>
-            <li>{% trans "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them." %}</li>
-        </ul>
-    </div>
-</article>
+    <div class="column">
+        {#- The jump links (a phone, a tablet) -#}
+        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+            {% for section in sections %}
+            <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ section[1] }}</a>
+            {% endfor %}
+        </nav>
 
-<article class="message is-info" id="use">
-    <div class="message-header">{% trans "Acceptable use" %}</div>
-    <div class="message-body content">
-        <ul>
-            <li>{% trans "Never try to find out who voted what: the votes are anonymous, on purpose." %}</li>
-            <li>{% trans "No illegal, hateful or abusive content, in the teams, the surveys or the comments." %}</li>
-            <li>{% trans "No attack, no overload, no automated use beyond the API and the MCP server, within their limits." %}</li>
-            <li>{% trans "The AI assistants you connect act with your permissions, under your responsibility." %}</li>
-        </ul>
-    </div>
-</article>
+        <article class="message is-info" id="service">
+            <div class="message-header">{% trans "The service" %}</div>
+            <div class="message-body content">
+                <p>{% trans "SmileAgile measures the morale of agile teams: anonymous surveys, their results and trends, and an MCP server for AI assistants." %}</p>
+                <p>{% trans "It is provided as is: its availability is not guaranteed, and its features may change. The plans are described on the Pricing page." %}</p>
+            </div>
+        </article>
 
-<article class="message is-info" id="content">
-    <div class="message-header">{% trans "Your content" %}</div>
-    <div class="message-body content">
-        <p>{% trans "The teams, surveys and comments belong to their authors. You let SmileAgile store and show them, only to provide the service." %}</p>
-        <p>{% trans "The team's owners read the comments of their team, and are responsible for how they use them." %}</p>
-    </div>
-</article>
+        <article class="message is-info" id="account">
+            <div class="message-header">{% trans "Your account" %}</div>
+            <div class="message-body content">
+                <ul>
+                    <li>{% trans "An account is for one person, with accurate information." %}</li>
+                    <li>{% trans "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile." %}</li>
+                    <li>{% trans "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them." %}</li>
+                </ul>
+            </div>
+        </article>
 
-<article class="message is-info" id="liability">
-    <div class="message-header">{% trans "Liability" %}</div>
-    <div class="message-body content">
-        <p>{% trans "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business. Export your teams' data regularly if it matters to you." %}</p>
-    </div>
-</article>
+        <article class="message is-info" id="use">
+            <div class="message-header">{% trans "Acceptable use" %}</div>
+            <div class="message-body content">
+                <ul>
+                    <li>{% trans "Never try to find out who voted what: the votes are anonymous, on purpose." %}</li>
+                    <li>{% trans "No illegal, hateful or abusive content, in the teams, the surveys or the comments." %}</li>
+                    <li>{% trans "No attack, no overload, no automated use beyond the API and the MCP server, within their limits." %}</li>
+                    <li>{% trans "The AI assistants you connect act with your permissions, under your responsibility." %}</li>
+                </ul>
+            </div>
+        </article>
 
-<article class="message is-info" id="termination">
-    <div class="message-header">{% trans "Termination" %}</div>
-    <div class="message-body content">
-        <p>{% trans "You can stop using SmileAgile at any time, and delete your account in My Profile. SmileAgile may close an account that breaks these terms." %}</p>
-    </div>
-</article>
+        <article class="message is-info" id="content">
+            <div class="message-header">{% trans "Your content" %}</div>
+            <div class="message-body content">
+                <p>{% trans "The teams, surveys and comments belong to their authors. You let SmileAgile store and show them, only to provide the service." %}</p>
+                <p>{% trans "The team's owners read the comments of their team, and are responsible for how they use them." %}</p>
+            </div>
+        </article>
 
-<article class="message is-info" id="changes">
-    <div class="message-header">{% trans "Changes" %}</div>
-    <div class="message-body content">
-        <p>{% trans "These terms may change with the product: the date above tells the last update, and the significant changes are announced in the app." %}</p>
-    </div>
-</article>
+        <article class="message is-info" id="liability">
+            <div class="message-header">{% trans "Liability" %}</div>
+            <div class="message-body content">
+                <p>{% trans "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business. Export your teams' data regularly if it matters to you." %}</p>
+            </div>
+        </article>
 
-<article class="message is-info" id="contact">
-    <div class="message-header">{% trans "Contact" %}</div>
-    <div class="message-body content">
-        <p>
-            {% trans "SmileAgile (smileagile.io) is run by Wilfried Loche." %}
-            <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>
-        </p>
+        <article class="message is-info" id="termination">
+            <div class="message-header">{% trans "Termination" %}</div>
+            <div class="message-body content">
+                <p>{% trans "You can stop using SmileAgile at any time, and delete your account in My Profile. SmileAgile may close an account that breaks these terms." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="changes">
+            <div class="message-header">{% trans "Changes" %}</div>
+            <div class="message-body content">
+                <p>{% trans "These terms may change with the product: the date above tells the last update, and the significant changes are announced in the app." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="contact">
+            <div class="message-header">{% trans "Contact" %}</div>
+            <div class="message-body content">
+                <p>
+                    {% trans "SmileAgile (smileagile.io) is run by Wilfried Loche." %}
+                    <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>
+                </p>
+            </div>
+        </article>
     </div>
-</article>
+</div>
 {% endblock %}

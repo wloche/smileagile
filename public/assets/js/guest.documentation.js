@@ -1,7 +1,7 @@
 /**
- * The documentation's pages (the documentation, the guides, the FAQ): their table of
- * contents highlights the section in view, and its subsection (a desktop); their tabs show one pane (the first, or
- * the one in the address); their code blocks get a copy button
+ * The documentation's pages (the documentation, the guides, the FAQ) and the legal ones (the privacy policy, the
+ * terms): their table of contents highlights the section in view, and its subsection (a desktop); their tabs show one
+ * pane (the first, or the one in the address); their code blocks get a copy button
  *
  * @namespace Guest
  */

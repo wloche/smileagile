@@ -16,9 +16,9 @@ use Tests\Core\IntegrationTest;
 /**
  * Class LegalPagesTest
  *
- * The privacy policy and the terms and conditions: their last update, in words and in the page's language; linked
- * from the footer of every page, the error pages included. The vulnerability reports: security.txt, and how to report
- * on the privacy page
+ * The privacy policy and the terms and conditions: their last update, in words and in the page's language; their table
+ * of contents; linked from the footer of every page, the error pages included. The vulnerability reports: security.txt,
+ * and how to report on the privacy page
  *
  * @package Tests\IntegrationTests
  */
@@ -41,7 +41,35 @@ class LegalPagesTest extends IntegrationTest
     }
 
     /**
-     * The footer links, on a page and on an error page
+     * The table of contents (a desktop) and the jump links (a phone): every section, in the page's order, and nothing
+     * else; the section in view highlighted (the documentation's script)
+     */
+    #[Test]
+    public function tableOfContents(): void
+    {
+        $this->unsetUserId();
+
+        foreach (['/views/guest/privacy' => 11, '/views/guest/terms' => 8] as $page => $count) {
+            $body = (string) $this->getHttp()->get("$page?lang=en")->getBody();
+            preg_match_all('/<article class="message is-info" id="([a-z-]+)">/', $body, $sections);
+            $this->assertCount($count, $sections[1], $page);
+
+            $this->assertSame(1, preg_match('/<nav class="docs-toc".*?<\/nav>/s', $body, $toc), $page);
+            preg_match_all('/href="#([a-z-]+)"/', $toc[0], $links);
+            $this->assertSame($sections[1], $links[1], "$page: the table of contents");
+
+            $this->assertSame(1, preg_match('/<nav class="tags docs-jump is-hidden-desktop".*?<\/nav>/s', $body, $jump), $page);
+            preg_match_all('/href="#([a-z-]+)"/', $jump[0], $links);
+            $this->assertSame($sections[1], $links[1], "$page: the jump links");
+
+            $this->assertStringNotContainsString('panel-block', $body, "$page: not listed twice");
+            $this->assertMatchesRegularExpression('#/assets/js/guest\.documentation(\.min)?\.js#', $body, $page);
+        }
+    }
+
+    /**
+     * The footer links, on a page and on an error page; the service's name and version, without the logo from before
+     * the rebranding
      */
     #[Test]
     public function footerLinks(): void
@@ -57,6 +85,8 @@ class LegalPagesTest extends IntegrationTest
             }
             $this->assertStringContainsString('href="/views/guest/privacy"', $body, $page);
             $this->assertStringContainsString('href="/views/guest/terms"', $body, $page);
+            $this->assertStringContainsString(Env::getName() . ' v' . Env::getVersion(), $body, $page);
+            $this->assertStringNotContainsString('fa-laugh-beam', $body, $page);
         }
     }
 
