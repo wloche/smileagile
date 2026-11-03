@@ -199,6 +199,9 @@ class App
         $app->addMiddleware($errorMiddleware);
         $app->addMiddleware(new \Tuupola\Middleware\ServerTimingMiddleware);
 
+        //--- First: only the requests through CloudFront, in production
+        $app->addMiddleware(Middleware\OriginVerify::fromEnv());
+
         $this->_app = $app;
         self::$_instance = $app;
     }

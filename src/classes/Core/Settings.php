@@ -160,14 +160,28 @@ final class Settings implements \ArrayAccess
     }
 
     /**
-     * Is the service under Maintenance?
+     * Is the service under Maintenance? The setting, or forced: in production without the origin's secret
      *
      * @return bool
      */
     public static function isUnderMaintenance(): bool
     {
+        if (self::isOriginSecretMissing()) {
+            return true;
+        }
         $settings = self::getInstance();
         return (bool) $settings->env->is_under_maintenance;
+    }
+
+    /**
+     * In production, without the secret CloudFront sends to the origin (`ORIGIN_VERIFY_SECRET`): the lock is off, so the
+     * site is in maintenance (the pages read, no change), until it's set; not stored, the setting untouched
+     *
+     * @return bool
+     */
+    public static function isOriginSecretMissing(): bool
+    {
+        return Env::isProd() && !Env::getOriginSecrets();
     }
 
     /**

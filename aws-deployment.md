@@ -157,6 +157,7 @@ The app reads these environment variables (`src/classes/Core/Env.php`):
 | `JWT_SECRET` | At least **32 characters** | `lcobucci/jwt` 5 and `firebase/php-jwt` 7 reject shorter keys: nobody could log in |
 | `PWD_PEPPER` | **The same value as before** | A different pepper makes **every existing password invalid** |
 | `SMTP_USERNAME` / `SMTP_PASSWORD` | The **Amazon SES SMTP credentials** (not an AWS access key) | Missing or wrong: no email (sign-up, email validation, password reset); see step 2.8, *Emails* |
+| `ORIGIN_VERIFY_SECRET` | At least **32 characters**, the value of CloudFront's `X-Origin-Verify` header (step 12) | Missing: the site in maintenance (read only); different from CloudFront's: every request refused (`403`) |
 
 If the environment still exists, save its current values. First find its name and application (step 2.1 has more details):
 ```bash
@@ -601,11 +602,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
 
 CloudFront's always-free tier (1 TB and 10 million requests per month) covers this service.
 
-Recommended hardening: only allow port 80 on the instance from CloudFront. Otherwise anybody can call the instance directly, skipping CloudFront (and its HTTPS). The routes reserved to the machine itself (`Acl::PRIVILEGE_GUEST_LOCAL`: `/backdoor/*`, maintenance mode, set a password) check the network peer (loopback), not the `Host` header, but a closed port is a second lock. Find the AWS-managed prefix list:
-```bash
-aws ec2 describe-managed-prefix-lists --filters Name=prefix-list-name,Values=com.amazonaws.global.cloudfront.origin-facing --query "PrefixLists[0].PrefixListId" --output text
-```
-then replace the instance security group's `0.0.0.0/0` rule on port 80 with that prefix list (EC2 console → Security groups).
+The instance only answers CloudFront: its port 80 open to CloudFront only, and a secret header CloudFront sends (step 12). Otherwise anybody could call the instance directly, skipping CloudFront (and its HTTPS) and choosing the headers the app trusts.
 
 ### 3.2 Option B: keep a load balancer
 Load-balanced environment with an HTTPS listener (port 443) using the ACM certificate. Simpler, but ~$23/month more for the load balancer and its IPv4 addresses.
@@ -623,6 +620,7 @@ Load-balanced environment with an HTTPS listener (port 443) using the ACM certif
 | A team chart | The chart is displayed |
 | "Forgotten password" | The email arrives (step 2.8, *Emails*) |
 | `eb health` | Ok / green |
+| The instance directly (step 12.1, the request with the forged headers) | No answer (`000`): only CloudFront reaches it |
 
 No database still on MySQL 8.0 (Extended Support):
 ```bash
@@ -1167,3 +1165,86 @@ Delete the `MX` record of `smileagile.io`: the senders get a bounce again, nothi
 | An email from `contact@` or `support@`: `dmarc=fail` at the recipient, or *via gmail.com* next to the sender | Sent from Gmail's own servers (the alias without its SMTP server), not through SES | Step 11.5, *Per address*: edit the address's info, the SES SMTP server |
 | Compose: `support@` missing in From | Not added, or its confirmation not done | Step 11.5, *Per address* |
 | An answer leaves from the Gmail address | *When replying to a message* left on the default address | Step 11.5, *Once*, 2 |
+
+## 12. The instance reachable only through CloudFront
+CloudFront talks to the instance over plain HTTP (step 3.1), and the app trusts the headers CloudFront sets: `Host` (`Core\Middleware\Redirect`), `X-Forwarded-Proto` (`.platform/httpd/conf.d/cloudfront.conf`), `X-Forwarded-For` (the last hop: the client's address, for the OAuth registration limit, `mcp.md`). A request made straight to the instance chooses them all. Two locks (#1162):
+- **The security group:** port 80 open to CloudFront only (the AWS-managed prefix list `com.amazonaws.global.cloudfront.origin-facing`), set by `.ebextensions/10_security-group.config`, so an environment update doesn't undo it.
+- **A secret header:** CloudFront sends `X-Origin-Verify: <secret>` to the instance, the app refuses a request without it (`403`, `Core\Middleware\OriginVerify`, the first middleware), in production. It holds if the security group is ever opened. The requests from the instance itself (the loopback) are let through: the deploy scripts. Without the secret (`ORIGIN_VERIFY_SECRET` missing or shorter than 32 characters), the site is in **maintenance**: the pages are read, every change gets a `503`, `/health` says `"maintenance_reason":"origin_secret_missing"`; it comes back alone once the variable is set (the maintenance setting is untouched).
+
+The order matters: the header in CloudFront and the variable **before** the deploy, or the site goes into maintenance until they're set.
+
+### 12.1 Before: the direct request answers
+The environment's address (CloudFront's origin, also in `Env::getRelaxedHosts()`):
+```bash
+ORIGIN=Smileagile-prod-env.eba-afu9wgkr.us-east-1.elasticbeanstalk.com
+```
+Without the forged headers, the app redirects to CloudFront (`301`):
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' --max-time 10 http://$ORIGIN/health
+```
+With them, it answers (`200`): the request skipped CloudFront, and the app took its `Host` and `X-Forwarded-Proto`; its `X-Forwarded-For` would be taken too:
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' --max-time 10 -H 'Host: www.smileagile.io' -H 'X-Forwarded-Proto: https' -H 'X-Forwarded-For: 160.79.104.1' http://$ORIGIN/health
+```
+Keep the instance's security group's inbound rules, to compare after the deploy:
+```bash
+SG=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=*AWSEBSecurityGroup*" --query "SecurityGroups[0].GroupId" --output text)
+aws ec2 describe-security-groups --group-ids $SG --query "SecurityGroups[0].IpPermissions" --output json > ~/smileagile-sg-before.json
+```
+`.ebextensions/10_security-group.config` sets the group's inbound list: a rule there (f.e. SSH, port 22) that isn't in the config file may be removed at the deploy. Add the ones to keep to the file first, and compare after (12.5).
+
+The prefix list's ID, as in the config file (`pl-3b927c52`); if not, fix the file:
+```bash
+aws ec2 describe-managed-prefix-lists --filters Name=prefix-list-name,Values=com.amazonaws.global.cloudfront.origin-facing --query "PrefixLists[0].PrefixListId" --output text
+```
+A prefix list counts as its maximum number of entries against the group's rules quota (60 inbound by default): with the CloudFront list (about 55), few other rules fit.
+
+### 12.2 The secret
+Generate it, into your password manager; never in the repository, an issue, a chat or a log:
+```bash
+openssl rand -hex 32 > ~/smileagile-origin-secret.txt
+```
+
+### 12.3 CloudFront: the header
+Distribution → **Origins** → the Elastic Beanstalk origin → Edit → **Add custom header**: name `X-Origin-Verify`, value: the secret. Save, wait for the deployment (*Last modified* no longer *Deploying*). Set on the origin, it goes with every behavior using it (the default one, `/mcp`); `/media/*` uses the S3 bucket, not concerned. The running version ignores it.
+
+### 12.4 The variable, then the deploy
+```bash
+ eb setenv ORIGIN_VERIFY_SECRET="$(cat ~/smileagile-origin-secret.txt)"
+```
+Then deploy the version (step 2.7): the app checks the header, the deploy applies the security group. Delete `~/smileagile-origin-secret.txt` once it's in your password manager.
+
+### 12.5 Check
+| Check | Expected |
+|---|---|
+| `curl -s https://www.smileagile.io/health` | `"is_under_maintenance":false`, `"maintenance_reason":null` |
+| Log in, vote, the MCP connector (claude.ai or Claude Code) | Work: CloudFront sends the header |
+| *The direct request* (12.1, with the forged headers) | `000` after 10 seconds: the port is closed |
+| `aws ec2 describe-security-groups --group-ids $SG --query "SecurityGroups[0].IpPermissions"` | Port 80 from the prefix list only; the other rules kept compared to `~/smileagile-sg-before.json` |
+| The secret alone, the port opened for a minute to your address (EC2 console, then remove the rule): *the direct request* | `403` `Forbidden`: the app refuses it without the header |
+| An environment update (f.e. `eb setenv` of another variable), then the security group again | The same rules: Elastic Beanstalk applies the config file at each update |
+
+### 12.6 Rotate the secret
+1. A new secret (12.2); the current one becomes the previous one:
+   ```bash
+    eb setenv ORIGIN_VERIFY_SECRET="$(cat ~/smileagile-origin-secret.txt)" ORIGIN_VERIFY_SECRET_PREVIOUS="<the current secret>"
+   ```
+   The app accepts both.
+2. CloudFront: the header's value replaced by the new secret (12.3), wait for the deployment.
+3. The previous one removed:
+   ```bash
+   eb setenv ORIGIN_VERIFY_SECRET_PREVIOUS=
+   ```
+
+### 12.7 Rollback
+Deploy the previous version (step 6): without the config file, the security group goes back to Elastic Beanstalk's default rules (port 80 open to all), and the app no longer checks the header. CloudFront's header can stay: ignored.
+
+### 12.8 Troubleshooting
+| Symptom | Cause | Fix |
+|---|---|---|
+| Every page `403` `Forbidden` (text, not the site's page) | CloudFront's header missing or different from `ORIGIN_VERIFY_SECRET` | 12.3: the header's name and value; or 12.6 to change both |
+| The site in maintenance, `/health`: `"maintenance_reason":"origin_secret_missing"` | `ORIGIN_VERIFY_SECRET` not set, or shorter than 32 characters | 12.4 |
+| CloudFront `504` (*the origin didn't respond*) | The security group refuses CloudFront: a wrong prefix list | 12.1: the prefix list's ID in `.ebextensions/10_security-group.config` |
+| The deploy fails on the security group (`The maximum number of rules per security group has been reached`) | The prefix list's weight and the other rules over the quota | Fewer rules in the config file, or a higher quota (Service Quotas, *Inbound or outbound rules per security group*) |
+| `eb ssh` times out after the deploy | The SSH rule wasn't in the config file | Add it there (12.1), deploy again |
+

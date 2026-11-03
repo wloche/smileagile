@@ -102,6 +102,19 @@ class Env
     }
 
     /**
+     * The secrets CloudFront sends to the origin (`Middleware\OriginVerify`): the current one, and the previous one
+     * during a rotation; a value shorter than 32 characters is ignored
+     *
+     * @return string[] Empty: none set (production: the site in maintenance, @see Settings::isOriginSecretMissing())
+     */
+    public static function getOriginSecrets(): array
+    {
+        $secrets = array_map(static fn (string $name) => (string) getenv($name), ['ORIGIN_VERIFY_SECRET', 'ORIGIN_VERIFY_SECRET_PREVIOUS']);
+
+        return array_values(array_filter($secrets, static fn (string $secret) => strlen($secret) >= 32));
+    }
+
+    /**
      * Get the relaxed host names
      *
      * @see https://github.com/tuupola/slim-jwt-auth/issues/135
