@@ -8,4 +8,4 @@
 {% trans "Can't sign in anymore? Reset your password:" %}
 - {{ forgotten_password_link }}
 
-[&ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]
+[{{ serviceName() }} v{{ serviceVersion() }}, {% trans "by" %} {{ adminEmail() }} ]

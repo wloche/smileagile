@@ -259,23 +259,8 @@ if (window.addEventListener) {
 <footer class="footer">
     <div class="content has-text-centered">
         <p class="is-grouped">
-
-            <span class="tag is-dark is-small">
-                <span class="icon has-text-danger">
-                    <i class="far fa-sad-tear"></i>
-                </span>
-
-                <span class="icon has-text-warning">
-                    <i class="fas fa-chart-line"></i>
-                </span>
-
-                <span class="icon has-text-success">
-                    <i class="far fa-laugh-beam"></i>
-                </span>
-            </span>
-
             <span class="tag is-small">
-                &ldquo;{{ serviceName() }}&bdquo; v{{ serviceVersion() }}&nbsp;(<a href="/views/guest/changelog">{% trans "Changelog" %}</a>),&nbsp;
+                {{ serviceName() }} v{{ serviceVersion() }}&nbsp;(<a href="/views/guest/changelog">{% trans "Changelog" %}</a>),&nbsp;
                 <span>
                     {% trans "by" %} {% include 'contact-me.html' with {label: adminName()} %}&nbsp;<i class="far fa-grin-wink"></i>
                 </span>
