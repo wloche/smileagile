@@ -32,6 +32,9 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1136]: Documentation: refresh the README | documentation
 - [#1159]: Legal pages: a table of contents on the left, as the documentation's; the footer without the old logo, the emails' without quotes | UX, documentation
 
+### Fixed
+- [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
+
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
@@ -961,6 +964,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
+[#1158]: https://github.com/wloche/team_happiness_service/issues/1158
 [#1140]: https://github.com/wloche/team_happiness_service/issues/1140
 [#1136]: https://github.com/wloche/team_happiness_service/issues/1136
 [#1135]: https://github.com/wloche/team_happiness_service/issues/1135
