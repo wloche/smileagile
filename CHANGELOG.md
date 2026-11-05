@@ -34,6 +34,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1165]: Dependencies: the abandoned `tuupola/slim-basic-auth`, unused, removed | DevOps
 
 ### Fixed
+- [#1116]: UAT: the release zip runs again in its Docker stack (`make uat_image`, `make uat`), the version from Env.php, its credentials outside the repository; the tests check the skills' zips as served | bug, DevOps
 - [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
 
 ### Security
@@ -985,6 +986,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1119]: https://github.com/wloche/team_happiness_service/issues/1119
 [#1118]: https://github.com/wloche/team_happiness_service/issues/1118
 [#1117]: https://github.com/wloche/team_happiness_service/issues/1117
+[#1116]: https://github.com/wloche/team_happiness_service/issues/1116
 [#1113]: https://github.com/wloche/team_happiness_service/issues/1113
 [#1110]: https://github.com/wloche/team_happiness_service/issues/1110
 [#1108]: https://github.com/wloche/team_happiness_service/issues/1108
