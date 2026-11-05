@@ -150,7 +150,11 @@ rm -rf ${TMP_FOLDER}
 # Back to the script's directory
 cd "${SCRIPT_FOLDER}"
 CONFIG_YML="../../.elasticbeanstalk/config.yml"
-if [ -f "${CONFIG_YML}" ]; then
+# The EB CLI deploys its artifact to production: a prod build only (a uat or dev one would be deployed next)
+if [ "${flavor}" != "prod" ]; then
+	tput bold; echo "Skipping ${CONFIG_YML} update (a ${flavor} build)"; tput sgr0
+	echo "Build is there '${HOST_ZIP_FOLDER}/${zip_file}'"
+elif [ -f "${CONFIG_YML}" ]; then
 	"${SCRIPT_FOLDER}"/yaml_update.py  --eb_config_file="${CONFIG_YML}" --deploy_version="$version"-"$flavor" --zip_folder="${HOST_ZIP_FOLDER}" || die "Cannot update eb_config_file"
 	echo "### Almost there! One last command to deploy ###"
 	tput bold; echo "eb deploy --label $ZIP_PREFIX-v$version-$flavor --staged --message \"xxx\""; tput sgr0

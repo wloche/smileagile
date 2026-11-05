@@ -295,9 +295,25 @@ make clean
 ```
 
 # Testing the app
+The UAT stack runs a release zip, as deployed, with its own database (built from `scripts/database/database.sql`):
+the app on http://localhost:8000, MySQL on `localhost:3366`. The version is `Env.php`'s.
+
+## Pre-requisites
+The credentials, in `~/.smileagile-uat.env`, outside the repository:
 ```shell
-make build
+# The UAT database's root (any password): its creation
+MYSQL_ROOT_PASSWORD=...
+# The app's database user, thUser: its password in scripts/database/database.sql
+RDS_PASSWORD=...
+```
+
+## Build, run, test
+```shell
+# ~/happy_zips/smileagile-<version>-uat.zip (the EB config untouched: a prod build only)
+make build -- -f uat
+# The image, smileagile/webapp-uat:<version>: the zip, its composer.lock (the tests' tools too)
 make uat_image
+# The stack, in the foreground (make uat_stop, or Ctrl+C)
 make uat
 ```
 
@@ -305,21 +321,13 @@ make uat
 make uat_shell
 root@35d54aa167fb:/var/www/src# composer test
 PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
-
-Runtime:       PHP 8.4.25
-Configuration: /var/www/src/phpunit.xml
-
-SSSSSSS........................................................  63 / 277 ( 22%)
-............................................................... 126 / 277 ( 45%)
-............................................................... 189 / 277 ( 68%)
-............................................................... 252 / 277 ( 90%)
-.........................                                       277 / 277 (100%)
-
-Time: 00:10.188, Memory: 32.00 MB
-
+...
 OK, but some tests were skipped!
-Tests: 277, Assertions: 1067, Skipped: 7.
+Tests: 621, Assertions: 3343, Skipped: 23.
 ```
+
+Skipped there: the dev-only tests (the fake social login provider) and the sources' ones (`skills/`, not in a zip).
+`make uat_mysql` opens the app's database; `make uat_logs`, `make uat_ps` show the stack.
 
 ## HowTo... Git
 

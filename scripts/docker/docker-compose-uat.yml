@@ -1,68 +1,56 @@
-
-# cd scripts/docker; docker compose -p smileagile-uat -f docker-compose-uat.yml up -d
-
-# docker compose -p smileagile-uat ps
-# docker compose -p smileagile-uat stop; docker compose -p smileagile-uat -f docker-compose-uat.yml rm -f
-# docker compose -p smileagile-uat logs
-
-#  docker compose -p smileagile-uat -f docker-compose-uat.yml exec web-uat bash
+# --- Docker compose file for the UAT: the release zip (`make build -- -f uat`), its database --
+# Web: http://localhost:8000/health, MySQL: localhost:3366
+#
+# `make uat_image`, then `make uat`: the Makefile exports APP_VERSION (Env.php). The credentials are in
+# ~/.smileagile-uat.env, outside the repository (installation.md, "Testing the app")
+# Without make: APP_VERSION=1.7.0 docker compose -p smileagile-uat -f docker-compose-uat.yml up
 
 services:
 
   smileagile-db-uat:
     container_name: smileagile-db-uat
     image: mysql:8.4
-      #restart: always
-    environment:
-      #        MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
-      #  MYSQL_DATABASE: MY_DATABASE
-      #  MYSQL_USER: MYSQL_USER
-      #  MYSQL_PASSWORD: MYSQL_PASSWORD
-      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_pwd
-      - MYSQL_USER=dbuser
-      - MYSQL_PASSWORD=dbpass
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    # MYSQL_ROOT_PASSWORD
+    env_file: ${UAT_ENV_FILE:-${HOME}/.smileagile-uat.env}
+    # Ready once it listens on TCP (the entrypoint's first server, its initialization, doesn't)
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--host=127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
     ports:
       - 3366:3306
     networks:
       - smileagile-network-uat
-    secrets:
-      - db_pwd
 
   smileagile-web-uat:
     container_name: smileagile-web-uat
     build:
-      context: ./images
-      dockerfile: Dockerfile-webapp-uat
+      context: .
+      dockerfile: images/Dockerfile-webapp-uat
+      additional_contexts:
+        zips: ${HOME}/happy_zips
       args:
-        - APP_VERSION=1.1.0
-#    image: php:8.0-apache
-    image: smileagile/webapp-uat:1.1.0
+        - APP_VERSION=${APP_VERSION:?the version to test, f.e. APP_VERSION=1.7.0 (make exports it)}
+    image: smileagile/webapp-uat:${APP_VERSION:?the version to test}
+    # RDS_PASSWORD (thUser's, scripts/database/database.sql), MYSQL_ROOT_PASSWORD (the database's creation)
+    env_file: ${UAT_ENV_FILE:-${HOME}/.smileagile-uat.env}
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
       - RDS_USERNAME=thUser
-      - RDS_PASSWORD=MySDB4TH
+    # The database created (database.sql is replayable), then Apache
     command: >
-      bash -c "mysql --host=smileagile-db-uat -pmegaDbPass < /var/www/src/scripts/database/database.sql
+      bash -c "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --host=smileagile-db-uat --user=root < scripts/database/database.sql
       && apache2-foreground"
-      #command: mysql --host=smileagile-db-uat -pmegaDbPass < /var/www/src/scripts/database/database.sql; apache2-foreground
-      #entrypoint: "apache2-foreground"
-      #entrypoint: "apachectl start -D FOREGROUND"
-      #entrypoint: ["sh", "-c", "sleep 2073600"]
-
-    #    volumes:
-#      - ./php/src:/var/www/html/
     ports:
       - 8000:80
     networks:
       - smileagile-network-uat
     depends_on:
-      - smileagile-db-uat
-    restart: on-failure:5
+      smileagile-db-uat:
+        condition: service_healthy
 
 networks:
   smileagile-network-uat:
     driver: bridge
-
-secrets:
-  db_pwd:
-    file: ./mysql/root_password.txt

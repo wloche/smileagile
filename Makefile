@@ -8,7 +8,12 @@ ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 # Exported for docker compose, see `${ROOT_DIR}` in scripts/docker/docker-compose-dev.yml
 export ROOT_DIR
 PHP_VERSION=8.4
-APP_VERSION=1.1.0
+# The version, from Env.php: the UAT's zip (smileagile-<version>-uat.zip) and image; exported for docker-compose-uat.yml
+APP_VERSION:=$(shell sed -nE 's/.*VERSION_(MAJOR|MINOR|PATCH) = ([0-9]+);/\2/p' "${ROOT_DIR}/src/classes/Core/Env.php" | paste -sd. -)
+export APP_VERSION
+# The UAT's credentials, outside the repository (installation.md, "Testing the app")
+UAT_ENV_FILE?=${HOME}/.smileagile-uat.env
+export UAT_ENV_FILE
 
 
 # If the first argument is "build"... | https://stackoverflow.com/a/14061796
@@ -55,10 +60,11 @@ dev_image:
 
 
 uat:
+ifeq ("$(wildcard ${UAT_ENV_FILE})","")
+	$(error "missing ${UAT_ENV_FILE} file containing MYSQL_ROOT_PASSWORD and RDS_PASSWORD (installation.md)")
+endif
 	cd "${ROOT_DIR}/scripts/docker/"; \
 	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up;
-	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build --force-recreate --always-recreate-deps;
-	#${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml up --build -d;
 
 uat_stop:
 	docker container stop -t 1 smileagile-web-uat;
@@ -81,23 +87,19 @@ uat_db_shell:
 
 uat_mysql:
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash 'mysql --host ${RDS_HOSTNAME} --user ${RDS_USERNAME} -p${RDS_PASSWORD};'
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml exec smileagile-web-uat bash -c 'MYSQL_PWD="$$RDS_PASSWORD" mysql --host "$$RDS_HOSTNAME" --user "$$RDS_USERNAME" team_happiness'
 
 uat_image:
-
-	# Creating the image for build
+	# Creating the UAT image: the release zip of the version (make build -- -f uat), docker-compose-uat.yml's build
+ifeq ("$(wildcard ${HOME}/happy_zips/smileagile-${APP_VERSION}-uat.zip)","")
+	$(error "missing ~/happy_zips/smileagile-${APP_VERSION}-uat.zip: make build -- -f uat")
+endif
+ifeq ("$(wildcard ${UAT_ENV_FILE})","")
+	$(error "missing ${UAT_ENV_FILE} file containing MYSQL_ROOT_PASSWORD and RDS_PASSWORD (installation.md)")
+endif
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	cp "${HOME}/happy_zips/team_happiness-${APP_VERSION}.zip" images; \
 	docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
-	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:${APP_VERSION} -f images/Dockerfile-webapp-uat --build-arg APP_VERSION=${APP_VERSION} .
-
-	# docker run -ti --rm smileagile/webapp-uat:0.56.0 bash
-
-#    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
-#	docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:${APP_VERSION} bash
-#
-#    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
-#    DOCKER_BUILDKIT=1 docker build -t smileagile/uat:${APP_VERSION} - < Dockerfile-uat
+	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml build smileagile-web-uat
 
 
 build: image_build
@@ -127,4 +129,4 @@ ifneq ("$(shell docker images -q smileagile/build:${PHP_VERSION} 2> /dev/null)",
 	docker rmi "smileagile/build:${PHP_VERSION}"
 endif
 
-.PHONY: clean build image_uat uat uat_logs uat_ps uat_shell
+.PHONY: clean build uat_image uat uat_stop uat_logs uat_ps uat_shell uat_db_shell uat_mysql
