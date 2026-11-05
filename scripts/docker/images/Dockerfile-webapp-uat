@@ -1,60 +1,35 @@
-# Image to test the app
+# The UAT image: the release zip (`make build -- -f uat`), its tested dependencies (composer.lock), the tests' tools
 #
-# Usage:
-# docker build -t smileagile/php-8.4-apache:8.4 - < Dockerfile-php-8.4-apache
-# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 - < Dockerfile-webapp-uat
-# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat -t params . --build-arg HOME=$HOME
-# docker run -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/webapp-uat:0.56.0 bash
-# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg HOME=$HOME .
-
-# DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg APP_VERSION=0.56.0 .
-
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
-
-
+# Built by `make uat_image` (docker-compose-uat.yml): the context is scripts/docker/, the zips' folder (~/happy_zips)
+# the `zips` context, the version an argument (APP_VERSION, from Env.php)
 
 FROM smileagile/php-8.4-apache:8.4
 
-#RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
-#RUN echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | tee /etc/apt/sources.list.d/github-cli.list > /dev/null
-RUN apt update
-#RUN apt install gh
-#RUN apt install -y python
-#RUN apt install -y python3-yaml
+RUN apt-get update && apt-get install -y w3m iputils-ping mariadb-client
 
-RUN apt install -y w3m
+# xdebug: the tests' coverage (`composer test`), the zip's composer.lock requires it
+RUN pecl install xdebug && docker-php-ext-enable xdebug
 
-CMD rm -f /root/.gitconfig; touch /root/.gitconfig
+# MariaDB client >= 11.4 verifies the server certificate by default, but the MySQL container uses a self-signed one
+# (fixes "ERROR 2026 (HY000): TLS/SSL error: Certificate verification failure: The certificate is NOT trusted.")
+RUN printf "[client]\nssl-verify-server-cert = off\n" > /etc/mysql/conf.d/zz-uat-ssl.cnf
 
-#RUN apt install -y default-jre
-
-# install xdebug
-RUN pecl install xdebug
-RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
-RUN docker-php-ext-enable xdebug
-
-# IP tools + MySQL client
-RUN apt-get install -y iputils-ping
-RUN apt-get install -y mariadb-client
-
-# install the app
+#--- The app: the release zip, as deployed
 ARG APP_VERSION
-
-ADD "images/team_happiness-${APP_VERSION}.zip" "/tmp"
-RUN cd /var/www/src/; unzip "/tmp/team_happiness-${APP_VERSION}.zip"
-RUN cd /var/www/src/; composer update
-
-RUN cd /var/www/src/; composer require -W phpunit/phpunit:13.3
+COPY --from=zips "smileagile-${APP_VERSION}-uat.zip" /tmp/
+WORKDIR /var/www/src
+RUN unzip -q "/tmp/smileagile-${APP_VERSION}-uat.zip" && rm "/tmp/smileagile-${APP_VERSION}-uat.zip"
+# Its flavor: Env::isUat() (release.sh -f uat)
+RUN php -r 'require "src/classes/Core/Env.php"; exit(\Core\Env::isUat() ? 0 : 1);' \
+    || (echo "smileagile-${APP_VERSION}-uat.zip isn't a UAT build: make build -- -f uat" && exit 1)
+# The tested versions (composer.lock), the tests' ones too: the zip's composer.json has no require-dev, its lock has
+# them (composer warns the lock isn't up to date with composer.json)
+RUN composer install --no-interaction
 
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
-
-
-## Env::isUat() => true
-RUN sed -i 's/DEPLOYED_ENV = self::_PROD/DEPLOYED_ENV = self::_UAT/g' /var/www/src/src/classes/Core/Env.php
-RUN mkdir /var/www/src/logs
-RUN touch /var/www/src/logs/app2.log; chmod go+w /var/www/src/logs/app2.log
-RUN mkdir /var/www/src/logs/coverages; chmod go+w /var/www/src/logs/coverages
-#CMD ["/usr/sbin/apache2ctl", "-D", "FOREGROUND"]
+# The logs: the app's, the tests' coverages, written by Apache
+RUN mkdir -p logs/coverages && touch logs/app2.log && chmod -R go+w logs
+# The teams' pictures, stored locally (production: S3), written by Apache
+RUN chown -R www-data:www-data public/assets/images/teams

@@ -10,6 +10,7 @@ namespace Tests\IntegrationTests;
 use Core\Env;
 use GuzzleHttp\Client;
 use PHPUnit\Framework\Attributes\AfterClass;
+use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\Attributes\BeforeClass;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ResponseInterface;
@@ -43,6 +44,17 @@ class SocialLoginTest extends IntegrationTest
 
     /** @var string An AI assistant's connection: the OAuth authorization, where the sign in goes back to */
     private const AUTHORIZATION = '/oauth/authorize?response_type=code&client_id=test&redirect_uri=https%3A%2F%2Fexample.com%2Fcb&state=s&code_challenge=c&code_challenge_method=S256';
+
+    /**
+     * The fake provider: dev only (a UAT or production build has none)
+     */
+    #[Before]
+    public function devOnly(): void
+    {
+        if (!Env::isDev()) {
+            $this->markTestSkipped('Dev only: the fake provider (/dev/oidc)');
+        }
+    }
 
     /**
      * Delete the fixtures (identities: on cascade)

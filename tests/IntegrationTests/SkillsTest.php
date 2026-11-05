@@ -7,6 +7,7 @@
 
 namespace Tests\IntegrationTests;
 
+use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Core\IntegrationTest;
 
@@ -28,6 +29,17 @@ class SkillsTest extends IntegrationTest
 
     /** @var string[] The names a skill may quote besides the server's tools, parameters and prompts: their output's fields */
     private const OUTPUT_FIELDS = ['untrusted_voter_comments'];
+
+    /**
+     * The skills' sources: in the repository, not in a release zip (its zips only, public/assets/skills/)
+     */
+    #[Before]
+    public function sources(): void
+    {
+        if (!is_dir(self::dir())) {
+            $this->markTestSkipped('The skills sources (skills/): not in a release zip');
+        }
+    }
 
     /**
      * Each skill: its folder, its SKILL.md, its front matter; listed in the README

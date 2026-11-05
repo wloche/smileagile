@@ -19,6 +19,7 @@ use Tests\Core\IntegrationTest;
  * - scripts/source/skills-zip.sh: smileagile-skills.zip (all of them, each skill's folder at the zip's root) and one zip
  *   per skill; their SKILL.md as in skills/, the README left out
  * - `/skills.zip`: a stable address, redirected to the current version's zip (versioned by asset()), not cached
+ * - The zips served where `/skills.zip` and the skills' guide link them: the release's (UAT), not only the sources'
  *
  * @package Tests\IntegrationTests
  */
@@ -32,6 +33,9 @@ class SkillsZipTest extends IntegrationTest
     public function zips(): void
     {
         $root = dirname(__DIR__, 2);
+        if (!is_dir($root . '/skills')) {
+            $this->markTestSkipped('The skills sources (skills/, scripts/source/): not in a release zip');
+        }
         $out = sys_get_temp_dir() . '/skills-zip-test-' . bin2hex(random_bytes(4));
         exec('bash ' . escapeshellarg($root . '/scripts/source/skills-zip.sh') . ' ' . escapeshellarg($out) . ' 2>&1', $output, $code);
         try {
@@ -66,16 +70,95 @@ class SkillsZipTest extends IntegrationTest
     }
 
     /**
-     * `/skills.zip`: the current version's zip, not cached (a release changes it)
+     * `/skills.zip`: the current version's zip, not cached (a release changes it); the zip served there, all the skills
      */
     #[Test]
     public function stableAddress(): void
     {
-        $response = (new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]))->get('/skills.zip');
+        self::skipWithoutZips();
+        $response = self::client()->get('/skills.zip');
 
         $this->assertEquals(302, $response->getStatusCode());
-        $this->assertEquals((new \Core\Twig\AssetExtension())->asset(ViewsController::SKILLS_ZIP), $response->getHeaderLine('Location'));
+        $location = $response->getHeaderLine('Location');
+        $this->assertEquals((new \Core\Twig\AssetExtension())->asset(ViewsController::SKILLS_ZIP), $location);
         $this->assertEquals('no-cache', $response->getHeaderLine('Cache-Control'), 'Not the guest pages\' day');
+
+        //--- The zip there: each skill's folder at the root, with its SKILL.md
+        $entries = $this->served($location);
+        $skills = array_values(array_unique(array_map(fn (string $entry) => strtok($entry, '/'), array_keys($entries))));
+        $this->assertNotEmpty($skills, $location);
+        foreach ($skills as $skill) {
+            $this->assertArrayHasKey("$skill/SKILL.md", $entries, $location);
+        }
+    }
+
+    /**
+     * The skills' guide: its links to the zips, all of them served (the release's versioned folder)
+     */
+    #[Test]
+    public function guideLinks(): void
+    {
+        self::skipWithoutZips();
+        $page = (string) self::client()->get('/views/guest/documentation/Skills-StepByStep')->getBody();
+        preg_match_all('#href="(/assets/skills/[^"]+\.zip[^"]*)"#', $page, $matches);
+        $links = array_map('html_entity_decode', $matches[1]);
+        $this->assertGreaterThan(1, count($links), 'All the skills, and one zip per skill');
+
+        foreach ($links as $link) {
+            $entries = $this->served($link);
+            $name = basename(parse_url($link, PHP_URL_PATH), '.zip');
+            if ($name === basename(ViewsController::SKILLS_ZIP, '.zip')) {
+                continue;
+            }
+            //--- One skill: its folder only, with its SKILL.md
+            $this->assertEquals([$name], array_values(array_unique(array_map(fn (string $entry) => strtok($entry, '/'), array_keys($entries)))), $link);
+            $this->assertArrayHasKey("$name/SKILL.md", $entries, $link);
+        }
+    }
+
+    /**
+     * A zip served by the site: 200, a zip; its entries
+     *
+     * @param string $address
+     *
+     * @return array<string, string>
+     */
+    private function served(string $address): array
+    {
+        $response = self::client()->get($address);
+        $this->assertEquals(200, $response->getStatusCode(), $address);
+        $this->assertEquals('application/zip', $response->getHeaderLine('Content-Type'), $address);
+
+        $file = tempnam(sys_get_temp_dir(), 'skills-zip-test-');
+        try {
+            file_put_contents($file, (string) $response->getBody());
+            $entries = self::entries($file);
+        } finally {
+            unlink($file);
+        }
+        $this->assertNotEmpty($entries, "$address: a zip");
+
+        return $entries;
+    }
+
+    /**
+     * In dev, the zips are built by hand (scripts/source/skills-zip.sh public/assets/skills); a release builds them
+     */
+    private static function skipWithoutZips(): void
+    {
+        if (\Core\Env::isDev() && !is_file(dirname(__DIR__, 2) . '/public' . ViewsController::SKILLS_ZIP)) {
+            self::markTestSkipped('The skills\' zips: not built (scripts/source/skills-zip.sh public/assets/skills)');
+        }
+    }
+
+    /**
+     * The site, from the machine itself; the redirects not followed
+     *
+     * @return Client
+     */
+    private static function client(): Client
+    {
+        return new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
     }
 
     /**
