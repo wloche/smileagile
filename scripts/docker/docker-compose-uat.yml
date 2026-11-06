@@ -1,9 +1,9 @@
 # --- Docker compose file for the UAT: the release zip (`make build -- -f uat`), its database --
 # Web: http://localhost:8000/health, MySQL: localhost:3366
 #
-# `make uat_image`, then `make uat`: the Makefile exports APP_VERSION (Env.php). The credentials are in
-# ~/.smileagile-uat.env, outside the repository (installation.md, "Testing the app")
-# Without make: APP_VERSION=1.7.0 docker compose -p smileagile-uat -f docker-compose-uat.yml up
+# `make uat_image`, then `make uat`: the Makefile exports APP_VERSION (Env.php at the last tag, or TAG=<tag>). The
+# credentials are in ~/.smileagile-uat.env, outside the repository (installation.md, "Testing the app")
+# Without make: APP_VERSION=1.8.1 docker compose -p smileagile-uat -f docker-compose-uat.yml up
 
 services:
 
@@ -34,14 +34,17 @@ services:
       args:
         - APP_VERSION=${APP_VERSION:?the version to test, f.e. APP_VERSION=1.7.0 (make exports it)}
     image: smileagile/webapp-uat:${APP_VERSION:?the version to test}
-    # RDS_PASSWORD (thUser's, scripts/database/database.sql), MYSQL_ROOT_PASSWORD (the database's creation)
+    # RDS_PASSWORD (the app's, thUser's: any, without a quote), MYSQL_ROOT_PASSWORD (the database's creation)
     env_file: ${UAT_ENV_FILE:-${HOME}/.smileagile-uat.env}
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
       - RDS_USERNAME=thUser
-    # The database created (database.sql is replayable), then Apache
+    # The database created (database.sql is replayable), thUser given RDS_PASSWORD (database.sql sets the dev one), then
+    # Apache
     command: >
-      bash -c "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql --host=smileagile-db-uat --user=root < scripts/database/database.sql
+      bash -c "export MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\"
+      && mysql --host=smileagile-db-uat --user=root < scripts/database/database.sql
+      && mysql --host=smileagile-db-uat --user=root -e \"ALTER USER 'thUser' IDENTIFIED BY '$$RDS_PASSWORD'\"
       && apache2-foreground"
     ports:
       - 8000:80

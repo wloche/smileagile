@@ -8,8 +8,12 @@ ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 # Exported for docker compose, see `${ROOT_DIR}` in scripts/docker/docker-compose-dev.yml
 export ROOT_DIR
 PHP_VERSION=8.4
-# The version, from Env.php: the UAT's zip (smileagile-<version>-uat.zip) and image; exported for docker-compose-uat.yml
-APP_VERSION:=$(shell sed -nE 's/.*VERSION_(MAJOR|MINOR|PATCH) = ([0-9]+);/\2/p' "${ROOT_DIR}/src/classes/Core/Env.php" | paste -sd. -)
+# The tag the UAT tests: the last one, as release.sh builds (make build -- -f uat); another: make build -- -f uat -t <tag>,
+# then make uat_image TAG=<tag>
+TAG?=$(shell git -C "${ROOT_DIR}" tag --sort=committerdate | tail -1)
+# Its version, from Env.php at that tag, as release.sh names the zip (smileagile-<version>-uat.zip): the UAT's image;
+# exported for docker-compose-uat.yml
+APP_VERSION?=$(shell git -C "${ROOT_DIR}" show "${TAG}:src/classes/Core/Env.php" | sed -nE 's/.*VERSION_(MAJOR|MINOR|PATCH) = ([0-9]+);/\2/p' | paste -sd. -)
 export APP_VERSION
 # The UAT's credentials, outside the repository (installation.md, "Testing the app")
 UAT_ENV_FILE?=${HOME}/.smileagile-uat.env
@@ -92,7 +96,7 @@ uat_mysql:
 uat_image:
 	# Creating the UAT image: the release zip of the version (make build -- -f uat), docker-compose-uat.yml's build
 ifeq ("$(wildcard ${HOME}/happy_zips/smileagile-${APP_VERSION}-uat.zip)","")
-	$(error "missing ~/happy_zips/smileagile-${APP_VERSION}-uat.zip: make build -- -f uat")
+	$(error "missing ~/happy_zips/smileagile-${APP_VERSION}-uat.zip (tag ${TAG}): make build -- -f uat -t ${TAG}")
 endif
 ifeq ("$(wildcard ${UAT_ENV_FILE})","")
 	$(error "missing ${UAT_ENV_FILE} file containing MYSQL_ROOT_PASSWORD and RDS_PASSWORD (installation.md)")
