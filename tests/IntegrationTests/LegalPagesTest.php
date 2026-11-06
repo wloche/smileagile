@@ -63,7 +63,8 @@ class LegalPagesTest extends IntegrationTest
             $this->assertSame($sections[1], $links[1], "$page: the jump links");
 
             $this->assertStringNotContainsString('panel-block', $body, "$page: not listed twice");
-            $this->assertMatchesRegularExpression('#/assets/js/guest\.documentation(\.min)?\.js#', $body, $page);
+            //--- A release: the version's folder, the .min file (asset())
+            $this->assertMatchesRegularExpression('#/assets/js/(\d+\.\d+\.\d+/)?guest\.documentation(\.min)?\.js#', $body, $page);
         }
     }
 
