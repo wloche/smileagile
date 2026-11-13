@@ -41,10 +41,19 @@
         "phpunit/phpunit": "^13.3",
         "zircote/swagger-php": "^6.10",
         "ext-curl": "*",
-        "ext-xdebug": "*"
+        "ext-xdebug": "*",
+        "phpstan/phpstan": "^2.3"
     },
     "scripts": {
         "test": "mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit",
+        "phpstan": [
+            "@php -r \"@unlink(sys_get_temp_dir() . '/phpstan/cache/directory-listings.bin');\"",
+            "phpstan analyse --no-progress --memory-limit=1G"
+        ],
+        "phpstan-baseline": [
+            "@php -r \"@unlink(sys_get_temp_dir() . '/phpstan/cache/directory-listings.bin');\"",
+            "phpstan analyse --no-progress --memory-limit=1G --generate-baseline"
+        ],
         "coverage": "./scripts/source/coverage.sh",
         "doc": "./scripts/source/phpdoc.sh",
         "zip": "./scripts/source/backup.sh",

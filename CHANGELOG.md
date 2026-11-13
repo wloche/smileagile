@@ -27,6 +27,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1133]: MCP directory: a reviewer account with sample data, the example prompts | MCP, documentation
 - [#1140]: Admin: reset the directory reviewer's data from the app | MCP, enhancement
 - [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
+- [#1145]: Static analysis: PHPStan at level 6, today's errors in a baseline; `composer phpstan`, and in CI: a new error fails the pull request | refactoring, testing
 
 ### Changed
 - [#1134]: Users: a Google sign-up from an AI assistant's connection, active at once; the daily limits lowered | users, onboarding, MCP
@@ -983,6 +984,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
 [#1158]: https://github.com/wloche/team_happiness_service/issues/1158
 [#1152]: https://github.com/wloche/team_happiness_service/issues/1152
+[#1145]: https://github.com/wloche/team_happiness_service/issues/1145
 [#1144]: https://github.com/wloche/team_happiness_service/issues/1144
 [#1143]: https://github.com/wloche/team_happiness_service/issues/1143
 [#1142]: https://github.com/wloche/team_happiness_service/issues/1142
