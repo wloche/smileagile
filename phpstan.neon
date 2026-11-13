@@ -1,0 +1,21 @@
+# PHPStan: `composer phpstan`, also in CI (.github/workflows/tests.yml). Level 6: the declared types checked; today's
+# errors in phpstan-baseline.neon, so only a new one fails. The baseline shrinks as the typing tickets land
+# (regenerated: `composer phpstan-baseline`), the level raised step by step.
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: 6
+    paths:
+        - src/classes
+        - public/index.php
+        - scripts/source
+        - tests
+    ignoreErrors:
+        # The arrays' value types (array<string, mixed>) and the generics: PHPDoc only, after the declared types
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
+        # The tests assert types PHPStan already knows (assertIsString()...): on purpose
+        -
+            identifier: method.alreadyNarrowedType
+            path: tests/*

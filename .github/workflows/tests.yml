@@ -1,5 +1,5 @@
 # The tests on every pull request and on master: the dev stack's images, a database created from database.sql
-# (scripts/docker/docker-compose-ci.yml, also runnable locally), then phpunit. Nothing secret: the database's root
+# (scripts/docker/docker-compose-ci.yml, also runnable locally), then phpunit and PHPStan. Nothing secret: the database's root
 # password is drawn for the run, the app's is database.sql's dev one.
 # Run by hand (Actions, "Run workflow"), the suite runs several times in a row: a flaky test's hunt.
 name: Tests
@@ -45,6 +45,7 @@ jobs:
           docker build -t smileagile/webapp-dev:8.4 -f images/Dockerfile-webapp-dev .
 
       - name: Start (the dependencies, the database)
+        id: start
         run: |
           password=$(openssl rand -hex 16)
           echo "::add-mask::$password"
@@ -60,6 +61,11 @@ jobs:
             $COMPOSE exec -T -w /var/www/src smileagile-web-ci ./vendor/bin/phpunit --no-coverage --colors=never --display-skipped
             echo "::endgroup::"
           done
+
+      # Static analysis: a new error (not in phpstan-baseline.neon) fails; run even when the tests fail
+      - name: PHPStan
+        if: (success() || failure()) && steps.start.outcome == 'success'
+        run: $COMPOSE exec -T -w /var/www/src smileagile-web-ci composer phpstan
 
       - name: Logs
         if: failure()

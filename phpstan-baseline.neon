@@ -1,0 +1,2059 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method Scripts\\FilesystemLoader\:\:getSourceContext\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: scripts/source/classes/FilesystemLoader.php
+
+		-
+			message: '#^Method Scripts\\MinimizeFileObject\:\:copy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: scripts/source/classes/MinimizeFileObject.php
+
+		-
+			message: '#^Call to method api\(\) on an unknown class Github\\Client\.$#'
+			identifier: class.notFound
+			count: 2
+			path: scripts/source/release.php
+
+		-
+			message: '#^Call to method authenticate\(\) on an unknown class Github\\Client\.$#'
+			identifier: class.notFound
+			count: 1
+			path: scripts/source/release.php
+
+		-
+			message: '#^Call to method getMessage\(\) on an unknown class GuzzleHttp\\Exception\.$#'
+			identifier: class.notFound
+			count: 2
+			path: scripts/source/release.php
+
+		-
+			message: '#^Caught class GuzzleHttp\\Exception not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: scripts/source/release.php
+
+		-
+			message: '#^Instantiated class Github\\Client not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: scripts/source/release.php
+
+		-
+			message: '#^Method Scripts\\Coverage\:\:write\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: scripts/source/xdebug_code_coverage.php
+
+		-
+			message: '#^Property Scripts\\Coverage\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: scripts/source/xdebug_code_coverage.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$http_cache\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Auth/AclMiddleware.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$role RoleInterface\)\: Unexpected token "\$role", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Auth/AclMiddleware.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$route Route\)\: Unexpected token "\$route", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Auth/AclMiddleware.php
+
+		-
+			message: '#^Property Auth\\AclMiddleware\:\:\$userId \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/classes/Auth/AclMiddleware.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Auth/Jwt.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Auth/Jwt.php
+
+		-
+			message: '#^Call to an undefined method Laminas\\Permissions\\Acl\\Resource\\ResourceInterface\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Auth/Jwt.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\*/", expected type at offset 10 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Auth/Jwt.php
+
+		-
+			message: '#^Property Auth\\Jwt\:\:\$expiration has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Auth/Jwt.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between Ownership\\Entities and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Auth/MultiOwnershipAssertion.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$route Route\)\: Unexpected token "\$route", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Auth/RequestAclRule.php
+
+		-
+			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:setUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Auth/ResourceFactory.php
+
+		-
+			message: '#^Method Auth\\ResourceFactory\:\:factory\(\) should return Laminas\\Permissions\\Acl\\Resource\\ResourceInterface but returns Core\\DatabaseEntity\.$#'
+			identifier: return.type
+			count: 6
+			path: src/classes/Auth/ResourceFactory.php
+
+		-
+			message: '#^Method Users\\Mapper\:\:getAll\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/classes/Auth/ResourceFactory.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$entity \\Teams\\Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Auth/ResourceFactory.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Auth/Session.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Charts/Controller.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/classes/Charts/Controller.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Teams\\Entity\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Charts/Controller.php
+
+		-
+			message: '#^Method Charts\\FormatterGrid\:\:gradientEllipseAlpha\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Charts/FormatterGrid.php
+
+		-
+			message: '#^Method Charts\\FormatterGrid\:\:init\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Charts/FormatterGrid.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Method Charts\\Formatters\\GdGrid\:\:gradientEllipseAlpha\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagecolorallocatealpha expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagedestroy expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagefilledellipse expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagefilledpolygon expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagefilledrectangle expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imageline expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagepng expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Parameter \#1 \$image of function imagestring expects GdImage, resource given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Property Charts\\Formatters\\GdGrid\:\:\$_image \(resource\) does not accept \(GdImage\|false\)\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/classes/Charts/Formatters/GdGrid.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/classes/Charts/Formatters/SvgGrid.php
+
+		-
+			message: '#^Method Charts\\Formatters\\SvgGrid\:\:addDefs\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Charts/Formatters/SvgGrid.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: src/classes/Charts/Formatters/SvgGrid.php
+
+		-
+			message: '#^Property Charts\\Formatters\\SvgGrid\:\:\$_image \(resource\) does not accept SVG\\SVG\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/classes/Charts/Formatters/SvgGrid.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 5
+			path: src/classes/Charts/Grid.php
+
+		-
+			message: '#^Instantiated class Auth\\ResouceFactory not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/classes/Core/App.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/classes/Core/DatabaseEntity.php
+
+		-
+			message: '#^Dead catch \- Exception is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: src/classes/Core/DatabaseEntity.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/classes/Core/DatabaseEntity.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$entity \\Roles\\Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Core/Entities.php
+
+		-
+			message: '#^Method Core\\Entity\:\:get\(\) has parameter \$attribute with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Entity.php
+
+		-
+			message: '#^Method Core\\Entity\:\:toCamelCase\(\) has parameter \$string with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Entity.php
+
+		-
+			message: '#^Method Core\\Entity\:\:toSnakeCase\(\) has parameter \$string with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Entity.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_feedback\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_security\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_support\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_webmaster\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''dev'' and ''dev'' will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''dev'' and ''prod'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between ''dev'' and ''uat'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Core/Env.php
+
+		-
+			message: '#^Property Core\\Exception\\TooManyRequests\:\:\$code has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Core/Exception/TooManyRequests.php
+
+		-
+			message: '#^Method Core\\Image\:\:factory\(\) should return static\(Core\\Image\) but returns Core\\Image\.$#'
+			identifier: return.type
+			count: 3
+			path: src/classes/Core/Image.php
+
+		-
+			message: '#^Method Core\\Locale\:\:_getSanitized\(\) has parameter \$locale with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Locale.php
+
+		-
+			message: '#^Static property Core\\Locale\:\:\$_logger is never written, only read\.$#'
+			identifier: property.onlyRead
+			count: 1
+			path: src/classes/Core/Locale.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between float and 1 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Core/Locale.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Core/Locale.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$mail\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Message/Transport/Mail.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Message/Transport/Mail.php
+
+		-
+			message: '#^Method Core\\Message\\Transport\\Mail\:\:setBody\(\) has parameter \$mode with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Message/Transport/Mail.php
+
+		-
+			message: '#^Method Core\\Message\\Transport\\Mail\:\:setBody\(\) has parameter \$tplName with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Message/Transport/Mail.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Middleware/Localization.php
+
+		-
+			message: '#^Method Core\\Middleware\\Localization\:\:setCookie\(\) has parameter \$locale with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Middleware/Localization.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 4
+			path: src/classes/Core/Middleware/Redirect.php
+
+		-
+			message: '#^Property Twig\\Extension\\AbstractExtension@anonymous/src/classes/Core/Middleware/TwigMiddleware\.php\:59\:\:\$router has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Core/Middleware/TwigMiddleware.php
+
+		-
+			message: '#^Property Twig\\Extension\\AbstractExtension@anonymous/src/classes/Core/Middleware/TwigMiddleware\.php\:59\:\:\$uri has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Core/Middleware/TwigMiddleware.php
+
+		-
+			message: '#^Method Core\\Middleware\\UserProfile\:\:updateLanguage\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Middleware/UserProfile.php
+
+		-
+			message: '#^Method Core\\Middleware\\XdebugCoverage\:\:write\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Middleware/XdebugCoverage.php
+
+		-
+			message: '#^Parameter \#1 \$cleanup of function xdebug_stop_code_coverage expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Core/Middleware/XdebugCoverage.php
+
+		-
+			message: '#^Property Core\\Middleware\\XdebugCoverage\:\:\$_container is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/classes/Core/Middleware/XdebugCoverage.php
+
+		-
+			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: src/classes/Core/Patch.php
+
+		-
+			message: '#^Method Core\\Request\:\:_setType\(\) has parameter \$type with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Request.php
+
+		-
+			message: '#^Method Core\\Request\:\:_setType\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Request.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: src/classes/Core/Request.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$env\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$mail\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Call to an undefined method Core\\Settings\:\:__unset\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Method Core\\Settings\:\:__construct\(\) has parameter \$settings with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Method Core\\Settings\:\:__set\(\) has RuntimeException in PHPDoc @throws tag but it''s not thrown\.$#'
+			identifier: throws.unusedType
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Method Core\\Settings\:\:_loadDbSettings\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Settings.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: src/classes/Core/Stats.php
+
+		-
+			message: '#^Method Core\\Twig\\Node\\TransNode\:\:__construct\(\) has parameter \$tag with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Twig/Node/TransNode.php
+
+		-
+			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:checkTransString\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
+
+		-
+			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:checkTransString\(\) has parameter \$lineno with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
+
+		-
+			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:decideForEnd\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
+
+		-
+			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:decideForFork\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
+
+		-
+			message: '#^Comparison operation "\>\=" between int\<1, 3\> and 1 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
+			count: 1
+			path: src/classes/Core/Version.php
+
+		-
+			message: '#^Constant Guest\\ChangelogSection\:\:WIP is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Constant Guest\\ChangelogSection\:\:YANKED is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:addDescription\(\) has parameter \$description with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:explodeTitle\(\) has parameter \$title with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setChanged\(\) has parameter \$changed with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$day with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$month with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$year with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setDeprecated\(\) has parameter \$deprecated with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setFixed\(\) has parameter \$fixed with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setIsLast\(\) has parameter \$isLast with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setIsYanked\(\) has parameter \$isYanked with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setRemoved\(\) has parameter \$removed with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setSecurity\(\) has parameter \$security with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Method Guest\\ChangelogSection\:\:setVersion\(\) has parameter \$version with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Property Guest\\ChangelogSection\:\:\$title is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/classes/Guest/ChangelogSection.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$database\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Health/Controller.php
+
+		-
+			message: '#^Parameter \$db of method Health\\Mapper\:\:__construct\(\) has invalid type Health\\PDO\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/classes/Health/Mapper.php
+
+		-
+			message: '#^Property Core\\Mapper\:\:\$db \(PDO\) does not accept Health\\PDO\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/classes/Health/Mapper.php
+
+		-
+			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/McpServer/Prompts.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/McpServer/Resources.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/McpServer/Resources.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/McpServer/WriteTools.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getOwnerId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:setOwnerId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Core\\DatabaseEntity\|ResourceInterface\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 5
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Messages\\Mapper\:\:save\(\) expects Messages\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$message of method Messages\\Mapper\:\:update\(\) expects Messages\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Messages/ApiController.php
+
+		-
+			message: '#^Method Messages\\Entity\:\:getOwnerId\(\) should return string\|null but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: src/classes/Messages/Entity.php
+
+		-
+			message: '#^Method Messages\\Entity\:\:setSentOn\(\) has parameter \$sent_on with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Messages/Entity.php
+
+		-
+			message: '#^PHPDoc tag @return with type string is incompatible with native type Messages\\Entity\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/classes/Messages/Entity.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Messages\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Messages/Mapper.php
+
+		-
+			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/classes/Messages/Mapper.php
+
+		-
+			message: '#^PHPDoc tag @return with type string is incompatible with native type int\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/classes/MessagesUsers/Entity.php
+
+		-
+			message: '#^Parameter \#1 \$organization of method Organizations\\Mapper\:\:save\(\) expects Organizations\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Organizations/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$organization of method Organizations\\Mapper\:\:update\(\) expects Organizations\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Organizations/ApiController.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Organizations/ChartController.php
+
+		-
+			message: '#^Method Organizations\\Entity\:\:setOrganizationId\(\) has parameter \$organization_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Organizations/Entity.php
+
+		-
+			message: '#^Method Organizations\\Mapper\:\:delete\(\) has parameter \$organization_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Organizations/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Organizations\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Organizations/Mapper.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/classes/Organizations/Mapper.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 1
+			path: src/classes/Organizations/Morale.php
+
+		-
+			message: '#^Offset int does not exist on array\{\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: src/classes/Organizations/Morale.php
+
+		-
+			message: '#^Method OrganizationsTeams\\Entity\:\:setOrganizationId\(\) has parameter \$organization_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/OrganizationsTeams/Entity.php
+
+		-
+			message: '#^Method OrganizationsTeams\\Mapper\:\:updateTeams\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/OrganizationsTeams/Mapper.php
+
+		-
+			message: '#^Method OrganizationsTeams\\Mapper\:\:updateTeams\(\) has parameter \$teamIds with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/OrganizationsTeams/Mapper.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$organization with type OrganizationsTeams\\Entity is incompatible with native type Organizations\\Entity\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: src/classes/OrganizationsTeams/Mapper.php
+
+		-
+			message: '#^Call to an undefined method Auth\\MultiProprietaryInterface\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Auth\\MultiProprietaryInterface\:\:getResourceId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Core\\Exception\\Conflict\|Core\\Exception\\NotFound\|Core\\Exception\\Range\|Core\\Exception\\Runtime\|Ownership\\BadRequest is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @throws with type Core\\Exception\\NotFound\|Core\\Exception\\NotImplemented\|Core\\Exception\\Range\|Core\\Exception\\Runtime\|Ownership\\BadRequest\|ReflectionException is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$patch Patch\)\: Unexpected token "\$patch", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Core\\DatabaseEntity\|ResourceInterface\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 5
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$resource of method Ownership\\Mapper\:\:deleteByResource\(\) expects Laminas\\Permissions\\Acl\\Resource\\ResourceInterface, Auth\\MultiProprietaryInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$resource of method Ownership\\Mapper\:\:getByResource\(\) expects Laminas\\Permissions\\Acl\\Resource\\ResourceInterface, Auth\\MultiProprietaryInterface given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/classes/Ownership/ApiController.php
+
+		-
+			message: '#^Instanceof between Laminas\\Permissions\\Acl\\Resource\\ResourceInterface and Laminas\\Permissions\\Acl\\Resource\\ResourceInterface will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/classes/Ownership/Entities.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$entity Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Ownership/Entities.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Ownership/Entities.php
+
+		-
+			message: '#^Method Ownership\\Entity\:\:set\(\) has parameter \$v with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Ownership/Entity.php
+
+		-
+			message: '#^Method Ownership\\Mapper\:\:saveTeam\(\) should return int but returns string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: src/classes/Ownership/Mapper.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$user$#'
+			identifier: parameter.notFound
+			count: 1
+			path: src/classes/Ownership/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Ownership\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Ownership/Mapper.php
+
+		-
+			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/classes/Ownership/Mapper.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:addFlag\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:addFlag\(\) has parameter \$flag with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:factory\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:factory\(\) has parameter \$sequence with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:init\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:withInfinity\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Method Poker\\Sequence\:\:withQuestionMark\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Property Poker\\Sequence\:\:\$flags has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Property Poker\\Sequence\:\:\$index has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Property Poker\\Sequence\:\:\$seq has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Property Poker\\Sequence\:\:\$sequence has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/Sequence.php
+
+		-
+			message: '#^Property Poker\\Sequence\\Fibonacci\:\:\$sequence has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/Sequence/Fibonacci.php
+
+		-
+			message: '#^Method Poker\\SequenceItem\:\:__construct\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Poker/SequenceItem.php
+
+		-
+			message: '#^Method Poker\\SequenceItem\:\:getValue\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Poker/SequenceItem.php
+
+		-
+			message: '#^Property Poker\\SequenceItem\:\:\$isSpecial has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/SequenceItem.php
+
+		-
+			message: '#^Property Poker\\SequenceItem\:\:\$value has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/classes/Poker/SequenceItem.php
+
+		-
+			message: '#^Method Roles\\Entities\:\:has\(\) has parameter \$role with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Roles/Entities.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$entity Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: src/classes/Roles/Entities.php
+
+		-
+			message: '#^Method Roles\\Mapper\:\:deleteByUserId\(\) has parameter \$user_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Roles/Mapper.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getKey\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$patch Patch\)\: Unexpected token "\$patch", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Core\\DatabaseEntity\|ResourceInterface\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 4
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$setting of method Settings\\Mapper\:\:save\(\) expects Settings\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$setting of method Settings\\Mapper\:\:update\(\) expects Settings\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Method Settings\\Entity\:\:set\(\) has parameter \$v with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Settings/Entity.php
+
+		-
+			message: '#^PHPDoc tag @return with type Settings\\Entities is incompatible with native type Settings\\Entity\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: src/classes/Settings/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Settings\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Settings/Mapper.php
+
+		-
+			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: src/classes/Settings/Mapper.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Surveys/Controller.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$patch Patch\)\: Unexpected token "\$patch", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Surveys/Controller.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$team \\Teams\\Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Surveys/Controller.php
+
+		-
+			message: '#^Method Surveys\\Entity\:\:set\(\) has parameter \$v with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Surveys/Entity.php
+
+		-
+			message: '#^Method Surveys\\Mapper\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Surveys/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Surveys\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Surveys/Mapper.php
+
+		-
+			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 3
+			path: src/classes/Surveys/Mapper.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between array and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/classes/Surveys/Mapper.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between bool and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Surveys/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$team of method Teams\\Mapper\:\:update\(\) expects Teams\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Teams/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$team Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Teams/Entities.php
+
+		-
+			message: '#^Method Teams\\Entity\:\:setTeamId\(\) has parameter \$team_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Teams/Entity.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$owner Owner\)\: Unexpected token "\$owner", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Teams/Entity.php
+
+		-
+			message: '#^Class Users\\Entity referenced with incorrect case\: Users\\entity\.$#'
+			identifier: class.nameCase
+			count: 2
+			path: src/classes/Teams/Mapper.php
+
+		-
+			message: '#^Method Teams\\Mapper\:\:delete\(\) has parameter \$team_id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Teams/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Teams\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Teams/Mapper.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$team Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Teams/ViewsController.php
+
+		-
+			message: '#^Call to an undefined method Tokens\\Entity\:\:getTeamId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Tokens/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Teams\\Entity\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 3
+			path: src/classes/Tokens/ApiController.php
+
+		-
+			message: '#^Result of method Tokens\\Mapper\:\:deleteByResourceAndId\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: src/classes/Tokens/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Tokens\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Tokens/Mapper.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^Method Users\\ApiController\:\:_update\(\) has parameter \$resource with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^Method Users\\ApiController\:\:_update\(\) has parameter \$userData with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^Method Users\\ApiController\:\:getCheckUserEmailPassword\(\) has parameter \$parsedBody with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$patch Patch\)\: Unexpected token "\$patch", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 3
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$resource Entity\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: src/classes/Users/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Users\\Mapper\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Users/Entities.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Method Users\\Entity\:\:checkPassword\(\) has parameter \$password with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Method Users\\Entity\:\:computeHash\(\) has parameter \$password with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Method Users\\Entity\:\:set\(\) has parameter \$v with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$firstname$#'
+			identifier: parameter.notFound
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^PHPDoc tag @return with type string is incompatible with native type Users\\Entity\.$#'
+			identifier: return.phpDocType
+			count: 2
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^PHPDoc tag @return with type string is incompatible with native type int\.$#'
+			identifier: return.phpDocType
+			count: 2
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Property Users\\Entity\:\:\$language \(string\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-falsy\-string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: src/classes/Users/Entity.php
+
+		-
+			message: '#^Method Users\\Mapper\:\:getByUuid\(\) has parameter \$uuid with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/classes/Users/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Users\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Users/Mapper.php
+
+		-
+			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
+			identifier: encapsedStringPart.nonString
+			count: 7
+			path: src/classes/Users/Mapper.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: src/classes/Users/Mapper.php
+
+		-
+			message: '#^Parameter \#2 \$value of method Psr\\Http\\Message\\MessageInterface\:\:withHeader\(\) expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/classes/Votes/Controller.php
+
+		-
+			message: '#^Method Votes\\Entity\:\:setId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Votes/Entity.php
+
+		-
+			message: '#^Method Votes\\Entity\:\:setVoteId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Votes/Entity.php
+
+		-
+			message: '#^Method Votes\\Mapper\:\:deleteBySurveyId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/classes/Votes/Mapper.php
+
+		-
+			message: '#^Parameter \#1 \$id of method Votes\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Votes/Mapper.php
+
+		-
+			message: '#^Class Tests\\Core\\HttpClient extends @final class GuzzleHttp\\Client\.$#'
+			identifier: class.extendsFinalByPhpDoc
+			count: 1
+			path: tests/Core/HttpClient.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Jwt\)\: Unexpected token "\\n     \*", expected ''\<'' at offset 83 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/Core/HttpClient.php
+
+		-
+			message: '#^Method Tests\\Core\\IntegrationTest\:\:resetUserId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^Method Tests\\Core\\IntegrationTest\:\:unsetUserId\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:getDb\(\)\)\: Unexpected token "\:\:", expected ''\<'' at offset 50 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^Property Tests\\Core\\IntegrationTest\:\:\$_http \(Tests\\Core\\HttpClient\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^Property Tests\\Core\\IntegrationTest\:\:\$_userId \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^Property Tests\\Core\\IntegrationTest\:\:\$backedUserId \(int\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: tests/Core/IntegrationTest.php
+
+		-
+			message: '#^Parameter \#1 \$cleanup of function xdebug_stop_code_coverage expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/Core/UnitTest.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: tests/IntegrationTests/CleanupTest.php
+
+		-
+			message: '#^Constant Tests\\IntegrationTests\\LocalesTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: tests/IntegrationTests/LocalesTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\IntegrationTests\\LocalesTest\:\:ACCESSIBLE_PAGES_PROVIDER with type array\<string\> is incompatible with value array\{array\{''/api/locales'', true\}\}\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/IntegrationTests/LocalesTest.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: tests/IntegrationTests/LocalesTest.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
+			identifier: property.notFound
+			count: 1
+			path: tests/IntegrationTests/McpReadOnlyToolsTest.php
+
+		-
+			message: '#^Constant Tests\\IntegrationTests\\OrganizationTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: tests/IntegrationTests/OrganizationTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\OrganizationTest\:\:postOneOrganization\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/IntegrationTests/OrganizationTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/IntegrationTests/OrganizationTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\IntegrationTests\\OrganizationTest\:\:ACCESSIBLE_PAGES_PROVIDER with type array\<array\<string\>\> is not subtype of value array\{array\{''/views/organizations'', true\}, array\{''/views/organizations'', false, true\}, array\{''/views…'', true\}, array\{''/views…'', false, true\}\}\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/IntegrationTests/OrganizationTest.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: tests/IntegrationTests/OrganizationTest.php
+
+		-
+			message: '#^Constant Tests\\IntegrationTests\\PublicPagesTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: tests/IntegrationTests/PublicPagesTest.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: tests/IntegrationTests/PublicPagesTest.php
+
+		-
+			message: '#^Binary operation "/" between \(float\|int\) and '' \. self\:\:TEST…'' results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Constant api not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Constant settings not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Dead catch \- GuzzleHttp\\Exception\\BadResponseException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Dead catch \- GuzzleHttp\\Exception\\ClientException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\SettingCrudTest\:\:getSettingsByEmptyDomain\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\SettingCrudTest\:\:getSettingsByEmptyDomainKey\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\SettingCrudTest\:\:rePostSettingTest1\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$response with type Slim\\Psr7\\Response is incompatible with native type GuzzleHttp\\Psr7\\Response\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$retSetting$#'
+			identifier: parameter.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$setting$#'
+			identifier: parameter.notFound
+			count: 1
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Parameter \#2 \$response of method Tests\\IntegrationTests\\SettingCrudTest\:\:assertJsonResponse\(\) expects GuzzleHttp\\Psr7\\Response, Psr\\Http\\Message\\ResponseInterface given\.$#'
+			identifier: argument.type
+			count: 2
+			path: tests/IntegrationTests/SettingCrudTest.php
+
+		-
+			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:setDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$response with type Slim\\Psr7\\Response is incompatible with native type GuzzleHttp\\Psr7\\Response\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$retSetting$#'
+			identifier: parameter.notFound
+			count: 2
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^Parameter \#1 \$data of class Settings\\Entity constructor expects array, Settings\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^Parameter \#2 \$response of method Tests\\IntegrationTests\\SettingTest\:\:assertJsonResponse\(\) expects GuzzleHttp\\Psr7\\Response, Psr\\Http\\Message\\ResponseInterface given\.$#'
+			identifier: argument.type
+			count: 2
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^Variable \$setting might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: tests/IntegrationTests/SettingTest.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$team$#'
+			identifier: parameter.notFound
+			count: 1
+			path: tests/IntegrationTests/SurveyTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 72 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/SurveyTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:checkInvalidOwnership\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:checkOneOwnership\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:checkOwnership\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:deleteOwnership\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:getOwnership1\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:getOwnership2\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:getOwnership3\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:postOneTeam\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:unsetOwnershipFavorite\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamOwnershipTest\:\:unsetOwnershipFavoriteWrongOwner\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$ownershipEntity OwnershipEntity\)\: Unexpected token "\$ownershipEntity", expected type at offset 9 on line 1$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 6
+			path: tests/IntegrationTests/TeamOwnershipTest.php
+
+		-
+			message: '#^Constant Tests\\IntegrationTests\\TeamTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamTest\:\:postOneTeam\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 84 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\IntegrationTests\\TeamTest\:\:ACCESSIBLE_PAGES_PROVIDER with type array\<array\<string\>\> is incompatible with value array\{array\{''/views/teams'', true\}, array\{''/views/teams'', false, true\}, array\{''/views/teams/new'', true\}, array\{''/views/teams/new'', false, true\}\}\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^Variable \$item in PHPDoc tag @var does not match assigned variable \$matchFound\.$#'
+			identifier: varTag.differentVariable
+			count: 1
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: tests/IntegrationTests/TeamTest.php
+
+		-
+			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:getResourceId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: tests/IntegrationTests/TeamTokenTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\TeamTokenTest\:\:postOneTeam\(\) has parameter \$name with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: tests/IntegrationTests/TeamTokenTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(Env\:\:isDev\(\) to check whether the delete is authorized\)\: Unexpected token "\:\:", expected ''\<'' at offset 62 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/TeamTokenTest.php
+
+		-
+			message: '#^Constant Tests\\IntegrationTests\\UserTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Dead catch \- GuzzleHttp\\Exception\\ClientException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:activateUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:activateUserFailDueToMissingPermissions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:createUserAgain\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:inactivateUser\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:logout\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:patchTheme\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:postUser\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:successfulAuth\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:unsuccessfulAuthDueToEmail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:unsuccessfulAuthDueToInactive\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:validateEmail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:validateEmailWrongEmail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:validateEmailWrongPassword\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\UserTest\:\:validateEmailWrongUuid\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\IntegrationTests\\UserTest\:\:ACCESSIBLE_PAGES_PROVIDER with type array\<array\<string\>\> is not subtype of value array\{array\{''/views/users'', true\}, array\{''/views/users'', false, true\}\}\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: tests/IntegrationTests/UserTest.php
+
+		-
+			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:getMessage\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: tests/IntegrationTests/VoteTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertNull\(\) with int and ''teammate_id must be…'' will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 1
+			path: tests/IntegrationTests/VoteTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(\\Tests\\IntegrationTests\\TeamTest\:\:postTeam\(\)\)\: Unexpected token "\:\:", expected ''\<'' at offset 106 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/VoteTest.php
+
+		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertNull\(\) with int and ''teammate_id must be…'' will always evaluate to false\.$#'
+			identifier: method.impossibleType
+			count: 2
+			path: tests/IntegrationTests/VoteUndoTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\VoteUndoTest\:\:undoAgainPostUsedToken\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/VoteUndoTest.php
+
+		-
+			message: '#^Method Tests\\IntegrationTests\\VoteUndoTest\:\:undoPostClosedSurvey\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/IntegrationTests/VoteUndoTest.php
+
+		-
+			message: '#^PHPDoc tag @use has invalid value \(\\Tests\\IntegrationTests\\TeamTest\:\:postTeam\(\)\)\: Unexpected token "\:\:", expected ''\<'' at offset 106 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: tests/IntegrationTests/VoteUndoTest.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: tests/IntegrationTests/VoteUndoTest.php
+
+		-
+			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
+			identifier: property.notFound
+			count: 2
+			path: tests/UnitTests/ChartGridTest.php
+
+		-
+			message: '#^Access to an undefined property Psr\\Http\\Server\\RequestHandlerInterface\:\:\$request\.$#'
+			identifier: property.notFound
+			count: 2
+			path: tests/UnitTests/OriginVerifyTest.php
+
+		-
+			message: '#^Method Tests\\UnitTests\\OwnershipTest\:\:checkOrganizationsOwners\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/UnitTests/OwnershipTest.php
+
+		-
+			message: '#^Method Tests\\UnitTests\\OwnershipTest\:\:checkTeamsOwners\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: tests/UnitTests/OwnershipTest.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: tests/UnitTests/OwnershipTest.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: tests/UnitTests/RoleTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\UnitTests\\TokenTest\:\:RESOURCE_ID with type string is incompatible with value 19750612\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/UnitTests/TokenTest.php
+
+		-
+			message: '#^PHPDoc tag @var for constant Tests\\UnitTests\\TokenTest\:\:TOKEN_ID with type string is incompatible with value 19750513\.$#'
+			identifier: classConstant.phpDocType
+			count: 1
+			path: tests/UnitTests/TokenTest.php
+
+		-
+			message: '#^Class Tests\\IntegrationTests\\UserTest constructor invoked with 0 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: tests/sandbox/post_user-unittest.php

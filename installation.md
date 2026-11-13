@@ -56,8 +56,19 @@ OK, but some tests were skipped!
 Tests: 305, Assertions: 1099, Skipped: 7.
 ```
 
+### Static analysis (PHPStan)
+```shell
+root@35d54aa167fb:/var/www/src# composer phpstan
+```
+Level 6 (`phpstan.neon`): the declared types checked, not yet the arrays' value types nor the generics. Today's errors
+are in `phpstan-baseline.neon`: only a new one fails, also in CI. Once errors are fixed (the typing tickets), the
+baseline is regenerated with `composer phpstan-baseline`, and its diff reviewed: it should only shrink.
+
+Both scripts first delete PHPStan's cache of the folder listings: with Docker Desktop's file sharing, the container
+doesn't see a folder's modification time change, so a file added or removed would go unseen.
+
 ### The tests in CI
-GitHub Actions runs them on every pull request and on `master` (`.github/workflows/tests.yml`): the dev images built,
+GitHub Actions runs them, then PHPStan, on every pull request and on `master` (`.github/workflows/tests.yml`): the dev images built,
 then `scripts/docker/docker-compose-ci.yml`, a stack thrown away after the run (no port, no volume) that readies the
 checkout (`logs/` writable, the skills' zips, `composer install`) and creates the database from `database.sql`, the
 demo data included. The pull request shows the result before its merge.
