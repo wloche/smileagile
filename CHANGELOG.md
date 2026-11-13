@@ -42,6 +42,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Security
 - [#1162]: AWS: the instance reachable only through CloudFront, its port open to CloudFront only and a secret header checked by the app; without the secret, the site in maintenance | security, DevOps
+- [#1172]: CVE-2026-123792 (`symfony/yaml`, dev only), GHSA-f4rf-6ghj-mhr6 (`mcp/sdk`), GHSA-6prc-h956-hxjq (`symfony/filesystem`), `mcp/sdk` 0.9.0 and Symfony's 8.1.11 | security, DevOps
 
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
@@ -971,6 +972,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1172]: https://github.com/wloche/team_happiness_service/issues/1172
 [#1169]: https://github.com/wloche/team_happiness_service/issues/1169
 [#1165]: https://github.com/wloche/team_happiness_service/issues/1165
 [#1162]: https://github.com/wloche/team_happiness_service/issues/1162
