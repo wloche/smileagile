@@ -56,6 +56,25 @@ OK, but some tests were skipped!
 Tests: 305, Assertions: 1099, Skipped: 7.
 ```
 
+### The tests in CI
+GitHub Actions runs them on every pull request and on `master` (`.github/workflows/tests.yml`): the dev images built,
+then `scripts/docker/docker-compose-ci.yml`, a stack thrown away after the run (no port, no volume) that readies the
+checkout (`logs/` writable, the skills' zips, `composer install`) and creates the database from `database.sql`, the
+demo data included. The pull request shows the result before its merge.
+- **Nothing secret**: the database's root password is drawn for the run, the app's is `database.sql`'s dev one. `Env.php`
+  switched to dev mode in the runner only
+- **A flaky test**: Actions → *Tests* → *Run workflow*, `runs`: the suite that many times in a row on one database
+- **Locally**, beside the dev stack, on a clean checkout (f.e. `git worktree add /tmp/ci HEAD`, its `Env.php` in dev mode):
+  ```shell
+  cd scripts/docker
+  export ROOT_DIR=/tmp/ci MYSQL_ROOT_PASSWORD=any
+  docker compose -p smileagile-ci -f docker-compose-ci.yml up -d --wait
+  docker compose -p smileagile-ci -f docker-compose-ci.yml exec -w /var/www/src smileagile-web-ci ./vendor/bin/phpunit --no-coverage
+  docker compose -p smileagile-ci -f docker-compose-ci.yml down -v
+  ```
+- **The minutes**: a private repository, GitHub Free's allowance ($12 a month, ~2,000 minutes on Linux); without a payment
+  method, the runs stop when it's used up
+
 ### Cloc
 ```shell
 root@35d54aa167fb:/var/www/src# composer cloc

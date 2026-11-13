@@ -1,0 +1,72 @@
+# The tests on every pull request and on master: the dev stack's images, a database created from database.sql
+# (scripts/docker/docker-compose-ci.yml, also runnable locally), then phpunit. Nothing secret: the database's root
+# password is drawn for the run, the app's is database.sql's dev one.
+# Run by hand (Actions, "Run workflow"), the suite runs several times in a row: a flaky test's hunt.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: The suite run that many times in a row
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run in progress
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ROOT_DIR: ${{ github.workspace }}
+      COMPOSE: docker compose -p smileagile-ci -f scripts/docker/docker-compose-ci.yml
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Dev mode (Env.php, in the runner only)
+        run: |
+          sed -i 's/DEPLOYED_ENV = self::_PROD;/DEPLOYED_ENV = self::_DEV;/' src/classes/Core/Env.php
+          grep -q 'DEPLOYED_ENV = self::_DEV;' src/classes/Core/Env.php
+
+      - name: Images (as make dev_image)
+        working-directory: scripts/docker
+        run: |
+          docker build --pull -t smileagile/php-8.4-apache:8.4 - < images/Dockerfile-php-8.4-apache
+          docker build -t smileagile/webapp-dev:8.4 -f images/Dockerfile-webapp-dev .
+
+      - name: Start (the dependencies, the database)
+        run: |
+          password=$(openssl rand -hex 16)
+          echo "::add-mask::$password"
+          echo "MYSQL_ROOT_PASSWORD=$password" >> "$GITHUB_ENV"
+          MYSQL_ROOT_PASSWORD=$password $COMPOSE up -d --wait --wait-timeout 600
+
+      - name: Tests
+        env:
+          RUNS: ${{ inputs.runs || 1 }}
+        run: |
+          for i in $(seq 1 "$RUNS"); do
+            echo "::group::Run $i of $RUNS"
+            $COMPOSE exec -T -w /var/www/src smileagile-web-ci ./vendor/bin/phpunit --no-coverage --colors=never --display-skipped
+            echo "::endgroup::"
+          done
+
+      - name: Logs
+        if: failure()
+        run: |
+          $COMPOSE logs --no-color --tail 200
+          tail -n 200 logs/app2.log || true
+
+      - name: Stop
+        if: always()
+        run: $COMPOSE down -v
