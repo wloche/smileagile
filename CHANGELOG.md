@@ -43,6 +43,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1116]: UAT: the release zip runs again in its Docker stack (`make uat_image`, `make uat`), the version from Env.php, its credentials outside the repository; the tests check the skills' zips as served | bug, DevOps
 - [#1169]: UAT: the version from the last Git tag, as the release zip (`TAG=` for another), the app's database password from the env file; a legal pages' test right on a release too | bug, DevOps
 - [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
+- [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
 
 ### Security
 - [#1162]: AWS: the instance reachable only through CloudFront, its port open to CloudFront only and a secret header checked by the app; without the secret, the site in maintenance | security, DevOps
