@@ -1,0 +1,61 @@
+# --- Docker compose file for the tests in CI (.github/workflows/tests.yml) --
+# The dev image on the checked-out project, a database created from scripts/database/database.sql at each start; no
+# port, no volume: thrown away after the run. Also runs locally, beside the dev stack:
+#   ROOT_DIR=<a clean checkout> MYSQL_ROOT_PASSWORD=<any> docker compose -p smileagile-ci -f docker-compose-ci.yml up -d
+# The checkout's Env.php in dev mode (DEPLOYED_ENV = self::_DEV); vendor/ installed at the start
+
+services:
+
+  smileagile-db-ci:
+    image: mysql:8.4
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?the database's root password, any (the workflow draws one)}
+    # Ready once it listens on TCP (the entrypoint's first server, its initialization, doesn't)
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--host=127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    networks:
+      - smileagile-network-ci
+
+  smileagile-web-ci:
+    image: smileagile/webapp-dev:8.4
+    environment:
+      - RDS_HOSTNAME=smileagile-db-ci
+      - RDS_USERNAME=thUser
+      # database.sql's own, the dev one (docker-compose-dev.yml)
+      - RDS_PASSWORD=MySDB4TH
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - ${ROOT_DIR:?the checked-out project}:/var/www/src
+    # A fresh checkout readied as the dev stack's: logs/ (the app's log, the tests' coverage, the dev emails) and the
+    # team pictures writable by Apache (www-data, the checkout is the runner's user's), the skills' zips built; the
+    # dependencies (composer.lock, the tests' included); the database created (database.sql, its demo data included);
+    # then Apache
+    command: >
+      bash -c "mkdir -p logs/coverages public/assets/images/teams
+      && chmod -R a+rwX logs public/assets/images/teams
+      && scripts/source/skills-zip.sh public/assets/skills
+      && composer install --no-interaction --no-progress
+      && export MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\"
+      && mysql --host=smileagile-db-ci --user=root < scripts/database/database.sql
+      && unset MYSQL_PWD
+      && apache2-foreground"
+    # Ready once the app answers with its database (/health)
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 120s
+      retries: 60
+    networks:
+      - smileagile-network-ci
+    depends_on:
+      smileagile-db-ci:
+        condition: service_healthy
+
+networks:
+  smileagile-network-ci:
+    driver: bridge
