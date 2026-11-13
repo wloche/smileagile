@@ -26,6 +26,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1132]: Security: a contact for the vulnerability reports, /.well-known/security.txt | security, enhancement
 - [#1133]: MCP directory: a reviewer account with sample data, the example prompts | MCP, documentation
 - [#1140]: Admin: reset the directory reviewer's data from the app | MCP, enhancement
+- [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
 
 ### Changed
 - [#1134]: Users: a Google sign-up from an AI assistant's connection, active at once; the daily limits lowered | users, onboarding, MCP
@@ -982,6 +983,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1152]: https://github.com/wloche/team_happiness_service/issues/1152
 [#1144]: https://github.com/wloche/team_happiness_service/issues/1144
 [#1143]: https://github.com/wloche/team_happiness_service/issues/1143
+[#1142]: https://github.com/wloche/team_happiness_service/issues/1142
 [#1140]: https://github.com/wloche/team_happiness_service/issues/1140
 [#1136]: https://github.com/wloche/team_happiness_service/issues/1136
 [#1135]: https://github.com/wloche/team_happiness_service/issues/1135
