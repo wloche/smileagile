@@ -1,21 +1,20 @@
 <?php
 /**
- * Minify the JS
- *
- * @uses https://github.com/yui/yuicompressor/releases
+ * Minify the JS, locally (terser, Scripts\JsMinifier)
  *
  * @package Tools
  */
 
 require __DIR__ . '/../../vendor/autoload.php';
 
-//try {
-//    Scripts\YuiCompressor::check();
-//} catch (\RuntimeException $e) {
-//    die($e->getMessage());
-//}
+try {
+    Scripts\JsMinifier::check();
+} catch (\RuntimeException $e) {
+    echo $e->getMessage() . "\n";
+    exit(1);
+}
 
-// iterate over all CSS
+// iterate over all JS
 
 $tplDir = realpath(__DIR__ . '/../../public/assets/js');
 foreach (new RecursiveDirectoryIterator($tplDir) as $file)
@@ -49,8 +48,6 @@ foreach (new RecursiveDirectoryIterator($tplDir) as $file)
 
 //    echo $file->getRealPath() . ' | ' . $file->getBasename($file->getExtension()) . ' | ' . $file->getExtension() . ' | ' . "\n";
     echo $file->getFilename() . ": to be minified and copy\n";
-//    $miniFile = Scripts\YuiCompressor::minify($file);
-
     try {
         $miniFile = Scripts\JsMinifier::minify($file);
     } catch (\RuntimeException $e) {

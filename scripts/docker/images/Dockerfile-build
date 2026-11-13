@@ -22,5 +22,8 @@ CMD rm -f /root/.gitconfig; touch /root/.gitconfig
 
 RUN apt install -y default-jre
 
+# The JavaScript minified locally (scripts/source/minify_js.php), terser's version pinned
+RUN apt install -y nodejs npm && npm install -g terser@5.51.2
+
 ENTRYPOINT ["./scripts/source/release.sh"]
 #ENTRYPOINT ["./scripts/docker/images/params.sh"]
