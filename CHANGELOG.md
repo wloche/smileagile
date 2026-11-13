@@ -42,7 +42,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Security
 - [#1162]: AWS: the instance reachable only through CloudFront, its port open to CloudFront only and a secret header checked by the app; without the secret, the site in maintenance | security, DevOps
-- [#1172]: CVE-2026-123792 (`symfony/yaml`, dev only), GHSA-f4rf-6ghj-mhr6 (`mcp/sdk`), GHSA-6prc-h956-hxjq (`symfony/filesystem`): the dependencies updated, `mcp/sdk` 0.9.0 and Symfony's 8.1.11; on `/mcp`, a browser's `Origin` one of the allowed hosts on its default port | security, DevOps
+- [#1172]: CVE-2026-123792 (`symfony/yaml`, dev only), GHSA-f4rf-6ghj-mhr6 (`mcp/sdk`), GHSA-6prc-h956-hxjq (`symfony/filesystem`), `mcp/sdk` 0.9.0 and Symfony's 8.1.11 | security, DevOps
 
 ## [1.7.x] - 2026-10-28
 Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
