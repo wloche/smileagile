@@ -11,9 +11,10 @@ die() {
 
 cd "$(dirname "$0")" || die "Cannot change dir"
 
+# The folders deleted, not their files: a glob over thousands of coverage files exceeds the command line
 echo "Erasing any previous reports and logs"
-rm -f  ../../logs/coverages/*.json  || die "Cannot delete logs/coverages/*.json"
-rm -rf ../../docs/coverage-report/* || die "Cannot delete docs/coverage-report"
+rm -rf ../../logs/coverages         || die "Cannot delete logs/coverages"
+rm -rf ../../docs/coverage-report   || die "Cannot delete docs/coverage-report"
 rm -f  ../../docs/coverage.xml      || die "Cannot delete coverage.xml"
 
 mkdir -p ../../logs/coverages       || die "Cannot create ~/logs/coverages"
