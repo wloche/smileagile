@@ -513,6 +513,9 @@ locale -a | grep -E "de_DE|es_ES|fr_FR|hi_IN|ru_RU|sr_RS|te_IN"
 ```bash
 curl -s http://localhost/health
 ```
+```bash
+composer --version
+```
 
 | Check | Expected | If not |
 |---|---|---|
@@ -520,6 +523,7 @@ curl -s http://localhost/health
 | `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
 | `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
 | `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
+| `composer --version` | Composer 2, Elastic Beanstalk's: it installs `vendor/` at each deploy (`composer_options` in `.ebextensions/02_php-settings.config`: `--no-dev --optimize-autoloader`), not our images' (pinned there) | An old one: a newer platform version (step 2.4); `composer diagnose` audits its own dependencies |
 | Emails | A "Forgotten password" email arrives | See *Emails* below |
 
 **Missing locales.** gettext only translates languages whose system locale is installed. On Amazon Linux 2023, add `.ebextensions/05_locales.config` to the project (then tag and build a new release):
