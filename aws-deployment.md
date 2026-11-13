@@ -498,7 +498,7 @@ Then, with the instance ID from step 1.2:
 ```bash
 aws ssm start-session --target <instance-id>
 ```
-(Alternative: `eb ssh`, if the environment has an EC2 key pair.)
+(Alternative: `eb ssh`, if the environment has an EC2 key pair: it opens port 22 for its session only, see 12.1.)
 
 On the instance:
 ```bash
@@ -1191,7 +1191,12 @@ Keep the instance's security group's inbound rules, to compare after the deploy:
 SG=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=*AWSEBSecurityGroup*" --query "SecurityGroups[0].GroupId" --output text)
 aws ec2 describe-security-groups --group-ids $SG --query "SecurityGroups[0].IpPermissions" --output json > ~/smileagile-sg-before.json
 ```
-`.ebextensions/10_security-group.config` sets the group's inbound list: a rule there (f.e. SSH, port 22) that isn't in the config file may be removed at the deploy. Add the ones to keep to the file first, and compare after (12.5).
+`.ebextensions/10_security-group.config` sets the group's inbound list: a rule there that isn't in the config file may be removed at the deploy. Add the ones to keep to the file first, and compare after (12.5).
+
+**SSH (port 22) stays out of the config file**: in it, the port would be open for good. A shell on the instance:
+Session Manager, without any port (step 2.8); or `eb ssh`, which opens port 22 for its session only and closes it after
+(`--keep_open` to keep it). The rule Elastic Beanstalk adds for the environment's key pair (`0.0.0.0/0`) may still be
+there after the deploy: it's managed by Elastic Beanstalk, not by the config file.
 
 The prefix list's ID, as in the config file (`pl-3b927c52`); if not, fix the file:
 ```bash
@@ -1220,7 +1225,7 @@ Then deploy the version (step 2.7): the app checks the header, the deploy applie
 | `curl -s https://www.smileagile.io/health` | `"is_under_maintenance":false`, `"maintenance_reason":null` |
 | Log in, vote, the MCP connector (claude.ai or Claude Code) | Work: CloudFront sends the header |
 | *The direct request* (12.1, with the forged headers) | `000` after 10 seconds: the port is closed |
-| `aws ec2 describe-security-groups --group-ids $SG --query "SecurityGroups[0].IpPermissions"` | Port 80 from the prefix list only; the other rules kept compared to `~/smileagile-sg-before.json` |
+| `aws ec2 describe-security-groups --group-ids $SG --query "SecurityGroups[0].IpPermissions"` | Port 80 from the prefix list only; compared to `~/smileagile-sg-before.json`, port 22 gone or Elastic Beanstalk's key pair rule (12.1) |
 | The secret alone, the port opened for a minute to your address (EC2 console, then remove the rule): *the direct request* | `403` `Forbidden`: the app refuses it without the header |
 | An environment update (f.e. `eb setenv` of another variable), then the security group again | The same rules: Elastic Beanstalk applies the config file at each update |
 
@@ -1246,5 +1251,5 @@ Deploy the previous version (step 6): without the config file, the security grou
 | The site in maintenance, `/health`: `"maintenance_reason":"origin_secret_missing"` | `ORIGIN_VERIFY_SECRET` not set, or shorter than 32 characters | 12.4 |
 | CloudFront `504` (*the origin didn't respond*) | The security group refuses CloudFront: a wrong prefix list | 12.1: the prefix list's ID in `.ebextensions/10_security-group.config` |
 | The deploy fails on the security group (`The maximum number of rules per security group has been reached`) | The prefix list's weight and the other rules over the quota | Fewer rules in the config file, or a higher quota (Service Quotas, *Inbound or outbound rules per security group*) |
-| `eb ssh` times out after the deploy | The SSH rule wasn't in the config file | Add it there (12.1), deploy again |
+| `eb ssh` times out after the deploy | Port 22 closed, and `eb ssh` didn't open it (an older EB CLI, or its rule refused by the rules quota) | Session Manager instead (step 2.8); or `eb ssh` with an up-to-date EB CLI. Not a rule in the config file (12.1) |
 
