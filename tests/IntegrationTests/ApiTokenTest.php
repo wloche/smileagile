@@ -226,8 +226,8 @@ class ApiTokenTest extends IntegrationTest
     }
 
     /**
-     * Over the limit: a JSON-RPC error for the request (HTTP 200), what happened and when to retry; a notification, a
-     * 429; a batch, an error per request
+     * Over the limit: a JSON-RPC error for the request (HTTP 200), what happened and when to retry; a notification or a
+     * batch, a 429
      */
     #[Test]
     public function mcpRateLimitOver(): void
@@ -256,13 +256,55 @@ class ApiTokenTest extends IntegrationTest
             $this->assertStringContainsString('Rate limit reached', self::jsonRpc($notification)['error']['message']);
             $this->assertNotEmpty($notification->getHeaderLine('Retry-After'));
 
+            //--- A batch (MCP dropped them): no request to answer, as a notification
             $batch = $this->mcp($token['token'], [
                 ['jsonrpc' => '2.0', 'id' => 'a', 'method' => 'tools/list'],
-                ['jsonrpc' => '2.0', 'method' => 'notifications/initialized'],
                 ['jsonrpc' => '2.0', 'id' => 7, 'method' => 'ping'],
             ]);
-            $this->assertEquals(StatusCodeInterface::STATUS_OK, $batch->getStatusCode());
-            $this->assertSame(['a', 7], array_column(self::jsonRpc($batch), 'id'));
+            $this->assertEquals(StatusCodeInterface::STATUS_TOO_MANY_REQUESTS, $batch->getStatusCode());
+            $this->assertArrayNotHasKey('id', self::jsonRpc($batch));
+            $this->assertNotEmpty($batch->getHeaderLine('Retry-After'));
+        } finally {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        }
+    }
+
+    /**
+     * A session belongs to the access that opened it: another access of the same user gets a 404 on it (the client then
+     * opens its own); its own access goes on
+     */
+    #[Test]
+    public function mcpSessionBoundToItsAccess(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest session owner');
+        $other = $this->createOneToken('ApiTokenTest session other');
+        try {
+            $sessionId = $this->mcp($token['token'], $this->initializeMessage())->getHeaderLine('Mcp-Session-Id');
+            $this->assertNotEmpty($sessionId);
+            $ping = ['jsonrpc' => '2.0', 'id' => 2, 'method' => 'ping'];
+
+            $this->assertEquals(StatusCodeInterface::STATUS_NOT_FOUND, $this->mcp($other['token'], $ping, $sessionId)->getStatusCode(), 'Another access');
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $this->mcp($token['token'], $ping, $sessionId)->getStatusCode(), 'Its access');
+        } finally {
+            $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+            $this->getHttp()->delete(self::URI . '/' . $other['api_token_id']);
+        }
+    }
+
+    /**
+     * A batch is refused (MCP dropped them in 2025-06-18): -32600, HTTP 400
+     */
+    #[Test]
+    public function mcpBatchRefused(): void
+    {
+        $token = $this->createOneToken('ApiTokenTest batch');
+        try {
+            $response = $this->mcp($token['token'], [
+                ['jsonrpc' => '2.0', 'id' => 'a', 'method' => 'ping'],
+                ['jsonrpc' => '2.0', 'id' => 'b', 'method' => 'ping'],
+            ]);
+            $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $response->getStatusCode());
+            $this->assertSame(-32600, self::jsonRpc($response)['error']['code']);
         } finally {
             $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
         }

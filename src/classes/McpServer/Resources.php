@@ -9,7 +9,7 @@ namespace McpServer;
 
 use Core\Settings;
 use League\HTMLToMarkdown\HtmlConverter;
-use Mcp\Exception\ResourceNotFoundException;
+use Mcp\Server\Exception\ResourceNotFoundException;
 use Mcp\Schema\Annotations;
 use Mcp\Schema\Enum\Role;
 use Mcp\Server\Builder;

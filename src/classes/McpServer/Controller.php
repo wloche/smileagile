@@ -9,7 +9,7 @@ namespace McpServer;
 
 use Core\Env;
 use Mcp\Schema\Icon;
-use Mcp\Server;
+use Mcp\Server\Server;
 use Mcp\Server\Session\FileSessionStore;
 use Mcp\Server\Transport\Http\Middleware\CorsMiddleware;
 use Mcp\Server\Transport\Http\Middleware\DnsRebindingProtectionMiddleware;
@@ -99,6 +99,11 @@ class Controller extends \Core\Controller
         // Origin, one of them over https or http (same-origin requests always pass)
         $hosts = Env::getRelaxedHosts();
         $origins = array_merge(...array_map(fn (string $host) => ["https://$host", "http://$host"], $hosts));
+        // A session belongs to the access that opened it (a personal access token or an OAuth connection, its api_token
+        // row): another access on it gets a 404
+        if ($apiToken instanceof \ApiTokens\Entity) {
+            $request = $request->withAttribute(StreamableHttpTransport::PRINCIPAL_ATTRIBUTE, 'api_token:' . $apiToken->getId());
+        }
         $transport = new StreamableHttpTransport(
             $request,
             $responseFactory,

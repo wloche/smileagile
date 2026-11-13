@@ -24,7 +24,7 @@
         "phpmyadmin/twig-i18n-extension": "^5.0",
         "jimtools/jwt-auth": "^3.0",
         "meyfa/php-svg": "^0.16.1",
-        "mcp/sdk": "^0.9.0",
+        "mcp/sdk": "^0.10.0",
         "league/html-to-markdown": "^5.1",
         "league/oauth2-server": "^9.4",
         "firebase/php-jwt": "^7.2",

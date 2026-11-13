@@ -36,6 +36,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1143]: Build: the JavaScript minified locally (terser), no longer through an online service | security, DevOps
 - [#1165]: Dependencies: the abandoned `tuupola/slim-basic-auth`, unused, removed | DevOps
 - [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
+- [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
 
 ### Fixed
 - [#1116]: UAT: the release zip runs again in its Docker stack (`make uat_image`, `make uat`), the version from Env.php, its credentials outside the repository; the tests check the skills' zips as served | bug, DevOps
@@ -974,6 +975,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1173]: https://github.com/wloche/team_happiness_service/issues/1173
 [#1172]: https://github.com/wloche/team_happiness_service/issues/1172
 [#1169]: https://github.com/wloche/team_happiness_service/issues/1169
 [#1165]: https://github.com/wloche/team_happiness_service/issues/1165
