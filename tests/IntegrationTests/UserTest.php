@@ -569,8 +569,18 @@ class UserTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
 
-        $this->assertEquals('deleted', $client->getCookieJar()->getCookieByName('token')->getValue());
-        $this->assertEquals('deleted', $client->getCookieJar()->getCookieByName('lang')->getValue());
+        //--- The cookies expired by the response, so removed from the client's jar (Guzzle drops an expired cookie)
+        $setCookies = [];
+        foreach ($response->getHeader('Set-Cookie') as $header) {
+            $cookie = \GuzzleHttp\Cookie\SetCookie::fromString($header);
+            $setCookies[$cookie->getName()] = $cookie;
+        }
+        foreach (['token', 'lang'] as $name) {
+            $this->assertArrayHasKey($name, $setCookies, "$name: set by the logout");
+            $this->assertEquals('deleted', $setCookies[$name]->getValue(), $name);
+            $this->assertTrue($setCookies[$name]->isExpired(), "$name: expired");
+            $this->assertNull($client->getCookieJar()->getCookieByName($name), "$name: no longer in the jar");
+        }
 
         $this->resetUserId();
     }

@@ -1,8 +1,9 @@
 {
+    "license": "proprietary",
     "require": {
-        "slim/slim": "*",
-        "slim/psr7": "*",
-        "monolog/monolog": "*",
+        "slim/slim": "^4.15",
+        "slim/psr7": "^1.8",
+        "monolog/monolog": "^3.12",
         "ext-gd": "*",
         "ext-json": "*",
         "php": "^8.4",

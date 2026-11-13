@@ -37,8 +37,8 @@ RUN a2enmod headers expires rewrite
 #RUN echo "zend_extension=$(find /usr/local/lib/php/extensions/ -name xdebug.so)" > /usr/local/etc/php/conf.d/xdebug.iniOLD
 #RUN docker-php-ext-enable xdebug
 
-# Install Composer
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+# Install Composer, its version pinned: a cached composer:2 stays old (composer diagnose audits its own dependencies)
+COPY --from=composer:2.11 /usr/bin/composer /usr/local/bin/composer
 # Set working directory to web files
 WORKDIR /var/www/src/
 

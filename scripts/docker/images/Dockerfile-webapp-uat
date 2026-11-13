@@ -24,7 +24,8 @@ RUN php -r 'require "src/classes/Core/Env.php"; exit(\Core\Env::isUat() ? 0 : 1)
     || (echo "smileagile-${APP_VERSION}-uat.zip isn't a UAT build: make build -- -f uat" && exit 1)
 # The tested versions (composer.lock), the tests' ones too: the zip's composer.json has no require-dev, its lock has
 # them (composer warns the lock isn't up to date with composer.json)
-RUN composer install --no-interaction
+# The classmap built, as Elastic Beanstalk's deploy (.ebextensions/02_php-settings.config)
+RUN composer install --no-interaction --optimize-autoloader
 
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini

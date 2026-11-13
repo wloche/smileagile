@@ -7,6 +7,8 @@
 ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 # Exported for docker compose, see `${ROOT_DIR}` in scripts/docker/docker-compose-dev.yml
 export ROOT_DIR
+# The base images built with --pull: php:${PHP_VERSION}-apache's latest patch (as Elastic Beanstalk's managed updates), not a
+# cached one
 PHP_VERSION=8.4
 # The tag the UAT tests: the last one, as release.sh builds (make build -- -f uat); another: make build -- -f uat -t <tag>,
 # then make uat_image TAG=<tag>
@@ -59,7 +61,7 @@ dev_db_shell:
 dev_image:
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
+	docker build --pull -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
 	DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-dev:${PHP_VERSION} -f images/Dockerfile-webapp-dev .
 
 
@@ -102,7 +104,7 @@ ifeq ("$(wildcard ${UAT_ENV_FILE})","")
 	$(error "missing ${UAT_ENV_FILE} file containing MYSQL_ROOT_PASSWORD and RDS_PASSWORD (installation.md)")
 endif
 	cd "${ROOT_DIR}/scripts/docker/"; \
-	docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
+	docker build --pull -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < images/Dockerfile-php-${PHP_VERSION}-apache; \
 	${DOCKER_COMPOSE} -p smileagile-uat -f docker-compose-uat.yml build smileagile-web-uat
 
 
@@ -122,7 +124,7 @@ endif
 image_build:
 	# Creating the image for build
 	cd "${ROOT_DIR}/scripts/docker/images/"; \
-    docker build -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
+    docker build --pull -t smileagile/php-${PHP_VERSION}-apache:${PHP_VERSION} - < Dockerfile-php-${PHP_VERSION}-apache; \
     DOCKER_BUILDKIT=1 docker build -t smileagile/build:${PHP_VERSION} - < Dockerfile-build
 
 clean:
