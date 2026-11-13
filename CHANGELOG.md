@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.8.x] - 2026-11-02
+## [1.8.x] - 2026-11-13
 Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
 > - [#1130]: The MCP server, ready for Anthropic's software directory
 > - [#1152]: Continuous cleanup, the technical debt
