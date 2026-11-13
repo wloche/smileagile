@@ -7,7 +7,7 @@
 
 namespace McpServer;
 
-use Mcp\Exception\PromptGetException;
+use Mcp\Server\Exception\PromptGetException;
 use Mcp\Server\Builder;
 
 /**

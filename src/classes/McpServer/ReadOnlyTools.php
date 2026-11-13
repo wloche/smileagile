@@ -8,7 +8,7 @@
 namespace McpServer;
 
 use Auth\Acl;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Exception\ToolCallException;
 use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Builder;
 use PDO;

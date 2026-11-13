@@ -95,7 +95,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     /**
      * Over the rate limit: what happened and when to retry, as a JSON-RPC error. A JSON-RPC request gets it for its id,
      * as any other error (HTTP 200): the AI client hands it to the assistant, where a 429 may only fail the transport;
-     * anything else (a notification, GET, DELETE) gets a 429
+     * anything else (a notification, a batch, GET, DELETE) gets a 429
      *
      * @param ServerRequestInterface $request
      * @param int $retryAfter Seconds
@@ -110,23 +110,15 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
             $retryAfter
         );
 
-        //--- The requests of the body (a batch: each of them), a notification and a response have no id to answer
-        $body = json_decode((string) $request->getBody(), true);
-        $batch = is_array($body) && array_is_list($body);
-        $messages = $batch ? $body : [$body];
-        $errors = [];
-        foreach ($messages as $message) {
-            if (is_array($message) && isset($message['method']) && (is_string($message['id'] ?? null) || is_int($message['id'] ?? null))) {
-                $errors[] = new JsonRpcError($message['id'], JsonRpcError::SERVER_ERROR, $text, ['retry_after' => $retryAfter]);
-            }
-        }
+        //--- A request has an id to answer; a notification, a response or a batch (refused by the SDK: MCP dropped them)
+        // doesn't
+        $message = json_decode((string) $request->getBody(), true);
+        $id = is_array($message) && isset($message['method']) && (is_string($message['id'] ?? null) || is_int($message['id'] ?? null))
+            ? $message['id']
+            : null;
 
-        $response = (new \Slim\Psr7\Factory\ResponseFactory())->createResponse($errors ? 200 : 429);
-        $response->getBody()->write(json_encode(match (true) {
-            $errors === [] => new JsonRpcError(null, JsonRpcError::SERVER_ERROR, $text, ['retry_after' => $retryAfter]),
-            $batch => $errors,
-            default => $errors[0],
-        }));
+        $response = (new \Slim\Psr7\Factory\ResponseFactory())->createResponse($id !== null ? 200 : 429);
+        $response->getBody()->write(json_encode(new JsonRpcError($id, JsonRpcError::SERVER_ERROR, $text, ['retry_after' => $retryAfter])));
 
         return $response
             ->withHeader('Content-Type', 'application/json')

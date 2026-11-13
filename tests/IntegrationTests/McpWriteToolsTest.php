@@ -10,7 +10,7 @@ namespace Tests\IntegrationTests;
 use Core\Env;
 use McpServer\Access;
 use McpServer\WriteTools;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Exception\ToolCallException;
 use Tests\Core\IntegrationTest;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;

@@ -9,7 +9,7 @@ namespace McpServer;
 
 use ApiTokens\Entity as ApiToken;
 use Core\Settings;
-use Mcp\Exception\ToolCallException;
+use Mcp\Server\Exception\ToolCallException;
 use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Builder;
 use PDO;
