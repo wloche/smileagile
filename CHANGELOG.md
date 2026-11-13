@@ -19,6 +19,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.8.x] - 2026-11-02
 Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
 > - [#1130]: The MCP server, ready for Anthropic's software directory
+> - [#1152]: Continuous cleanup, the technical debt
 
 ### Added
 - [#1131]: MCP: the tools' title in their annotations | MCP, enhancement
@@ -31,6 +32,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1135]: MCP: the rate limit's error, a JSON-RPC error with its retry delay; 60 requests a minute | MCP, security, enhancement
 - [#1136]: Documentation: refresh the README | documentation
 - [#1159]: Legal pages: a table of contents on the left, as the documentation's; the footer without the old logo, the emails' without quotes | UX, documentation
+- [#1143]: Build: the JavaScript minified locally (terser), no longer through an online service | security, DevOps
 - [#1165]: Dependencies: the abandoned `tuupola/slim-basic-auth`, unused, removed | DevOps
 
 ### Fixed
@@ -974,6 +976,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1162]: https://github.com/wloche/team_happiness_service/issues/1162
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
 [#1158]: https://github.com/wloche/team_happiness_service/issues/1158
+[#1152]: https://github.com/wloche/team_happiness_service/issues/1152
+[#1143]: https://github.com/wloche/team_happiness_service/issues/1143
 [#1140]: https://github.com/wloche/team_happiness_service/issues/1140
 [#1136]: https://github.com/wloche/team_happiness_service/issues/1136
 [#1135]: https://github.com/wloche/team_happiness_service/issues/1135
