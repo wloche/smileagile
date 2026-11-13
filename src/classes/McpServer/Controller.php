@@ -95,6 +95,10 @@ class Controller extends \Core\Controller
 
         $responseFactory = new ResponseFactory();
         $streamFactory = new StreamFactory();
+        // Default allow list is localhost only: same hosts as the JWT middleware (incl. www.smileagile.io); a browser's
+        // Origin, one of them over https or http (same-origin requests always pass)
+        $hosts = Env::getRelaxedHosts();
+        $origins = array_merge(...array_map(fn (string $host) => ["https://$host", "http://$host"], $hosts));
         $transport = new StreamableHttpTransport(
             $request,
             $responseFactory,
@@ -102,8 +106,7 @@ class Controller extends \Core\Controller
             null,
             [
                 new CorsMiddleware(),
-                // Default allow list is localhost only: same hosts as the JWT middleware (incl. www.smileagile.io)
-                new DnsRebindingProtectionMiddleware(Env::getRelaxedHosts(), $responseFactory, $streamFactory),
+                new DnsRebindingProtectionMiddleware(allowedHosts: $hosts, allowedOrigins: $origins, responseFactory: $responseFactory, streamFactory: $streamFactory),
             ]
         );
 

@@ -119,6 +119,31 @@ class McpReadOnlyToolsTest extends IntegrationTest
     }
 
     /**
+     * DNS rebinding: a browser's Origin, one of the allowed hosts (Env::getRelaxedHosts()) over https or http, on its
+     * default port; another origin, or another Host, gets a 403
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function browserOrigins(array $fixtures): void
+    {
+        $ping = static fn (array $headers) => (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))->post('/mcp', [
+            'headers' => $headers + ['Accept' => 'application/json, text/event-stream', 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . $fixtures['token']['token']],
+            'body'    => json_encode(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize', 'params' => ['protocolVersion' => self::$mcpProtocolVersion, 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => self::NAME, 'version' => '0']]]),
+        ])->getStatusCode();
+
+        $domain = \Core\Settings::getInstance()->host->domain_name;
+        foreach (['', 'http://localhost', 'https://localhost', 'http://127.0.0.1', "https://$domain"] as $origin) {
+            $this->assertEquals(200, $ping($origin === '' ? [] : ['Origin' => $origin]), $origin ?: 'No Origin');
+        }
+        foreach (['https://evil.example', 'http://localhost:6274', "https://$domain.evil.example"] as $origin) {
+            $this->assertEquals(403, $ping(['Origin' => $origin]), $origin);
+        }
+        $this->assertEquals(403, $ping(['Host' => 'evil.example']), 'Another Host');
+    }
+
+    /**
      * The tools: described, with an input schema, read-only
      *
      * @param array $fixtures

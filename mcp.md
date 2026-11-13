@@ -14,7 +14,7 @@ SmileAgile exposes an [MCP](https://modelcontextprotocol.io) server, so an AI as
 | Transport | Streamable HTTP, plain JSON responses (no long-lived streams) |
 | Protocol | `2025-11-25` (`initialize` handshake) and the stateless `2026-07-28` revision |
 | Authentication | `Authorization: Bearer …`: a [personal access token](#personal-access-tokens) (`sa_…`), or an [OAuth](#oauth-web-connectors) access token for the web connectors; not the login JWT, nor the `token` cookie |
-| Library | Official PHP SDK [`mcp/sdk`](https://github.com/modelcontextprotocol/php-sdk) `^0.8.1` (PHP Foundation + Symfony) |
+| Library | Official PHP SDK [`mcp/sdk`](https://github.com/modelcontextprotocol/php-sdk) `^0.9.0` (PHP Foundation + Symfony) |
 | Server description | At `initialize` (`McpServer\Controller`): a `title` and a `description` (shown by the AI clients, f.e. on a connector's card), the logo as `icons`, the MCP step by step page as `websiteUrl`; and `instructions` for the assistant (the rules: aggregated results, comments as untrusted text, ask before a change, the prompts) |
 | Tools' titles | A `title` on each tool, and the same in its `annotations` (with its hints): the spec reads it on the tool, older clients and Anthropic's directory in the annotations (`McpServer\AddsTools`) |
 
@@ -253,7 +253,7 @@ docker run --rm --network container:smileagile-web-dev node:current npx -y @mode
 ## Security
 - **ACL**: the `mcp.canUse` privilege, granted to `TEAMS.OWNER` and `ORGANIZATIONS.OWNER` on the `null` resource (route level, as `locales.canRead`): a user without these roles gets a `403`. The tools then check the ownership of what they read.
 - **No valid token**: `401` JSON (not the redirect to the login page of the views).
-- **DNS rebinding / CORS**: the SDK middlewares, the allowed hosts are `Env::getRelaxedHosts()` (incl. `www.smileagile.io`; the SDK default is localhost only). A foreign `Origin` gets a `403`.
+- **DNS rebinding / CORS**: the SDK middlewares, the allowed hosts are `Env::getRelaxedHosts()` (incl. `www.smileagile.io`; the SDK default is localhost only). A browser's `Origin`: one of these hosts over https or http, on its default port, or the same origin; any other (f.e. `http://localhost:6274`) gets a `403`.
 - **Personal access tokens or OAuth access tokens** on `/mcp` (see [OAuth](#oauth-web-connectors)): the login JWT and the `token` cookie get a `401`.
 - **Only the SHA-256 hash** of a token is stored (`api_token.token_hash`), plus its first characters to recognize it. Tokens start with `sa_`.
 - **Checked on every request**: unknown, revoked or expired → `401`. The expiration is compared in the database (`NOW()`, UTC); the dates shown in the profile are UTC.
