@@ -31,13 +31,15 @@ services:
     volumes:
       - ${ROOT_DIR:?the checked-out project}:/var/www/src
     # A fresh checkout readied as the dev stack's: logs/ (the app's log, the tests' coverage, the dev emails) and the
-    # team pictures writable by Apache (www-data, the checkout is the runner's user's), the skills' zips built; the
+    # team pictures writable by Apache (www-data, the checkout is the runner's user's), the skills' zips built; Git
+    # trusting the checkout for root (Composer asks it the project's version: "dubious ownership" otherwise); the
     # dependencies (composer.lock, the tests' included); the database created (database.sql, its demo data included);
     # then Apache
     command: >
       bash -c "mkdir -p logs/coverages public/assets/images/teams
       && chmod -R a+rwX logs public/assets/images/teams
       && scripts/source/skills-zip.sh public/assets/skills
+      && git config --global --add safe.directory /var/www/src
       && composer install --no-interaction --no-progress
       && export MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\"
       && mysql --host=smileagile-db-ci --user=root < scripts/database/database.sql
