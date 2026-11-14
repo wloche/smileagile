@@ -83,7 +83,7 @@ class SettingCrudTest extends IntegrationTest
     {
         try {
             $response = $this->getHttp()->get('/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1);
-            $this->fail('Expected a 404 on GET "'/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1"');
+            $this->fail('Expected a 404 on GET "/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1 . '"');
         } catch (ClientException $e) {
             $this->assertEquals(404, $e->getCode());
         }
@@ -134,7 +134,7 @@ class SettingCrudTest extends IntegrationTest
                     'value'  => self::TEST_VALUE_1
                 ]
             );
-            $this->fail('Expected a 422 on POST "'/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1"');
+            $this->fail('Expected a 422 on POST "/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1 . '"');
         } catch (ClientException $e) {
             $this->assertEquals(422, $e->getCode());
         }

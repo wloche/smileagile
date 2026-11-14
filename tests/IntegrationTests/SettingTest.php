@@ -54,7 +54,9 @@ class SettingTest extends IntegrationTest
             $this->fail('Expected a valid JSON');
         }
 
-        /** @var Entity $item */
+        //--- Each setting: the last one returned, for the tests depending on this one
+        $this->assertNotEmpty($json, 'Expected settings');
+        $setting = null;
         foreach ($json as $item) {
             $setting = new \Settings\Entity($item);
             $this->assertIsInt($setting->getId());
@@ -64,6 +66,8 @@ class SettingTest extends IntegrationTest
             $this->assertIsString($setting->getKey());
             $this->assertObjectHasProperty('value', $setting);
         }
+
+        $this->assertInstanceOf(Entity::class, $setting);
 
         return $setting;
     }

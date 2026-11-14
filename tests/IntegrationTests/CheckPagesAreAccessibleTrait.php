@@ -86,6 +86,7 @@ trait CheckPagesAreAccessibleTrait
                 $this->assertEquals(401, $e->getCode());
                 return;
             }
+            $this->fail("GET $url: " . $e->getMessage());
         }
         if ($isAuth) {
             //--- Checks the authentication is required

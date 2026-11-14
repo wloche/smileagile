@@ -88,14 +88,6 @@ class App
             trigger_error($e->getMessage(), E_USER_WARNING);
         }
 
-        $container->set('resourceFactory', function($container) {
-            return new \Auth\ResouceFactory($container->get('db'));
-        });
-
-//        $container['myController'] = function($c) {
-//            return new MyController($c->get(‘db’));
-//        };
-
         $authAclMiddleware = new \Auth\AclMiddleware($container);
         $app->addMiddleware(new Middleware\UserProfile($container));
 
