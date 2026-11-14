@@ -44,6 +44,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1169]: UAT: the version from the last Git tag, as the release zip (`TAG=` for another), the app's database password from the env file; a legal pages' test right on a release too | bug, DevOps
 - [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
+- [#1179]: Code: PHPStan's first findings fixed, unreachable so far: an unused container entry naming a missing class, the settings' `unset()` read-only, two tests' failure messages; the old release script and the tests' sandbox removed | bug, refactoring
 
 ### Security
 - [#1162]: AWS: the instance reachable only through CloudFront, its port open to CloudFront only and a secret header checked by the app; without the secret, the site in maintenance | security, DevOps
@@ -977,6 +978,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1179]: https://github.com/wloche/team_happiness_service/issues/1179
 [#1173]: https://github.com/wloche/team_happiness_service/issues/1173
 [#1172]: https://github.com/wloche/team_happiness_service/issues/1172
 [#1169]: https://github.com/wloche/team_happiness_service/issues/1169
