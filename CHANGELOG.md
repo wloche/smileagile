@@ -27,6 +27,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 ### Changed
 - [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
 - [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
+- [#1146]: Code: strict and declared types in the older classes | refactoring
 
 ### Fixed
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
@@ -998,6 +999,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
 [#1158]: https://github.com/wloche/team_happiness_service/issues/1158
 [#1152]: https://github.com/wloche/team_happiness_service/issues/1152
+[#1146]: https://github.com/wloche/team_happiness_service/issues/1146
 [#1145]: https://github.com/wloche/team_happiness_service/issues/1145
 [#1144]: https://github.com/wloche/team_happiness_service/issues/1144
 [#1143]: https://github.com/wloche/team_happiness_service/issues/1143
