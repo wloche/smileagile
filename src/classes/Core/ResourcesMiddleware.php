@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Core\Exception\Range;
@@ -24,8 +26,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 class ResourcesMiddleware implements MiddlewareInterface
 {
 
-    /** @var Container */
-    private $_container;
+    private Container $_container;
 
     /**
      * ResourcesMiddleware constructor
@@ -70,7 +71,7 @@ class ResourcesMiddleware implements MiddlewareInterface
     private function _getResource(ServerRequestInterface $request): ResourceInterface
     {
         $splitUri = explode('/', trim($request->getUri()->getPath(), '/'));
-        if (!in_array($splitUri[0], ['views', 'api'])) {
+        if (!in_array($splitUri[0], ['views', 'api'], true)) {
             throw new Range("Unsupported URI '{$splitUri[0]}', must be either 'views' or 'api'");
         }
 
@@ -89,11 +90,9 @@ class ResourcesMiddleware implements MiddlewareInterface
             $id = null;
         }
 
-        if ($request->getAttribute('token')) {
-            $userId = $request->getAttribute('token')['user-id'];
-        } else {
-            $userId = null;
-        }
+        //--- The login token's claims (the JWT middleware's, from the header or the cookie): none on a guest route
+        $token = $request->getAttribute('token');
+        $userId = is_array($token) ? ($token['user-id'] ?? null) : null;
 
         $factory = new \Auth\ResourceFactory($this->_container->get('db'));
         return $factory->factory($resource, $id, $userId);

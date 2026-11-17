@@ -9,6 +9,8 @@
  * @see https://github.com/zendframework/zend-config/blob/master/src/Config.php
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -26,8 +28,8 @@ use PHPMailer\PHPMailer\SMTP;
 final class Settings implements \ArrayAccess
 {
 
-    /** @var array Settings */
-    private static $_settings = [
+    /** @var array<string, mixed> Settings: the domains, their keys (a domain's settings an instance) */
+    private static array $_settings = [
         'votes' => [
             'color' => 0x0012FFFF,
             'multiplier' => 2,
@@ -120,25 +122,25 @@ final class Settings implements \ArrayAccess
         ]
     ];
 
-    /** @var array Data */
-    private $_data;
-    /** @var bool Are database settings loaded? */
-    private static $_dbSettingsLoaded = false;
-    /** @var self Singleton */
-    private static $_instance;
+    /** @var array<string, mixed> Data: a value, or a domain's settings (an instance) */
+    private array $_data = [];
+    /** Are database settings loaded? */
+    private static bool $_dbSettingsLoaded = false;
+    /** Singleton */
+    private static ?self $_instance = null;
 
     /**
      * Settings constructor
      *
      * Not callable from the outside: it's a singleton.
      *
-     * @param $settings
+     * @param array<string, mixed> $settings
      */
-    private function __construct($settings)
+    private function __construct(array $settings)
     {
         foreach ($settings as $key => $setting) {
             if (is_array($setting)) {
-                $this->_data[$key] = new static($setting);
+                $this->_data[$key] = new self($setting);
             } else {
                 $this->_data[$key] = $setting;
             }
@@ -150,7 +152,7 @@ final class Settings implements \ArrayAccess
      *
      * @return Settings
      */
-    public static function getInstance()
+    public static function getInstance(): self
     {
         if (null === self::$_instance) {
             self::$_instance = new self(self::$_settings);
@@ -193,7 +195,7 @@ final class Settings implements \ArrayAccess
      * @param  mixed  $default
      * @return mixed
      */
-    public function get($name, $default = null)
+    public function get(string $name, mixed $default = null): mixed
     {
         if (array_key_exists($name, $this->_data)) {
             return $this->_data[$name];
@@ -213,7 +215,7 @@ final class Settings implements \ArrayAccess
      * @param  string $name
      * @return mixed
      */
-    public function __get($name)
+    public function __get(string $name): mixed
     {
         return $this->get($name);
     }
@@ -226,9 +228,8 @@ final class Settings implements \ArrayAccess
      * @param  string $name
      * @param  mixed  $value
      * @return void
-     * @throws \RuntimeException
      */
-    public function __set($name, $value): void
+    public function __set(string $name, mixed $value): void
     {
         $this->_data[$name] = $value;
     }
@@ -239,7 +240,7 @@ final class Settings implements \ArrayAccess
      * @param  string $name
      * @return bool
      */
-    public function __isset($name): bool
+    public function __isset(string $name): bool
     {
         return isset($this->_data[$name]);
     }
@@ -253,7 +254,7 @@ final class Settings implements \ArrayAccess
      */
     public function offsetExists($offset): bool
     {
-        return $this->__isset($offset);
+        return $this->__isset((string) $offset);
     }
     /**
      * offsetGet(): defined by ArrayAccess interface.
@@ -264,7 +265,7 @@ final class Settings implements \ArrayAccess
      */
     public function offsetGet($offset): mixed
     {
-        return $this->__get($offset);
+        return $this->__get((string) $offset);
     }
     /**
      * offsetSet(): defined by ArrayAccess interface.
@@ -322,11 +323,11 @@ final class Settings implements \ArrayAccess
      * @throws Exception\Range
      * @throws \Psr\Container\ContainerExceptionInterface
      */
-    private static function _loadDbSettings()
+    private static function _loadDbSettings(): void
     {
         //## @warning: Has to be set at the beginning because I use a getter bellow which would recall this method
         self::$_dbSettingsLoaded = true;
-        $singleton = self::$_instance;
+        $singleton = self::getInstance();
 
         $app = \Core\App::getInstance();
         $settingsMapper = new \Settings\Mapper($app->getContainer()->get('db'));
@@ -337,8 +338,9 @@ final class Settings implements \ArrayAccess
             $key = $setting->getKey();
             $value = $setting->getValue();
 
-            if (!property_exists($singleton, $domain)) {
-                $singleton->$domain = new self([$key => $value]);;
+            //--- A domain's settings (isset(): __isset(), the magic ones; not property_exists(), the declared ones only)
+            if (!isset($singleton->$domain)) {
+                $singleton->$domain = new self([$key => $value]);
             } else {
                 $singleton->$domain->$key = $value;
             }

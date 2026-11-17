@@ -25,24 +25,6 @@ parameters:
 			path: scripts/source/xdebug_code_coverage.php
 
 		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$http_cache\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Auth/AclMiddleware.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Auth/Jwt.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Auth/Jwt.php
-
-		-
 			message: '#^Call to an undefined method Laminas\\Permissions\\Acl\\Resource\\ResourceInterface\:\:getId\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -83,42 +65,6 @@ parameters:
 			identifier: return.type
 			count: 6
 			path: src/classes/Auth/ResourceFactory.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Auth/Session.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Charts/Controller.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Charts/Controller.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 3
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 2
-			path: src/classes/Charts/Formatters/SvgGrid.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 5
-			path: src/classes/Charts/Grid.php
 
 		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
@@ -163,42 +109,6 @@ parameters:
 			path: src/classes/Core/Entity.php
 
 		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_feedback\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_security\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_support\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$contact_webmaster\.$#'
-			identifier: property.notFound
-			count: 3
-			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Env.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between ''dev'' and ''dev'' will always evaluate to true\.$#'
 			identifier: identical.alwaysTrue
 			count: 1
@@ -223,18 +133,6 @@ parameters:
 			path: src/classes/Core/Image.php
 
 		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$mail\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Message/Transport/Mail.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Message/Transport/Mail.php
-
-		-
 			message: '#^Method Core\\Message\\Transport\\Mail\:\:setBody\(\) has parameter \$mode with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
@@ -247,22 +145,10 @@ parameters:
 			path: src/classes/Core/Message/Transport/Mail.php
 
 		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Middleware/Localization.php
-
-		-
 			message: '#^Method Core\\Middleware\\Localization\:\:setCookie\(\) has parameter \$locale with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: src/classes/Core/Middleware/Localization.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
-			identifier: property.notFound
-			count: 4
-			path: src/classes/Core/Middleware/Redirect.php
 
 		-
 			message: '#^Property Twig\\Extension\\AbstractExtension@anonymous/src/classes/Core/Middleware/TwigMiddleware\.php\:59\:\:\$router has no type specified\.$#'
@@ -299,42 +185,6 @@ parameters:
 			identifier: property.onlyWritten
 			count: 1
 			path: src/classes/Core/Middleware/XdebugCoverage.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$env\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$mail\.$#'
-			identifier: property.notFound
-			count: 3
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Method Core\\Settings\:\:__construct\(\) has parameter \$settings with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Method Core\\Settings\:\:__set\(\) has RuntimeException in PHPDoc @throws tag but it''s not thrown\.$#'
-			identifier: throws.unusedType
-			count: 1
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Method Core\\Settings\:\:_loadDbSettings\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Settings.php
 
 		-
 			message: '#^Unreachable statement \- code above always terminates\.$#'
@@ -445,40 +295,10 @@ parameters:
 			path: src/classes/Guest/ChangelogSection.php
 
 		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$database\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Health/Controller.php
-
-		-
 			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:getName\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/classes/McpServer/Prompts.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/McpServer/Resources.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/McpServer/Resources.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/McpServer/WriteTools.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Organizations/ChartController.php
 
 		-
 			message: '#^Empty array passed to foreach\.$#'
@@ -509,24 +329,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/classes/Settings/ApiController.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Surveys/Controller.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Users/ApiController.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$token\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/classes/Users/Entity.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
@@ -605,12 +407,6 @@ parameters:
 			identifier: classConstant.phpDocType
 			count: 1
 			path: tests/IntegrationTests/LocalesTest.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
-			identifier: property.notFound
-			count: 1
-			path: tests/IntegrationTests/McpReadOnlyToolsTest.php
 
 		-
 			message: '#^Constant Tests\\IntegrationTests\\OrganizationTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
@@ -1013,12 +809,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: tests/IntegrationTests/VoteUndoTest.php
-
-		-
-			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
-			identifier: property.notFound
-			count: 2
-			path: tests/UnitTests/ChartGridTest.php
 
 		-
 			message: '#^Access to an undefined property Psr\\Http\\Server\\RequestHandlerInterface\:\:\$request\.$#'
