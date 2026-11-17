@@ -7,10 +7,11 @@ class SequenceItem
 //    const QUESTION_MARK = 0b01;
 //    const INFINITE = 0b10;
 
-    private $value = '';
-    private $isSpecial = false;
+    /** A number, or a special card: "?", "&infin;" */
+    private int|string $value = '';
+    private bool $isSpecial = false;
 
-    public function __construct($value)
+    public function __construct(int|string $value)
     {
         $this->value = $value;
         $this->isSpecial = !is_int($value);
@@ -20,7 +21,7 @@ class SequenceItem
 //        }
     }
 
-    public function getValue()
+    public function getValue(): int|string
     {
         return $this->value;
     }
