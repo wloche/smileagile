@@ -16,8 +16,25 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.9.x] - 2026-11-16
+Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87)
+> - [#1152]: Continuous cleanup, the technical debt
+
+### Added
+- [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
+- [#1145]: Static analysis: PHPStan at level 6, today's errors in a baseline; `composer phpstan`, and in CI: a new error fails the pull request | refactoring, testing
+
+### Changed
+- [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
+- [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
+- [#1146]: Code: strict and declared types in the older classes | refactoring
+
+### Fixed
+- [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
+- [#1179]: Code: PHPStan's first findings fixed, unreachable so far | bug, refactoring
+
 ## [1.8.x] - 2026-11-13
-Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86), [V1.8.3](https://github.com/wloche/team_happiness_service/milestone/87)
+Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
 > - [#1130]: The MCP server, ready for Anthropic's software directory
 > - [#1152]: Continuous cleanup, the technical debt
 
@@ -26,8 +43,6 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1132]: Security: a contact for the vulnerability reports, /.well-known/security.txt | security, enhancement
 - [#1133]: MCP directory: a reviewer account with sample data, the example prompts | MCP, documentation
 - [#1140]: Admin: reset the directory reviewer's data from the app | MCP, enhancement
-- [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
-- [#1145]: Static analysis: PHPStan at level 6, today's errors in a baseline; `composer phpstan`, and in CI: a new error fails the pull request | refactoring, testing
 
 ### Changed
 - [#1134]: Users: a Google sign-up from an AI assistant's connection, active at once; the daily limits lowered | users, onboarding, MCP
@@ -36,15 +51,11 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1159]: Legal pages: a table of contents on the left, as the documentation's; the footer without the old logo, the emails' without quotes | UX, documentation
 - [#1143]: Build: the JavaScript minified locally (terser), no longer through an online service | security, DevOps
 - [#1165]: Dependencies: the abandoned `tuupola/slim-basic-auth`, unused, removed | DevOps
-- [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
-- [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
 
 ### Fixed
 - [#1116]: UAT: the release zip runs again in its Docker stack (`make uat_image`, `make uat`), the version from Env.php, its credentials outside the repository; the tests check the skills' zips as served | bug, DevOps
 - [#1169]: UAT: the version from the last Git tag, as the release zip (`TAG=` for another), the app's database password from the env file; a legal pages' test right on a release too | bug, DevOps
 - [#1158]: OAuth: Claude's connections no longer refused by the registration limit per IP, Anthropic's addresses with their own limit | bug, MCP
-- [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
-- [#1179]: Code: PHPStan's first findings fixed, unreachable so far | bug, refactoring
 
 ### Security
 - [#1162]: AWS: the instance reachable only through CloudFront, its port open to CloudFront only and a secret header checked by the app; without the secret, the site in maintenance | security, DevOps
@@ -902,8 +913,9 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.8.3...HEAD
-[1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.3
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.9.0...HEAD
+[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.0
+[1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
 [1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
 [1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
 [1.5.x]: https://github.com/wloche/team_happiness_service/compare/v1.4.3...v1.5.1
@@ -987,6 +999,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1159]: https://github.com/wloche/team_happiness_service/issues/1159
 [#1158]: https://github.com/wloche/team_happiness_service/issues/1158
 [#1152]: https://github.com/wloche/team_happiness_service/issues/1152
+[#1146]: https://github.com/wloche/team_happiness_service/issues/1146
 [#1145]: https://github.com/wloche/team_happiness_service/issues/1145
 [#1144]: https://github.com/wloche/team_happiness_service/issues/1144
 [#1143]: https://github.com/wloche/team_happiness_service/issues/1143

@@ -217,6 +217,7 @@ class VoteTest extends IntegrationTest
             [2.4, 'Must be an INT', 416],
             ['re', 'No strings allowed', 416],
             [3, str_pad('TEST 501c',  501, '___'), 416],
+            [3, ['Not', 'a text'], 416],
         ];
     }
 
@@ -224,7 +225,7 @@ class VoteTest extends IntegrationTest
      * Serial invalid vote poster :)
      *
      * @param int             $happiness Happiness (from invalidVotesProvider())
-     * @param string          $comment   Comment (from invalidVotesProvider())
+     * @param string|array    $comment   Comment (from invalidVotesProvider())
      * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
      * @param \Surveys\Entity $survey    Survey
      */

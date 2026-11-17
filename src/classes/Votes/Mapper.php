@@ -5,6 +5,8 @@
  * @package Votes
  */
 
+declare(strict_types=1);
+
 namespace Votes;
 
 use Core\Exception\Conflict;
@@ -23,16 +25,10 @@ class Mapper extends \Core\Mapper
      *
      * @param int $survey_id
      *
-     * @return array of Entity
-     *
-     * @throws \RuntimeException
+     * @return Entity[]
      */
-    public function getBySurveyId($survey_id)
+    public function getBySurveyId(int $survey_id): array
     {
-        if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \RuntimeException('"survey_id" must be an INT');
-        }
-
         $sql = "SELECT vte.vote_id, vte.survey_id, vte.teammate_id, vte.happiness, vte.comment, vte.undo_token
             from vote vte
             where vte.survey_id = :survey_id";
@@ -59,12 +55,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws \RuntimeException
      */
-    public function getCountBySurveyId($survey_id)
+    public function getCountBySurveyId(int $survey_id): int
     {
-        if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new \RuntimeException('"survey_id" must be an INT');
-        }
-
         $sql = "SELECT count(vte.vote_id) as 'nb'
             from vote vte
             where vte.survey_id = :survey_id";
@@ -92,12 +84,8 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws Conflict
      */
-    public function deleteBySurveyId(\Surveys\Entity $survey)
+    public function deleteBySurveyId(\Surveys\Entity $survey): void
     {
-        if (!$survey->getId()) {
-            throw new Runtime('"survey_id" must be an INT');
-        }
-
         if ($survey->getIsClosed()) {
             throw new Conflict('The survey is closed, hence read only');
         }
@@ -120,15 +108,10 @@ class Mapper extends \Core\Mapper
      *
      * @return Entity
      *
-     * @throws \RuntimeException
      * @throws NotImplemented
      */
-    public function getById($vote_id)
+    public function getById(int $vote_id): Entity
     {
-        if (!filter_var($vote_id, FILTER_SANITIZE_NUMBER_INT) && !$vote_id) {
-            throw new \RuntimeException('"vote_id" must be an INT');
-        }
-
         throw new NotImplemented(__METHOD__ . '() is not implemented yet');
     }
 
@@ -139,12 +122,8 @@ class Mapper extends \Core\Mapper
      *
      * @return array
      */
-    public function getByTeamId($team_id): array
+    public function getByTeamId(int $team_id): array
     {
-        if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT) && !$team_id) {
-            throw new \http\Exception\BadConversionException('"team_id" must be an INT');
-        }
-
         $sql = 'SELECT svy.survey_id, svy.name, vte.happiness, vte.comment, vte.undo_token, svy.updated_on
             from vote vte, survey svy
             where vte.survey_id = svy.survey_id and svy.team_id = :team_id and svy.is_closed = 1
@@ -184,7 +163,7 @@ class Mapper extends \Core\Mapper
             throw new \RuntimeException("could not save record");
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 

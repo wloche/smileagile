@@ -5,6 +5,8 @@
  * @package Votes
  */
 
+declare(strict_types=1);
+
 namespace Votes;
 
 /**
@@ -14,18 +16,15 @@ namespace Votes;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int vote_id */
-    protected $vote_id;
-    /** @var int survey_id */
-    protected $survey_id;
-    /** @var int teammate_id */
-    protected $teammate_id;
-    /** @var int happiness */
-    protected $happiness;
-    /** @var string comment */
-    protected $comment;
-    /** @var string undo_token */
-    protected $undo_token;
+    /** Null unless read from the database: a new vote until saved, an updated one (found by its undo token) */
+    protected ?int $vote_id = null;
+    /** Set by the controllers, from the survey */
+    protected ?int $survey_id = null;
+    /** Never set: the votes are anonymous */
+    protected ?int $teammate_id = null;
+    protected int $happiness;
+    protected string $comment;
+    protected string $undo_token;
 
     /**
      * Accept an array of data matching properties of this class
@@ -39,7 +38,7 @@ class Entity extends \Core\DatabaseEntity
     {
         // no id if we're creating
         if (isset($data['vote_id'])) {
-            $this->vote_id = $data['vote_id'];
+            $this->vote_id = (int) $data['vote_id'];
         }
 
         //--- Happiness
@@ -53,25 +52,28 @@ class Entity extends \Core\DatabaseEntity
             throw new \OutOfBoundsException('"happiness" must be an INT from 0 to 5');
         }
 
-        //--- Comment
-        $data['comment'] = @trim($data['comment']);
-        if (strlen($data['comment']) > 500) {
+        //--- Comment: optional, a text (an array or an object refused)
+        $comment = $data['comment'] ?? '';
+        if (!is_scalar($comment)) {
+            throw new \OutOfBoundsException('"comment" must be a string');
+        }
+        $comment = trim((string) $comment);
+        if (strlen($comment) > 500) {
             throw new \OutOfBoundsException('"comment" cannot exceed 500 chars');
         }
 
         //--- Data is clear!
-        $this->survey_id   = @$data['survey_id'];
-        $this->teammate_id = @$data['teammate_id'];
+        $this->survey_id   = isset($data['survey_id']) ? (int) $data['survey_id'] : null;
+        $this->teammate_id = isset($data['teammate_id']) ? (int) $data['teammate_id'] : null;
         $this->happiness   = (int) $data['happiness'];
-        $this->comment     = $data['comment'];
+        $this->comment     = $comment;
 
         //--- Create also a UUID if needed
         if (!array_key_exists('undo_token', $data)) {
             $this->undo_token = $this->generateUuid();
         } else {
-            $this->undo_token = $data['undo_token'];
+            $this->undo_token = (string) $data['undo_token'];
         }
-
     }
 
     /**
@@ -84,75 +86,70 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Set primary key (vote_id)
-     * @param int $id
      */
-    public function setId($id)
+    public function setId(int $id): void
     {
         $this->setVoteId($id);
     }
 
     /**
      * Set vote_id (the primary key)
-     * @param int $vote_id
      */
-    public function setVoteId($vote_id)
+    public function setVoteId(int $vote_id): void
     {
-        $this->vote_id = (int) $vote_id;
+        $this->vote_id = $vote_id;
     }
 
     /** @inheritDoc */
-    public function getId()
+    public function getId(): ?int
     {
         return $this->getVoteId();
     }
 
     /**
      * Get vote_id
-     * @return int
      */
-    public function getVoteId() {
+    public function getVoteId(): ?int
+    {
         return $this->vote_id;
     }
 
     /**
      * Get survey_id
-     * @return int
      */
-    public function getSurveyId() {
+    public function getSurveyId(): ?int
+    {
         return $this->survey_id;
     }
 
     /**
      * Get teammate_id
-     * @return int
      */
-    public function getTeammateId() {
+    public function getTeammateId(): ?int
+    {
         return $this->teammate_id;
     }
 
     /**
      * Get happiness
-     * @return int
      */
-    public function getHappiness()
+    public function getHappiness(): int
     {
         return $this->happiness;
     }
 
     /**
      * Get comment
-     * @return string
      */
-    public function getComment()
+    public function getComment(): string
     {
         return $this->comment;
     }
 
     /**
      * Get undo_token
-     * @return string
      */
-    public function getUndoToken()
+    public function getUndoToken(): string
     {
         return $this->undo_token;
     }
@@ -165,12 +162,12 @@ class Entity extends \Core\DatabaseEntity
                 $includeKey ? ['vote_id' => $this->getVoteId()] : [],
                 [
                     'survey_id'     => $this->getSurveyId(),
-                    'teammate_id'   => $this->getTeammateid(),
+                    'teammate_id'   => $this->getTeammateId(),
                     'happiness'     => $this->getHappiness(),
                     'comment'       => $this->getComment(),
                     'undo_token'    => $this->getUndoToken(),
                 ]
             );
     }
-    
+
 }

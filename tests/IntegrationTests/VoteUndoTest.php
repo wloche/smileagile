@@ -211,6 +211,44 @@ class VoteUndoTest extends IntegrationTest
     }
 
     /**
+     * A vote's body: its score and comment only, its other fields ignored: who votes (the votes are anonymous), its ID
+     * and its undo token (the app's)
+     *
+     * @param \Surveys\Entity $survey Survey
+     */
+    #[Test]
+    #[Depends('initiateSurvey')]
+    public function postAndPutOnlyScoreAndComment(\Surveys\Entity $survey): void
+    {
+        $others = ['teammate_id' => 1, 'vote_id' => 1, 'undo_token' => str_repeat('a', 36)];
+        $uri = '/surveys/' . $survey->getUuid() . '/votes';
+
+        //--- POST
+        $response = $this->getHttp()->post($uri, [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['happiness' => 3, 'comment' => 'POST: who votes, not sent'] + $others
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $vote = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertNull($vote['teammate_id'], 'teammate_id must be null as votes are anonymous');
+        $this->assertNotEquals($others['vote_id'], $vote['vote_id']);
+        $this->assertNotEquals($others['undo_token'], $vote['undo_token']);
+        $this->assertSame(3, $vote['happiness']);
+
+        //--- PUT
+        $response = $this->getHttp()->put("$uri/{$vote['undo_token']}", [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['happiness' => 2, 'comment' => 'PUT: who votes, not sent'] + $others
+        ]);
+        $this->assertEquals(200, $response->getStatusCode());
+        $reVote = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertNull($reVote['teammate_id'], 'teammate_id must be null as votes are anonymous');
+        $this->assertNotEquals($others['undo_token'], $reVote['undo_token']);
+        $this->assertNotEquals($vote['undo_token'], $reVote['undo_token']);
+        $this->assertSame(2, $reVote['happiness']);
+    }
+
+    /**
      * Test PATCH /api/surveys/{survey_uuid}
      *
      * @param \Surveys\Entity $survey

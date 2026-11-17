@@ -5,6 +5,8 @@
  * @package Votes
  */
 
+declare(strict_types=1);
+
 namespace Votes;
 
 use Core\Exception\Conflict;
