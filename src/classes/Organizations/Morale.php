@@ -5,6 +5,8 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use Charts\Grid;
@@ -27,8 +29,7 @@ class Morale
     /** @var int The fewest votes shown as a split or an average */
     public const MIN_VOTES = 3;
 
-    /** @var \PDO */
-    private $_db;
+    private \PDO $_db;
 
     /**
      * @param \PDO $db

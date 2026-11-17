@@ -5,6 +5,8 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use Laminas\Permissions\Acl\ProprietaryInterface;
@@ -21,7 +23,7 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwnerId(): ?int
     {
         return $this->getUserId();
     }
@@ -29,7 +31,7 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return 'organizations';
     }

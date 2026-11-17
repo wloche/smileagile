@@ -1,17 +1,17 @@
 <?php
 /**
- * Class ApiOrganizations
+ * Class ApiController
  *
  * @package Organizations
  */
+
+declare(strict_types=1);
 
 namespace Organizations;
 
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-
-use Core\Env;
 
 use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
@@ -22,9 +22,12 @@ use Core\Exception\Conflict;
 use Core\Exception\Runtime;
 
 /**
- * Class Controller
+ * Class ApiController
  *
- * @package Teams
+ * The organizations (the departments) and their teams: an organization's teams are its owner's (or attached already),
+ * never another user's, whatever the request asks
+ *
+ * @package Organizations
  */
 class ApiController extends \Core\Controller\Api
 {
@@ -40,7 +43,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function getAll(Request $request, Response $response): Response
     {
-        /* @var $resource Entities */
+        /** @var Entities $resource */
         $resource = $request->getAttribute('resource');
 
         $response->getBody()->write($resource->toJson());
@@ -57,7 +60,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function getOne(Request $request, Response $response): Response
     {
-        /* @var $resource Entitiy */
+        /** @var Entity $resource */
         $resource = $request->getAttribute('resource');
 
         $response->getBody()->write($resource->toJson());
@@ -65,7 +68,7 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
-     * Create an Organization
+     * Create an Organization, with its teams: the user's own only
      *
      * @param Request $request
      * @param Response $response
@@ -77,22 +80,28 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws BadRequest
      * @throws Range
-     * @throws Forbidden
+     * @throws Forbidden A team not the user's
      * @throws NotImplemented
      */
     public function create(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
-        /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            throw new Range('An organization is expected');
+        }
 
         $organization = new Entity([], true);
         $organization->setUserId($resource->getUserId());
         $organization = $organization->fromArray($parsedBody);
+
+        //--- Its teams checked before any change
+        $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId((int) $request->getAttribute('loggedUserId'));
+        $teamIds = self::_teamIds($parsedBody['teams'] ?? [], $userTeams);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -108,18 +117,16 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- (de)Attach teams
-        $mapper = new \Teams\Mapper($this->getModule('db'));
-        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
-
         $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $mapper->updateTeams($newOrg, $parsedBody['teams'] ?? [], $userTeams);
+        $mapper->updateTeams($newOrg, $teamIds, $userTeams);
 
         $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
     /**
-     * Update an organization
+     * Update an organization, and its teams: the form's checked ones (none checked: no `teams`), the user's own or
+     * attached already
      *
      * @param Request $request
      * @param Response $response
@@ -131,12 +138,14 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws BadRequest
      * @throws NotImplemented
+     * @throws Range
+     * @throws Forbidden A team neither the user's nor attached already
      */
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
         $id = (int) $args['id'];
@@ -144,9 +153,18 @@ class ApiController extends \Core\Controller\Api
             throw new NotFound('Organization does not exist');
         }
 
-        /* @var $resource Entity */
-        $parsedBody   = \Core\Request::getParsedBody($request);
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            throw new Range('An organization is expected');
+        }
         $organization = $resource->fromArray($parsedBody);
+
+        //--- Its teams checked before any change
+        $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId((int) $request->getAttribute('loggedUserId'));
+        $orgTeamsMapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
+        $attached = array_map('intval', $orgTeamsMapper->getTeamsByOrganization($resource)->toArray('team_id'));
+        $teamIds = self::_teamIds($parsedBody['teams'] ?? [], $userTeams, $attached);
+
         try {
             $mapper = new Mapper($this->getModule('db'));
             $newOrg = $mapper->update($organization);
@@ -160,14 +178,49 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- (de)Attach teams
-        $mapper = new \Teams\Mapper($this->getModule('db'));
-        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
-
-        $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $mapper->updateTeams($resource, $parsedBody['teams'], $userTeams);
+        $orgTeamsMapper->updateTeams($resource, $teamIds, $userTeams);
 
         $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
+    }
+
+    /**
+     * The teams asked for an organization (its form's checkboxes): the user's own, or attached already
+     *
+     * @param mixed $teams The request's `teams`
+     * @param \Teams\Entities $userTeams The user's teams
+     * @param int[] $attached The organization's teams already
+     *
+     * @return int[]
+     *
+     * @throws Range Not a list of IDs
+     * @throws Forbidden A team neither the user's nor attached already
+     */
+    private static function _teamIds(mixed $teams, \Teams\Entities $userTeams, array $attached = []): array
+    {
+        if (!is_array($teams)) {
+            throw new Range('"teams" must be a list of team IDs');
+        }
+
+        $allowed = $attached;
+        /** @var \Teams\Entity $team */
+        foreach ($userTeams as $team) {
+            $allowed[] = $team->getId();
+        }
+
+        $ids = [];
+        foreach ($teams as $id) {
+            if (!is_numeric($id)) {
+                throw new Range('"teams" must be a list of team IDs');
+            }
+            $id = (int) $id;
+            if (!in_array($id, $allowed, true)) {
+                throw new Forbidden("Team #$id does not belong to the current user");
+            }
+            $ids[] = $id;
+        }
+
+        return array_values(array_unique($ids));
     }
 
     /**
@@ -185,13 +238,12 @@ class ApiController extends \Core\Controller\Api
      */
     public function getTeams(Request $request, Response $response): Response
     {
-        /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
         $mapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
-        $orgs = $mapper-> getTeamsByOrganization($resource);
+        $orgs = $mapper->getTeamsByOrganization($resource);
 
         $response->getBody()->write($orgs->toJson());
         return $response->withHeader('Content-Type', 'application/json');
@@ -216,11 +268,13 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
-        /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            throw new Range('An organization\'s team is expected');
+        }
 
         $organizationTeam = new \OrganizationsTeams\Entity($parsedBody);
         if ($organizationTeam->getOrganizationId() !== $resource->getOrganizationId()) {
@@ -229,7 +283,7 @@ class ApiController extends \Core\Controller\Api
 
         try {
             $team = (new \Teams\Mapper($this->getModule('db')))
-                ->getById($organizationTeam->getTeamId());
+                ->getById((int) $organizationTeam->getTeamId());
         } catch (\Exception $e) {
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Range("Team {$organizationTeam->getTeamId()} does not exist");
@@ -238,7 +292,7 @@ class ApiController extends \Core\Controller\Api
         $ownership = (new \Ownership\Mapper($this->getModule('db')))
             ->getByTeamId($team->getTeamId());
 
-        if (!in_array($resource->getUserId(), $ownership->getUserIds(\Auth\Acl::RESOURCE_TEAMS))) {
+        if (!in_array($resource->getUserId(), $ownership->getUserIds(\Auth\Acl::RESOURCE_TEAMS), true)) {
             throw new Forbidden("Team #{$team->getTeamId()} does not belong to current user #{$resource->getUserId()}");
         }
 
@@ -276,14 +330,13 @@ class ApiController extends \Core\Controller\Api
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
         $id = (int) $args['id'];
-        if ($resource->getId() != $id) {
+        if ($resource->getId() !== $id) {
             throw new Conflict('Inconsistent Id: expected ' . $id);
         }
 

@@ -4,6 +4,8 @@
  *
  * @package Organizations
  */
+declare(strict_types=1);
+
 namespace Organizations;
 
 use Charts\Formatters\SvgGrid;
@@ -38,11 +40,11 @@ class ChartController extends \Core\Controller\Views
      * @throws Range
      * @todo Implement limit parameter
      */
-    public function draw(Request $request, Response $response, array $args)
+    public function draw(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
         $org_id = (int) $args['id'];

@@ -679,46 +679,10 @@ parameters:
 			path: src/classes/MessagesUsers/Entity.php
 
 		-
-			message: '#^Parameter \#1 \$organization of method Organizations\\Mapper\:\:save\(\) expects Organizations\\Entity, Core\\Entity given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Organizations/ApiController.php
-
-		-
-			message: '#^Parameter \#1 \$organization of method Organizations\\Mapper\:\:update\(\) expects Organizations\\Entity, Core\\Entity given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Organizations/ApiController.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
 			identifier: property.notFound
 			count: 1
 			path: src/classes/Organizations/ChartController.php
-
-		-
-			message: '#^Method Organizations\\Entity\:\:setOrganizationId\(\) has parameter \$organization_id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Organizations/Entity.php
-
-		-
-			message: '#^Method Organizations\\Mapper\:\:delete\(\) has parameter \$organization_id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Organizations/Mapper.php
-
-		-
-			message: '#^Parameter \#1 \$id of method Organizations\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Organizations/Mapper.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/classes/Organizations/Mapper.php
 
 		-
 			message: '#^Empty array passed to foreach\.$#'

@@ -5,6 +5,8 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use \Core\Exception\Range;
@@ -18,22 +20,22 @@ use Laminas\Permissions\Acl\ProprietaryInterface;
  */
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
-    /** @var int organization_id */
-    protected $organization_id;
-    /** @var int user_id */
-    protected $user_id;
-    /** @var string uuid */
-    protected $uuid;
-    /** @var string name */
-    protected $name = '';
-    /** @var int Day shift when generating the chart */
-    protected $day_shift = 0;
-    /** @var int Aggregated Weeks when generating the chart */
-    protected $aggregated_weeks = 1;
-    /** @var string Chart filename */
-    protected $chart_filename = self::DEFAULT_CHART_FILENAME;
+    /** Null until saved, and for an empty one (a new one's form, the ACL's check on creation) */
+    protected ?int $organization_id = null;
+    /** Its owner */
+    protected ?int $user_id = null;
+    protected string $uuid;
+    protected string $name = '';
+    /** Day shift when generating the chart */
+    protected int $day_shift = 0;
+    /** Aggregated Weeks when generating the chart */
+    protected int $aggregated_weeks = 1;
+    protected ?string $chart_filename = self::DEFAULT_CHART_FILENAME;
     /** @var string Default chart file name */
     private const DEFAULT_CHART_FILENAME = '%%NAME%% Happiness.png';
+
+    /** @var int A name's length, the database's */
+    public const NAME_MAX_LENGTH = 45;
 
     /**
      * Accept an array of data matching properties of this class
@@ -42,61 +44,66 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @param array $data The data to use to create
      * @param bool $empty
      *
-     * @throws Range
-     * @throws \Exception
-     * @todo Sanity checks
+     * @throws Range Without its owner, without a name or too long
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
-            $this->uuid = bin2hex(random_bytes(18));
+            $this->uuid = $this->generateUuid();
             return;
         }
 
-        $this->organization_id = $data['organization_id'] ?? null;
+        $this->organization_id = isset($data['organization_id']) ? (int) $data['organization_id'] : null;
 
         if (!array_key_exists('user_id', $data)) {
             throw new Range('"user_id" is mandatory');
         }
         $this->user_id = (int) $data['user_id'];
 
-        if (!array_key_exists('uuid', $data) || !$data['uuid']) {
-            $this->uuid = bin2hex(random_bytes(18));
-        } else {
-            $this->uuid = $data['uuid'];
-        }
+        $this->uuid = !empty($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
+        $this->name = self::_validName($data['name'] ?? null);
 
-        $data['name'] = trim($data['name'] ?? '');
-        if (!$data['name']) {
+        $this->day_shift        = (int) ($data['day_shift'] ?? 0);
+        $this->aggregated_weeks = (int) ($data['aggregated_weeks'] ?? 1);
+        $this->chart_filename   = (string) ($data['chart_filename'] ?? self::DEFAULT_CHART_FILENAME);
+    }
+
+    /**
+     * An organization's name: mandatory, a text, trimmed, {@see NAME_MAX_LENGTH} characters at most
+     *
+     * @param mixed $name
+     * @return string
+     *
+     * @throws Range
+     */
+    private static function _validName(mixed $name): string
+    {
+        $name = is_scalar($name) ? trim((string) $name) : '';
+        if ($name === '') {
             throw new Range('"name" is mandatory');
         }
-        if (strlen($data['name']) > 45) {
-            throw new Range('"name" cannot exceed 45 chars');
+        if (strlen($name) > self::NAME_MAX_LENGTH) {
+            throw new Range('"name" cannot exceed ' . self::NAME_MAX_LENGTH . ' chars');
         }
-        $this->name = $data['name'];
 
-        $this->day_shift        = $data['day_shift'] ?? 0;
-        $this->aggregated_weeks = $data['aggregated_weeks'] ?? 1;
-        $this->chart_filename   = $data['chart_filename'] ?? self::DEFAULT_CHART_FILENAME;
+        return $name;
     }
 
     /**
      * Set primary key (organization_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setOrganizationId($id);
     }
 
     /**
      * Set organization_id (primary key)
-     * @param $organization_id
      */
-    public function setOrganizationId($organization_id): void
+    public function setOrganizationId(int $organization_id): void
     {
-        $this->organization_id = (int) $organization_id;
+        $this->organization_id = $organization_id;
     }
 
     /** @inheritDoc */
@@ -214,29 +221,34 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Get chart's filename
-     * @param bool $raw If true, return the parameter value, if false, interpret the value (evaluate %%TEAM%%)
-     * @return string
+     * @param bool $raw If true, return the parameter value, if false, interpret the value (evaluate %%NAME%%)
+     * @return string|null
      */
-    public function getChartFilename($raw = true): ?string
+    public function getChartFilename(bool $raw = true): ?string
     {
         if ($raw) {
             return $this->chart_filename;
         }
-        //--- Replace the %%TEAM%% token
-        return str_replace('%%NAME%%', $this->getName(), $this->chart_filename);
+        //--- Replace the %%NAME%% token
+        return str_replace('%%NAME%%', $this->getName(), (string) $this->chart_filename);
     }
 
     /**
+     * The organization created or updated: its name (mandatory), its periods' day shift and weeks, its chart's file name;
+     * its owner and UUID kept
+     *
      * @inheritDoc
+     *
+     * @throws Range Without a name, or too long
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
-        $newEntity->setName($values['name']);
-        $newEntity->setDayShift($values['day_shift'] ?? 0);
-        $newEntity->setAggregatedWeeks($values['aggregated_weeks'] ?? 1);
-        $newEntity->setChartFilename($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME);
+        $newEntity->setName(self::_validName($values['name'] ?? null));
+        $newEntity->setDayShift((int) ($values['day_shift'] ?? 0));
+        $newEntity->setAggregatedWeeks((int) ($values['aggregated_weeks'] ?? 1));
+        $newEntity->setChartFilename((string) ($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME));
 
         return $newEntity;
     }
@@ -263,7 +275,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwnerId(): int
     {
         return $this->getUserId();
     }
@@ -271,7 +283,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return 'organizations';
     }
