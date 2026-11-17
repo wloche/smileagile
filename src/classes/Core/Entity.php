@@ -31,7 +31,7 @@ abstract class Entity implements \ArrayAccess
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         if (!\Core\Env::isDev()) {
             return '';
@@ -46,7 +46,7 @@ abstract class Entity implements \ArrayAccess
      */
     public function toJson(): string
     {
-        return json_encode($this->toArray());
+        return (string) json_encode($this->toArray());
     }
 
     /**
@@ -66,7 +66,7 @@ abstract class Entity implements \ArrayAccess
      */
     final public function toPublicJson(): string
     {
-        return json_encode($this->toPublicArray());
+        return (string) json_encode($this->toPublicArray());
     }
 
     /**
@@ -74,7 +74,7 @@ abstract class Entity implements \ArrayAccess
      * @param mixed $offset
      * @return bool
      */
-    public function offsetExists($offset): bool
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->toArray()[$offset]);
     }
@@ -85,7 +85,7 @@ abstract class Entity implements \ArrayAccess
      * @param mixed $offset
      * @return mixed
      */
-    public function offsetGet($offset): mixed
+    public function offsetGet(mixed $offset): mixed
     {
         return $this->toArray()[$offset];
     }
@@ -99,7 +99,7 @@ abstract class Entity implements \ArrayAccess
      *
      * @throws Runtime
      */
-    public function offsetSet($offset, $value): void
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         throw new Runtime(static::class . ': does not accept direct set');
     }
@@ -112,7 +112,7 @@ abstract class Entity implements \ArrayAccess
      *
      * @throws Runtime
      */
-    public function offsetUnset($offset): void
+    public function offsetUnset(mixed $offset): void
     {
         throw new Runtime(static::class . ': does not accept direct unset');
     }
@@ -125,7 +125,7 @@ abstract class Entity implements \ArrayAccess
      * @param array $cols       Columns to extract
      * @return array
      */
-    final public function toArray($includeKey = true, array $cols = []): array
+    final public function toArray(bool $includeKey = true, array $cols = []): array
     {
         $values = $this->_toArray($includeKey);
 
@@ -147,7 +147,7 @@ abstract class Entity implements \ArrayAccess
      * @param bool $includeKey
      * @return array
      */
-    abstract protected function _toArray($includeKey = true): array;
+    abstract protected function _toArray(bool $includeKey = true): array;
 
     /**
      * From Array
@@ -171,14 +171,14 @@ abstract class Entity implements \ArrayAccess
      *
      * To be used with parsimony due to performance: use explicit getters whenever possible
      *
-     * @param $attribute
+     * @param string $attribute F.e. team_id
      *
      * @return mixed
      *
      * @throws \ReflectionException
      * @throws NotImplemented
      */
-    final public function get($attribute)
+    final public function get(string $attribute): mixed
     {
         $attribute = trim($attribute);
         if (!$attribute) {
@@ -199,13 +199,13 @@ abstract class Entity implements \ArrayAccess
     /**
      * From under_scores to SnakeCase
      *
-     * @param $string
+     * @param string $string F.e. team_id
      *
-     * @return mixed
+     * @return string F.e. TeamId
      *
      * @see https://stackoverflow.com/questions/2791998/convert-dashes-to-camelcase-in-php
      */
-    public static function toSnakeCase($string)
+    public static function toSnakeCase(string $string): string
     {
         return str_replace('_', '', ucwords($string, '_'));
     }
@@ -213,13 +213,13 @@ abstract class Entity implements \ArrayAccess
     /**
      * From under_scores to camelCase
      *
-     * @param $string
+     * @param string $string F.e. team_id
      *
-     * @return mixed
+     * @return string F.e. teamId
      *
      * @see https://stackoverflow.com/questions/2791998/convert-dashes-to-camelcase-in-php
      */
-    public static function toCamelCase($string)
+    public static function toCamelCase(string $string): string
     {
         return lcfirst(self::toSnakeCase($string));
     }

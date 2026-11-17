@@ -58,8 +58,8 @@ class TwigMiddleware implements MiddlewareInterface
         $uri = $request->getUri();
         $this->twig->addExtension(new class ($this->router, $uri) extends AbstractExtension {
 
-            private $router;
-            private $uri;
+            private RouteCollector $router;
+            private UriInterface $uri;
 
             public function __construct(RouteCollector $router, UriInterface $uri)
             {
@@ -70,7 +70,6 @@ class TwigMiddleware implements MiddlewareInterface
             public function getFunctions(): array
             {
                 $twigRuntimeExtension = new TwigRuntimeExtension($this->router->getRouteParser(), $this->uri);
-//                $twigRuntimeExtension->urlFor()
                 return [
                     new TwigFunction('base_path', function () : string {
                         return $this->router->getBasePath();

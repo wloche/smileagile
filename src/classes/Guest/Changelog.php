@@ -85,7 +85,7 @@ class Changelog
             if ($tag === 'h1') {
                 continue;
             }
-            $this->description .= $item->asXml();
+            $this->description .= (string) $item->asXml();
         }
 
         return $this;
@@ -125,7 +125,7 @@ class Changelog
                 break;
             }
 
-            $this->unreleased .= $item->asXml();
+            $this->unreleased .= (string) $item->asXml();
         }
 
         $this->unreleased = (new ChangelogSection())->gheReplace($this->unreleased);
@@ -222,7 +222,7 @@ class Changelog
                     $release->setIsLast(true);
                 }
                 $currentContent = '';
-                $release->explodeTitle($item->asXml());
+                $release->explodeTitle((string) $item->asXml());
                 continue;
             }
             if (!$releasedContent) {
@@ -235,14 +235,14 @@ class Changelog
             }
 
             switch ($currentContent) {
-                case 'Added':      $release->setAdded($item->asXml());      break;
-                case 'Fixed':      $release->setFixed($item->asXml());      break;
-                case 'Changed':    $release->setChanged($item->asXml());    break;
-                case 'Deprecated': $release->setDeprecated($item->asXml()); break;
-                case 'Removed':    $release->setRemoved($item->asXml());    break;
-                case 'Security':   $release->setSecurity($item->asXml());   break;
+                case 'Added':      $release->setAdded((string) $item->asXml());      break;
+                case 'Fixed':      $release->setFixed((string) $item->asXml());      break;
+                case 'Changed':    $release->setChanged((string) $item->asXml());    break;
+                case 'Deprecated': $release->setDeprecated((string) $item->asXml()); break;
+                case 'Removed':    $release->setRemoved((string) $item->asXml());    break;
+                case 'Security':   $release->setSecurity((string) $item->asXml());   break;
                 default:
-                    $release->addDescription($item->asXml());
+                    $release->addDescription((string) $item->asXml());
             }
         }
 

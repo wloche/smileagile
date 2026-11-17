@@ -61,7 +61,7 @@ class XdebugCoverage implements MiddlewareInterface
     /**
      * Write the JSON coverage file
      */
-    private function write()
+    private function write(): void
     {
         if ($this->_testName === null) {
             return;

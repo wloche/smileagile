@@ -139,14 +139,14 @@ class Mail
      * Set the 'Body'
      *
      * @param PHPMailer $mail
-     * @param $mode
-     * @param $tplName
+     * @param string $mode {@see self::HTML_BODY} or {@see self::TXT_BODY}
+     * @param string $tplName
      * @param array $context
      * @throws \Twig\Error\LoaderError
      * @throws \Twig\Error\RuntimeError
      * @throws \Twig\Error\SyntaxError
      */
-    private static function setBody(PHPMailer $mail, $mode, $tplName, array $context): void
+    private static function setBody(PHPMailer $mail, string $mode, string $tplName, array $context): void
     {
         $body = self::render($tplName, $mode, $context);
 

@@ -23,33 +23,33 @@ class ChangelogSection
     private string $version;
     /** @var ?\DateTime Release day */
     private ?\DateTime $day;
-    /** @var bool Is-it this release yanked? */
-    private $isYanked = false;
+    /** Is-it this release yanked? */
+    private bool $isYanked = false;
 
-    /** @var bool Is-it the last release? */
-    private $isLast = false;
-    /** @var string Title */
-    private $title = '';
-    /** @var array Description(s) */
-    private $description = [];
+    /** Is-it the last release? */
+    private bool $isLast = false;
+    /** Title */
+    private string $title = '';
+    /** @var string[] Description(s) */
+    private array $description = [];
 
-    /** @var string Added */
-    private $added = '';
-    /** @var string Fixed */
-    private $fixed = '';
-    /** @var string Changed */
-    private $changed = '';
-    /** @var string Deprecated */
-    private $deprecated = '';
-    /** @var string Removed */
-    private $removed = '';
-    /** @var string Security */
-    private $security = '';
+    /** Added */
+    private string $added = '';
+    /** Fixed */
+    private string $fixed = '';
+    /** Changed */
+    private string $changed = '';
+    /** Deprecated */
+    private string $deprecated = '';
+    /** Removed */
+    private string $removed = '';
+    /** Security */
+    private string $security = '';
 
-    /** @var string GitHub link to issue */
-    private $issuesLink = 'https://github.com/wloche/team_happiness_service/issues/';
-    /** @var string GitHub link to account */
-    private $accountLink = 'https://github.com/';
+    /** GitHub link to issue */
+    private string $issuesLink = 'https://github.com/wloche/team_happiness_service/issues/';
+    /** GitHub link to account */
+    private string $accountLink = 'https://github.com/';
 
     /**
      * @return bool
@@ -60,10 +60,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $isYanked
+     * @param bool $isYanked
      * @return $this
      */
-    public function setIsYanked($isYanked): self
+    public function setIsYanked(bool $isYanked): self
     {
         $this->isYanked = (bool) $isYanked;
         return $this;
@@ -78,10 +78,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $isLast
+     * @param bool $isLast
      * @return $this
      */
-    public function setIsLast($isLast): self
+    public function setIsLast(bool $isLast): self
     {
         $this->isLast = (bool) $isLast;
         return $this;
@@ -90,10 +90,10 @@ class ChangelogSection
     /**
      * Explode the title into version, day and Yanked
      *
-     * @param $title
+     * @param string $title The release's heading, in HTML (f.e. <h2>[1.9.0] - 2026-11-17</h2>)
      * @return $this
      */
-    public function explodeTitle($title): self
+    public function explodeTitle(string $title): self
     {
         $title = trim(strip_tags($title));
 
@@ -118,10 +118,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $version
+     * @param string $version
      * @return void
      */
-    private function setVersion($version)
+    private function setVersion(string $version): void
     {
         $this->version = $version;
     }
@@ -151,11 +151,11 @@ class ChangelogSection
     }
 
     /**
-     * @param $year
-     * @param $month
-     * @param $day
+     * @param string|null $year Null: not found in the title (no day)
+     * @param string|null $month
+     * @param string|null $day
      */
-    private function setDay($year, $month, $day)
+    private function setDay(?string $year, ?string $month, ?string $day): void
     {
         try {
             $this->day = new \DateTime("$year-$month-$day");
@@ -181,10 +181,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $description
+     * @param string $description In HTML
      * @return $this
      */
-    public function addDescription($description): self
+    public function addDescription(string $description): self
     {
         //--- Its issues (an epic) linked; not the users nor the tags: a summary may hold an email, a "|"
         $this->description[] = $this->issueLinks($description);
@@ -212,7 +212,7 @@ class ChangelogSection
      * @param string $added
      * @return $this
      */
-    public function setAdded($added): self
+    public function setAdded(string $added): self
     {
         $this->added = $this->gheReplace($added);
         return $this;
@@ -236,10 +236,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $fixed
+     * @param string $fixed
      * @return $this
      */
-    public function setFixed($fixed): self
+    public function setFixed(string $fixed): self
     {
         $this->fixed = $this->gheReplace($fixed);
         return $this;
@@ -263,10 +263,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $changed
+     * @param string $changed
      * @return $this
      */
-    public function setChanged($changed): self
+    public function setChanged(string $changed): self
     {
         $this->changed = $this->gheReplace($changed);
         return $this;
@@ -290,10 +290,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $deprecated
+     * @param string $deprecated
      * @return $this
      */
-    public function setDeprecated($deprecated): self
+    public function setDeprecated(string $deprecated): self
     {
         $this->deprecated = $this->gheReplace($deprecated);
         return $this;
@@ -317,10 +317,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $removed
+     * @param string $removed
      * @return $this
      */
-    public function setRemoved($removed): self
+    public function setRemoved(string $removed): self
     {
         $this->removed = $this->gheReplace($removed);
         return $this;
@@ -344,10 +344,10 @@ class ChangelogSection
     }
 
     /**
-     * @param $security
+     * @param string $security
      * @return $this
      */
-    public function setSecurity($security): self
+    public function setSecurity(string $security): self
     {
         $this->security = $this->gheReplace($security);
         return $this;

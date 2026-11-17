@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use PDO;
@@ -17,15 +19,15 @@ use PDO;
 abstract class Mapper
 {
 
-    /** @var PDO Connection to the database server */
-    protected $db;
+    /** Connection to the database server */
+    protected PDO $db;
 
     /**
      * Mapper constructor.
      *
      * @param PDO $db
      */
-    public function __construct(\PDO $db)
+    public function __construct(PDO $db)
     {
         $this->db = $db;
     }

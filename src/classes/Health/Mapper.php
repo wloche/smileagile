@@ -16,8 +16,11 @@ use PDOException;
  *
  * @package Health
  */
-class Mapper extends \Core\Mapper
+class Mapper
 {
+    /** The database: null when it can't be reached (not a \Core\Mapper: its connection is never null) */
+    private ?\PDO $db;
+
     /** The last error, set by {@see check()} */
     private ?PDOException $_error = null;
 
