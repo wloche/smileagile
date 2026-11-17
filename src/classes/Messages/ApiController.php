@@ -96,7 +96,7 @@ class ApiController extends Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
         unset($parsedBody['message_id']);
 
         $message = (new Entity([], true))->fromArray($parsedBody);
@@ -160,7 +160,7 @@ class ApiController extends Api
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = self::_message($request);
-        $message = $resource->fromArray(self::_body($request));
+        $message = $resource->fromArray(\Core\Request::getParsedObject($request));
 
         if ($resource->getId() !== $message->getId()) {
             throw new UnprocessableException('message_id are not consistent');
@@ -257,25 +257,6 @@ class ApiController extends Api
         }
 
         return $resource;
-    }
-
-    /**
-     * The request's body: a message's fields
-     *
-     * @param Request $request
-     * @return array
-     *
-     * @throws BadRequestException Not a JSON body
-     * @throws Range Not an object
-     */
-    private static function _body(Request $request): array
-    {
-        $parsedBody = \Core\Request::getParsedBody($request);
-        if (!is_array($parsedBody)) {
-            throw new Range('A message is expected');
-        }
-
-        return $parsedBody;
     }
 
 }

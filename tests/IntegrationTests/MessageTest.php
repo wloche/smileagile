@@ -89,6 +89,20 @@ class MessageTest extends IntegrationTest
     }
 
     /**
+     * Test POST /api/messages, a JSON body not an object (a text): refused (400, \Core\Request::getParsedObject())
+     */
+    #[Test]
+    public function postMessageNotAnObject(): void
+    {
+        $response = $this->getHttp()->post('/api/messages', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'body' => '"A text, not an object"',
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $response->getStatusCode());
+    }
+
+    /**
      * Test GET /api/messages/{id}
      *
      * @param array $message

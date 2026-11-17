@@ -102,6 +102,20 @@ class UserInputTest extends IntegrationTest
     }
 
     /**
+     * A sign up whose JSON body is not an object (a text): refused (400, \Core\Request::getParsedObject())
+     */
+    #[Test]
+    public function signUpNotAnObject(): void
+    {
+        $response = $this->getHttp()->post('/api/users', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'body' => '"' . self::EMAIL . '"',
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $response->getStatusCode());
+    }
+
+    /**
      * A sign in with a password not a text: as wrong credentials (404)
      *
      * @param array $user

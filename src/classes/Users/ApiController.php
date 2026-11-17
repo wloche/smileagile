@@ -216,7 +216,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function forgottenPassword(Request $request, Response $response, array $args): Response
     {
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
         $email = is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
 
         try {
@@ -277,7 +277,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Check the email is consistent
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
         if (($parsedBody['email'] ?? null) !== $user->getEmail()) {
             trigger_error(__METHOD__ . "($uuid): Wrong email", E_USER_WARNING);
             return $response
@@ -382,7 +382,7 @@ class ApiController extends \Core\Controller\Api
                 'email'     => 'will@loche.info',
                 'plan'      => 'beta'
             ]
-        ))->computeHash(self::_password(self::_body($request)));
+        ))->computeHash(self::_password(\Core\Request::getParsedObject($request)));
 
         return $response
             ->withHeader('Content-Type', 'application/json')
@@ -407,7 +407,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
 
         //--- A sign up's fields only: never its state (active, email validated), plan, UUID nor API key
         $user = new Entity(array_intersect_key($parsedBody, array_flip(['email', 'firstname', 'middlename', 'lastname', 'language'])));
@@ -470,7 +470,7 @@ class ApiController extends \Core\Controller\Api
             throw new ForbiddenException('Cannot update another user');
         }
 
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
 
         unset($parsedBody['email']);
         $newUser = $this->_update($resource, $parsedBody);
@@ -544,7 +544,7 @@ class ApiController extends \Core\Controller\Api
             throw new NotFoundException('User does not exist');
         }
 
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
         $newUser = $this->_update($resource, $parsedBody);
 
         try {
@@ -777,21 +777,6 @@ class ApiController extends \Core\Controller\Api
             throw $e;
         }
         return $user;
-    }
-
-    /**
-     * The request's body: an object's fields, none otherwise
-     *
-     * @param Request $request
-     * @return array
-     *
-     * @throws BadRequestException Not a JSON body
-     */
-    private static function _body(Request $request): array
-    {
-        $parsedBody = \Core\Request::getParsedBody($request);
-
-        return is_array($parsedBody) ? $parsedBody : [];
     }
 
     /**
