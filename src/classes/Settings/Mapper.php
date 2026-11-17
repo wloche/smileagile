@@ -5,6 +5,8 @@
  * @package Settings
  */
 
+declare(strict_types=1);
+
 namespace Settings;
 
 use Core\Exception\NotFound;
@@ -29,9 +31,9 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws NotFound
      */
-    public function getById($id): Entity
+    public function getById(int $id): Entity
     {
-        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT) || $id <= 0) {
+        if ($id <= 0) {
             throw new Range('"setting_id" must be an INT > 0');
         }
 
@@ -39,7 +41,7 @@ class Mapper extends \Core\Mapper
             from setting
             where setting_id = :setting_id';
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['setting_id' => (int) $id]);
+        $result = $stmt->execute(['setting_id' => $id]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -88,7 +90,7 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws Range
      */
-    public function getByDomain($domain): Entities
+    public function getByDomain(string $domain): Entities
     {
         $sql = 'SELECT setting_id, domain, `key`, value
             from setting
@@ -114,13 +116,13 @@ class Mapper extends \Core\Mapper
      * @param string $domain domain
      * @param string $key Key
      *
-     * @return Entities
+     * @return Entity
      *
      * @throws Runtime
      * @throws Range
      * @throws NotFound
      */
-    public function getByDomainKey($domain, $key): Entity
+    public function getByDomainKey(string $domain, string $key): Entity
     {
         $sql = 'SELECT setting_id, domain, `key`, value
             from setting
@@ -184,7 +186,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -214,11 +216,11 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$setting->getSettingId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$setting->getSettingId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update the setting");
         }
 
-        return $this->getById($setting->getSettingId());
+        return $this->getById((int) $setting->getSettingId());
     }
 
 }

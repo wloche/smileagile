@@ -5,11 +5,14 @@
  * @package Settings
  */
 
+declare(strict_types=1);
+
 namespace Settings;
 
 use Auth\Acl;
 use Core\DatabaseEntity;
 use Core\Exception\NotImplemented;
+use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
@@ -20,20 +23,13 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class Entity extends DatabaseEntity implements ResourceInterface
 {
-    /** @var int setting_id */
-    protected $setting_id;
+    /** 0 until saved; null for an empty one (the ACL's check on creation) */
+    protected ?int $setting_id = null;
 
-    /** @var string domain */
-    protected $domain;
-    /** @var string key */
-    protected $key;
-    /** @var string value */
-    protected $value;
-
-    /** @var string created_on */
-    protected $created_on;
-    /** @var string updated_on */
-    protected $updated_on;
+    protected string $domain = '';
+    protected string $key = '';
+    /** A text: a number or a boolean sent is kept as its text (f.e. `is_under_maintenance`'s 0 or 1) */
+    protected string $value = '';
 
     /**
      * Accept an array of data matching properties of this class
@@ -43,7 +39,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
      * @param bool $empty
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -60,28 +56,26 @@ class Entity extends DatabaseEntity implements ResourceInterface
             throw new Runtime('key attribute is mandatory');
         }
 
-        $this->setSettingId($data['setting_id'] ?? 0);
-        $this->setDomain($data['domain']);
-        $this->setKey($data['key']);
-        $this->setValue($data['value'] ?? '');
+        $this->setSettingId((int) ($data['setting_id'] ?? 0));
+        $this->setDomain((string) $data['domain']);
+        $this->setKey((string) $data['key']);
+        $this->setValue((string) ($data['value'] ?? ''));
     }
 
     /**
      * Set primary key (setting_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setSettingId($id);
     }
 
     /**
-     * Set ownership_id (the primary key)
-     * @param int $setting_id
+     * Set setting_id (the primary key)
      */
-    public function setSettingId($setting_id): void
+    public function setSettingId(int $setting_id): void
     {
-        $this->setting_id = (int) $setting_id;
+        $this->setting_id = $setting_id;
     }
 
     /** @inheritDoc */
@@ -92,7 +86,6 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
     /**
      * Get setting_id
-     * @return int
      */
     public function getSettingId(): ?int
     {
@@ -101,10 +94,8 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
     /**
      * Set domain
-     * @param string $domain
-     * @return Entity
      */
-    public function setDomain($domain): self
+    public function setDomain(string $domain): self
     {
         $this->domain = $domain;
         return $this;
@@ -120,10 +111,8 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
     /**
      * Set key
-     * @param string $key
-     * @return Entity
      */
-    public function setKey($key): self
+    public function setKey(string $key): self
     {
         $this->key = $key;
         return $this;
@@ -139,10 +128,8 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
     /**
      * Set value
-     * @param string $value
-     * @return Entity
      */
-    public function setValue($value): self
+    public function setValue(string $value): self
     {
         $this->value = $value;
         return $this;
@@ -157,32 +144,15 @@ class Entity extends DatabaseEntity implements ResourceInterface
     }
 
     /**
-     * Get created_on
-     * @return string
-     */
-    public function getCreatedOn(): string
-    {
-        return $this->created_on;
-    }
-
-    /**
-     * Get updated_on
-     * @return string
-     */
-    public function getUpdatedOn(): string
-    {
-        return $this->updated_on;
-    }
-
-    /**
-     * Kinda a generic setter... for 'is_favorite' only!
+     * Kinda a generic setter... for 'value' only!
      *
      * @param string $k
-     * @param $v
+     * @param mixed  $v A JSON Patch's value: a text, a number or a boolean, kept as its text
      *
      * @throws NotImplemented
+     * @throws Range Not a text, a number nor a boolean
      */
-    public function set(string $k, $v): void
+    public function set(string $k, mixed $v): void
     {
         if (strpos($k, '/') === 0) {
             $k = substr($k, 1);
@@ -190,7 +160,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
         switch ($k) {
             case 'value':
-                $this->setValue($v);
+                $this->setValue(self::_text($v, 'value'));
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");
@@ -214,29 +184,57 @@ class Entity extends DatabaseEntity implements ResourceInterface
     }
 
     /**
+     * The setting created or updated: its domain and key (mandatory), its value
+     *
      * @inheritDoc
+     *
+     * @throws Range A domain or a key missing, a value not a text, a number nor a boolean
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
         if (array_key_exists('setting_id', $values)) {
-            $newEntity->setSettingId($values['setting_id']);
+            $newEntity->setSettingId((int) $values['setting_id']);
+        }
+
+        foreach (['domain', 'key'] as $mandatory) {
+            if (!isset($values[$mandatory]) || !is_string($values[$mandatory]) || $values[$mandatory] === '') {
+                throw new Range("\"$mandatory\" is mandatory, a text");
+            }
         }
 
         $newEntity
             ->setDomain($values['domain'])
             ->setKey($values['key'])
-            ->setValue($values['value'] ?? '')
+            ->setValue(self::_text($values['value'] ?? '', 'value'))
         ;
 
         return $newEntity;
     }
 
     /**
+     * A value kept as a text: a text, a number or a boolean (`true`: "1", as PHP's)
+     *
+     * @param mixed $value
+     * @param string $name
+     * @return string
+     *
+     * @throws Range An array, an object, null
+     */
+    private static function _text(mixed $value, string $name): string
+    {
+        if (!is_scalar($value)) {
+            throw new Range("\"$name\" must be a text, a number or a boolean");
+        }
+
+        return (string) $value;
+    }
+
+    /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return Acl::RESOURCE_SETTINGS;
     }
