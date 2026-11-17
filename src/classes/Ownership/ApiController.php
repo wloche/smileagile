@@ -1,39 +1,36 @@
 <?php
 /**
- * Class ApiOrganizations
+ * Class ApiController
  *
  * @package Ownership
  */
 
+declare(strict_types=1);
+
 namespace Ownership;
 
+use Auth\MultiProprietaryInterface;
 use Core\Controller\Api;
-
-use Core\Exception\BadRequest as BadRequestException;
-use Core\Exception\Forbidden as ForbiddenException;
-use Core\Exception\NotFound as NotFoundException;
-use Core\Exception\NotImplemented as NotImplementedException;
-use Core\Exception\Range as RangeException;
-use Core\Exception\Runtime as RuntimeException;
-
+use Core\DatabaseEntity;
+use Core\Exception\BadRequest;
+use Core\Exception\Conflict;
+use Core\Exception\Forbidden;
+use Core\Exception\NotFound;
+use Core\Exception\NotImplemented;
+use Core\Exception\Range;
+use Core\Exception\Runtime;
 use Core\Patch;
 use Fig\Http\Message\StatusCodeInterface;
-use PDOException;
-
-use Core\Exception\Conflict;
-use Core\Exception\NotFound;
-use Core\Exception\Range;
-use Core\Exception\NotImplemented;
-use Core\Exception\Runtime;
-
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-use Auth\MultiProprietaryInterface;
-
 /**
- * Class Controller
+ * Class ApiController
+ *
+ * The owners of a resource (a team: /api/teams/{resource_id}/ownership): the ACL checks the user's rights on the
+ * resource of the path; an ownership reached by its ID must be one of that resource's
  *
  * @package Ownership
  */
@@ -51,24 +48,11 @@ class ApiController extends Api
      * @throws NotFound
      * @throws NotImplemented
      * @throws Runtime
-     * @throws \ReflectionException
      * @throws Range
-     * @link ResourceInterface
-     *
      */
     public function getAll(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
-
-        if (!$resource instanceof MultiProprietaryInterface) {
-            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-        }
-
-        $id = (int) $args['resource_id'];
-        if ($resource->getId() !== $id) {
-            throw new NotFound('Resource does not exist');
-        }
+        $resource = $this->_resource($request, $args);
 
         $mapper = new Mapper($this->getModule('db'));
         $ownership = $mapper->getByResource($resource);
@@ -87,73 +71,48 @@ class ApiController extends Api
      *
      * @return Response
      *
-     * @throws NotFound
+     * @throws NotFound Not the resource's
      * @throws Range
      * @throws Runtime
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
-
-        if (!$resource instanceof MultiProprietaryInterface) {
-            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-        }
-
-        $id = (int) $args['resource_id'];
-        if ($resource->getId() !== $id) {
-            throw new NotFound('Resource does not exist');
-        }
-
-        $ownershipId = (int) $args['ownership_id'];
-        $mapper = new Mapper($this->getModule('db'));
-        $ownership = $mapper->getById($ownershipId);
+        $resource = $this->_resource($request, $args);
+        $ownership = $this->_ownership($resource, $args);
 
         $response->getBody()->write(json_encode($ownership->toArray()));
         return $response->withHeader('Content-Type', 'application/json');
     }
 
     /**
-     * Create an Ownership on a @param Request $request
+     * Create an Ownership on a @link ResourceInterface
+     *
+     * @param Request $request
      * @param Response $response
      * @param array $args
      *
      * @return Response
      *
-     * @throws Conflict
+     * @throws Conflict Another resource than the path's
      * @throws Runtime
      * @throws BadRequest
-     * @throws Range|NotFound
-     * @link ResourceInterface
+     * @throws Range
+     * @throws NotFound
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
+        $resource = $this->_resource($request, $args);
 
-        if (!$resource instanceof MultiProprietaryInterface) {
-            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-        }
-
-        $id = (int) $args['resource_id'];
-        if ($resource->getId() !== $id) {
-            throw new NotFound('Resource does not exist');
-        }
-
-        /* @var $parsedBody array */
         $parsedBody = \Core\Request::getParsedBody($request);
-
-        if ($parsedBody['user_id'] === 'current') {
-            $parsedBody['user_id'] = $request->getAttribute('loggedUserId');
+        if (!is_array($parsedBody)) {
+            throw new Range('An ownership is expected');
         }
 
-        $ownership = new Entity($parsedBody);
-        if ($ownership->getResource() != $resource->getResourceId()) {
-            throw new Conflict("Inconsistent resource between the resource and the payload");
+        if (($parsedBody['user_id'] ?? null) === 'current') {
+            $parsedBody['user_id'] = (int) $request->getAttribute('loggedUserId');
         }
-        if ($ownership->getResourceId() != $id) {
-            throw new Conflict("Inconsistent id between the resource and the payload");
-        }
+
+        $ownership = $this->_checked(new Entity($parsedBody), $resource);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -173,7 +132,7 @@ class ApiController extends Api
     }
 
     /**
-     * Delete a Team
+     * Delete an ownership of the resource
      *
      * @param Request $request
      * @param Response $response
@@ -182,62 +141,40 @@ class ApiController extends Api
      *
      * @return Response
      *
-     * @throws NotFound
+     * @throws NotFound Not the resource's
      * @throws Runtime
      * @throws Range
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
+        $resource = $this->_resource($request, $args);
+        $ownership = $this->_ownership($resource, $args);
 
-        if (!$resource instanceof MultiProprietaryInterface) {
-            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-        }
-
-        $id = (int) $args['resource_id'];
-        if ($resource->getId() !== $id) {
-            throw new NotFound('Resource does not exist');
-        }
-
-        $ownership_id = (int) $args['ownership_id'];
         $mapper = new Mapper($this->getModule('db'));
-        $mapper->deleteById($ownership_id);
+        $mapper->deleteById((int) $ownership->getOwnershipId());
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
-     * Update ALL ownership the given resource
+     * Update ALL ownership the given resource: each one of the path's resource, checked before any change
      *
      * @param Request $request
      * @param Response $response
      * @param array $args
      * @return Response
      * @throws BadRequest
+     * @throws Conflict An ownership of another resource than the path's
      * @throws NotFound
      * @throws Range
      * @throws Runtime
      * @throws NotImplemented
-     * @throws \ReflectionException
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
+        $resource = $this->_resource($request, $args);
 
-        if (!$resource instanceof MultiProprietaryInterface) {
-            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_class($resource));
-        }
-
-        $id = (int) $args['resource_id'];
-        if ($resource->getId() !== $id) {
-            throw new NotFound('Resource does not exist');
-        }
-
-        /* @var $parsedBody array */
         $parsedBody = \Core\Request::getParsedBody($request);
-
         if (!is_array($parsedBody)) {
             throw new Range("List of ownership is expected");
         }
@@ -245,7 +182,10 @@ class ApiController extends Api
         //--- Sanity checks on ownership entity
         $entities = new Entities();
         foreach ($parsedBody as $entity) {
-            $entities->addEntity(new Entity($entity));
+            if (!is_array($entity)) {
+                throw new Range("List of ownership is expected");
+            }
+            $entities->addEntity($this->_checked(new Entity($entity), $resource));
         }
 
         //--- Update the Database
@@ -265,7 +205,7 @@ class ApiController extends Api
     }
 
     /**
-     * Patch
+     * Patch: the logged user's own ownership (its favorite flag)
      *
      * @param Request $request
      * @param Response $response
@@ -273,49 +213,120 @@ class ApiController extends Api
      *
      * @return Response
      *
-     * @throws BadRequestException
-     * @throws NotFoundException
-     * @throws NotImplementedException
-     * @throws RangeException
-     * @throws RuntimeException
-     * @throws ForbiddenException
+     * @throws BadRequest
+     * @throws NotFound Not the resource's
+     * @throws NotImplemented
+     * @throws Range
+     * @throws Runtime
+     * @throws Forbidden Another user's
      */
     public function patch(Request $request, Response $response, array $args): Response
     {
-        $ownership_id = $args['ownership_id'];
+        $resource = $this->_resource($request, $args);
+        $entity = $this->_ownership($resource, $args);
 
-        /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        try {
-            $mapper = new Mapper($this->getModule('db'));
-            $entity = $mapper->getById($ownership_id);
-        } catch (NotFoundException $e) {
-            $this->getModule('logger')->error("PATCH user #$ownership_id does not exist");
-            throw new NotFoundException('Ownership does not exist');
+        if ($entity->getUserId() !== (int) $request->getAttribute('loggedUserId')) {
+            throw new Forbidden('Ownership does not belong to logged user');
         }
 
-        if ($entity->getUserId() !== $request->getAttribute('loggedUserId')) {
-            throw new ForbiddenException('Ownership does not belong to logged user');
-        }
-
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
-                throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
+                throw new NotImplemented('Operation ' . $patch->getOp() . ' is not supported');
             }
 
             try {
-                $entity->set($patch->getPath(), $patch->getValue());
-            } catch (NotImplementedException $e) {
-                throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
+                $entity->set((string) $patch->getPath(), $patch->getValue());
+            } catch (NotImplemented $e) {
+                throw new NotImplemented('Path ' . $patch->getPath() . ' is not supported');
             }
         }
 
+        $mapper = new Mapper($this->getModule('db'));
         $mapper->update($entity);
         $response->getBody()->write($entity->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * The path's resource, as loaded and checked by the ACL: an owned one, its ID the path's
+     *
+     * @param Request $request
+     * @param array $args
+     *
+     * @return DatabaseEntity&MultiProprietaryInterface&ResourceInterface
+     *
+     * @throws Runtime Not an owned resource
+     * @throws NotFound Another one than the path's
+     */
+    private function _resource(Request $request, array $args): DatabaseEntity&MultiProprietaryInterface&ResourceInterface
+    {
+        $resource = $request->getAttribute('resource');
+        if (
+            !$resource instanceof MultiProprietaryInterface
+            || !$resource instanceof DatabaseEntity
+            || !$resource instanceof ResourceInterface
+        ) {
+            throw new Runtime('\Auth\MultiProprietaryInterface expected, got ' . get_debug_type($resource));
+        }
+
+        if ($resource->getId() !== (int) $args['resource_id']) {
+            throw new NotFound('Resource does not exist');
+        }
+
+        return $resource;
+    }
+
+    /**
+     * An ownership of the path, the resource's only: the ACL checked the user's rights on the resource, not on the
+     * ownership's ID
+     *
+     * @param DatabaseEntity&ResourceInterface $resource
+     * @param array $args
+     *
+     * @return Entity
+     *
+     * @throws NotFound Not the resource's
+     * @throws Range Not an ID
+     * @throws Runtime
+     */
+    private function _ownership(DatabaseEntity&ResourceInterface $resource, array $args): Entity
+    {
+        $ownership = (new Mapper($this->getModule('db')))->getById((int) $args['ownership_id']);
+        if (
+            $ownership->getResource() !== $resource->getResourceId()
+            || $ownership->getResourceId() !== $resource->getId()
+        ) {
+            throw new NotFound('Ownership does not exist');
+        }
+
+        return $ownership;
+    }
+
+    /**
+     * A new ownership, of the path's resource only
+     *
+     * @param Entity $ownership
+     * @param DatabaseEntity&ResourceInterface $resource
+     *
+     * @return Entity
+     *
+     * @throws Conflict Another resource
+     * @throws Runtime
+     */
+    private function _checked(Entity $ownership, DatabaseEntity&ResourceInterface $resource): Entity
+    {
+        if ($ownership->getResource() !== $resource->getResourceId()) {
+            throw new Conflict("Inconsistent resource between the resource and the payload");
+        }
+        if ($ownership->getResourceId() !== $resource->getId()) {
+            throw new Conflict("Inconsistent id between the resource and the payload");
+        }
+
+        return $ownership;
     }
 
 }
