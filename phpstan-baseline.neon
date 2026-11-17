@@ -625,24 +625,6 @@ parameters:
 			path: src/classes/Organizations/Morale.php
 
 		-
-			message: '#^Method Roles\\Entities\:\:has\(\) has parameter \$role with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Roles/Entities.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$entity Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 2
-			path: src/classes/Roles/Entities.php
-
-		-
-			message: '#^Method Roles\\Mapper\:\:deleteByUserId\(\) has parameter \$user_id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Roles/Mapper.php
-
-		-
 			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
 			identifier: method.notFound
 			count: 1

@@ -5,6 +5,8 @@
  * @package Roles
  */
 
+declare(strict_types=1);
+
 namespace Roles;
 
 use Core\Exception\Runtime;
@@ -19,7 +21,7 @@ class Mapper extends \Core\Mapper
 {
 
     /**
-     * Get a user of a given email
+     * Get the roles of a user
      *
      * @param int $user_id user_id
      *
@@ -28,20 +30,18 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws Range
      */
-    public function getByUserId($user_id): Entities
+    public function getByUserId(int $user_id): Entities
     {
         $sql = 'SELECT user_id, role
             from role
             where user_id = :user_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => $user_id]);
+        $stmt->execute(['user_id' => $user_id]);
 
         $entities = new Entities();
-        if ($result !== false) {
-            while ($row = $stmt->fetch()) {
-                $entities->addEntity(new Entity($row));
-            }
+        while ($row = $stmt->fetch()) {
+            $entities->addEntity(new Entity($row));
         }
 
         return $entities;
@@ -50,10 +50,10 @@ class Mapper extends \Core\Mapper
     /**
      * Delete roles for a given user
      *
-     * @param $user_id
+     * @param int $user_id
      * @throws Runtime
      */
-    public function deleteByUserId($user_id): void
+    public function deleteByUserId(int $user_id): void
     {
         $sql = 'DELETE from role
             where user_id = :user_id';
@@ -80,7 +80,7 @@ class Mapper extends \Core\Mapper
             (:user_id, :role)';
         $stmt = $this->db->prepare($sql);
 
-        /* @var $role Entity */
+        /** @var Entity $role */
         foreach ($roles as $role) {
             $result = $stmt->execute($role->toArray(true));
             if (!$result) {
@@ -104,9 +104,9 @@ class Mapper extends \Core\Mapper
      * @throws Range
      * @throws Runtime
      */
-    public function update($userId, Entities $roles): Entities
+    public function update(int $userId, Entities $roles): Entities
     {
-        /* @var $role Entity */
+        /** @var Entity $role */
         foreach ($roles as $role) {
             if ($userId !== $role->getUserId()) {
                 throw new Range('userId must be constant');

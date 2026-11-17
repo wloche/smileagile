@@ -5,6 +5,8 @@
  * @package Roles
  */
 
+declare(strict_types=1);
+
 namespace Roles;
 
 use Auth\Acl;
@@ -24,10 +26,10 @@ use Laminas\Permissions\Acl\Role\RoleInterface;
  */
 class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryInterface
 {
-    /** @var int user_id */
-    protected $user_id;
-    /** @var string Role, one of @see ROLES */
-    protected $role;
+    /** Its user */
+    protected int $user_id;
+    /** One of {@see Acl::ROLES} */
+    protected string $role;
 
     /**
      * Accept an array of data matching properties of this class
@@ -35,7 +37,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      *
      * @param array $data The data to use to create
      *
-     * @throws Range
+     * @throws Range The role unknown, or not a text
      * @throws Runtime If a mandatory attribute is missing
      */
     public function __construct(array $data)
@@ -46,8 +48,11 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
         if (!array_key_exists('role', $data)) {
             throw new Runtime('role attribute is mandatory');
         }
+        if (!is_string($data['role'])) {
+            throw new Range('A role is a text');
+        }
 
-        $this->setUserId($data['user_id']);
+        $this->setUserId((int) $data['user_id']);
         $this->setRole($data['role']);
     }
 
@@ -58,27 +63,25 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      *
      * @return bool
      */
-    public function is($role): bool
+    public function is(string $role): bool
     {
         return $role === $this->getRole();
     }
 
     /**
      * Set primary key (user_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setUserId($id);
     }
 
     /**
      * Set user_id (the primary key)
-     * @param int $user_id
      */
-    public function setUserId($user_id): void
+    public function setUserId(int $user_id): void
     {
-        $this->user_id = (int) $user_id;
+        $this->user_id = $user_id;
     }
 
     /** @inheritDoc */
@@ -89,7 +92,6 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
 
     /**
      * Get user_id
-     * @return int
      */
     public function getUserId(): int
     {
@@ -105,9 +107,9 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      *
      * @throws Range If not in @see ROLES
      */
-    public function setRole($role): void
+    public function setRole(string $role): void
     {
-        if (!in_array($role, Acl::ROLES)) {
+        if (!in_array($role, Acl::ROLES, true)) {
             throw new Range("Unknown role '$role'");
         }
         $this->role = $role;
@@ -140,7 +142,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwnerId(): int
     {
         return $this->getUserId();
     }
@@ -148,7 +150,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getRoleId()
+    public function getRoleId(): string
     {
         return $this->getRole();
     }
