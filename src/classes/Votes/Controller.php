@@ -5,6 +5,8 @@
  * @package Votes
  */
 
+declare(strict_types=1);
+
 namespace Votes;
 
 use Core\Exception\Conflict;
@@ -50,9 +52,7 @@ class Controller extends \Core\Controller
         }
 
         try {
-            /* @var $parsedBody \Core\Patches */
-            $parsedBody = \Core\Request::getParsedBody($request);
-            $vote = new Entity(['survey_id'     => $survey->getSurveyId()] + $parsedBody);
+            $vote = new Entity(['survey_id' => $survey->getSurveyId()] + self::_voteFields($request));
 
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
@@ -75,7 +75,7 @@ class Controller extends \Core\Controller
 
         return $response
             ->withHeader('Content-Type', 'application/json')
-            ->withHeader('X-Total-Count', $nbVotes)
+            ->withHeader('X-Total-Count', (string) $nbVotes)
             ->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 
@@ -110,14 +110,12 @@ class Controller extends \Core\Controller
         }
 
         try {
-            /* @var $parsedBody \Core\Patches */
-            $parsedBody = \Core\Request::getParsedBody($request);
             $vote = new Entity(
                 [
                     'survey_id'  => $survey->getSurveyId(),
                     'undo_token' => $args['undo_token']
                 ]
-                + $parsedBody
+                + self::_voteFields($request)
             );
 
             $mapper = new Mapper($this->getModule('db'));
@@ -138,7 +136,7 @@ class Controller extends \Core\Controller
 
         return $response
             ->withHeader('Content-Type', 'application/json')
-            ->withHeader('X-Total-Count', $nbVotes)
+            ->withHeader('X-Total-Count', (string) $nbVotes)
             ->withStatus(200);
     }
 
@@ -156,7 +154,7 @@ class Controller extends \Core\Controller
      * @throws Runtime  Missing {survey_id} in the path
      * @throws NotFound Survey does not exist
      */
-    public function count(Request $request, Response $response, array $args)
+    public function count(Request $request, Response $response, array $args): Response
     {
         $survey = Votes::getSurveyByUuid($this, $args);
         $this->getModule('logger')->info("COUNT votes #{$args['survey_uuid']}");
@@ -193,6 +191,26 @@ class Controller extends \Core\Controller
         $mapper->deleteBySurveyId($survey);
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * A vote's fields from the request's body: its score and comment only. Never who votes (anonymity), its ID nor its
+     * undo token (the app's)
+     *
+     * @param Request $request
+     *
+     * @return array{happiness?: mixed, comment?: mixed}
+     *
+     * @throws \Core\Exception\BadRequest Not a JSON body
+     */
+    private static function _voteFields(Request $request): array
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            return [];
+        }
+
+        return array_intersect_key($parsedBody, array_flip(['happiness', 'comment']));
     }
 
 }

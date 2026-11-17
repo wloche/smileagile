@@ -23,8 +23,8 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 class Votes
 {
-    /** @var array Votes per survey */
-    private $_votes = [];
+    /** @var array<int, int[]> Votes per survey: sprint rank => the scores */
+    private array $_votes = [];
 
     /** @var int Max vote */
     private const VOTE_MAX = 5;
@@ -34,9 +34,9 @@ class Votes
      *
      * @param int $nbSprints
      */
-    public function __construct($nbSprints)
+    public function __construct(int $nbSprints)
     {
-        for ($sp = 1; $sp <= (int) $nbSprints; ++$sp) {
+        for ($sp = 1; $sp <= $nbSprints; ++$sp) {
             $this->_votes[$sp] = [];
         }
     }
@@ -74,7 +74,7 @@ class Votes
      * @param int $vote
      * @param int $num
      */
-    public function add($sprint, $vote, $num = 1): void
+    public function add(int $sprint, int $vote, int $num = 1): void
     {
         if (!array_key_exists($sprint, $this->_votes)) {
             throw new \OutOfBoundsException('Sprint is out of bound');
@@ -224,9 +224,9 @@ class Votes
      * @throws Runtime
      * @throws NotFound
      */
-    public static function getSurveyByUuid(\Core\Controller $controller, $args): \Surveys\Entity
+    public static function getSurveyByUuid(\Core\Controller $controller, array $args): \Surveys\Entity
     {
-        if (!array_key_exists(  'survey_uuid', $args)) {
+        if (!array_key_exists('survey_uuid', $args)) {
             throw new Runtime('Missing survey_uuid in path');
         }
 
