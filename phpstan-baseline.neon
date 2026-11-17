@@ -129,26 +129,8 @@ parameters:
 		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
 			identifier: property.notFound
-			count: 2
-			path: src/classes/Charts/Controller.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Teams\\Entity\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: src/classes/Charts/Controller.php
-
-		-
-			message: '#^Method Charts\\FormatterGrid\:\:gradientEllipseAlpha\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Charts/FormatterGrid.php
-
-		-
-			message: '#^Method Charts\\FormatterGrid\:\:init\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Charts/FormatterGrid.php
 
 		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
@@ -157,87 +139,9 @@ parameters:
 			path: src/classes/Charts/Formatters/GdGrid.php
 
 		-
-			message: '#^Method Charts\\Formatters\\GdGrid\:\:gradientEllipseAlpha\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagecolorallocatealpha expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagedestroy expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagefilledellipse expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 3
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagefilledpolygon expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagefilledrectangle expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imageline expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagepng expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Parameter \#1 \$image of function imagestring expects GdImage, resource given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
-			message: '#^Property Charts\\Formatters\\GdGrid\:\:\$_image \(resource\) does not accept \(GdImage\|false\)\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/classes/Charts/Formatters/GdGrid.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
 			identifier: property.notFound
 			count: 2
-			path: src/classes/Charts/Formatters/SvgGrid.php
-
-		-
-			message: '#^Method Charts\\Formatters\\SvgGrid\:\:addDefs\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Charts/Formatters/SvgGrid.php
-
-		-
-			message: '#^Negated boolean expression is always false\.$#'
-			identifier: booleanNot.alwaysFalse
-			count: 1
-			path: src/classes/Charts/Formatters/SvgGrid.php
-
-		-
-			message: '#^Property Charts\\Formatters\\SvgGrid\:\:\$_image \(resource\) does not accept SVG\\SVG\.$#'
-			identifier: assign.propertyType
-			count: 1
 			path: src/classes/Charts/Formatters/SvgGrid.php
 
 		-

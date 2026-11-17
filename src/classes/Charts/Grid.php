@@ -5,6 +5,8 @@
  * @package Charts
  */
 
+declare(strict_types=1);
+
 namespace Charts;
 
 use Core\Exception\Runtime;
@@ -25,20 +27,18 @@ use \Core\Settings;
  */
 final class Grid
 {
-    /** @var \Votes\Votes Votes */
-    protected $_votes;
+    protected \Votes\Votes $_votes;
 
-    /** @var Settings Settings */
-    protected $_settings;
+    protected Settings $_settings;
 
-    /** @var FormatterGrid Formatter: GD or SVG */
-    protected $_formatterGrid;
+    /** GD or SVG */
+    protected FormatterGrid $_formatterGrid;
 
-    /** @var int The number of bars, set by {@see draw()} */
-    private $_nbBars = 1;
+    /** The number of bars, set by {@see draw()} */
+    private int $_nbBars = 1;
 
-    /** @var int The bars' scale: 0 (percentages) or the largest number of votes, set by {@see draw()} */
-    private $_maxVotes = 0;
+    /** The bars' scale: 0 (percentages) or the largest number of votes, set by {@see draw()} */
+    private int $_maxVotes = 0;
 
     /**
      * @todo Use \Votes\Votes::getMaxVote()
@@ -101,11 +101,9 @@ final class Grid
     }
 
     /**
-     * Get the image
-     *
-     * @return false|string
+     * Get the image: a PNG or an SVG
      */
-    final public function getImage()
+    final public function getImage(): string
     {
         return $this->_formatterGrid->getImage();
     }
@@ -203,7 +201,7 @@ final class Grid
      */
     private function drawScale(): void
     {
-        $w = $this->_settings->chart->width;
+        $w = (int) $this->_settings->chart->width;
         for ($quarter = 0; $quarter <= 4; ++$quarter) {
             $y = $this->getY($quarter / 4);
             $this->_formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
@@ -279,7 +277,7 @@ final class Grid
      */
     private function drawTrend(array $averages, ?array $ranges = null): void
     {
-        $w = $this->_settings->chart->width;
+        $w = (int) $this->_settings->chart->width;
 
         //--- The usual range: a band for each run of sprints having one
         $ranges = $ranges ?? self::usualRanges($averages);
@@ -403,7 +401,7 @@ final class Grid
      */
     private function getSlotWidth(): float
     {
-        $w = $this->_settings->chart->width;
+        $w = (int) $this->_settings->chart->width;
 
         return ($w - self::MARGIN_LEFT - self::MARGIN_RIGHT) / $this->_nbBars;
     }
@@ -427,7 +425,7 @@ final class Grid
      */
     private function getY(float $share): int
     {
-        $bottom = $this->_settings->chart->height - self::MARGIN_BOTTOM - self::TREND_HEIGHT - self::NAMES_HEIGHT;
+        $bottom = (int) $this->_settings->chart->height - self::MARGIN_BOTTOM - self::TREND_HEIGHT - self::NAMES_HEIGHT;
 
         return (int) round($bottom - ($bottom - self::MARGIN_TOP) * $share);
     }
@@ -440,7 +438,7 @@ final class Grid
      */
     private function getTrendY(float $average): int
     {
-        $bottom = $this->_settings->chart->height - self::MARGIN_BOTTOM;
+        $bottom = (int) $this->_settings->chart->height - self::MARGIN_BOTTOM;
         //--- Room for the values above the points
         $top = $bottom - self::TREND_HEIGHT + 22;
 
