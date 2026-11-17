@@ -31,18 +31,6 @@ parameters:
 			path: src/classes/Auth/Jwt.php
 
 		-
-			message: '#^PHPDoc tag @var has invalid value \(\)\: Unexpected token "\*/", expected type at offset 10 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Auth/Jwt.php
-
-		-
-			message: '#^Property Auth\\Jwt\:\:\$expiration has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/classes/Auth/Jwt.php
-
-		-
 			message: '#^Strict comparison using \=\=\= between Ownership\\Entities and null will always evaluate to false\.$#'
 			identifier: identical.alwaysFalse
 			count: 1
@@ -53,60 +41,6 @@ parameters:
 			identifier: phpDoc.parseError
 			count: 1
 			path: src/classes/Auth/RequestAclRule.php
-
-		-
-			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:setUserId\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/classes/Auth/ResourceFactory.php
-
-		-
-			message: '#^Method Auth\\ResourceFactory\:\:factory\(\) should return Laminas\\Permissions\\Acl\\Resource\\ResourceInterface but returns Core\\DatabaseEntity\.$#'
-			identifier: return.type
-			count: 6
-			path: src/classes/Auth/ResourceFactory.php
-
-		-
-			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 2
-			path: src/classes/Core/DatabaseEntity.php
-
-		-
-			message: '#^Dead catch \- Exception is never thrown in the try block\.$#'
-			identifier: catch.neverThrown
-			count: 1
-			path: src/classes/Core/DatabaseEntity.php
-
-		-
-			message: '#^Unsafe usage of new static\(\)\.$#'
-			identifier: new.static
-			count: 1
-			path: src/classes/Core/DatabaseEntity.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$entity \\Roles\\Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Core/Entities.php
-
-		-
-			message: '#^Method Core\\Entity\:\:get\(\) has parameter \$attribute with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Entity.php
-
-		-
-			message: '#^Method Core\\Entity\:\:toCamelCase\(\) has parameter \$string with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Entity.php
-
-		-
-			message: '#^Method Core\\Entity\:\:toSnakeCase\(\) has parameter \$string with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Entity.php
 
 		-
 			message: '#^Strict comparison using \=\=\= between ''dev'' and ''dev'' will always evaluate to true\.$#'
@@ -125,54 +59,6 @@ parameters:
 			identifier: identical.alwaysFalse
 			count: 1
 			path: src/classes/Core/Env.php
-
-		-
-			message: '#^Method Core\\Image\:\:factory\(\) should return static\(Core\\Image\) but returns Core\\Image\.$#'
-			identifier: return.type
-			count: 3
-			path: src/classes/Core/Image.php
-
-		-
-			message: '#^Method Core\\Message\\Transport\\Mail\:\:setBody\(\) has parameter \$mode with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Message/Transport/Mail.php
-
-		-
-			message: '#^Method Core\\Message\\Transport\\Mail\:\:setBody\(\) has parameter \$tplName with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Message/Transport/Mail.php
-
-		-
-			message: '#^Method Core\\Middleware\\Localization\:\:setCookie\(\) has parameter \$locale with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Middleware/Localization.php
-
-		-
-			message: '#^Property Twig\\Extension\\AbstractExtension@anonymous/src/classes/Core/Middleware/TwigMiddleware\.php\:59\:\:\$router has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/classes/Core/Middleware/TwigMiddleware.php
-
-		-
-			message: '#^Property Twig\\Extension\\AbstractExtension@anonymous/src/classes/Core/Middleware/TwigMiddleware\.php\:59\:\:\$uri has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/classes/Core/Middleware/TwigMiddleware.php
-
-		-
-			message: '#^Method Core\\Middleware\\UserProfile\:\:updateLanguage\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Middleware/UserProfile.php
-
-		-
-			message: '#^Method Core\\Middleware\\XdebugCoverage\:\:write\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Middleware/XdebugCoverage.php
 
 		-
 			message: '#^Parameter \#1 \$cleanup of function xdebug_stop_code_coverage expects bool, int given\.$#'
@@ -205,90 +91,6 @@ parameters:
 			path: src/classes/Guest/ChangelogSection.php
 
 		-
-			message: '#^Method Guest\\ChangelogSection\:\:addDescription\(\) has parameter \$description with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:explodeTitle\(\) has parameter \$title with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setChanged\(\) has parameter \$changed with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$day with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$month with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setDay\(\) has parameter \$year with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setDeprecated\(\) has parameter \$deprecated with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setFixed\(\) has parameter \$fixed with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setIsLast\(\) has parameter \$isLast with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setIsYanked\(\) has parameter \$isYanked with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setRemoved\(\) has parameter \$removed with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setSecurity\(\) has parameter \$security with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
-			message: '#^Method Guest\\ChangelogSection\:\:setVersion\(\) has parameter \$version with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Guest/ChangelogSection.php
-
-		-
 			message: '#^Property Guest\\ChangelogSection\:\:\$title is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
@@ -311,24 +113,6 @@ parameters:
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/classes/Organizations/Morale.php
-
-		-
-			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/classes/Settings/ApiController.php
-
-		-
-			message: '#^Call to an undefined method Core\\Entity\:\:getKey\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/classes/Settings/ApiController.php
-
-		-
-			message: '#^Parameter \#1 \$setting of method Settings\\Mapper\:\:save\(\) expects Settings\\Entity, Core\\Entity given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Settings/ApiController.php
 
 		-
 			message: '#^Strict comparison using \!\=\= between true and false will always evaluate to true\.$#'
@@ -439,12 +223,6 @@ parameters:
 			path: tests/IntegrationTests/PublicPagesTest.php
 
 		-
-			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: tests/IntegrationTests/SettingCrudTest.php
-
-		-
 			message: '#^Dead catch \- GuzzleHttp\\Exception\\BadResponseException is never thrown in the try block\.$#'
 			identifier: catch.neverThrown
 			count: 2
@@ -497,18 +275,6 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: tests/IntegrationTests/SettingCrudTest.php
-
-		-
-			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:setDomain\(\)\.$#'
-			identifier: method.notFound
-			count: 4
-			path: tests/IntegrationTests/SettingTest.php
-
-		-
-			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
-			identifier: method.notFound
-			count: 2
-			path: tests/IntegrationTests/SettingTest.php
 
 		-
 			message: '#^PHPDoc tag @param for parameter \$response with type Slim\\Psr7\\Response is incompatible with native type GuzzleHttp\\Psr7\\Response\.$#'

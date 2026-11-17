@@ -139,7 +139,7 @@ class SettingTest extends IntegrationTest
         $setting = (Entity::factory())
             ->setDomain('env')
             ->setKey('is_under_maintenance')
-            ->setValue(0);
+            ->setValue('0');
 
         $this->getSettingByDomainAndKey($setting);
         $this->resetUserId();
@@ -160,7 +160,7 @@ class SettingTest extends IntegrationTest
         $setting = (Entity::factory())
             ->setDomain('database')
             ->setKey('version')
-            ->setValue(0);
+            ->setValue('0');
         $this->getSettingByDomainAndKey($setting, false);
         $this->resetUserId();
     }
@@ -180,7 +180,7 @@ class SettingTest extends IntegrationTest
         $setting = (Entity::factory())
             ->setDomain('env')
             ->setKey('is_under_maintenance')
-            ->setValue(1);
+            ->setValue('1');
 
         $this->patchOneSettingByDomainAndKey($setting);
         $this->resetUserId();
@@ -201,7 +201,7 @@ class SettingTest extends IntegrationTest
         $setting = (Entity::factory())
             ->setDomain('env')
             ->setKey('is_under_maintenance')
-            ->setValue(0);
+            ->setValue('0');
 
         $this->patchOneSettingByDomainAndKey($setting);
         $this->resetUserId();

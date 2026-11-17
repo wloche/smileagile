@@ -5,10 +5,11 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Core\Exception\Range;
-use Core\Exception\Runtime;
 
 /**
  * Class DatabaseEntity
@@ -18,15 +19,15 @@ use Core\Exception\Runtime;
 abstract class DatabaseEntity extends Entity
 {
 
-    /** @var array Attributes */
-    private $attributes = [];
+    /** @var array<string, mixed> Attributes: the data a view adds (f.e. a team's owners), not saved */
+    private array $attributes = [];
 
     /**
      * Get the primary key's value
      *
-     * @return mixed
+     * @return int|null Null until saved (some entities)
      */
-    abstract public function getId();
+    abstract public function getId(): ?int;
 
     /**
      * Set an attribute
@@ -34,15 +35,9 @@ abstract class DatabaseEntity extends Entity
      * @param string $name
      * @param mixed $value
      * @return DatabaseEntity
-     *
-     * @throws Runtime
      */
-    final public function setAttribute($name, $value): self
+    final public function setAttribute(string $name, mixed $value): self
     {
-        if (!is_string($name)) {
-            throw new Runtime(get_class($this) . '::' . __FUNCTION__ . '(): name must be a string');
-        }
-
         $this->attributes[$name] = $value;
         return $this;
     }
@@ -53,16 +48,10 @@ abstract class DatabaseEntity extends Entity
      * @param string $name
      * @param mixed $default
      *
-     * @return mixed|null
-     *
-     * @throws Runtime
+     * @return mixed $default when not set
      */
-    final public function getAttribute($name, $default = null)
+    final public function getAttribute(string $name, mixed $default = null): mixed
     {
-        if (!is_string($name)) {
-            throw new Runtime(get_class($this) . '::' . __FUNCTION__ . '(): name must be a string');
-        }
-
         if (array_key_exists($name, $this->attributes)) {
             return $this->attributes[$name];
         }
@@ -84,16 +73,17 @@ abstract class DatabaseEntity extends Entity
     }
 
     /**
-     * Factory of empty resources
+     * Factory of empty resources: the entity's class (f.e. \Teams\Entity::factory() a team)
      *
-     * @return DatabaseEntity
-     * @throws Range
+     * @return static
+     * @throws Range The entity has no empty one (its constructor requires its data)
      */
-    public static function factory()
+    public static function factory(): static
     {
         try {
-            return new static([], true);
-        } catch (\Exception $e) {
+            //--- The entities' constructors take their data, and $empty (or ignore it): not declared here
+            return new static([], true); // @phpstan-ignore new.static
+        } catch (\Exception $e) { // @phpstan-ignore catch.neverThrown (a constructor refusing no data)
             throw new Range(static::class . ' does not support Entity factory');
         }
     }

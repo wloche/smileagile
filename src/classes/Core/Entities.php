@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Core\Exception\Runtime;
@@ -26,18 +28,18 @@ abstract class Entities implements \Iterator, \Countable
     /** @var int What is the default behavior for the indexes */
     public const DEFAULT = self::KEEP_INDEXES;
 
-    /** @var int One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES */
-    private $_options;
-    /** @var \PDO Database instance */
-    private $_database;
+    /** One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES */
+    private int $_options = self::DEFAULT;
+    /** Database instance */
+    private ?\PDO $_database = null;
 
-    /** @var array Entities */
-    private $_entities = [];
+    /** @var array<Entity> Entities */
+    private array $_entities = [];
 
     /** @var int Multiple owners */
     public const NOT_SINGLE_OWNER = -1;
-    /** @var int user_id */
-    protected $user_id;
+    /** user_id: the entities' owner, {@see NOT_SINGLE_OWNER} when several; null: none added */
+    protected ?int $user_id = null;
 
     /**
      * Entities constructor
@@ -48,7 +50,7 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @throws Runtime
      */
-    final public function __construct($options = self::KEEP_INDEXES, ?\PDO $database = null)
+    final public function __construct(int $options = self::KEEP_INDEXES, ?\PDO $database = null)
     {
         $this->setOptions($options);
         if (null !== $database) {
@@ -65,7 +67,7 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @throws Runtime
      */
-    final public function setOptions($options): self
+    final public function setOptions(int $options): self
     {
         switch ($options) {
             case self::DEFAULT:
@@ -93,7 +95,7 @@ abstract class Entities implements \Iterator, \Countable
 
     /**
      * Get user_id
-     * @return int
+     * @return int|null
      */
     public function getUserId(): ?int
     {
@@ -228,8 +230,8 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function toArray(?string $col = null): array
     {
-         $res = [];
-        /** @var $entity \Roles\Entity */
+        $res = [];
+        /** @var Entity $entity */
         foreach ($this as $entity) {
             if ($col === null) {
                 $res[] = $entity->toArray();
@@ -249,7 +251,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function toJson(): string
     {
-        return json_encode($this->toArray());
+        return (string) json_encode($this->toArray());
     }
 
 }

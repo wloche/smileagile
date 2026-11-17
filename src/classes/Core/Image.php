@@ -70,7 +70,7 @@ class Image
      * Factory
      *
      * @param object|string $obj Can be {@see \Teams\Entity}
-     * @return static
+     * @return self
      * @throws NotFound
      * @throws NotImplemented
      * @throws Range
@@ -103,7 +103,7 @@ class Image
      *
      * @param object|string $obj Can be {@see \Teams\Entity}
      * @param string $default Web path (from /public) of the default image
-     * @return static
+     * @return self
      * @throws NotFound The default image does not exist
      * @throws NotImplemented
      * @throws Range The default image is not valid

@@ -118,13 +118,13 @@ class Localization implements MiddlewareInterface
     /**
      * Set the 'lang' cookie
      *
-     * @param $locale
+     * @param string $locale F.e. fr-FR
      * @return SetCookie
      * @throws Runtime
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
      */
-    public static function setCookie($locale): SetCookie
+    public static function setCookie(string $locale): SetCookie
     {
         try {
             $cookie = new SetCookie(

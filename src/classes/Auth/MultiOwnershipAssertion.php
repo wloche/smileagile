@@ -10,7 +10,6 @@ declare(strict_types=1);
 
 namespace Auth;
 
-use Core\Mapper;
 use Laminas\Permissions\Acl\Assertion\AssertionInterface;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 

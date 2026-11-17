@@ -64,7 +64,7 @@ class UserProfile implements MiddlewareInterface
      * @throws \DI\DependencyException
      * @throws \DI\NotFoundException
      */
-    private function updateLanguage(ServerRequestInterface $request)
+    private function updateLanguage(ServerRequestInterface $request): void
     {
         $isLogged = (array_key_exists('token', $request->getCookieParams()));
 
@@ -73,7 +73,7 @@ class UserProfile implements MiddlewareInterface
                 $token = $request->getCookieParams()['token'];
 
                 $token = Jwt::parse($token);
-                $userId = $token->claims()->get('user-id');
+                $userId = (int) $token->claims()->get('user-id');
 
                 $mapper = new Mapper($this->_container->get('db'));
                 $user = $mapper->getById($userId);

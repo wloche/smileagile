@@ -40,8 +40,8 @@ class Jwt
     private $_user;
     /** @var ResourceInterface|null */
     private $_resource;
-    /** @var  */
-    private $expiration;
+    /** Seconds before the token expires: the login's or a chart link's; null until set */
+    private ?int $expiration = null;
 
     /**
      * Jwt constructor
