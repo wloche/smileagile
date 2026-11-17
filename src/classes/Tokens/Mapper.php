@@ -5,6 +5,8 @@
  * @package Tokens
  */
 
+declare(strict_types=1);
+
 namespace Tokens;
 
 use Core\Exception;
@@ -20,7 +22,7 @@ class Mapper extends \Core\Mapper
     /**
      * Get a token by team
      *
-     * @param int $teamId domain
+     * @param int $teamId
      *
      * @return Entity
      *
@@ -101,7 +103,7 @@ class Mapper extends \Core\Mapper
             throw new Exception\Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 

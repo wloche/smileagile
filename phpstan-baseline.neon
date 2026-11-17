@@ -763,30 +763,6 @@ parameters:
 			path: src/classes/Surveys/Controller.php
 
 		-
-			message: '#^Call to an undefined method Tokens\\Entity\:\:getTeamId\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: src/classes/Tokens/ApiController.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$resource \\Teams\\Entity\)\: Unexpected token "\$resource", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 3
-			path: src/classes/Tokens/ApiController.php
-
-		-
-			message: '#^Result of method Tokens\\Mapper\:\:deleteByResourceAndId\(\) \(void\) is used\.$#'
-			identifier: method.void
-			count: 1
-			path: src/classes/Tokens/ApiController.php
-
-		-
-			message: '#^Parameter \#1 \$id of method Tokens\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Tokens/Mapper.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$jwt\.$#'
 			identifier: property.notFound
 			count: 1
