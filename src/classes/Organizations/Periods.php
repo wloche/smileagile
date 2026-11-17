@@ -5,6 +5,8 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use Core\Locale;
@@ -20,11 +22,11 @@ use Core\Locale;
  */
 final class Periods
 {
-    /** @var int Days subtracted from a survey's date before its week is taken */
-    private $_dayShift;
+    /** Days subtracted from a survey's date before its week is taken */
+    private int $_dayShift;
 
-    /** @var int Weeks per period */
-    private $_weeks;
+    /** Weeks per period */
+    private int $_weeks;
 
     /**
      * @param int $dayShift

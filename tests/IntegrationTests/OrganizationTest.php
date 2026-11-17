@@ -157,6 +157,135 @@ class OrganizationTest extends IntegrationTest
     }
 
     /**
+     * A team of user #2 only: the team user #1 tries to attach to its organization (created by user #1, handed over)
+     *
+     * The test client sets its user at its first request: one user per test
+     *
+     * @return int Its ID
+     */
+    #[Test]
+    public function postTeamOfUser2(): int
+    {
+        $json = ['headers' => ['Content-Type' => 'application/json']];
+        $team = json_decode((string) $this->getHttp()->post('/api/teams', $json + ['json' => ['name' => self::ORGANIZATION_NAME]])->getBody(), true);
+        $teamId = (int) $team['team_id'];
+
+        $response = $this->getHttp()->post("/api/teams/$teamId/ownership", $json + [
+            'json' => ['user_id' => self::USER_2, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => $teamId],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $owners = json_decode((string) $this->getHttp()->get("/api/teams/$teamId/ownership")->getBody(), true);
+        foreach ($owners as $owner) {
+            if ($owner['user_id'] === $this->_userId) {
+                $response = $this->getHttp()->delete("/api/teams/$teamId/ownership/{$owner['ownership_id']}");
+                $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            }
+        }
+
+        return $teamId;
+    }
+
+    /**
+     * Test POST /api/organizations with another user's team: refused, no organization created
+     *
+     * @param int $teamOfUser2
+     */
+    #[Test]
+    #[Depends('postTeamOfUser2')]
+    public function postOrganizationWithAnotherUsersTeam(int $teamOfUser2): void
+    {
+        $name = self::ORGANIZATION_NAME . ' (another\'s team)';
+        $response = $this->getHttp()->post('/api/organizations', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => ['name' => $name, 'teams' => [(string) $teamOfUser2]],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $response->getStatusCode());
+
+        $organizations = json_decode((string) $this->getHttp()->get('/api/organizations')->getBody(), true);
+        $this->assertNotContains($name, array_column($organizations, 'name'), 'An organization created anyway');
+    }
+
+    /**
+     * Test PUT /api/organizations/{id}: another user's team refused, nothing changed; its own team attached; no `teams`
+     * (the form, all unchecked): its teams detached; no name: refused
+     *
+     * @param Entity $organization
+     * @param int $teamOfUser2
+     */
+    #[Test]
+    #[Depends('postOrganization')]
+    #[Depends('postTeamOfUser2')]
+    public function putOrganizationTeams(Entity $organization, int $teamOfUser2): void
+    {
+        $uri = '/api/organizations/' . $organization->getId();
+        $put = fn (array $body) => $this->getHttp()->put($uri, [
+            'headers' => ['Content-Type' => 'application/json'], 'http_errors' => false, 'json' => $body,
+        ]);
+        $teams = fn () => array_column(json_decode((string) $this->getHttp()->get("$uri/teams")->getBody(), true), 'team_id');
+
+        //--- Another user's team
+        $this->assertEquals(StatusCodeInterface::STATUS_FORBIDDEN, $put(['name' => self::ORGANIZATION_NAME, 'teams' => [(string) $teamOfUser2]])->getStatusCode());
+        $this->assertNotContains($teamOfUser2, $teams());
+
+        //--- Its own team, then none
+        $team = json_decode((string) $this->getHttp()->post('/api/teams', [
+            'headers' => ['Content-Type' => 'application/json'], 'json' => ['name' => self::ORGANIZATION_NAME],
+        ])->getBody(), true);
+        try {
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $put(['name' => self::ORGANIZATION_NAME, 'teams' => [(string) $team['team_id']]])->getStatusCode());
+            $this->assertSame([$team['team_id']], $teams());
+            $this->assertEquals(StatusCodeInterface::STATUS_OK, $put(['name' => self::ORGANIZATION_NAME])->getStatusCode());
+            $this->assertSame([], $teams());
+        } finally {
+            $this->getHttp()->delete("/api/teams/{$team['team_id']}", ['http_errors' => false]);
+        }
+
+        //--- No name
+        $this->assertEquals(416, $put(['teams' => []])->getStatusCode());
+    }
+
+    /**
+     * User #2 hands its team back to user #1
+     *
+     * @param int $teamOfUser2
+     * @return int
+     */
+    #[Test]
+    #[Depends('postTeamOfUser2')]
+    public function handBackTeamOfUser2(int $teamOfUser2): int
+    {
+        $this->_userId = self::USER_2;
+        $json = ['headers' => ['Content-Type' => 'application/json']];
+
+        $owners = json_decode((string) $this->getHttp()->get("/api/teams/$teamOfUser2/ownership")->getBody(), true);
+        $response = $this->getHttp()->post("/api/teams/$teamOfUser2/ownership", $json + [
+            'json' => ['user_id' => 1, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => $teamOfUser2],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $response = $this->getHttp()->delete("/api/teams/$teamOfUser2/ownership/{$owners[0]['ownership_id']}");
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+
+        return $teamOfUser2;
+    }
+
+    /**
+     * Delete user #2's former team, user #1's again
+     *
+     * @param int $teamOfUser2
+     */
+    #[Test]
+    #[Depends('handBackTeamOfUser2')]
+    public function deleteTeamOfUser2(int $teamOfUser2): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete teams by Env settings');
+        }
+        $response = $this->getHttp()->delete("/api/teams/$teamOfUser2");
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+    }
+
+    /**
      * Test DELETE /teams/{team_id}
      *
      * @use Env::isDev() to check whether the delete is authorized

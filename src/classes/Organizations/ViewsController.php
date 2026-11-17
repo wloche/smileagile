@@ -5,12 +5,13 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use Core\Exception\NotFound;
 use Core\Request as CoreRequest;
 use Core\Exception\Runtime;
-//use Core\Exception\NotFound;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -252,7 +253,7 @@ class ViewsController extends \Core\Controller\Views
         } else {
             $resource = $request->getAttribute('resource');
             if (!$resource instanceof Entity) {
-                throw new Runtime('\Organizations\Entity expected, got ' . get_class($resource));
+                throw new Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
             }
             $title = $resource->getName();
 
@@ -266,7 +267,7 @@ class ViewsController extends \Core\Controller\Views
         }
 
         $mapper = new \Teams\Mapper($this->getModule('db'));
-        $userTeams = $mapper->getByUserId($request->getAttribute('loggedUserId'));
+        $userTeams = $mapper->getByUserId((int) $request->getAttribute('loggedUserId'));
 
         $this->getModule('view')->render($response, 'organization.html', [
             'page_title'   => $title,

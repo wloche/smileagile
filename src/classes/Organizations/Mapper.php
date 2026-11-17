@@ -5,6 +5,8 @@
  * @package Organizations
  */
 
+declare(strict_types=1);
+
 namespace Organizations;
 
 use \Core\Env;
@@ -53,31 +55,21 @@ class Mapper extends \Core\Mapper
      *
      * @return Entities
      *
-     * @throws NotFound
      * @throws Range
      */
-    public function getByUserId($user_id): Entities
+    public function getByUserId(int $user_id): Entities
     {
-        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"user_id" must be an INT');
-        }
-
         $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
             from organization
             where user_id = :user_id
             order by name, organization_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => (int) $user_id]);
-        if (!$result) {
-            throw new NotFound("Team w/ user_id='$user_id' does not exist");
-        }
+        $stmt->execute(['user_id' => $user_id]);
 
         $entities = new Entities();
-        if ($result !== false) {
-            while ($row = $stmt->fetch()) {
-                $entities->addEntity(new Entity($row));
-            }
+        while ($row = $stmt->fetch()) {
+            $entities->addEntity(new Entity($row));
         }
 
         return $entities;
@@ -93,17 +85,13 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      */
-    public function getById($organization_id): Entity
+    public function getById(int $organization_id): Entity
     {
-        if (!filter_var($organization_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"organization_id" must be an INT');
-        }
-
         $sql = 'SELECT organization_id, user_id, uuid, name, day_shift, aggregated_weeks, chart_filename
             from organization
             where organization_id = :organization_id';
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['organization_id' => (int) $organization_id]);
+        $result = $stmt->execute(['organization_id' => $organization_id]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -140,7 +128,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -181,7 +169,7 @@ class Mapper extends \Core\Mapper
      * With its content (an account deleted, the organization's only owner): its links to teams (the teams stay with
      * their own owners), its public chart links and owners too, in PROD as well. The caller holds the transaction.
      *
-     * @param $organization_id
+     * @param int $organization_id
      * @param bool $withContent
      *
      * @throws NotFound
@@ -189,7 +177,7 @@ class Mapper extends \Core\Mapper
      * @throws Forbidden
      * @throws Range
      */
-    public function delete($organization_id, bool $withContent = false): void
+    public function delete(int $organization_id, bool $withContent = false): void
     {
         //--- Sanity + check it exists => NotFound
         $organization = $this->getById($organization_id);
