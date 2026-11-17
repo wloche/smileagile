@@ -7,6 +7,8 @@
  * @see https://terser.org/docs/cli-usage/
  */
 
+declare(strict_types=1);
+
 namespace Scripts;
 
 /**
@@ -44,7 +46,7 @@ class JsMinifier
     public static function minify(\SplFileInfo $file): MinimizeFileObject
     {
         $fm = $file->getPath() . DIRECTORY_SEPARATOR . (new MinimizeFileObject($file))->getMinified();
-        exec('terser ' . escapeshellarg($file->getRealPath()) . ' --compress --mangle --comments some --output ' . escapeshellarg($fm) . ' 2>&1', $output, $res);
+        exec('terser ' . escapeshellarg((string) $file->getRealPath()) . ' --compress --mangle --comments some --output ' . escapeshellarg($fm) . ' 2>&1', $output, $res);
         if ($res !== 0) {
             @unlink($fm);
             throw new \RuntimeException("Minify '{$file->getFilename()}' has failed: " . implode("\n", $output));

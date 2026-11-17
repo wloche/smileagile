@@ -5,6 +5,8 @@
  * @package Scripts
  */
 
+declare(strict_types=1);
+
 namespace Scripts;
 
 use RuntimeException;
@@ -32,7 +34,7 @@ class YuiCompressor
             throw new RuntimeException('java is missing');
         }
 
-        if (!file_exists(realpath(self::getYui()))) {
+        if (!file_exists(self::getYui())) {
             throw new RuntimeException(self::getYui() . ' is missing');
         }
     }
@@ -42,7 +44,7 @@ class YuiCompressor
      *
      * @return string
      */
-    private static function getYui()
+    private static function getYui(): string
     {
         return dirname(__DIR__) . DIRECTORY_SEPARATOR . 'yuicompressor-' . self::VERSION . '.jar';
     }

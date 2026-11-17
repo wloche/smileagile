@@ -7,6 +7,9 @@
  *
  * @package Scripts
  */
+
+declare(strict_types=1);
+
 namespace Scripts;
 
 use Twig\Cache\FilesystemCache as TwigFilesystemCache;
@@ -21,8 +24,8 @@ use Twig\Cache\FilesystemCache as TwigFilesystemCache;
  */
 class FilesystemCache extends TwigFilesystemCache
 {
-    /** @var string Directory */
-    private $_directory;
+    /** Directory */
+    private string $_directory;
 
     /**
      * Constructor
@@ -30,7 +33,7 @@ class FilesystemCache extends TwigFilesystemCache
      * @param string $directory The root cache directory
      * @param int    $options   A set of options
      */
-    public function __construct($directory, $options = 0)
+    public function __construct(string $directory, int $options = 0)
     {
         $this->_directory = rtrim($directory, '\/') . '/';
         parent::__construct($directory, $options);
@@ -44,7 +47,7 @@ class FilesystemCache extends TwigFilesystemCache
      *
      * @return string
      */
-    public function generateKey($name, $className): string
+    public function generateKey(string $name, string $className): string
     {
         return $this->_directory . $name . '.php';
     }

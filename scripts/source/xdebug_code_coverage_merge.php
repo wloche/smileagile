@@ -7,6 +7,8 @@
  * @see https://tarunlalwani.com/post/php-code-coverage-web-selenium/
  */
 
+declare(strict_types=1);
+
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData;
 use SebastianBergmann\CodeCoverage\Driver\Selector;
@@ -18,7 +20,7 @@ $rootDir = dirname(__DIR__, 2);
 
 require_once $rootDir . '/vendor/autoload.php';
 
-$coverages = glob($rootDir . '/logs/coverages/*.json');
+$coverages = glob($rootDir . '/logs/coverages/*.json') ?: [];
 
 //--- Only report on these files
 $filter = new Filter();
@@ -35,7 +37,7 @@ foreach ($coverages as $coverage_file)
 {
     $i++;
     echo "Processing coverage ($i/$count) from $coverage_file". PHP_EOL;
-    $codecoverageData = json_decode(file_get_contents($coverage_file), true);
+    $codecoverageData = json_decode((string) file_get_contents($coverage_file), true);
     if (!is_array($codecoverageData)) {
         echo "Skipping invalid coverage file $coverage_file" . PHP_EOL;
         continue;

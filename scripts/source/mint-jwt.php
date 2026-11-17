@@ -8,6 +8,8 @@
  * The token expires as the login one (Settings: jwt.expiration, 1h).
  */
 
+declare(strict_types=1);
+
 require __DIR__ . '/../../vendor/autoload.php';
 
 use Core\Env;

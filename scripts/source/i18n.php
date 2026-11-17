@@ -3,6 +3,8 @@
  * @see https://twig-extensions.readthedocs.io/en/latest/i18n.html
  */
 
+declare(strict_types=1);
+
 require __DIR__ . '/../../vendor/autoload.php';
 require __DIR__ . '/classes/FilesystemCache.php';
 require __DIR__ . '/classes/FilesystemLoader.php';
@@ -31,7 +33,7 @@ foreach (new \Scripts\SortedFileIterator(new RecursiveIteratorIterator(new Recur
 {
     // force compilation
     if ($file->isFile()) {
-        $tplName = str_replace($tplDir.'/', '', $file);
+        $tplName = str_replace($tplDir . '/', '', (string) $file);
         echo "> $tplName\n";
         $twig->loadTemplate($twig->getTemplateClass($tplName), $tplName);
     }
