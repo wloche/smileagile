@@ -33,6 +33,9 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
 - [#1179]: Code: PHPStan's first findings fixed, unreachable so far | bug, refactoring
 
+### Security
+- [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
+
 ## [1.8.x] - 2026-11-13
 Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
 > - [#1130]: The MCP server, ready for Anthropic's software directory
