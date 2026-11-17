@@ -11,20 +11,28 @@ abstract class Sequence implements \Iterator, \Countable
 
     const FIBONACCI = 'Fibonacci';
 
-    private $flags = 0;
-    protected static $sequence = [ ];
+    /** {@see QUESTION_MARK}, {@see INFINITY} */
+    private int $flags = 0;
+    /** @var int[] The cards: each subclass's */
+    protected static array $sequence = [ ];
 
-    private $seq = [];
-    private $index = 0;
+    /** @var array<int|SequenceItem> The cards with the flags' ones, set by {@see init()} */
+    private array $seq = [];
+    private int $index = 0;
 
     private function __construct()
     {
         if (count(static::$sequence) === 0) {
-            throw new \Core\Exception\Runtime("The class '" . get_class($this) . "' has to redefine \$sequence");
+            throw new \Core\Exception\Runtime("The class '" . static::class . "' has to redefine \$sequence");
         }
     }
 
-    public static function factory($sequence)
+    /**
+     * @param string $sequence {@see FIBONACCI}
+     * @return self
+     * @throws \Core\Exception\Range Not supported
+     */
+    public static function factory(string $sequence): self
     {
         switch ($sequence) {
             case self::FIBONACCI:
@@ -34,14 +42,14 @@ abstract class Sequence implements \Iterator, \Countable
         }
     }
 
-    public function withQuestionMark()
+    public function withQuestionMark(): static
     {
         $seq = clone $this;
         $seq->addFlag(self::QUESTION_MARK);
         return $seq;
     }
 
-    public function withInfinity()
+    public function withInfinity(): static
     {
         $seq = clone $this;
         $seq->addFlag(self::INFINITY);
@@ -57,12 +65,12 @@ abstract class Sequence implements \Iterator, \Countable
 //        return self::addFlags(static::$sequence, $flags);
 //    }
 
-    private function addFlag($flag)
+    private function addFlag(int $flag): void
     {
         $this->flags |= $flag;
     }
 
-    private function init()
+    private function init(): void
     {
         $this->seq = static::$sequence;
         if (($this->flags & self::QUESTION_MARK) === self::QUESTION_MARK) {
@@ -93,7 +101,7 @@ abstract class Sequence implements \Iterator, \Countable
 //        return $s;
 //    }
 
-    public function current(): mixed
+    public function current(): SequenceItem
     {
         if ($this->seq[$this->index] instanceof SequenceItem) {
             return $this->seq[$this->index];
