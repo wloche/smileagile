@@ -787,8 +787,6 @@ class UserTest extends IntegrationTest
             $this->assertTrue($entity->checkPassword(self::PASSWORD), 'Password is not valid');
         } catch (\Core\Exception\Env $e) {
             $this->fail('Env: ' . $e->getMessage());
-        } catch (Runtime $e) {
-            $this->fail('Runtime: ' . $e->getMessage());
         }
 
         $this->assertEquals($user->getFirstname(), $entity->getFirstname());

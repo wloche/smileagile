@@ -150,7 +150,7 @@ class ApiController extends \Core\Controller\Api
         $user = $this->getCheckUserEmailPassword($parsedBody);
 
         //-- Passed: check uuid/token
-        if ($user->getUuid() !== $parsedBody['uuid']) {
+        if ($user->getUuid() !== ($parsedBody['uuid'] ?? null)) {
             $this->getModule('logger')->error('Uuid not matching');
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #UUID' : ''));
         }
@@ -171,25 +171,28 @@ class ApiController extends \Core\Controller\Api
     /**
      * Get a user via the email and password
      *
-     * @param $parsedBody
+     * @param mixed $parsedBody The request's body: its email and password, texts (otherwise, as wrong credentials)
      * @return Entity
-     * @throws NotFoundException
+     * @throws NotFoundException Wrong credentials
      * @throws EnvException
-     * @throws RuntimeException
      * @throws RangeException
      */
-    private function getCheckUserEmailPassword($parsedBody): Entity
+    private function getCheckUserEmailPassword(mixed $parsedBody): Entity
     {
+        //--- An email and a password, texts: otherwise, as wrong credentials
+        $email = is_array($parsedBody) && is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
+        $password = is_array($parsedBody) && is_string($parsedBody['password'] ?? null) ? $parsedBody['password'] : '';
+
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $user = $mapper->getByEmail($parsedBody['email']);
+            $user = $mapper->getByEmail($email);
         } catch (NotFoundException $e) {
-            $this->getModule('logger')->debug('Could not fetch user by email: ' . $parsedBody['email']);
+            $this->getModule('logger')->debug('Could not fetch user by email: ' . $email);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #email' : ''));
         }
 
-        if (!$user->checkPassword($parsedBody['password'])) {
-            $this->getModule('logger')->debug('Password not matching: ' . $parsedBody['email']);
+        if ($password === '' || !$user->checkPassword($password)) {
+            $this->getModule('logger')->debug('Password not matching: ' . $email);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #password' : ''));
         }
 
@@ -213,13 +216,14 @@ class ApiController extends \Core\Controller\Api
      */
     public function forgottenPassword(Request $request, Response $response, array $args): Response
     {
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $parsedBody = self::_body($request);
+        $email = is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
 
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $user = $mapper->getByEmail($parsedBody['email']);
+            $user = $mapper->getByEmail($email);
         } catch (NotFoundException $e) {
-            trigger_error(__METHOD__ . "({$parsedBody['email']}): " . $e->getMessage(), E_USER_WARNING);
+            trigger_error(__METHOD__ . "($email): " . $e->getMessage(), E_USER_WARNING);
             return $response
                 ->withHeader('Content-Type', 'application/json')
                 ->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
@@ -273,8 +277,8 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Check the email is consistent
-        $parsedBody = \Core\Request::getParsedBody($request);
-        if ($parsedBody['email'] !== $user->getEmail()) {
+        $parsedBody = self::_body($request);
+        if (($parsedBody['email'] ?? null) !== $user->getEmail()) {
             trigger_error(__METHOD__ . "($uuid): Wrong email", E_USER_WARNING);
             return $response
                 ->withHeader('Content-Type', 'application/json')
@@ -282,8 +286,8 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Check the passwords are consistent
-        $parsedBody = \Core\Request::getParsedBody($request);
-        if ($parsedBody['password'] !== $parsedBody['password_confirm']) {
+        $password = self::_password($parsedBody);
+        if ($password !== ($parsedBody['password_confirm'] ?? null)) {
             trigger_error(__METHOD__ . "($uuid): Not same passwords", E_USER_WARNING);
             return $response
                 ->withHeader('Content-Type', 'application/json')
@@ -292,7 +296,7 @@ class ApiController extends \Core\Controller\Api
 
         //--- Actually update the password (hash)
         $newUser = $user->resetUuid();
-        $newUser->computeHash($parsedBody['password']);
+        $newUser->computeHash($password);
         $mapper->updatePassword($newUser);
 
         return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
@@ -320,12 +324,12 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new RuntimeException('\User\Entity expected, got ' . get_class($resource));
+            throw new RuntimeException('\Users\Entity expected, got ' . get_debug_type($resource));
         }
 
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
                 throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
@@ -335,7 +339,7 @@ class ApiController extends \Core\Controller\Api
                 case '/':
                     //--- Actually update the password (hash)
                     $newUser = $resource->resetUuid();
-                    $newUser->computeHash($patch->getValue());
+                    $newUser->computeHash(self::_password(['password' => $patch->getValue()]));
                     $mapper = new Mapper($this->getModule('db'));
                     $mapper->updatePassword($newUser);
                     break;
@@ -378,7 +382,7 @@ class ApiController extends \Core\Controller\Api
                 'email'     => 'will@loche.info',
                 'plan'      => 'beta'
             ]
-        ))->computeHash($parsedBody['password']);
+        ))->computeHash(self::_password(self::_body($request)));
 
         return $response
             ->withHeader('Content-Type', 'application/json')
@@ -403,14 +407,14 @@ class ApiController extends \Core\Controller\Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        /* @var $parsedBody \Core\Patches */
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $parsedBody = self::_body($request);
 
-        $user = new Entity($parsedBody);
+        //--- A sign up's fields only: never its state (active, email validated), plan, UUID nor API key
+        $user = new Entity(array_intersect_key($parsedBody, array_flip(['email', 'firstname', 'middlename', 'lastname', 'language'])));
+        $user->computeHash(self::_password($parsedBody));
 
         try {
             $mapper = new Mapper($this->getModule('db'));
-            $user->computeHash($parsedBody['password']);
             $newUser = $mapper->save($user);
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
@@ -459,15 +463,14 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new RuntimeException('\Teams\User expected, got ' . get_class($resource));
+            throw new RuntimeException('\Users\Entity expected, got ' . get_debug_type($resource));
         }
 
         if ($request->getAttribute('loggedUserId') !== $resource->getId()) {
             throw new ForbiddenException('Cannot update another user');
         }
 
-        /* @var $resource Entity */
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $parsedBody = self::_body($request);
 
         unset($parsedBody['email']);
         $newUser = $this->_update($resource, $parsedBody);
@@ -491,10 +494,9 @@ class ApiController extends \Core\Controller\Api
      */
     public function patch_current(Request $request, Response $response, array $args): Response
     {
-        /* @var $resource Entity */
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
                 throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
@@ -534,7 +536,7 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new RuntimeException('\Teams\User expected, got ' . get_class($resource));
+            throw new RuntimeException('\Users\Entity expected, got ' . get_debug_type($resource));
         }
 
         $user_id = (int) $args['user_id'];
@@ -542,13 +544,12 @@ class ApiController extends \Core\Controller\Api
             throw new NotFoundException('User does not exist');
         }
 
-        /* @var $resource Entity */
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $parsedBody = self::_body($request);
         $newUser = $this->_update($resource, $parsedBody);
 
         try {
             $roles = new \Roles\Entities();
-            foreach ($parsedBody['roles'] as $role) {
+            foreach ((array) ($parsedBody['roles'] ?? []) as $role) {
                 $roles->addEntity(new \Roles\Entity(['user_id' => $newUser->getUserId(), 'role' => $role]));
             }
             $mapper = new \Roles\Mapper($this->getModule('db'));
@@ -585,9 +586,8 @@ class ApiController extends \Core\Controller\Api
      */
     public function patch(Request $request, Response $response, array $args): Response
     {
-        $user_id = $args['user_id'];
+        $user_id = (int) $args['user_id'];
 
-        /* @var $parsedBody \Core\Patches */
         $parsedBody = \Core\Request::getParsedBody($request);
 
         $this->getModule('logger')->info("UPDATE user #$user_id");
@@ -602,7 +602,7 @@ class ApiController extends \Core\Controller\Api
 
         $this->getModule('logger')->info("PATCH user #{$user->getUserId()}");
 
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
                 throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
@@ -679,7 +679,7 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
+            throw new RuntimeException('\Users\Entity expected, got ' . get_debug_type($resource));
         }
 
         if ($resource->getIsActive()) {
@@ -714,7 +714,7 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new RuntimeException('\Users\Entity expected, got ' . get_class($resource));
+            throw new RuntimeException('\Users\Entity expected, got ' . get_debug_type($resource));
         }
         if ($request->getAttribute('loggedUserId') !== $resource->getId()) {
             throw new ForbiddenException('Cannot delete another user');
@@ -762,9 +762,8 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws RuntimeException
      */
-    private function _update($resource, $userData): Entity
+    private function _update(Entity $resource, array $userData): Entity
     {
-        /** @var $resource Entity */
         $user = $resource->fromArray($userData);
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -781,6 +780,39 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * The request's body: an object's fields, none otherwise
+     *
+     * @param Request $request
+     * @return array
+     *
+     * @throws BadRequestException Not a JSON body
+     */
+    private static function _body(Request $request): array
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+
+        return is_array($parsedBody) ? $parsedBody : [];
+    }
+
+    /**
+     * The password of a request's fields: a text, not empty
+     *
+     * @param array $fields
+     * @return string
+     *
+     * @throws BadRequestException Missing, empty or not a text
+     */
+    private static function _password(array $fields): string
+    {
+        $password = $fields['password'] ?? null;
+        if (!is_string($password) || $password === '') {
+            throw new BadRequestException('"password" is mandatory, a text');
+        }
+
+        return $password;
+    }
+
+    /**
      * Set the $name cookie to $value
      *
      * @param string $name
@@ -789,7 +821,7 @@ class ApiController extends \Core\Controller\Api
      * @return SetCookie
      * @throws RuntimeException
      */
-    protected static function setCookie($name, $value, $extra_expiration = 0): SetCookie
+    protected static function setCookie(string $name, string $value, int $extra_expiration = 0): SetCookie
     {
         try {
             $cookie = new SetCookie(

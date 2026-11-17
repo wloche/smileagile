@@ -100,11 +100,15 @@ class ResourceFactory
                 break;
 
             case 'users':
+                //--- No user to load: a sign up (POST), a guest's current one (f.e. its theme: Users\ApiController)
+                if ($id === 'new' || ($id === 'current' && $userId === null)) {
+                    throw new Range('No user resource: ' . ($id === 'new' ? 'a new one' : "a guest's"));
+                }
                 $mapper = new \Users\Mapper($this->_db);
                 if ($id === 'current') {
-                    return $mapper->getById($userId);
+                    return $mapper->getById((int) $userId);
                 } elseif ($id !== null) {
-                    return $mapper->getById($id);
+                    return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
                     return $mapper->getAll($userId);
                 }

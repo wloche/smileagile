@@ -5,12 +5,13 @@
  * @package Users
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 use Core\Exception\Conflict;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
-use Core\Exception\Runtime as RuntimeException;
 use Core\Exception\Env     as EnvException;
 
 use Core\Locale;
@@ -37,57 +38,46 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** @var string Hashing algorithm */
     private const HASHING_ALGORITHM = 'sha256';
 
-    /** @var int user_id */
-    protected $user_id;
-    /** @var string uuid */
-    protected $uuid;
+    /** Null until saved */
+    protected ?int $user_id = null;
+    /** The token of the email validation and password reset links */
+    protected string $uuid;
 
-    /** @var string email */
-    protected $email;
-    /** @var string firstname */
-    protected $firstname;
-    /** @var string middlename */
-    protected $middlename;
-    /** @var string lastname */
-    protected $lastname;
-    /** @var string language */
-    protected $language;
+    protected string $email;
+    protected string $firstname;
+    protected string $middlename = '';
+    protected string $lastname;
+    protected ?string $language = null;
 
-    /** @var string plan */
-    protected $plan;
-    /** @var string|null plan_expires */
-    protected $plan_expires;
+    protected string $plan = 'beta';
+    protected ?string $plan_expires = null;
 
-    /** @var int is_email_validated */
-    protected $is_email_validated;
-    /** @var int is_active */
-    protected $is_active;
+    /** 0 or 1 */
+    protected int $is_email_validated = 0;
+    /** 0 or 1: activated by an administrator, or at once (Users\Activation) */
+    protected int $is_active = 0;
 
-    /** @var string hash */
-    protected $hash;
-    /** @var string api_key */
-    protected $api_key;
+    /** The password's: empty without one (a social login's sign-up) */
+    protected string $hash = '';
+    protected string $api_key;
 
-    /** @var string created_on */
-    protected $created_on;
-    /** @var string updated_on */
-    protected $updated_on;
-    /** @var string validated_on */
-    protected $validated_on;
-    /** @var string connected_on */
-    protected $connected_on;
-    /** @var string|null auto_activated_on: a Google Workspace sign-up activated at once (Users\Activation) */
-    protected $auto_activated_on;
-    /** @var string|null confirmed_on: an auto-activated account confirmed by an administrator, its quota lifted */
-    protected $confirmed_on;
+    /** The database's datetimes, as texts: empty when unknown */
+    protected string $created_on = '';
+    protected string $updated_on = '';
+    protected string $validated_on = '';
+    protected string $connected_on = '';
+    /** A Google Workspace sign-up activated at once (Users\Activation) */
+    protected ?string $auto_activated_on = null;
+    /** An auto-activated account confirmed by an administrator, its quota lifted */
+    protected ?string $confirmed_on = null;
 
-    /** @var int is_sharing_teams_with_peers */
-    protected $is_sharing_teams_with_peers;
-    /** @var int is_sharing_teams_across_org */
-    protected $is_sharing_teams_across_org;
+    /** 0 or 1 */
+    protected int $is_sharing_teams_with_peers = 0;
+    /** 0 or 1 */
+    protected int $is_sharing_teams_across_org = 0;
 
-    /** @var array Mandatory attributes */
-    protected static $mandatoryAttributes = [
+    /** @var string[] Mandatory attributes: texts */
+    protected static array $mandatoryAttributes = [
         'email',
         'firstname',
         'lastname'
@@ -99,13 +89,18 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @param array $data The data to use to create
      *
-     * @throws Range On missing mandatory attributes
+     * @throws Range On missing mandatory attributes, or not texts
      */
     public function __construct(array $data)
     {
         foreach (static::$mandatoryAttributes as $attribute) {
-            if (!isset($data[$attribute])) {
-                throw new Range("'$attribute' is mandatory");
+            if (!isset($data[$attribute]) || !is_string($data[$attribute])) {
+                throw new Range("'$attribute' is mandatory, a text");
+            }
+        }
+        foreach (['middlename', 'language'] as $attribute) {
+            if (isset($data[$attribute]) && !is_string($data[$attribute])) {
+                throw new Range("'$attribute' must be a text");
             }
         }
 
@@ -114,19 +109,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             $this->user_id = (int) $data['user_id'];
         }
 
-        //--- Create also a UUID if needed
-        if (!array_key_exists('uuid', $data)) {
-            $this->uuid = $this->generateUuid();
-        } else {
-            $this->uuid = $data['uuid'];
-        }
-
-        //--- Create also a api_key if needed
-        if (!array_key_exists('api_key', $data)) {
-            $this->api_key = $this->generateUuid();
-        } else {
-            $this->api_key = $data['api_key'];
-        }
+        //--- Create also a UUID, an api_key if needed
+        $this->uuid    = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
+        $this->api_key = isset($data['api_key']) ? (string) $data['api_key'] : $this->generateUuid();
 
         $this->email      = $data['email'];
         $this->firstname  = $data['firstname'];
@@ -134,20 +119,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->lastname   = $data['lastname'];
         $this->language   = $data['language'] ?? Locale::DEFAULT_LOCALE;
 
-        $this->plan         = $data['plan'] ?? 'beta';
-        $this->plan_expires = $data['plan_expires'] ?? null;
+        $this->plan         = (string) ($data['plan'] ?? 'beta');
+        $this->plan_expires = isset($data['plan_expires']) ? (string) $data['plan_expires'] : null;
 
-        $this->setIsEmailValidated($data['is_email_validated'] ?? 0);
-        $this->setIsActive($data['is_active'] ?? 0);
+        $this->setIsEmailValidated((bool) ($data['is_email_validated'] ?? false));
+        $this->setIsActive((bool) ($data['is_active'] ?? false));
 
-        $this->hash  = $data['hash'] ?? '';
+        $this->hash = (string) ($data['hash'] ?? '');
 
-        $this->created_on   = $data['created_on']   ?? '';
-        $this->updated_on   = $data['updated_on']   ?? '';
-        $this->validated_on = $data['validated_on'] ?? '';
-        $this->connected_on = $data['connected_on'] ?? '';
-        $this->auto_activated_on = $data['auto_activated_on'] ?? null;
-        $this->confirmed_on      = $data['confirmed_on'] ?? null;
+        $this->created_on   = (string) ($data['created_on']   ?? '');
+        $this->updated_on   = (string) ($data['updated_on']   ?? '');
+        $this->validated_on = (string) ($data['validated_on'] ?? '');
+        $this->connected_on = (string) ($data['connected_on'] ?? '');
+        $this->auto_activated_on = isset($data['auto_activated_on']) ? (string) $data['auto_activated_on'] : null;
+        $this->confirmed_on      = isset($data['confirmed_on']) ? (string) $data['confirmed_on'] : null;
 
         $this->is_sharing_teams_with_peers = (int) (bool) ($data['is_sharing_teams_with_peers'] ?? false);
         $this->is_sharing_teams_across_org = (int) (bool) ($data['is_sharing_teams_across_org'] ?? false);
@@ -157,7 +142,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * Set primary key (user_id)
      * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setUserId($id);
     }
@@ -166,9 +151,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * Set user_id (the primary key)
      * @param int $user_id
      */
-    public function setUserId($user_id): void
+    public function setUserId(int $user_id): void
     {
-        $this->user_id = (int) $user_id;
+        $this->user_id = $user_id;
     }
 
     /** @inheritDoc */
@@ -239,8 +224,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         return $this->firstname;
     }
     /**
-     * Set firstname
-     * @param string $firstname
+     * Set middlename
+     * @param string $middlename
      * @return self
      */
     public function setMiddlename(string $middlename): self
@@ -336,7 +321,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @param int $is_email_validated
      * @return self
      */
-    public function setIsEmailValidated($is_email_validated): self
+    public function setIsEmailValidated(bool|int $is_email_validated): self
     {
         $this->is_email_validated = (int) (bool) $is_email_validated;
         return $this;
@@ -354,7 +339,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @param int $is_active
      * @return self
      */
-    public function setIsActive($is_active): self
+    public function setIsActive(bool|int $is_active): self
     {
         $this->is_active = (int) (bool) $is_active;
         return $this;
@@ -455,7 +440,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Get is_sharing_teams_with_peers
-     * @return string
+     * @return int 0 or 1
      */
     public function getIsSharingTeamsWithPeers(): int
     {
@@ -464,11 +449,11 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Set is_sharing_teams_with_peers
-     * @param int $is_sharing_teams_with_peers
-     * @return string
+     * @param bool|int $is_sharing_teams_with_peers
+     * @return self
      * @throws Conflict
      */
-    public function setIsSharingTeamsWithPeers($is_sharing_teams_with_peers): self
+    public function setIsSharingTeamsWithPeers(bool|int $is_sharing_teams_with_peers): self
     {
         if ($this->isRestrictedEmail() && $is_sharing_teams_with_peers) {
             throw new Conflict("Cannot share teams with peers due to email restriction");
@@ -479,7 +464,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Get is_sharing_teams_across_org
-     * @return string
+     * @return int 0 or 1
      */
     public function getIsSharingTeamsAcrossOrg(): int
     {
@@ -488,11 +473,11 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * Set is_sharing_teams_across_org
-     * @param int $is_sharing_teams_across_org
-     * @return string
+     * @param bool|int $is_sharing_teams_across_org
+     * @return self
      * @throws Conflict
      */
-    public function setIsSharingTeamsAcrossOrg($is_sharing_teams_across_org): self
+    public function setIsSharingTeamsAcrossOrg(bool|int $is_sharing_teams_across_org): self
     {
         if ($this->isRestrictedEmail() && $is_sharing_teams_across_org) {
             throw new Conflict("Cannot share teams across org due to email restriction");
@@ -517,7 +502,10 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      */
     public function getDomainName(): string
     {
-        return substr(strrchr($this->getEmail(), "@"), 1);
+        //--- No "@": no domain
+        $at = strrchr($this->getEmail(), "@");
+
+        return $at === false ? '' : substr($at, 1);
     }
 
     /**
@@ -545,20 +533,15 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @see https://www.php.net/manual/en/function.password-hash.php#124138
      *
-     * @param $password
+     * @param string $password
      *
      * @return bool
      *
      * @throws EnvException
-     * @throws RuntimeException
      */
-    public function checkPassword($password): bool
+    public function checkPassword(string $password): bool
     {
-        $pepper = \Core\Env::getPwdPepper();
-        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, $pepper);
-        if ($pwdPeppered === false) {
-            throw new RuntimeException('Cannot pepper the password');
-        }
+        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, \Core\Env::getPwdPepper());
 
         return password_verify($pwdPeppered, $this->hash);
     }
@@ -568,24 +551,19 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @see https://www.php.net/manual/en/function.password-hash.php#124138
      *
-     * @param $password
+     * @param string $password Not empty
      *
-     * @throws RuntimeException
+     * @throws Range An empty password
      * @throws EnvException
      */
-    public function computeHash($password): void
+    public function computeHash(string $password): void
     {
-        $pepper = \Core\Env::getPwdPepper();
-        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, $pepper);
-        if ($pwdPeppered === false) {
-            throw new RuntimeException('Cannot pepper the password');
+        if ($password === '') {
+            throw new Range('A password is not empty');
         }
+        $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, \Core\Env::getPwdPepper());
 
-        $hash = password_hash($pwdPeppered, PASSWORD_DEFAULT);
-        if ($hash === false) {
-            throw new RuntimeException('Cannot compute the hash');
-        }
-        $this->hash = $hash;
+        $this->hash = password_hash($pwdPeppered, PASSWORD_DEFAULT);
     }
 
     /**
@@ -603,11 +581,11 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * Kinda a generic setter... for 'is_active' only!
      *
      * @param string $k
-     * @param $v
+     * @param mixed  $v A JSON Patch's value
      *
      * @throws NotImplemented
      */
-    public function set(string $k, $v): void
+    public function set(string $k, mixed $v): void
     {
         if (strpos($k, '/') === 0) {
             $k = substr($k, 1);
@@ -615,7 +593,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
         switch ($k) {
             case 'is_active':
-                $this->setIsActive($v);
+                $this->setIsActive((bool) $v);
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");
@@ -655,28 +633,40 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * The profile updated: its names (the first and last mandatory, texts), language (kept when not given), sharing;
+     * its email when given (an administrator's update only)
+     *
      * @inheritDoc
+     *
+     * @throws Range A name missing or not a text
+     * @throws Conflict Sharing refused for its email's domain
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
-        if (array_key_exists('email', $values)) {
+        foreach (['email', 'middlename', 'language'] as $optional) {
+            if (isset($values[$optional]) && !is_string($values[$optional])) {
+                throw new Range("'$optional' must be a text");
+            }
+        }
+        foreach (['firstname', 'lastname'] as $mandatory) {
+            if (!isset($values[$mandatory]) || !is_string($values[$mandatory])) {
+                throw new Range("'$mandatory' is mandatory, a text");
+            }
+        }
+
+        if (isset($values['email'])) {
             $newEntity->setEmail($values['email']);
         }
 
         $newEntity
-//            ->setEmail($values['email'])
             ->setFirstname($values['firstname'])
             ->setMiddlename($values['middlename'] ?? '')
             ->setLastname($values['lastname'])
-            ->setLanguage($values['language'])
-//            ->setPlan($values['plan'])
-//            ->setPlanExpires($values['plan_expires'] ?? null)
-//            ->setIsActive($values['is_active'])
-//            ->setIsEmailValidated($values['is_email_validated'])
-            ->setIsSharingTeamsWithPeers($values['is_sharing_teams_with_peers'])
-            ->setIsSharingTeamsAcrossOrg($values['is_sharing_teams_across_org'])
+            ->setLanguage($values['language'] ?? $this->getLanguage() ?? Locale::DEFAULT_LOCALE)
+            ->setIsSharingTeamsWithPeers((bool) ($values['is_sharing_teams_with_peers'] ?? false))
+            ->setIsSharingTeamsAcrossOrg((bool) ($values['is_sharing_teams_across_org'] ?? false))
         ;
 
         return $newEntity;
@@ -685,7 +675,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwnerId(): int
     {
         return $this->getUserId();
     }
@@ -693,7 +683,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return 'users';
     }
