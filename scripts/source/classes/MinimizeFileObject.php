@@ -5,6 +5,8 @@
  * @package Scripts
  */
 
+declare(strict_types=1);
+
 namespace Scripts;
 
 require_once __DIR__ . '/../../../src/classes/Core/Env.php';
@@ -21,8 +23,8 @@ use SplFileInfo;
  */
 class MinimizeFileObject
 {
-    /** @var SplFileInfo File */
-    private $file;
+    /** File */
+    private SplFileInfo $file;
 
     /**
      * Constructor
@@ -41,7 +43,7 @@ class MinimizeFileObject
      *
      * @return bool
      */
-    public function isExtension($ext)
+    public function isExtension(string $ext): bool
     {
         return $this->file->getExtension() === $ext;
     }
@@ -51,7 +53,7 @@ class MinimizeFileObject
      *
      * @return bool
      */
-    public function isMinified()
+    public function isMinified(): bool
     {
         $ext = $this->file->getExtension();
         return self::endsWith($this->file->getFilename(), ".min.$ext");
@@ -62,7 +64,7 @@ class MinimizeFileObject
      *
      * @return bool
      */
-    public function isMinifiedExist()
+    public function isMinifiedExist(): bool
     {
         return file_exists($this->file->getPath() . DIRECTORY_SEPARATOR . $this->getMinified());
     }
@@ -72,15 +74,17 @@ class MinimizeFileObject
      *
      * @return string
      */
-    public function getMinified()
+    public function getMinified(): string
     {
         return $this->file->getBasename($this->file->getExtension()) . 'min.' . $this->file->getExtension();
     }
 
     /**
      * Copy a file to its /version/***.min.xx
+     *
+     * @throws RuntimeException
      */
-    public function copy()
+    public function copy(): void
     {
         $version = AssetExtension::getVersion($this->file->getBasename());
 
@@ -89,9 +93,8 @@ class MinimizeFileObject
             throw new RuntimeException("'$dir' cannot be created");
         }
 
-//        echo "## Copy '" . $this->file->getRealPath() . "' to '" . $dir . DIRECTORY_SEPARATOR . $this->file->getBasename() . "\n";
         $res = copy(
-            $this->file->getRealPath(),
+            (string) $this->file->getRealPath(),
             $dir . DIRECTORY_SEPARATOR . $this->file->getBasename()
         );
         if (!$res) {
@@ -106,10 +109,10 @@ class MinimizeFileObject
      * @param string $needle
      *
      * @return bool
-     * 
+     *
      * @see https://www.geeksforgeeks.org/php-startswith-and-endswith-functions/
      */
-    private static function endsWith($haystack, $needle): bool
+    private static function endsWith(string $haystack, string $needle): bool
     {
         return substr_compare($haystack, $needle, -strlen($needle)) === 0;
     }

@@ -15,6 +15,8 @@
  *   php scripts/source/changelog-links.php --check   # exit 1 if they're not up to date
  */
 
+declare(strict_types=1);
+
 require __DIR__ . '/../../src/classes/Core/Env.php';
 
 const REPOSITORY = 'https://github.com/wloche/team_happiness_service';

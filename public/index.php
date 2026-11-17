@@ -5,10 +5,11 @@
  * @package Public
  */
 
+declare(strict_types=1);
+
 //--- Make sure there is no visible errors!
 ini_set('display_errors', false);
 
-//$connector = PhpConsole\Connector::getInstance();
 (include __DIR__ . '/../vendor/autoload.php') or die('//ERROR// Run composer update!');
 
 // Run application

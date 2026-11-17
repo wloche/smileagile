@@ -1,30 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method Scripts\\FilesystemLoader\:\:getSourceContext\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: scripts/source/classes/FilesystemLoader.php
-
-		-
-			message: '#^Method Scripts\\MinimizeFileObject\:\:copy\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: scripts/source/classes/MinimizeFileObject.php
-
-		-
-			message: '#^Method Scripts\\Coverage\:\:write\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: scripts/source/xdebug_code_coverage.php
-
-		-
-			message: '#^Property Scripts\\Coverage\:\:\$name has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: scripts/source/xdebug_code_coverage.php
-
-		-
 			message: '#^Call to an undefined method Laminas\\Permissions\\Acl\\Resource\\ResourceInterface\:\:getId\(\)\.$#'
 			identifier: method.notFound
 			count: 1
