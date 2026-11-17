@@ -5,6 +5,8 @@
  * @package Surveys
  */
 
+declare(strict_types=1);
+
 namespace Surveys;
 
 use Core\Exception\NotImplemented;
@@ -17,28 +19,27 @@ use Core\Exception\Range;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int survey_id */
-    protected $survey_id;
-    /** @var string uuid */
-    protected $uuid;
-    /** @var string name */
-    protected $name;
-    /** @var bool is_anonymous */
-    protected $is_anonymous;
-    /** @var bool is_closed */
-    protected $is_closed;
-    /** @var int team_id */
-    protected $team_id;
-    /** @var string valid_from */
-    protected $valid_from;
-    /** @var string valid_to */
-    protected $valid_to;
+    /** Null until saved: {@see getSurveyId()} then fails */
+    protected ?int $survey_id = null;
+    /** The voting link's */
+    protected string $uuid;
+    protected string $name;
+    /** Always: the votes are anonymous */
+    protected bool $is_anonymous = true;
+    protected bool $is_closed = false;
+    protected int $team_id;
+    /** 'YYYY-MM-DD', or the creation's date and time when read from {@see Mapper::getByTeamId()} */
+    protected ?string $valid_from = null;
+    /** Idem: the last update's */
+    protected ?string $valid_to = null;
 
     /**
      * Accept an array of data matching properties of this class
      * and create the class
      *
      * @param array $data The data to use to create
+     *
+     * @throws Range Without a name, or not a text
      */
     public function __construct(array $data)
     {
@@ -47,56 +48,47 @@ class Entity extends \Core\DatabaseEntity
             $this->survey_id = (int) $data['survey_id'];
         }
 
-        if (!array_key_exists('uuid', $data)) {
-            try {
-                $this->uuid = bin2hex(random_bytes(18));
-            } catch (\Exception $e) {
-                $this->uuid = uniqid('', true);
-            }
-        } else {
-            $this->uuid = $data['uuid'];
-        }
+        $this->uuid = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
 
-        $this->name          = $data['name'];
-        @$this->is_anonymous = (bool) $data['is_anonymous'] ?: true;
-        @$this->is_closed    = (bool) $data['is_closed'] ?: false;
-        $this->team_id       = (int) $data['team_id'];
-        $this->valid_from    = $data['valid_from'] ?? null;
-        $this->valid_to      = $data['valid_to'] ?? null;
+        //--- Mandatory: the database refuses a survey without one
+        if (!isset($data['name']) || !is_scalar($data['name'])) {
+            throw new Range('"name" is mandatory, a text');
+        }
+        $this->name       = (string) $data['name'];
+        $this->is_closed  = (bool) ($data['is_closed'] ?? false);
+        $this->team_id    = (int) ($data['team_id'] ?? 0);
+        $this->valid_from = isset($data['valid_from']) ? (string) $data['valid_from'] : null;
+        $this->valid_to   = isset($data['valid_to']) ? (string) $data['valid_to'] : null;
     }
 
     /**
      * Set primary key (survey_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setSurveyId($id);
     }
 
     /**
      * Set survey_id (the primary key)
-     * @param int $survey_id
      */
-    public function setSurveyId($survey_id): void
+    public function setSurveyId(int $survey_id): void
     {
-        $this->survey_id = (int) $survey_id;
+        $this->survey_id = $survey_id;
     }
 
     /**
      * Set is_closed
-     * @param bool $is_closed
      */
-    public function setIsClosed($is_closed): void
+    public function setIsClosed(bool $is_closed): void
     {
-        $this->is_closed = (bool) $is_closed;
+        $this->is_closed = $is_closed;
     }
 
     /**
      * Set name
-     * @param string $name
      */
-    public function setName($name): void
+    public function setName(string $name): void
     {
         $this->name = trim($name);
     }
@@ -106,7 +98,7 @@ class Entity extends \Core\DatabaseEntity
      * @param string $valid_from Must be 'YYYY-MM-DD'
      * @throws Range
      */
-    public function setValidFrom($valid_from): void
+    public function setValidFrom(string $valid_from): void
     {
         $date = '';
         try {
@@ -128,7 +120,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get survey_id
-     * @return int
      */
     public function getSurveyId(): int
     {
@@ -137,7 +128,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get uuid
-     * @return string
      */
     public function getUuid(): string
     {
@@ -146,7 +136,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get name
-     * @return string
      */
     public function getName(): string
     {
@@ -155,7 +144,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get is_anonymous
-     * @return bool
      */
     public function getIsAnonymous(): bool
     {
@@ -164,7 +152,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get is_closed
-     * @return bool
      */
     public function getIsClosed(): bool
     {
@@ -173,7 +160,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get team_id
-     * @return int
      */
     public function getTeamId(): int
     {
@@ -182,7 +168,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get valid_from
-     * @return string
      */
     public function getValidFrom(): ?string
     {
@@ -191,7 +176,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get valid_to
-     * @return string
      */
     public function getValidTo(): ?string
     {
@@ -207,26 +191,29 @@ class Entity extends \Core\DatabaseEntity
      * - 'valid_from': @uses setValidFrom()
      *
      * @param string $k
-     * @param $v
+     * @param mixed  $v A JSON Patch's value: a text, a number or a boolean
      *
      * @throws NotImplemented
-     * @throws Range
+     * @throws Range Not a text, a number nor a boolean (an array, an object)
      */
-    public function set(string $k, $v): void
+    public function set(string $k, mixed $v): void
     {
         if (strpos($k, '/') === 0) {
             $k = substr($k, 1);
         }
+        if ($v !== null && !is_scalar($v)) {
+            throw new Range(__METHOD__ . "($k): a text, a number or a boolean expected");
+        }
 
         switch ($k) {
             case 'is_closed':
-                $this->setIsClosed($v);
+                $this->setIsClosed((bool) $v);
                 break;
             case 'name':
-                $this->setName($v);
+                $this->setName((string) $v);
                 break;
             case 'valid_from':
-                $this->setValidFrom($v);
+                $this->setValidFrom((string) $v);
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");

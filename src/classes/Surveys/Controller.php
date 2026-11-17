@@ -5,6 +5,8 @@
  * @package Surveys
  */
 
+declare(strict_types=1);
+
 namespace Surveys;
 
 use Core\Exception\Conflict;
@@ -38,8 +40,9 @@ class Controller extends \Core\Controller
      * @return Response
      *
      * @throws NotFound
+     * @throws Range The limit not positive
      */
-    public function getAll(Request $request, Response $response, array $args)
+    public function getAll(Request $request, Response $response, array $args): Response
     {
         $team_id = (int) $args['team_id'];
 
@@ -53,7 +56,7 @@ class Controller extends \Core\Controller
 
         $is_closed = \Core\Request::getQueryParam($request, 'is_closed', \Core\Request::TYPE_BOOL);
         $limit = \Core\Request::getQueryParam($request, 'limit', \Core\Request::TYPE_INT)
-            ?: Settings::getInstance()->sprints->num;;
+            ?: (int) Settings::getInstance()->sprints->num;
         $mapper = new Mapper($this->getModule('db'));
         $surveys = $mapper->getByTeamId($team_id, $is_closed, $limit);
 
@@ -62,7 +65,6 @@ class Controller extends \Core\Controller
         foreach ($surveys as $survey) {
             $res[] = $survey->toArray();
         }
-        $response->withHeader('Content-Type', 'application/json; charset=utf-8');
         $response->getBody()->write(json_encode($res));
 
         return $response->withHeader('Content-Type', 'application/json');
@@ -84,7 +86,7 @@ class Controller extends \Core\Controller
      * @throws \Core\Exception
      * @throws \Core\Exception\BadRequest
      */
-    public function create(Request $request, Response $response, array $args)
+    public function create(Request $request, Response $response, array $args): Response
     {
         $team_id = (int)$args['team_id'];
 
@@ -101,9 +103,7 @@ class Controller extends \Core\Controller
         $limits = new \Users\Limits($this->getModule('db'));
         $limits->check($userId, \Users\Limits::SURVEY);
 
-        /* @var $parsedBody \Core\Patches */
-        $parsedBody = \Core\Request::getParsedBody($request);
-        $survey = new Entity(['team_id'     => $team->getTeamId()] + $parsedBody);
+        $survey = new Entity(['team_id' => $team->getTeamId()] + self::_surveyFields($request));
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -147,7 +147,7 @@ class Controller extends \Core\Controller
      * @throws \Core\Exception\Range
      * @throws Conflict
      */
-    public function update(Request $request, Response $response, array $args)
+    public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof \Teams\Entity) {
@@ -175,14 +175,14 @@ class Controller extends \Core\Controller
 
         $this->getModule('logger')->info("UPDATE survey #{$survey->getId()}");
 
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
                 throw new NotImplemented('Operation ' . $patch->getOp() . ' is not supported');
             }
 
             try {
-                $survey->set($patch->getPath(), $patch->getValue());
+                $survey->set((string) $patch->getPath(), $patch->getValue());
             } catch (NotImplemented $e) {
                 throw new NotImplemented('Path ' . $patch->getPath() . ' is not supported');
             }
@@ -217,7 +217,7 @@ class Controller extends \Core\Controller
         $mapperSurveys = new Mapper($this->getModule('db'));
         $survey = $mapperSurveys->getByUuid($survey_uuid);
 
-        /** @var $team \Teams\Entity */
+        /** @var \Teams\Entity $team */
         $team = $request->getAttribute('resource');
 
         if ($survey->getTeamId() !== $team->getTeamId()) {
@@ -238,6 +238,26 @@ class Controller extends \Core\Controller
         $mapperSurveys->delete($survey);
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * A new survey's fields from the request's body: its name, dates and state (a team's import sends them). Never its
+     * ID, its team (the path's) nor its UUID: the voting link is the app's
+     *
+     * @param Request $request
+     *
+     * @return array{name?: mixed, is_closed?: mixed, valid_from?: mixed, valid_to?: mixed}
+     *
+     * @throws \Core\Exception\BadRequest Not a JSON body
+     */
+    private static function _surveyFields(Request $request): array
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            return [];
+        }
+
+        return array_intersect_key($parsedBody, array_flip(['name', 'is_closed', 'valid_from', 'valid_to']));
     }
 
 }

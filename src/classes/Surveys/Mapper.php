@@ -5,10 +5,10 @@
  * @package Surveys
  */
 
+declare(strict_types=1);
+
 namespace Surveys;
 
-use Core\Env;
-use Core\Exception\Forbidden;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
@@ -28,20 +28,18 @@ class Mapper extends \Core\Mapper
      * Get last n closed surveys
      *
      * @param int $team_id
-     * @param bool|null $is_closed
+     * @param bool|null $is_closed Null: open and closed
      * @param int $limit
      *
-     * @return array of Entity
+     * @return Entity[]
      *
-     * @throws Range
+     * @throws Range The limit not positive
      */
-    public function getByTeamId($team_id, $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
+    public function getByTeamId(int $team_id, ?bool $is_closed = null, int $limit = self::DEFAULT_LIMIT): array
     {
-        if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"team_id" must be an INT');
-        }
-        if (!$limit = filter_var($limit, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"last" must be an INT');
+        //--- In the query's text: a number above 0 only
+        if ($limit <= 0) {
+            throw new Range('"limit" must be positive');
         }
 
         $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id,
@@ -54,17 +52,10 @@ class Mapper extends \Core\Mapper
             . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
             limit $limit";
 
-//        $sql = "SELECT svy.survey_id, svy.valid_from, svy.uuid, svy.name, svy.is_anonymous, svy.team_id, svy.valid_to, svy.valid_from, svy.is_anonymous, svy.is_closed
-//                    , @curRank := @curRank - 1 AS rank
-//            from survey svy, (SELECT @curRank := 11) r
-//            where svy.team_id = :team_id and svy.is_closed = :is_closed
-//            order by svy.valid_from desc
-//            limit $last";
-
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute(
             array_merge(
-                ($is_closed !== null)?['is_closed' => $is_closed]:[],
+                ($is_closed !== null) ? ['is_closed' => (int) $is_closed] : [],
                 ['team_id' => $team_id]
             )
         );
@@ -76,45 +67,6 @@ class Mapper extends \Core\Mapper
             }
         }
         return array_reverse($results);
-    }
-
-    /**
-     * Get the last (opened or closed) survey for a given team
-     *
-     * @param int $team_id
-     * @param bool $is_closed
-     * @return Entity
-     *
-     * @throws NotFound
-     * @throws Range
-     */
-    public function getLast($team_id, $is_closed = true): Entity
-    {
-        if (!filter_var($team_id, FILTER_VALIDATE_INT) || $team_id <= 0) {
-            throw new Range('"team_id" must be an INT >0');
-        }
-        $is_closed = filter_var($is_closed, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        if ($is_closed === null) {
-            throw new Range('"is_closed" must be a BOOL');
-        }
-
-        $sql = 'select *
-                from survey
-                where is_closed = :is_closed and team_id = :team_id
-                order by updated_on desc, team_id desc
-                limit 1';
-
-        $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => (int) $is_closed]);
-
-        if ($result) {
-            $res = $stmt->fetch();
-            if ($res !== false) {
-                return (new Entity($res));
-            }
-        }
-
-        throw new NotFound("No surveys info for team #$team_id");
     }
 
     /**
@@ -133,7 +85,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      */
-    public function getStatisticsByTeamId($team_id): array
+    public function getStatisticsByTeamId(int $team_id): array
     {
         $sql = "select sc.count as 'closed', so.count as 'opened', nbVotes.count as 'votes_on_opened'
                     , statsVotes.minVotes as 'min_on_closed', statsVotes.maxVotes as 'max_on_closed', round(statsVotes.avgVotes, 1) as 'avg_on_closed'
@@ -180,49 +132,15 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get the closed surveys and how many votes per survey, for a given team
-     *
-     * @param int $team_id
-     * @return array
-     *
-     * @throws NotFound
-     */
-    public function getClosedByTeamWithNbVotes($team_id): array
-    {
-        $sql = 'select s.survey_id, s.uuid, s.name, s.created_on, count(v.vote_id) as nbVotes
-                from survey s left outer join vote v on s.survey_id = v.survey_id
-                where s.team_id = :team_id
-                and s.is_closed = :is_closed
-                group by s.survey_id
-                order by s.created_on, s.survey_id';
-
-        $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['team_id' => $team_id, 'is_closed' => 0]);
-
-        if ($result) {
-            $res = $stmt->fetchAll();
-            if ($res !== false) {
-                return $res;
-            }
-        }
-
-        throw new NotFound("No surveys info for team #$team_id");
-    }
-
-    /**
      * Get one survey by its ID
      *
      * @param int $survey_id
      * @return Entity
      *
-     * @throws Range
      * @throws NotFound
      */
-    public function getById($survey_id) {
-        if (!filter_var($survey_id, FILTER_SANITIZE_NUMBER_INT) && !$survey_id) {
-            throw new Range('"team_id" must be an INT');
-        }
-
+    public function getById(int $survey_id): Entity
+    {
         $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
             from survey svy
@@ -247,7 +165,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws NotFound
      */
-    public function getByUuid($uuid)
+    public function getByUuid(string $uuid): Entity
     {
         $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id, svy.valid_to,
                 svy.valid_from, svy.is_anonymous, svy.is_closed
@@ -275,7 +193,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-    public function save(Entity $survey) {
+    public function save(Entity $survey): Entity
+    {
         $entity = clone $survey;
 
         $sql = 'insert into survey
@@ -287,13 +206,13 @@ class Mapper extends \Core\Mapper
 
         if (!$result) {
             trigger_error(
-                "Cannot save the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                "Cannot save the Survey, Error: " . implode(' ', $stmt->errorInfo()),
                 E_USER_WARNING
             );
             throw new Runtime("Cannot save the Survey");
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -304,7 +223,8 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-    public function update(Entity $survey) {
+    public function update(Entity $survey): void
+    {
         $sql = 'update survey
             set uuid = :uuid, name = :name, team_id = :team_id,
             valid_from = :valid_from, valid_to = :valid_to,
@@ -316,7 +236,7 @@ class Mapper extends \Core\Mapper
 
         if (!$result) {
             trigger_error(
-                "Cannot update the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                "Cannot update the Survey #{$survey->getId()}, Error: " . implode(' ', $stmt->errorInfo()),
                 E_USER_WARNING
             );
             throw new Runtime("Cannot update the Survey");
@@ -330,7 +250,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-    public function delete(Entity $survey):void
+    public function delete(Entity $survey): void
     {
         //--- Delete the team
         $sql = "DELETE from survey
@@ -340,7 +260,7 @@ class Mapper extends \Core\Mapper
 
         if (!$result) {
             trigger_error(
-                "Cannot delete the Survey #{$survey->getId()}, Error: {$stmt->errorInfo()}",
+                "Cannot delete the Survey #{$survey->getId()}, Error: " . implode(' ', $stmt->errorInfo()),
                 E_USER_WARNING
             );
             throw new Runtime("Cannot delete the Survey");

@@ -1135,54 +1135,6 @@ parameters:
 			path: src/classes/Surveys/Controller.php
 
 		-
-			message: '#^PHPDoc tag @var has invalid value \(\$patch Patch\)\: Unexpected token "\$patch", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Surveys/Controller.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$team \\Teams\\Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Surveys/Controller.php
-
-		-
-			message: '#^Method Surveys\\Entity\:\:set\(\) has parameter \$v with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Surveys/Entity.php
-
-		-
-			message: '#^Method Surveys\\Mapper\:\:update\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Surveys/Mapper.php
-
-		-
-			message: '#^Parameter \#1 \$id of method Surveys\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Surveys/Mapper.php
-
-		-
-			message: '#^Part \$stmt\-\>errorInfo\(\) \(array\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 3
-			path: src/classes/Surveys/Mapper.php
-
-		-
-			message: '#^Strict comparison using \!\=\= between array and false will always evaluate to true\.$#'
-			identifier: notIdentical.alwaysTrue
-			count: 1
-			path: src/classes/Surveys/Mapper.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between bool and null will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/classes/Surveys/Mapper.php
-
-		-
 			message: '#^Parameter \#1 \$team of method Teams\\Mapper\:\:update\(\) expects Teams\\Entity, Core\\Entity given\.$#'
 			identifier: argument.type
 			count: 1
