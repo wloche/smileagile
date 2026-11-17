@@ -5,10 +5,11 @@
  * @package Ownership
  */
 
+declare(strict_types=1);
+
 namespace Ownership;
 
 use Core\DatabaseEntity;
-use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
@@ -22,30 +23,24 @@ class Entities extends \Core\Entities
     /**
      * Get the user_ids
      *
-     * @param string|ResourceInterface $resource
-     * @return array of user_id
-     * @throws Runtime
+     * @param string|ResourceInterface $resource A resource's type ({@see \Auth\Acl::RESOURCES}), or a resource: its
+     *                                            owners only
+     * @return int[] The user IDs
      */
-    public function getUserIds($resource): array
+    public function getUserIds(string|ResourceInterface $resource): array
     {
         $id  = null;
-        $res = null;
-        if (is_object($resource)) {
-            if ($resource instanceof ResourceInterface) {
-                $res = $resource->getResourceId();
-            }
+        if (is_string($resource)) {
+            $res = $resource;
+        } else {
+            $res = (string) $resource->getResourceId();
             if ($resource instanceof DatabaseEntity) {
                 $id = $resource->getId();
             }
-        } elseif (is_string($resource)) {
-            $res = $resource;
-        }
-        if ($res === null) {
-            throw new Runtime("Resource must be either a string or a ResourceInterface");
         }
 
         $userIds = [];
-        /** @var $entity Entity */
+        /** @var Entity $entity */
         foreach ($this as $entity) {
             if ($id !== null && $entity->getResourceId() !== $id) {
                 continue;

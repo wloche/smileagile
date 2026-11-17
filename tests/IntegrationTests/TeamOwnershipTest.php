@@ -364,6 +364,115 @@ class TeamOwnershipTest extends IntegrationTest
     }
 
     /**
+     * A second team, of user #2 (and user #1: user #2's daily limit of new teams left alone): the path of user #2's
+     * attempts on the first team's ownership
+     *
+     * The test client sets its user at its first request: one user per test
+     *
+     * @return TeamsEntity
+     */
+    #[Test]
+    public function postTeam2(): TeamsEntity
+    {
+        $team2 = $this->postOneTeam(self::getTeamName());
+        $response = $this->getHttp()->post("/api/teams/{$team2->getId()}/ownership", [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['user_id' => self::USER_2, 'resource' => self::RESOURCE, 'team_id' => $team2->getId()],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+
+        return $team2;
+    }
+
+    /**
+     * The first team's ownership, user #1's (its only one)
+     *
+     * @param TeamsEntity $team
+     * @return int Its ID
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    public function ownershipOfTeam1(TeamsEntity $team): int
+    {
+        return (int) $this->getOwnership($team)->current()->getOwnershipId();
+    }
+
+    /**
+     * Another team's ownership, through the user's own team (the ACL checks the path's team): not found; another
+     * team's ownership in a PUT of one's own: refused, nothing changed
+     *
+     * @param TeamsEntity $team        User #1's only
+     * @param TeamsEntity $team2       User #2's (and user #1's)
+     * @param int         $ownershipId User #1's ownership of the first team
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeam2')]
+    #[Depends('ownershipOfTeam1')]
+    public function otherTeamOwnershipNotReachable(TeamsEntity $team, TeamsEntity $team2, int $ownershipId): void
+    {
+        $this->_userId = self::USER_2;
+
+        $uri = "/api/teams/{$team2->getId()}/ownership/$ownershipId";
+        $patch = [['op' => 'replace', 'path' => '/is_favorite', 'value' => 1]];
+        foreach (['GET' => null, 'PATCH' => $patch, 'DELETE' => null] as $method => $json) {
+            $options = ['headers' => ['Content-Type' => 'application/json'], 'http_errors' => false];
+            if ($json !== null) {
+                $options['json'] = $json;
+            }
+            $this->assertEquals(404, $this->getHttp()->request($method, $uri, $options)->getStatusCode(), "$method $uri");
+        }
+
+        //--- Granting oneself the first team, through one's own
+        $response = $this->getHttp()->put("/api/teams/{$team2->getId()}/ownership", [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => [['user_id' => self::USER_2, 'resource' => self::RESOURCE, 'team_id' => $team->getId()]],
+        ]);
+        $this->assertEquals(409, $response->getStatusCode(), 'PUT an ownership of another team');
+
+        //--- One's own team's owners untouched
+        $owners = $this->getOwnership($team2)->getUserIds(self::RESOURCE);
+        sort($owners);
+        $this->assertSame([1, self::USER_2], $owners);
+    }
+
+    /**
+     * The first team's owners untouched by user #2's attempts
+     *
+     * @param TeamsEntity $team
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('otherTeamOwnershipNotReachable')]
+    public function team1OwnersUntouched(TeamsEntity $team): void
+    {
+        $this->assertSame([$this->_userId], $this->getOwnership($team)->getUserIds(self::RESOURCE));
+    }
+
+    /**
+     * Delete the second team: user #2's ownership, then the team
+     *
+     * @param TeamsEntity $team2
+     */
+    #[Test]
+    #[Depends('postTeam2')]
+    public function deleteTeam2(TeamsEntity $team2): void
+    {
+        if (Env::isProd()) {
+            $this->markTestSkipped('Cannot delete teams by Env settings');
+        }
+        foreach ($this->getOwnership($team2) as $ownership) {
+            if ($ownership->getUserId() === self::USER_2) {
+                $response = $this->getHttp()->delete("/api/teams/{$team2->getId()}/ownership/{$ownership->getOwnershipId()}");
+                $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            }
+        }
+        $response = $this->getHttp()->delete('/api/teams/' . $team2->getId());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+    }
+
+    /**
      * Test DELETE /teams/{team_id}
      *
      * @use Env::isDev() to check whether the delete is authorized

@@ -5,6 +5,8 @@
  * @package Ownership
  */
 
+declare(strict_types=1);
+
 namespace Ownership;
 
 use Auth\Acl;
@@ -25,35 +27,6 @@ class Mapper extends \Core\Mapper
 {
 
     /**
-     * Get ownerships of a user
-     *
-     * @param int $user_id user_id
-     *
-     * @return Entities
-     *
-     * @throws Runtime
-     * @throws Range
-     */
-//    public function getByUserId($user_id): Entities
-//    {
-//        $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id
-//            from ownership
-//            where user_id = :user_id';
-//
-//        $stmt = $this->db->prepare($sql);
-//        $result = $stmt->execute(['user_id' => $user_id]);
-//
-//        $entities = new Entities();
-//        if ($result !== false) {
-//            while ($row = $stmt->fetch()) {
-//                $entities->addEntity(new Entity($row));
-//            }
-//        }
-//
-//        return $entities;
-//    }
-
-    /**
      * Get one Ownership by its ID
      *
      * @param int $id ownership_id
@@ -63,9 +36,9 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws NotFound
      */
-    public function getById($id): Entity
+    public function getById(int $id): Entity
     {
-        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT) || $id <= 0) {
+        if ($id <= 0) {
             throw new Range('"ownership_id" must be an INT > 0');
         }
 
@@ -73,7 +46,7 @@ class Mapper extends \Core\Mapper
             from ownership
             where ownership_id = :ownership_id';
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['ownership_id' => (int) $id]);
+        $result = $stmt->execute(['ownership_id' => $id]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -89,14 +62,14 @@ class Mapper extends \Core\Mapper
      * Get ownerships for a team (and optionally a user only)
      *
      * @param int $team_id team_id
-     * @param int $user_id user_id
+     * @param int|null $user_id user_id
      *
      * @return Entities
      *
      * @throws Runtime
      * @throws Range
      */
-    public function getByTeamId($team_id, $user_id = null): Entities
+    public function getByTeamId(int $team_id, ?int $user_id = null): Entities
     {
         $sql = 'SELECT ownership_id, user_id, resource, team_id, organization_id, is_favorite
             from ownership
@@ -147,7 +120,7 @@ class Mapper extends \Core\Mapper
                 return $this->getByTeamId($resource->getId());
         }
 
-        throw new NotImplemented(__METHOD__ . "(): cannot process the resource '" . get_class($resource) . "'");
+        throw new NotImplemented(__METHOD__ . "(): cannot process the resource '" . get_debug_type($resource) . "'");
     }
 
     /**
@@ -169,7 +142,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime("Resource must be also a DatabaseEntity");
         }
 
-        $resource_col = rtrim($resource->getResourceId(), 's') . '_id';
+        $resource_col = rtrim((string) $resource->getResourceId(), 's') . '_id';
 
         $sql = "DELETE from ownership
             where resource = :resource 
@@ -210,14 +183,11 @@ class Mapper extends \Core\Mapper
      * @param int $id
      * @throws Runtime
      * @throws Range
+     * @throws NotFound
      */
-    public function deleteById($id): void
+    public function deleteById(int $id): void
     {
         $this->getById($id);
-
-        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"ownership_id" must be an INT');
-        }
 
         $sql = 'DELETE from ownership
             where ownership_id = :ownership_id';
@@ -252,7 +222,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -264,7 +234,7 @@ class Mapper extends \Core\Mapper
      * @return int
      * @throws Runtime
      */
-    public function saveTeam(\Teams\Entity $team, $userId): int
+    public function saveTeam(\Teams\Entity $team, int $userId): int
     {
         $sql = 'insert into ownership
             (user_id, resource, team_id) values
@@ -283,13 +253,13 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        return $this->db->lastInsertId();
+        return (int) $this->db->lastInsertId();
     }
 
     /**
      *  Update
      *
-     * @param Entity $user
+     * @param Entity $ownership
      * @return Entity
      *
      * @throws NotFound
@@ -320,7 +290,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$ownership->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$ownership->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update record");
         }
 

@@ -5,6 +5,8 @@
  * @package Ownership
  */
 
+declare(strict_types=1);
+
 namespace Ownership;
 
 use Auth\Acl;
@@ -20,18 +22,17 @@ use Core\Exception\Runtime;
  */
 class Entity extends DatabaseEntity
 {
-    /** @var int ownership_id */
-    protected $ownership_id;
-    /** @var int user_id */
-    protected $user_id;
-    /** @var string resource, one of @see RESOURCES */
-    protected $resource = Acl::RESOURCE_NULL;
-    /** @var int team_id */
-    protected $team_id;
-    /** @var int organization_id */
-    protected $organization_id;
-    /** @var int is_favorite */
-    protected $is_favorite;
+    /** 0 until saved; null for an empty one (the ACL's check on creation) */
+    protected ?int $ownership_id = null;
+    protected ?int $user_id = null;
+    /** One of {@see Acl::RESOURCES} */
+    protected string $resource = Acl::RESOURCE_NULL;
+    /** A team's ownership: its team */
+    protected ?int $team_id = null;
+    /** An organization's ownership: its organization */
+    protected ?int $organization_id = null;
+    /** 0 or 1 */
+    protected ?int $is_favorite = null;
 
     /**
      * Accept an array of data matching properties of this class
@@ -39,10 +40,10 @@ class Entity extends DatabaseEntity
      *
      * @param array $data The data to use to create
      * @param bool $empty
-     * @throws Range
+     * @throws Range The resource unknown
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -56,10 +57,14 @@ class Entity extends DatabaseEntity
             throw new Runtime('resource attribute is mandatory');
         }
 
-        $this->setOwnershipId($data['ownership_id'] ?? 0);
-        $this->setUserId($data['user_id']);
-        $this->setResource($data['resource']);
-        $this->setIsFavorite($data['is_favorite'] ?? false);
+        if (!is_scalar($data['resource'])) {
+            throw new Range('Unknown resource');
+        }
+
+        $this->setOwnershipId((int) ($data['ownership_id'] ?? 0));
+        $this->setUserId((int) $data['user_id']);
+        $this->setResource((string) $data['resource']);
+        $this->setIsFavorite((bool) ($data['is_favorite'] ?? false));
 
         switch ($data['resource']) {
             case Acl::RESOURCE_TEAMS:
@@ -69,7 +74,7 @@ class Entity extends DatabaseEntity
                 if (array_key_exists('organization_id', $data) && (int) $data['organization_id']) {
                     throw new Runtime('organization_id attribute is forbidden for a ' . Acl::RESOURCE_TEAMS);
                 }
-                $this->setTeamId($data['team_id']);
+                $this->setTeamId((int) $data['team_id']);
                 break;
             case Acl::RESOURCE_ORGANIZATIONS:
                 if (!array_key_exists('organization_id', $data) || !(int) $data['organization_id']) {
@@ -78,27 +83,25 @@ class Entity extends DatabaseEntity
                 if (array_key_exists('team_id', $data) && (int) $data['team_id']) {
                     throw new Runtime('team_id attribute is forbidden for a ' . Acl::RESOURCE_ORGANIZATIONS);
                 }
-                $this->setOrganizationId($data['organization_id']);
+                $this->setOrganizationId((int) $data['organization_id']);
                 break;
         }
     }
 
     /**
      * Set primary key (ownership_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setOwnershipId($id);
     }
 
     /**
      * Set ownership_id (the primary key)
-     * @param int $ownership_id
      */
-    public function setOwnershipId($ownership_id): void
+    public function setOwnershipId(int $ownership_id): void
     {
-        $this->ownership_id = (int) $ownership_id;
+        $this->ownership_id = $ownership_id;
     }
 
     /** @inheritDoc */
@@ -109,7 +112,6 @@ class Entity extends DatabaseEntity
 
     /**
      * Get ownership_id
-     * @return int
      */
     public function getOwnershipId(): ?int
     {
@@ -118,15 +120,13 @@ class Entity extends DatabaseEntity
 
     /**
      * Set user_id
-     * @param int $user_id
      */
-    public function setUserId($user_id): void
+    public function setUserId(int $user_id): void
     {
-        $this->user_id = (int) $user_id;
+        $this->user_id = $user_id;
     }
     /**
      * Get user_id
-     * @return int
      */
     public function getUserId(): ?int
     {
@@ -142,9 +142,9 @@ class Entity extends DatabaseEntity
      *
      * @throws Range If not in @see ROLES
      */
-    public function setResource($resource): void
+    public function setResource(string $resource): void
     {
-        if (!in_array($resource, Acl::RESOURCES)) {
+        if (!in_array($resource, Acl::RESOURCES, true)) {
             throw new Range("Unknown resource '$resource'");
         }
         $this->resource = $resource;
@@ -160,10 +160,10 @@ class Entity extends DatabaseEntity
 
     /**
      * Get attached resource's ID
-     * @return int
+     * @return int|null
      * @throws Runtime
      */
-    public function getResourceId(): int
+    public function getResourceId(): ?int
     {
         switch ($this->getResource()) {
             case Acl::RESOURCE_TEAMS:
@@ -176,15 +176,13 @@ class Entity extends DatabaseEntity
 
     /**
      * Set team_id
-     * @param int $team_id
      */
-    public function setTeamId($team_id): void
+    public function setTeamId(int $team_id): void
     {
-        $this->team_id = (int) $team_id;
+        $this->team_id = $team_id;
     }
     /**
      * Get team_id
-     * @return int
      */
     public function getTeamId(): ?int
     {
@@ -193,15 +191,13 @@ class Entity extends DatabaseEntity
 
     /**
      * Set organization_id
-     * @param int $organization_id
      */
-    public function setOrganizationId($organization_id): void
+    public function setOrganizationId(int $organization_id): void
     {
-        $this->organization_id = (int) $organization_id;
+        $this->organization_id = $organization_id;
     }
     /**
      * Get organization_id
-     * @return int
      */
     public function getOrganizationId(): ?int
     {
@@ -210,15 +206,13 @@ class Entity extends DatabaseEntity
 
     /**
      * Set is_favorite
-     * @param int $is_favorite
      */
-    public function setIsFavorite($is_favorite): void
+    public function setIsFavorite(bool $is_favorite): void
     {
-        $this->is_favorite = (int) (bool) $is_favorite;
+        $this->is_favorite = (int) $is_favorite;
     }
     /**
-     * Get is_favorite
-     * @return int
+     * Get is_favorite: 0 or 1
      */
     public function getIsFavorite(): ?int
     {
@@ -229,11 +223,11 @@ class Entity extends DatabaseEntity
      * Kinda a generic setter... for 'is_favorite' only!
      *
      * @param string $k
-     * @param $v
+     * @param mixed  $v A JSON Patch's value
      *
      * @throws NotImplemented
      */
-    public function set(string $k, $v): void
+    public function set(string $k, mixed $v): void
     {
         if (strpos($k, '/') === 0) {
             $k = substr($k, 1);
@@ -241,7 +235,7 @@ class Entity extends DatabaseEntity
 
         switch ($k) {
             case 'is_favorite':
-                $this->setIsFavorite($v);
+                $this->setIsFavorite((bool) $v);
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");
