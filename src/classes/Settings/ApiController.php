@@ -5,6 +5,8 @@
  * @package Settings
  */
 
+declare(strict_types=1);
+
 namespace Settings;
 
 use Core\Controller\Api;
@@ -24,7 +26,6 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Runtime;
 
 use Fig\Http\Message\StatusCodeInterface;
-use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
@@ -53,11 +54,9 @@ class ApiController extends Api
      */
     public function getAll(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
         $resource = $request->getAttribute('resource');
-
         if (!$resource instanceof Entities) {
-            throw new Runtime('\Settings\Entities expected, got ' . get_class($resource));
+            throw new Runtime('\Settings\Entities expected, got ' . get_debug_type($resource));
         }
 
         $response->getBody()->write(json_encode($resource->toArray()));
@@ -123,12 +122,7 @@ class ApiController extends Api
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
-
-        if (!$resource instanceof Entity) {
-            throw new Runtime('\Settings\Entity expected, got ' . get_class($resource));
-        }
+        $resource = self::_setting($request);
 
         $response->getBody()->write(json_encode($resource->toArray()));
         return $response->withHeader('Content-Type', 'application/json');
@@ -151,8 +145,7 @@ class ApiController extends Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        /* @var $resource Entity */
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $parsedBody = self::_body($request);
         unset($parsedBody['setting_id']);
         $setting = Entity::factory()->fromArray($parsedBody);
 
@@ -188,8 +181,7 @@ class ApiController extends Api
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
+        $resource = self::_setting($request);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
@@ -214,16 +206,8 @@ class ApiController extends Api
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Core\DatabaseEntity|ResourceInterface */
-        $resource = $request->getAttribute('resource');
-
-        if (!$resource instanceof Entity) {
-            throw new Runtime('\Settings\Entity expected, got ' . get_class($resource));
-        }
-
-        /* @var $resource Entity */
-        $parsedBody = \Core\Request::getParsedBody($request);
-        $setting = $resource->fromArray($parsedBody);
+        $resource = self::_setting($request);
+        $setting = $resource->fromArray(self::_body($request));
         if ($resource->getId() !== $setting->getId()) {
             throw new UnprocessableException('setting_id are not consistent');
         }
@@ -282,14 +266,14 @@ class ApiController extends Api
 
         $this->getModule('logger')->info("UPDATE setting {$args['domain']}/{$args['key']} #{$setting->getId()}");
 
-        /** @var $patch Patch */
+        /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
             if ($patch->getOp() !== Patch::OP_REPLACE) {
                 throw new NotImplementedException('Operation ' . $patch->getOp() . ' is not supported');
             }
 
             try {
-                $setting->set($patch->getPath(), $patch->getValue());
+                $setting->set((string) $patch->getPath(), $patch->getValue());
             } catch (NotImplementedException $e) {
                 throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
             }
@@ -299,6 +283,43 @@ class ApiController extends Api
         $response->getBody()->write($setting->toJson());
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * The path's setting, as loaded by the ACL
+     *
+     * @param Request $request
+     * @return Entity
+     *
+     * @throws Runtime Not a setting
+     */
+    private static function _setting(Request $request): Entity
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Settings\Entity expected, got ' . get_debug_type($resource));
+        }
+
+        return $resource;
+    }
+
+    /**
+     * The request's body: a setting's fields
+     *
+     * @param Request $request
+     * @return array
+     *
+     * @throws BadRequestException Not a JSON body
+     * @throws Range Not an object
+     */
+    private static function _body(Request $request): array
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            throw new Range('A setting is expected');
+        }
+
+        return $parsedBody;
     }
 
 }

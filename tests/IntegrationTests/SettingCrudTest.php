@@ -14,6 +14,7 @@ use GuzzleHttp\Exception\ClientException;
 use Settings\Entity;
 use \Core\Exception\Range;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -112,6 +113,38 @@ class SettingCrudTest extends IntegrationTest
         } catch (BadResponseException $e) {
             $this->fail('Cannot create a setting: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Settings without a domain or a key, or a value not a text, a number nor a boolean: refused as invalid
+     *
+     * @return array
+     */
+    public static function invalidSettingsProvider(): array
+    {
+        return [
+            'no domain'     => [['key' => self::TEST_KEY_2, 'value' => self::TEST_VALUE_2]],
+            'no key'        => [['domain' => self::TEST_DOMAIN, 'value' => self::TEST_VALUE_2]],
+            'a list key'    => [['domain' => self::TEST_DOMAIN, 'key' => [self::TEST_KEY_2], 'value' => self::TEST_VALUE_2]],
+            'a list value'  => [['domain' => self::TEST_DOMAIN, 'key' => self::TEST_KEY_2, 'value' => [self::TEST_VALUE_2]]],
+        ];
+    }
+
+    /**
+     * Test POST /api/settings, invalid: nothing created
+     *
+     * @param array $body The request's body (from invalidSettingsProvider())
+     */
+    #[Test]
+    #[DataProvider('invalidSettingsProvider')]
+    public function postInvalidSetting(array $body): void
+    {
+        $response = $this->getHttp()->post('/api/settings', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => $body,
+        ]);
+        $this->assertEquals(416, $response->getStatusCode());
     }
 
     /**

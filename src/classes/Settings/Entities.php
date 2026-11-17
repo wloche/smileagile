@@ -5,6 +5,8 @@
  * @package Settings
  */
 
+declare(strict_types=1);
+
 namespace Settings;
 
 use Auth\Acl;
@@ -21,7 +23,7 @@ class Entities extends \Core\Entities implements ResourceInterface
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return Acl::RESOURCE_SETTINGS;
     }
