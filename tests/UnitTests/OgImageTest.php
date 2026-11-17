@@ -11,7 +11,7 @@ use Core\Env;
 use Core\Exception\NotFound;
 use Core\Image;
 use Core\Twig\AppExtension;
-use Core\Twig\I18nExtension;
+use PhpMyAdmin\Twig\Extensions\I18nExtension;
 use PHPUnit\Framework\Attributes\Test;
 use Teams\Entity as Team;
 use Tests\Core\UnitTest;
