@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Core\Exception\Env as EnvException;
@@ -121,7 +123,7 @@ class Env
      * Well... Not convinced of the tweak. Relying on the X-Forwarded-Proto header seems not great as well :(
      * In the meantime, relying on AWS stack
      *
-     * @return array
+     * @return string[]
      *
      * @todo Redirect http to https call via AWS (currently done via redirect)
      * @todo Redirect the root to www. via AWS
@@ -229,11 +231,13 @@ class Env
      */
     public static function getDb(): PDO
     {
-        $db['host'] = getenv('RDS_HOSTNAME') ?: '127.0.0.1';
-        $db['port'] = getenv('RDS_PORT')     ?: 3306;
-        $db['user'] = getenv('RDS_USERNAME') ?: 'th_user';
-        $db['pass'] = getenv('RDS_PASSWORD') ?: 'MySDB4TH';
-        $db['dbname'] = 'team_happiness';
+        $db = [
+            'host'   => getenv('RDS_HOSTNAME') ?: '127.0.0.1',
+            'port'   => getenv('RDS_PORT')     ?: '3306',
+            'user'   => getenv('RDS_USERNAME') ?: 'th_user',
+            'pass'   => getenv('RDS_PASSWORD') ?: 'MySDB4TH',
+            'dbname' => 'team_happiness',
+        ];
 
         try {
             // charset: explicit, not the driver's default (PHP 7's was latin1: the text was stored double-encoded)

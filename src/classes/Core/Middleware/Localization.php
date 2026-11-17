@@ -69,7 +69,8 @@ class Localization implements MiddlewareInterface
             $lang = $_SERVER['HTTP_ACCEPT_LANGUAGE'];
         }
 
-        $locales = Locale::parseHttpAcceptLanguage($lang);
+        //--- None (no cookie, parameter nor header, f.e. curl): the default locale
+        $locales = Locale::parseHttpAcceptLanguage((string) $lang);
         $locale = Locale::setLocale($locales);
 
         if ($setLanguage) {

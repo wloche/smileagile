@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Psr\Http\Message\ServerRequestInterface;
@@ -31,14 +33,14 @@ class Request
      *
      * @param ServerRequestInterface $request
      * @param string $param
-     * @param string $type
-     * @param mixed $default
+     * @param string $type One of the TYPE_ constants
+     * @param mixed $default When the parameter is missing
      *
-     * @return bool|string|int|null
+     * @return bool|string|int|null null: not of the type (f.e. a list, ?x[]=1)
      *
      * @throws \OutOfRangeException
      */
-    public static function getQueryParam(ServerRequestInterface $request, string $param, $type = self::TYPE_STRING, $default = null)
+    public static function getQueryParam(ServerRequestInterface $request, string $param, string $type = self::TYPE_STRING, mixed $default = null): mixed
     {
         $queryParams = $request->getQueryParams();
         if (array_key_exists($param, $queryParams)) {
@@ -52,14 +54,14 @@ class Request
      *
      * @param ServerRequestInterface $request
      * @param string $param
-     * @param string $type
-     * @param mixed $default
+     * @param string $type One of the TYPE_ constants
+     * @param mixed $default When the cookie is missing
      *
-     * @return bool|string|int|null
+     * @return bool|string|int|null null: not of the type
      *
      * @throws \OutOfRangeException
      */
-    public static function getCookieParam(ServerRequestInterface $request, string $param, $type = self::TYPE_STRING, $default = null)
+    public static function getCookieParam(ServerRequestInterface $request, string $param, string $type = self::TYPE_STRING, mixed $default = null): mixed
     {
         $queryParams = $request->getCookieParams();
         if (array_key_exists($param, $queryParams)) {
@@ -71,15 +73,20 @@ class Request
     /**
      * Set a given type to a variable
      *
-     * @param $value
-     * @param $type
+     * @param mixed $value A query parameter or a cookie: a text, or a list (f.e. ?x[]=1)
+     * @param string $type One of the TYPE_ constants
      *
-     * @return bool|string|int|null
+     * @return bool|string|int|null null: not of the type, a list
      *
      * @throws \OutOfRangeException
      */
-    private static function _setType($value, $type)
+    private static function _setType(mixed $value, string $type): bool|string|int|null
     {
+        //--- A list (f.e. ?x[]=1) is none of the types (a text would be "Array")
+        if (!is_scalar($value)) {
+            return null;
+        }
+
         switch ($type) {
             case self::TYPE_BOOL:
                 switch ($value) {
@@ -109,15 +116,15 @@ class Request
     }
 
     /**
+     * The body of a request: a JSON one's (POST, PUT, PATCH), the parsed one otherwise
      *
      * @param ServerRequestInterface $request
      *
-     * @return null|array|object|Patches The deserialized body parameters, if any.
-     *     These will typically be an array or object.
+     * @return mixed The deserialized body parameters, if any: typically an array, Patches for a PATCH
      *
-     * @throws BadRequest
+     * @throws BadRequest Not a JSON body; a PATCH's not a list of operations
      */
-    public static function getParsedBody(ServerRequestInterface $request)
+    public static function getParsedBody(ServerRequestInterface $request): mixed
     {
         $header = $request->getHeader('Content-type');
         if (count($header) !== 1) {
@@ -128,7 +135,7 @@ class Request
             case RequestMethodInterface::METHOD_PATCH:
             case RequestMethodInterface::METHOD_POST:
             case RequestMethodInterface::METHOD_PUT:
-                $body = file_get_contents('php://input');
+                $body = (string) file_get_contents('php://input');
 
                 if (strpos($header[0], 'application/json') === false) {
                     throw new BadRequest('Content-type must be "application/json", "' . $header[0] . '"" provided');
@@ -140,10 +147,12 @@ class Request
                 }
 
                 if ($request->getMethod() === RequestMethodInterface::METHOD_PATCH) {
+                    if (!is_array($json)) {
+                        throw new BadRequest('A JSON list of operations is expected');
+                    }
                     return new Patches($json);
                 }
                 return $json;
-                break;
 
             default:
                 return $request->getParsedBody();

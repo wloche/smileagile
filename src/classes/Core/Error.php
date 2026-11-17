@@ -5,12 +5,15 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Slim\App;
 use PDOException;
 use Slim\Exception\HttpException;
 use Slim\Exception\HttpNotFoundException;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Throwable;
 
@@ -32,7 +35,7 @@ class Error
      * @param bool $logErrorDetails
      * @param App $app
      *
-     * @return mixed
+     * @return ResponseInterface
      */
     public static function error(
         ServerRequestInterface $request,
@@ -41,7 +44,7 @@ class Error
         bool $logErrors,
         bool $logErrorDetails,
         App $app
-    )
+    ): ResponseInterface
     {
         switch (true) {
             case $exception instanceof \Lcobucci\JWT\Token\InvalidTokenStructure:
@@ -114,7 +117,7 @@ class Error
                 print_r($payload);
             }
             $response->getBody()->write(
-                json_encode([ 'error' => 'JSON Payload is not valid!' ])
+                (string) json_encode([ 'error' => 'JSON Payload is not valid!' ])
             );
         } else {
             $response->getBody()->write($json);

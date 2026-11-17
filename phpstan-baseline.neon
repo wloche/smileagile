@@ -223,30 +223,6 @@ parameters:
 			path: src/classes/Core/Image.php
 
 		-
-			message: '#^Method Core\\Locale\:\:_getSanitized\(\) has parameter \$locale with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Locale.php
-
-		-
-			message: '#^Static property Core\\Locale\:\:\$_logger is never written, only read\.$#'
-			identifier: property.onlyRead
-			count: 1
-			path: src/classes/Core/Locale.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between float and 1 will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/classes/Core/Locale.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between non\-empty\-string and '''' will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
-			count: 1
-			path: src/classes/Core/Locale.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$mail\.$#'
 			identifier: property.notFound
 			count: 1
@@ -325,30 +301,6 @@ parameters:
 			path: src/classes/Core/Middleware/XdebugCoverage.php
 
 		-
-			message: '#^Call to function is_array\(\) with string\|null will always evaluate to false\.$#'
-			identifier: function.impossibleType
-			count: 1
-			path: src/classes/Core/Patch.php
-
-		-
-			message: '#^Method Core\\Request\:\:_setType\(\) has parameter \$type with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Request.php
-
-		-
-			message: '#^Method Core\\Request\:\:_setType\(\) has parameter \$value with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Request.php
-
-		-
-			message: '#^Unreachable statement \- code above always terminates\.$#'
-			identifier: deadCode.unreachable
-			count: 1
-			path: src/classes/Core/Request.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$env\.$#'
 			identifier: property.notFound
 			count: 1
@@ -389,12 +341,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: src/classes/Core/Stats.php
-
-		-
-			message: '#^Comparison operation "\>\=" between int\<1, 3\> and 1 is always true\.$#'
-			identifier: greaterOrEqual.alwaysTrue
-			count: 1
-			path: src/classes/Core/Version.php
 
 		-
 			message: '#^Constant Guest\\ChangelogSection\:\:WIP is unused\.$#'
