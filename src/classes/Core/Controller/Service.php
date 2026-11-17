@@ -5,6 +5,8 @@
  * @package Core\Controller
  */
 
+declare(strict_types=1);
+
 namespace Core\Controller;
 
 use Core\Controller;

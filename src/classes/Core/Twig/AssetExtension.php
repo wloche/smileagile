@@ -5,6 +5,8 @@
  * @package Core/
  */
 
+declare(strict_types=1);
+
 namespace Core\Twig;
 
 use Twig\Extension\AbstractExtension;
@@ -18,7 +20,7 @@ use Core\Env;
  */
 class AssetExtension extends AbstractExtension
 {
-    /** @var array Vendors (CSS and JS) with their version */
+    /** @var array<array{prefix: string, version: string}> Vendors (CSS and JS) with their version */
     private const VENDORS = [
         [
             'prefix' => 'bulma',
@@ -33,7 +35,7 @@ class AssetExtension extends AbstractExtension
     /**
      * Return the filters to make visible withing the Twig templates
      *
-     * @return array
+     * @return \Twig\TwigFilter[]
      */
     public function getFilters(): array
     {
@@ -46,7 +48,7 @@ class AssetExtension extends AbstractExtension
      * Add this function:
      * - @uses asset()
      *
-     * @return array
+     * @return TwigFunction[]
      */
     public function getFunctions(): array
     {
@@ -65,7 +67,7 @@ class AssetExtension extends AbstractExtension
      *
      * @todo Implement Acl check
      */
-    public function asset($file): string
+    public function asset(string $file): string
     {
         if (strpos($file, 'http:') === 0) {
             //--- Not a local file
@@ -97,7 +99,7 @@ class AssetExtension extends AbstractExtension
      * @param string $basename Basename of the asset to be tested
      * @return string Version for the asset
      */
-    public static function getVersion($basename): string
+    public static function getVersion(string $basename): string
     {
         foreach (self::VENDORS as $vendor) {
             if (strpos($basename, $vendor['prefix']) === 0) {

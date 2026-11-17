@@ -217,12 +217,6 @@ parameters:
 			path: src/classes/Core/Env.php
 
 		-
-			message: '#^Property Core\\Exception\\TooManyRequests\:\:\$code has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/classes/Core/Exception/TooManyRequests.php
-
-		-
 			message: '#^Method Core\\Image\:\:factory\(\) should return static\(Core\\Image\) but returns Core\\Image\.$#'
 			identifier: return.type
 			count: 3
@@ -395,36 +389,6 @@ parameters:
 			identifier: deadCode.unreachable
 			count: 1
 			path: src/classes/Core/Stats.php
-
-		-
-			message: '#^Method Core\\Twig\\Node\\TransNode\:\:__construct\(\) has parameter \$tag with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Twig/Node/TransNode.php
-
-		-
-			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:checkTransString\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
-
-		-
-			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:checkTransString\(\) has parameter \$lineno with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
-
-		-
-			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:decideForEnd\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
-
-		-
-			message: '#^Method Core\\Twig\\TokenParser\\TransTokenParser\:\:decideForFork\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/classes/Core/Twig/TokenParser/TransTokenParser.php
 
 		-
 			message: '#^Comparison operation "\>\=" between int\<1, 3\> and 1 is always true\.$#'

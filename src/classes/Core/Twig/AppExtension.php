@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core\Twig;
 
 use Core\Exception;
@@ -24,8 +26,8 @@ use Core\Locale;
  */
 class AppExtension extends AbstractExtension
 {
-    /** @var AclMiddleware */
-    private $aclMiddleware;
+    /** The access control: null outside a request (f.e. the emails, the scripts) */
+    private ?AclMiddleware $aclMiddleware;
 
     /**
      * AppExtension constructor.
@@ -42,7 +44,7 @@ class AppExtension extends AbstractExtension
      * Add these filters:
      * - long_date: a date in words, in the current language ({@see Locale::longDate()})
      *
-     * @return array
+     * @return \Twig\TwigFilter[]
      */
     public function getFilters(): array
     {
@@ -71,7 +73,7 @@ class AppExtension extends AbstractExtension
      * - @uses getTheme()
      * - @uses defaultOgImage()
      *
-     * @return array
+     * @return TwigFunction[]
      */
     public function getFunctions(): array
     {
@@ -213,7 +215,7 @@ class AppExtension extends AbstractExtension
      *
      * @todo Implement Acl check
      */
-    public function hasRole($role): bool
+    public function hasRole(string $role): bool
     {
         if ($this->aclMiddleware === null) {
             throw new Runtime(__METHOD__ . '(): Cannot be called when aclMiddleware is not set');

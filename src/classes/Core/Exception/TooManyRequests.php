@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Core\Exception;
 
 /**
@@ -7,5 +9,6 @@ namespace Core\Exception;
  */
 class TooManyRequests extends \Core\Exception
 {
+    /** @var int Status Code */
     protected $code = 429;
 }
