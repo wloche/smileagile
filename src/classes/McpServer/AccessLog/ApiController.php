@@ -5,6 +5,8 @@
  * @package McpServer\AccessLog
  */
 
+declare(strict_types=1);
+
 namespace McpServer\AccessLog;
 
 use Core\Exception\BadRequest;
@@ -65,7 +67,7 @@ class ApiController extends \Core\Controller\Api
 
         $entries = (new Mapper($this->getModule('db')))->search($filters, $limit);
 
-        $response->getBody()->write(json_encode($entries));
+        $response->getBody()->write((string) json_encode($entries));
         return $response->withHeader('Content-Type', 'application/json');
     }
 

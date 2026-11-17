@@ -5,6 +5,8 @@
  * @package OAuth\Entities
  */
 
+declare(strict_types=1);
+
 namespace OAuth\Entities;
 
 use League\OAuth2\Server\Entities\AccessTokenEntityInterface;

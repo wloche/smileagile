@@ -5,6 +5,8 @@
  * @package OAuth\Repositories
  */
 
+declare(strict_types=1);
+
 namespace OAuth\Repositories;
 
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;

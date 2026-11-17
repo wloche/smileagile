@@ -5,6 +5,8 @@
  * @package OAuth
  */
 
+declare(strict_types=1);
+
 namespace OAuth;
 
 use ApiTokens\Entity as ApiToken;
@@ -501,7 +503,7 @@ class Controller extends \Core\Controller
      */
     private static function json(Response $response, array $data, int $status = 200): Response
     {
-        $response->getBody()->write(json_encode($data, JSON_UNESCAPED_SLASHES));
+        $response->getBody()->write((string) json_encode($data, JSON_UNESCAPED_SLASHES));
 
         return self::cors($response->withHeader('Content-Type', 'application/json')->withStatus($status));
     }

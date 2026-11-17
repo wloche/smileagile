@@ -5,6 +5,8 @@
  * @package McpServer
  */
 
+declare(strict_types=1);
+
 namespace McpServer;
 
 use ApiTokens\Entity as ApiToken;

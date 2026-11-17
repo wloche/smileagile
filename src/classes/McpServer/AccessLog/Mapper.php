@@ -5,6 +5,8 @@
  * @package McpServer\AccessLog
  */
 
+declare(strict_types=1);
+
 namespace McpServer\AccessLog;
 
 /**
