@@ -34,6 +34,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1179]: Code: PHPStan's first findings fixed, unreachable so far | bug, refactoring
 - [#1146]: Departments: saved with all their teams unchecked, their teams detached (an error 500 before, the department's other changes saved) | bug, organization
 - [#1146]: Public chart links: a second link asked for a team refused (422), no longer an error 500 | bug, chart
+- [#1199]: Tests: an OAuth test no longer fails when a second ticks while its token is written (its lifetime from the server's, within 5 seconds) | bug, testing
 
 ### Security
 - [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
@@ -997,6 +998,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1199]: https://github.com/wloche/team_happiness_service/issues/1199
 [#1179]: https://github.com/wloche/team_happiness_service/issues/1179
 [#1173]: https://github.com/wloche/team_happiness_service/issues/1173
 [#1172]: https://github.com/wloche/team_happiness_service/issues/1172
