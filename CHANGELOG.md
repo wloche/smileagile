@@ -27,15 +27,17 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 ### Changed
 - [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
 - [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
-- [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`) | refactoring
+- [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`, `Organizations`) | refactoring
 
 ### Fixed
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
 - [#1179]: Code: PHPStan's first findings fixed, unreachable so far | bug, refactoring
+- [#1146]: Departments: saved with all their teams unchecked, their teams detached (an error 500 before, the department's other changes saved) | bug, organization
 
 ### Security
 - [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
 - [#1146]: Teams' owners: an ownership reached by its ID only through its own team; a team's owner could read or delete another team's owners, and become one of its owners (`PUT`), through the address of their own team | security, refactoring
+- [#1146]: Departments: a department's teams its owner's only (created, updated); another user's team could be attached, its morale, its surveys' names and votes then shown in the department | security, organization
 
 ## [1.8.x] - 2026-11-13
 Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
