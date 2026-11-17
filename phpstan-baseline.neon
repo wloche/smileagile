@@ -13,36 +13,6 @@ parameters:
 			path: scripts/source/classes/MinimizeFileObject.php
 
 		-
-			message: '#^Call to method api\(\) on an unknown class Github\\Client\.$#'
-			identifier: class.notFound
-			count: 2
-			path: scripts/source/release.php
-
-		-
-			message: '#^Call to method authenticate\(\) on an unknown class Github\\Client\.$#'
-			identifier: class.notFound
-			count: 1
-			path: scripts/source/release.php
-
-		-
-			message: '#^Call to method getMessage\(\) on an unknown class GuzzleHttp\\Exception\.$#'
-			identifier: class.notFound
-			count: 2
-			path: scripts/source/release.php
-
-		-
-			message: '#^Caught class GuzzleHttp\\Exception not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: scripts/source/release.php
-
-		-
-			message: '#^Instantiated class Github\\Client not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: scripts/source/release.php
-
-		-
 			message: '#^Method Scripts\\Coverage\:\:write\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -275,12 +245,6 @@ parameters:
 			identifier: property.notFound
 			count: 5
 			path: src/classes/Charts/Grid.php
-
-		-
-			message: '#^Instantiated class Auth\\ResouceFactory not found\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/classes/Core/App.php
 
 		-
 			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
@@ -531,12 +495,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$service\.$#'
 			identifier: property.notFound
-			count: 1
-			path: src/classes/Core/Settings.php
-
-		-
-			message: '#^Call to an undefined method Core\\Settings\:\:__unset\(\)\.$#'
-			identifier: method.notFound
 			count: 1
 			path: src/classes/Core/Settings.php
 
@@ -1525,12 +1483,6 @@ parameters:
 			path: tests/IntegrationTests/LocalesTest.php
 
 		-
-			message: '#^Variable \$response might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: tests/IntegrationTests/LocalesTest.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$host\.$#'
 			identifier: property.notFound
 			count: 1
@@ -1561,44 +1513,14 @@ parameters:
 			path: tests/IntegrationTests/OrganizationTest.php
 
 		-
-			message: '#^Variable \$response might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: tests/IntegrationTests/OrganizationTest.php
-
-		-
 			message: '#^Constant Tests\\IntegrationTests\\PublicPagesTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
 			identifier: classConstant.unused
 			count: 1
 			path: tests/IntegrationTests/PublicPagesTest.php
 
 		-
-			message: '#^Variable \$response might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: tests/IntegrationTests/PublicPagesTest.php
-
-		-
-			message: '#^Binary operation "/" between \(float\|int\) and '' \. self\:\:TEST…'' results in an error\.$#'
-			identifier: binaryOp.invalid
-			count: 2
-			path: tests/IntegrationTests/SettingCrudTest.php
-
-		-
 			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
 			identifier: method.notFound
-			count: 2
-			path: tests/IntegrationTests/SettingCrudTest.php
-
-		-
-			message: '#^Constant api not found\.$#'
-			identifier: constant.notFound
-			count: 2
-			path: tests/IntegrationTests/SettingCrudTest.php
-
-		-
-			message: '#^Constant settings not found\.$#'
-			identifier: constant.notFound
 			count: 2
 			path: tests/IntegrationTests/SettingCrudTest.php
 
@@ -1681,21 +1603,9 @@ parameters:
 			path: tests/IntegrationTests/SettingTest.php
 
 		-
-			message: '#^Parameter \#1 \$data of class Settings\\Entity constructor expects array, Settings\\Entity given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/IntegrationTests/SettingTest.php
-
-		-
 			message: '#^Parameter \#2 \$response of method Tests\\IntegrationTests\\SettingTest\:\:assertJsonResponse\(\) expects GuzzleHttp\\Psr7\\Response, Psr\\Http\\Message\\ResponseInterface given\.$#'
 			identifier: argument.type
 			count: 2
-			path: tests/IntegrationTests/SettingTest.php
-
-		-
-			message: '#^Variable \$setting might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
 			path: tests/IntegrationTests/SettingTest.php
 
 		-
@@ -1825,12 +1735,6 @@ parameters:
 			path: tests/IntegrationTests/TeamTest.php
 
 		-
-			message: '#^Variable \$response might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: tests/IntegrationTests/TeamTest.php
-
-		-
 			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:getResourceId\(\)\.$#'
 			identifier: method.notFound
 			count: 5
@@ -1951,12 +1855,6 @@ parameters:
 			path: tests/IntegrationTests/UserTest.php
 
 		-
-			message: '#^Variable \$response might not be defined\.$#'
-			identifier: variable.undefined
-			count: 6
-			path: tests/IntegrationTests/UserTest.php
-
-		-
 			message: '#^Call to an undefined method Psr\\Http\\Message\\ResponseInterface\:\:getMessage\(\)\.$#'
 			identifier: method.notFound
 			count: 1
@@ -2051,9 +1949,3 @@ parameters:
 			identifier: classConstant.phpDocType
 			count: 1
 			path: tests/UnitTests/TokenTest.php
-
-		-
-			message: '#^Class Tests\\IntegrationTests\\UserTest constructor invoked with 0 parameters, 1 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: tests/sandbox/post_user-unittest.php

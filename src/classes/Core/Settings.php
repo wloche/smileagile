@@ -284,10 +284,11 @@ final class Settings implements \ArrayAccess
      * @see    ArrayAccess::offsetUnset()
      * @param  mixed $offset
      * @return void
+     * @throws \RuntimeException Read only, as offsetSet()
      */
     public function offsetUnset($offset): void
     {
-        $this->__unset($offset);
+        throw new \RuntimeException('Config is read only');
     }
 
     /**
