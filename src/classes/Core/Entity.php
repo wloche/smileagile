@@ -155,13 +155,13 @@ abstract class Entity implements \ArrayAccess
      * - Must return a new instance
      * - Must be overridden w/ the specificity of the Entity (not all the attributes are update-able)
      *
-     * @param array $entity
+     * @param array $values The fields to update (the overrides' name too: the named arguments)
      *
      * @return Entity
      *
      * @throws NotImplemented Not implemented by default
      */
-    public function fromArray(array $entity): Entity
+    public function fromArray(array $values): Entity
     {
         throw new NotImplemented(get_class($this) . '::' . __FUNCTION__);
     }
