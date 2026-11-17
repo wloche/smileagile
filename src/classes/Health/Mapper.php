@@ -5,6 +5,8 @@
  * @package Health
  */
 
+declare(strict_types=1);
+
 namespace Health;
 
 use PDOException;
@@ -16,21 +18,21 @@ use PDOException;
  */
 class Mapper extends \Core\Mapper
 {
-    /** @var PDOException Error reported */
-    private $_error;
+    /** The last error, set by {@see check()} */
+    private ?PDOException $_error = null;
 
     /**
-     * Mapper constructor (may be null).
+     * Mapper constructor: no database (null) when it can't be reached
      *
-     * @param PDO $db
+     * @param \PDO|null $db
      */
-    public function __construct($db)
+    public function __construct(?\PDO $db)
     {
         $this->db = $db;
     }
 
     /**
-     * Get last n closed surveys
+     * Is the database reachable? A transaction begun and committed
      *
      * @return bool
      */
@@ -52,12 +54,12 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Get the last PDO error
+     * Get the last PDO error: after a failed {@see check()}
      * @return PDOException
      */
     public function getError(): PDOException
     {
-        return $this->_error;
+        return $this->_error ?? new PDOException('No error');
     }
 
 }

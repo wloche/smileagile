@@ -571,18 +571,6 @@ parameters:
 			path: src/classes/Health/Controller.php
 
 		-
-			message: '#^Parameter \$db of method Health\\Mapper\:\:__construct\(\) has invalid type Health\\PDO\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/classes/Health/Mapper.php
-
-		-
-			message: '#^Property Core\\Mapper\:\:\$db \(PDO\) does not accept Health\\PDO\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/classes/Health/Mapper.php
-
-		-
 			message: '#^Call to an undefined method Core\\DatabaseEntity\:\:getName\(\)\.$#'
 			identifier: method.notFound
 			count: 1
