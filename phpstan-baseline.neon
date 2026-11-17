@@ -739,6 +739,24 @@ parameters:
 			path: src/classes/Roles/Mapper.php
 
 		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Call to an undefined method Core\\Entity\:\:getKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$setting of method Settings\\Mapper\:\:save\(\) expects Settings\\Entity, Core\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/classes/Settings/ApiController.php
+
+		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$sprints\.$#'
 			identifier: property.notFound
 			count: 1

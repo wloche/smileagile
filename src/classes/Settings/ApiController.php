@@ -147,7 +147,7 @@ class ApiController extends Api
     {
         $parsedBody = self::_body($request);
         unset($parsedBody['setting_id']);
-        $setting = (new Entity([], true))->fromArray($parsedBody);
+        $setting = Entity::factory()->fromArray($parsedBody);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
