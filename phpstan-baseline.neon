@@ -31,24 +31,6 @@ parameters:
 			path: src/classes/Auth/AclMiddleware.php
 
 		-
-			message: '#^PHPDoc tag @var has invalid value \(\$role RoleInterface\)\: Unexpected token "\$role", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Auth/AclMiddleware.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$route Route\)\: Unexpected token "\$route", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Auth/AclMiddleware.php
-
-		-
-			message: '#^Property Auth\\AclMiddleware\:\:\$userId \(int\) does not accept null\.$#'
-			identifier: assign.propertyType
-			count: 1
-			path: src/classes/Auth/AclMiddleware.php
-
-		-
 			message: '#^Access to an undefined property Core\\Settings\:\:\$chart\.$#'
 			identifier: property.notFound
 			count: 1
@@ -100,18 +82,6 @@ parameters:
 			message: '#^Method Auth\\ResourceFactory\:\:factory\(\) should return Laminas\\Permissions\\Acl\\Resource\\ResourceInterface but returns Core\\DatabaseEntity\.$#'
 			identifier: return.type
 			count: 6
-			path: src/classes/Auth/ResourceFactory.php
-
-		-
-			message: '#^Method Users\\Mapper\:\:getAll\(\) invoked with 1 parameter, 0 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: src/classes/Auth/ResourceFactory.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$entity \\Teams\\Entity\)\: Unexpected token "\$entity", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
 			path: src/classes/Auth/ResourceFactory.php
 
 		-
