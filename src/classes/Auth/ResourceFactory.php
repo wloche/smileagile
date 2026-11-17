@@ -5,6 +5,8 @@
  * @package Auth
  */
 
+declare(strict_types=1);
+
 namespace Auth;
 
 use Core\Exception\Range;
@@ -17,11 +19,10 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class ResourceFactory
 {
-    /** @var \PDO Database */
-    private $_db;
+    private \PDO $_db;
 
-    /** @var \Roles\Entities|null Roles of the user, loaded once (lists only) */
-    private $_roles = null;
+    /** Roles of the user, loaded once (lists only) */
+    private ?\Roles\Entities $_roles = null;
 
     /**
      * ResourceFactory constructor
@@ -51,30 +52,23 @@ class ResourceFactory
     {
         switch ($resource) {
             case 'teams':
-                /** @var $entity \Teams\Entity */
                 if ('new' === $id) {
-                    $entity = \Teams\Entity::factory();
-//                    if ($userId !== null) {
-//                        $entity->addOwnerId($userId);
-//                    }
-                    return $entity;
+                    return \Teams\Entity::factory();
                 }
 
                 $mapper = new \Teams\Mapper($this->_db);
                 if ($id !== null) {
-                    return $mapper->getById($id);
+                    return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
                     //--- TEAMS.ADMIN can edit any team: lists them all; the others, their own teams only (#929)
-                    $entities = $this->_hasRole($userId, Acl::ROLE_TEAMS_ADMIN)
-                        ? $mapper->getAll($userId)
-                        : $mapper->getByUserId($userId);
+                    $entities = $this->_hasRole((int) $userId, Acl::ROLE_TEAMS_ADMIN)
+                        ? $mapper->getAll((int) $userId)
+                        : $mapper->getByUserId((int) $userId);
                     if (count($entities)) {
                         return $entities;
                     }
                     //### No teams created
-                    $entity = \Teams\Entity::factory();
-//                    $entity->setUserId($userId);
-                    return $entity;
+                    return \Teams\Entity::factory();
                 }
                 break;
 
@@ -82,19 +76,19 @@ class ResourceFactory
                 if ('new' === $id) {
                     $entity = \Organizations\Entity::factory();
                     if ($userId !== null) {
-                        $entity->setUserId($userId);
+                        $entity->setUserId((int) $userId);
                     }
                     return $entity;
                 }
 
                 $mapper = new \Organizations\Mapper($this->_db);
                 if ($id !== null) {
-                    return $mapper->getById($id);
+                    return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
                     //--- ORGANIZATIONS.ADMIN can edit any organization: lists them all; the others, their own only (#929)
-                    $entities = $this->_hasRole($userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
+                    $entities = $this->_hasRole((int) $userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
                         ? $mapper->getAll()
-                        : $mapper->getByUserId($userId);
+                        : $mapper->getByUserId((int) $userId);
                     return $entities;
                 }
                 break;
@@ -110,7 +104,7 @@ class ResourceFactory
                 } elseif ($id !== null) {
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
-                    return $mapper->getAll($userId);
+                    return $mapper->getAll();
                 }
                 break;
 
@@ -118,7 +112,7 @@ class ResourceFactory
                 $mapper = new \Settings\Mapper($this->_db);
                 if ($id !== null) {
                     if ((int) $id > 0) {
-                        return $mapper->getById($id);
+                        return $mapper->getById((int) $id);
                     }
                     return \Settings\Entity::factory();
                 } elseif ($userId !== null) {
@@ -131,7 +125,7 @@ class ResourceFactory
                 $mapper = new \Messages\Mapper($this->_db);
                 if ($id !== null) {
                     if ((int) $id > 0) {
-                        return $mapper->getById($id);
+                        return $mapper->getById((int) $id);
                     }
                     return \Messages\Entity::factory();
                 } elseif ($userId !== null) {
@@ -158,7 +152,7 @@ class ResourceFactory
      *
      * @throws Range
      */
-    private function _hasRole($userId, string $role): bool
+    private function _hasRole(int $userId, string $role): bool
     {
         if ($this->_roles === null) {
             $this->_roles = (new \Roles\Mapper($this->_db))->getByUserId($userId);

@@ -5,6 +5,8 @@
  * @package Auth
  */
 
+declare(strict_types=1);
+
 namespace Auth;
 
 use Core\Settings;
@@ -30,20 +32,19 @@ use Laminas\Permissions\Acl\Role\RoleInterface;
 class AclMiddleware implements MiddlewareInterface
 {
 
-    /** @var Container */
-    private $_container;
+    private Container $_container;
 
-    /** @var int */
-    private $userId = 0;
+    /** The signed in user, from the login token's claims; null when signed out (deactivated) */
+    private ?int $userId = 0;
 
-    /** @var string Permissions */
-    private $permission = '';
+    /** The route's permission */
+    private string $permission = '';
 
-    /** @var bool Is the user logged? */
-    private $isLogged = false;
+    /** Is the user logged? */
+    private bool $isLogged = false;
 
-    /** @var \Roles\Entities */
-    private $roles;
+    /** The user's roles: null for a guest */
+    private ?\Roles\Entities $roles = null;
 
     /**
      * AclMiddleware constructor
@@ -74,13 +75,13 @@ class AclMiddleware implements MiddlewareInterface
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        /** @var $route Route */
-        $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        /** @var Route $route */
+        $permission = (string) $route->getArgument('permission', Acl::PRIVILEGE_NONE);
         $this->permission = $permission;
 
         $token = $request->getAttribute('token');
         if (is_array($token) && array_key_exists('user-id', $token)) {
-            $this->userId = $token['user-id'];
+            $this->userId = (int) $token['user-id'];
             $this->isLogged = true;
         } else {
             $this->isLogged = (array_key_exists('token', $request->getCookieParams()));
@@ -89,13 +90,13 @@ class AclMiddleware implements MiddlewareInterface
                 $token = $request->getCookieParams()['token'];
 
                 $token = Jwt::parse($token); // Parses from a string and verifies the signature
-                $this->userId = $token->claims()->get('user-id');
+                $this->userId = (int) $token->claims()->get('user-id');
             }
         }
 
         //--- Deactivated by an admin, or deleted, since the login cookie or the token was issued: not signed in anymore
         $signedOut = false;
-        if ($this->userId && !(new \Users\Mapper($this->_container->get('db')))->isActive((int) $this->userId)) {
+        if ($this->userId && !(new \Users\Mapper($this->_container->get('db')))->isActive($this->userId)) {
             $this->_container->get('logger')->info("User #{$this->userId} is not active anymore: signed out");
             $this->userId = null;
             $this->isLogged = false;
@@ -169,7 +170,7 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return bool
      */
-    private function _check(?ResourceInterface $resource = null, $privilege = ''): bool
+    private function _check(?ResourceInterface $resource = null, string $privilege = ''): bool
     {
         $acl = new \Auth\Acl();
 
@@ -178,8 +179,8 @@ class AclMiddleware implements MiddlewareInterface
             return $acl->isAllowed(Acl::ROLE_GUEST, $resource, $privilege);
         }
 
+        /** @var RoleInterface $role */
         foreach ($this->roles as $role) {
-            /** @var $role RoleInterface */
             if ($acl->isAllowed($role, $resource, $privilege)) {
                 return true;
             }
@@ -208,11 +209,11 @@ class AclMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Return the current permission
-     * @param string $role
+     * Has the user this role?
+     * @param string $role One of {@see Acl::ROLES}
      * @return bool
      */
-    public function hasRole($role): bool
+    public function hasRole(string $role): bool
     {
         if ($this->roles === null) {
             return false;

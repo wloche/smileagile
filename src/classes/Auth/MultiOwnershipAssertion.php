@@ -6,6 +6,8 @@
  * @package Auth
  */
 
+declare(strict_types=1);
+
 namespace Auth;
 
 use Core\Mapper;
