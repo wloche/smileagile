@@ -5,6 +5,8 @@
  * @package Admin
  */
 
+declare(strict_types=1);
+
 namespace Admin;
 
 use Core\Exception\Runtime;
@@ -34,10 +36,11 @@ class ApiController extends \Core\Controller\Api
      */
     public function getLocales(Request $request, Response $response, array $args): Response
     {
+        //--- Optional: null, the default locale
         $locale = \Core\Request::getQueryParam($request, 'locale');
         $installedLocales = Locale::getInstalled();
 
-        $locales = Locale::parseHttpAcceptLanguage($locale);
+        $locales = Locale::parseHttpAcceptLanguage((string) $locale);
         $usedLocale = Locale::setLocale($locales);
 
         $translation = gettext("by");
@@ -53,7 +56,7 @@ class ApiController extends \Core\Controller\Api
             throw new Runtime(json_last_error_msg());
         }
 
-        $response->getBody()->write($json);
+        $response->getBody()->write((string) $json);
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
