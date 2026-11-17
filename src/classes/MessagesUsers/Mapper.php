@@ -5,6 +5,8 @@
  * @package MessagesUsers
  */
 
+declare(strict_types=1);
+
 namespace MessagesUsers;
 
 use \Core\Exception\Forbidden;
@@ -21,7 +23,7 @@ class Mapper extends \Core\Mapper
 {
 
     /**
-     * Save an organization/team
+     * Save a message sent to a user
      *
      * @param Entity $entity
      * @return Entity

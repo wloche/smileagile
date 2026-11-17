@@ -5,6 +5,8 @@
  * @package Messages
  */
 
+declare(strict_types=1);
+
 namespace Messages;
 
 use Core\Exception\NotFound;
@@ -22,16 +24,16 @@ class Mapper extends \Core\Mapper
     /**
      * Get a message by its ID
      *
-     * @param int $id setting_id
+     * @param int $id message_id
      * @return Entity
      *
      * @throws Range
      * @throws Runtime
      * @throws NotFound
      */
-    public function getById($id): Entity
+    public function getById(int $id): Entity
     {
-        if (!filter_var($id, FILTER_SANITIZE_NUMBER_INT) || $id <= 0) {
+        if ($id <= 0) {
             throw new Range('"message_id" must be an INT > 0');
         }
 
@@ -39,7 +41,7 @@ class Mapper extends \Core\Mapper
             from message
             where message_id = :message_id';
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['message_id' => (int) $id]);
+        $result = $stmt->execute(['message_id' => $id]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -93,7 +95,7 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['message_id'=> $message->getMessageId()]);
 
         if (!$result) {
-            throw new Runtime("Cannot delete Setting #{$message->toJson()}");
+            throw new Runtime("Cannot delete Message #{$message->toJson()}");
         }
     }
 
@@ -119,7 +121,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -151,11 +153,11 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$message->getId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$message->getId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update the message");
         }
 
-        return $this->getById($message->getId());
+        return $this->getById((int) $message->getId());
     }
 
 }
