@@ -5,6 +5,8 @@
  * @package Teams\Pictures
  */
 
+declare(strict_types=1);
+
 namespace Teams\Pictures;
 
 use Core\Exception\Runtime;
@@ -22,8 +24,7 @@ class LocalStorage implements Storage
     /** @var string Its web path, from /public */
     public const WEB_PATH = '/assets/images/teams/';
 
-    /** @var string */
-    private $directory;
+    private string $directory;
 
     /**
      * @param string|null $directory The folder, `public/assets/images/teams` by default

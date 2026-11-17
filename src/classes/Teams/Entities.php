@@ -5,11 +5,12 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use Auth\Acl;
 use Auth\MultiProprietaryInterface;
-use Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
@@ -23,11 +24,11 @@ class Entities extends \Core\Entities implements ResourceInterface, MultiProprie
     /**
      * @inheritDoc
      */
-    public function getOwners()
+    public function getOwners(): \Ownership\Entities
     {
         $owners = new \Ownership\Entities();
 
-        /** @var $team Entity */
+        /** @var Entity $team */
         foreach ($this as $team) {
             $owners->addEntities($team->getOwners());
         }
@@ -38,7 +39,7 @@ class Entities extends \Core\Entities implements ResourceInterface, MultiProprie
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return Acl::RESOURCE_TEAMS;
     }

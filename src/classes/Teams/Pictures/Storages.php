@@ -5,6 +5,8 @@
  * @package Teams\Pictures
  */
 
+declare(strict_types=1);
+
 namespace Teams\Pictures;
 
 use Core\Env;

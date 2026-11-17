@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use Core\Request as CoreRequest;
@@ -42,7 +44,7 @@ class ViewsController extends \Core\Controller\Views
         $administered = [];
         $resource = $request->getAttribute('resource');
         if ($resource instanceof Entities) {
-            /** @var $team Entity */
+            /** @var Entity $team */
             foreach ($resource as $team) {
                 $ownership = $team->getOwner($userId);
                 $team->setAttribute('ownership', $ownership);
@@ -189,13 +191,13 @@ class ViewsController extends \Core\Controller\Views
             ->setSurveyPattern('%%TEAM%% Sprint %%LAST+1%%')
             ->setChartFilename('%%TEAM%% Happiness.png');
 
-            $userIds = [$request->getAttribute('loggedUserId')];
+            $userIds = [(int) $request->getAttribute('loggedUserId')];
         } else {
             $resource = $request->getAttribute('resource');
-            $title = $resource->getName();
             if (!$resource instanceof Entity) {
-                throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+                throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
             }
+            $title = $resource->getName();
 
             $team_id = (int) $args['team_id'];
             if ($resource->getId() !== $team_id) {
@@ -243,10 +245,10 @@ class ViewsController extends \Core\Controller\Views
     public function exportImport(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
-        $title = $resource->getName();
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
+        $title = $resource->getName();
 
         $team_id = (int) $args['team_id'];
         if ($resource->getId() !== $team_id) {

@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use Charts\Grid;
@@ -29,8 +31,7 @@ class Dashboard
     /** @var int The participation: the numbers of votes of the last closed surveys */
     public const PARTICIPATION_SURVEYS = 4;
 
-    /** @var \PDO */
-    private $_db;
+    private \PDO $_db;
 
     /**
      * @param \PDO $db

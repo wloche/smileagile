@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use \Core\Env;
@@ -33,19 +35,15 @@ class Mapper extends \Core\Mapper
      * @throws Range
      * @throws CoreException
      */
-    public function getAll($user_id): Entities
+    public function getAll(int $user_id): Entities
     {
-        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"user_id" must be an INT');
-        }
-
         $sql = 'SELECT t.team_id, o.user_id, o.is_favorite, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t
             left join ownership o on o.team_id = t.team_id and o.resource = :resource and o.user_id = :user_id
                order by o.user_id is null, o.is_favorite desc, t.name, t.team_id';
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
+        $stmt->execute(['user_id' => $user_id, 'resource' => 'teams']);
         return $this->_hydrate($stmt);
     }
 
@@ -60,19 +58,15 @@ class Mapper extends \Core\Mapper
      * @throws Range
      * @throws CoreException
      */
-    public function getByUserId($user_id): Entities
+    public function getByUserId(int $user_id): Entities
     {
-        if (!filter_var($user_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"user_id" must be an INT');
-        }
-
         $sql = 'SELECT t.team_id, o.user_id, o.is_favorite, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t, ownership o
             where o.user_id = :user_id and o.team_id = t.team_id and o.resource = :resource
                order by o.is_favorite desc, t.name, t.team_id';
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute(['user_id' => (int) $user_id, 'resource' => 'teams']);
+        $stmt->execute(['user_id' => $user_id, 'resource' => 'teams']);
         return $this->_hydrate($stmt);
     }
 
@@ -88,18 +82,14 @@ class Mapper extends \Core\Mapper
      * @throws Runtime
      * @throws CoreException
      */
-    public function getById($team_id): Entity
+    public function getById(int $team_id): Entity
     {
-        if (!filter_var($team_id, FILTER_SANITIZE_NUMBER_INT)) {
-            throw new Range('"team_id" must be an INT');
-        }
-
         $sql = 'SELECT t.team_id, t.uuid, t.name, t.survey_pattern, t.chart_filename, t.picture_name, t.survey_wording
             from team t
             where t.team_id = :team_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['team_id' => (int) $team_id]);
+        $result = $stmt->execute(['team_id' => $team_id]);
 
         if (!$result) {
             throw new NotFound("Team id='$team_id' does not exist");
@@ -115,7 +105,7 @@ class Mapper extends \Core\Mapper
 
     /**
      * Get the teams based on domain names
-     * @param \Users\entity $user
+     * @param \Users\Entity $user
      * @return Entities
      * @throws CoreException
      * @throws Range
@@ -123,7 +113,7 @@ class Mapper extends \Core\Mapper
      *
      * @todo Wil: Don't forget the flag!
      */
-    public function getByDomainName(\Users\entity $user): Entities
+    public function getByDomainName(\Users\Entity $user): Entities
     {
         $sql = "select distinct team.*
                 from ownership own, team, user u
@@ -141,7 +131,7 @@ class Mapper extends \Core\Mapper
                 order by name";
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => $user->getId(), 'domain_name' => '%@' . $user->getDomainName()]);
+        $stmt->execute(['user_id' => $user->getId(), 'domain_name' => '%@' . $user->getDomainName()]);
 
         return $this->_hydrate($stmt);
     }
@@ -170,7 +160,7 @@ class Mapper extends \Core\Mapper
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -239,7 +229,7 @@ class Mapper extends \Core\Mapper
      * links to organizations and owners too, in PROD as well. The access log follows (cascade). The caller holds the
      * transaction, and deletes the picture file once committed.
      *
-     * @param $team_id
+     * @param int $team_id
      * @param bool $withContent
      *
      * @throws NotFound
@@ -247,7 +237,7 @@ class Mapper extends \Core\Mapper
      * @throws Forbidden
      * @throws Range
      */
-    public function delete($team_id, bool $withContent = false): void
+    public function delete(int $team_id, bool $withContent = false): void
     {
         //--- Sanity + check it exists => NotFound
         $team = $this->getById($team_id);
@@ -291,7 +281,7 @@ class Mapper extends \Core\Mapper
      * @throws Range
      * @throws Runtime
      */
-    private function _hydrate($stmt, $singleton = false)
+    private function _hydrate(\PDOStatement $stmt, bool $singleton = false): Entity|Entities
     {
         $entities = new Entities();
 
