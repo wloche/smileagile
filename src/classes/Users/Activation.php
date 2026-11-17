@@ -5,6 +5,8 @@
  * @package Users
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 /**
@@ -34,8 +36,7 @@ final class Activation
     /** @var string The OAuth authorization (an AI assistant's connection): a sign-up going back to it, from an assistant */
     public const AUTHORIZATION_PATH = '/oauth/authorize';
 
-    /** @var \PDO */
-    private $db;
+    private \PDO $db;
 
     /**
      * @param \PDO $db

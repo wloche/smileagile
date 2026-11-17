@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 use Laminas\Permissions\Acl\ProprietaryInterface;
@@ -19,24 +21,9 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
 {
 
     /**
-     * Get the Users
-     *
-     * @return self
-     *
-     * @throws \Core\Exception\Range
-     */
-    public function get(): self
-    {
-        $teamMapper = new Mapper($this->_getDatabase());
-        $this->_setEntities($teamMapper->get());
-
-        return $this;
-    }
-
-    /**
      * @inheritDoc
      */
-    public function getOwnerId()
+    public function getOwnerId(): ?int
     {
         return $this->getUserId();
     }
@@ -44,7 +31,7 @@ class Entities extends \Core\Entities implements ResourceInterface, ProprietaryI
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return 'users';
     }

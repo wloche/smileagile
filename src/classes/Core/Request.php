@@ -151,6 +151,25 @@ class Request
     }
 
     /**
+     * The body of a JSON request (POST, PUT) as an array: an object's fields; a text, a number, a boolean or null refused
+     *
+     * @param ServerRequestInterface $request
+     *
+     * @return array
+     *
+     * @throws BadRequest Not a JSON body, or not an object
+     */
+    public static function getParsedObject(ServerRequestInterface $request): array
+    {
+        $parsedBody = self::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            throw new BadRequest('A JSON object is expected');
+        }
+
+        return $parsedBody;
+    }
+
+    /**
      * Scheme, host and port of the request, f.e. https://www.smileagile.io, or http://localhost:8080 in dev
      *
      * The links built with it point to the environment serving the request. Behind CloudFront, the scheme comes from

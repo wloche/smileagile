@@ -5,6 +5,8 @@
  * @package Users
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 use Core\Message\NewAccount;
@@ -24,11 +26,9 @@ use Psr\Log\LoggerInterface;
 final class NewAccountNotice
 {
 
-    /** @var \PDO */
-    private $db;
+    private \PDO $db;
 
-    /** @var LoggerInterface */
-    private $logger;
+    private LoggerInterface $logger;
 
     /**
      * @param \PDO $db

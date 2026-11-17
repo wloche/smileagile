@@ -5,6 +5,8 @@
  * @package Users
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 use Core\Exception\NotFound;
@@ -58,9 +60,9 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      */
-    public function getById($user_id): Entity
+    public function getById(int $user_id): Entity
     {
-        if (!filter_var($user_id, FILTER_VALIDATE_INT)) {
+        if ($user_id <= 0) {
             throw new Range('"user_id" must be an INT');
         }
 
@@ -68,7 +70,7 @@ class Mapper extends \Core\Mapper
             from user
             where user_id = :user_id';
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => (int) $user_id]);
+        $result = $stmt->execute(['user_id' => $user_id]);
 
         if ($result) {
             $res = $stmt->fetch();
@@ -129,7 +131,7 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      */
-    public function getByEmail($email): Entity
+    public function getByEmail(string $email): Entity
     {
         $sql = 'SELECT *
             from user
@@ -193,7 +195,7 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      */
-    public function getByUuid($uuid): Entity
+    public function getByUuid(string $uuid): Entity
     {
         $sql = 'SELECT *
             from user
@@ -240,11 +242,11 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute($entity->toArray(false));
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime('Could not save record');
         }
 
-        $entity->setId($this->db->lastInsertId());
+        $entity->setId((int) $this->db->lastInsertId());
         return $entity;
     }
 
@@ -256,7 +258,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-    public function setIsEmailValidated(Entity $user, $bl = true): void
+    public function setIsEmailValidated(Entity $user, bool $bl = true): void
     {
         $sql = 'update user set is_email_validated = :is_email_validated where user_id = :user_id';
 
@@ -269,7 +271,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime('Could not update is_email_validated');
         }
     }
@@ -282,7 +284,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws Runtime
      */
-    public function setIsActive(Entity $user, $bl = true): void
+    public function setIsActive(Entity $user, bool $bl = true): void
     {
         $sql = 'update user 
                 set is_active = :is_active, validated_on = now(), updated_on = now()
@@ -297,7 +299,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime('Could not update is_email_validated');
         }
     }
@@ -338,7 +340,7 @@ class Mapper extends \Core\Mapper
         $result = $stmt->execute(['user_id' => $user->getUserId()]);
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update connected_on");
         }
 
@@ -371,7 +373,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update language");
         }
 
@@ -405,7 +407,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not update the password");
         }
 
@@ -454,7 +456,7 @@ class Mapper extends \Core\Mapper
         );
 
         if (!$result) {
-            trigger_error(__METHOD__ . "({$user->getUserId()}): {$stmt->errorInfo()}", E_USER_WARNING);
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
             throw new Runtime("Could not save record");
         }
 

@@ -5,6 +5,8 @@
  * @package Users
  */
 
+declare(strict_types=1);
+
 namespace Users;
 
 use Core\Exception\TooManyRequests;
@@ -36,8 +38,7 @@ final class Limits
     /** @var int The teams an auto-activated account can own until an administrator confirms it */
     public const TEAMS_UNTIL_CONFIRMED = 3;
 
-    /** @var \PDO */
-    private $db;
+    private \PDO $db;
 
     /**
      * @param \PDO $db

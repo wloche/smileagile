@@ -145,7 +145,7 @@ class ApiController extends Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $parsedBody = self::_body($request);
+        $parsedBody = \Core\Request::getParsedObject($request);
         unset($parsedBody['setting_id']);
         $setting = Entity::factory()->fromArray($parsedBody);
 
@@ -207,7 +207,7 @@ class ApiController extends Api
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = self::_setting($request);
-        $setting = $resource->fromArray(self::_body($request));
+        $setting = $resource->fromArray(\Core\Request::getParsedObject($request));
         if ($resource->getId() !== $setting->getId()) {
             throw new UnprocessableException('setting_id are not consistent');
         }
@@ -301,25 +301,6 @@ class ApiController extends Api
         }
 
         return $resource;
-    }
-
-    /**
-     * The request's body: a setting's fields
-     *
-     * @param Request $request
-     * @return array
-     *
-     * @throws BadRequestException Not a JSON body
-     * @throws Range Not an object
-     */
-    private static function _body(Request $request): array
-    {
-        $parsedBody = \Core\Request::getParsedBody($request);
-        if (!is_array($parsedBody)) {
-            throw new Range('A setting is expected');
-        }
-
-        return $parsedBody;
     }
 
 }
