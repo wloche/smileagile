@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Auth\Acl;
@@ -13,21 +15,21 @@ use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 
 /**
- * Class Entity
+ * Class NullEntity: no resource (the ACL's null resource), f.e. no team, no user to load
  *
- * @package Users
+ * @package Core
  */
 class NullEntity extends DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
 
-    /** @var int user_id */
-    protected $user_id = -1;
+    /** user_id: none */
+    protected int $user_id = -1;
 
     /**
      * Accept an array of data matching properties of this class
      * and create the class
      *
-     * @param array $data The data to use to create
+     * @param array<mixed> $data None: a null entity has no attributes
      * @throws Range
      */
     public function __construct(array $data)

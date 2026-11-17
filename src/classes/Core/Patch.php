@@ -5,6 +5,8 @@
  * @package Core
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
 use Core\Exception\Range;
@@ -32,21 +34,21 @@ class Patch extends Entity
         self::OP_COPY
     ];
 
-    /** @var string Operation */
-    protected $op;
-    /** @var string From */
-    protected $from;
-    /** @var string Path */
-    protected $path;
-    /** @var string|null Value */
-    protected $value;
+    /** Operation: one of {@see self::AUTHORIZED_OPS} */
+    protected string $op;
+    /** From: copy and move only */
+    protected ?string $from = null;
+    /** Path, f.e. /is_active */
+    protected string $path;
+    /** Value: any JSON value (a text, a number, a boolean, a list...); none with remove, copy and move */
+    protected mixed $value = null;
 
 
     /**
      * Accept an array of data matching properties of this class
      * and create the class
      *
-     * @param array $data The data to use to create
+     * @param array<mixed> $data The data to use to create
      *
      * @throws Range
      */
@@ -56,7 +58,7 @@ class Patch extends Entity
             throw new Range(__CLASS__ . ': op attribute is mandatory');
         }
         if (!in_array($data['op'], self::AUTHORIZED_OPS, true)) {
-            throw new Range(__CLASS__ . ": operation '{$data['op']}' is not authorized");
+            throw new Range(__CLASS__ . ": operation '" . (is_scalar($data['op']) ? $data['op'] : gettype($data['op'])) . "' is not authorized");
         }
         $this->op = $data['op'];
 
@@ -65,12 +67,18 @@ class Patch extends Entity
             if (!array_key_exists('from', $data)) {
                 throw new Range(__CLASS__ . ': from attribute is mandatory with copy or move ops');
             }
+            if (!is_string($data['from'])) {
+                throw new Range(__CLASS__ . ': from attribute must be a string');
+            }
             $this->from = $data['from'];
         }
 
         //### path
         if (!array_key_exists('path', $data)) {
             throw new Range(__CLASS__ . ': path attribute is mandatory');
+        }
+        if (!is_string($data['path'])) {
+            throw new Range(__CLASS__ . ': path attribute must be a string');
         }
         $this->path = $data['path'];
 
@@ -90,15 +98,15 @@ class Patch extends Entity
     /**
      * @return string
      */
-    public function getOp()
+    public function getOp(): string
     {
         return $this->op;
     }
 
     /**
-     * @return string
+     * @return string|null null: not a copy nor a move
      */
-    public function getFrom()
+    public function getFrom(): ?string
     {
         return $this->from;
     }
@@ -106,15 +114,15 @@ class Patch extends Entity
     /**
      * @return string
      */
-    public function getPath()
+    public function getPath(): string
     {
         return $this->path;
     }
 
     /**
-     * @return string|null
+     * @return mixed Any JSON value; null with remove, copy and move
      */
-    public function getValue()
+    public function getValue(): mixed
     {
         return $this->value;
     }
@@ -137,9 +145,9 @@ class Patch extends Entity
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
-        $v = is_array($this->value) ? implode(', ', $this->value) : $this->value;
+        $v = is_scalar($this->value) || $this->value === null ? (string) $this->value : json_encode($this->value);
         return $this->op
             . ($this->from ? ' from: ' . $this->from : '')
             . ' path: ' . $this->path
