@@ -246,6 +246,31 @@ class OrganizationTest extends IntegrationTest
     }
 
     /**
+     * OrganizationsTeams\Mapper::updateTeams(): a team not the user's, refused before any change (behind the
+     * controller's own check)
+     *
+     * @param Entity $organization
+     * @param int $teamOfUser2
+     */
+    #[Test]
+    #[Depends('postOrganization')]
+    #[Depends('postTeamOfUser2')]
+    public function updateTeamsRefusesAnotherUsersTeam(Entity $organization, int $teamOfUser2): void
+    {
+        $db = Env::getDb();
+        $userTeams = (new \Teams\Mapper($db))->getByUserId($this->_userId);
+        $mapper = new \OrganizationsTeams\Mapper($db);
+
+        try {
+            $mapper->updateTeams($organization, [$teamOfUser2], $userTeams);
+            $this->fail('Another user\'s team attached');
+        } catch (\Core\Exception\Forbidden $e) {
+            $this->assertStringContainsString("#$teamOfUser2", $e->getMessage());
+        }
+        $this->assertNotContains($teamOfUser2, $mapper->getTeamsByOrganization($organization)->toArray('team_id'));
+    }
+
+    /**
      * User #2 hands its team back to user #1
      *
      * @param int $teamOfUser2

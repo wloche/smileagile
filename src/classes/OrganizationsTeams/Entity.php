@@ -5,6 +5,8 @@
  * @package OrganizationsTeams
  */
 
+declare(strict_types=1);
+
 namespace OrganizationsTeams;
 
 use \Core\Exception\Range;
@@ -17,10 +19,9 @@ use Core\Exception\Runtime;
  */
 class Entity extends \Core\DatabaseEntity
 {
-    /** @var int organization_id */
-    protected $organization_id;
-    /** @var int team_id */
-    protected $team_id;
+    /** Null for an empty one only (the ACL's check on creation) */
+    protected ?int $organization_id = null;
+    protected ?int $team_id = null;
 
     /**
      * Accept an array of data matching properties of this class
@@ -29,11 +30,9 @@ class Entity extends \Core\DatabaseEntity
      * @param array $data The data to use to create
      * @param bool $empty
      *
-     * @throws Range
-     * @throws \Exception
-     * @todo Sanity checks
+     * @throws Range Without its organization or its team
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -48,7 +47,7 @@ class Entity extends \Core\DatabaseEntity
         if (!array_key_exists('team_id', $data) || ! (int) $data['team_id']) {
             throw new Range('"team_id" is mandatory');
         }
-        $this->team_id = $data['team_id'];
+        $this->team_id = (int) $data['team_id'];
     }
 
     /**
@@ -56,18 +55,17 @@ class Entity extends \Core\DatabaseEntity
      * @param int $id
      * @throws Runtime
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         throw new Runtime(__METHOD__ . "($id): Not valid");
     }
 
     /**
      * Set organization_id
-     * @param $organization_id
      */
-    public function setOrganizationId($organization_id): void
+    public function setOrganizationId(int $organization_id): void
     {
-        $this->organization_id = (int) $organization_id;
+        $this->organization_id = $organization_id;
     }
 
     /**
@@ -81,7 +79,6 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Get organization_id
-     * @return int
      */
     public function getOrganizationId(): int
     {
@@ -90,17 +87,14 @@ class Entity extends \Core\DatabaseEntity
 
     /**
      * Set team_id
-     * @param int $team_id
-     * @return Entity
      */
     public function setTeamId(int $team_id): self
     {
-        $this->team_id = (int) $team_id;
+        $this->team_id = $team_id;
         return $this;
     }
     /**
      * Get team_id
-     * @return int
      */
     public function getTeamId(): int
     {
@@ -110,12 +104,12 @@ class Entity extends \Core\DatabaseEntity
     /**
      * @inheritDoc
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
-        $newEntity->setOrganizationId($values['organization_id']);
-        $newEntity->setTeamId($values['team_id']);
+        $newEntity->setOrganizationId((int) ($values['organization_id'] ?? 0));
+        $newEntity->setTeamId((int) ($values['team_id'] ?? 0));
 
         return $newEntity;
     }
