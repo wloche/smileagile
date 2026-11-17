@@ -5,6 +5,8 @@
  * @package DevTools
  */
 
+declare(strict_types=1);
+
 namespace DevTools;
 
 use Psr\Http\Message\ResponseInterface as Response;
@@ -53,7 +55,7 @@ class Controller extends \Core\Controller
             ]
         ];
 
-        $response->getBody()->write(json_encode($message, JSON_UNESCAPED_SLASHES));
+        $response->getBody()->write((string) json_encode($message, JSON_UNESCAPED_SLASHES));
         return $response->withHeader('Content-Type', 'application/json');
     }
 
