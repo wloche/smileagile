@@ -5,6 +5,8 @@
  * @package ApiTokens
  */
 
+declare(strict_types=1);
+
 namespace ApiTokens;
 
 use Core\Exception\NotFound;
