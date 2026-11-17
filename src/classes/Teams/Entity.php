@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use Ownership\Entities as Owners;
@@ -20,22 +22,20 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiProprietaryInterface
 {
-    /** @var int team_id */
-    protected $team_id;
-    /** @var Owners owners */
-    protected $owners;
-    /** @var string uuid */
-    protected $uuid;
-    /** @var string name */
-    protected $name = '';
-    /** @var string Survey pattern */
-    protected $survey_pattern;
-    /** @var string Chart filename */
-    protected $chart_filename;
-    /** @var string Picture name */
-    protected $picture_name;
-    /** @var int Survey wording */
-    protected $survey_wording = 0;
+    /** Null until saved, and for an empty team (a new one's form, the ACL's check on creation) */
+    protected ?int $team_id = null;
+    /** Set by the mapper ({@see Mapper}) */
+    protected ?Owners $owners = null;
+    protected string $uuid;
+    protected string $name = '';
+    protected string $survey_pattern = '';
+    protected ?string $chart_filename = null;
+    /** Set by the picture's upload only ({@see ApiController::uploadPicture()}): a storage's name */
+    protected ?string $picture_name = null;
+    protected int $survey_wording = 0;
+
+    /** @var int A name's length, the database's */
+    public const NAME_MAX_LENGTH = 45;
 
     /**
      * Accept an array of data matching properties of this class
@@ -44,56 +44,60 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
      * @param array $data The data to use to create
      * @param bool $empty
      *
-     * @throws Range
-     * @todo Sanity checks
-     * @todo Populate $survey_pattern from the database
+     * @throws Range Without a name, or too long
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
             return;
         }
 
-        $this->team_id = $data['team_id'] ?? null;
+        $this->team_id = isset($data['team_id']) ? (int) $data['team_id'] : null;
+        $this->uuid = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
+        $this->name = self::_validName($data['name'] ?? null);
 
-        if (!array_key_exists('uuid', $data)) {
-            $this->uuid = bin2hex(random_bytes(18));
-        } else {
-            $this->uuid = $data['uuid'];
-        }
+        $this->survey_pattern = (string) ($data['survey_pattern'] ?? '');
+        $this->chart_filename = (string) ($data['chart_filename'] ?? '');
+        $this->picture_name   = (string) ($data['picture_name'] ?? '');
+        $this->survey_wording = (int) ($data['survey_wording'] ?? 0);
+    }
 
-        $data['name'] = trim($data['name'] ?? '');
-        if (!$data['name']) {
+    /**
+     * A team's name: mandatory, a text, trimmed, {@see NAME_MAX_LENGTH} characters at most
+     *
+     * @param mixed $name
+     * @return string
+     *
+     * @throws Range
+     */
+    private static function _validName(mixed $name): string
+    {
+        $name = is_scalar($name) ? trim((string) $name) : '';
+        if ($name === '') {
             throw new Range('"name" is mandatory');
         }
-        if (strlen($data['name']) > 45) {
-            throw new Range('"name" cannot exceed 45 chars');
+        if (strlen($name) > self::NAME_MAX_LENGTH) {
+            throw new Range('"name" cannot exceed ' . self::NAME_MAX_LENGTH . ' chars');
         }
-        $this->name = $data['name'];
 
-        $this->survey_pattern = $data['survey_pattern'] ?? '';
-        $this->chart_filename = $data['chart_filename'] ?? '';
-        $this->picture_name   = $data['picture_name']   ?? '';
-        $this->survey_wording = $data['survey_wording'] ?? 0;
+        return $name;
     }
 
     /**
      * Set primary key (team_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setTeamId($id);
     }
 
     /**
      * Set team_id (primary key)
-     * @param $team_id
      */
-    public function setTeamId($team_id): void
+    public function setTeamId(int $team_id): void
     {
-        $this->team_id = (int) $team_id;
+        $this->team_id = $team_id;
     }
 
     /** @inheritDoc */
@@ -104,7 +108,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
 
     /**
      * Get team_id (primary key)
-     * @return int
      */
     public function getTeamId(): int
     {
@@ -113,7 +116,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
 
     /**
      * Get uuid
-     * @return string
      */
     public function getUuid(): string
     {
@@ -173,15 +175,15 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     /**
      * Get chart's filename
      * @param bool $raw If true, return the parameter value, if false, interpret the value (evaluate %%TEAM%%)
-     * @return string
+     * @return string|null
      */
-    public function getChartFilename($raw = true): ?string
+    public function getChartFilename(bool $raw = true): ?string
     {
         if ($raw) {
             return $this->chart_filename;
         }
         //--- Replace the %%TEAM%% token
-        return str_replace('%%TEAM%%', $this->getName(), $this->chart_filename);
+        return str_replace('%%TEAM%%', $this->getName(), (string) $this->chart_filename);
     }
 
 
@@ -200,9 +202,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
      * Get picture_name
      * @param bool $webPath If true, return the web path (from /public): an S3 picture's behind CloudFront, a local one's
      *                      (Pictures\Storages::webPath())
-     * @return string
+     * @return string|null
      */
-    public function getPictureName($webPath = false): ?string
+    public function getPictureName(bool $webPath = false): ?string
     {
         if (!$webPath) {
             return $this->picture_name;
@@ -231,17 +233,23 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     }
 
     /**
+     * The team updated (PUT): its name (mandatory), its survey pattern, its chart's file name, its survey wording; the
+     * others kept, its picture too (its upload's)
+     *
      * @inheritDoc
+     *
+     * @throws Range Without a name, or too long
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
-        $newEntity->setName($values['name']);
-        $newEntity->setSurveyPattern($values['survey_pattern']);
-        $newEntity->setChartFilename($values['chart_filename']);
-        $newEntity->setPictureName($values['picture_name'] ?? null);
-        $newEntity->setSurveyWording($values['survey_wording'] ?? 0);
+        $newEntity->setName(self::_validName($values['name'] ?? null));
+        $newEntity->setSurveyPattern((string) ($values['survey_pattern'] ?? $this->survey_pattern));
+        $newEntity->setChartFilename(
+            array_key_exists('chart_filename', $values) ? (string) $values['chart_filename'] : $this->chart_filename
+        );
+        $newEntity->setSurveyWording((int) ($values['survey_wording'] ?? 0));
 
         return $newEntity;
     }
@@ -277,12 +285,12 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
      * Get the Ownership of a given user
      *
      * @param int $user_id
-     * @return Owner
+     * @return Owner|null
      */
     public function getOwner(int $user_id): ?Owner
     {
-        /** @var $owner Owner */
-        foreach ($this->owners as $owner) {
+        /** @var Owner $owner */
+        foreach ($this->owners ?? [] as $owner) {
             if ($owner->getUserId() === $user_id) {
                 return $owner;
             }
@@ -304,7 +312,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return \Auth\Acl::RESOURCE_TEAMS;
     }
@@ -325,19 +333,17 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
         $app = \Core\App::getInstance();
 
         $userMapper = new \Users\Mapper($app->getContainer()->get('db'));
-        $user = $userMapper->getById($user_id);
+        $user = $userMapper->getById((int) $user_id);
 
         $teamMapper = new Mapper($app->getContainer()->get('db'));
         $teams = $teamMapper->getByDomainName($user);
 
         foreach ($teams as $team) {
             if ($team->getId() === $this->getId()) {
-//                trigger_error(__METHOD__ . "({$user_id}): TRUE", E_USER_NOTICE);
                 return true;
             }
         }
 
-//        trigger_error(__METHOD__ . "({{$user_id}}): FALSE", E_USER_NOTICE);
         return false;
     }
 

@@ -5,6 +5,8 @@
  * @package Teams
  */
 
+declare(strict_types=1);
+
 namespace Teams;
 
 use Core\Env;
@@ -13,7 +15,6 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 use Core\Exception\BadRequest;
-use Core\Exception\NotImplemented;
 use Core\Exception\Conflict;
 use Core\Exception\Forbidden;
 use Core\Exception\Runtime;
@@ -98,10 +99,7 @@ class ApiController extends \Core\Controller\Api
     public function create(Request $request, Response $response, array $args): Response
     {
         $this->getModule('logger')->info("POST team");
-        $resource = $request->getAttribute('resource');
-
-        /* @var $parsedBody \Core\Patches */
-        $parsedBody = \Core\Request::getParsedBody($request);
+        $fields = self::_teamFields($request);
 
         //--- Its creator's limits: a new account's quota, the day's teams (Users\Limits)
         $userId = (int) $request->getAttribute('loggedUserId');
@@ -110,12 +108,12 @@ class ApiController extends \Core\Controller\Api
         $limits->consume($userId, \Users\Limits::TEAM);
 
         try {
-            $team = new Entity($parsedBody);
+            $team = new Entity($fields);
             $mapper = new Mapper($this->getModule('db'));
             $newTeam = $mapper->save($team);
 
             $mapperOwner = new \Ownership\Mapper($this->getModule('db'));
-            $mapperOwner->saveTeam($newTeam, $request->getAttribute('loggedUserId'));
+            $mapperOwner->saveTeam($newTeam, $userId);
         } catch (\PDOException $e) {
             trigger_error($e->getMessage(), E_USER_WARNING);
             if ($e->getCode() === '23000') {
@@ -158,7 +156,7 @@ class ApiController extends \Core\Controller\Api
         $ownerMapper = new \Ownership\Mapper($this->getModule('db'));
         $owner = new \Ownership\Entity(
             [
-                'user_id'  => $request->getAttribute('loggedUserId'),
+                'user_id'  => (int) $request->getAttribute('loggedUserId'),
                 'resource' => \Auth\Acl::RESOURCE_TEAMS,
                 'team_id'  => $team_id
             ]
@@ -183,13 +181,13 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFound
      * @throws Runtime
      * @throws BadRequest
-     * @throws NotImplemented
+     * @throws Range Without a name, or too long
      */
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
 
         $team_id = (int) $args['team_id'];
@@ -197,9 +195,7 @@ class ApiController extends \Core\Controller\Api
             throw new NotFound('Team does not exist');
         }
 
-        /* @var $resource Entity */
-        $parsedBody = \Core\Request::getParsedBody($request);
-        $team = $resource->fromArray($parsedBody);
+        $team = $resource->fromArray(self::_teamFields($request));
         try {
             $mapper = new Mapper($this->getModule('db'));
             $newTeam = $mapper->update($team);
@@ -233,7 +229,7 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
 
         $team_id = (int) $args['team_id'];
@@ -291,7 +287,7 @@ class ApiController extends \Core\Controller\Api
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
 
         $team_id = (int) $args['team_id'];
@@ -336,6 +332,27 @@ class ApiController extends \Core\Controller\Api
         ]));
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * A team's fields from the request's body (creation, update, a team's import): its name, survey pattern, chart's
+     * file name and survey wording. Never its ID, its UUID nor its picture: the picture's name is its upload's, the
+     * previous one deleted at the next upload
+     *
+     * @param Request $request
+     *
+     * @return array{name?: mixed, survey_pattern?: mixed, chart_filename?: mixed, survey_wording?: mixed}
+     *
+     * @throws BadRequest Not a JSON body
+     */
+    private static function _teamFields(Request $request): array
+    {
+        $parsedBody = \Core\Request::getParsedBody($request);
+        if (!is_array($parsedBody)) {
+            return [];
+        }
+
+        return array_intersect_key($parsedBody, array_flip(['name', 'survey_pattern', 'chart_filename', 'survey_wording']));
     }
 
 }

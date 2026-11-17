@@ -1039,54 +1039,6 @@ parameters:
 			path: src/classes/Surveys/Controller.php
 
 		-
-			message: '#^Parameter \#1 \$team of method Teams\\Mapper\:\:update\(\) expects Teams\\Entity, Core\\Entity given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Teams/ApiController.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$team Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Teams/Entities.php
-
-		-
-			message: '#^Method Teams\\Entity\:\:setTeamId\(\) has parameter \$team_id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Teams/Entity.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$owner Owner\)\: Unexpected token "\$owner", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Teams/Entity.php
-
-		-
-			message: '#^Class Users\\Entity referenced with incorrect case\: Users\\entity\.$#'
-			identifier: class.nameCase
-			count: 2
-			path: src/classes/Teams/Mapper.php
-
-		-
-			message: '#^Method Teams\\Mapper\:\:delete\(\) has parameter \$team_id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/classes/Teams/Mapper.php
-
-		-
-			message: '#^Parameter \#1 \$id of method Teams\\Entity\:\:setId\(\) expects int, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/classes/Teams/Mapper.php
-
-		-
-			message: '#^PHPDoc tag @var has invalid value \(\$team Entity\)\: Unexpected token "\$team", expected type at offset 9 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/classes/Teams/ViewsController.php
-
-		-
 			message: '#^Call to an undefined method Tokens\\Entity\:\:getTeamId\(\)\.$#'
 			identifier: method.notFound
 			count: 1

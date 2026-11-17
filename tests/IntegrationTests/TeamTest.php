@@ -15,6 +15,7 @@ use Teams\Entity;
 use \Core\Exception\Range;
 use \Core\Env;
 use Tests\Core\IntegrationTest;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -239,6 +240,113 @@ class TeamTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
         $this->assertEquals($actualTeam, $team, 'Created team and returned one via GET are not equal');
+    }
+
+    /**
+     * Test PUT /api/teams/{team_id}: its name, survey pattern, chart's file name, survey wording; its picture kept
+     * (its upload's), whatever the request sends
+     *
+     * @param Entity $team
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    public function putTeam(Entity $team): void
+    {
+        $response = $this->getHttp()->put('/api/teams/' . $team->getId(), [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => [
+                'name' => self::getTeamName(), 'survey_pattern' => '%%TEAM%% Sprint %%LAST+1%%',
+                'chart_filename' => '%%TEAM%%.svg', 'survey_wording' => '2', 'picture_name' => 'another-team.jpg',
+            ]
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+        $json = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+
+        $this->assertSame(self::getTeamName(), $json['name']);
+        $this->assertSame('%%TEAM%% Sprint %%LAST+1%%', $json['survey_pattern']);
+        $this->assertSame('%%TEAM%%.svg', $json['chart_filename']);
+        $this->assertSame(2, $json['survey_wording']);
+        $this->assertNotEquals('another-team.jpg', $json['picture_name']);
+    }
+
+    /**
+     * Teams without a name, or a name not a text, or too long: refused as invalid
+     *
+     * @return array
+     */
+    public static function invalidNamesProvider(): array
+    {
+        return [
+            'no name'     => [[]],
+            'an empty one' => [['name' => '  ']],
+            'a list'      => [['name' => ['Phoenix']]],
+            'too long'    => [['name' => str_repeat('a', Entity::NAME_MAX_LENGTH + 1)]],
+        ];
+    }
+
+    /**
+     * Test PUT /api/teams/{team_id}, without a valid name
+     *
+     * @param array  $body The request's body (from invalidNamesProvider())
+     * @param Entity $team
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[DataProvider('invalidNamesProvider')]
+    public function putTeamWithoutName(array $body, Entity $team): void
+    {
+        try {
+            $this->getHttp()->put('/api/teams/' . $team->getId(), [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => $body
+            ]);
+            $this->fail('Expected GuzzleHttp\Exception\ClientException');
+        } catch (ClientException $e) {
+            $this->assertEquals(416, $e->getCode(), 'A Range should have been raised');
+        }
+    }
+
+    /**
+     * Test POST /api/teams, a name not a text
+     */
+    #[Test]
+    public function postTeamNameNotAText(): void
+    {
+        try {
+            $this->getHttp()->post('/api/teams', [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => ['name' => ['Phoenix']]
+            ]);
+            $this->fail('Expected GuzzleHttp\Exception\ClientException');
+        } catch (ClientException $e) {
+            $this->assertEquals(416, $e->getCode(), 'A Range should have been raised');
+        }
+    }
+
+    /**
+     * Test POST /api/teams: its ID, UUID and picture the app's, not the request's (a picture's name set at the
+     * creation was deleted at the next upload: another team's)
+     */
+    #[Test]
+    public function postTeamOnlyItsFields(): void
+    {
+        $sent = ['team_id' => 999999, 'uuid' => str_repeat('a', 36), 'picture_name' => 'another-team.jpg'];
+        $response = $this->getHttp()->post('/api/teams', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['name' => self::getTeamName() . ' (fields)'] + $sent
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $json = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+
+        try {
+            $this->assertNotEquals($sent['team_id'], $json['team_id']);
+            $this->assertNotEquals($sent['uuid'], $json['uuid']);
+            $this->assertNotEquals($sent['picture_name'], $json['picture_name']);
+        } finally {
+            //--- Deleted even on a failure
+            $response = $this->getHttp()->delete('/api/teams/' . $json['team_id']);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+        }
     }
 
     /**

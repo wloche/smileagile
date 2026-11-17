@@ -5,6 +5,8 @@
  * @package Teams\Pictures
  */
 
+declare(strict_types=1);
+
 namespace Teams\Pictures;
 
 use Aws\S3\S3Client;
@@ -26,11 +28,9 @@ class S3Storage implements Storage
     /** @var string The objects' prefix: their key, their path behind CloudFront */
     public const PREFIX = 'media/teams/';
 
-    /** @var string */
-    private $bucket;
+    private string $bucket;
 
-    /** @var S3Client */
-    private $client;
+    private S3Client $client;
 
     /**
      * @param string $bucket
