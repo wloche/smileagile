@@ -6,26 +6,13 @@
  * @OA\Info(title="Team Happiness", version="1.1.0")
  */
 
+declare(strict_types=1);
+
 namespace Core;
 
-use Auth\Acl;
 use PhpMyAdmin\Twig\Extensions\I18nExtension;
 use Slim\Middleware\ContentLengthMiddleware;
-use Slim\Routing\RouteCollectorProxy;
 use DI\Container;
-
-use Charts;
-use Guest;
-use Health;
-use Slim\Views\TwigExtension;
-use Surveys;
-use Symfony\Bridge\Twig\Extension\TranslationExtension;
-use Teams;
-use Votes;
-use Users;
-
-use Twig\Loader\FilesystemLoader;
-
 
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Factory\AppFactory;
@@ -48,10 +35,10 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 class App
 {
-    /** @var \Slim\App Instance of the Slim application */
-    private $_app;
-    /** @var \Slim\App Singleton */
-    private static $_instance;
+    /** Instance of the Slim application */
+    private \Slim\App $_app;
+    /** Singleton: the Slim application */
+    private static ?\Slim\App $_instance = null;
 
     /**
      * App constructor
@@ -75,9 +62,6 @@ class App
                 \Monolog\Logger::INFO
             );
             $logger->pushHandler($file_handler);
-
-            //    $php_console_handler = new \Monolog\Handler\PHPConsoleHandler();
-            //    $logger->pushHandler($php_console_handler);
 
             return $logger;
         });
@@ -108,10 +92,6 @@ class App
         $app->addMiddleware(new \Core\ResourcesMiddleware($container));
 
         $this->_setRoutes($app);
-
-//        $logger = new \Monolog\Logger("jwt");
-//        $rotating = new \Monolog\Handler\RotatingFileHandler(dirname(__DIR__, 3) . '/logs/jwt.log', 0, \Monolog\Logger::DEBUG);
-//        $logger->pushHandler($rotating);
 
         $app->addMiddleware(new JwtAuthentication(
             new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
@@ -180,9 +160,9 @@ class App
             return \Core\Error::error($request, $exception, $displayErrorDetails, $logErrors, $logErrorDetails, $app);
         };
 
-        // Add Error Middleware
+        // Add Error Middleware: the details from the environment's flag (a text, f.e. "1" or "0"), else in dev
         $displayErrorDetails = array_key_exists('DISPLAY_ERROR_DETAILS', $_SERVER)
-            ? $_SERVER['DISPLAY_ERROR_DETAILS']
+            ? (bool) $_SERVER['DISPLAY_ERROR_DETAILS']
             : Env::isDev();
 
         $errorMiddleware = $app->addErrorMiddleware(true, true, $displayErrorDetails);
@@ -250,7 +230,7 @@ class App
     public static function getInstance(): \Slim\App
     {
         if (self::$_instance === null) {
-            $app = new self();
+            new self();
         }
         return self::$_instance;
     }

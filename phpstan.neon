@@ -11,6 +11,9 @@ parameters:
         - public/index.php
         - scripts/source
         - tests
+    # The settings: magic properties (Settings::__get(), its domains and their keys, some from the database)
+    universalObjectCratesClasses:
+        - Core\Settings
     ignoreErrors:
         # The arrays' value types (array<string, mixed>) and the generics: PHPDoc only, after the declared types
         - identifier: missingType.iterableValue
