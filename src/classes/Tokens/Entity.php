@@ -5,6 +5,8 @@
  * @package Tokens
  */
 
+declare(strict_types=1);
+
 namespace Tokens;
 
 use Auth\Acl;
@@ -19,14 +21,14 @@ use Core\Exception\Runtime;
  */
 class Entity extends DatabaseEntity
 {
-    /** @var int $token_id */
-    protected $token_id;
-    /** @var string resource, one of @see RESOURCES */
-    protected $resource = Acl::RESOURCE_NULL;
-    /** @var int|null resource_id */
-    protected $resource_id;
-    /** @var string jwt */
-    protected $jwt;
+    /** 0 until saved; null for an empty one (the ACL's check on creation) */
+    protected ?int $token_id = null;
+    /** One of {@see Acl::RESOURCES} */
+    protected string $resource = Acl::RESOURCE_NULL;
+    /** Its team's or organization's ID */
+    protected ?int $resource_id = null;
+    /** The public chart link's token */
+    protected ?string $jwt = null;
 
     /**
      * Accept an array of data matching properties of this class
@@ -37,7 +39,7 @@ class Entity extends DatabaseEntity
      * @throws Range
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -48,27 +50,25 @@ class Entity extends DatabaseEntity
             throw new Runtime('resource attribute is mandatory');
         }
 
-        $this->setTokenId($data['token_id'] ?? 0);
-        $this->setResource($data['resource']);
-        $this->setResourceId($data['resource_id']);
-        $this->setJwt($data['jwt']);
+        $this->setTokenId((int) ($data['token_id'] ?? 0));
+        $this->setResource((string) $data['resource']);
+        $this->setResourceId((int) $data['resource_id']);
+        $this->setJwt((string) $data['jwt']);
     }
 
     /**
      * Set primary key (token_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setTokenId($id);
     }
     /**
      * Set token_id (the primary key)
-     * @param int $token_id
      */
-    public function setTokenId($token_id): void
+    public function setTokenId(int $token_id): void
     {
-        $this->token_id = (int) $token_id;
+        $this->token_id = $token_id;
     }
 
     /** @inheritDoc */
@@ -77,8 +77,7 @@ class Entity extends DatabaseEntity
         return $this->getTokenId();
     }
     /**
-     * Get ownership_id
-     * @return int
+     * Get token_id
      */
     public function getTokenId(): ?int
     {
@@ -96,7 +95,7 @@ class Entity extends DatabaseEntity
      */
     public function setResource(string $resource): void
     {
-        if (!in_array($resource, Acl::RESOURCES)) {
+        if (!in_array($resource, Acl::RESOURCES, true)) {
             throw new Range("Unknown resource '$resource'");
         }
         $this->resource = $resource;
@@ -120,8 +119,6 @@ class Entity extends DatabaseEntity
     }
     /**
      * Get attached resource's ID
-     * @return int
-     * @throws Runtime
      */
     public function getResourceId(): int
     {

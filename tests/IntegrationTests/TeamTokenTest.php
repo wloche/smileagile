@@ -138,6 +138,24 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
+     * Test POST /teams/token again: its team has one already, refused (422, an error 500 before), the link unchanged
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
+    public function rePostTeamToken(Entity $team, TokensEntity $token): void
+    {
+        $response = $this->getHttp()->post("/api/teams/{$team->getId()}/token", ['http_errors' => false]);
+        $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+
+        $stored = json_decode((string) $this->getHttp()->get("/api/teams/{$team->getId()}/token")->getBody(), true);
+        $this->assertSame($token->getJwt(), $stored['jwt']);
+    }
+
+    /**
      * Test that the team chart is protected by a token
      *
      * @param Entity       $team
