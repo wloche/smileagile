@@ -236,7 +236,11 @@ class OAuthTest extends IntegrationTest
         $code = $this->authorize($client, true);
         $tokens = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code['code'], 'code_verifier' => $code['verifier'], 'resource' => 'http://localhost/mcp'] + self::clientParams($client));
         $this->assertEquals(200, $tokens['status'], json_encode($tokens['body']));
-        $this->assertEquals(['Bearer', 3600], [$tokens['body']['token_type'], $tokens['body']['expires_in']]);
+        $this->assertEquals('Bearer', $tokens['body']['token_type']);
+        //--- Its lifetime: the server's, counted when the response is written (a second may have ticked since its creation)
+        $ttl = (new \DateTimeImmutable('@0'))->add(new \DateInterval(\OAuth\Server::ACCESS_TOKEN_TTL))->getTimestamp();
+        $this->assertLessThanOrEqual($ttl, $tokens['body']['expires_in']);
+        $this->assertGreaterThanOrEqual($ttl - 5, $tokens['body']['expires_in']);
         $this->assertNotEmpty($tokens['body']['refresh_token']);
         $this->assertEquals(400, $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code['code'], 'code_verifier' => $code['verifier']] + self::clientParams($client))['status'], 'Single use');
 
