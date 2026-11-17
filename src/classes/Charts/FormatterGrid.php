@@ -4,6 +4,9 @@
  *
  * @package Charts
  */
+
+declare(strict_types=1);
+
 namespace Charts;
 
 use Charts\Formatters\GdGrid;
@@ -21,15 +24,12 @@ abstract class FormatterGrid
 
     /** @var string Content type */
     protected const CONTENT_TYPE = '';
-    /** @var Settings Settings */
-    protected $_settings;
+    protected Settings $_settings;
 
     /**
      * Initialization
-     *
-     * @uses Votes
      */
-    final public function init()
+    final public function init(): void
     {
         $this->_settings = Settings::getInstance();
         $this->_init();
@@ -41,11 +41,9 @@ abstract class FormatterGrid
     abstract protected function _init(): void;
 
     /**
-     * Get the Image
-     *
-     * @return false|string
+     * Get the Image: a PNG or an SVG
      */
-    abstract public function getImage();
+    abstract public function getImage(): string;
 
     /**
      * Get @see CONTENT_TYPE
@@ -68,9 +66,10 @@ abstract class FormatterGrid
      * @return FormatterGrid
      * @throws Runtime
      */
-    final public static function strategy(\Teams\Entity $team)
+    final public static function strategy(\Teams\Entity $team): FormatterGrid
     {
-        switch (pathinfo($team->getChartFilename(), PATHINFO_EXTENSION)) {
+        //--- No file name: a PNG
+        switch (pathinfo((string) $team->getChartFilename(), PATHINFO_EXTENSION)) {
             case 'png':
             case '':
                 $formatterGrid = new GdGrid();
@@ -85,18 +84,6 @@ abstract class FormatterGrid
     }
 
     /**
-     * Draw a gradient ellipse using alpha
-     *
-     * @param int $cx Center X
-     * @param int $cy Center Y
-     * @param int $w Width
-     * @param int $h Height
-     * @param int $ic Inner color
-     * @param int $oc Outer color
-     */
-    abstract public function gradientEllipseAlpha($cx, $cy, $w, $h, int $ic, int $oc);
-
-    /**
      * Draw a line
      *
      * @param int $x1
@@ -104,10 +91,8 @@ abstract class FormatterGrid
      * @param int $x2
      * @param int $y2
      * @param int $color
-     *
-     * @return bool|null
      */
-    abstract public function line(int $x1, int $y1, int $x2, int $y2, int $color): ?bool;
+    abstract public function line(int $x1, int $y1, int $x2, int $y2, int $color): void;
 
     /**
      * Draw a text
@@ -117,10 +102,8 @@ abstract class FormatterGrid
      * @param int $y
      * @param string $string
      * @param int $color
-     *
-     * @return bool|null
      */
-    abstract public function text(int $font, int $x, int $y, string $string, int $color): ?bool;
+    abstract public function text(int $font, int $x, int $y, string $string, int $color): void;
 
     /**
      * Draw a filled rectangle
@@ -130,20 +113,16 @@ abstract class FormatterGrid
      * @param int $x2
      * @param int $y2
      * @param int $color
-     *
-     * @return bool|null
      */
-    abstract public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): ?bool;
+    abstract public function filledRectangle(int $x1, int $y1, int $x2, int $y2, int $color): void;
 
     /**
      * Draw a filled polygon
      *
-     * @param array $points
-     * @param int|null $color
-     *
-     * @return bool|null
+     * @param array<int, array{int, int}> $points [x, y] each
+     * @param int $color
      */
-    abstract public function filledPolygon(array $points, ?int $color = null): ?bool;
+    abstract public function filledPolygon(array $points, int $color): void;
 
     /**
      * A circle: filled, or its outline (2 pixels) filled with another color

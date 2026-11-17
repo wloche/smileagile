@@ -4,6 +4,9 @@
  *
  * @package Charts
  */
+
+declare(strict_types=1);
+
 namespace Charts;
 
 use Core\Exception;
@@ -19,6 +22,8 @@ use Core\Settings;
  */
 class Controller extends \Core\Controller
 {
+    /** @var int The most sprints drawn: the chart's (a public link's too) and the morale page's */
+    public const MAX_SPRINTS = 50;
 
     /**
      * Draw the chart via a given token
@@ -36,11 +41,9 @@ class Controller extends \Core\Controller
      */
     public function drawByToken(Request $request, Response $response, array $args): Response
     {
-        /** @var $resource \Teams\Entity */
         $resource = $request->getAttribute('resource');
-
         if (!$resource instanceof \Teams\Entity) {
-            throw new Exception\Runtime('\Teams\Entities expected, got ' . get_class($resource));
+            throw new Exception\Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
 
         $jwt = $args['token'];
@@ -95,10 +98,9 @@ class Controller extends \Core\Controller
         $team = $mapper->getById($team_id);
 
         //--- Team exists
-        $nbSprints = \Core\Request::getQueryParam($request, 'nb_sprints')
-            ?: Settings::getInstance()->sprints->num;
-
-        $grid = self::drawGrid($this->getModule('db'), $team, (int) $nbSprints, FormatterGrid::strategy($team), self::getScale($request));
+        $grid = self::drawGrid(
+            $this->getModule('db'), $team, self::getNbSprints($request), FormatterGrid::strategy($team), self::getScale($request)
+        );
 
         $response->getBody()->write($grid->getImage());
 
@@ -129,8 +131,7 @@ class Controller extends \Core\Controller
             throw new Exception\NotFound('Team does not exist');
         }
 
-        $nbSprints = (int) (\Core\Request::getQueryParam($request, 'nb_sprints') ?: Settings::getInstance()->sprints->num);
-        $nbSprints = max(1, min(50, $nbSprints));
+        $nbSprints = self::getNbSprints($request);
 
         $this->getModule('view')->render($response, 'teams.morale.html', [
             'page_title' => $resource->getName(),
@@ -195,6 +196,19 @@ class Controller extends \Core\Controller
         }
 
         return $sprints;
+    }
+
+    /**
+     * The number of sprints asked for (?nb_sprints=), from 1 to {@see MAX_SPRINTS}: the settings' by default
+     *
+     * @param Request $request
+     * @return int
+     */
+    public static function getNbSprints(Request $request): int
+    {
+        $nbSprints = (int) (\Core\Request::getQueryParam($request, 'nb_sprints') ?: Settings::getInstance()->sprints->num);
+
+        return max(1, min(self::MAX_SPRINTS, $nbSprints));
     }
 
     /**

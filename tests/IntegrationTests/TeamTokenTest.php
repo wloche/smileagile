@@ -165,6 +165,29 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
+     * The public chart: its number of sprints capped (Charts\Controller::MAX_SPRINTS), a huge one drawn as the most
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
+    public function checkJwtPathSprintsCapped(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        $response = $this->getHttp()->get(
+            "/views/teams/{$team->getId()}/chart/token/{$token->getJwt()}?nb_sprints=100000000",
+            ['http_errors' => false]
+        );
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+        $this->assertEquals('image/png', $response->getHeaderLine('Content-Type'));
+
+        $this->resetUserId();
+    }
+
+    /**
      * Test an invalid token raises a 403
      *
      * @anonymous To user unsetUserId() and resetUserId()
