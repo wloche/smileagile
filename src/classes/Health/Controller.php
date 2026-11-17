@@ -5,10 +5,11 @@
  * @package Health
  */
 
+declare(strict_types=1);
+
 namespace Health;
 
 use Core\Settings;
-use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Env;
@@ -23,7 +24,8 @@ class Controller extends \Core\Controller
 {
 
     /**
-     * Home of the service
+     * Info: the instance's user, the code's path, its root's folders, the teams' pictures' storage (/backdoor/info: from
+     * the instance itself only)
      *
      * @param Request $request
      * @param Response $response
@@ -31,24 +33,7 @@ class Controller extends \Core\Controller
      *
      * @return Response
      */
-    public function home(Request $request, Response $response, array $args)
-    {
-        $message = [ 'service_name' => Env::getName() ];
-
-        $response->getBody()->write(json_encode($message));
-        return $response->withHeader('Content-Type', 'application/json');
-    }
-
-    /**
-     * Info
-     *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
-     *
-     * @return Response
-     */
-    public function info(Request $request, Response $response, array $args)
+    public function info(Request $request, Response $response, array $args): Response
     {
         $message = [
             'user' =>  get_current_user(),
@@ -91,7 +76,7 @@ class Controller extends \Core\Controller
      *
      * @return Response
      */
-    public function health(Request $request, Response $response, array $args)
+    public function health(Request $request, Response $response, array $args): Response
     {
         try {
             $db = \Core\Env::getDb();
@@ -182,11 +167,12 @@ class Controller extends \Core\Controller
     /**
      * Return the uptime in pretty and TS format
      *
-     * @return string
+     * @return string Empty when `uptime` can't be run
      */
     private static function _getUpTime(): string
     {
-        return trim(shell_exec('uptime'));
+        //--- shell_exec(): null or false when the command fails or prints nothing
+        return trim((string) shell_exec('uptime'));
     }
 
 }
