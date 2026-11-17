@@ -5,6 +5,8 @@
  * @package ApiTokens
  */
 
+declare(strict_types=1);
+
 namespace ApiTokens;
 
 use Core\DatabaseEntity;
@@ -46,28 +48,23 @@ class Entity extends DatabaseEntity
     /** @var string Status: expired */
     public const STATUS_EXPIRED = 'expired';
 
-    /** @var int api_token_id */
-    protected $api_token_id = 0;
-    /** @var int user_id */
-    protected $user_id;
-    /** @var string name, given by the user */
-    protected $name;
-    /** @var string Beginning of the token (f.e. 'sa_AbCd'), to recognize it in a list */
-    protected $token_prefix;
-    /** @var string scope, one of {@see self::SCOPES} */
-    protected $scope = self::SCOPE_READ;
-    /** @var string expires_on */
-    protected $expires_on;
-    /** @var string|null last_used_on */
-    protected $last_used_on;
-    /** @var string|null revoked_on */
-    protected $revoked_on;
-    /** @var string|null created_on */
-    protected $created_on;
-    /** @var bool Expired, as computed by the database (never compared in PHP: time zones) */
-    protected $is_expired = false;
-    /** @var string|null The OAuth client of a consent (#926); null for a personal access token */
-    protected $oauth_client_id = null;
+    protected int $api_token_id = 0;
+    protected int $user_id;
+    /** Given by the user */
+    protected string $name;
+    /** Beginning of the token (f.e. 'sa_AbCd'), to recognize it in a list */
+    protected string $token_prefix;
+    /** One of {@see self::SCOPES} */
+    protected string $scope = self::SCOPE_READ;
+    /** The database's datetimes, as texts */
+    protected ?string $expires_on = null;
+    protected ?string $last_used_on = null;
+    protected ?string $revoked_on = null;
+    protected ?string $created_on = null;
+    /** Expired, as computed by the database (never compared in PHP: time zones) */
+    protected bool $is_expired = false;
+    /** The OAuth client of a consent; null for a personal access token */
+    protected ?string $oauth_client_id = null;
 
     /**
      * Entity constructor
@@ -82,13 +79,13 @@ class Entity extends DatabaseEntity
         $this->user_id = (int) $data['user_id'];
         $this->name = (string) $data['name'];
         $this->token_prefix = (string) $data['token_prefix'];
-        $this->setScope($data['scope'] ?? self::SCOPE_READ);
-        $this->expires_on = $data['expires_on'];
-        $this->last_used_on = $data['last_used_on'] ?? null;
-        $this->revoked_on = $data['revoked_on'] ?? null;
-        $this->created_on = $data['created_on'] ?? null;
+        $this->setScope((string) ($data['scope'] ?? self::SCOPE_READ));
+        $this->expires_on = isset($data['expires_on']) ? (string) $data['expires_on'] : null;
+        $this->last_used_on = isset($data['last_used_on']) ? (string) $data['last_used_on'] : null;
+        $this->revoked_on = isset($data['revoked_on']) ? (string) $data['revoked_on'] : null;
+        $this->created_on = isset($data['created_on']) ? (string) $data['created_on'] : null;
         $this->is_expired = (bool) ($data['is_expired'] ?? false);
-        $this->oauth_client_id = $data['oauth_client_id'] ?? null;
+        $this->oauth_client_id = isset($data['oauth_client_id']) ? (string) $data['oauth_client_id'] : null;
     }
 
     /**

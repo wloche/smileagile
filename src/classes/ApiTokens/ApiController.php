@@ -5,6 +5,8 @@
  * @package ApiTokens
  */
 
+declare(strict_types=1);
+
 namespace ApiTokens;
 
 use Core\Exception\BadRequest;
@@ -76,7 +78,8 @@ class ApiController extends \Core\Controller\Api
             throw new BadRequest('JSON object expected');
         }
 
-        $name = trim((string) ($body['name'] ?? ''));
+        //--- A text: a list or an object refused (it read "Array")
+        $name = is_scalar($body['name'] ?? null) ? trim((string) $body['name']) : '';
         if ($name === '' || mb_strlen($name) > Entity::MAX_NAME_LENGTH) {
             throw new BadRequest('"name" is mandatory, ' . Entity::MAX_NAME_LENGTH . ' characters maximum');
         }

@@ -70,6 +70,7 @@ class ApiTokenTest extends IntegrationTest
             'no name'           => [[]],
             'empty name'        => [['name' => '  ']],
             'name too long'     => [['name' => str_repeat('x', 101)]],
+            'a list as name'    => [['name' => ['x']]],
             'unknown scope'     => [['name' => 'x', 'scope' => 'admin']],
             'expires in 0 day'  => [['name' => 'x', 'expires_in_days' => 0]],
             'expires in 1 year+' => [['name' => 'x', 'expires_in_days' => 366]],
