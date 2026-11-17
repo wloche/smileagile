@@ -5,9 +5,9 @@
  * @package Surveys
  */
 
-namespace Surveys;
+declare(strict_types=1);
 
-use \Core\Settings;
+namespace Surveys;
 
 /**
  * Class Entities
@@ -16,8 +16,8 @@ use \Core\Settings;
  */
 class Entities extends \Core\Entities
 {
-    /** @var \Teams\Entity Current team */
-    private $_team;
+    /** Set by {@see getByTeamId()} */
+    private ?\Teams\Entity $_team = null;
 
     /**
      * @param array $entities
@@ -35,12 +35,15 @@ class Entities extends \Core\Entities
      * Get the Surveys that belong to a team
      *
      * @param int $team_id
-     * @param bool $is_closed
+     * @param bool|null $is_closed Null: open and closed
      * @param int $limit
      *
      * @return self
+     *
+     * @throws \Core\Exception\NotFound The team
+     * @throws \Core\Exception\Range The limit not positive
      */
-    public function getByTeamId($team_id, $is_closed = null, $limit = Mapper::DEFAULT_LIMIT)
+    public function getByTeamId(int $team_id, ?bool $is_closed = null, int $limit = Mapper::DEFAULT_LIMIT): self
     {
         $team = new \Teams\Mapper($this->_getDatabase());
         $this->_team = $team->getById($team_id);
@@ -58,9 +61,9 @@ class Entities extends \Core\Entities
      *
      * Get rid of the teamname and 'sprint' word
      *
-     * @return array
+     * @return string[]
      */
-    public function getNames()
+    public function getNames(): array
     {
         $teamName = $this->_team->getName();
         $names = [];

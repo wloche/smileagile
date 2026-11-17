@@ -19,10 +19,9 @@ use \Core\Exception\Runtime;
 class SurveyPattern
 {
 
-    /** @var \Teams\Entity Team */
-    private $_team;
-    /** @var Entity Last closed survey */
-    private $_lastSurvey;
+    private \Teams\Entity $_team;
+    /** Its last survey: none for a team's first */
+    private ?Entity $_lastSurvey;
     /** @var int 1 week converted in seconds */
     private const ONE_WEEK_IN_SECONDS = 7 * 24 * 60 * 60;
 
@@ -105,7 +104,7 @@ class SurveyPattern
      *
      * @return int
      */
-    private static function _getPreviousIncrement($prev, $new, $match): int
+    private static function _getPreviousIncrement(string $prev, string $new, string $match): int
     {
         //--- Only the placeholder is a pattern: the text around it (a team name with '(', '.', '+', '/'...) is literal
         $literals = array_map(static fn (string $text): string => preg_quote($text, '/'), explode($match, $new));

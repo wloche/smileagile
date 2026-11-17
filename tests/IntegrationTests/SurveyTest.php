@@ -13,6 +13,7 @@ use Surveys\Entity;
 use Core\Exception\Range;
 use Tests\Core\IntegrationTest;
 use \Core\Env;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -385,6 +386,114 @@ class SurveyTest extends IntegrationTest
             $this->fail('Expected GuzzleHttp\Exception\BadResponseException');
         } catch (BadResponseException $e) {
             $this->assertEquals(501, $e->getCode(), 'A Not Implemented should have been raised');
+        }
+    }
+
+    /**
+     * Surveys without a name, or a name not a text: refused as invalid
+     *
+     * @return array
+     */
+    public static function invalidNamesProvider(): array
+    {
+        return [
+            'no name'     => [[]],
+            'a null name' => [['name' => null]],
+            'a list'      => [['name' => ['Sprint', '42']]],
+        ];
+    }
+
+    /**
+     * Test POST /api/teams/{team_id}/surveys, without a valid name
+     *
+     * @param array         $body The request's body (from invalidNamesProvider())
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('initiate')]
+    #[DataProvider('invalidNamesProvider')]
+    public function postSurveyWithoutName(array $body, \Teams\Entity $team): void
+    {
+        try {
+            $this->getHttp()->post('/api/teams/' . $team->getTeamId() . '/surveys', [
+                'headers' => ['Content-Type' => 'application/json'],
+                'json' => $body
+            ]);
+            $this->fail('Expected GuzzleHttp\Exception\BadResponseException');
+        } catch (BadResponseException $e) {
+            $this->assertEquals(416, $e->getCode(), 'A Range should have been raised');
+        }
+    }
+
+    /**
+     * Test POST /api/teams/{team_id}/surveys: its ID and UUID (the voting link) the app's, not the request's
+     *
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('initiate')]
+    public function postSurveyOnlyItsFields(\Teams\Entity $team): void
+    {
+        $sent = ['survey_id' => 999999, 'uuid' => str_repeat('a', 36)];
+        $response = $this->getHttp()->post('/api/teams/' . $team->getTeamId() . '/surveys', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'json' => ['name' => $this->surveyName . ' (fields)'] + $sent
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $survey = new Entity(json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR));
+
+        try {
+            $this->assertNotEquals($sent['survey_id'], $survey->getSurveyId());
+            $this->assertNotEquals($sent['uuid'], $survey->getUuid());
+            $this->assertMatchesRegularExpression('/^[a-f0-9]{36}$/', $survey->getUuid());
+        } finally {
+            //--- Deleted even on a failure: the team's deletion (finalize()) needs it empty
+            $response = $this->getHttp()->delete('/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid());
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+        }
+    }
+
+    /**
+     * Test PATCH /api/surveys/{survey_uuid}, a value not a text, a number nor a boolean
+     *
+     * @param Entity $survey
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('postSurvey')]
+    #[Depends('initiate')]
+    public function updateNameNotAText(Entity $survey, \Teams\Entity $team): void
+    {
+        try {
+            $this->getHttp()->patch(
+                '/api/teams/' . $team->getTeamId() . '/surveys/' . $survey->getUuid(),
+                [
+                    'headers' => ['Content-Type' => 'application/json'],
+                    'json' => [
+                        ['op' => 'replace', 'path' => '/name', 'value' => ['Sprint', '42']]
+                    ]
+                ]
+            );
+            $this->fail('Expected GuzzleHttp\Exception\BadResponseException');
+        } catch (BadResponseException $e) {
+            $this->assertEquals(416, $e->getCode(), 'A Range should have been raised');
+        }
+    }
+
+    /**
+     * Test GET /api/teams/{team_id}/surveys, a limit not positive
+     *
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('initiate')]
+    public function getSurveysNegativeLimit(\Teams\Entity $team): void
+    {
+        try {
+            $this->getHttp()->get('/api/teams/' . $team->getTeamId() . '/surveys?limit=-1');
+            $this->fail('Expected GuzzleHttp\Exception\BadResponseException');
+        } catch (BadResponseException $e) {
+            $this->assertEquals(416, $e->getCode(), 'A Range should have been raised');
         }
     }
 
