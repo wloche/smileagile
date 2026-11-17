@@ -5,10 +5,13 @@
  * @package Messages
  */
 
+declare(strict_types=1);
+
 namespace Messages;
 
 use Auth\Acl;
 use Core\DatabaseEntity;
+use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -20,25 +23,16 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
-    /** @var int message_id */
-    protected $message_id;
+    /** 0 until saved; null for an empty one (the ACL's check on creation) */
+    protected ?int $message_id = null;
 
-    /** @var string roles */
-    protected $roles;
-    /** @var string subject */
-    protected $subject;
-    /** @var string body */
-    protected $body;
+    /** Its recipients: roles, comma separated */
+    protected string $roles = '';
+    protected string $subject = '';
+    protected string $body = '';
 
-    /** @var int owner_id */
-    protected $owner_id;
-
-    /** @var string created_on */
-    protected $created_on;
-    /** @var string updated_on */
-    protected $updated_on;
-    /** @var string sent_on */
-    protected $sent_on;
+    /** The administrator who wrote it */
+    protected ?int $owner_id = null;
 
     /**
      * Accept an array of data matching properties of this class
@@ -48,7 +42,7 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
      * @param bool $empty
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -65,29 +59,27 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
             throw new Runtime('key body is mandatory');
         }
 
-        $this->setMessageId($data['message_id'] ?? 0);
-        $this->setRoles($data['roles'] ?? '');
-        $this->setSubject($data['subject']);
-        $this->setBody($data['body']);
-        $this->setOwnerId($data['owner_id']);
+        $this->setMessageId((int) ($data['message_id'] ?? 0));
+        $this->setRoles((string) ($data['roles'] ?? ''));
+        $this->setSubject((string) $data['subject']);
+        $this->setBody((string) $data['body']);
+        $this->setOwnerId(isset($data['owner_id']) ? (int) $data['owner_id'] : null);
     }
 
     /**
      * Set primary key (message_id)
-     * @param int $id
      */
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->setMessageId($id);
     }
 
     /**
      * Set message_id (the primary key)
-     * @param int $message_id
      */
-    public function setMessageId($message_id): void
+    public function setMessageId(int $message_id): void
     {
-        $this->message_id = (int) $message_id;
+        $this->message_id = $message_id;
     }
 
     /** @inheritDoc */
@@ -98,7 +90,6 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
 
     /**
      * Get message_id
-     * @return int
      */
     public function getMessageId(): ?int
     {
@@ -107,10 +98,8 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
 
     /**
      * Set roles
-     * @param string $roles
-     * @return Entity
      */
-    public function setRoles($roles): self
+    public function setRoles(string $roles): self
     {
         $this->roles = $roles;
         return $this;
@@ -126,10 +115,8 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
 
     /**
      * Set subject
-     * @param string $subject
-     * @return Entity
      */
-    public function setSubject($subject): self
+    public function setSubject(string $subject): self
     {
         $this->subject = $subject;
         return $this;
@@ -145,10 +132,8 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
 
     /**
      * Set body
-     * @param string $body
-     * @return Entity
      */
-    public function setBody($body): self
+    public function setBody(string $body): self
     {
         $this->body = $body;
         return $this;
@@ -164,57 +149,18 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
 
     /**
      * Set owner_id
-     * @param int $owner_id
-     * @return Entity
      */
-    public function setOwnerId($owner_id): self
+    public function setOwnerId(?int $owner_id): self
     {
         $this->owner_id = $owner_id;
         return $this;
     }
     /**
      * Get owner_id
-     * @return string
      */
-    public function getOwnerId(): ?string
+    public function getOwnerId(): ?int
     {
         return $this->owner_id;
-    }
-
-    /**
-     * Get created_on
-     * @return string
-     */
-    public function getCreatedOn(): string
-    {
-        return $this->created_on;
-    }
-
-    /**
-     * Get updated_on
-     * @return string
-     */
-    public function getUpdatedOn(): string
-    {
-        return $this->updated_on;
-    }
-
-    /**
-     * Set sent_on
-     * @return string
-     */
-    public function setSentOn($sent_on): self
-    {
-        $this->sent_on = $sent_on;
-        return $this;
-    }
-    /**
-     * Get sent_on
-     * @return string
-     */
-    public function getSentOn(): string
-    {
-        return $this->sent_on;
     }
 
     /**
@@ -235,29 +181,56 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
     }
 
     /**
+     * The message created or updated: its recipients' roles, its subject and body (mandatory, texts)
+     *
      * @inheritDoc
+     *
+     * @throws Range A subject or a body missing, or not a text
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
         if (array_key_exists('message_id', $values)) {
-            $newEntity->setMessageId($values['message_id']);
+            $newEntity->setMessageId((int) $values['message_id']);
         }
 
         $newEntity
-            ->setRoles($values['roles'] ?? '')
-            ->setSubject($values['subject'])
-            ->setBody($values['body'])
-            ->setOwnerId($values['owner_id'] ?? null);
+            ->setRoles(self::_text($values, 'roles', false))
+            ->setSubject(self::_text($values, 'subject'))
+            ->setBody(self::_text($values, 'body'))
+            ->setOwnerId(isset($values['owner_id']) ? (int) $values['owner_id'] : null);
 
         return $newEntity;
     }
 
     /**
+     * A text of the request
+     *
+     * @param array $values
+     * @param string $key
+     * @param bool $mandatory
+     * @return string
+     *
+     * @throws Range Missing (when mandatory), or not a text
+     */
+    private static function _text(array $values, string $key, bool $mandatory = true): string
+    {
+        $value = $values[$key] ?? null;
+        if ($value === null && !$mandatory) {
+            return '';
+        }
+        if (!is_string($value) || ($mandatory && trim($value) === '')) {
+            throw new Range("\"$key\" is mandatory, a text");
+        }
+
+        return $value;
+    }
+
+    /**
      * @inheritDoc
      */
-    public function getResourceId()
+    public function getResourceId(): string
     {
         return Acl::RESOURCE_MESSAGES;
     }

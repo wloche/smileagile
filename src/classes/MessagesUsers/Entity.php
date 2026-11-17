@@ -5,6 +5,8 @@
  * @package MessagesUsers
  */
 
+declare(strict_types=1);
+
 namespace MessagesUsers;
 
 use Core\DatabaseEntity;
@@ -17,15 +19,9 @@ use Core\Exception\Runtime;
  */
 class Entity extends DatabaseEntity
 {
-    /** @var int message_id */
-    protected $message_id;
-    /** @var int user_id */
-    protected $user_id;
-
-    /** @var string created_on */
-    protected $created_on;
-    /** @var string sent_on */
-    protected $sent_on;
+    protected ?int $message_id = null;
+    /** Its recipient */
+    protected ?int $user_id = null;
 
     /**
      * Accept an array of data matching properties of this class
@@ -35,7 +31,7 @@ class Entity extends DatabaseEntity
      * @param bool $empty
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data, $empty = false)
+    public function __construct(array $data, bool $empty = false)
     {
         if ($empty) {
             //--- For Resource check usage, on creation
@@ -50,18 +46,16 @@ class Entity extends DatabaseEntity
         }
 
         $this
-            ->setMessageId($data['message_id'])
-            ->setUserId($data['user_id']);
+            ->setMessageId((int) $data['message_id'])
+            ->setUserId((int) $data['user_id']);
     }
 
     /**
      * Set message_id
-     * @param int $message_id
-     * @return self
      */
-    public function setMessageId($message_id): self
+    public function setMessageId(int $message_id): self
     {
-        $this->message_id = (int) $message_id;
+        $this->message_id = $message_id;
         return $this;
     }
 
@@ -75,7 +69,6 @@ class Entity extends DatabaseEntity
 
     /**
      * Get message_id
-     * @return int
      */
     public function getMessageId(): int
     {
@@ -84,39 +77,18 @@ class Entity extends DatabaseEntity
 
     /**
      * Set user_id
-     * @param int $user_id
-     * @return self
      */
-    public function setUserId($user_id): self
+    public function setUserId(int $user_id): self
     {
         $this->user_id = $user_id;
         return $this;
     }
     /**
      * Get user_id
-     * @return string
      */
     public function getUserId(): int
     {
         return $this->user_id;
-    }
-
-    /**
-     * Get created_on
-     * @return string
-     */
-    public function getCreatedOn(): string
-    {
-        return $this->created_on;
-    }
-
-    /**
-     * Get sent_on
-     * @return string
-     */
-    public function getSentOn(): string
-    {
-        return $this->sent_on;
     }
 
     /**
@@ -134,13 +106,13 @@ class Entity extends DatabaseEntity
     /**
      * @inheritDoc
      */
-    public function fromArray(array $values): \Core\Entity
+    public function fromArray(array $values): self
     {
         $newEntity = clone $this;
 
         $newEntity
-            ->setMessageId($values['message_id'])
-            ->setUserId($values['user_id']);
+            ->setMessageId((int) ($values['message_id'] ?? 0))
+            ->setUserId((int) ($values['user_id'] ?? 0));
 
         return $newEntity;
     }
