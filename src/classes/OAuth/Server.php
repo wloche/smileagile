@@ -5,6 +5,8 @@
  * @package OAuth
  */
 
+declare(strict_types=1);
+
 namespace OAuth;
 
 use DateInterval;

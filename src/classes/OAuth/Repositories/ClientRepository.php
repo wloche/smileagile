@@ -5,6 +5,8 @@
  * @package OAuth\Repositories
  */
 
+declare(strict_types=1);
+
 namespace OAuth\Repositories;
 
 use League\OAuth2\Server\Entities\ClientEntityInterface;
@@ -60,7 +62,7 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     {
         $clientId = bin2hex(random_bytes(16));
         $this->db->prepare('insert into oauth_client (client_id, name, redirect_uris, created_ip) values (:client_id, :name, :redirect_uris, :ip)')
-            ->execute(['client_id' => $clientId, 'name' => $name, 'redirect_uris' => json_encode(array_values($redirectUris)), 'ip' => $ip]);
+            ->execute(['client_id' => $clientId, 'name' => $name, 'redirect_uris' => (string) json_encode(array_values($redirectUris)), 'ip' => $ip]);
 
         return $clientId;
     }
