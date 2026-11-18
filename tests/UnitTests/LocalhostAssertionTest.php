@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Auth\Acl;
@@ -24,8 +26,8 @@ use Tests\Core\UnitTest;
  */
 class LocalhostAssertionTest extends UnitTest
 {
-    /** @var array */
-    private $server;
+    /** @var array<string, mixed> $_SERVER before the test */
+    private array $server = [];
 
     #[Before]
     public function saveServer(): void

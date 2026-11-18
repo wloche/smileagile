@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use PHPUnit\Framework\Attributes\Test;

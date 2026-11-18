@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Auth\Jwt;
@@ -33,8 +35,8 @@ class JwtParseTest extends UnitTest
     private const SECRET = 'a-secret-for-the-tests-that-is-long-enough-for-hs384-0123456789';
     private const OTHER_SECRET = 'another-secret-for-the-tests-that-is-long-enough-for-hs384-abcd';
 
-    /** @var string|false */
-    private $previousSecret;
+    /** The secret before the test: false, none */
+    private string|false $previousSecret = false;
 
     #[Before]
     public function useTheTestSecret(): void

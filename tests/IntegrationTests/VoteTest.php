@@ -25,8 +25,8 @@ use PHPUnit\Framework\Attributes\Test;
 class VoteTest extends IntegrationTest
 {
 
-    /** @var int User Id to be used for the tests */
-    protected $_userId = 1;
+    /** User Id to be used for the tests */
+    protected ?int $_userId = 1;
 
     /**
      * Initiate Surveys testing by creating a team

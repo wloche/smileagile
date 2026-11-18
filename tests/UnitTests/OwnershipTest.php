@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Auth\Acl;
@@ -40,7 +42,6 @@ class OwnershipTest extends UnitTest
             $this->assertNull($entity->getOrganizationId(), "organisation_id is expected to be null");
         } catch (Exception $e) {
             $this->fail("Cannot get an empty Ownership: " . $e->getMessage());
-            return;
         }
 
         try {
@@ -74,7 +75,7 @@ class OwnershipTest extends UnitTest
      */
     #[Test]
     #[DataProvider('validOwnershipProvider')]
-    public function validAndInvalidRoles($data): void
+    public function validAndInvalidRoles(array $data): void
     {
         try {
             $entity = new Entity($data);
@@ -155,12 +156,12 @@ class OwnershipTest extends UnitTest
      * Test Invalid ownerships
      *
      * @param array  $data             Comes from @see invalidOwnershipProvider()
-     * @param array  $exceptionClass   Comes from @see invalidOwnershipProvider()
+     * @param string $exceptionClass   Comes from @see invalidOwnershipProvider()
      * @param string $exceptionMessage Comes from @see invalidOwnershipProvider()
      */
     #[Test]
     #[DataProvider('invalidOwnershipProvider')]
-    public function invalidAndInvalidRoles($data, $exceptionClass, $exceptionMessage): void
+    public function invalidAndInvalidRoles(array $data, string $exceptionClass, string $exceptionMessage): void
     {
         try {
             $entity = new Entity($data);
@@ -233,7 +234,7 @@ class OwnershipTest extends UnitTest
      * @throws Exception\Range
      */
     #[Test]
-    public function checkTeamsOwners()
+    public function checkTeamsOwners(): void
     {
         $entities = $this->getEntities();
 
@@ -253,7 +254,7 @@ class OwnershipTest extends UnitTest
      * @throws Exception\Range
      */
     #[Test]
-    public function checkOrganizationsOwners()
+    public function checkOrganizationsOwners(): void
     {
         $entities = $this->getEntities();
 

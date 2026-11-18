@@ -29,8 +29,8 @@ use Tests\Core\IntegrationTest;
 class UserInputTest extends IntegrationTest
 {
 
-    /** @var int User Id to be used for the tests: none (a guest) by default, an administrator for the clean up */
-    protected $_userId;
+    /** User Id to be used for the tests: none (a guest) by default, an administrator for the clean up */
+    protected ?int $_userId = null;
 
     /** @var string The account signed up */
     private const EMAIL = 'unittest-input@smileagile.io';

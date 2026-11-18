@@ -32,8 +32,8 @@ class TeamTokenTest extends IntegrationTest
     /** Generic methods for Tokens */
     use TokenTrait;
 
-    /** @var int User Id to be used for the tests */
-    protected $_userId = 1;
+    /** User Id to be used for the tests */
+    protected ?int $_userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest-Token';

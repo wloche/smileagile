@@ -28,8 +28,8 @@ use Tests\Core\IntegrationTest;
 class TeamPictureUploadTest extends IntegrationTest
 {
 
-    /** @var int The team's owner: the first administrator */
-    protected $_userId = 1;
+    /** The team's owner: the first administrator */
+    protected ?int $_userId = 1;
 
     /** @var string Prefix of the fixtures */
     private const PREFIX = 'team-picture-test-';

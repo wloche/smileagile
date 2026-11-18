@@ -26,8 +26,8 @@ use Tests\Core\IntegrationTest;
 class MessageTest extends IntegrationTest
 {
 
-    /** @var int User Id to be used for the tests: an administrator */
-    protected $_userId = 1;
+    /** User Id to be used for the tests: an administrator */
+    protected ?int $_userId = 1;
 
     /** @var string The test message's subject */
     private const SUBJECT = 'UnitTest message';

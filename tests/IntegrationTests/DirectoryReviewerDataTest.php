@@ -25,8 +25,8 @@ use Tests\Core\IntegrationTest;
 class DirectoryReviewerDataTest extends IntegrationTest
 {
 
-    /** @var int A site administrator */
-    protected $_userId = 1;
+    /** A site administrator */
+    protected ?int $_userId = 1;
 
     /** @var int A Scrum Master, no site administrator */
     private const USER_2 = 2;

@@ -28,8 +28,8 @@ use PHPUnit\Framework\Attributes\Test;
 class ApiTokenTest extends IntegrationTest
 {
 
-    /** @var int User Id to be used for the tests */
-    protected $_userId = 1;
+    /** User Id to be used for the tests */
+    protected ?int $_userId = 1;
 
     /** @var int Another user */
     private const USER_2 = 2;

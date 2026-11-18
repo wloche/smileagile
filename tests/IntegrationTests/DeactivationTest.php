@@ -33,8 +33,8 @@ class DeactivationTest extends IntegrationTest
 {
     use McpClientTrait;
 
-    /** @var int The admin: deactivates the account */
-    protected $_userId = 1;
+    /** The admin: deactivates the account */
+    protected ?int $_userId = 1;
 
     /** @var string Prefix of the fixtures' emails */
     private const PREFIX = 'deactivation-test-';

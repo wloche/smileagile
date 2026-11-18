@@ -5,6 +5,8 @@
  * @package Tests\Core
  */
 
+declare(strict_types=1);
+
 namespace Tests\Core;
 
 use Core\Entity;
@@ -24,19 +26,18 @@ use \PHPUnit\Framework\TestCase;
 abstract class IntegrationTest extends TestCase
 {
 
-    /** @var int User Id to be used for the tests (optional, to be overridden) */
-    protected $_userId;
+    /** User Id to be used for the tests (optional, to be overridden): none, a guest */
+    protected ?int $_userId = null;
 
-    /** @var HttpClient Guzzle Http client */
-    private $_http;
+    /** Guzzle Http client: built at the first request, with its user */
+    private ?HttpClient $_http = null;
 
-
-    /** @var \Users\Entity */
-    private $_user;
-    /** @var int User Id which was set in {@link $_userId} */
-    private $backedUserId = null;
-    /** @var \PDO */
-    private $_db;
+    /** The user of {@link $_userId} */
+    private ?\Users\Entity $_user = null;
+    /** User Id which was set in {@link $_userId} */
+    private ?int $backedUserId = null;
+    /** The database */
+    private ?\PDO $_db = null;
 
     /** @var string Default domain name */
     private const DEFAULT_URI = 'http://localhost/';
@@ -81,7 +82,7 @@ abstract class IntegrationTest extends TestCase
     /**
      * Set the current User
      *
-     * @return IntegrationTest
+     * @return $this
      *
      * @throws Runtime
      * @throws NotFound
@@ -99,9 +100,9 @@ abstract class IntegrationTest extends TestCase
     /**
      * Set the Database
      *
-     * @use Env::getDb()
+     * @uses Env::getDb()
      *
-     * @return IntegrationTest
+     * @return $this
      *
      * @todo Use the DI...
      */
@@ -190,7 +191,7 @@ abstract class IntegrationTest extends TestCase
     /**
      * Anonymous test
      */
-    final public function unsetUserId()
+    final public function unsetUserId(): void
     {
         if ($this->_userId !== null) {
             $this->backedUserId = $this->_userId;
@@ -200,7 +201,7 @@ abstract class IntegrationTest extends TestCase
     /**
      * Reset the initial @link $user_id
      */
-    final public function resetUserId()
+    final public function resetUserId(): void
     {
         $this->_userId = $this->backedUserId;
         $this->backedUserId = null;

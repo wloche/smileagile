@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Auth\Acl;
@@ -52,12 +54,12 @@ class RoleTest extends UnitTest
     /**
      * Test Valid and Invalid Roles
      *
-     * @param string $role Tested role
+     * @param string|null $role Tested role
      * @param bool   $valid Is the tested role valid?
      */
     #[Test]
     #[DataProvider('rolesProvider')]
-    public function validAndInvalidRoles($role, $valid): void
+    public function validAndInvalidRoles(?string $role, bool $valid): void
     {
         try {
             $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
@@ -73,12 +75,12 @@ class RoleTest extends UnitTest
     /**
      * Test Valid and Invalid Roles
      *
-     * @param string $role Tested role
+     * @param string|null $role Tested role
      * @param bool   $valid Is the tested role valid?
      */
     #[Test]
     #[DataProvider('rolesProvider')]
-    public function runtimeRolesError($role, $valid): void
+    public function runtimeRolesError(?string $role, bool $valid): void
     {
         try {
             $entity = new Entity([self::USER_ID, $role]);
@@ -148,7 +150,6 @@ class RoleTest extends UnitTest
                 $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
             } catch (Exception $e) {
                 $this->fail("Role '$role' should be valid");
-                continue;
             }
 
             try {
@@ -184,7 +185,6 @@ class RoleTest extends UnitTest
                 $entity = new Entity(['user_id' => self::USER_ID, 'role' => $role]);
             } catch (Exception $e) {
                 $this->fail("Role '$role' should be valid");
-                continue;
             }
             $entities->addEntity($entity);
         }

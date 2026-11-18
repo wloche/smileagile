@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Core\Version;
@@ -47,13 +49,13 @@ class VersionTest extends UnitTest
      * Test valid versions
      *
      * @param string|array $tested   Tested Version
-     * @param string|array $expected Expected Version
+     * @param array $expected Expected Version
      *
      * @throws Runtime
      */
     #[Test]
     #[DataProvider('validVersionsProvider')]
-    public function validVersionFromString($tested, $expected): void
+    public function validVersionFromString(string|array $tested, array $expected): void
     {
         $version = new Version($tested);
         $this->assertEquals($expected, $version->toArray());
@@ -85,7 +87,7 @@ class VersionTest extends UnitTest
      */
     #[Test]
     #[DataProvider('invalidVersionsProvider')]
-    public function invalidVersionFromString($tested): void
+    public function invalidVersionFromString(string|array $tested): void
     {
         try {
             $version = new Version($tested);

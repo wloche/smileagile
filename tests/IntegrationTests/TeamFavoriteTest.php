@@ -27,8 +27,8 @@ use Tests\Core\IntegrationTest;
 class TeamFavoriteTest extends IntegrationTest
 {
 
-    /** @var int The admin (TEAMS.ADMIN) */
-    protected $_userId = 1;
+    /** The admin (TEAMS.ADMIN) */
+    protected ?int $_userId = 1;
 
     /** @var string Prefix of the fixtures */
     private const PREFIX = 'team-favorite-test-';

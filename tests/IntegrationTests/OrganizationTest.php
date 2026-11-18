@@ -35,8 +35,8 @@ class OrganizationTest extends IntegrationTest
     /** Generic Check Pages Are Accessible test */
     use CheckPagesAreAccessibleTrait;
 
-    /** @var int User Id to be used for the tests */
-    protected $_userId = 1;
+    /** User Id to be used for the tests */
+    protected ?int $_userId = 1;
 
     /** @var string Team name for tests */
     private const ORGANIZATION_NAME = 'OrgUnitTest';

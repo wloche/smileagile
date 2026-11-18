@@ -28,28 +28,28 @@ use Psr\Http\Message\RequestInterface;
 class HttpClient extends \GuzzleHttp\Client
 {
 
-    /** @var \Users\Entity */
-    private $_user;
-    /** @var PDO */
-    private $_db;
-    /** @var string */
-    private $_domainName = 'localhost';
-    /** @var string */
-    private $_testName = '';
+    /** The user signed in: none, a guest */
+    private ?\Users\Entity $_user = null;
+    /** The database: none, a guest */
+    private ?PDO $_db = null;
+    /** The host the JWT is issued for */
+    private string $_domainName = 'localhost';
+    /** The test's name, sent in a header (the coverage) */
+    private string $_testName = '';
 
-    /** @var CookieJar */
-    private $cookieJar;
+    /** The cookies of the last request: none before it */
+    private ?CookieJar $cookieJar = null;
 
     /**
      * Override the parent to add the JWT in the cookies
      *
      * @param string $method
-     * @param string $uri
+     * @param string|\Psr\Http\Message\UriInterface $uri Untyped, as Guzzle's (a child can't narrow it)
      * @param array $options
      *
      * @return PromiseInterface
      */
-    public function requestAsync($method, $uri = '', array $options = []): PromiseInterface
+    public function requestAsync(string $method, $uri = '', array $options = []): PromiseInterface
     {
         //+++ Duplicated code from the parent... :(
         $headers = $options['headers'] ?? [];
@@ -116,7 +116,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withDomainName(string $domainName): self
     {
-        $this->_domainName = parse_url($domainName, PHP_URL_HOST);
+        $this->_domainName = (string) parse_url($domainName, PHP_URL_HOST);
         return $this;
     }
 
@@ -135,7 +135,7 @@ class HttpClient extends \GuzzleHttp\Client
     /**
      * Generate and return the cookie containing the JWT
      *
-     * @use Jwt
+     * @uses Jwt
      *
      * @param $request RequestInterface
      *
