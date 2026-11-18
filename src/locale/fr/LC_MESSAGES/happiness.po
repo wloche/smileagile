@@ -2053,8 +2053,8 @@ msgid ""
 msgstr "Assure-toi que tes collègues ont coché <em>« %s »</em> dans leur profil, et que vous utilisez tous le même nom de domaine pour vos courriels."
 
 #: /tmp/cache/i18n/teams-shared.html.php:153 /tmp/cache/i18n/user.html.php:340
-msgid "I allow my peers to manage my teams"
-msgstr "J'autorise mes collègues à gérer mes équipes"
+msgid "I allow my peers to see my teams and join them"
+msgstr "J'autorise mes collègues à voir mes équipes et à les rejoindre"
 
 #: /tmp/cache/i18n/teams-shared.html.php:160
 msgid "There are no shared teams yet."

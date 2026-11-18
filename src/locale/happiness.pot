@@ -4385,7 +4385,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:740 /tmp/cache/i18n/user.html.php:363
-msgid "I allow my peers to manage my teams"
+msgid "I allow my peers to see my teams and join them"
 msgstr ""
 
 #: /tmp/cache/i18n/teams.html.php:746

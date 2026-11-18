@@ -94,6 +94,7 @@ class ApiController extends Api
      * @return Response
      *
      * @throws Conflict Another resource than the path's
+     * @throws Forbidden Another user's, by a user who neither owns the resource nor administers the teams
      * @throws Runtime
      * @throws BadRequest
      * @throws Range
@@ -113,6 +114,12 @@ class ApiController extends Api
         }
 
         $ownership = $this->checked(new Entity($parsedBody), $resource);
+
+        //--- A teammate the team is shared with (not an owner) adds only themselves; its owners and TEAMS.ADMIN, anyone
+        $loggedUserId = (int) $request->getAttribute('loggedUserId');
+        if ($ownership->getUserId() !== $loggedUserId && !$this->managesOwners($resource, $loggedUserId)) {
+            throw new Forbidden('Only your own ownership: you are not an owner of this resource');
+        }
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -304,6 +311,25 @@ class ApiController extends Api
         }
 
         return $ownership;
+    }
+
+    /**
+     * Can the user add or remove the resource's owners: one of its owners, or a TEAMS.ADMIN
+     *
+     * @param DatabaseEntity&MultiProprietaryInterface&ResourceInterface $resource
+     * @param int $userId
+     *
+     * @return bool
+     *
+     * @throws Range
+     */
+    private function managesOwners(DatabaseEntity&MultiProprietaryInterface&ResourceInterface $resource, int $userId): bool
+    {
+        if (in_array($userId, $resource->getOwners()->getUserIds($resource->getResourceId()), true)) {
+            return true;
+        }
+
+        return (new \Roles\Mapper($this->getModule('db')))->getByUserId($userId)->has(\Auth\Acl::ROLE_TEAMS_ADMIN);
     }
 
     /**
