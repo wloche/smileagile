@@ -1,6 +1,6 @@
 USE `team_happiness` ;
 
--- #978: social login (Google, then Apple and Microsoft). A user is identified by the provider's subject (`sub`),
+-- Social login (Google, then Apple and Microsoft). A user is identified by the provider's subject (`sub`),
 -- never by the email: an email can change, and be reused. One account per provider and per user.
 CREATE TABLE `team_happiness`.`user_identity` (
     `user_identity_id` INT NOT NULL AUTO_INCREMENT,

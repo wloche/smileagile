@@ -12,7 +12,7 @@ namespace McpServer\AccessLog;
 /**
  * Class Mapper
  *
- * The access log of the MCP server (#923), table `mcp_access_log`: f.e. every read of the vote comments.
+ * The access log of the MCP server, table `mcp_access_log`: f.e. every read of the vote comments.
  *
  * @package McpServer\AccessLog
  */
@@ -31,7 +31,7 @@ class Mapper extends \Core\Mapper
      * @param int $userId
      * @param string $tool
      * @param int|null $surveyId
-     * @param int|null $teamId Without a survey, f.e. a public chart link (#925)
+     * @param int|null $teamId Without a survey, f.e. a public chart link
      */
     public function log(int $apiTokenId, int $userId, string $tool, ?int $surveyId = null, ?int $teamId = null): void
     {

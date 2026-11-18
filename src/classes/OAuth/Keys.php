@@ -15,7 +15,7 @@ use Core\Exception\Env as EnvException;
 /**
  * Class Keys
  *
- * The secrets of the OAuth server (#926), as the other secrets: environment variables, mandatory in production.
+ * The secrets of the OAuth server, as the other secrets: environment variables, mandatory in production.
  * - `OAUTH_PRIVATE_KEY`: RSA private key signing the access tokens: **base64-encoded PEM on one line** (recommended:
  *   nothing between Elastic Beanstalk and PHP can alter it), or a PEM, `\n` accepted for the line breaks (but systemd,
  *   which hands the environment to php-fpm, turns a single `\n` into `n`: store `\\n` then)

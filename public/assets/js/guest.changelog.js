@@ -68,7 +68,7 @@ class Changelog {
     }
 
     /**
-     * The search: a ticket (`1081`, `#1081`: the entries linking it, highlighted) or words (the entries holding them
+     * The search: a ticket (`N`, `#N`: the entries linking it, highlighted) or words (the entries holding them
      * all, marked); only the matching entries and their releases shown, opened; the query read as text, never HTML
      *
      * @param {string} query

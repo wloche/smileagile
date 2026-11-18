@@ -21,7 +21,7 @@ use Slim\Views\Twig;
 /**
  * Class Resources
  *
- * The resources of the MCP server (#924):
+ * The resources of the MCP server:
  * - A team's morale chart, as a PNG image: the app's chart ({@see \Charts\Controller::drawGrid()}), same access as
  *   `/views/teams/{id}/chart`. Always PNG, the format AI clients display, also for a team whose chart is SVG.
  * - The guest documentation, as Markdown: the content of the app's pages, rendered by Twig then converted.

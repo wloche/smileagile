@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpCommentsTest
  *
- * The comments tool of the MCP server (#923): closed surveys only, never who wrote a comment, comments returned as
+ * The comments tool of the MCP server: closed surveys only, never who wrote a comment, comments returned as
  * untrusted data, each read logged.
  *
  * Fixtures, created in the database and deleted at the end: a team of user #1 with 2 teammates, a closed and

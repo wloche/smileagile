@@ -55,7 +55,7 @@ class HttpClient extends \GuzzleHttp\Client
         $headers = $options['headers'] ?? [];
         $body = $options['body'] ?? null;
         $version = $options['version'] ?? '1.1';
-        //--- Absolute, so the JWT is issued for the host, as a login does (the OAuth consent page checks it, #926)
+        //--- Absolute, so the JWT is issued for the host, as a login does (the OAuth consent page checks it)
         $absolute = $this->domainName !== '' ? Psr7\UriResolver::resolve(Psr7\Utils::uriFor('http://' . $this->domainName . '/'), Psr7\Utils::uriFor($uri)) : $uri;
         $request = new Psr7\Request($method, $absolute, $headers, $body, $version);
         //+++ Just to get the request!

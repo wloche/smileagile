@@ -15,7 +15,7 @@ use Mcp\Server\Builder;
 /**
  * Class Prompts
  *
- * The prompts of the MCP server (#924): ready-made requests, f.e. `/mcp__smileagile__prepare_retrospective` in
+ * The prompts of the MCP server: ready-made requests, f.e. `/mcp__smileagile__prepare_retrospective` in
  * Claude Code. A prompt fetches no data: it checks the team or organization can be read, then tells the assistant
  * which tools to call, so the tools' rules apply (access, aggregated results, comments as untrusted data).
  *

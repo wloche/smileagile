@@ -16,7 +16,7 @@ use Core\Exception\Runtime;
 /**
  * Class Mapper
  *
- * Personal access tokens (#921). The dates are compared in the database (`NOW()`), never in PHP.
+ * Personal access tokens. The dates are compared in the database (`NOW()`), never in PHP.
  *
  * @package ApiTokens
  */
@@ -147,7 +147,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * An OAuth consent that can be used (not revoked, not expired) (#926)
+     * An OAuth consent that can be used (not revoked, not expired)
      *
      * @param int $id
      * @param string $clientId The client of the access token: must be the consent's one
@@ -169,7 +169,7 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * The user's consent to a client (#926): the active one, updated, or a new one
+     * The user's consent to a client: the active one, updated, or a new one
      *
      * Its token value is random and never shown: only the OAuth tokens issued for it are usable.
      *

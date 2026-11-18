@@ -88,7 +88,7 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
-     * Show the MCP step by step doc: connect an AI assistant (#927)
+     * Show the MCP step by step doc: connect an AI assistant
      *
      * @param Request  $request
      * @param Response $response

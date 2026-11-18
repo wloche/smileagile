@@ -57,7 +57,7 @@ is often a stale page: hard reload.
   confirmed later by an administrator
 
 ## Code conventions
-- No ticket numbers in the code's comments or docblocks: the commits and the pull requests carry them
+- No ticket numbers in the code's comments or docblocks: the commits and the pull requests carry them (`tests/UnitTests/TicketNumbersTest.php` checks it)
 - Comments in the codebase's style: short, what and why, `//---` for a step
 - Templates' SEO: `layout.html` builds the title (50-60 characters with the brand), the description (160 at most), the
   canonical address and the sharing tags from `seo_label`, `og_description`, `og_include`, `og_page`;

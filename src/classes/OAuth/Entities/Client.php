@@ -16,7 +16,7 @@ use League\OAuth2\Server\Entities\Traits\EntityTrait;
 /**
  * Class Client
  *
- * A client registered dynamically (#926): public (no secret), authorization code with PKCE only.
+ * A client registered dynamically: public (no secret), authorization code with PKCE only.
  *
  * @package OAuth\Entities
  */

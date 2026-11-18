@@ -21,7 +21,7 @@ use Slim\Routing\RouteContext;
 /**
  * Class Controller
  *
- * OAuth 2.1 for the web connectors (#926), per the MCP authorization specification:
+ * OAuth 2.1 for the web connectors, per the MCP authorization specification:
  * - discovery: protected resource metadata (RFC 9728) and authorization server metadata (RFC 8414)
  * - dynamic client registration (RFC 7591): public clients, https or loopback redirect URIs, rate limited per IP
  * - authorization: login, then a consent page; authorization code with PKCE (S256 only)

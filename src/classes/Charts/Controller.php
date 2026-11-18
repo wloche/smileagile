@@ -68,7 +68,7 @@ class Controller extends \Core\Controller
             throw new Exception\Forbidden('Resource not allowed via this token');
         }
 
-        //--- Revoked or replaced (#916): only the team's stored token opens its chart
+        //--- Revoked or replaced: only the team's stored token opens its chart
         try {
             $stored = (new \Tokens\Mapper($this->getModule('db')))->getByTeam($resource->getId());
         } catch (Exception\NotFound $e) {
@@ -225,7 +225,7 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * Draw the chart of a team: its last closed surveys. Also used by the MCP server (#924).
+     * Draw the chart of a team: its last closed surveys. Also used by the MCP server (its chart resource).
      *
      * @param \PDO $db
      * @param \Teams\Entity $team

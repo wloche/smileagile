@@ -15,7 +15,7 @@ use Core\Exception\Range;
 /**
  * Class Entity
  *
- * Personal access token of a user, for the MCP server (#921). The token itself is never stored nor sent back after its
+ * Personal access token of a user, for the MCP server. The token itself is never stored nor sent back after its
  * creation: only its SHA-256 hash is stored (`token_hash`, never in {@see self::fields()}).
  *
  * @package ApiTokens
@@ -168,7 +168,7 @@ class Entity extends DatabaseEntity
     }
 
     /**
-     * The OAuth client of a consent (#926)
+     * The OAuth client of a consent
      *
      * @return string|null Null for a personal access token
      */

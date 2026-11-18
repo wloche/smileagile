@@ -1,6 +1,6 @@
 <?php
 /**
- * Prints a JWT for a user, built as the login does: DEV only, to test the API or the MCP server (#920)
+ * Prints a JWT for a user, built as the login does: DEV only, to test the API or the MCP server
  *
  * Usage, in the dev container:
  *   php scripts/source/mint-jwt.php <user_id>

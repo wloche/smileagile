@@ -23,8 +23,8 @@ use Slim\Routing\RouteContext;
 /**
  * Class McpAccessTokenMiddleware
  *
- * Authenticates the MCP server's routes (permission `mcp.canUse`) with a personal access token (#921),
- * `Authorization: Bearer sa_…`, or an OAuth access token (#926) issued for a consent, which is an `api_token` row too.
+ * Authenticates the MCP server's routes (permission `mcp.canUse`) with a personal access token,
+ * `Authorization: Bearer sa_…`, or an OAuth access token issued for a consent, which is an `api_token` row too.
  * Neither the login JWT nor the `token` cookie are accepted there.
  *
  * Checked on every request: the token exists, isn't revoked, isn't expired. Then, as the JWT middleware does, the
@@ -123,7 +123,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     }
 
     /**
-     * The consent of an OAuth access token (#926): signed with the OAuth key, not expired nor revoked, and its consent
+     * The consent of an OAuth access token: signed with the OAuth key, not expired nor revoked, and its consent
      * (`api_token`, for this client) still active
      *
      * @param ServerRequestInterface $request

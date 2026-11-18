@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class ApiTokenTest
  *
- * Personal access tokens (#921): the API to manage them, and the authentication of the MCP server (/mcp) with them.
+ * Personal access tokens: the API to manage them, and the authentication of the MCP server (/mcp) with them.
  *
  * @package Tests\IntegrationTests
  */

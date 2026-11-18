@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class OAuthTest
  *
- * OAuth 2.1 for the web connectors (#926), the whole flow as a client does it: discovery, registration, login and
+ * OAuth 2.1 for the web connectors, the whole flow as a client does it: discovery, registration, login and
  * consent, the code for tokens with PKCE, /mcp with the access token, refresh, revocation in My Profile.
  *
  * Fixtures: the clients registered here, named after this class, deleted at the end with their consents and tokens.

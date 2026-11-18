@@ -13,7 +13,7 @@ use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
 /**
- * Implements the routes for OAuth (#926): all public, at the root of the site as the specifications expect
+ * Implements the routes for OAuth: all public, at the root of the site as the specifications expect
  *
  * @package OAuth
  */

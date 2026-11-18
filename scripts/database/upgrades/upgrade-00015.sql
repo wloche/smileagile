@@ -1,6 +1,6 @@
 USE `team_happiness` ;
 
--- #921: personal access tokens (MCP server). Only the SHA-256 hash of a token is stored.
+-- Personal access tokens (MCP server). Only the SHA-256 hash of a token is stored.
 CREATE TABLE `team_happiness`.`api_token` (
     `api_token_id` INT NOT NULL AUTO_INCREMENT,
     `user_id` INT NOT NULL,

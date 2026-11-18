@@ -113,7 +113,7 @@ class OrganizationTest extends IntegrationTest
     }
 
     /**
-     * Test GET /organizations: only the organizations of the logged in user (#929)
+     * Test GET /organizations: only the organizations of the logged in user
      *
      * @param Entity $organization Created by user #1: user #2 is not the owner
      *
@@ -136,7 +136,7 @@ class OrganizationTest extends IntegrationTest
     }
 
     /**
-     * Test GET /organizations: ORGANIZATIONS.ADMIN gets all the organizations, not only the ones (s)he owns (#929)
+     * Test GET /organizations: ORGANIZATIONS.ADMIN gets all the organizations, not only the ones (s)he owns
      *
      * @param Entity $organization Created by user #1: user #2 is not the owner
      *

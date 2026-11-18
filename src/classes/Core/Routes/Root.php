@@ -67,7 +67,7 @@ class Root extends Abstracts
         $group->get('/health', HealthApiController::class . ':health')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
-        //*** MCP server (spike #920): JWT required, as for the other protected routes ***//
+        //*** MCP server: JWT required, as for the other protected routes ***//
         /* @uses McpController::handle() */
         $group->map(['GET', 'POST', 'DELETE'], '/mcp', McpController::class . ':handle')
             ->setArgument('permission', 'mcp.canUse');
