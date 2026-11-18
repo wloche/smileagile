@@ -251,7 +251,7 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
-     * A revoked link no longer opens the chart (#916)
+     * A revoked link no longer opens the chart
      *
      * @param Entity       $team
      * @param TokensEntity $token The revoked one
@@ -265,7 +265,7 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
-     * After a revoke and a new link, only the new one opens the chart (#916)
+     * After a revoke and a new link, only the new one opens the chart
      *
      * @param Entity       $team
      * @param TokensEntity $old The revoked one

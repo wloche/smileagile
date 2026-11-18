@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpResourcesPromptsTest
  *
- * The resources and prompts of the MCP server (#924): the team's chart (same image as the app, same access), the
+ * The resources and prompts of the MCP server: the team's chart (same image as the app, same access), the
  * documentation in Markdown, the prompts (team or organization by ID or name, access).
  *
  * Fixtures, created in the database and deleted at the end: teams of user #1, a PNG one with a closed survey (3 votes)

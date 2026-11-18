@@ -1,6 +1,6 @@
 USE `team_happiness` ;
 
--- #926: OAuth 2.1 for the web connectors (claude.ai, ChatGPT...)
+-- OAuth 2.1 for the web connectors (claude.ai, ChatGPT...)
 
 -- Clients registered dynamically (RFC 7591): public clients, no secret
 CREATE TABLE `team_happiness`.`oauth_client` (

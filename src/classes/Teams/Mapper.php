@@ -24,7 +24,7 @@ use \Core\Exception as CoreException;
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get all the teams: ROLE_TEAMS_ADMIN only (see Auth\ResourceFactory), never for the other users (#929)
+     * Get all the teams: ROLE_TEAMS_ADMIN only (see Auth\ResourceFactory), never for the other users
      *
      * The teams the admin owns come first, favorites first.
      *

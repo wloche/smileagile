@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpWriteToolsTest
  *
- * The write tools of the MCP server (#925): only for a `write` token, MCP hints, same permissions as the app, logged;
+ * The write tools of the MCP server: only for a `write` token, MCP hints, same permissions as the app, logged;
  * the surveys and the public chart link.
  *
  * Fixtures, created in the database and deleted at the end: two teams of user #1, one with a naming pattern
@@ -252,7 +252,7 @@ class McpWriteToolsTest extends IntegrationTest
     }
 
     /**
-     * The public chart link: created once, opens the chart without logging in; revoked, it no longer does (#916); logged
+     * The public chart link: created once, opens the chart without logging in; revoked, it no longer does; logged
      *
      * @param array $fixtures
      */
@@ -282,7 +282,7 @@ class McpWriteToolsTest extends IntegrationTest
         $revoked = $this->callTool($token, $session, 'revoke_chart_link', ['team_id' => $teamId]);
         $this->assertTrue($revoked['data']['revoked']);
         $this->assertNull(self::chartToken($teamId));
-        $this->assertEquals(403, self::open($url)[0], 'Revoked (#916)');
+        $this->assertEquals(403, self::open($url)[0], 'Revoked');
         $this->assertFalse($this->callTool($token, $session, 'revoke_chart_link', ['team_id' => $teamId])['data']['revoked'], 'Idempotent');
 
         //--- Logged when changed, with the team

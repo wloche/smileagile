@@ -1,5 +1,5 @@
 /**
- * Personal access tokens of the logged in user, for the MCP server (#921)
+ * Personal access tokens of the logged in user, for the MCP server
  *
  * The token value is only shown once, right after its creation.
  *
@@ -68,7 +68,7 @@ class ApiTokens {
             $("<tr>")
                 .append($("<td>").text(token.name))
                 .append($("<td>").append(token.is_oauth
-                    ? $("<span>").text(that.label("oauth")) // An OAuth consent (#926): no token value
+                    ? $("<span>").text(that.label("oauth")) // An OAuth consent: no token value
                     : $("<code>").text(token.token_prefix + "…")))
                 .append($("<td>").text(that.label(token.scope)))
                 .append($("<td>").append(status))

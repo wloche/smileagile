@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpReadOnlyToolsTest
  *
- * The read-only tools of the MCP server (#922): data, access rules (another user, admin roles), no per-person data.
+ * The read-only tools of the MCP server: data, access rules (another user, admin roles), no per-person data.
  *
  * Fixtures, created in the database and deleted at the end: a team of user #1 with a closed survey (3 votes, with
  * comments) and an open survey (2 votes), and an organization of user #1 with this team.
@@ -214,7 +214,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $this->assertEquals(3, $results['data']['votes']);
         $this->assertEquals(4.33, $results['data']['average']);
         $this->assertEquals([0, 0, 0, 0, 2, 1], array_column($results['data']['distribution'], 'votes', 'happiness'));
-        $this->assertStringNotContainsString(self::COMMENT, $results['text'], 'No comments (#923)');
+        $this->assertStringNotContainsString(self::COMMENT, $results['text'], 'No comments: get_survey_comments only');
         $this->assertStringNotContainsString('teammate', $results['text'], 'No per-person data');
 
         //--- Open survey: no results, only the participation
@@ -308,7 +308,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
     }
 
     /**
-     * TEAMS.ADMIN and ORGANIZATIONS.ADMIN read what they don't own, as in the app (#929)
+     * TEAMS.ADMIN and ORGANIZATIONS.ADMIN read what they don't own, as in the app
      *
      * @param array $fixtures
      */

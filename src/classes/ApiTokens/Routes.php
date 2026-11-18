@@ -12,7 +12,7 @@ use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
 /**
- * Implements the routes for ApiTokens: the personal access tokens of the logged in user (#921)
+ * Implements the routes for ApiTokens: the personal access tokens of the logged in user
  *
  * @package ApiTokens
  */

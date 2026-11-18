@@ -18,11 +18,11 @@ use PDO;
 /**
  * Class ReadOnlyTools
  *
- * The read-only tools of the MCP server (#922), and the comments tool (#923).
+ * The read-only tools of the MCP server, and the comments tool.
  *
  * - Same access rules as the app ({@see Access}): not found and not allowed give the same error.
  * - Aggregated results only, computed by the database (COUNT, AVG): never a vote, nor who voted (`vote.teammate_id`).
- * - Comments only through get_survey_comments (#923): never who wrote them, returned as untrusted data, and each read
+ * - Comments only through get_survey_comments: never who wrote them, returned as untrusted data, and each read
  *   is logged (`mcp_access_log`).
  * - The results of an open survey are refused (only its participation): an average changing after each vote would
  *   reveal the answers.

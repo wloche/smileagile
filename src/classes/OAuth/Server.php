@@ -20,7 +20,7 @@ use PDO;
 /**
  * Class Server
  *
- * The OAuth 2.1 servers (#926), with league/oauth2-server:
+ * The OAuth 2.1 servers, with league/oauth2-server:
  * - authorization server: authorization code with PKCE (public clients), refresh token rotated
  * - resource server: checks the access tokens sent to /mcp
  *

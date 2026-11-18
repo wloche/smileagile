@@ -21,7 +21,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 /**
  * Class ApiController
  *
- * Personal access tokens of the logged in user (#921), for the MCP server.
+ * Personal access tokens of the logged in user, for the MCP server.
  *
  * @package ApiTokens
  */

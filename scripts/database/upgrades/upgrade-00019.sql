@@ -1,6 +1,6 @@
 USE `team_happiness` ;
 
--- #966: the database to utf8mb4 (utf8mb4_unicode_ci, as database.sql), repairing the double-encoded text.
+-- The database to utf8mb4 (utf8mb4_unicode_ci, as database.sql), repairing the double-encoded text.
 --
 -- Production was latin1. Before PHP 8.4 the connection was latin1 too: UTF-8 text went in as raw bytes (one latin1
 -- character per byte) and came back the same way. Since PHP 8.4 the connection is utf8mb4, so MySQL converts: those

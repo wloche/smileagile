@@ -16,7 +16,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 /**
  * Class ApiController
  *
- * The access log of the MCP server (#923), for the site administrators.
+ * The access log of the MCP server, for the site administrators.
  *
  * @package McpServer\AccessLog
  */

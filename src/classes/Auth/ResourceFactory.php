@@ -58,7 +58,7 @@ class ResourceFactory
                 if ($id !== null) {
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
-                    //--- TEAMS.ADMIN can edit any team: lists them all; the others, their own teams only (#929)
+                    //--- TEAMS.ADMIN can edit any team: lists them all; the others, their own teams only
                     $entities = $this->hasRole((int) $userId, Acl::ROLE_TEAMS_ADMIN)
                         ? $mapper->getAll((int) $userId)
                         : $mapper->getByUserId((int) $userId);
@@ -83,7 +83,7 @@ class ResourceFactory
                 if ($id !== null) {
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
-                    //--- ORGANIZATIONS.ADMIN can edit any organization: lists them all; the others, their own only (#929)
+                    //--- ORGANIZATIONS.ADMIN can edit any organization: lists them all; the others, their own only
                     $entities = $this->hasRole((int) $userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
                         ? $mapper->getAll()
                         : $mapper->getByUserId((int) $userId);

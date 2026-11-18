@@ -1,7 +1,7 @@
 <?php
 /**
- * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[Unreleased]`, `[1.6.x]`) and its
- * issues (`[#1071]`) are links on GitHub
+ * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[Unreleased]`, `[X.Y.x]`) and its
+ * issues (`[#N]`) are links on GitHub
  *
  * - `[Unreleased]`: compared from the last tag to HEAD, what's merged since
  * - A series `[X.Y.x]`: compared from the previous series' last tag to its own last tag; tagged, but the previous

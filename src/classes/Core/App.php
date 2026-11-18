@@ -99,7 +99,7 @@ class App
             [ new \Auth\RequestAclRule() ]
         ));
 
-        //--- MCP server (/mcp): personal access tokens only, checked before the JWT middleware (#921)
+        //--- MCP server (/mcp): personal access tokens only, checked before the JWT middleware
         $app->addMiddleware(new \Auth\McpAccessTokenMiddleware($container));
 
         //--- JWT missing or invalid: JSON for the API, login page for the views
@@ -116,7 +116,7 @@ class App
                 }
 
                 if ($uri->getPath() === '/mcp') {
-                    //--- MCP request => JSON, and where to get a token: OAuth discovery (#926)
+                    //--- MCP request => JSON, and where to get a token: OAuth discovery
                     return $response
                         ->withHeader('Content-Type', 'application/json')
                         ->withHeader('WWW-Authenticate', 'Bearer resource_metadata="'

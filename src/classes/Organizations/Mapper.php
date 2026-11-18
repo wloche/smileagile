@@ -24,7 +24,7 @@ use \Core\Exception\Range;
 class Mapper extends \Core\Mapper
 {
     /**
-     * Get all the organizations: ROLE_ORGANIZATIONS_ADMIN only (see Auth\ResourceFactory), never for the other users (#929)
+     * Get all the organizations: ROLE_ORGANIZATIONS_ADMIN only (see Auth\ResourceFactory), never for the other users
      *
      * @return Entities
      *

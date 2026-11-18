@@ -148,7 +148,7 @@ class TeamTest extends IntegrationTest
     }
 
     /**
-     * Test GET /teams: only the teams of the logged in user (#929)
+     * Test GET /teams: only the teams of the logged in user
      *
      * @param Entity $team Created by user #1: user #2 is not an owner
      *
@@ -178,7 +178,7 @@ class TeamTest extends IntegrationTest
     }
 
     /**
-     * Test GET /teams: TEAMS.ADMIN gets all the teams, not only the ones (s)he owns (#929)
+     * Test GET /teams: TEAMS.ADMIN gets all the teams, not only the ones (s)he owns
      *
      * The role is given to user #2 for this test only, and always removed.
      *

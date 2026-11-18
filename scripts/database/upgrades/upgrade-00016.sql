@@ -1,6 +1,6 @@
 USE `team_happiness` ;
 
--- #923: access log of the MCP server, f.e. every read of the vote comments
+-- The access log of the MCP server, f.e. every read of the vote comments
 CREATE TABLE `team_happiness`.`mcp_access_log` (
     `mcp_access_log_id` INT NOT NULL AUTO_INCREMENT,
     `api_token_id` INT NOT NULL,

@@ -42,7 +42,7 @@ class ApiController extends \Core\Controller\Api
      */
     public function getAll(Request $request, Response $response): Response
     {
-        //--- The user's own teams, as loaded and checked by the ACL (Auth\ResourceFactory), never all the teams (#929)
+        //--- The user's own teams, as loaded and checked by the ACL (Auth\ResourceFactory), never all the teams
         $resource = $request->getAttribute('resource');
 
         $res = [];

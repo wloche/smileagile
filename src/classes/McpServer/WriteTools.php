@@ -20,7 +20,7 @@ use Psr\Http\Message\ServerRequestInterface;
 /**
  * Class WriteTools
  *
- * The write tools of the MCP server (#925), for a personal access token with the `write` scope only: they are not
+ * The write tools of the MCP server, for a personal access token with the `write` scope only: they are not
  * even listed for a `read` token, and each tool checks the scope again.
  *
  * - Same permissions as the app ({@see Access}): `teams.surveys.canCreateOwn` to create a survey,
