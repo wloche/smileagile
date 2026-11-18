@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use GuzzleHttp\Client as HttpClient;
@@ -38,7 +40,7 @@ class HealthTest extends IntegrationTest
         $this->assertEquals('text/html; charset=UTF-8', $contentType);
 
         //--- The home's title: the brand, then the headline
-        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . ': ', $response->getBody());
+        $this->assertStringContainsStringIgnoringCase('<title>' . \Core\Env::getName() . ': ', (string) $response->getBody());
     }
 
     /**
@@ -59,7 +61,7 @@ class HealthTest extends IntegrationTest
         $contentType = $response->getHeaders()['Content-Type'][0];
         $this->assertEquals('application/json', $contentType);
 
-        $body = @json_decode($response->getBody());
+        $body = @json_decode((string) $response->getBody());
         $this->assertIsObject($body, 'Response should be a valid JSON');
 
         //--- app

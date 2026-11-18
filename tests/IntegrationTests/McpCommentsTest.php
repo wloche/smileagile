@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Auth\Acl;
@@ -383,7 +385,7 @@ class McpCommentsTest extends IntegrationTest
         $response = $this->getHttp()->get('/api/mcp/access-logs', ['query' => $query]);
         $this->assertEquals(200, $response->getStatusCode());
 
-        return json_decode($response->getBody(), true);
+        return json_decode((string) $response->getBody(), true);
     }
 
     /**

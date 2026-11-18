@@ -4,6 +4,8 @@
  *
  * Generic Check that Pages Are Accessible test
  */
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Env;
@@ -26,7 +28,7 @@ use PHPUnit\Framework\Attributes\Test;
  *     // Generic Check Pages Are Accessible test
  *     use CheckPagesAreAccessibleTrait;
  *     // @var string[][] Accessible Pages
- *     private const ACCESSIBLE_PAGES_PROVIDER = [
+ *     protected const ACCESSIBLE_PAGES_PROVIDER = [
  *         ['/views/guest/documentation'],
  *         ['/views/teams', true],            // Protected page
  *         ['/views/teams', false, true],     // Should pass with current user_id
@@ -97,15 +99,15 @@ trait CheckPagesAreAccessibleTrait
             $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
             //--- Checks the service name is in the title
-            $this->assertMatchesRegularExpression('/<title>.*' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertMatchesRegularExpression('/<title>.*' . Env::getName() . '.*<\/title>/i', (string) $response->getBody());
             //--- Checks the service name is NOT TWICE in the title
-            $this->assertDoesNotMatchRegularExpression('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', $response->getBody());
+            $this->assertDoesNotMatchRegularExpression('/<title>.*' . Env::getName() . '.+' . Env::getName() . '.*<\/title>/i', (string) $response->getBody());
 
             if (strpos($url, '/auth') === false) {
-                $this->assertDoesNotMatchRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertDoesNotMatchRegularExpression('/<title>.*Authentication.*<\/title>/i', (string) $response->getBody());
             } else {
                 //--- Auth page requested!
-                $this->assertMatchesRegularExpression('/<title>.*Authentication.*<\/title>/i', $response->getBody());
+                $this->assertMatchesRegularExpression('/<title>.*Authentication.*<\/title>/i', (string) $response->getBody());
             }
         }
 

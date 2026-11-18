@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use GuzzleHttp\Client;
@@ -20,7 +22,7 @@ trait McpClientTrait
 {
 
     /** @var string MCP protocol version of the tests */
-    private static $mcpProtocolVersion = '2025-11-25';
+    private static string $mcpProtocolVersion = '2025-11-25';
 
     /**
      * Create a personal access token for the current user (via the API)
@@ -35,7 +37,7 @@ trait McpClientTrait
         $response = $this->getHttp()->post('/api/users/current/tokens', ['json' => ['name' => $name, 'scope' => $scope]]);
         $this->assertEquals(201, $response->getStatusCode());
 
-        return json_decode($response->getBody(), true);
+        return json_decode((string) $response->getBody(), true);
     }
 
     /**
@@ -91,7 +93,7 @@ trait McpClientTrait
         ], $sessionId);
         $this->assertEquals(200, $response->getStatusCode());
 
-        return json_decode($response->getBody(), true);
+        return json_decode((string) $response->getBody(), true);
     }
 
     /**

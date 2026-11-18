@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Tests\Core\IntegrationTest;
@@ -21,8 +23,8 @@ class LocalesTest extends IntegrationTest
     /** Generic Check Pages Are Accessible test */
     use CheckPagesAreAccessibleTrait;
 
-    /** @var string[] Accessible Pages */
-    private const ACCESSIBLE_PAGES_PROVIDER = [
+    /** @var array<array{string, bool}> Accessible Pages: read by CheckPagesAreAccessibleTrait (reflection) */
+    protected const ACCESSIBLE_PAGES_PROVIDER = [
         ['/api/locales', true],
     ];
 
@@ -41,7 +43,7 @@ class LocalesTest extends IntegrationTest
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }

@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Auth\Acl;
@@ -105,7 +107,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
             'jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize',
             'params'  => ['protocolVersion' => self::$mcpProtocolVersion, 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => self::NAME, 'version' => '0']],
         ]);
-        $result = json_decode($response->getBody(), true)['result'];
+        $result = json_decode((string) $response->getBody(), true)['result'];
         $info = $result['serverInfo'];
 
         $this->assertEquals([\McpServer\Controller::TITLE, \McpServer\Controller::DESCRIPTION, Env::getVersion()], [$info['title'], $info['description'], $info['version']]);

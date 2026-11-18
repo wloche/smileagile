@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Env;
@@ -144,7 +146,7 @@ class DeactivationTest extends IntegrationTest
         ]);
         $this->assertEquals(201, $response->getStatusCode());
 
-        return json_decode($response->getBody(), true)['token'];
+        return json_decode((string) $response->getBody(), true)['token'];
     }
 
     /**

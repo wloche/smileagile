@@ -4,6 +4,8 @@
  *
  * The administrators told about a new account (Users\NewAccountNotice), as the app logs it
  */
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 /**

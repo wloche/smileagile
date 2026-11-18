@@ -109,18 +109,6 @@ parameters:
 			path: tests/IntegrationTests/CleanupTest.php
 
 		-
-			message: '#^Constant Tests\\IntegrationTests\\LocalesTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
-			identifier: classConstant.unused
-			count: 1
-			path: tests/IntegrationTests/LocalesTest.php
-
-		-
-			message: '#^PHPDoc tag @var for constant Tests\\IntegrationTests\\LocalesTest\:\:ACCESSIBLE_PAGES_PROVIDER with type array\<string\> is incompatible with value array\{array\{''/api/locales'', true\}\}\.$#'
-			identifier: classConstant.phpDocType
-			count: 1
-			path: tests/IntegrationTests/LocalesTest.php
-
-		-
 			message: '#^Constant Tests\\IntegrationTests\\OrganizationTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
 			identifier: classConstant.unused
 			count: 1
@@ -143,12 +131,6 @@ parameters:
 			identifier: classConstant.phpDocType
 			count: 1
 			path: tests/IntegrationTests/OrganizationTest.php
-
-		-
-			message: '#^Constant Tests\\IntegrationTests\\PublicPagesTest\:\:ACCESSIBLE_PAGES_PROVIDER is unused\.$#'
-			identifier: classConstant.unused
-			count: 1
-			path: tests/IntegrationTests/PublicPagesTest.php
 
 		-
 			message: '#^Dead catch \- GuzzleHttp\\Exception\\BadResponseException is never thrown in the try block\.$#'
