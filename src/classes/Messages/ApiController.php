@@ -99,7 +99,7 @@ class ApiController extends Api
         $parsedBody = \Core\Request::getParsedObject($request);
         unset($parsedBody['message_id']);
 
-        $message = (new Entity([], true))->fromArray($parsedBody);
+        $message = Entity::factory()->fromArray($parsedBody);
         $message->setOwnerId((int) $request->getAttribute('loggedUserId'));
 
         try {

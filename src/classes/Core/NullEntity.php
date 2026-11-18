@@ -30,10 +30,14 @@ class NullEntity extends DatabaseEntity implements ResourceInterface, Proprietar
      * and create the class
      *
      * @param array<mixed> $data None: a null entity has no attributes
+     * @param bool $empty Its data not checked
      * @throws Range
      */
-    public function __construct(array $data)
+    public function __construct(array $data, bool $empty = false)
     {
+        if ($empty) {
+            return;
+        }
         if (count($data)) {
             throw new Range(__CLASS__ . ' should not have any attributes');
         }
