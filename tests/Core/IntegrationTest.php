@@ -82,18 +82,19 @@ abstract class IntegrationTest extends TestCase
     /**
      * Set the current User
      *
-     * @return \Users\Entity The user set
+     * @return $this
      *
      * @throws Runtime
      * @throws NotFound
      * @throws Range
      */
-    private function _setUser(): \Users\Entity
+    private function _setUser(): self
     {
         if (!$this->_userId || $this->_db === null) {
             throw new Runtime('UserId or DB not set yet');
         }
-        return $this->_user = (new \Users\Mapper($this->_db))->getById($this->_userId);
+        $this->_user = (new \Users\Mapper($this->_db))->getById($this->_userId);
+        return $this;
     }
 
     /**
@@ -101,7 +102,7 @@ abstract class IntegrationTest extends TestCase
      *
      * @uses Env::getDb()
      *
-     * @return IntegrationTest
+     * @return $this
      *
      * @todo Use the DI...
      */
@@ -174,10 +175,12 @@ abstract class IntegrationTest extends TestCase
                 ->withTest($this);
 
             if ($this->_user === null && $this->_userId !== null) {
-                $this->_setDb();
+                $this
+                    ->_setDb()
+                    ->_setUser();
 
                 return $this->_http
-                    ->withUser($this->_setUser())
+                    ->withUser($this->_user)
                     ->withDb($this->_db);
             }
         }
