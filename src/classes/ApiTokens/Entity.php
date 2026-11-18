@@ -16,7 +16,7 @@ use Core\Exception\Range;
  * Class Entity
  *
  * Personal access token of a user, for the MCP server (#921). The token itself is never stored nor sent back after its
- * creation: only its SHA-256 hash is stored (`token_hash`, never in {@see self::_toArray()}).
+ * creation: only its SHA-256 hash is stored (`token_hash`, never in {@see self::fields()}).
  *
  * @package ApiTokens
  */
@@ -205,7 +205,7 @@ class Entity extends DatabaseEntity
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         return
             array_merge(

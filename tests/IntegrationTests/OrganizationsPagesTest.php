@@ -26,7 +26,7 @@ use Tests\Core\IntegrationTest;
 class OrganizationsPagesTest extends IntegrationTest
 {
     /** The organization's owner (the tests' user) */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string The fixtures' names */
     private const PREFIX = 'organizations-pages-test-';
@@ -58,14 +58,14 @@ class OrganizationsPagesTest extends IntegrationTest
         self::deleteFixtures();
         $db = Env::getDb();
         $db->prepare("INSERT INTO organization (user_id, uuid, name, day_shift, aggregated_weeks) VALUES (:user, UUID(), :name, 0, 1)")
-            ->execute(['user' => $this->_userId, 'name' => self::PREFIX . 'org']);
+            ->execute(['user' => $this->userId, 'name' => self::PREFIX . 'org']);
         $organizationId = (int) $db->lastInsertId();
 
         foreach (['big' => [4, 5], 'small' => [0, 1], 'medium' => [2, 3]] as $name => [$score, $votes]) {
             $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . $name]);
             $teamId = (int) $db->lastInsertId();
             $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user, 'teams', :team)")
-                ->execute(['user' => $this->_userId, 'team' => $teamId]);
+                ->execute(['user' => $this->userId, 'team' => $teamId]);
             $db->prepare("INSERT INTO organization_team (organization_id, team_id) VALUES (:org, :team)")
                 ->execute(['org' => $organizationId, 'team' => $teamId]);
             $db->prepare("INSERT INTO survey (uuid, name, is_anonymous, is_closed, team_id, valid_from) VALUES (UUID(), :name, 1, 1, :team, '2026-10-07')")
@@ -136,7 +136,7 @@ class OrganizationsPagesTest extends IntegrationTest
             ->execute(['user' => $ownerId, 'name' => self::PREFIX . 'theirs']);
         $organizationId = (int) $db->lastInsertId();
 
-        $html = $this->withTemporaryRoles($this->_userId, [\Auth\Acl::ROLE_ORGANIZATIONS_ADMIN], fn () =>
+        $html = $this->withTemporaryRoles($this->userId, [\Auth\Acl::ROLE_ORGANIZATIONS_ADMIN], fn () =>
             (string) $this->getHttp()->get('/views/organizations?lang=en')->getBody());
 
         $administered = substr($html, (int) strpos($html, 'for="organizations-administered"'));

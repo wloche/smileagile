@@ -160,7 +160,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
 
         switch ($k) {
             case 'value':
-                $this->setValue(self::_text($v, 'value'));
+                $this->setValue(self::text($v, 'value'));
                 break;
             default:
                 throw new NotImplemented(__METHOD__ . "($k): column not supported");
@@ -170,7 +170,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         return
             array_merge(
@@ -207,7 +207,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
         $newEntity
             ->setDomain($values['domain'])
             ->setKey($values['key'])
-            ->setValue(self::_text($values['value'] ?? '', 'value'))
+            ->setValue(self::text($values['value'] ?? '', 'value'))
         ;
 
         return $newEntity;
@@ -222,7 +222,7 @@ class Entity extends DatabaseEntity implements ResourceInterface
      *
      * @throws Range An array, an object, null
      */
-    private static function _text(mixed $value, string $name): string
+    private static function text(mixed $value, string $name): string
     {
         if (!is_scalar($value)) {
             throw new Range("\"$name\" must be a text, a number or a boolean");

@@ -28,7 +28,7 @@ class DirectoryReviewerDataTest extends IntegrationTest
 {
 
     /** A site administrator */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int A Scrum Master, no site administrator */
     private const USER_2 = 2;
@@ -109,7 +109,7 @@ class DirectoryReviewerDataTest extends IntegrationTest
     public function resetRefused(): void
     {
         self::addAsTheReviewer();
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
 
         $status = $this->withTemporaryRoles(
             self::USER_2,
@@ -229,7 +229,7 @@ class DirectoryReviewerDataTest extends IntegrationTest
     #[Test]
     public function usersPageWithoutTheBox(): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $page = $this->withTemporaryRoles(
             self::USER_2,
             [Acl::ROLE_USERS_ADMIN],

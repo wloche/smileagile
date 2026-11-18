@@ -36,7 +36,7 @@ class DeactivationTest extends IntegrationTest
     use McpClientTrait;
 
     /** The admin: deactivates the account */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Prefix of the fixtures' emails */
     private const PREFIX = 'deactivation-test-';
@@ -110,8 +110,8 @@ class DeactivationTest extends IntegrationTest
     #[Test]
     public function notOneself(): void
     {
-        $this->assertEquals(422, $this->setActive($this->_userId, false)->getStatusCode());
-        $this->assertTrue((new \Users\Mapper(Env::getDb()))->isActive($this->_userId));
+        $this->assertEquals(422, $this->setActive($this->userId, false)->getStatusCode());
+        $this->assertTrue((new \Users\Mapper(Env::getDb()))->isActive($this->userId));
     }
 
     /**

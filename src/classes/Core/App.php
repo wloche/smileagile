@@ -36,9 +36,9 @@ use Psr\Http\Server\RequestHandlerInterface;
 class App
 {
     /** Instance of the Slim application */
-    private \Slim\App $_app;
+    private \Slim\App $app;
     /** Singleton: the Slim application */
-    private static ?\Slim\App $_instance = null;
+    private static ?\Slim\App $instance = null;
 
     /**
      * App constructor
@@ -91,7 +91,7 @@ class App
         $app->addMiddleware($authAclMiddleware);
         $app->addMiddleware(new \Core\ResourcesMiddleware($container));
 
-        $this->_setRoutes($app);
+        $this->setRoutes($app);
 
         $app->addMiddleware(new JwtAuthentication(
             new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
@@ -174,8 +174,8 @@ class App
         //--- First: only the requests through CloudFront, in production
         $app->addMiddleware(Middleware\OriginVerify::fromEnv());
 
-        $this->_app = $app;
-        self::$_instance = $app;
+        $this->app = $app;
+        self::$instance = $app;
     }
 
     /**
@@ -183,7 +183,7 @@ class App
      *
      * @param \Slim\App $app
      */
-    private function _setRoutes(\Slim\App $app): void
+    private function setRoutes(\Slim\App $app): void
     {
         $app->group('', Routes\Root::class . ':views');
         $app->group('', \OAuth\Routes::class . ':views');
@@ -220,7 +220,7 @@ class App
      */
     public function get(): \Slim\App
     {
-        return $this->_app;
+        return $this->app;
     }
 
     /**
@@ -229,10 +229,10 @@ class App
      */
     public static function getInstance(): \Slim\App
     {
-        if (self::$_instance === null) {
+        if (self::$instance === null) {
             new self();
         }
-        return self::$_instance;
+        return self::$instance;
     }
 
 }

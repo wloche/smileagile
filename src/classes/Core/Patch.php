@@ -130,7 +130,7 @@ class Patch extends Entity
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true): array
+    protected function fields($includeKey = true): array
     {
         return [
             'op'    => $this->getOp(),

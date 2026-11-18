@@ -35,7 +35,7 @@ class UserTest extends IntegrationTest
     use NewAccountLogTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var array<array{0: string, 1: bool, 2?: bool}> Accessible Pages: read by CheckPagesAreAccessibleTrait (reflection) */
     protected const ACCESSIBLE_PAGES_PROVIDER = [
@@ -502,7 +502,7 @@ class UserTest extends IntegrationTest
     public function patchTheme(string $op, string $path, string $value, int $status, Entity $user): void
     {
         $this->unsetUserId();
-        $this->_userId = $user->getUserId();
+        $this->userId = $user->getUserId();
 
         $client = $this->getHttp();
         try {
@@ -549,7 +549,7 @@ class UserTest extends IntegrationTest
     public function logout(Entity $user): void
     {
         $this->unsetUserId();
-        $this->_userId = $user->getUserId();
+        $this->userId = $user->getUserId();
 
         $client = $this->getHttp();
         try {
@@ -627,7 +627,7 @@ class UserTest extends IntegrationTest
     public function deleteUserFailsDueToPermissions(Entity $user): void
     {
         $this->unsetUserId();
-        $this->_userId = $user->getUserId();
+        $this->userId = $user->getUserId();
 
         try {
             $response = $this->getHttp()->delete('/api/users/' . $user->getId());

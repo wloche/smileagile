@@ -103,7 +103,7 @@ class Controller extends \Core\Controller
         $limits = new \Users\Limits($this->getModule('db'));
         $limits->check($userId, \Users\Limits::SURVEY);
 
-        $survey = new Entity(['team_id' => $team->getTeamId()] + self::_surveyFields($request));
+        $survey = new Entity(['team_id' => $team->getTeamId()] + self::surveyFields($request));
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -250,7 +250,7 @@ class Controller extends \Core\Controller
      *
      * @throws \Core\Exception\BadRequest Not a JSON body
      */
-    private static function _surveyFields(Request $request): array
+    private static function surveyFields(Request $request): array
     {
         $parsedBody = \Core\Request::getParsedBody($request);
         if (!is_array($parsedBody)) {

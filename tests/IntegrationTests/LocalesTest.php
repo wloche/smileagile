@@ -29,7 +29,7 @@ class LocalesTest extends IntegrationTest
     ];
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /**
      * Test GET /api/locales

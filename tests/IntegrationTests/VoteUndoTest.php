@@ -27,7 +27,7 @@ class VoteUndoTest extends IntegrationTest
 {
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /**
      * Initiate Surveys testing by creating a team

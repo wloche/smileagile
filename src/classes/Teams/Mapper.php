@@ -44,7 +44,7 @@ class Mapper extends \Core\Mapper
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['user_id' => $user_id, 'resource' => 'teams']);
-        return $this->_hydrate($stmt);
+        return $this->hydrate($stmt);
     }
 
     /**
@@ -67,7 +67,7 @@ class Mapper extends \Core\Mapper
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['user_id' => $user_id, 'resource' => 'teams']);
-        return $this->_hydrate($stmt);
+        return $this->hydrate($stmt);
     }
 
     /**
@@ -96,7 +96,7 @@ class Mapper extends \Core\Mapper
         }
 
         try {
-            return $this->_hydrate($stmt, true);
+            return $this->hydrate($stmt, true);
         } catch (NotFound $e) {
             throw new NotFound("Team id='$team_id' does not exist");
         }
@@ -133,7 +133,7 @@ class Mapper extends \Core\Mapper
         $stmt = $this->db->prepare($sql);
         $stmt->execute(['user_id' => $user->getId(), 'domain_name' => '%@' . $user->getDomainName()]);
 
-        return $this->_hydrate($stmt);
+        return $this->hydrate($stmt);
     }
 
     /**
@@ -281,7 +281,7 @@ class Mapper extends \Core\Mapper
      * @throws Range
      * @throws Runtime
      */
-    private function _hydrate(\PDOStatement $stmt, bool $singleton = false): Entity|Entities
+    private function hydrate(\PDOStatement $stmt, bool $singleton = false): Entity|Entities
     {
         $entities = new Entities();
 

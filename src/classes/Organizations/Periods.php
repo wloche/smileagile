@@ -23,10 +23,10 @@ use Core\Locale;
 final class Periods
 {
     /** Days subtracted from a survey's date before its week is taken */
-    private int $_dayShift;
+    private int $dayShift;
 
     /** Weeks per period */
-    private int $_weeks;
+    private int $weeks;
 
     /**
      * @param int $dayShift
@@ -34,8 +34,8 @@ final class Periods
      */
     public function __construct(int $dayShift, int $aggregatedWeeks)
     {
-        $this->_dayShift = max(0, $dayShift);
-        $this->_weeks = max(1, $aggregatedWeeks);
+        $this->dayShift = max(0, $dayShift);
+        $this->weeks = max(1, $aggregatedWeeks);
     }
 
     /**
@@ -59,9 +59,9 @@ final class Periods
      */
     public function key(string $date): string
     {
-        $shifted = (new \DateTimeImmutable(substr($date, 0, 10)))->modify('-' . $this->_dayShift . ' days');
+        $shifted = (new \DateTimeImmutable(substr($date, 0, 10)))->modify('-' . $this->dayShift . ' days');
         $week = (int) $shifted->format('W');
-        $week = intdiv($week - 1, $this->_weeks) * $this->_weeks + 1;
+        $week = intdiv($week - 1, $this->weeks) * $this->weeks + 1;
 
         return $shifted->format('o') . '.' . sprintf('%02d', $week);
     }
@@ -77,10 +77,10 @@ final class Periods
     {
         [$year, $week] = array_map('intval', explode('.', $key));
         $weeksInYear = (int) (new \DateTimeImmutable("$year-12-28"))->format('W');
-        $lastWeek = min($weeksInYear, $week + $this->_weeks - 1);
+        $lastWeek = min($weeksInYear, $week + $this->weeks - 1);
 
-        $from = (new \DateTimeImmutable())->setISODate($year, $week, 1)->modify('+' . $this->_dayShift . ' days');
-        $to = (new \DateTimeImmutable())->setISODate($year, $lastWeek, 7)->modify('+' . $this->_dayShift . ' days');
+        $from = (new \DateTimeImmutable())->setISODate($year, $week, 1)->modify('+' . $this->dayShift . ' days');
+        $to = (new \DateTimeImmutable())->setISODate($year, $lastWeek, 7)->modify('+' . $this->dayShift . ' days');
 
         return [$from->format('Y-m-d'), $to->format('Y-m-d')];
     }
@@ -117,6 +117,6 @@ final class Periods
      */
     public function getWeeks(): int
     {
-        return $this->_weeks;
+        return $this->weeks;
     }
 }

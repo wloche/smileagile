@@ -119,17 +119,17 @@ class Controller extends \Core\Controller
                 'type' => Env::isDev()
                     ? 'DEV'
                     : (Env::isUat() ? 'UAT' : 'PROD'),
-                'up_time'              => self::_getUpTime(),
-                'is_under_maintenance' => self::_orNull(static fn () => Settings::isUnderMaintenance()),
+                'up_time'              => self::getUpTime(),
+                'is_under_maintenance' => self::orNull(static fn () => Settings::isUnderMaintenance()),
                 'maintenance_reason'   => Settings::isOriginSecretMissing()
                     ? 'origin_secret_missing'
-                    : (self::_orNull(static fn () => Settings::isUnderMaintenance()) ? 'setting' : null)
+                    : (self::orNull(static fn () => Settings::isUnderMaintenance()) ? 'setting' : null)
             ]
         ];
         $response->getBody()->write(json_encode($health));
         return $response
             ->withHeader('Content-Type', 'application/json')
-            ->withStatus(self::_getStatusCode($dbHealth));
+            ->withStatus(self::getStatusCode($dbHealth));
     }
 
     /**
@@ -139,7 +139,7 @@ class Controller extends \Core\Controller
      *
      * @return int 200 or 503
      */
-    private static function _getStatusCode(array $dbHealth): int
+    private static function getStatusCode(array $dbHealth): int
     {
         return $dbHealth['success']
             ? StatusCodeInterface::STATUS_OK
@@ -155,7 +155,7 @@ class Controller extends \Core\Controller
      *
      * @return bool|null
      */
-    private static function _orNull(callable $read): ?bool
+    private static function orNull(callable $read): ?bool
     {
         try {
             return $read();
@@ -169,7 +169,7 @@ class Controller extends \Core\Controller
      *
      * @return string Empty when `uptime` can't be run
      */
-    private static function _getUpTime(): string
+    private static function getUpTime(): string
     {
         //--- shell_exec(): null or false when the command fails or prints nothing
         return trim((string) shell_exec('uptime'));

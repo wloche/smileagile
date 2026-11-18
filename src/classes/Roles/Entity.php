@@ -132,7 +132,7 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      * @inheritDoc
      * @throws NotImplemented
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         if (!$includeKey) {
             throw new NotImplemented(__CLASS__ . '::' . __METHOD__ . '() can only be used with keys');

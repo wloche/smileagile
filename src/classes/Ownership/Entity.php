@@ -245,7 +245,7 @@ class Entity extends DatabaseEntity
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         return
             array_merge(

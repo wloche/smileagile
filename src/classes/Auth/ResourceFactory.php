@@ -21,7 +21,7 @@ class ResourceFactory
 {
 
     /** Roles of the user, loaded once (lists only) */
-    private ?\Roles\Entities $_roles = null;
+    private ?\Roles\Entities $roles = null;
 
     /**
      * ResourceFactory constructor
@@ -59,7 +59,7 @@ class ResourceFactory
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
                     //--- TEAMS.ADMIN can edit any team: lists them all; the others, their own teams only (#929)
-                    $entities = $this->_hasRole((int) $userId, Acl::ROLE_TEAMS_ADMIN)
+                    $entities = $this->hasRole((int) $userId, Acl::ROLE_TEAMS_ADMIN)
                         ? $mapper->getAll((int) $userId)
                         : $mapper->getByUserId((int) $userId);
                     if (count($entities)) {
@@ -84,7 +84,7 @@ class ResourceFactory
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
                     //--- ORGANIZATIONS.ADMIN can edit any organization: lists them all; the others, their own only (#929)
-                    $entities = $this->_hasRole((int) $userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
+                    $entities = $this->hasRole((int) $userId, Acl::ROLE_ORGANIZATIONS_ADMIN)
                         ? $mapper->getAll()
                         : $mapper->getByUserId((int) $userId);
                     return $entities;
@@ -150,13 +150,13 @@ class ResourceFactory
      *
      * @throws Range
      */
-    private function _hasRole(int $userId, string $role): bool
+    private function hasRole(int $userId, string $role): bool
     {
-        if ($this->_roles === null) {
-            $this->_roles = (new \Roles\Mapper($this->db))->getByUserId($userId);
+        if ($this->roles === null) {
+            $this->roles = (new \Roles\Mapper($this->db))->getByUserId($userId);
         }
 
-        return $this->_roles->has($role);
+        return $this->roles->has($role);
     }
 
 }

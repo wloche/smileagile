@@ -31,7 +31,7 @@ class TeamPictureUploadTest extends IntegrationTest
 {
 
     /** The team's owner: the first administrator */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Prefix of the fixtures */
     private const PREFIX = 'team-picture-test-';
@@ -100,7 +100,7 @@ class TeamPictureUploadTest extends IntegrationTest
         $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . 'team']);
         $teamId = (int) $db->lastInsertId();
         $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->_userId, 'team_id' => $teamId]);
+            ->execute(['user_id' => $this->userId, 'team_id' => $teamId]);
         $folder = dirname(__DIR__, 2) . '/public/assets/images/teams/';
         $pictureName = fn () => $db->query("SELECT picture_name FROM team WHERE team_id = $teamId")->fetchColumn();
 

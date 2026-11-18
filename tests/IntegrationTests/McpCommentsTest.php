@@ -34,7 +34,7 @@ class McpCommentsTest extends IntegrationTest
     use McpClientTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int Another user, owner of nothing in the fixtures */
     private const USER_2 = 2;
@@ -65,7 +65,7 @@ class McpCommentsTest extends IntegrationTest
         $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
         $teamId = (int) $db->lastInsertId();
         $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->_userId, 'team_id' => $teamId]);
+            ->execute(['user_id' => $this->userId, 'team_id' => $teamId]);
 
         $teammates = [];
         foreach (['Alice', 'Bob'] as $firstName) {
@@ -154,7 +154,7 @@ class McpCommentsTest extends IntegrationTest
         //--- Logged
         $this->assertEquals([[
             'api_token_id' => $fixtures['token']['api_token_id'],
-            'user_id'      => $this->_userId,
+            'user_id'      => $this->userId,
             'tool'         => 'get_survey_comments',
         ]], self::accessLog($fixtures['closed']['survey_id']));
     }
@@ -186,7 +186,7 @@ class McpCommentsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function anotherUser(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' user 2');
 
         try {
@@ -212,7 +212,7 @@ class McpCommentsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function teamsAdmin(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' admin');
 
         try {
@@ -246,7 +246,7 @@ class McpCommentsTest extends IntegrationTest
 
         $entries = $this->getAccessLogs(['survey_uuid' => $survey]);
         $this->assertCount(2, $entries, 'User #1 (comments) and user #2 (teamsAdmin)');
-        $this->assertEquals([self::USER_2, $this->_userId], array_column(array_column($entries, 'user'), 'user_id'), 'The most recent first');
+        $this->assertEquals([self::USER_2, $this->userId], array_column(array_column($entries, 'user'), 'user_id'), 'The most recent first');
 
         $entry = $entries[1];
         $this->assertEquals('get_survey_comments', $entry['tool']);
@@ -255,7 +255,7 @@ class McpCommentsTest extends IntegrationTest
         $this->assertEquals($fixtures['token']['token_prefix'], $entry['token']['token_prefix']);
         $this->assertEquals(['survey_uuid' => $survey, 'name' => self::NAME . ' closed', 'team_id' => $fixtures['team_id'], 'team_name' => self::NAME], $entry['survey']);
         $this->assertEquals(['team_id' => $fixtures['team_id'], 'name' => self::NAME], $entry['team'], 'The survey\'s team');
-        $user = (new \Users\Mapper(Env::getDb()))->getById($this->_userId);
+        $user = (new \Users\Mapper(Env::getDb()))->getById($this->userId);
         $this->assertEquals($user->getEmail(), $entry['user']['email']);
         $this->assertStringNotContainsString('hash', json_encode($entries), 'Never the hash of a token');
         $this->assertStringNotContainsString($fixtures['token']['token'], json_encode($entries), 'Never a token');
@@ -281,7 +281,7 @@ class McpCommentsTest extends IntegrationTest
     #[Test]
     public function onlyAdminReadsTheLog(): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $this->assertEquals(403, $this->getHttp()->get('/api/mcp/access-logs', ['http_errors' => false])->getStatusCode());
 
         $status = $this->withTemporaryRoles(
@@ -321,7 +321,7 @@ class McpCommentsTest extends IntegrationTest
         $logged = count(self::accessLog($fixtures['closed']['survey_id']));
 
         try {
-            (new ReadOnlyTools(Env::getDb(), $this->_userId))->getSurveyComments($fixtures['closed']['uuid']);
+            (new ReadOnlyTools(Env::getDb(), $this->userId))->getSurveyComments($fixtures['closed']['uuid']);
             $this->fail('The comments should be refused without a token');
         } catch (ToolCallException $e) {
             $this->assertEquals('This tool needs a personal access token', $e->getMessage());

@@ -27,17 +27,17 @@ abstract class IntegrationTest extends TestCase
 {
 
     /** User Id to be used for the tests (optional, to be overridden): none, a guest */
-    protected ?int $_userId = null;
+    protected ?int $userId = null;
 
     /** Guzzle Http client: built at the first request, with its user */
-    private ?HttpClient $_http = null;
+    private ?HttpClient $http = null;
 
-    /** The user of {@link $_userId} */
-    private ?\Users\Entity $_user = null;
-    /** User Id which was set in {@link $_userId} */
+    /** The user of {@link $userId} */
+    private ?\Users\Entity $user = null;
+    /** User Id which was set in {@link $userId} */
     private ?int $backedUserId = null;
     /** The database */
-    private ?\PDO $_db = null;
+    private ?\PDO $db = null;
 
     /** @var string Default domain name */
     private const DEFAULT_URI = 'http://localhost/';
@@ -88,12 +88,12 @@ abstract class IntegrationTest extends TestCase
      * @throws NotFound
      * @throws Range
      */
-    private function _setUser(): self
+    private function setUser(): self
     {
-        if (!$this->_userId || $this->_db === null) {
+        if (!$this->userId || $this->db === null) {
             throw new Runtime('UserId or DB not set yet');
         }
-        $this->_user = (new \Users\Mapper($this->_db))->getById($this->_userId);
+        $this->user = (new \Users\Mapper($this->db))->getById($this->userId);
         return $this;
     }
 
@@ -106,9 +106,9 @@ abstract class IntegrationTest extends TestCase
      *
      * @todo Use the DI...
      */
-    private function _setDb(): self
+    private function setDb(): self
     {
-        $this->_db = Env::getDb();
+        $this->db = Env::getDb();
         return $this;
     }
 
@@ -155,7 +155,7 @@ abstract class IntegrationTest extends TestCase
      */
     final public function tearDown(): void
     {
-        $this->_http = null;
+        $this->http = null;
     }
 
     /**
@@ -169,23 +169,23 @@ abstract class IntegrationTest extends TestCase
      */
     final public function getHttp(): HttpClient
     {
-        if ($this->_http === null) {
-            $this->_http = (new HttpClient(['base_uri' => self::DEFAULT_URI, 'allow_redirects' => false]))
+        if ($this->http === null) {
+            $this->http = (new HttpClient(['base_uri' => self::DEFAULT_URI, 'allow_redirects' => false]))
                 ->withDomainName(self::DEFAULT_URI)
                 ->withTest($this);
 
-            if ($this->_user === null && $this->_userId !== null) {
+            if ($this->user === null && $this->userId !== null) {
                 $this
-                    ->_setDb()
-                    ->_setUser();
+                    ->setDb()
+                    ->setUser();
 
-                return $this->_http
-                    ->withUser($this->_user)
-                    ->withDb($this->_db);
+                return $this->http
+                    ->withUser($this->user)
+                    ->withDb($this->db);
             }
         }
 
-        return $this->_http;
+        return $this->http;
     }
 
     /**
@@ -193,9 +193,9 @@ abstract class IntegrationTest extends TestCase
      */
     final public function unsetUserId(): void
     {
-        if ($this->_userId !== null) {
-            $this->backedUserId = $this->_userId;
-            $this->_userId = null;
+        if ($this->userId !== null) {
+            $this->backedUserId = $this->userId;
+            $this->userId = null;
         }
     }
     /**
@@ -203,7 +203,7 @@ abstract class IntegrationTest extends TestCase
      */
     final public function resetUserId(): void
     {
-        $this->_userId = $this->backedUserId;
+        $this->userId = $this->backedUserId;
         $this->backedUserId = null;
     }
 
@@ -212,7 +212,7 @@ abstract class IntegrationTest extends TestCase
      */
     final public function getCookieJar(): CookieJar
     {
-        return $this->_http->getCookieJar();
+        return $this->http->getCookieJar();
     }
 
 }

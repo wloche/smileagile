@@ -31,7 +31,7 @@ class SettingCrudTest extends IntegrationTest
     use SettingTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Domain for created setting */
     private const TEST_DOMAIN = 'unit';

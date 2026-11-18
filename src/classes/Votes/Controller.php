@@ -52,7 +52,7 @@ class Controller extends \Core\Controller
         }
 
         try {
-            $vote = new Entity(['survey_id' => $survey->getSurveyId()] + self::_voteFields($request));
+            $vote = new Entity(['survey_id' => $survey->getSurveyId()] + self::voteFields($request));
 
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
@@ -115,7 +115,7 @@ class Controller extends \Core\Controller
                     'survey_id'  => $survey->getSurveyId(),
                     'undo_token' => $args['undo_token']
                 ]
-                + self::_voteFields($request)
+                + self::voteFields($request)
             );
 
             $mapper = new Mapper($this->getModule('db'));
@@ -203,7 +203,7 @@ class Controller extends \Core\Controller
      *
      * @throws \Core\Exception\BadRequest Not a JSON body
      */
-    private static function _voteFields(Request $request): array
+    private static function voteFields(Request $request): array
     {
         $parsedBody = \Core\Request::getParsedBody($request);
         if (!is_array($parsedBody)) {

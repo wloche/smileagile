@@ -29,7 +29,7 @@ class HealthControllerTest extends UnitTest
      */
     private function orNull(callable $read): ?bool
     {
-        return (new \ReflectionMethod(Controller::class, '_orNull'))->invoke(null, $read);
+        return (new \ReflectionMethod(Controller::class, 'orNull'))->invoke(null, $read);
     }
 
     #[Test]
@@ -57,7 +57,7 @@ class HealthControllerTest extends UnitTest
     #[Test]
     public function theServiceIsAvailableWhenTheDatabaseIsConnected(): void
     {
-        $status = (new \ReflectionMethod(Controller::class, '_getStatusCode'))->invoke(null, ['success' => true]);
+        $status = (new \ReflectionMethod(Controller::class, 'getStatusCode'))->invoke(null, ['success' => true]);
 
         $this->assertSame(200, $status);
     }
@@ -65,7 +65,7 @@ class HealthControllerTest extends UnitTest
     #[Test]
     public function theServiceIsUnavailableWhenTheDatabaseIsNot(): void
     {
-        $status = (new \ReflectionMethod(Controller::class, '_getStatusCode'))
+        $status = (new \ReflectionMethod(Controller::class, 'getStatusCode'))
             ->invoke(null, ['message' => '2002: Cannot connect to DataBase', 'success' => false]);
 
         $this->assertSame(503, $status);

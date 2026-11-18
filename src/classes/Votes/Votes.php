@@ -24,7 +24,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class Votes
 {
     /** @var array<int, int[]> Votes per survey: sprint rank => the scores */
-    private array $_votes = [];
+    private array $votes = [];
 
     /** Max vote */
     private const int VOTE_MAX = 5;
@@ -37,7 +37,7 @@ class Votes
     public function __construct(int $nbSprints)
     {
         for ($sp = 1; $sp <= $nbSprints; ++$sp) {
-            $this->_votes[$sp] = [];
+            $this->votes[$sp] = [];
         }
     }
 
@@ -49,7 +49,7 @@ class Votes
     public function getAggregatedPerSprint(): array
     {
         $aggVotes = [];
-        foreach ($this->_votes as $sprint => $votes) {
+        foreach ($this->votes as $sprint => $votes) {
 
             foreach ($votes as $vote) {
                 if (!array_key_exists($sprint, $aggVotes)) {
@@ -76,12 +76,12 @@ class Votes
      */
     public function add(int $sprint, int $vote, int $num = 1): void
     {
-        if (!array_key_exists($sprint, $this->_votes)) {
+        if (!array_key_exists($sprint, $this->votes)) {
             throw new \OutOfBoundsException('Sprint is out of bound');
         }
 
         for ($i = 0; $i < $num; ++$i) {
-            $this->_votes[$sprint][] = $vote;
+            $this->votes[$sprint][] = $vote;
         }
     }
 
@@ -93,7 +93,7 @@ class Votes
     public function getAverages(): array
     {
         $avg = [];
-        foreach ($this->_votes as $s => $votes) {
+        foreach ($this->votes as $s => $votes) {
             $avg[$s] = count($votes)
                 ? array_sum($votes) / count($votes)
                 : null;
@@ -138,7 +138,7 @@ class Votes
     public function getDeviations(): array
     {
         $stdDev = [];
-        foreach ($this->_votes as $s => $votes) {
+        foreach ($this->votes as $s => $votes) {
             try {
                 $stdDev[$s] = Stats::standardDeviation($votes);
             } catch (\OutOfBoundsException $e) {
@@ -157,7 +157,7 @@ class Votes
     public function getMaxOverall(): int
     {
         $max = 0;
-        foreach ($this->_votes as $s => $votes) {
+        foreach ($this->votes as $s => $votes) {
             $max = max($max, count($votes));
         }
         return $max;
@@ -170,7 +170,7 @@ class Votes
      */
     public function getNbSurveys(): int
     {
-        return count($this->_votes);
+        return count($this->votes);
     }
 
     /**
@@ -180,7 +180,7 @@ class Votes
      */
     public function __toString(): string
     {
-        return json_encode($this->_votes);
+        return json_encode($this->votes);
     }
 
     /**

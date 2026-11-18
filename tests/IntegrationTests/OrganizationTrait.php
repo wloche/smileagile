@@ -67,7 +67,7 @@ trait OrganizationTrait
         $this->assertIsInt($organization->getId(), 'organization_id is supposed to be an INT');
 
         $this->assertObjectHasProperty('user_id', $organization);
-        $this->assertEquals($this->_userId, $organization->getUserId());
+        $this->assertEquals($this->userId, $organization->getUserId());
 
         $this->assertObjectHasProperty('uuid', $organization);
         $this->assertNotEmpty($organization->getUuid());

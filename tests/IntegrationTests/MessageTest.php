@@ -27,7 +27,7 @@ class MessageTest extends IntegrationTest
 {
 
     /** User Id to be used for the tests: an administrator */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string The test message's subject */
     private const SUBJECT = 'UnitTest message';
@@ -50,7 +50,7 @@ class MessageTest extends IntegrationTest
         $this->assertIsInt($message['message_id']);
         $this->assertGreaterThan(0, $message['message_id']);
         $this->assertSame(self::SUBJECT, $message['subject']);
-        $this->assertSame($this->_userId, $message['owner_id']);
+        $this->assertSame($this->userId, $message['owner_id']);
 
         return $message;
     }

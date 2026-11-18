@@ -29,7 +29,7 @@ final class Settings implements \ArrayAccess
 {
 
     /** @var array<string, mixed> Settings: the domains, their keys (a domain's settings an instance) */
-    private static array $_settings = [
+    private static array $settings = [
         'votes' => [
             'color' => 0x0012FFFF,
             'multiplier' => 2,
@@ -123,11 +123,11 @@ final class Settings implements \ArrayAccess
     ];
 
     /** @var array<string, mixed> Data: a value, or a domain's settings (an instance) */
-    private array $_data = [];
+    private array $data = [];
     /** Are database settings loaded? */
-    private static bool $_dbSettingsLoaded = false;
+    private static bool $dbSettingsLoaded = false;
     /** Singleton */
-    private static ?self $_instance = null;
+    private static ?self $instance = null;
 
     /**
      * Settings constructor
@@ -140,9 +140,9 @@ final class Settings implements \ArrayAccess
     {
         foreach ($settings as $key => $setting) {
             if (is_array($setting)) {
-                $this->_data[$key] = new self($setting);
+                $this->data[$key] = new self($setting);
             } else {
-                $this->_data[$key] = $setting;
+                $this->data[$key] = $setting;
             }
         }
     }
@@ -154,11 +154,11 @@ final class Settings implements \ArrayAccess
      */
     public static function getInstance(): self
     {
-        if (null === self::$_instance) {
-            self::$_instance = new self(self::$_settings);
+        if (null === self::$instance) {
+            self::$instance = new self(self::$settings);
         }
 
-        return self::$_instance;
+        return self::$instance;
     }
 
     /**
@@ -197,12 +197,12 @@ final class Settings implements \ArrayAccess
      */
     public function get(string $name, mixed $default = null): mixed
     {
-        if (array_key_exists($name, $this->_data)) {
-            return $this->_data[$name];
+        if (array_key_exists($name, $this->data)) {
+            return $this->data[$name];
         }
 
-        if (!self::$_dbSettingsLoaded) {
-            self::_loadDbSettings();
+        if (!self::$dbSettingsLoaded) {
+            self::loadDbSettings();
             return $this->get($name, $default);
         }
 
@@ -231,7 +231,7 @@ final class Settings implements \ArrayAccess
      */
     public function __set(string $name, mixed $value): void
     {
-        $this->_data[$name] = $value;
+        $this->data[$name] = $value;
     }
 
     /**
@@ -242,7 +242,7 @@ final class Settings implements \ArrayAccess
      */
     public function __isset(string $name): bool
     {
-        return isset($this->_data[$name]);
+        return isset($this->data[$name]);
     }
 
     /**
@@ -323,10 +323,10 @@ final class Settings implements \ArrayAccess
      * @throws Exception\Range
      * @throws \Psr\Container\ContainerExceptionInterface
      */
-    private static function _loadDbSettings(): void
+    private static function loadDbSettings(): void
     {
         //## @warning: Has to be set at the beginning because I use a getter bellow which would recall this method
-        self::$_dbSettingsLoaded = true;
+        self::$dbSettingsLoaded = true;
         $singleton = self::getInstance();
 
         $app = \Core\App::getInstance();

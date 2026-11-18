@@ -160,7 +160,7 @@ class Entity extends \Core\DatabaseEntity
     }
 
     /** @inheritDoc */
-    protected function _toArray($includeKey = true): array
+    protected function fields($includeKey = true): array
     {
         return
             array_merge(

@@ -52,7 +52,7 @@ class ApiController extends Api
      */
     public function getAll(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
+        $resource = $this->resource($request, $args);
 
         $mapper = new Mapper($this->getModule('db'));
         $ownership = $mapper->getByResource($resource);
@@ -77,8 +77,8 @@ class ApiController extends Api
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
-        $ownership = $this->_ownership($resource, $args);
+        $resource = $this->resource($request, $args);
+        $ownership = $this->ownership($resource, $args);
 
         $response->getBody()->write(json_encode($ownership->toArray()));
         return $response->withHeader('Content-Type', 'application/json');
@@ -101,7 +101,7 @@ class ApiController extends Api
      */
     public function create(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
+        $resource = $this->resource($request, $args);
 
         $parsedBody = \Core\Request::getParsedBody($request);
         if (!is_array($parsedBody)) {
@@ -112,7 +112,7 @@ class ApiController extends Api
             $parsedBody['user_id'] = (int) $request->getAttribute('loggedUserId');
         }
 
-        $ownership = $this->_checked(new Entity($parsedBody), $resource);
+        $ownership = $this->checked(new Entity($parsedBody), $resource);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -147,8 +147,8 @@ class ApiController extends Api
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
-        $ownership = $this->_ownership($resource, $args);
+        $resource = $this->resource($request, $args);
+        $ownership = $this->ownership($resource, $args);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteById((int) $ownership->getOwnershipId());
@@ -172,7 +172,7 @@ class ApiController extends Api
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
+        $resource = $this->resource($request, $args);
 
         $parsedBody = \Core\Request::getParsedBody($request);
         if (!is_array($parsedBody)) {
@@ -185,7 +185,7 @@ class ApiController extends Api
             if (!is_array($entity)) {
                 throw new Range("List of ownership is expected");
             }
-            $entities->addEntity($this->_checked(new Entity($entity), $resource));
+            $entities->addEntity($this->checked(new Entity($entity), $resource));
         }
 
         //--- Update the Database
@@ -222,8 +222,8 @@ class ApiController extends Api
      */
     public function patch(Request $request, Response $response, array $args): Response
     {
-        $resource = $this->_resource($request, $args);
-        $entity = $this->_ownership($resource, $args);
+        $resource = $this->resource($request, $args);
+        $entity = $this->ownership($resource, $args);
 
         $parsedBody = \Core\Request::getParsedBody($request);
 
@@ -262,7 +262,7 @@ class ApiController extends Api
      * @throws Runtime Not an owned resource
      * @throws NotFound Another one than the path's
      */
-    private function _resource(Request $request, array $args): DatabaseEntity&MultiProprietaryInterface&ResourceInterface
+    private function resource(Request $request, array $args): DatabaseEntity&MultiProprietaryInterface&ResourceInterface
     {
         $resource = $request->getAttribute('resource');
         if (
@@ -293,7 +293,7 @@ class ApiController extends Api
      * @throws Range Not an ID
      * @throws Runtime
      */
-    private function _ownership(DatabaseEntity&ResourceInterface $resource, array $args): Entity
+    private function ownership(DatabaseEntity&ResourceInterface $resource, array $args): Entity
     {
         $ownership = (new Mapper($this->getModule('db')))->getById((int) $args['ownership_id']);
         if (
@@ -317,7 +317,7 @@ class ApiController extends Api
      * @throws Conflict Another resource
      * @throws Runtime
      */
-    private function _checked(Entity $ownership, DatabaseEntity&ResourceInterface $resource): Entity
+    private function checked(Entity $ownership, DatabaseEntity&ResourceInterface $resource): Entity
     {
         if ($ownership->getResource() !== $resource->getResourceId()) {
             throw new Conflict("Inconsistent resource between the resource and the payload");

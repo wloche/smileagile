@@ -29,13 +29,13 @@ class HttpClient extends \GuzzleHttp\Client
 {
 
     /** The user signed in: none, a guest */
-    private ?\Users\Entity $_user = null;
+    private ?\Users\Entity $user = null;
     /** The database: none, a guest */
-    private ?PDO $_db = null;
+    private ?PDO $db = null;
     /** The host the JWT is issued for */
-    private string $_domainName = 'localhost';
+    private string $domainName = 'localhost';
     /** The test's name, sent in a header (the coverage) */
-    private string $_testName = '';
+    private string $testName = '';
 
     /** The cookies of the last request: none before it */
     private ?CookieJar $cookieJar = null;
@@ -56,14 +56,14 @@ class HttpClient extends \GuzzleHttp\Client
         $body = $options['body'] ?? null;
         $version = $options['version'] ?? '1.1';
         //--- Absolute, so the JWT is issued for the host, as a login does (the OAuth consent page checks it, #926)
-        $absolute = $this->_domainName !== '' ? Psr7\UriResolver::resolve(Psr7\Utils::uriFor('http://' . $this->_domainName . '/'), Psr7\Utils::uriFor($uri)) : $uri;
+        $absolute = $this->domainName !== '' ? Psr7\UriResolver::resolve(Psr7\Utils::uriFor('http://' . $this->domainName . '/'), Psr7\Utils::uriFor($uri)) : $uri;
         $request = new Psr7\Request($method, $absolute, $headers, $body, $version);
         //+++ Just to get the request!
 
         $options['cookies'] = ($this->cookieJar = $this->getJwtCookieJar($request));
 
-        if ($this->_testName !== '') {
-            $options['headers']['testName'] = $this->_testName;
+        if ($this->testName !== '') {
+            $options['headers']['testName'] = $this->testName;
         }
 
         return parent::requestAsync($method, $uri, $options);
@@ -86,7 +86,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withUser(\Users\Entity $user): self
     {
-        $this->_user = $user;
+        $this->user = $user;
         return $this;
     }
 
@@ -101,7 +101,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withDb(PDO $db): self
     {
-        $this->_db = $db;
+        $this->db = $db;
         return $this;
     }
 
@@ -116,7 +116,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withDomainName(string $domainName): self
     {
-        $this->_domainName = (string) parse_url($domainName, PHP_URL_HOST);
+        $this->domainName = (string) parse_url($domainName, PHP_URL_HOST);
         return $this;
     }
 
@@ -128,7 +128,7 @@ class HttpClient extends \GuzzleHttp\Client
      */
     public function withTest(TestCase $testCase): self
     {
-        $this->_testName = str_replace('\\', '_', get_class($testCase)) . '_' . $testCase->nameWithDataSet();
+        $this->testName = str_replace('\\', '_', get_class($testCase)) . '_' . $testCase->nameWithDataSet();
         return $this;
     }
 
@@ -143,18 +143,18 @@ class HttpClient extends \GuzzleHttp\Client
      */
     final public function getJwtCookieJar(RequestInterface $request): CookieJar
     {
-        if ($this->_user === null || $this->_db === null) {
-            return CookieJar::fromArray([], $this->_domainName);
+        if ($this->user === null || $this->db === null) {
+            return CookieJar::fromArray([], $this->domainName);
         }
 
         //--- Generate the JWT
         $jwt = (new Jwt($request))
-            ->withUser($this->_user);
+            ->withUser($this->user);
 
         //--- Host-only, as set by the app (no Domain attribute), so the app's Set-Cookie replaces it (f.e. on logout)
         $cookieJar = new CookieJar();
         $cookieJar->setCookie(new SetCookie([
-            'Domain'   => $this->_domainName,
+            'Domain'   => $this->domainName,
             'Name'     => 'token',
             'Value'    => (string) $jwt,
             'Discard'  => true,

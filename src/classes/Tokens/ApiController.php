@@ -42,7 +42,7 @@ class ApiController extends Api
      */
     public function getForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_team($request);
+        $resource = self::team($request);
 
         $mapper = new Mapper($this->getModule('db'));
         $entity = $mapper->getByTeam($resource->getId());
@@ -68,7 +68,7 @@ class ApiController extends Api
      */
     public function createForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_team($request);
+        $resource = self::team($request);
 
         $jwt = new \Auth\Jwt($request);
         $jwt->withResource($resource);
@@ -116,7 +116,7 @@ class ApiController extends Api
      */
     public function revokeForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_team($request);
+        $resource = self::team($request);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteByResourceAndId(\Auth\Acl::RESOURCE_TEAMS, $resource->getId());
@@ -131,7 +131,7 @@ class ApiController extends Api
      *
      * @throws Exception\Runtime Not a team
      */
-    private static function _team(Request $request): \Teams\Entity
+    private static function team(Request $request): \Teams\Entity
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof \Teams\Entity) {

@@ -35,9 +35,9 @@ use Core\Exception;
 class Jwt
 {
     /** The user signed in: a login's JWT */
-    private ?\Users\Entity $_user = null;
+    private ?\Users\Entity $user = null;
     /** The resource: a chart link's JWT */
-    private ?ResourceInterface $_resource = null;
+    private ?ResourceInterface $resource = null;
     /** Seconds before the token expires: the login's or a chart link's; null until set */
     private ?int $expiration = null;
 
@@ -59,7 +59,7 @@ class Jwt
      */
     public function withUser(\Users\Entity $user): self
     {
-        $this->_user = $user;
+        $this->user = $user;
         $this->expiration = Settings::getInstance()->jwt->expiration;
         return $this;
     }
@@ -73,7 +73,7 @@ class Jwt
      */
     public function withResource(ResourceInterface $resource): self
     {
-        $this->_resource = $resource;
+        $this->resource = $resource;
         $this->expiration = Settings::getInstance()->chart->expiration;
         return $this;
     }
@@ -83,7 +83,7 @@ class Jwt
      *
      * @return string
      */
-    private function _getUuid(): string
+    private function getUuid(): string
     {
         try {
             return bin2hex(random_bytes(18));
@@ -103,7 +103,7 @@ class Jwt
      */
     public function get(): \Lcobucci\JWT\Token
     {
-        if (null === $this->_user && null === $this->_resource) {
+        if (null === $this->user && null === $this->resource) {
             throw new Exception\Runtime('Need a generic resource or a user to put in the JWT');
         }
         if (null === $this->expiration) {
@@ -112,22 +112,22 @@ class Jwt
 
         $host = $this->request->getUri()->getHost();
         $time = time();
-        $config = self::_getConfiguration();
+        $config = self::getConfiguration();
 
         $builder = $config->builder()
             ->issuedBy($host)
             ->permittedFor($host)
-            ->identifiedBy($this->_getUuid())
+            ->identifiedBy($this->getUuid())
             ->issuedAt(new DateTimeImmutable('@' . $time))
             ->expiresAt(new DateTimeImmutable('@' . ($time + $this->expiration)));
 
-        if (null !== $this->_user) {
-            $builder = $builder->withClaim('user-id', $this->_user->getUserId());
+        if (null !== $this->user) {
+            $builder = $builder->withClaim('user-id', $this->user->getUserId());
         }
 
-        if (null !== $this->_resource) {
-            $builder = $builder->withClaim('resource', $this->_resource->getResourceId());
-            $builder = $builder->withClaim('resource-id', $this->_resource->getId());
+        if (null !== $this->resource) {
+            $builder = $builder->withClaim('resource', $this->resource->getResourceId());
+            $builder = $builder->withClaim('resource-id', $this->resource->getId());
         }
 
         return $builder->getToken($config->signer(), $config->signingKey());
@@ -140,7 +140,7 @@ class Jwt
      *
      * @throws Exception\Env
      */
-    private static function _getConfiguration(): Configuration
+    private static function getConfiguration(): Configuration
     {
         return Configuration::forSymmetricSigner(new Sha256(), InMemory::plainText(Env::getJwtSecret()));
     }
@@ -161,7 +161,7 @@ class Jwt
      */
     public static function parse(string $jwt): UnencryptedToken
     {
-        $config = self::_getConfiguration();
+        $config = self::getConfiguration();
 
         $token = $config->parser()->parse($jwt);
         $config->validator()->assert($token, new SignedWith($config->signer(), $config->verificationKey()));

@@ -17,7 +17,7 @@ namespace Surveys;
 class Entities extends \Core\Entities
 {
     /** Set by {@see getByTeamId()} */
-    private ?\Teams\Entity $_team = null;
+    private ?\Teams\Entity $team = null;
 
     /**
      * @param array $entities
@@ -28,7 +28,7 @@ class Entities extends \Core\Entities
         foreach ($entities as $entity) {
             $e[] = new Entity($entity);
         }
-        $this->_setEntities($e);
+        $this->replaceEntities($e);
     }
 
     /**
@@ -45,13 +45,13 @@ class Entities extends \Core\Entities
      */
     public function getByTeamId(int $team_id, ?bool $is_closed = null, int $limit = Mapper::DEFAULT_LIMIT): self
     {
-        $team = new \Teams\Mapper($this->_getDatabase());
-        $this->_team = $team->getById($team_id);
+        $team = new \Teams\Mapper($this->getDatabase());
+        $this->team = $team->getById($team_id);
 
         $this->setOptions(parent::START_WITH_ONE);
 
-        $surveyMapper = new Mapper($this->_getDatabase());
-        $this->_setEntities($surveyMapper->getByTeamId($team_id, $is_closed, $limit));
+        $surveyMapper = new Mapper($this->getDatabase());
+        $this->replaceEntities($surveyMapper->getByTeamId($team_id, $is_closed, $limit));
 
         return $this;
     }
@@ -65,7 +65,7 @@ class Entities extends \Core\Entities
      */
     public function getNames(): array
     {
-        $teamName = $this->_team->getName();
+        $teamName = $this->team->getName();
         $names = [];
         /* @var $survey Entity */
         foreach ($this as $k => $survey) {

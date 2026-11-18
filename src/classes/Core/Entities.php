@@ -29,10 +29,10 @@ abstract class Entities implements \Iterator, \Countable
     public const int DEFAULT = self::KEEP_INDEXES;
 
     /** One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES */
-    private int $_options = self::DEFAULT;
+    private int $options = self::DEFAULT;
 
     /** @var array<Entity> Entities */
-    private array $_entities = [];
+    private array $entities = [];
 
     /** Multiple owners */
     public const int NOT_SINGLE_OWNER = -1;
@@ -69,7 +69,7 @@ abstract class Entities implements \Iterator, \Countable
             case self::START_WITH_ZERO:
             case self::START_WITH_ONE:
             case self::KEEP_INDEXES:
-                $this->_options = $options;
+                $this->options = $options;
                 break;
             default:
                 throw new Runtime('Invalid option');
@@ -85,7 +85,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     public function count(): int
     {
-        return count($this->_entities);
+        return count($this->entities);
     }
 
     /**
@@ -102,7 +102,7 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @return \PDO
      */
-    final protected function _getDatabase(): \PDO
+    final protected function getDatabase(): \PDO
     {
         return $this->database;
     }
@@ -112,9 +112,9 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @return array
      */
-    final protected function _getEntities(): array
+    final protected function getEntities(): array
     {
-        return $this->_entities;
+        return $this->entities;
     }
 
     /**
@@ -122,14 +122,14 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @param array $entities
      */
-    final protected function _setEntities(array $entities): void
+    final protected function replaceEntities(array $entities): void
     {
         if (count($entities) === 0) {
-            $this->_entities = [];
+            $this->entities = [];
             return;
         }
 
-        switch ($this->_options) {
+        switch ($this->options) {
             case self::START_WITH_ZERO:
                 $entities = array_values($entities);
                 break;
@@ -138,7 +138,7 @@ abstract class Entities implements \Iterator, \Countable
                 break;
         }
 
-        $this->_entities = $entities;
+        $this->entities = $entities;
     }
 
     /**
@@ -148,7 +148,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function addEntity(Entity $entity): void
     {
-        $this->_entities[] = $entity;
+        $this->entities[] = $entity;
 
         if (!($entity instanceof ProprietaryInterface)) {
             return;
@@ -177,7 +177,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function current(): mixed
     {
-        return current($this->_entities);
+        return current($this->entities);
     }
 
     /**
@@ -185,7 +185,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function next(): void
     {
-        next($this->_entities);
+        next($this->entities);
     }
 
     /**
@@ -193,7 +193,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function key(): mixed
     {
-        return key($this->_entities);
+        return key($this->entities);
     }
 
     /**
@@ -210,7 +210,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final public function rewind(): void
     {
-        reset($this->_entities);
+        reset($this->entities);
     }
 
     /**

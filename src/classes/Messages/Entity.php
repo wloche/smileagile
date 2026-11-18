@@ -166,7 +166,7 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         return
             array_merge(
@@ -196,9 +196,9 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
         }
 
         $newEntity
-            ->setRoles(self::_text($values, 'roles', false))
-            ->setSubject(self::_text($values, 'subject'))
-            ->setBody(self::_text($values, 'body'))
+            ->setRoles(self::text($values, 'roles', false))
+            ->setSubject(self::text($values, 'subject'))
+            ->setBody(self::text($values, 'body'))
             ->setOwnerId(isset($values['owner_id']) ? (int) $values['owner_id'] : null);
 
         return $newEntity;
@@ -214,7 +214,7 @@ class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInt
      *
      * @throws Range Missing (when mandatory), or not a text
      */
-    private static function _text(array $values, string $key, bool $mandatory = true): string
+    private static function text(array $values, string $key, bool $mandatory = true): string
     {
         $value = $values[$key] ?? null;
         if ($value === null && !$mandatory) {
