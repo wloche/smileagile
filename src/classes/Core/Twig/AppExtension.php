@@ -192,8 +192,6 @@ class AppExtension extends AbstractExtension
      *
      * @return bool
      * @throws Runtime
-     *
-     * @todo Implement Acl check
      */
     public function isLogged(): bool
     {
@@ -209,8 +207,6 @@ class AppExtension extends AbstractExtension
      * @param string $role Role
      * @return bool
      * @throws Runtime
-     *
-     * @todo Implement Acl check
      */
     public function hasRole(string $role): bool
     {

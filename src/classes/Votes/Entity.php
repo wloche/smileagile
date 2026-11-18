@@ -32,8 +32,8 @@ class Entity extends \Core\DatabaseEntity
      *
      * @param array $data The data to use to create
      * @param bool $empty Refused: no empty one, its data are mandatory ({@see \Core\DatabaseEntity::factory()} refused)
-     * 
-     * @todo Replace OutOfBoundsException
+     *
+     * @throws \Core\Exception\Range Empty, or a value not valid (the happiness, the comment)
      */
     public function __construct(array $data, bool $empty = false)
     {
@@ -48,23 +48,23 @@ class Entity extends \Core\DatabaseEntity
 
         //--- Happiness
         if (!array_key_exists('happiness', $data)) {
-            throw new \OutOfBoundsException('Happiness is mandatory');
+            throw new \Core\Exception\Range('Happiness is mandatory');
         }
         if (false === filter_var($data['happiness'], FILTER_VALIDATE_INT)) {
-            throw new \OutOfBoundsException('"happiness" must be an INT');
+            throw new \Core\Exception\Range('"happiness" must be an INT');
         }
         if ($data['happiness'] < 0 || $data['happiness'] > 5) {
-            throw new \OutOfBoundsException('"happiness" must be an INT from 0 to 5');
+            throw new \Core\Exception\Range('"happiness" must be an INT from 0 to 5');
         }
 
         //--- Comment: optional, a text (an array or an object refused)
         $comment = $data['comment'] ?? '';
         if (!is_scalar($comment)) {
-            throw new \OutOfBoundsException('"comment" must be a string');
+            throw new \Core\Exception\Range('"comment" must be a string');
         }
         $comment = trim((string) $comment);
         if (strlen($comment) > 500) {
-            throw new \OutOfBoundsException('"comment" cannot exceed 500 chars');
+            throw new \Core\Exception\Range('"comment" cannot exceed 500 chars');
         }
 
         //--- Data is clear!

@@ -40,8 +40,6 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
-     *
-     * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
     #[Test]
     public function initiateTeam(): \Teams\Entity
@@ -68,8 +66,6 @@ class VoteTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
-     *
-     * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
     #[Test]
     #[Depends('initiateTeam')]

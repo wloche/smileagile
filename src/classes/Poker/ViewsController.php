@@ -36,8 +36,6 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'poker.cards.html', [
             'page_title' => _('Poker'),
             'sequence'   => (Sequence::factory(Sequence::FIBONACCI))->withInfinity()->withQuestionMark()
-//            'sequence'   => (new Sequence())->withInfinity()->withQuestionMark()
-//            'sequence'   => Sequence::getFibonacciSequence(Sequence::QUESTION_MARK | Sequence::INFINITE),
         ]);
 
         return $response;

@@ -10,7 +10,6 @@ namespace Guest;
 /**
  * Class ChangelogSection
  * @package Guest
- * @todo Remove hardcoded {@link $issuesLink} and {@link $accountLink}
  */
 class ChangelogSection
 {
@@ -366,7 +365,6 @@ class ChangelogSection
      * @return string
      * @see https://github.com/shinnn/github-username-regex
      * @usedBy Changelog (the Unreleased entries)
-     * @todo How to discard the dupes in the tags pattern
      */
     public function gheReplace($s): string
     {
@@ -377,14 +375,10 @@ class ChangelogSection
 
         //--- | xxx[, xxx]* => tags
         $s = preg_replace_callback(
-            '/\| ([a-z\-]+)(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?(, [a-z\-]+)?/i',
+            '/\| ([a-z\-]+(?:, [a-z\-]+)*)/i',
             function ($matches) {
-                //- Discard the initial subject
-                array_shift($matches);
-
                 $r = '';
-                foreach ($matches as $match) {
-                    $m = trim($match, ', ');
+                foreach (explode(', ', $matches[1]) as $m) {
                     if ($m === 'MCP' || $m === 'Skills') {
                         $r .= " <span class=\"tag is-ai\">$m</span>";
                     } elseif ($m === 'bug') {

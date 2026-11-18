@@ -38,7 +38,6 @@ class ChartController extends \Core\Controller\Views
      * @throws NotFound
      * @throws Runtime
      * @throws Range
-     * @todo Implement limit parameter
      */
     public function draw(Request $request, Response $response, array $args): Response
     {

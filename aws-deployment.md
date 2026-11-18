@@ -763,7 +763,7 @@ Why caching is not a concern: `Amplify` keeps a response 2 seconds by default, b
 With a plan that allows custom cache policies, a tighter equivalent: a cache policy with TTL minimum **0**, maximum **1**, default **0**, and only `Authorization` in the cache key (no query strings nor cookies).
 
 ### 8.4 Deploy
-As step 2.7, with the 1.2 zip (`composer deploy`). The deploy runs `composer install` (new: `mcp/sdk`, `league/oauth2-server`, `league/html-to-markdown`) and the database upgrade.
+As step 2.7, with the 1.2 zip (`make build`). The deploy runs `composer install` (new: `mcp/sdk`, `league/oauth2-server`, `league/html-to-markdown`) and the database upgrade.
 
 ### 8.5 Check
 | Check | Expected |

@@ -36,11 +36,8 @@ final class Grid
     /** The bars' scale: 0 (percentages) or the largest number of votes, set by {@see draw()} */
     private int $maxVotes = 0;
 
-    /**
-     * @todo Use \Votes\Votes::getMaxVote()
-     * @var int Max vote
-     */
-    public const int VOTE_MAX = 5;
+    /** The highest score, the votes' */
+    public const int VOTE_MAX = \Votes\Votes::VOTE_MAX;
 
     /** The bars' scales: each score's share of the votes, or their number */
     public const string SCALE_PERCENT = 'percent';

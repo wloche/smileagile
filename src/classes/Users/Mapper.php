@@ -107,7 +107,6 @@ class Mapper extends \Core\Mapper
 
 
         $stmt = $this->db->prepare($sql);
-//        $types = str_repeat('s', count($user_ids));
         $result = $stmt->execute($user_ids);
 
         if ($result === false) {
@@ -426,11 +425,6 @@ class Mapper extends \Core\Mapper
      */
     public function update(Entity $user): Entity
     {
-//        $sql = 'update user set';
-//        foreach (self::$updatableCols as $col) {
-//            $sql .= " $col = :$col";
-//        }
-
         $sql = 'update user
             set email = :email, firstname = :firstname, middlename = :middlename, lastname = :lastname, language = :language,
                 is_sharing_teams_with_peers = :is_sharing_teams_with_peers, is_sharing_teams_across_org = :is_sharing_teams_across_org,

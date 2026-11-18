@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Core;
 
+use Auth\Session;
 use Slim\App;
 use PDOException;
 use Slim\Exception\HttpException;
@@ -49,10 +50,9 @@ class Error
         switch (true) {
             case $exception instanceof \Lcobucci\JWT\Token\InvalidTokenStructure:
             case $exception instanceof \Lcobucci\JWT\Validation\RequiredConstraintsViolated:
-                // @todo wloche Use \HansOtt\PSR7Cookies\SetCookie;
-                setcookie('token', '');
+                //--- The login cookie cleared as a sign-out does (its path, its flags), back to the home page
                 $response = $app->getResponseFactory()->createResponse();
-                return $response->withHeader('Location', '/')->withStatus(307 /*STATUS_TEMPORARY_REDIRECT*/);
+                return Session::clear($response->withHeader('Location', '/')->withStatus(307 /*STATUS_TEMPORARY_REDIRECT*/));
 
             case is_a($exception, PDOException::class):
                 $payload = ['error' => 'Database error'];

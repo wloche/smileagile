@@ -17,8 +17,6 @@ use Core\Exception\BadRequest;
  * @uses Patch
  *
  * @package Core
- *
- * @todo Why not using \Core\Entities?
  */
 class Patches implements \Iterator
 {

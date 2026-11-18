@@ -42,8 +42,6 @@ class App
 
     /**
      * App constructor
-     *
-     * @todo Refactor the lambda functions
      */
     public function __construct()
     {
