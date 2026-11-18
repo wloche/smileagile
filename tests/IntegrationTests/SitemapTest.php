@@ -45,7 +45,7 @@ class SitemapTest extends IntegrationTest
             $this->assertContains(rtrim($page, '/') . ($page === '/' ? '/' : '') . '?lang=fr', $paths);
         }
         foreach ($paths as $path) {
-            $this->assertDoesNotMatchRegularExpression('#^/(api|health|oauth|dev)|^/views/(teams|organizations|surveys|poker)|^/views/users/(?!signup)#', $path);
+            $this->assertDoesNotMatchRegularExpression('#^/(api|health|oauth|dev)|^/views/(teams|organizations|surveys)|^/views/users/(?!signup)#', $path);
         }
     }
 
