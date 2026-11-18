@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.9.x] - 2026-11-16
+## [1.9.x] - 2026-11-18
 Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87)
 > - [#1152]: Continuous cleanup, the technical debt
 
