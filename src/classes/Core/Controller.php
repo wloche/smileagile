@@ -18,8 +18,6 @@ use Psr\Container\ContainerInterface;
 abstract class Controller
 {
 
-    /** @var ContainerInterface Container */
-    private $_container;
 
     /**
      * Constructor
@@ -28,9 +26,8 @@ abstract class Controller
      *
      * @param ContainerInterface $container Container via DI
      */
-    final public function __construct(ContainerInterface $container)
+    final public function __construct(private readonly ContainerInterface $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -40,7 +37,7 @@ abstract class Controller
      */
     final public function getContainer(): ContainerInterface
     {
-        return $this->_container;
+        return $this->container;
     }
 
     /**
@@ -52,10 +49,10 @@ abstract class Controller
      */
     final public function getModule(string $module)
     {
-        if (!$this->_container->has($module)) {
+        if (!$this->container->has($module)) {
             throw new \RuntimeException(get_class($this) . '::' . __METHOD__ . "(): $module is not defined");
         }
-        return $this->_container->get($module);
+        return $this->container->get($module);
     }
 
     /**

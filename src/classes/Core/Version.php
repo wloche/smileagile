@@ -26,8 +26,8 @@ class Version
     /** Patch version */
     private int $_patch = 0;
 
-    /** @var string Separator */
-    private const SEPARATOR = '.';
+    /** Separator */
+    private const string SEPARATOR = '.';
 
     /**
      * Version constructor.

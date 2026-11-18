@@ -21,23 +21,23 @@ use Users\Entity as UsersEntity;
 class NewAccount extends Message
 {
 
-    /** @var string The account awaits an administrator's activation */
-    public const KIND_AWAITING = 'awaiting';
+    /** The account awaits an administrator's activation */
+    public const string KIND_AWAITING = 'awaiting';
 
-    /** @var string The account was activated at once: to confirm, or deactivate */
-    public const KIND_AUTO_ACTIVATED = 'auto-activated';
+    /** The account was activated at once: to confirm, or deactivate */
+    public const string KIND_AUTO_ACTIVATED = 'auto-activated';
 
-    /** @var string Signed up with an email and a password */
-    public const METHOD_EMAIL = 'email';
+    /** Signed up with an email and a password */
+    public const string METHOD_EMAIL = 'email';
 
-    /** @var string Signed up with a Google account */
-    public const METHOD_GOOGLE = 'google';
+    /** Signed up with a Google account */
+    public const string METHOD_GOOGLE = 'google';
 
-    /** @var string Signed up with a company's Google Workspace account */
-    public const METHOD_WORKSPACE = 'google-workspace';
+    /** Signed up with a company's Google Workspace account */
+    public const string METHOD_WORKSPACE = 'google-workspace';
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.new-account';
+    protected string $template = 'emails/users.new-account';
 
     /** @var UsersEntity The new account */
     private $account;

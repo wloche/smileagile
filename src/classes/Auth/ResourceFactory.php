@@ -19,7 +19,6 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
  */
 class ResourceFactory
 {
-    private \PDO $_db;
 
     /** Roles of the user, loaded once (lists only) */
     private ?\Roles\Entities $_roles = null;
@@ -29,8 +28,7 @@ class ResourceFactory
      *
      * @param \PDO $db Database
      */
-    public function __construct(\PDO $db) {
-        $this->_db = $db;
+    public function __construct(private readonly \PDO $db) {
     }
 
     /**
@@ -56,7 +54,7 @@ class ResourceFactory
                     return \Teams\Entity::factory();
                 }
 
-                $mapper = new \Teams\Mapper($this->_db);
+                $mapper = new \Teams\Mapper($this->db);
                 if ($id !== null) {
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
@@ -81,7 +79,7 @@ class ResourceFactory
                     return $entity;
                 }
 
-                $mapper = new \Organizations\Mapper($this->_db);
+                $mapper = new \Organizations\Mapper($this->db);
                 if ($id !== null) {
                     return $mapper->getById((int) $id);
                 } elseif ($userId !== null) {
@@ -98,7 +96,7 @@ class ResourceFactory
                 if ($id === 'new' || ($id === 'current' && $userId === null)) {
                     throw new Range('No user resource: ' . ($id === 'new' ? 'a new one' : "a guest's"));
                 }
-                $mapper = new \Users\Mapper($this->_db);
+                $mapper = new \Users\Mapper($this->db);
                 if ($id === 'current') {
                     return $mapper->getById((int) $userId);
                 } elseif ($id !== null) {
@@ -109,7 +107,7 @@ class ResourceFactory
                 break;
 
             case \Auth\Acl::RESOURCE_SETTINGS:
-                $mapper = new \Settings\Mapper($this->_db);
+                $mapper = new \Settings\Mapper($this->db);
                 if ($id !== null) {
                     if ((int) $id > 0) {
                         return $mapper->getById((int) $id);
@@ -122,7 +120,7 @@ class ResourceFactory
                 break;
 
             case \Auth\Acl::RESOURCE_MESSAGES:
-                $mapper = new \Messages\Mapper($this->_db);
+                $mapper = new \Messages\Mapper($this->db);
                 if ($id !== null) {
                     if ((int) $id > 0) {
                         return $mapper->getById((int) $id);
@@ -155,7 +153,7 @@ class ResourceFactory
     private function _hasRole(int $userId, string $role): bool
     {
         if ($this->_roles === null) {
-            $this->_roles = (new \Roles\Mapper($this->_db))->getByUserId($userId);
+            $this->_roles = (new \Roles\Mapper($this->db))->getByUserId($userId);
         }
 
         return $this->_roles->has($role);

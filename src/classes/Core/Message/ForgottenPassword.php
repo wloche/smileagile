@@ -15,7 +15,7 @@ class ForgottenPassword extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.forgotten-password';
+    protected string $template = 'emails/users.forgotten-password';
 
     /** @inheritdoc  */
     protected function getSubject(): string

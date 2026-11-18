@@ -18,7 +18,7 @@ class IdentityLinked extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.identity-linked';
+    protected string $template = 'emails/users.identity-linked';
 
     /** @var string The provider's label, f.e. Google */
     private $provider = '';

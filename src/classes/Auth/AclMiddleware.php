@@ -32,7 +32,6 @@ use Laminas\Permissions\Acl\Role\RoleInterface;
 class AclMiddleware implements MiddlewareInterface
 {
 
-    private Container $_container;
 
     /** The signed in user, from the login token's claims; null when signed out (deactivated) */
     private ?int $userId = 0;
@@ -51,9 +50,8 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @param Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -96,8 +94,8 @@ class AclMiddleware implements MiddlewareInterface
 
         //--- Deactivated by an admin, or deleted, since the login cookie or the token was issued: not signed in anymore
         $signedOut = false;
-        if ($this->userId && !(new \Users\Mapper($this->_container->get('db')))->isActive($this->userId)) {
-            $this->_container->get('logger')->info("User #{$this->userId} is not active anymore: signed out");
+        if ($this->userId && !(new \Users\Mapper($this->container->get('db')))->isActive($this->userId)) {
+            $this->container->get('logger')->info("User #{$this->userId} is not active anymore: signed out");
             $this->userId = null;
             $this->isLogged = false;
             $signedOut = true;
@@ -108,12 +106,12 @@ class AclMiddleware implements MiddlewareInterface
         }
 
         if ($this->userId) {
-            $mapper = new \Roles\Mapper($this->_container->get('db'));
+            $mapper = new \Roles\Mapper($this->container->get('db'));
             $this->roles = $mapper->getByUserId($this->userId);
         }
 
         if ($permission === Acl::PRIVILEGE_GUEST) {
-            $this->_container->get('logger')->debug('Guest allowed on ' . $route->getPattern());
+            $this->container->get('logger')->debug('Guest allowed on ' . $route->getPattern());
 
             if ($signedOut) {
                 //--- As a guest, and the login cookie cleared: not cached, it was sent with a cookie
@@ -140,11 +138,11 @@ class AclMiddleware implements MiddlewareInterface
         }
 
         if (!$this->isLogged && $permission !== Acl::PRIVILEGE_GUEST_LOCAL) {
-            $this->_container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
+            $this->container->get('logger')->info('Token is not present and resource is protected: Unauthorized');
             throw new Unauthorized('Resource is protected and not logged in');
         }
 
-        $this->_container->set('loggedUserId', $this->userId);
+        $this->container->set('loggedUserId', $this->userId);
         $resource = $request->getAttribute('resource');
         if ($resource === null && $permission === Acl::PRIVILEGE_GUEST_LOCAL) {
             //--- Not under /api or /views (f.e. /backdoor/*): no resource found from the URI
@@ -152,7 +150,7 @@ class AclMiddleware implements MiddlewareInterface
         }
         $bl = $this->_check($resource, $permission);
         if (!$bl) {
-            $this->_container->get('logger')->info('Token is present and resource is protected but ACL fails');
+            $this->container->get('logger')->info('Token is present and resource is protected but ACL fails');
             throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
         }
 

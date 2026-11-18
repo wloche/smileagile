@@ -35,24 +35,21 @@ use Slim\Routing\RouteContext;
 final class McpAccessTokenMiddleware implements MiddlewareInterface
 {
 
-    /** @var string Permission of the routes authenticated by a personal access token */
-    public const PERMISSION = 'mcp.canUse';
+    /** Permission of the routes authenticated by a personal access token */
+    public const string PERMISSION = 'mcp.canUse';
 
-    /** @var string Request attribute: the {@see ApiToken} used (scope…), also tells the JWT middleware to step aside */
-    public const ATTRIBUTE = 'apiToken';
+    /** Request attribute: the {@see ApiToken} used (scope…), also tells the JWT middleware to step aside */
+    public const string ATTRIBUTE = 'apiToken';
 
-    /** @var int Requests per token and per minute */
-    public const RATE_LIMIT_PER_MINUTE = 60;
+    /** Requests per token and per minute */
+    public const int RATE_LIMIT_PER_MINUTE = 60;
 
-    /** @var ContainerInterface */
-    private $container;
 
     /**
      * @param ContainerInterface $container
      */
-    public function __construct(ContainerInterface $container)
+    public function __construct(private readonly ContainerInterface $container)
     {
-        $this->container = $container;
     }
 
     /**

@@ -26,7 +26,7 @@ use Laminas\Permissions\Acl\Role\RoleInterface;
 class LocalhostAssertion implements AssertionInterface
 {
     /** @var string[] Peers considered local */
-    private const LOOPBACK_ADDRESSES = ['127.0.0.1', '::1', '::ffff:127.0.0.1'];
+    private const array LOOPBACK_ADDRESSES = ['127.0.0.1', '::1', '::ffff:127.0.0.1'];
 
     /**
      * @inheritDoc

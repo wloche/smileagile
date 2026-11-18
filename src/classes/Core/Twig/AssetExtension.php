@@ -21,7 +21,7 @@ use Core\Env;
 class AssetExtension extends AbstractExtension
 {
     /** @var array<array{prefix: string, version: string}> Vendors (CSS and JS) with their version */
-    private const VENDORS = [
+    private const array VENDORS = [
         [
             'prefix' => 'bulma',
             'version' => '0.9.0'

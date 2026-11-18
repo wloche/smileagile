@@ -18,7 +18,7 @@ class Post extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/generic-message';
+    protected string $template = 'emails/generic-message';
     /** @var Entity Message */
     private $message;
 

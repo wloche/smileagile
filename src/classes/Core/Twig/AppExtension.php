@@ -26,16 +26,13 @@ use Core\Locale;
  */
 class AppExtension extends AbstractExtension
 {
-    /** The access control: null outside a request (f.e. the emails, the scripts) */
-    private ?AclMiddleware $aclMiddleware;
 
     /**
      * AppExtension constructor.
      * @param AclMiddleware|null $aclMiddleware
      */
-    public function __construct(?AclMiddleware $aclMiddleware = null)
+    public function __construct(private readonly ?AclMiddleware $aclMiddleware = null)
     {
-        $this->aclMiddleware = $aclMiddleware;
     }
 
     /**

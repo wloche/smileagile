@@ -43,12 +43,6 @@ parameters:
 			path: src/classes/Core/Middleware/XdebugCoverage.php
 
 		-
-			message: '#^Property Core\\Middleware\\XdebugCoverage\:\:\$_container is never read, only written\.$#'
-			identifier: property.onlyWritten
-			count: 1
-			path: src/classes/Core/Middleware/XdebugCoverage.php
-
-		-
 			message: '#^Unreachable statement \- code above always terminates\.$#'
 			identifier: deadCode.unreachable
 			count: 1

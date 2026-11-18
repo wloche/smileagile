@@ -18,7 +18,7 @@ class AccountDeleted extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.account-deleted';
+    protected string $template = 'emails/users.account-deleted';
 
     /** @inheritdoc  */
     protected function getSubject(): string

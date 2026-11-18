@@ -36,8 +36,8 @@ use Slim\Psr7\Factory\ResponseFactory as SlimPsr7ResponseFactory;
 class OriginVerify implements MiddlewareInterface
 {
 
-    /** @var string The header CloudFront sends to the origin (distribution → Origins → custom headers) */
-    public const HEADER = 'X-Origin-Verify';
+    /** The header CloudFront sends to the origin (distribution → Origins → custom headers) */
+    public const string HEADER = 'X-Origin-Verify';
 
     /**
      * @param bool $enforced In production

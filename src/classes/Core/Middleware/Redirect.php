@@ -32,17 +32,14 @@ use Fig\Http\Message\StatusCodeInterface;
 class Redirect implements MiddlewareInterface
 {
 
-    /** @var Container */
-    private $_container;
 
     /**
      * ResourcesMiddleware constructor
      *
      * @param Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -57,7 +54,7 @@ class Redirect implements MiddlewareInterface
             if ($uri->getHost() !== 'localhost' && Settings::isUnderMaintenance()) {
                 $response = (new SlimPsr7ResponseFactory)->createResponse(StatusCodeInterface::STATUS_SERVICE_UNAVAILABLE);
                 trigger_error("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded", E_USER_NOTICE);
-                $this->_container->get('logger')->warning("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded");
+                $this->container->get('logger')->warning("Site is under maintenance, '{$request->getMethod()} {$request->getUri()}' is discarded");
                 return $response;
             }
         }
@@ -77,7 +74,7 @@ class Redirect implements MiddlewareInterface
             $forwardedScheme = $request->getHeader('X-Forwarded-Proto');
             if ($forwardedScheme !== ['https']) {
                 // Either null of http
-                $this->_container->get('logger')->warning('http => https');
+                $this->container->get('logger')->warning('http => https');
                 $uri = $uri->withScheme('https')->withPort(443);
                 $redirect = true;
             }
@@ -88,14 +85,14 @@ class Redirect implements MiddlewareInterface
             && $uri->getHost() !== Settings::getInstance()->host->domain_name
         ) {
             $host = Settings::getInstance()->host->domain_name;
-            $this->_container->get('logger')->warning($uri->getHost() . ' => ' . $host);
+            $this->container->get('logger')->warning($uri->getHost() . ' => ' . $host);
             $uri = $uri->withHost($host);
             $redirect = true;
         }
 
         if ($redirect) {
             $response = (new SlimPsr7ResponseFactory)->createResponse(StatusCodeInterface::STATUS_MOVED_PERMANENTLY);
-            $this->_container->get('logger')->warning( "Redirect to '$uri'");
+            $this->container->get('logger')->warning( "Redirect to '$uri'");
             return $response->withHeader('Location', (string) $uri);
         }
 

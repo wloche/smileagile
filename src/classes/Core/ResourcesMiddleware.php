@@ -26,16 +26,14 @@ use Psr\Http\Server\RequestHandlerInterface;
 class ResourcesMiddleware implements MiddlewareInterface
 {
 
-    private Container $_container;
 
     /**
      * ResourcesMiddleware constructor
      *
      * @param Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -49,7 +47,7 @@ class ResourcesMiddleware implements MiddlewareInterface
             $resource = $this->_getResource($request);
             $request = $request->withAttribute('resource', $resource);
         } catch (Exception\Range $e) {
-            $this->_container->get('logger')->debug($e->getMessage());
+            $this->container->get('logger')->debug($e->getMessage());
         }
 
         return $handler->handle($request);
@@ -94,7 +92,7 @@ class ResourcesMiddleware implements MiddlewareInterface
         $token = $request->getAttribute('token');
         $userId = is_array($token) ? ($token['user-id'] ?? null) : null;
 
-        $factory = new \Auth\ResourceFactory($this->_container->get('db'));
+        $factory = new \Auth\ResourceFactory($this->container->get('db'));
         return $factory->factory($resource, $id, $userId);
     }
 

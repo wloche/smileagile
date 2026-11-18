@@ -19,18 +19,16 @@ use Core\Exception\Range;
  */
 class Image
 {
-    /** @var string URL */
-    private $url;
 
-    /** @var int Index for info width */
-    private const INFO_WIDTH = 0;
-    /** @var int Index for info height */
-    private const INFO_HEIGHT = 1;
-    /** @var string Index for info MIME */
-    private const INFO_MIME = 'mime';
+    /** Index for info width */
+    private const int INFO_WIDTH = 0;
+    /** Index for info height */
+    private const int INFO_HEIGHT = 1;
+    /** Index for info MIME */
+    private const string INFO_MIME = 'mime';
 
-    /** @var array info on the image */
-    private $info = [
+    /** @var array<int|string, mixed>|false Info on the image (getimagesize()'s), checked: an array once built */
+    private array|false $info = [
         self::INFO_WIDTH  => null,
         self::INFO_HEIGHT => null,
         self::INFO_MIME   => null
@@ -43,9 +41,8 @@ class Image
      * @throws NotFound
      * @throws Range
      */
-    private function __construct(string $url, ?array $info = null)
+    private function __construct(private readonly string $url, ?array $info = null)
     {
-        $this->url = $url;
         if ($info !== null) {
             //--- Not a local file (f.e. a team's picture in S3): its size and type, known
             $this->info = $info;

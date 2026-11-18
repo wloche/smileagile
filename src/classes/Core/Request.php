@@ -21,12 +21,12 @@ use Core\Exception\BadRequest;
 class Request
 {
 
-    /** @var string Boolean type */
-    public const TYPE_BOOL = 'bool';
-    /** @var string Boolean type */
-    public const TYPE_INT = 'int';
-    /** @var string Boolean type */
-    public const TYPE_STRING = 'string';
+    /** Boolean type */
+    public const string TYPE_BOOL = 'bool';
+    /** Integer type */
+    public const string TYPE_INT = 'int';
+    /** String type */
+    public const string TYPE_STRING = 'string';
 
     /**
      * Get a specific parameter from @link ServerRequestInterface

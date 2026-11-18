@@ -31,20 +31,16 @@ use Psr\Http\Server\RequestHandlerInterface;
 class Localization implements MiddlewareInterface
 {
 
-    /** @var string */
-    private const PARAM_NAME = 'lang';
+    private const string PARAM_NAME = 'lang';
 
-    /** @var Container */
-    private $_container;
 
     /**
      * ResourcesMiddleware constructor
      *
      * @param Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -74,7 +70,7 @@ class Localization implements MiddlewareInterface
         $locale = Locale::setLocale($locales);
 
         if ($setLanguage) {
-            $this->_container->get('logger')->info('Set to ' . $locale);
+            $this->container->get('logger')->info('Set to ' . $locale);
 
             //--- Set the lang cookie, server side
             $request = $request->withAttribute('userLanguage', $locale);
@@ -138,7 +134,7 @@ class Localization implements MiddlewareInterface
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-//            $this->_container->get('logger')->error($e->getMessage());
+//            $this->container->get('logger')->error($e->getMessage());
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Cannot set the lang cookie');
         }

@@ -22,15 +22,13 @@ use Users\Entity as UsersEntity;
 abstract class Message
 {
 
-    /** @var string TRANSPORT_EMAIL */
-    public const TRANSPORT_EMAIL = 'Mail';
+    /** TRANSPORT_EMAIL */
+    public const string TRANSPORT_EMAIL = 'Mail';
 
-    /** @var Request */
-    private $request;
-    /** @var UsersEntity */
-    private $user;
-    /** @var string */
-    protected $template = '';
+    /** The recipient: set by {@see setToUSer()} */
+    private ?UsersEntity $user = null;
+    /** The email's template (f.e. emails/users.validate-email): each message's */
+    protected string $template = '';
 
     /**
      * Message constructor.
@@ -40,12 +38,11 @@ abstract class Message
      * @throws Dev
      * @throws Runtime
      */
-    public function __construct(Request $request, string $transport)
+    public function __construct(private readonly Request $request, string $transport)
     {
         if ($this->template === '') {
             throw new Dev(get_class($this) . ': $template must be overridden');
         }
-        $this->request = $request;
         if ($transport !== self::TRANSPORT_EMAIL) {
             throw new Runtime(get_class($this) . ': $transport must be TYPE_EMAIL');
         }

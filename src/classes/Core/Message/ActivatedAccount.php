@@ -15,7 +15,7 @@ class ActivatedAccount extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.activated-account';
+    protected string $template = 'emails/users.activated-account';
 
     /** @inheritdoc  */
     protected function getSubject(): string

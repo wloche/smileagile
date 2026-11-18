@@ -19,25 +19,23 @@ use Laminas\Permissions\Acl\ProprietaryInterface;
  */
 abstract class Entities implements \Iterator, \Countable
 {
-    /** @var int Reindex the associative array, starting with 0 */
-    public const START_WITH_ZERO = 0x01;
-    /** @var int Reindex the associative array, starting with 1 */
-    public const START_WITH_ONE = 0x02;
-    /** @var int DO NOT reindex the associative array: keep the keys as they are */
-    public const KEEP_INDEXES = 0x04;
-    /** @var int What is the default behavior for the indexes */
-    public const DEFAULT = self::KEEP_INDEXES;
+    /** Reindex the associative array, starting with 0 */
+    public const int START_WITH_ZERO = 0x01;
+    /** Reindex the associative array, starting with 1 */
+    public const int START_WITH_ONE = 0x02;
+    /** DO NOT reindex the associative array: keep the keys as they are */
+    public const int KEEP_INDEXES = 0x04;
+    /** What is the default behavior for the indexes */
+    public const int DEFAULT = self::KEEP_INDEXES;
 
     /** One of DEFAULT, START_WITH_ZERO, START_WITH_ONE or KEEP_INDEXES */
     private int $_options = self::DEFAULT;
-    /** Database instance */
-    private ?\PDO $_database = null;
 
     /** @var array<Entity> Entities */
     private array $_entities = [];
 
-    /** @var int Multiple owners */
-    public const NOT_SINGLE_OWNER = -1;
+    /** Multiple owners */
+    public const int NOT_SINGLE_OWNER = -1;
     /** user_id: the entities' owner, {@see NOT_SINGLE_OWNER} when several; null: none added */
     protected ?int $user_id = null;
 
@@ -50,12 +48,9 @@ abstract class Entities implements \Iterator, \Countable
      *
      * @throws Runtime
      */
-    final public function __construct(int $options = self::KEEP_INDEXES, ?\PDO $database = null)
+    final public function __construct(int $options = self::KEEP_INDEXES, private readonly ?\PDO $database = null)
     {
         $this->setOptions($options);
-        if (null !== $database) {
-            $this->_database = $database;
-        }
     }
 
     /**
@@ -109,7 +104,7 @@ abstract class Entities implements \Iterator, \Countable
      */
     final protected function _getDatabase(): \PDO
     {
-        return $this->_database;
+        return $this->database;
     }
 
     /**
