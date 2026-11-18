@@ -43,8 +43,6 @@ class ResourceFactory
      * @throws Range
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Runtime
-     *
-     * @todo Implement users, surveys, ...
      */
     public function factory($resource, $id = null, $userId = null): ResourceInterface
     {

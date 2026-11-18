@@ -124,9 +124,6 @@ class Env
      * In the meantime, relying on AWS stack
      *
      * @return string[]
-     *
-     * @todo Redirect http to https call via AWS (currently done via redirect)
-     * @todo Redirect the root to www. via AWS
      */
     public static function getRelaxedHosts(): array
     {

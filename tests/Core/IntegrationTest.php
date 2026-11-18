@@ -103,8 +103,6 @@ abstract class IntegrationTest extends TestCase
      * @uses Env::getDb()
      *
      * @return $this
-     *
-     * @todo Use the DI...
      */
     private function setDb(): self
     {

@@ -39,8 +39,6 @@ class SurveyTest extends IntegrationTest
      * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @return \Teams\Entity
-     *
-     * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
     #[Test]
     public function initiate(): \Teams\Entity

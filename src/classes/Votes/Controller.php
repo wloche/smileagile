@@ -45,8 +45,6 @@ class Controller extends \Core\Controller
     {
         $survey = Votes::getSurveyByUuid($this, $args);
         if ($survey->getIsClosed()) {
-            // @todo valid_from / valid_to not taken yet
-            // 405 Method Not Allowed
             $this->getModule('logger')->error("POST vote for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }
@@ -56,7 +54,7 @@ class Controller extends \Core\Controller
 
             $mapper = new Mapper($this->getModule('db'));
             $newVote = $mapper->save($vote);
-        } catch (\OutOfBoundsException $e) {
+        } catch (Range $e) {
             $this->getModule('logger')->error($e->getMessage());
             throw new Range('Vote cannot be inserted: ' . $e->getMessage());
         } catch (\Exception $e) {
@@ -99,8 +97,6 @@ class Controller extends \Core\Controller
     {
         $survey = Votes::getSurveyByUuid($this, $args);
         if ($survey->getIsClosed()) {
-            // @todo valid_from / valid_to not taken yet
-            // 405 Method Not Allowed
             $this->getModule('logger')->error("PUT vote for survey #{$args['survey_uuid']} is closed");
             throw new Conflict('Survey is closed');
         }

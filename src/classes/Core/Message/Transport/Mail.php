@@ -20,11 +20,12 @@ use PHPMailer\PHPMailer\Exception;
  * Class Mail
  *
  * @package Core\Message\Transport
- *
- * @todo Abstract the Mail via a Message class
  */
 class Mail
 {
+
+    /** The emails' templates, built at the first one */
+    private static ?\Twig\Environment $twig = null;
 
     /** @var UsersEntity */
     private $user;
@@ -169,22 +170,21 @@ class Mail
      * @throws \Twig\Error\LoaderError
      * @throws \Twig\Error\RuntimeError
      * @throws \Twig\Error\SyntaxError
-     *
-     * @todo Refactor the Twig Environment to its instantiation once
      */
     public static function render(string $tplName, string $mode, array $context): string
     {
-        $tplDir = dirname(__DIR__, 4) . '/templates';
-        $loader = new \Twig\Loader\FilesystemLoader($tplDir);
+        //--- Built once: its translations are read at render, in the current language
+        if (self::$twig === null) {
+            self::$twig = new \Twig\Environment(
+                new \Twig\Loader\FilesystemLoader(dirname(__DIR__, 4) . '/templates'),
+                ['auto_reload' => true]
+            );
+            self::$twig->addExtension(new \PhpMyAdmin\Twig\Extensions\I18nExtension());
+            self::$twig->addExtension(new \Core\Twig\AppExtension());
+            self::$twig->addExtension(new \Core\Twig\AssetExtension());
+        }
 
-        $twig = new \Twig\Environment($loader, array(
-            'auto_reload' => true
-        ));
-        $twig->addExtension(new \PhpMyAdmin\Twig\Extensions\I18nExtension());
-        $twig->addExtension(new \Core\Twig\AppExtension());
-        $twig->addExtension(new \Core\Twig\AssetExtension());
-
-        return $twig->render($tplName . $mode, $context);
+        return self::$twig->render($tplName . $mode, $context);
     }
 
 }

@@ -69,9 +69,6 @@ class Organizations extends Abstracts
         /* @uses OrganizationsApiController::delete() */
         $group->delete('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':delete')
             ->setArgument('permission', 'organizations.canDeleteOwn');
-//        /* @uses OrganizationsApiController::() */
-//        $group->put('/organizations/{id:[0-9]+}', OrganizationsApiController::class . ':update')
-//            ->setArgument('permission', 'organizations.canUpdateOwn');
         /* @uses OrganizationsApiController::addTeam() */
         $group->post('/organizations/{id:[0-9]+}/teams', OrganizationsApiController::class . ':addTeam')
             ->setArgument('permission', 'organizations.canUpdateOwn');

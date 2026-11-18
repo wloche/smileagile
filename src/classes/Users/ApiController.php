@@ -489,8 +489,6 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequestException
      * @throws NotImplementedException
      * @throws RuntimeException
-     *
-     * @todo Wil: set it to the user profile when logged in?
      */
     public function patch_current(Request $request, Response $response, array $args): Response
     {
@@ -820,7 +818,6 @@ class ApiController extends \Core\Controller\Api
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-//            $this->_container->get('logger')->error($e->getMessage());
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new RuntimeException("Cannot set the $name cookie");
         }

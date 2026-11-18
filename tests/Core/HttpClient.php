@@ -96,8 +96,6 @@ class HttpClient extends \GuzzleHttp\Client
      * @param PDO $db
      *
      * @return HttpClient
-     *
-     * @todo Use the DI...
      */
     public function withDb(PDO $db): self
     {
@@ -111,8 +109,6 @@ class HttpClient extends \GuzzleHttp\Client
      * @param string $domainName
      *
      * @return HttpClient
-     *
-     * @todo Use the DI...
      */
     public function withDomainName(string $domainName): self
     {

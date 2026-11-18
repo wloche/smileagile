@@ -10,8 +10,6 @@ namespace Core;
 use Core\Exception\NotFound;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
-//use Psr\Http\Message\UploadedFileInterface;
-//use Slim\Psr7\Stream;
 
 /**
  * Class Image
@@ -87,9 +85,6 @@ class Image
                 return new self($obj->getPictureName(true));
             case is_string($obj):
                 return new self($obj);
-//            case $obj instanceof UploadedFileInterface:
-//                var_dump($obj->getStream(), $obj->getClientMediaType());
-//                return new self($obj->getStream());
             default:
                 throw new NotImplemented(__METHOD__ . '(): ' . get_class($obj) . ' is not implemented');
         }
@@ -130,7 +125,6 @@ class Image
     /**
      * Get image URL
      * @return string
-     * @todo Should it be URI or URL?
      */
     public function getUrl(): string
     {

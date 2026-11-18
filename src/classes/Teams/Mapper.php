@@ -110,8 +110,6 @@ class Mapper extends \Core\Mapper
      * @throws CoreException
      * @throws Range
      * @throws Runtime
-     *
-     * @todo Wil: Don't forget the flag!
      */
     public function getByDomainName(\Users\Entity $user): Entities
     {

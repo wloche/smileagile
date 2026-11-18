@@ -41,7 +41,6 @@ else
 endif
 
 
-#echo "docker=${DOCKER_COMPOSE}";
 
 dev:
 	cd "${ROOT_DIR}/scripts/docker/"; \

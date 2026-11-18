@@ -116,9 +116,6 @@ class Locale
      * @return string
      *
      * @throws Runtime
-     *
-     * @todo Still sending the closest or of self::DEFAULT_LOCALE?
-     * @todo Log the missing translations?
      */
     private static function getSanitized(string $locale): string
     {

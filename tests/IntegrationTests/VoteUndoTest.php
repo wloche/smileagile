@@ -39,8 +39,6 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
-     *
-     * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
     #[Test]
     public function initiateTeam(): \Teams\Entity
@@ -67,8 +65,6 @@ class VoteUndoTest extends IntegrationTest
      * @throws \Core\Exception\NotFound
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
-     *
-     * @todo How to use TeamTest::run('postTeam') and get the returned value?
      */
     #[Test]
     #[Depends('initiateTeam')]
@@ -457,9 +453,6 @@ class VoteUndoTest extends IntegrationTest
             $this->fail('Not a valid JSON: ' . $e->getMessage());
         }
 
-//        $this->assertObjectHasProperty('vote_id', $reVote);
-//        $this->assertIsInt($reVote->getVoteId(), 'vote_id is supposed to be an INT');
-//        $this->assertEquals($vote->getVoteId(), $reVote->getVoteId());
 
         $this->assertObjectHasProperty('survey_id', $reVote);
         $this->assertEquals($survey->getSurveyId(), $reVote->getSurveyId());

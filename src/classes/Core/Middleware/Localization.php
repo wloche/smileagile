@@ -134,7 +134,6 @@ class Localization implements MiddlewareInterface
                 'strict'
             );
         } catch (InvalidArgumentException $e) {
-//            $this->container->get('logger')->error($e->getMessage());
             trigger_error($e->getMessage(), E_USER_WARNING);
             throw new Runtime('Cannot set the lang cookie');
         }

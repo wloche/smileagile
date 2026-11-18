@@ -64,8 +64,6 @@ class AssetExtension extends AbstractExtension
      *
      * @param string $file File
      * @return string
-     *
-     * @todo Implement Acl check
      */
     public function asset(string $file): string
     {
