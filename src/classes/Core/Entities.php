@@ -23,7 +23,7 @@ abstract class Entities implements \Iterator, \Countable
     public const START_WITH_ZERO = 0x01;
     /** @var int Reindex the associative array, starting with 1 */
     public const START_WITH_ONE = 0x02;
-    /** @var int DO NOT reindex the associative array: keep the keys as they are (its own value: it was START_WITH_ONE's) */
+    /** @var int DO NOT reindex the associative array: keep the keys as they are */
     public const KEEP_INDEXES = 0x04;
     /** @var int What is the default behavior for the indexes */
     public const DEFAULT = self::KEEP_INDEXES;
