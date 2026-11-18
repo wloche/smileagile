@@ -154,7 +154,7 @@ Edit a user
                 <p class="control">
                     <label class="checkbox">
                         <input {% if (user.isRestrictedEmail()) %}disabled{% endif %} name="is_sharing_teams_with_peers" type="checkbox" value="1" {% if user.getIsSharingTeamsWithPeers() %} checked {% endif %}/>
-                        {% trans "I allow my peers to manage my teams" %} {% trans "(users must use the same email domain address)" %}
+                        {% trans "I allow my peers to see my teams and join them" %} {% trans "(users must use the same email domain address)" %}
                         <span class="tag is-info is-light">{% trans "Used for <em>'Teams from my teammates'</em>" %}</span>
                     </label>
                 </p>
