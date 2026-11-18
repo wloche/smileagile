@@ -29,6 +29,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
 - [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`, `Organizations`, `OrganizationsTeams`, `Messages`, `MessagesUsers`, `Settings`, `Tokens`, `Poker`, `Roles`, `Health`, `ApiTokens`, `Admin`, `DevTools`, `McpServer`, `OAuth`, `Users`, `Auth`, `Core`, `Guest`; the scripts, `public/index.php`) | refactoring
 - [#1217]: Tests: strict and declared types, as the app (Folders: `Core`, `UnitTests`, `IntegrationTests`) | refactoring, testing
+- [#1235]: Code: the last 4 PHP files strict (3 scripts out of `scripts/source`, a unit test): every PHP file now; an old SES test script removed (`scripts/aws/aws.php`) | refactoring
 - [#1147]: Code: the current style in the older classes (The entities: their constructor the same, declared by `Core\DatabaseEntity`; every domain: the constructors' properties promoted and read-only, the constants typed, the properties' and methods' `_` prefix removed) | refactoring
 - [#1148]: Code: no ticket number left in the comments (the classes, templates, scripts, tests and database upgrades), a test fails on a new one (`TicketNumbersTest`) | refactoring, testing
 - [#1149]: Code: no TODO left (33: the small ones done, the theme in the user's profile ticketed in #1228, the others answered or stale) nor commented-out code; the deprecated `composer deploy` and an old Docker notebook removed | refactoring
@@ -1012,6 +1013,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1235]: https://github.com/wloche/team_happiness_service/issues/1235
 [#1233]: https://github.com/wloche/team_happiness_service/issues/1233
 [#1230]: https://github.com/wloche/team_happiness_service/issues/1230
 [#1217]: https://github.com/wloche/team_happiness_service/issues/1217

@@ -16,6 +16,8 @@
  * @package Tools
  */
 
+declare(strict_types=1);
+
 const SUPERSAMPLING = 8;
 
 /** @var array[] The spark's points, in the SVGs' 24x24 viewBox: M13 3L6 13H12L11 21L18 11H12L13 3Z */

@@ -8,6 +8,9 @@
  *
  * Rendered as Core\Message\Transport\Mail does, its links pointing to the demo site.
  */
+
+declare(strict_types=1);
+
 require __DIR__ . '/../../vendor/autoload.php';
 
 use Core\Env;
