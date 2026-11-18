@@ -1678,14 +1678,6 @@ msgstr "Voir le graphique"
 msgid "You have no organizations yet."
 msgstr "Tu n'as pas encore de département."
 
-#: /tmp/cache/i18n/poker.cards.html.php:51
-msgid "Your estimate"
-msgstr "Ton estimation"
-
-#: /tmp/cache/i18n/poker.cards.html.php:101
-msgid "Your team's estimates"
-msgstr "Les estimations de ton équipe"
-
 #: /tmp/cache/i18n/survey.html.php:82 /tmp/cache/i18n/teams.html.php:192
 msgid "You are not allowed to update this survey!"
 msgstr "Tu n'es pas autorisé à modifier ce sondage !"
@@ -2650,10 +2642,6 @@ msgstr "SM pas à pas"
 #: src/classes/Organizations/ViewsController.php:67
 msgid "Create a department"
 msgstr "Créer un département"
-
-#: src/classes/Poker/ViewsController.php:37
-msgid "Poker"
-msgstr ""
 
 #: src/classes/Users/ViewsController.php:46
 msgid "Authentication"

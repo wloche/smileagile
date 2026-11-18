@@ -3659,8 +3659,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:289
-#: /tmp/cache/i18n/poker.cards.html.php:95 /tmp/cache/i18n/team.html.php:496
+#: /tmp/cache/i18n/organization.html.php:289 /tmp/cache/i18n/team.html.php:496
 #: /tmp/cache/i18n/user.html.php:672 /tmp/cache/i18n/user.html.php:729
 #: /tmp/cache/i18n/users.auth.html.php:207
 #: /tmp/cache/i18n/users.forgotten-password.html.php:122
@@ -3830,14 +3829,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:265
 msgid "Votes per period and score"
-msgstr ""
-
-#: /tmp/cache/i18n/poker.cards.html.php:61
-msgid "Your estimate"
-msgstr ""
-
-#: /tmp/cache/i18n/poker.cards.html.php:111
-msgid "Your team's estimates"
 msgstr ""
 
 #: /tmp/cache/i18n/report-issue.html.php:45
@@ -5423,10 +5414,6 @@ msgstr ""
 
 #: src/classes/Organizations/ViewsController.php:248
 msgid "Create a department"
-msgstr ""
-
-#: src/classes/Poker/ViewsController.php:37
-msgid "Poker"
 msgstr ""
 
 #: src/classes/SocialLogin/Views.php:82
