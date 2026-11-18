@@ -56,6 +56,15 @@ abstract class Sequence implements \Iterator, \Countable
         return $seq;
     }
 
+//    /**
+//     * @param int $flags
+//     * @return int[]
+//     */
+//    static public function getFibonacciSequence($flags = 0): array
+//    {
+//        return self::addFlags(static::$sequence, $flags);
+//    }
+
     private function addFlag(int $flag): void
     {
         $this->flags |= $flag;
@@ -68,15 +77,29 @@ abstract class Sequence implements \Iterator, \Countable
             array_unshift(
                 $this->seq,
                 new SequenceItem('?')
+//                '?'
             );
         }
         if (($this->flags & self::INFINITY) === self::INFINITY) {
             array_push(
                 $this->seq,
                 new SequenceItem('&infin;')
+//                '&infin;'
             );
         }
     }
+
+//    static private function addFlags($sequence, $flags): array
+//    {
+//        $s = $sequence;
+//        if (($flags & self::QUESTION_MARK) === self::QUESTION_MARK) {
+//            array_unshift($s, '?');
+//        }
+//        if (($flags & self::INFINITY) === self::INFINITY) {
+//            array_push($s, '&infin;');
+//        }
+//        return $s;
+//    }
 
     public function current(): SequenceItem
     {
@@ -113,5 +136,7 @@ abstract class Sequence implements \Iterator, \Countable
         $this->rewind();
         return count(static::$sequence);
     }
+
+
 
 }
