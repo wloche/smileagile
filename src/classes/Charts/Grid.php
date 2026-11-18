@@ -31,10 +31,10 @@ final class Grid
 
 
     /** The number of bars, set by {@see draw()} */
-    private int $_nbBars = 1;
+    private int $nbBars = 1;
 
     /** The bars' scale: 0 (percentages) or the largest number of votes, set by {@see draw()} */
-    private int $_maxVotes = 0;
+    private int $maxVotes = 0;
 
     /**
      * @todo Use \Votes\Votes::getMaxVote()
@@ -124,25 +124,25 @@ final class Grid
      */
     public function draw(array $sprintNames, string $scale = self::SCALE_PERCENT, ?array $ranges = null): void
     {
-        $this->_nbBars = $this->getNbSprints($sprintNames);
+        $this->nbBars = $this->getNbSprints($sprintNames);
         $aggregated = $this->votes->getAggregatedPerSprint();
         $averages = $this->votes->getAverages();
 
-        $this->_maxVotes = 0;
+        $this->maxVotes = 0;
         if ($scale === self::SCALE_VOTES) {
             $max = 1;
-            for ($sprint = 1; $sprint <= $this->_nbBars; ++$sprint) {
+            for ($sprint = 1; $sprint <= $this->nbBars; ++$sprint) {
                 $max = max($max, array_sum($aggregated[$sprint] ?? []));
             }
-            $this->_maxVotes = self::niceMax($max);
+            $this->maxVotes = self::niceMax($max);
         }
 
         $this->drawLegend();
         $this->drawScale();
-        for ($sprint = 1; $sprint <= $this->_nbBars; ++$sprint) {
+        for ($sprint = 1; $sprint <= $this->nbBars; ++$sprint) {
             $this->drawSprint($sprint, $aggregated[$sprint] ?? [], (string) ($sprintNames[$sprint] ?? ''));
         }
-        $this->drawTrend(array_slice($averages, 0, $this->_nbBars, true), $ranges);
+        $this->drawTrend(array_slice($averages, 0, $this->nbBars, true), $ranges);
     }
 
     /**
@@ -201,8 +201,8 @@ final class Grid
         for ($quarter = 0; $quarter <= 4; ++$quarter) {
             $y = $this->getY($quarter / 4);
             $this->formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
-            $label = $this->_maxVotes
-                ? (string) ($this->_maxVotes * $quarter / 4)
+            $label = $this->maxVotes
+                ? (string) ($this->maxVotes * $quarter / 4)
                 : ($quarter * 25) . '%';
             $this->formatterGrid->text(
                 self::FONT_SMALL,
@@ -228,7 +228,7 @@ final class Grid
         if ($total > 0) {
             //--- From the bottom (0) to the top (5): each score's share, or number; the last one closes the bar (no
             //--- rounding gap)
-            $height = $this->_maxVotes ? $total / $this->_maxVotes : 1;
+            $height = $this->maxVotes ? $total / $this->maxVotes : 1;
             $bottom = $this->getY(0);
             $cumulated = 0;
             foreach (self::SCORE_COLORS as $score => $color) {
@@ -399,7 +399,7 @@ final class Grid
     {
         $w = (int) $this->settings->chart->width;
 
-        return ($w - self::MARGIN_LEFT - self::MARGIN_RIGHT) / $this->_nbBars;
+        return ($w - self::MARGIN_LEFT - self::MARGIN_RIGHT) / $this->nbBars;
     }
 
     /**

@@ -60,7 +60,7 @@ class NullEntity extends DatabaseEntity implements ResourceInterface, Proprietar
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true, array $cols = []): array
+    protected function fields($includeKey = true, array $cols = []): array
     {
         return $includeKey ? ['user_id' => $this->getUserId()] : [];
     }

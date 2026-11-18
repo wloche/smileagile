@@ -31,7 +31,7 @@ class McpResourcesPromptsTest extends IntegrationTest
     use McpClientTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int Another user, owner of nothing in the fixtures */
     private const USER_2 = 2;
@@ -61,7 +61,7 @@ class McpResourcesPromptsTest extends IntegrationTest
             $db->prepare('insert into team (uuid, name, chart_filename) values (uuid(), :name, :chart)')->execute(['name' => $name, 'chart' => $chart]);
             $teams[$key] = (int) $db->lastInsertId();
             $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-                ->execute(['user_id' => $this->_userId, 'team_id' => $teams[$key]]);
+                ->execute(['user_id' => $this->userId, 'team_id' => $teams[$key]]);
         }
 
         foreach (['png', 'svg'] as $key) {
@@ -75,7 +75,7 @@ class McpResourcesPromptsTest extends IntegrationTest
         }
 
         $db->prepare('insert into organization (user_id, uuid, name, day_shift, aggregated_weeks) values (:user_id, uuid(), :name, 0, 1)')
-            ->execute(['user_id' => $this->_userId, 'name' => self::NAME]);
+            ->execute(['user_id' => $this->userId, 'name' => self::NAME]);
         $organizationId = (int) $db->lastInsertId();
         $db->prepare('insert into organization_team (organization_id, team_id) values (:organization_id, :team_id)')
             ->execute(['organization_id' => $organizationId, 'team_id' => $teams['png']]);
@@ -147,7 +147,7 @@ class McpResourcesPromptsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function chartOfAnotherUser(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' user 2');
 
         try {
@@ -263,7 +263,7 @@ class McpResourcesPromptsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function promptsOfAnotherUser(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' user 2');
 
         try {

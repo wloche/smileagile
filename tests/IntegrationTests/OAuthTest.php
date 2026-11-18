@@ -32,7 +32,7 @@ class OAuthTest extends IntegrationTest
     use McpClientTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Name of the fixtures */
     private const NAME = 'OAuthTest';
@@ -248,7 +248,7 @@ class OAuthTest extends IntegrationTest
 
         //--- The consent: an api_token row, with the scope chosen
         $consent = self::consent($client['client_id']);
-        $this->assertEquals(['write', 'OAuth', $this->_userId], [$consent['scope'], $consent['token_prefix'], (int) $consent['user_id']]);
+        $this->assertEquals(['write', 'OAuth', $this->userId], [$consent['scope'], $consent['token_prefix'], (int) $consent['user_id']]);
 
         //--- /mcp with the access token: the write tools are listed
         $access = $tokens['body']['access_token'];

@@ -38,7 +38,7 @@ class OrganizationTest extends IntegrationTest
     use CheckPagesAreAccessibleTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Team name for tests */
     private const ORGANIZATION_NAME = 'OrgUnitTest';
@@ -103,7 +103,7 @@ class OrganizationTest extends IntegrationTest
             $this->markTestSkipped('User #' . self::USER_2 . ' has an ORGANIZATIONS role');
         }
 
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         try {
             $this->getHttp()->get('/api/organizations');
             $this->fail('Expected a 403');
@@ -125,7 +125,7 @@ class OrganizationTest extends IntegrationTest
     #[Depends('postOrganization')]
     public function getOrganizationsOfAnotherUser(Entity $organization): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $response = $this->withTemporaryRoles(
             self::USER_2,
             [Acl::ROLE_ORGANIZATIONS_OWNER],
@@ -148,7 +148,7 @@ class OrganizationTest extends IntegrationTest
     #[Depends('postOrganization')]
     public function getOrganizationsAsOrganizationsAdmin(Entity $organization): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $response = $this->withTemporaryRoles(
             self::USER_2,
             [Acl::ROLE_ORGANIZATIONS_ADMIN],
@@ -178,7 +178,7 @@ class OrganizationTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $owners = json_decode((string) $this->getHttp()->get("/api/teams/$teamId/ownership")->getBody(), true);
         foreach ($owners as $owner) {
-            if ($owner['user_id'] === $this->_userId) {
+            if ($owner['user_id'] === $this->userId) {
                 $response = $this->getHttp()->delete("/api/teams/$teamId/ownership/{$owner['ownership_id']}");
                 $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
             }
@@ -260,7 +260,7 @@ class OrganizationTest extends IntegrationTest
     public function updateTeamsRefusesAnotherUsersTeam(Entity $organization, int $teamOfUser2): void
     {
         $db = Env::getDb();
-        $userTeams = (new \Teams\Mapper($db))->getByUserId($this->_userId);
+        $userTeams = (new \Teams\Mapper($db))->getByUserId($this->userId);
         $mapper = new \OrganizationsTeams\Mapper($db);
 
         try {
@@ -282,7 +282,7 @@ class OrganizationTest extends IntegrationTest
     #[Depends('postTeamOfUser2')]
     public function handBackTeamOfUser2(int $teamOfUser2): int
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $json = ['headers' => ['Content-Type' => 'application/json']];
 
         $owners = json_decode((string) $this->getHttp()->get("/api/teams/$teamOfUser2/ownership")->getBody(), true);

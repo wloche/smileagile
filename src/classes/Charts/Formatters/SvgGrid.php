@@ -29,8 +29,8 @@ use SVG\SVG;
  */
 class SvgGrid extends FormatterGrid
 {
-    private SVG $_image;
-    private SVGDocumentFragment $_doc;
+    private SVG $image;
+    private SVGDocumentFragment $doc;
 
     /** Content type */
     protected const string CONTENT_TYPE = 'image/svg+xml';
@@ -38,10 +38,10 @@ class SvgGrid extends FormatterGrid
     /**
      * Initialization
      */
-    protected function _init(): void
+    protected function prepare(): void
     {
-        $this->_image = new SVG((int) $this->_settings->chart->width, (int) $this->_settings->chart->height);
-        $this->_doc = $this->_image->getDocument();
+        $this->image = new SVG((int) $this->settings->chart->width, (int) $this->settings->chart->height);
+        $this->doc = $this->image->getDocument();
     }
 
     /** @inheritDoc */
@@ -57,7 +57,7 @@ class SvgGrid extends FormatterGrid
                 ->setStyle('stroke', sprintf("#%'.08x", $color))
                 ->setStyle('stroke-width', 2);
         }
-        $this->_doc->addChild($circle);
+        $this->doc->addChild($circle);
     }
 
     /**
@@ -65,7 +65,7 @@ class SvgGrid extends FormatterGrid
      */
     public function getImage(): string
     {
-        return (string) $this->_image;
+        return (string) $this->image;
     }
 
     /** @inheritDoc */
@@ -73,7 +73,7 @@ class SvgGrid extends FormatterGrid
     {
         $line = new SVGLine($x1, $y1, $x2, $y2);
         $line->setStyle('stroke', sprintf("#%'.08x", $color));
-        $this->_doc->addChild($line);
+        $this->doc->addChild($line);
     }
 
     /** @inheritDoc */
@@ -84,7 +84,7 @@ class SvgGrid extends FormatterGrid
               ? 11
               : 13;
 
-        $this->_doc->addChild(
+        $this->doc->addChild(
             (new SVGText($string, $x, $y + (int) round($size * .9)))
             ->setFontFamily('Arial, Helvetica, sans-serif')
             ->setFontSize($size . 'px')
@@ -98,7 +98,7 @@ class SvgGrid extends FormatterGrid
     {
         $square = new SVGRect($x1, $y1, $x2-$x1, $y2-$y1);
         $square->setStyle('fill', sprintf("#%'.08x", $color));
-        $this->_doc->addChild($square);
+        $this->doc->addChild($square);
     }
 
     /** @inheritDoc */
@@ -109,7 +109,7 @@ class SvgGrid extends FormatterGrid
             ->setStyle('fill', sprintf("#%'.08x", $color))
             ->setStyle('stroke-width', 1);
 
-        $this->_doc->addChild($poly);
+        $this->doc->addChild($poly);
     }
 
 }

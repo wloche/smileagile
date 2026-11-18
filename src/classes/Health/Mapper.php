@@ -20,7 +20,7 @@ class Mapper
 {
 
     /** The last error, set by {@see check()} */
-    private ?PDOException $_error = null;
+    private ?PDOException $error = null;
 
     /**
      * Mapper constructor: no database (null) when it can't be reached
@@ -39,14 +39,14 @@ class Mapper
     public function check(): bool
     {
         if ($this->db === null) {
-            $this->_error = new \PDOException('Cannot connect to database');
+            $this->error = new \PDOException('Cannot connect to database');
             return false;
         }
         try {
             $this->db->beginTransaction();
             $this->db->commit();
         } catch (\PDOException $e) {
-            $this->_error = $e;
+            $this->error = $e;
             return false;
         }
 
@@ -59,7 +59,7 @@ class Mapper
      */
     public function getError(): PDOException
     {
-        return $this->_error ?? new PDOException('No error');
+        return $this->error ?? new PDOException('No error');
     }
 
 }

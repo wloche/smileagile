@@ -44,7 +44,7 @@ class Request
     {
         $queryParams = $request->getQueryParams();
         if (array_key_exists($param, $queryParams)) {
-            return self::_setType($queryParams[$param], $type);
+            return self::setType($queryParams[$param], $type);
         }
         return $default;
     }
@@ -65,7 +65,7 @@ class Request
     {
         $queryParams = $request->getCookieParams();
         if (array_key_exists($param, $queryParams)) {
-            return self::_setType($queryParams[$param], $type);
+            return self::setType($queryParams[$param], $type);
         }
         return $default;
     }
@@ -80,7 +80,7 @@ class Request
      *
      * @throws \OutOfRangeException
      */
-    private static function _setType(mixed $value, string $type): bool|string|int|null
+    private static function setType(mixed $value, string $type): bool|string|int|null
     {
         //--- A list (f.e. ?x[]=1) is none of the types (a text would be "Array")
         if (!is_scalar($value)) {

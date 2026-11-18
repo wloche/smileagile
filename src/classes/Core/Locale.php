@@ -20,13 +20,13 @@ class Locale
 {
 
     /** @var string[] Installed locales */
-    private static array $_installed = [];
+    private static array $installed = [];
     /** Default locale */
     public const string DEFAULT_LOCALE = 'en_US';
     /** Path where the <language>/LC_MESSAGES/happiness.po files are */
-    private static string $_path = '';
+    private static string $path = '';
     /** Current locale */
-    private static string $_locale = self::DEFAULT_LOCALE;
+    private static string $locale = self::DEFAULT_LOCALE;
 
     /**
      * Get the current locale
@@ -35,7 +35,7 @@ class Locale
      */
     public static function getLocale(): string
     {
-        return self::$_locale;
+        return self::$locale;
     }
 
     /**
@@ -45,7 +45,7 @@ class Locale
      */
     public static function getHtmlLocale(): string
     {
-        return str_replace('_', '-', explode('.', self::$_locale)[0]);
+        return str_replace('_', '-', explode('.', self::$locale)[0]);
     }
 
     /**
@@ -55,17 +55,17 @@ class Locale
      *
      * @throws Runtime
      */
-    private static function _getPath(): string
+    private static function getPath(): string
     {
-        if (self::$_path !== '') {
-            return self::$_path;
+        if (self::$path !== '') {
+            return self::$path;
         }
 
         $path = realpath(__DIR__ . '/../../locale');
         if ($path === false) {
             throw new Runtime('Wrong locales path');
         }
-        return self::$_path = $path;
+        return self::$path = $path;
     }
 
     /**
@@ -77,7 +77,7 @@ class Locale
      *
      * @throws Runtime
      */
-    private static function _isInstalled(string $locale): bool
+    private static function isInstalled(string $locale): bool
     {
         return (in_array($locale . '.utf8', self::getInstalled(), true)) ;
     }
@@ -91,8 +91,8 @@ class Locale
      */
     public static function getInstalled(): array
     {
-        if (count(self::$_installed)) {
-            return self::$_installed;
+        if (count(self::$installed)) {
+            return self::$installed;
         }
 
         $output = [];
@@ -102,7 +102,7 @@ class Locale
             throw new Runtime("locale -a error: $res");
         }
 
-        self::$_installed = $output;
+        self::$installed = $output;
         return $output;
     }
 
@@ -120,11 +120,11 @@ class Locale
      * @todo Still sending the closest or of self::DEFAULT_LOCALE?
      * @todo Log the missing translations?
      */
-    private static function _getSanitized(string $locale): string
+    private static function getSanitized(string $locale): string
     {
         $locale = trim($locale);
 
-        if (self::_isInstalled($locale)) {
+        if (self::isInstalled($locale)) {
             return $locale;
         }
 
@@ -167,18 +167,18 @@ class Locale
     {
         if (!count($locales)) {
             //--- no locales provided (XHR queries?)
-            return self::$_locale = self::DEFAULT_LOCALE;
+            return self::$locale = self::DEFAULT_LOCALE;
         }
 
-        $localesPath = self::_getPath();
+        $localesPath = self::getPath();
         $domain = 'happiness';
         foreach ($locales as $locale) {
             if ($locale === self::DEFAULT_LOCALE) {
                 //--- Default locale: nothing to apply
-                return self::$_locale = $locale;
+                return self::$locale = $locale;
             }
 
-            $locale = self::_getSanitized($locale);
+            $locale = self::getSanitized($locale);
 
             if (!putenv("LC_ALL=$locale")) {
                 continue;
@@ -195,13 +195,13 @@ class Locale
 
             //--- The English text returned: no translations for this locale, the next one
             if (gettext("by") !== "by") {
-                self::$_locale = $locale;
+                self::$locale = $locale;
                 return self::getHtmlLocale();
             }
         }
 
         //--- No match: back to the default
-        return self::$_locale = self::DEFAULT_LOCALE;
+        return self::$locale = self::DEFAULT_LOCALE;
     }
 
     /**
@@ -224,7 +224,7 @@ class Locale
         foreach (array_unique($res[0]) as $s) {
             if (strlen($s) === 2) {
                 //--- Missing the region
-                $s .= '_' . self::_getDefaultRegion($s);
+                $s .= '_' . self::getDefaultRegion($s);
             } else {
                 $s = str_replace('-', '_', $s);
             }
@@ -291,7 +291,7 @@ class Locale
      *
      * @return string f.e. FR
      */
-    private static function _getDefaultRegion(string $language): string
+    private static function getDefaultRegion(string $language): string
     {
         switch ($language) {
             case 'en': return 'US';

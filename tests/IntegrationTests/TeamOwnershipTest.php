@@ -37,7 +37,7 @@ class TeamOwnershipTest extends IntegrationTest
     private const RESOURCE = Acl::RESOURCE_TEAMS;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
@@ -77,7 +77,7 @@ class TeamOwnershipTest extends IntegrationTest
 
         /** @var OwnershipEntity $ownershipEntity */
         $ownershipEntity = $ownershipEntities->current();
-        $this->checkOwnership($ownershipEntity, $team, $this->_userId);
+        $this->checkOwnership($ownershipEntity, $team, $this->userId);
         $this->assertFalse((bool) $ownershipEntity->getIsFavorite(), 'Team should be tagged as favorite');
     }
 
@@ -181,8 +181,8 @@ class TeamOwnershipTest extends IntegrationTest
     public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership): void
     {
 
-        $userId = $this->_userId;
-        $this->_userId = self::USER_2;
+        $userId = $this->userId;
+        $this->userId = self::USER_2;
 
         try {
             $response = $this->getHttp()->patch(
@@ -219,7 +219,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->checkOwnership($ownership, $team, self::USER_2);
         $this->assertFalse((bool) $ownership->getIsFavorite(), 'Team should be tagged as favorite');
 
-        $this->_userId = $userId;
+        $this->userId = $userId;
     }
 
     /**
@@ -238,7 +238,7 @@ class TeamOwnershipTest extends IntegrationTest
         $ownershipEntities = $this->getOwnership($team);
         $this->assertCount(2, $ownershipEntities, "Expected only 1 ownership");
 
-        $this->checkOwnership($ownershipEntities->current(), $team, $this->_userId);
+        $this->checkOwnership($ownershipEntities->current(), $team, $this->userId);
         $ownershipEntities->next();
         $this->checkOwnership($ownershipEntities->current(), $team, self::USER_2);
     }
@@ -356,7 +356,7 @@ class TeamOwnershipTest extends IntegrationTest
 
         /** @var OwnershipEntity $ownershipEntity */
         $ownershipEntity = $ownershipEntities->current();
-        $this->checkOwnership($ownershipEntity, $team, $this->_userId);
+        $this->checkOwnership($ownershipEntity, $team, $this->userId);
     }
 
     /**
@@ -407,7 +407,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Depends('ownershipOfTeam1')]
     public function otherTeamOwnershipNotReachable(TeamsEntity $team, TeamsEntity $team2, int $ownershipId): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
 
         $uri = "/api/teams/{$team2->getId()}/ownership/$ownershipId";
         $patch = [['op' => 'replace', 'path' => '/is_favorite', 'value' => 1]];
@@ -443,7 +443,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Depends('otherTeamOwnershipNotReachable')]
     public function team1OwnersUntouched(TeamsEntity $team): void
     {
-        $this->assertSame([$this->_userId], $this->getOwnership($team)->getUserIds(self::RESOURCE));
+        $this->assertSame([$this->userId], $this->getOwnership($team)->getUserIds(self::RESOURCE));
     }
 
     /**

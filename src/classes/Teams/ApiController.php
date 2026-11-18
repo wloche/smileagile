@@ -99,7 +99,7 @@ class ApiController extends \Core\Controller\Api
     public function create(Request $request, Response $response, array $args): Response
     {
         $this->getModule('logger')->info("POST team");
-        $fields = self::_teamFields($request);
+        $fields = self::teamFields($request);
 
         //--- Its creator's limits: a new account's quota, the day's teams (Users\Limits)
         $userId = (int) $request->getAttribute('loggedUserId');
@@ -195,7 +195,7 @@ class ApiController extends \Core\Controller\Api
             throw new NotFound('Team does not exist');
         }
 
-        $team = $resource->fromArray(self::_teamFields($request));
+        $team = $resource->fromArray(self::teamFields($request));
         try {
             $mapper = new Mapper($this->getModule('db'));
             $newTeam = $mapper->update($team);
@@ -345,7 +345,7 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequest Not a JSON body
      */
-    private static function _teamFields(Request $request): array
+    private static function teamFields(Request $request): array
     {
         $parsedBody = \Core\Request::getParsedBody($request);
         if (!is_array($parsedBody)) {

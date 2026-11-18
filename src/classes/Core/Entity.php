@@ -127,7 +127,7 @@ abstract class Entity implements \ArrayAccess
      */
     final public function toArray(bool $includeKey = true, array $cols = []): array
     {
-        $values = $this->_toArray($includeKey);
+        $values = $this->fields($includeKey);
 
         if (count($cols)) {
             $strippedValues = $values;
@@ -143,11 +143,12 @@ abstract class Entity implements \ArrayAccess
     }
 
     /**
-     * Internal toArray()
-     * @param bool $includeKey
+     * The entity's fields, by their names: {@see toArray()} filters them
+     *
+     * @param bool $includeKey With the primary key or not (f.e. an insert)
      * @return array
      */
-    abstract protected function _toArray(bool $includeKey = true): array;
+    abstract protected function fields(bool $includeKey = true): array;
 
     /**
      * From Array

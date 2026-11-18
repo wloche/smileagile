@@ -33,7 +33,7 @@ class McpWriteToolsTest extends IntegrationTest
     use McpClientTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int Another user, owner of nothing in the fixtures */
     private const USER_2 = 2;
@@ -61,7 +61,7 @@ class McpWriteToolsTest extends IntegrationTest
                 ->execute(['name' => self::NAME . ($key === 'pattern' ? '' : ' no pattern'), 'pattern' => $pattern]);
             $teams[$key] = (int) $db->lastInsertId();
             $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-                ->execute(['user_id' => $this->_userId, 'team_id' => $teams[$key]]);
+                ->execute(['user_id' => $this->userId, 'team_id' => $teams[$key]]);
         }
 
         return [
@@ -112,7 +112,7 @@ class McpWriteToolsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function scopeCheckedAgain(array $fixtures): void
     {
-        $tools = new WriteTools(Env::getDb(), new Access(Env::getDb(), $this->_userId), $fixtures['read']['api_token_id'], 'read');
+        $tools = new WriteTools(Env::getDb(), new Access(Env::getDb(), $this->userId), $fixtures['read']['api_token_id'], 'read');
 
         try {
             $tools->createSurvey($fixtures['teams']['pattern'], self::NAME . ' scope');
@@ -305,7 +305,7 @@ class McpWriteToolsTest extends IntegrationTest
     #[Depends('createSurvey')]
     public function anotherUser(array $fixtures, string $surveyUuid): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' user 2', 'write');
 
         try {

@@ -104,7 +104,7 @@ class EntitiesTest extends UnitTest
             /** @param array<int|string, \Core\Entity> $entities */
             public function set(array $entities): static
             {
-                $this->_setEntities($entities);
+                $this->replaceEntities($entities);
                 return $this;
             }
         };

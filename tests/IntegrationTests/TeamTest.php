@@ -36,7 +36,7 @@ class TeamTest extends IntegrationTest
     use CheckPagesAreAccessibleTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest';
@@ -160,7 +160,7 @@ class TeamTest extends IntegrationTest
     #[Depends('postTeam')]
     public function getTeamsOfAnotherUser(Entity $team): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
 
         $response = $this->getHttp()->get('/api/teams');
 
@@ -192,7 +192,7 @@ class TeamTest extends IntegrationTest
     #[Depends('postTeam')]
     public function getTeamsAsTeamsAdmin(Entity $team): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $response = $this->withTemporaryRoles(
             self::USER_2,
             [\Auth\Acl::ROLE_TEAMS_ADMIN],

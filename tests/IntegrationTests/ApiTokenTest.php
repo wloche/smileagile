@@ -31,7 +31,7 @@ class ApiTokenTest extends IntegrationTest
 {
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int Another user */
     private const USER_2 = 2;
@@ -149,12 +149,12 @@ class ApiTokenTest extends IntegrationTest
 
         //--- What the token owner can read: their own teams, or all of them for a TEAMS.ADMIN (as list_teams says)
         $db = Env::getDb();
-        if ((new \Roles\Mapper($db))->getByUserId($this->_userId)->has(\Auth\Acl::ROLE_TEAMS_ADMIN)) {
+        if ((new \Roles\Mapper($db))->getByUserId($this->userId)->has(\Auth\Acl::ROLE_TEAMS_ADMIN)) {
             $expected = array_map('intval', $db->query('select team_id from team')->fetchAll(\PDO::FETCH_COLUMN));
         } else {
             $expected = [];
             try {
-                foreach ((new \Teams\Mapper($db))->getByUserId($this->_userId) as $team) {
+                foreach ((new \Teams\Mapper($db))->getByUserId($this->userId) as $team) {
                     $expected[] = $team->getId();
                 }
             } catch (\Core\Exception\NotFound $e) {
@@ -183,7 +183,7 @@ class ApiTokenTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $response->getStatusCode());
 
         //--- The login JWT, as a Bearer token or as the cookie
-        $jwt = $this->loginJwt($this->_userId);
+        $jwt = $this->loginJwt($this->userId);
         $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($jwt, $this->initializeMessage())->getStatusCode());
 
         $response = $this->client()->post('/mcp', [
@@ -342,7 +342,7 @@ class ApiTokenTest extends IntegrationTest
     #[Depends('createToken')]
     public function revokeTokenOfAnotherUser(array $token): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
 
         try {
             $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);

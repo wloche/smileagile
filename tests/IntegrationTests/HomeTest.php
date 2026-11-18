@@ -24,7 +24,7 @@ class HomeTest extends IntegrationTest
 {
 
     /** A signed in user */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /**
      * A visitor: start a survey, sign up first (the admin activates the account)

@@ -286,7 +286,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Check the passwords are consistent
-        $password = self::_password($parsedBody);
+        $password = self::validPassword($parsedBody);
         if ($password !== ($parsedBody['password_confirm'] ?? null)) {
             trigger_error(__METHOD__ . "($uuid): Not same passwords", E_USER_WARNING);
             return $response
@@ -339,7 +339,7 @@ class ApiController extends \Core\Controller\Api
                 case '/':
                     //--- Actually update the password (hash)
                     $newUser = $resource->resetUuid();
-                    $newUser->computeHash(self::_password(['password' => $patch->getValue()]));
+                    $newUser->computeHash(self::validPassword(['password' => $patch->getValue()]));
                     $mapper = new Mapper($this->getModule('db'));
                     $mapper->updatePassword($newUser);
                     break;
@@ -382,7 +382,7 @@ class ApiController extends \Core\Controller\Api
                 'email'     => 'will@loche.info',
                 'plan'      => 'beta'
             ]
-        ))->computeHash(self::_password(\Core\Request::getParsedObject($request)));
+        ))->computeHash(self::validPassword(\Core\Request::getParsedObject($request)));
 
         return $response
             ->withHeader('Content-Type', 'application/json')
@@ -411,7 +411,7 @@ class ApiController extends \Core\Controller\Api
 
         //--- A sign up's fields only: never its state (active, email validated), plan, UUID nor API key
         $user = new Entity(array_intersect_key($parsedBody, array_flip(['email', 'firstname', 'middlename', 'lastname', 'language'])));
-        $user->computeHash(self::_password($parsedBody));
+        $user->computeHash(self::validPassword($parsedBody));
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -473,7 +473,7 @@ class ApiController extends \Core\Controller\Api
         $parsedBody = \Core\Request::getParsedObject($request);
 
         unset($parsedBody['email']);
-        $newUser = $this->_update($resource, $parsedBody);
+        $newUser = $this->applyUpdate($resource, $parsedBody);
         $response->getBody()->write($newUser->toPublicJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
@@ -545,7 +545,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         $parsedBody = \Core\Request::getParsedObject($request);
-        $newUser = $this->_update($resource, $parsedBody);
+        $newUser = $this->applyUpdate($resource, $parsedBody);
 
         try {
             $roles = new \Roles\Entities();
@@ -762,7 +762,7 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws RuntimeException
      */
-    private function _update(Entity $resource, array $userData): Entity
+    private function applyUpdate(Entity $resource, array $userData): Entity
     {
         $user = $resource->fromArray($userData);
         try {
@@ -787,7 +787,7 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequestException Missing, empty or not a text
      */
-    private static function _password(array $fields): string
+    private static function validPassword(array $fields): string
     {
         $password = $fields['password'] ?? null;
         if (!is_string($password) || $password === '') {

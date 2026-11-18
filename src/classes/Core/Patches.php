@@ -24,7 +24,7 @@ class Patches implements \Iterator
 {
 
     /** @var Patch[] Collection */
-    private array $_collection = [];
+    private array $collection = [];
 
     /**
      * Patches constructor.
@@ -40,7 +40,7 @@ class Patches implements \Iterator
             if (!is_array($v)) {
                 throw new BadRequest('A JSON list of operations is expected');
             }
-            $this->_collection[] = new Patch($v);
+            $this->collection[] = new Patch($v);
         }
     }
 
@@ -49,7 +49,7 @@ class Patches implements \Iterator
      */
     public function current(): mixed
     {
-        return current($this->_collection);
+        return current($this->collection);
     }
 
     /**
@@ -57,7 +57,7 @@ class Patches implements \Iterator
      */
     public function next(): void
     {
-        next($this->_collection);
+        next($this->collection);
     }
 
     /**
@@ -65,7 +65,7 @@ class Patches implements \Iterator
      */
     public function key(): mixed
     {
-        return key($this->_collection);
+        return key($this->collection);
     }
 
     /**
@@ -82,7 +82,7 @@ class Patches implements \Iterator
      */
     public function rewind(): void
     {
-        reset($this->_collection);
+        reset($this->collection);
     }
 
     /**

@@ -148,7 +148,7 @@ class AclMiddleware implements MiddlewareInterface
             //--- Not under /api or /views (f.e. /backdoor/*): no resource found from the URI
             $resource = new GenericResource(Acl::RESOURCE_NULL);
         }
-        $bl = $this->_check($resource, $permission);
+        $bl = $this->check($resource, $permission);
         if (!$bl) {
             $this->container->get('logger')->info('Token is present and resource is protected but ACL fails');
             throw new Forbidden('Resource is not allowed for the logged in user: ' . $permission . ' requested.');
@@ -168,7 +168,7 @@ class AclMiddleware implements MiddlewareInterface
      *
      * @return bool
      */
-    private function _check(?ResourceInterface $resource = null, string $privilege = ''): bool
+    private function check(?ResourceInterface $resource = null, string $privilege = ''): bool
     {
         $acl = new \Auth\Acl();
 

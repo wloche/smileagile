@@ -73,7 +73,7 @@ class SurveyPattern
 
             if ($this->lastSurvey !== null) {
                 $lastName = $this->lastSurvey->getName();
-                $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
+                $lastIncr = self::getPreviousIncrement($lastName, $p, $match);
                 $newIncr = $lastIncr + $incr;
                 //--- A string: strict_types, str_replace() does not accept an int since PHP 8
                 $p = str_replace($match, (string) $newIncr, $p);
@@ -99,7 +99,7 @@ class SurveyPattern
      *
      * @return int
      */
-    private static function _getPreviousIncrement(string $prev, string $new, string $match): int
+    private static function getPreviousIncrement(string $prev, string $new, string $match): int
     {
         //--- Only the placeholder is a pattern: the text around it (a team name with '(', '.', '+', '/'...) is literal
         $literals = array_map(static fn (string $text): string => preg_quote($text, '/'), explode($match, $new));

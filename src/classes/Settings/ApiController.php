@@ -122,7 +122,7 @@ class ApiController extends Api
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_setting($request);
+        $resource = self::setting($request);
 
         $response->getBody()->write(json_encode($resource->toArray()));
         return $response->withHeader('Content-Type', 'application/json');
@@ -181,7 +181,7 @@ class ApiController extends Api
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_setting($request);
+        $resource = self::setting($request);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
@@ -206,7 +206,7 @@ class ApiController extends Api
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_setting($request);
+        $resource = self::setting($request);
         $setting = $resource->fromArray(\Core\Request::getParsedObject($request));
         if ($resource->getId() !== $setting->getId()) {
             throw new UnprocessableException('setting_id are not consistent');
@@ -293,7 +293,7 @@ class ApiController extends Api
      *
      * @throws Runtime Not a setting
      */
-    private static function _setting(Request $request): Entity
+    private static function setting(Request $request): Entity
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {

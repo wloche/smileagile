@@ -25,7 +25,7 @@ use Twig\Cache\FilesystemCache as TwigFilesystemCache;
 class FilesystemCache extends TwigFilesystemCache
 {
     /** Directory */
-    private string $_directory;
+    private string $directory;
 
     /**
      * Constructor
@@ -35,7 +35,7 @@ class FilesystemCache extends TwigFilesystemCache
      */
     public function __construct(string $directory, int $options = 0)
     {
-        $this->_directory = rtrim($directory, '\/') . '/';
+        $this->directory = rtrim($directory, '\/') . '/';
         parent::__construct($directory, $options);
     }
 
@@ -49,7 +49,7 @@ class FilesystemCache extends TwigFilesystemCache
      */
     public function generateKey(string $name, string $className): string
     {
-        return $this->_directory . $name . '.php';
+        return $this->directory . $name . '.php';
     }
 
 }

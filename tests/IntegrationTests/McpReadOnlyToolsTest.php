@@ -30,7 +30,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
     use McpClientTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var int Another user, owner of nothing in the fixtures */
     private const USER_2 = 2;
@@ -61,7 +61,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
         $teamId = (int) $db->lastInsertId();
         $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->_userId, 'team_id' => $teamId]);
+            ->execute(['user_id' => $this->userId, 'team_id' => $teamId]);
 
         $surveys = [];
         foreach (['closed' => [4, 4, 5], 'open' => [1, 2]] as $status => $votes) {
@@ -77,7 +77,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         }
 
         $db->prepare('insert into organization (user_id, uuid, name, day_shift, aggregated_weeks) values (:user_id, uuid(), :name, 0, 1)')
-            ->execute(['user_id' => $this->_userId, 'name' => self::NAME]);
+            ->execute(['user_id' => $this->userId, 'name' => self::NAME]);
         $organizationId = (int) $db->lastInsertId();
         $db->prepare('insert into organization_team (organization_id, team_id) values (:organization_id, :team_id)')
             ->execute(['organization_id' => $organizationId, 'team_id' => $teamId]);
@@ -185,8 +185,8 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $this->assertFalse($team['isError'], $team['text']);
         $this->assertEquals(self::NAME, $team['data']['name']);
         $this->assertEquals(['open' => 1, 'closed' => 1], $team['data']['surveys']);
-        $user = (new \Users\Mapper(Env::getDb()))->getById($this->_userId);
-        $this->assertContains(['user_id' => $this->_userId, 'name' => trim($user->getFirstname() . ' ' . $user->getLastname())], $team['data']['owners']);
+        $user = (new \Users\Mapper(Env::getDb()))->getById($this->userId);
+        $this->assertContains(['user_id' => $this->userId, 'name' => trim($user->getFirstname() . ' ' . $user->getLastname())], $team['data']['owners']);
         $this->assertStringNotContainsString($user->getEmail(), $team['text'], 'No email of the owners');
 
         $surveys = $this->callTool($token, $session, 'list_surveys', ['team_id' => $fixtures['team_id']]);
@@ -276,7 +276,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function anotherUser(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' user 2');
 
         try {
@@ -316,7 +316,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
     #[Depends('createFixtures')]
     public function adminRoles(array $fixtures): void
     {
-        $this->_userId = self::USER_2;
+        $this->userId = self::USER_2;
         $token = $this->createAccessToken(self::NAME . ' admin');
 
         try {
@@ -363,7 +363,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
         $emptyTeamId = (int) $db->lastInsertId();
         $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->_userId, 'team_id' => $emptyTeamId]);
+            ->execute(['user_id' => $this->userId, 'team_id' => $emptyTeamId]);
         $closedSurvey($emptyTeamId, self::NAME . ' no vote');
 
         $empty = $this->callTool($token, $session, 'get_team', ['team_id' => $emptyTeamId]);
@@ -387,7 +387,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
     public function ownersWithTheSameName(array $fixtures): void
     {
         $db = Env::getDb();
-        $user = (new \Users\Mapper($db))->getById($this->_userId);
+        $user = (new \Users\Mapper($db))->getById($this->userId);
         $email = 'mcp-owner-' . bin2hex(random_bytes(4)) . '@example.com';
         $db->prepare('insert into user (uuid, email, firstname, lastname, hash, api_key) values (uuid(), :email, :firstname, :lastname, :hash, uuid())')
             ->execute(['email' => $email, 'firstname' => $user->getFirstname(), 'lastname' => $user->getLastname(), 'hash' => 'x']);
@@ -402,7 +402,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
 
             $name = trim($user->getFirstname() . ' ' . $user->getLastname());
             $this->assertEquals(
-                [['user_id' => $this->_userId, 'name' => $name], ['user_id' => $twinId, 'name' => $name]],
+                [['user_id' => $this->userId, 'name' => $name], ['user_id' => $twinId, 'name' => $name]],
                 $team['data']['owners'],
                 'Both, by ID'
             );
@@ -426,7 +426,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $this->expectExceptionMessageMatches('/Duplicate entry .* for key .*ownership_team_UNIQUE/');
 
         Env::getDb()->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->_userId, 'team_id' => $fixtures['team_id']]);
+            ->execute(['user_id' => $this->userId, 'team_id' => $fixtures['team_id']]);
     }
 
     /**

@@ -44,7 +44,7 @@ class ResourcesMiddleware implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         try {
-            $resource = $this->_getResource($request);
+            $resource = $this->getResource($request);
             $request = $request->withAttribute('resource', $resource);
         } catch (Exception\Range $e) {
             $this->container->get('logger')->debug($e->getMessage());
@@ -66,7 +66,7 @@ class ResourcesMiddleware implements MiddlewareInterface
      * @throws Exception\NotFound
      * @throws Exception\Runtime
      */
-    private function _getResource(ServerRequestInterface $request): ResourceInterface
+    private function getResource(ServerRequestInterface $request): ResourceInterface
     {
         $splitUri = explode('/', trim($request->getUri()->getPath(), '/'));
         if (!in_array($splitUri[0], ['views', 'api'], true)) {

@@ -23,7 +23,7 @@ class XdebugCoverage implements MiddlewareInterface
 {
 
     /** The test's name (its request's header): none, no coverage written */
-    private ?string $_testName = null;
+    private ?string $testName = null;
 
     /**
      * Check for the 'testName' header
@@ -32,7 +32,7 @@ class XdebugCoverage implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         if ($request->getHeader('testName')) {
-            $this->_testName = $request->getHeader('testName')[0];
+            $this->testName = $request->getHeader('testName')[0];
 
             \xdebug_set_filter(
                 \XDEBUG_FILTER_CODE_COVERAGE,
@@ -50,11 +50,11 @@ class XdebugCoverage implements MiddlewareInterface
      */
     private function write(): void
     {
-        if ($this->_testName === null) {
+        if ($this->testName === null) {
             return;
         }
 
-        $coverageName = dirname(__DIR__, 4) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
+        $coverageName = dirname(__DIR__, 4) . '/logs/coverages/coverage-' . $this->testName . '-' . microtime(true);
 
         try {
 

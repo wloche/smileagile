@@ -20,11 +20,11 @@ class Version
 {
 
     /** Major version */
-    private int $_major = 0;
+    private int $major = 0;
     /** Minor version */
-    private int $_minor = 0;
+    private int $minor = 0;
     /** Patch version */
-    private int $_patch = 0;
+    private int $patch = 0;
 
     /** Separator */
     private const string SEPARATOR = '.';
@@ -39,9 +39,9 @@ class Version
     public function __construct(string|array $v)
     {
         if (is_string($v)) {
-            $this->_fromString($v);
+            $this->fromString($v);
         } else {
-            $this->_fromArray($v);
+            $this->fromArray($v);
         }
     }
 
@@ -52,7 +52,7 @@ class Version
      */
     public function getMajor(): int
     {
-        return $this->_major;
+        return $this->major;
     }
 
     /**
@@ -62,7 +62,7 @@ class Version
      */
     public function getMinor(): int
     {
-        return $this->_minor;
+        return $this->minor;
     }
 
     /**
@@ -72,7 +72,7 @@ class Version
      */
     public function getPatch(): int
     {
-        return $this->_patch;
+        return $this->patch;
     }
 
     /**
@@ -82,7 +82,7 @@ class Version
      */
     public function toArray(): array
     {
-        return [ $this->_major, $this->_minor, $this->_patch ];
+        return [ $this->major, $this->minor, $this->patch ];
     }
 
     /**
@@ -92,11 +92,11 @@ class Version
      *
      * @throws Runtime
      */
-    private function _fromString(string $v): void
+    private function fromString(string $v): void
     {
         //--- remove any leading 'V', commonly used
         $v = (string) preg_replace('/^V/i', '', $v);
-        $this->_fromArray(explode(self::SEPARATOR, $v));
+        $this->fromArray(explode(self::SEPARATOR, $v));
     }
 
     /**
@@ -106,7 +106,7 @@ class Version
      *
      * @throws Runtime
      */
-    private function _fromArray(array $v): void
+    private function fromArray(array $v): void
     {
         if (count($v) === 0) {
             throw new Runtime('Version should not be an empty string');
@@ -115,14 +115,14 @@ class Version
             throw new Runtime('Version can only be 3 numbers, dot separated');
         }
 
-        $this->_major = self::_number($v[0], 'Major');
+        $this->major = self::number($v[0], 'Major');
 
         if (count($v) >= 2) {
-            $this->_minor = self::_number($v[1], 'Minor');
+            $this->minor = self::number($v[1], 'Minor');
         }
 
         if (count($v) >= 3) {
-            $this->_patch = self::_number($v[2], 'Patch');
+            $this->patch = self::number($v[2], 'Patch');
         }
     }
 
@@ -136,7 +136,7 @@ class Version
      *
      * @throws Runtime Not a positive integer
      */
-    private static function _number(mixed $number, string $name): int
+    private static function number(mixed $number, string $name): int
     {
         $int = filter_var($number, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
         if ($int === false) {
@@ -153,7 +153,7 @@ class Version
      */
     public function getMilestone(): string
     {
-        return $this->_major . self::SEPARATOR . $this->getMinor();
+        return $this->major . self::SEPARATOR . $this->getMinor();
     }
 
     /**

@@ -55,7 +55,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
 
         $this->team_id = isset($data['team_id']) ? (int) $data['team_id'] : null;
         $this->uuid = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
-        $this->name = self::_validName($data['name'] ?? null);
+        $this->name = self::validName($data['name'] ?? null);
 
         $this->survey_pattern = (string) ($data['survey_pattern'] ?? '');
         $this->chart_filename = (string) ($data['chart_filename'] ?? '');
@@ -71,7 +71,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
      *
      * @throws Range
      */
-    private static function _validName(mixed $name): string
+    private static function validName(mixed $name): string
     {
         $name = is_scalar($name) ? trim((string) $name) : '';
         if ($name === '') {
@@ -244,7 +244,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     {
         $newEntity = clone $this;
 
-        $newEntity->setName(self::_validName($values['name'] ?? null));
+        $newEntity->setName(self::validName($values['name'] ?? null));
         $newEntity->setSurveyPattern((string) ($values['survey_pattern'] ?? $this->survey_pattern));
         $newEntity->setChartFilename(
             array_key_exists('chart_filename', $values) ? (string) $values['chart_filename'] : $this->chart_filename
@@ -257,7 +257,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true): array
+    protected function fields($includeKey = true): array
     {
         return
             array_merge(

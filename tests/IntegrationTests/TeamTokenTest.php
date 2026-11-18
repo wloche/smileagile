@@ -35,7 +35,7 @@ class TeamTokenTest extends IntegrationTest
     use TokenTrait;
 
     /** User Id to be used for the tests */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Team name for tests */
     private const TEAM_NAME = 'UnitTest-Token';

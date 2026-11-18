@@ -24,21 +24,21 @@ abstract class FormatterGrid
 
     /** Content type */
     protected const string CONTENT_TYPE = '';
-    protected Settings $_settings;
+    protected Settings $settings;
 
     /**
      * Initialization
      */
     final public function init(): void
     {
-        $this->_settings = Settings::getInstance();
-        $this->_init();
+        $this->settings = Settings::getInstance();
+        $this->prepare();
     }
 
     /**
      * Initialization
      */
-    abstract protected function _init(): void;
+    abstract protected function prepare(): void;
 
     /**
      * Get the Image: a PNG or an SVG

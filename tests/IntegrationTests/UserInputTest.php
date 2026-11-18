@@ -30,7 +30,7 @@ class UserInputTest extends IntegrationTest
 {
 
     /** User Id to be used for the tests: none (a guest) by default, an administrator for the clean up */
-    protected ?int $_userId = null;
+    protected ?int $userId = null;
 
     /** @var string The account signed up */
     private const EMAIL = 'unittest-input@smileagile.io';
@@ -156,7 +156,7 @@ class UserInputTest extends IntegrationTest
     #[Test]
     public function updateProfileWithoutName(): void
     {
-        $this->_userId = 1;
+        $this->userId = 1;
         $before = self::saved(null, 1);
 
         $response = $this->getHttp()->put('/api/users/current', [
@@ -180,7 +180,7 @@ class UserInputTest extends IntegrationTest
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete users by Env settings');
         }
-        $this->_userId = 1;
+        $this->userId = 1;
         $response = $this->getHttp()->delete("/api/users/{$user['user_id']}");
         $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertNull(self::saved());

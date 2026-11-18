@@ -62,7 +62,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->user_id = (int) $data['user_id'];
 
         $this->uuid = !empty($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
-        $this->name = self::_validName($data['name'] ?? null);
+        $this->name = self::validName($data['name'] ?? null);
 
         $this->day_shift        = (int) ($data['day_shift'] ?? 0);
         $this->aggregated_weeks = (int) ($data['aggregated_weeks'] ?? 1);
@@ -77,7 +77,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @throws Range
      */
-    private static function _validName(mixed $name): string
+    private static function validName(mixed $name): string
     {
         $name = is_scalar($name) ? trim((string) $name) : '';
         if ($name === '') {
@@ -245,7 +245,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     {
         $newEntity = clone $this;
 
-        $newEntity->setName(self::_validName($values['name'] ?? null));
+        $newEntity->setName(self::validName($values['name'] ?? null));
         $newEntity->setDayShift((int) ($values['day_shift'] ?? 0));
         $newEntity->setAggregatedWeeks((int) ($values['aggregated_weeks'] ?? 1));
         $newEntity->setChartFilename((string) ($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME));
@@ -256,7 +256,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /**
      * @inheritDoc
      */
-    protected function _toArray($includeKey = true): array
+    protected function fields($includeKey = true): array
     {
         return
             array_merge(

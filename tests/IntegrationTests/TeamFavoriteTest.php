@@ -30,7 +30,7 @@ class TeamFavoriteTest extends IntegrationTest
 {
 
     /** The admin (TEAMS.ADMIN) */
-    protected ?int $_userId = 1;
+    protected ?int $userId = 1;
 
     /** @var string Prefix of the fixtures */
     private const PREFIX = 'team-favorite-test-';
@@ -88,7 +88,7 @@ class TeamFavoriteTest extends IntegrationTest
         $this->assertStringContainsString('id="button-export-import"', (string) $this->getHttp()->get("/views/teams/$teamId")->getBody());
 
         $this->assertStringNotContainsString('data-id=""', $page, 'No favorite button without its ownership');
-        $owned = $db->query("SELECT team_id FROM ownership WHERE user_id = {$this->_userId} AND resource = 'teams' LIMIT 1")->fetchColumn();
+        $owned = $db->query("SELECT team_id FROM ownership WHERE user_id = {$this->userId} AND resource = 'teams' LIMIT 1")->fetchColumn();
         if ($owned !== false) {
             $this->assertMatchesRegularExpression('/class="button is-small team-card-plain favorite[^"]*" type="button" data-value="[01]" data-id="\d+"/', self::card($page, (int) $owned), 'An owned team keeps its button');
         }

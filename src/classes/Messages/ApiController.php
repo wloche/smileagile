@@ -73,7 +73,7 @@ class ApiController extends Api
      */
     public function getOne(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_message($request);
+        $resource = self::message($request);
 
         $response->getBody()->write(json_encode($resource->toArray()));
         return $response->withHeader('Content-Type', 'application/json');
@@ -134,7 +134,7 @@ class ApiController extends Api
      */
     public function delete(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_message($request);
+        $resource = self::message($request);
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->delete($resource);
@@ -159,7 +159,7 @@ class ApiController extends Api
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_message($request);
+        $resource = self::message($request);
         $message = $resource->fromArray(\Core\Request::getParsedObject($request));
 
         if ($resource->getId() !== $message->getId()) {
@@ -203,7 +203,7 @@ class ApiController extends Api
      */
     public function send(Request $request, Response $response, array $args): Response
     {
-        $resource = self::_message($request);
+        $resource = self::message($request);
         //--- Optional: one recipient only
         $userId = isset($args['user_id']) ? (int) $args['user_id'] : null;
 
@@ -249,7 +249,7 @@ class ApiController extends Api
      *
      * @throws Runtime Not a message
      */
-    private static function _message(Request $request): Entity
+    private static function message(Request $request): Entity
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {

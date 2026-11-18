@@ -101,7 +101,7 @@ class ApiController extends \Core\Controller\Api
 
         //--- Its teams checked before any change
         $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId((int) $request->getAttribute('loggedUserId'));
-        $teamIds = self::_teamIds($parsedBody['teams'] ?? [], $userTeams);
+        $teamIds = self::teamIds($parsedBody['teams'] ?? [], $userTeams);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -163,7 +163,7 @@ class ApiController extends \Core\Controller\Api
         $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId((int) $request->getAttribute('loggedUserId'));
         $orgTeamsMapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
         $attached = array_map('intval', $orgTeamsMapper->getTeamsByOrganization($resource)->toArray('team_id'));
-        $teamIds = self::_teamIds($parsedBody['teams'] ?? [], $userTeams, $attached);
+        $teamIds = self::teamIds($parsedBody['teams'] ?? [], $userTeams, $attached);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -196,7 +196,7 @@ class ApiController extends \Core\Controller\Api
      * @throws Range Not a list of IDs
      * @throws Forbidden A team neither the user's nor attached already
      */
-    private static function _teamIds(mixed $teams, \Teams\Entities $userTeams, array $attached = []): array
+    private static function teamIds(mixed $teams, \Teams\Entities $userTeams, array $attached = []): array
     {
         if (!is_array($teams)) {
             throw new Range('"teams" must be a list of team IDs');
