@@ -4,6 +4,8 @@
  *
  * Generic methods for Tokens
  */
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception;
@@ -11,6 +13,7 @@ use Core\Exception;
 use Fig\Http\Message\StatusCodeInterface;
 use GuzzleHttp\Exception\ClientException;
 use Core\DatabaseEntity as DatabaseEntity;
+use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Tokens\Entity as TokensEntity;
 
 /**
@@ -26,13 +29,13 @@ trait TokenTrait
     /**
      * @covers \Tokens\ApiController::createForTeam
      *
-     * @param DatabaseEntity $entity
+     * @param DatabaseEntity&ResourceInterface $entity A resource, f.e. a team: its token's address
      * @return TokensEntity
      * @throws Exception\NotFound
      * @throws Exception\Range
      * @throws Exception\Runtime
      */
-    private function createToken(DatabaseEntity $entity): TokensEntity
+    private function createToken(DatabaseEntity&ResourceInterface $entity): TokensEntity
     {
         try {
             $response = $this->getHttp()->post(
@@ -50,7 +53,7 @@ trait TokenTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -79,13 +82,13 @@ trait TokenTrait
     /**
      * @covers \Tokens\ApiController::getForTeam
      *
-     * @param DatabaseEntity $entity
+     * @param DatabaseEntity&ResourceInterface $entity A resource, f.e. a team: its token's address
      * @return TokensEntity
      * @throws Exception\NotFound
      * @throws Exception\Range
      * @throws Exception\Runtime
      */
-    private function getToken(DatabaseEntity $entity): TokensEntity
+    private function getToken(DatabaseEntity&ResourceInterface $entity): TokensEntity
     {
         try {
             $response = $this->getHttp()->get(
@@ -103,7 +106,7 @@ trait TokenTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -132,13 +135,13 @@ trait TokenTrait
     /**
      * @covers \Tokens\ApiController::revokeForTeam
      *
-     * @param DatabaseEntity $entity
+     * @param DatabaseEntity&ResourceInterface $entity A resource, f.e. a team: its token's address
      * @return void
      * @throws Exception\NotFound
      * @throws Exception\Range
      * @throws Exception\Runtime
      */
-    private function deleteToken(DatabaseEntity $entity): void
+    private function deleteToken(DatabaseEntity&ResourceInterface $entity): void
     {
         try {
             $response = $this->getHttp()->delete(

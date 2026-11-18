@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\Range;
@@ -31,7 +33,7 @@ class VoteTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
-     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @return \Teams\Entity
      *
@@ -57,7 +59,7 @@ class VoteTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
-     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @param \Teams\Entity $team
      *
@@ -71,7 +73,7 @@ class VoteTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateTeam')]
-    public function initiateSurvey($team): \Surveys\Entity
+    public function initiateSurvey(\Teams\Entity $team): \Surveys\Entity
     {
         $teamTest = new SurveyTest('postSurvey');
         $teamTest->setUp();
@@ -152,7 +154,7 @@ class VoteTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[DataProvider('validVotesProvider')]
-    public function postValidVotes($happiness, $comment, $survey): \Votes\Entity
+    public function postValidVotes(int $happiness, string $comment, \Surveys\Entity $survey): \Votes\Entity
     {
         try {
             //# http://{{domain}}/surveys/{{survey_uuid}}/votes?happiness=5&comment=Yahoo
@@ -171,7 +173,7 @@ class VoteTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -224,7 +226,7 @@ class VoteTest extends IntegrationTest
     /**
      * Serial invalid vote poster :)
      *
-     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param mixed           $happiness Happiness, any value sent (from invalidVotesProvider())
      * @param string|array    $comment   Comment (from invalidVotesProvider())
      * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
      * @param \Surveys\Entity $survey    Survey
@@ -232,7 +234,7 @@ class VoteTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[DataProvider('invalidVotesProvider')]
-    public function postInvalidVotes($happiness, $comment, $errorCode, $survey): void
+    public function postInvalidVotes(mixed $happiness, string|array $comment, int $errorCode, \Surveys\Entity $survey): void
     {
         try {
             //# http://{{domain}}/surveys/{{survey_uuid}}/votes?happiness=5&comment=Yahoo
@@ -313,7 +315,7 @@ class VoteTest extends IntegrationTest
             'text/html; charset=UTF-8',
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
-        $this->assertStringContainsString('You have no votes on this team', $response->getBody());
+        $this->assertStringContainsString('You have no votes on this team', (string) $response->getBody());
     }
 
     /**
@@ -351,7 +353,7 @@ class VoteTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[DataProvider('validVotesProvider')]
-    public function postValidVotesOnClosedSurvey($happiness, $comment, \Surveys\Entity $survey): void
+    public function postValidVotesOnClosedSurvey(int $happiness, string $comment, \Surveys\Entity $survey): void
     {
         try {
             $response = $this->getHttp()->post('/surveys/' . $survey->getUuid() . '/votes',
@@ -360,7 +362,7 @@ class VoteTest extends IntegrationTest
                     'json' => ['happiness' => $happiness, 'comment' => $comment]
                 ]
             );
-            $this->fail('Expected a : ' . $response->getMessage());
+            $this->fail('Expected a 409, got ' . $response->getStatusCode());
         } catch (BadResponseException $e) {
             $this->assertEquals(409, $e->getCode());
         }
@@ -482,7 +484,7 @@ class VoteTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateSurvey')]
-    public function deleteVotes($survey): void
+    public function deleteVotes(\Surveys\Entity $survey): void
     {
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete votes by Env settings');
@@ -505,7 +507,7 @@ class VoteTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[Depends('initiateTeam')]
-    public function finalizeSurvey($survey, $team): void
+    public function finalizeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
         $teamTest = new SurveyTest('deleteSurvey');
         $teamTest->setUp();
@@ -524,7 +526,7 @@ class VoteTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateTeam')]
-    public function finalizeTeam($team): void
+    public function finalizeTeam(\Teams\Entity $team): void
     {
         $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();

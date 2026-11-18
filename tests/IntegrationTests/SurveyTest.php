@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Fig\Http\Message\StatusCodeInterface;
@@ -26,7 +28,7 @@ class SurveyTest extends IntegrationTest
 {
 
     /** @var string Team name for tests */
-    private $surveyName = 'UnitTest Survey';
+    private string $surveyName = 'UnitTest Survey';
 
     /** User Id to be used for the tests */
     protected ?int $_userId = 1;
@@ -35,8 +37,6 @@ class SurveyTest extends IntegrationTest
      * Initiate Surveys testing by creating a team
      *
      * @uses \Tests\IntegrationTests\TeamTest::postTeam()
-     *
-     * @param \Teams\Entity $team
      *
      * @return \Teams\Entity
      *
@@ -87,7 +87,7 @@ class SurveyTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -180,7 +180,7 @@ class SurveyTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -233,7 +233,7 @@ class SurveyTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -281,7 +281,7 @@ class SurveyTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -500,7 +500,7 @@ class SurveyTest extends IntegrationTest
     /**
      * Test DELETE /api/surveys/{survey_uuid}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $survey
      * @param \Teams\Entity $team
@@ -528,7 +528,7 @@ class SurveyTest extends IntegrationTest
     /**
      * Test DELETE /api/surveys/{survey_uuid}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $survey
      * @param \Teams\Entity $team
@@ -561,7 +561,7 @@ class SurveyTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiate')]
-    public function finalize($team): void
+    public function finalize(\Teams\Entity $team): void
     {
         $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();
