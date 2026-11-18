@@ -36,12 +36,17 @@ class Entity extends \Core\DatabaseEntity implements RoleInterface, ProprietaryI
      * and create the class
      *
      * @param array $data The data to use to create
+     * @param bool $empty Refused: no empty one, its data are mandatory ({@see \Core\DatabaseEntity::factory()} refused)
      *
      * @throws Range The role unknown, or not a text
      * @throws Runtime If a mandatory attribute is missing
      */
-    public function __construct(array $data)
+    public function __construct(array $data, bool $empty = false)
     {
+        if ($empty) {
+            throw new \Core\Exception\Range(static::class . ': no empty one, its data are mandatory');
+        }
+
         if (!array_key_exists('user_id', $data)) {
             throw new Runtime('user_id attribute is mandatory');
         }

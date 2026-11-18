@@ -70,11 +70,16 @@ class Entity extends DatabaseEntity
      * Entity constructor
      *
      * @param array $data Database row (without the hash)
+     * @param bool $empty Refused: no empty one, its data are mandatory ({@see \Core\DatabaseEntity::factory()} refused)
      *
      * @throws Range
      */
-    public function __construct(array $data)
+    public function __construct(array $data, bool $empty = false)
     {
+        if ($empty) {
+            throw new \Core\Exception\Range(static::class . ': no empty one, its data are mandatory');
+        }
+
         $this->api_token_id = (int) ($data['api_token_id'] ?? 0);
         $this->user_id = (int) $data['user_id'];
         $this->name = (string) $data['name'];

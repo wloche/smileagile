@@ -31,11 +31,16 @@ class Entity extends \Core\DatabaseEntity
      * and create the class
      *
      * @param array $data The data to use to create
+     * @param bool $empty Refused: no empty one, its data are mandatory ({@see \Core\DatabaseEntity::factory()} refused)
      * 
      * @todo Replace OutOfBoundsException
      */
-    public function __construct(array $data)
+    public function __construct(array $data, bool $empty = false)
     {
+        if ($empty) {
+            throw new \Core\Exception\Range(static::class . ': no empty one, its data are mandatory');
+        }
+
         // no id if we're creating
         if (isset($data['vote_id'])) {
             $this->vote_id = (int) $data['vote_id'];

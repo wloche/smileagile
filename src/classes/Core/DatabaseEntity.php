@@ -23,6 +23,18 @@ abstract class DatabaseEntity extends Entity
     private array $attributes = [];
 
     /**
+     * An entity from its data, or empty (its data not checked: f.e. {@see factory()}, a resource to check)
+     *
+     * Declared here, so every entity's constructor is the same (PHP checks it): {@see factory()}'s `new static()` safe
+     *
+     * @param array<mixed> $data The data to use to create
+     * @param bool $empty An empty entity; refused by the entities whose data are mandatory (f.e. a user)
+     *
+     * @throws \Exception The data not valid (f.e. \Core\Exception\Range), an empty one refused
+     */
+    abstract public function __construct(array $data, bool $empty = false);
+
+    /**
      * Get the primary key's value
      *
      * @return int|null Null until saved (some entities)
@@ -81,9 +93,8 @@ abstract class DatabaseEntity extends Entity
     public static function factory(): static
     {
         try {
-            //--- The entities' constructors take their data, and $empty (or ignore it): not declared here
-            return new static([], true); // @phpstan-ignore new.static
-        } catch (\Exception $e) { // @phpstan-ignore catch.neverThrown (a constructor refusing no data)
+            return new static([], true);
+        } catch (\Exception $e) {
             throw new Range(static::class . ' does not support Entity factory');
         }
     }

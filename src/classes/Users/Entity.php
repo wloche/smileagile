@@ -88,11 +88,16 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * and create the class
      *
      * @param array $data The data to use to create
+     * @param bool $empty Refused: no empty one, its data are mandatory ({@see \Core\DatabaseEntity::factory()} refused)
      *
      * @throws Range On missing mandatory attributes, or not texts
      */
-    public function __construct(array $data)
+    public function __construct(array $data, bool $empty = false)
     {
+        if ($empty) {
+            throw new \Core\Exception\Range(static::class . ': no empty one, its data are mandatory');
+        }
+
         foreach (static::$mandatoryAttributes as $attribute) {
             if (!isset($data[$attribute]) || !is_string($data[$attribute])) {
                 throw new Range("'$attribute' is mandatory, a text");
