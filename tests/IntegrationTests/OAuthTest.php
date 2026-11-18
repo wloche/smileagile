@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Env;
@@ -51,13 +53,13 @@ class OAuthTest extends IntegrationTest
         $this->assertEquals('Bearer resource_metadata="http://localhost/.well-known/oauth-protected-resource/mcp"', $unauthorized->getHeaderLine('WWW-Authenticate'));
 
         foreach (['/.well-known/oauth-protected-resource/mcp', '/.well-known/oauth-protected-resource'] as $path) {
-            $resource = json_decode($guest->get($path)->getBody(), true);
+            $resource = json_decode((string) $guest->get($path)->getBody(), true);
             $this->assertEquals('http://localhost/mcp', $resource['resource'], $path);
             $this->assertEquals(['http://localhost'], $resource['authorization_servers']);
             $this->assertEquals(['read', 'write'], $resource['scopes_supported']);
         }
 
-        $server = json_decode($guest->get('/.well-known/oauth-authorization-server')->getBody(), true);
+        $server = json_decode((string) $guest->get('/.well-known/oauth-authorization-server')->getBody(), true);
         $this->assertEquals('http://localhost', $server['issuer']);
         $this->assertEquals('http://localhost/oauth/register', $server['registration_endpoint']);
         $this->assertEquals(['S256'], $server['code_challenge_methods_supported']);
@@ -89,7 +91,7 @@ class OAuthTest extends IntegrationTest
 
         $response = $guest->post('/oauth/register', ['json' => ['client_name' => self::NAME . ' <b>bold</b>', 'redirect_uris' => [self::REDIRECT_URI]]]);
         $this->assertEquals(201, $response->getStatusCode());
-        $client = json_decode($response->getBody(), true);
+        $client = json_decode((string) $response->getBody(), true);
         $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $client['client_id']);
         $this->assertEquals('none', $client['token_endpoint_auth_method']);
         $this->assertArrayNotHasKey('client_secret', $client);
@@ -274,7 +276,7 @@ class OAuthTest extends IntegrationTest
     #[Depends('allowAndUse')]
     public function revokedInMyProfile(array $client, array $tokens): void
     {
-        $listed = json_decode($this->getHttp()->get('/api/users/current/tokens')->getBody(), true);
+        $listed = json_decode((string) $this->getHttp()->get('/api/users/current/tokens')->getBody(), true);
         $mine = array_column($listed, null, 'api_token_id')[$tokens['consent_id']] ?? null;
         $this->assertNotNull($mine, 'Listed in My Profile');
         $this->assertTrue($mine['is_oauth']);
@@ -354,7 +356,7 @@ class OAuthTest extends IntegrationTest
     {
         $response = self::guest()->post('/oauth/token', ['form_params' => $params]);
 
-        return ['status' => $response->getStatusCode(), 'body' => (array) json_decode($response->getBody(), true)];
+        return ['status' => $response->getStatusCode(), 'body' => (array) json_decode((string) $response->getBody(), true)];
     }
 
     /**

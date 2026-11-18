@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Auth\McpAccessTokenMiddleware;
@@ -107,7 +109,7 @@ class ApiTokenTest extends IntegrationTest
         $response = $this->getHttp()->get(self::URI);
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
-        $tokens = json_decode($response->getBody(), true);
+        $tokens = json_decode((string) $response->getBody(), true);
         $listed = array_values(array_filter($tokens, static fn (array $t): bool => $t['api_token_id'] === $token['api_token_id']));
         $this->assertCount(1, $listed);
         $this->assertArrayNotHasKey('token', $listed[0], 'The value is only sent on creation');
@@ -204,7 +206,7 @@ class ApiTokenTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($token['token'], $this->initializeMessage())->getStatusCode());
 
         $listed = $this->getHttp()->get(self::URI);
-        $statuses = array_column(json_decode($listed->getBody(), true), 'status', 'api_token_id');
+        $statuses = array_column(json_decode((string) $listed->getBody(), true), 'status', 'api_token_id');
         $this->assertEquals('expired', $statuses[$token['api_token_id']]);
     }
 
@@ -349,7 +351,7 @@ class ApiTokenTest extends IntegrationTest
             $this->assertEquals(StatusCodeInterface::STATUS_NOT_FOUND, $e->getCode());
         }
 
-        $ids = array_column(json_decode($this->getHttp()->get(self::URI)->getBody(), true), 'api_token_id');
+        $ids = array_column(json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), 'api_token_id');
         $this->assertNotContains($token['api_token_id'], $ids);
     }
 
@@ -388,7 +390,7 @@ class ApiTokenTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
         $this->assertStringContainsString('no-store', $response->getHeaderLine('Cache-Control'));
 
-        return json_decode($response->getBody(), true);
+        return json_decode((string) $response->getBody(), true);
     }
 
     /**
@@ -413,7 +415,7 @@ class ApiTokenTest extends IntegrationTest
         ], $sessionId);
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
-        $result = json_decode($response->getBody(), true)['result'];
+        $result = json_decode((string) $response->getBody(), true)['result'];
         $this->assertFalse($result['isError']);
 
         return array_column(json_decode($result['content'][0]['text'], true), 'team_id');
