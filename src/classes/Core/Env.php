@@ -20,25 +20,25 @@ use PDO;
 class Env
 {
 
-    /** @var int Major version */
-    private const VERSION_MAJOR = 1;
-    /** @var int Minor version */
-    private const VERSION_MINOR = 9;
-    /** @var int Patch version */
-    private const VERSION_PATCH = 0;
+    /** Major version */
+    private const int VERSION_MAJOR = 1;
+    /** Minor version */
+    private const int VERSION_MINOR = 9;
+    /** Patch version */
+    private const int VERSION_PATCH = 0;
 
-    /** @var string Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
-    private const DEFAULT_OG_IMAGE = '/assets/images/og-SmileAgile-v5-%s.png';
+    /** Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
+    private const string DEFAULT_OG_IMAGE = '/assets/images/og-SmileAgile-v5-%s.png';
 
-    /** @var string Internal environment tag: DEV */
-    private const _DEV = 'dev';
-    /** @var string Internal environment tag: UAT */
-    private const _UAT = 'uat';
-    /** @var string Internal environment tag: PROD */
-    private const _PROD = 'prod';
+    /** Internal environment tag: DEV */
+    private const string _DEV = 'dev';
+    /** Internal environment tag: UAT */
+    private const string _UAT = 'uat';
+    /** Internal environment tag: PROD */
+    private const string _PROD = 'prod';
 
-    /** @var string _DEV, _UAT, _PROD */
-    private const DEPLOYED_ENV = self::_PROD;
+    /** _DEV, _UAT, _PROD */
+    private const string DEPLOYED_ENV = self::_PROD;
 
     /**
      * Is-it a dev instance?

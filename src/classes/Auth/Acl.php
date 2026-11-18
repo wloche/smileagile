@@ -13,28 +13,28 @@ use Laminas\Permissions\Acl\Assertion\OwnershipAssertion;
  */
 class Acl extends LaminasAcl
 {
-    /** @var string No privileges set: Should be a 500 */
-    public const PRIVILEGE_NONE = 'none';
-    /** @var string No privileges required: guests are welcome */
-    public const PRIVILEGE_GUEST = 'guest';
-    /** @var string No privileges required: scripts from localhost are welcome */
-    public const PRIVILEGE_GUEST_LOCAL = 'localhost';
+    /** No privileges set: Should be a 500 */
+    public const string PRIVILEGE_NONE = 'none';
+    /** No privileges required: guests are welcome */
+    public const string PRIVILEGE_GUEST = 'guest';
+    /** No privileges required: scripts from localhost are welcome */
+    public const string PRIVILEGE_GUEST_LOCAL = 'localhost';
 
-    /** @var string Resource: organizations */
-    public const RESOURCE_ORGANIZATIONS = 'organizations';
-    /** @var string Resource: teams */
-    public const RESOURCE_TEAMS = 'teams';
-    /** @var string Resource: users */
-    public const RESOURCE_USERS = 'users';
-    /** @var string Resource: settings */
-    public const RESOURCE_SETTINGS = 'settings';
-    /** @var string Resource: messages */
-    public const RESOURCE_MESSAGES = 'messages';
-    /** @var string Resource: null */
-    public const RESOURCE_NULL = 'null';
+    /** Resource: organizations */
+    public const string RESOURCE_ORGANIZATIONS = 'organizations';
+    /** Resource: teams */
+    public const string RESOURCE_TEAMS = 'teams';
+    /** Resource: users */
+    public const string RESOURCE_USERS = 'users';
+    /** Resource: settings */
+    public const string RESOURCE_SETTINGS = 'settings';
+    /** Resource: messages */
+    public const string RESOURCE_MESSAGES = 'messages';
+    /** Resource: null */
+    public const string RESOURCE_NULL = 'null';
 
     /** @var string[] Resources */
-    public const RESOURCES = [
+    public const array RESOURCES = [
         self::RESOURCE_ORGANIZATIONS,
         self::RESOURCE_TEAMS,
         self::RESOURCE_USERS,
@@ -43,23 +43,23 @@ class Acl extends LaminasAcl
         self::RESOURCE_NULL,
     ];
 
-    /** @var string Role: GUEST */
-    public const ROLE_GUEST = 'GUEST';
-    /** @var string Role: TEAMS.OWNER */
-    public const ROLE_TEAMS_OWNER = 'TEAMS.OWNER';
-    /** @var string Role: TEAMS.ADMIN */
-    public const ROLE_TEAMS_ADMIN = 'TEAMS.ADMIN';
-    /** @var string Role: ORGANIZATIONS.OWNER */
-    public const ROLE_ORGANIZATIONS_OWNER = 'ORGANIZATIONS.OWNER';
-    /** @var string Role: ORGANIZATIONS.ADMIN */
-    public const ROLE_ORGANIZATIONS_ADMIN = 'ORGANIZATIONS.ADMIN';
-    /** @var string Role: USERS.ADMIN */
-    public const ROLE_USERS_ADMIN = 'USERS.ADMIN';
-    /** @var string Role: ADMIN */
-    public const ROLE_ADMIN = 'ADMIN';
+    /** Role: GUEST */
+    public const string ROLE_GUEST = 'GUEST';
+    /** Role: TEAMS.OWNER */
+    public const string ROLE_TEAMS_OWNER = 'TEAMS.OWNER';
+    /** Role: TEAMS.ADMIN */
+    public const string ROLE_TEAMS_ADMIN = 'TEAMS.ADMIN';
+    /** Role: ORGANIZATIONS.OWNER */
+    public const string ROLE_ORGANIZATIONS_OWNER = 'ORGANIZATIONS.OWNER';
+    /** Role: ORGANIZATIONS.ADMIN */
+    public const string ROLE_ORGANIZATIONS_ADMIN = 'ORGANIZATIONS.ADMIN';
+    /** Role: USERS.ADMIN */
+    public const string ROLE_USERS_ADMIN = 'USERS.ADMIN';
+    /** Role: ADMIN */
+    public const string ROLE_ADMIN = 'ADMIN';
 
     /** @var string[] Roles */
-    public const ROLES = [
+    public const array ROLES = [
         self::ROLE_GUEST,
         self::ROLE_TEAMS_OWNER, self::ROLE_TEAMS_ADMIN,
         self::ROLE_ORGANIZATIONS_OWNER, self::ROLE_ORGANIZATIONS_ADMIN,

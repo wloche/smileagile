@@ -19,17 +19,14 @@ use PDO;
 abstract class Mapper
 {
 
-    /** Connection to the database server */
-    protected PDO $db;
 
     /**
      * Mapper constructor.
      *
      * @param PDO $db
      */
-    public function __construct(PDO $db)
+    public function __construct(protected readonly PDO $db)
     {
-        $this->db = $db;
     }
 
 }

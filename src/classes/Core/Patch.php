@@ -18,14 +18,14 @@ use Core\Exception\Range;
  */
 class Patch extends Entity
 {
-    public const OP_TEST    = 'test';
-    public const OP_REMOVE  = 'remove';
-    public const OP_ADD     = 'add';
-    public const OP_REPLACE = 'replace';
-    public const OP_MOVE    = 'move';
-    public const OP_COPY    = 'copy';
+    public const string OP_TEST    = 'test';
+    public const string OP_REMOVE  = 'remove';
+    public const string OP_ADD     = 'add';
+    public const string OP_REPLACE = 'replace';
+    public const string OP_MOVE    = 'move';
+    public const string OP_COPY    = 'copy';
 
-    private const AUTHORIZED_OPS = [
+    private const array AUTHORIZED_OPS = [
         self::OP_TEST,
         self::OP_REMOVE,
         self::OP_ADD,

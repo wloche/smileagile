@@ -44,13 +44,8 @@ use Twig\TwigFunction;
 class TwigMiddleware implements MiddlewareInterface
 {
 
-    private Twig $twig;
-    private RouteCollector $router;
-
-    public function __construct(Twig $twig, RouteCollector $router)
+    public function __construct(private readonly Twig $twig, private readonly RouteCollector $router)
     {
-        $this->twig   = $twig;
-        $this->router = $router;
     }
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -58,13 +53,8 @@ class TwigMiddleware implements MiddlewareInterface
         $uri = $request->getUri();
         $this->twig->addExtension(new class ($this->router, $uri) extends AbstractExtension {
 
-            private RouteCollector $router;
-            private UriInterface $uri;
-
-            public function __construct(RouteCollector $router, UriInterface $uri)
+            public function __construct(private readonly RouteCollector $router, private readonly UriInterface $uri)
             {
-                $this->router = $router;
-                $this->uri    = $uri;
             }
 
             public function getFunctions(): array

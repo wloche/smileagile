@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Core\Middleware;
 
 use Psr\Http\Server\MiddlewareInterface;
-use DI\Container;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -23,20 +22,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 class XdebugCoverage implements MiddlewareInterface
 {
 
-    /** @var Container */
-    private $_container;
-    /** @var string Name */
-    private $_testName;
-
-    /**
-     * Constructor
-     *
-     * @param Container $container
-     */
-    public function __construct(Container $container)
-    {
-        $this->_container = $container;
-    }
+    /** The test's name (its request's header): none, no coverage written */
+    private ?string $_testName = null;
 
     /**
      * Check for the 'testName' header

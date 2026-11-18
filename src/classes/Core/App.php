@@ -143,7 +143,7 @@ class App
         $app->addMiddleware($contentLengthMiddleware);
 
         if (!Env::isProd()) {
-            $app->addMiddleware(new \Core\Middleware\XdebugCoverage($container));
+            $app->addMiddleware(new \Core\Middleware\XdebugCoverage());
         }
 
         // The RoutingMiddleware should be added after our CORS middleware so routing is performed first

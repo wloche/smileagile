@@ -15,7 +15,7 @@ class EmailValidation extends Message
 {
 
     /** @inheritdoc  */
-    protected $template = 'emails/users.validate-email';
+    protected string $template = 'emails/users.validate-email';
 
     /** @inheritdoc  */
     protected function getSubject(): string

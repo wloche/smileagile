@@ -21,8 +21,8 @@ class Locale
 
     /** @var string[] Installed locales */
     private static array $_installed = [];
-    /** @var string Default locale */
-    public const DEFAULT_LOCALE = 'en_US';
+    /** Default locale */
+    public const string DEFAULT_LOCALE = 'en_US';
     /** Path where the <language>/LC_MESSAGES/happiness.po files are */
     private static string $_path = '';
     /** Current locale */

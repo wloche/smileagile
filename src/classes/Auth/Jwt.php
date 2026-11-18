@@ -34,12 +34,10 @@ use Core\Exception;
  */
 class Jwt
 {
-    /** @var RequestInterface */
-    private $_request;
-    /** @var \Users\Entity */
-    private $_user;
-    /** @var ResourceInterface|null */
-    private $_resource;
+    /** The user signed in: a login's JWT */
+    private ?\Users\Entity $_user = null;
+    /** The resource: a chart link's JWT */
+    private ?ResourceInterface $_resource = null;
     /** Seconds before the token expires: the login's or a chart link's; null until set */
     private ?int $expiration = null;
 
@@ -48,9 +46,8 @@ class Jwt
      *
      * @param RequestInterface $request
      */
-    public function __construct(RequestInterface $request)
+    public function __construct(private readonly RequestInterface $request)
     {
-        $this->_request = $request;
     }
 
     /**
@@ -113,7 +110,7 @@ class Jwt
             throw new Exception\Runtime('Expiration not set for the JWT');
         }
 
-        $host = $this->_request->getUri()->getHost();
+        $host = $this->request->getUri()->getHost();
         $time = time();
         $config = self::_getConfiguration();
 

@@ -35,10 +35,10 @@ class Mail
     /** @var array */
     private $context;
 
-    /** @var string HTML email */
-    public const HTML_BODY = '.html';
-    /** @var string TXT email */
-    public const TXT_BODY = '.txt';
+    /** HTML email */
+    public const string HTML_BODY = '.html';
+    /** TXT email */
+    public const string TXT_BODY = '.txt';
 
     /**
      * Apply a Twig template

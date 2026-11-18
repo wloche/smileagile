@@ -28,17 +28,14 @@ use Psr\Http\Server\RequestHandlerInterface;
 class UserProfile implements MiddlewareInterface
 {
 
-    /** @var Container */
-    private $_container;
 
     /**
      * ResourcesMiddleware constructor
      *
      * @param Container $container
      */
-    public function __construct(Container $container)
+    public function __construct(private readonly Container $container)
     {
-        $this->_container = $container;
     }
 
     /**
@@ -75,15 +72,15 @@ class UserProfile implements MiddlewareInterface
                 $token = Jwt::parse($token);
                 $userId = (int) $token->claims()->get('user-id');
 
-                $mapper = new Mapper($this->_container->get('db'));
+                $mapper = new Mapper($this->container->get('db'));
                 $user = $mapper->getById($userId);
                 $user->setLanguage($request->getAttribute('userLanguage'));
                 $mapper->updateLanguage($user);
             } catch (RequiredConstraintsViolated $e) {
                 //--- Not signed by us: nobody to update (Error::error() clears the cookie)
-                $this->_container->get('logger')->warning('Token with an invalid signature: ' . $e->getMessage());
+                $this->container->get('logger')->warning('Token with an invalid signature: ' . $e->getMessage());
             } catch (\Exception $e) {
-                $this->_container->get('logger')->error($e->getMessage());
+                $this->container->get('logger')->error($e->getMessage());
                 throw new Runtime('Cannot update the lang for the user');
             }
         }

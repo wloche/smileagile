@@ -24,7 +24,7 @@ abstract class Entity implements \ArrayAccess
      * @var string[] Fields never sent to a client, f.e. a password hash: left out by {@see self::toPublicArray()}.
      * Each entity with secrets declares its own; {@see self::toArray()} keeps them (the mappers save with it).
      */
-    public const SECRET_FIELDS = [];
+    public const array SECRET_FIELDS = [];
 
     /**
      * For Debug purpose only!
