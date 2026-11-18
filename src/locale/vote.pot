@@ -244,55 +244,55 @@ msgid ""
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:497
+#: /tmp/cache/i18n/layout.html.php:482
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:501
+#: /tmp/cache/i18n/layout.html.php:486
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:511
+#: /tmp/cache/i18n/layout.html.php:496
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:518
+#: /tmp/cache/i18n/layout.html.php:503
 msgid "Terms and conditions"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:525
+#: /tmp/cache/i18n/layout.html.php:510
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:544
+#: /tmp/cache/i18n/layout.html.php:529
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:549
+#: /tmp/cache/i18n/layout.html.php:534
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:554
+#: /tmp/cache/i18n/layout.html.php:539
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:559
+#: /tmp/cache/i18n/layout.html.php:544
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:564
+#: /tmp/cache/i18n/layout.html.php:549
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:569
+#: /tmp/cache/i18n/layout.html.php:554
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:574
+#: /tmp/cache/i18n/layout.html.php:559
 msgid "Serbian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:579
+#: /tmp/cache/i18n/layout.html.php:564
 msgid "Telugu"
 msgstr ""
 

@@ -20,10 +20,18 @@ use Laminas\Permissions\Acl\Role\RoleInterface;
 /**
  * Makes sure that some Resource is owned by certain Role and on of the owners
  *
+ * Its owners get every privilege; a teammate it's shared with (a potential owner: the same email domain as an owner
+ * who shares their teams, {@see \Teams\Entity::isOwner()}) reads it and adds it to their list, nothing else
+ *
  * @package Auth
  */
 class MultiOwnershipAssertion implements AssertionInterface
 {
+
+    /** A potential owner's privileges: the reads, and their own ownership ({@see \Ownership\ApiController::create()}) */
+    public const array POTENTIAL_OWNER_PRIVILEGES = [
+        'teams.canReadOwn', 'teams.surveys.canViewOwn', 'teams.ownership.canReadOwn', 'teams.ownership.canCreateOwn',
+    ];
 
     /**
      * @inheritDoc
@@ -48,8 +56,9 @@ class MultiOwnershipAssertion implements AssertionInterface
             $resource->getOwners()->getUserIds($resource->getResourceId())
         )) {
             return true;
-        };
+        }
 
-        return $resource->isOwner($loggedUserId);
+        //--- A potential owner: the reads and joining only, never a change
+        return in_array($privilege, self::POTENTIAL_OWNER_PRIVILEGES, true) && $resource->isOwner($loggedUserId);
     }
 }

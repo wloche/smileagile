@@ -270,7 +270,7 @@ List the teams
     </div>
     {% else %}
     {% set makeSureCheckbox %} {% trans "Make sure your teammates check <em>'%s'</em> in their profiles and you are using the same domain name in your emails." %}{% endset %}
-    {% set allowMyPeers %}{% trans "I allow my peers to manage my teams" %}{% endset %}
+    {% set allowMyPeers %}{% trans "I allow my peers to see my teams and join them" %}{% endset %}
     <div class="notification is-info is-light">
         <p>{% trans "There are no shared teams yet." %}</p>
         <p><i class="fas fa-info-circle"></i> {{ var|default(makeSureCheckbox|trans|format(allowMyPeers|e))|raw }}</p>
