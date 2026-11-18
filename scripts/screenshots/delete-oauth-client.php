@@ -5,6 +5,9 @@
  * Usage, in the dev container:
  *   php scripts/screenshots/delete-oauth-client.php <client_id>
  */
+
+declare(strict_types=1);
+
 require __DIR__ . '/../../vendor/autoload.php';
 
 use Core\Env;
