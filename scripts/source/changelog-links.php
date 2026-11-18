@@ -1,6 +1,6 @@
 <?php
 /**
- * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[Unreleased]`, `[1.6.x]`) and its
+ * Writes the reference definitions at the bottom of CHANGELOG.md, so its headings (`[Unreleased]`, `[X.Y.x]`) and its
  * issues (`[#N]`) are links on GitHub
  *
  * - `[Unreleased]`: compared from the last tag to HEAD, what's merged since

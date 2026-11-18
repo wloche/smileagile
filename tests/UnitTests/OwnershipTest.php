@@ -208,9 +208,9 @@ class OwnershipTest extends UnitTest
         $entities = new Entities();
 
         $ownerships = [
-            //- Single-owned team by user 10
+            //- Single-owned team by user id 10
             ['ownership_id' => 1, 'user_id' => 10, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 200, 'organization_id' => null],
-            //- Co-owned team by users 10 & 11
+            //- Co-owned team by user ids 10 & 11
             ['ownership_id' => 2, 'user_id' => 10, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 201, 'organization_id' => null],
             ['ownership_id' => 3, 'user_id' => 11, 'resource' => Acl::RESOURCE_TEAMS, 'team_id' => 201, 'organization_id' => null],
             //- Single-owned organizations
@@ -238,11 +238,11 @@ class OwnershipTest extends UnitTest
     {
         $entities = $this->getEntities();
 
-        //- Check team 200 (single-owned)
+        //- Check team id 200 (single-owned)
         $team200 = new \Teams\Entity(['team_id' => 200, 'name' => 'Team 200']);
         $this->assertEquals([10], $entities->getUserIds($team200));
 
-        //- Check team 201 (co-owned)
+        //- Check team id 201 (co-owned)
         $team201 = new \Teams\Entity(['team_id' => 201, 'name' => 'Team 201']);
         $this->assertEquals([10, 11], $entities->getUserIds($team201));
     }
@@ -264,11 +264,11 @@ class OwnershipTest extends UnitTest
         //- Check any teams
         $this->assertEquals([10, 10, 11], $entities->getUserIds(Acl::RESOURCE_TEAMS));
 
-        //- Check organization 300 (single-owned)
+        //- Check organization id 300 (single-owned)
         $organization300 = new \Organizations\Entity(['organization_id' => 300, 'name' => 'Organization 300', 'user_id' => 10]);
         $this->assertEquals([10], $entities->getUserIds($organization300));
 
-        //- Check organization 300 (single-owned)
+        //- Check organization id 301 (single-owned)
         $organization301 = new \Organizations\Entity(['organization_id' => 301, 'name' => 'Organization 301', 'user_id' => 11]);
         $this->assertEquals([11], $entities->getUserIds($organization301));
     }

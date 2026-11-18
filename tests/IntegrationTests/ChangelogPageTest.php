@@ -186,7 +186,7 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
-     * The references defined at the bottom of the file (`[1.6.x]: …/compare/…`, `[#N]: …/issues/N`): not shown,
+     * The references defined at the bottom of the file (`[X.Y.x]: …/compare/…`, `[#N]: …/issues/N`): not shown,
      * and an issue linked once, never a link in a link
      */
     #[Test]
