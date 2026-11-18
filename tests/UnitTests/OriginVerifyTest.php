@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Core\Env;
@@ -114,7 +116,7 @@ class OriginVerifyTest extends UnitTest
     /**
      * A handler keeping the request it got (null: not reached)
      *
-     * @return RequestHandlerInterface
+     * @return RequestHandlerInterface&object{request: ServerRequestInterface|null} Its request public, for the asserts
      */
     private static function handler(): RequestHandlerInterface
     {

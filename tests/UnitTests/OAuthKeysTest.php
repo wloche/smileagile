@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Core\Exception\Env as EnvException;
@@ -25,7 +27,7 @@ class OAuthKeysTest extends UnitTest
 {
 
     /** @var string|null A PEM private key, generated once */
-    private static $pem = null;
+    private static ?string $pem = null;
 
     /**
      * @return string

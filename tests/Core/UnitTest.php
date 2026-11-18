@@ -5,6 +5,8 @@
  * @package Tests\Core
  */
 
+declare(strict_types=1);
+
 namespace Tests\Core;
 
 use \PHPUnit\Framework\TestCase;
@@ -16,10 +18,10 @@ use \PHPUnit\Framework\TestCase;
  */
 abstract class UnitTest extends TestCase
 {
-    /** @var string Name */
-    private $_testName;
-    /** @var bool Whether Xdebug is present */
-    private $_xdebugPresent = false;
+    /** Name: the coverage file's */
+    private string $_testName = '';
+    /** Whether Xdebug is present */
+    private bool $_xdebugPresent = false;
 
     /**
      * PHPUnit 9 compatibility :)
@@ -62,8 +64,9 @@ abstract class UnitTest extends TestCase
         $coverageName = dirname(__DIR__, 2) . '/logs/coverages/coverage-' . $this->_testName . '-' . microtime(true);
 
         try {
-            \xdebug_stop_code_coverage(0);
-            $codeCoverage = json_encode(\xdebug_get_code_coverage());
+            //--- Xdebug 3 (PHP 8): a bool
+            \xdebug_stop_code_coverage(false);
+            $codeCoverage = (string) json_encode(\xdebug_get_code_coverage());
             file_put_contents($coverageName . '.json', $codeCoverage);
         } catch (\Exception $e) {
             file_put_contents($coverageName . '.error', $e->getMessage());

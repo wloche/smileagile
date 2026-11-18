@@ -21,8 +21,8 @@ use Tests\Core\IntegrationTest;
 class HomeTest extends IntegrationTest
 {
 
-    /** @var int A signed in user */
-    protected $_userId = 1;
+    /** A signed in user */
+    protected ?int $_userId = 1;
 
     /**
      * A visitor: start a survey, sign up first (the admin activates the account)

@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Firebase\JWT\JWT;
@@ -38,7 +40,7 @@ class SocialLoginTest extends UnitTest
     private const NONCE = 'the-nonce';
 
     /** @var string[]|null [private PEM, other private PEM], generated once */
-    private static $keys = null;
+    private static ?array $keys = null;
 
     /**
      * @param int $index 0: the provider's key, 1: another one

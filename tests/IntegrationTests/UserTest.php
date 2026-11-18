@@ -32,8 +32,8 @@ class UserTest extends IntegrationTest
     /** The administrators told about a new account */
     use NewAccountLogTrait;
 
-    /** @var int User Id to be used for the tests */
-    protected $_userId = 1;
+    /** User Id to be used for the tests */
+    protected ?int $_userId = 1;
 
     /** @var string[][] Accessible Pages */
     private const ACCESSIBLE_PAGES_PROVIDER = [

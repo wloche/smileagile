@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Aws\CommandInterface;
@@ -34,7 +36,7 @@ use Tests\Core\UnitTest;
 class TeamPictureTest extends UnitTest
 {
     /** @var string[] The files made by a test */
-    private $files = [];
+    private array $files = [];
 
     /**
      * Delete the files made by the test

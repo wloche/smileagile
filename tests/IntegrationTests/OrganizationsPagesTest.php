@@ -23,8 +23,8 @@ use Tests\Core\IntegrationTest;
  */
 class OrganizationsPagesTest extends IntegrationTest
 {
-    /** @var int The organization's owner (the tests' user) */
-    protected $_userId = 1;
+    /** The organization's owner (the tests' user) */
+    protected ?int $_userId = 1;
 
     /** @var string The fixtures' names */
     private const PREFIX = 'organizations-pages-test-';

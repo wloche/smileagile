@@ -5,6 +5,8 @@
  * @package Tests\UnitTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\UnitTests;
 
 use Auth\Acl;
@@ -22,11 +24,11 @@ use PHPUnit\Framework\Attributes\Test;
  */
 class TokenTest extends UnitTest
 {
-    /** @var string Token ID */
+    /** @var int Token ID */
     private const TOKEN_ID = 19750513;
     /** @var string Invalid resource */
     private const INVALID_RESOURCE = '**NOT_A_RESOURCE**';
-    /** @var string Resource ID */
+    /** @var int Resource ID */
     private const RESOURCE_ID = 19750612;
     /** @var string JWT */
     private const JWT = '456fds131fdsvcx';
