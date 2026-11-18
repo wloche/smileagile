@@ -4,6 +4,8 @@
  *
  * Generic methods for Settings
  */
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
@@ -14,7 +16,7 @@ use GuzzleHttp\Exception\ClientException;
 use Organizations\Entity as OrganizationsEntity;
 use Settings\Entities;
 use Settings\Entity;
-use Slim\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
 
 /**
  * Trait SettingTrait
@@ -35,6 +37,7 @@ trait SettingTrait
      * @throws NotFound
      * @throws Range
      * @throws Runtime
+     * @throws ClientException An answer 4xx (the HTTP client's errors)
      */
     private function postOneSetting(array $data): Entity
     {
@@ -50,7 +53,7 @@ trait SettingTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -100,13 +103,13 @@ trait SettingTrait
     /**
      * Assert response == object
      * @param Entity $setting
-     * @param Response $response
+     * @param ResponseInterface $response
      * @throws Runtime
      */
-    private function assertJsonResponse(Entity $setting, \GuzzleHttp\Psr7\Response $response): void
+    private function assertJsonResponse(Entity $setting, ResponseInterface $response): void
     {
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -130,12 +133,12 @@ trait SettingTrait
     /**
      * Test GET /api/settings/:domain/:key
      *
-     * @param Entity $retSetting
+     * @param Entity $setting
      * @param bool   $assertValue
      *
      * @throws Runtime
      */
-    private function getSettingByDomainAndKey(Entity $setting, $assertValue = true): void
+    private function getSettingByDomainAndKey(Entity $setting, bool $assertValue = true): void
     {
         $domain = $setting->getDomain();
         $this->assertIsString($domain);
@@ -149,7 +152,7 @@ trait SettingTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -178,7 +181,7 @@ trait SettingTrait
     /**
      * Test GET /api/settings/:domain
      *
-     * @param Entity $retSetting
+     * @param Entity $setting
      *
      * @return Entities
      *
@@ -196,7 +199,7 @@ trait SettingTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -244,7 +247,7 @@ trait SettingTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -287,7 +290,7 @@ trait SettingTrait
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -302,6 +305,7 @@ trait SettingTrait
      * @param Entity $setting
      *
      * @throws Runtime
+     * @throws ClientException An answer 4xx (the HTTP client's errors)
      */
     private function deleteOneSetting(Entity $setting): void
     {
