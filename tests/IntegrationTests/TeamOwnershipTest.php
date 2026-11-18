@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Auth\Acl;
@@ -68,12 +70,12 @@ class TeamOwnershipTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function getOwnership1(TeamsEntity $team)
+    public function getOwnership1(TeamsEntity $team): void
     {
         $ownershipEntities = $this->getOwnership($team);
         $this->assertCount(1, $ownershipEntities, "Expected only 1 ownership");
 
-        /** @var $ownershipEntity OwnershipEntity */
+        /** @var OwnershipEntity $ownershipEntity */
         $ownershipEntity = $ownershipEntities->current();
         $this->checkOwnership($ownershipEntity, $team, $this->_userId);
         $this->assertFalse((bool) $ownershipEntity->getIsFavorite(), 'Team should be tagged as favorite');
@@ -115,7 +117,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -124,10 +126,8 @@ class TeamOwnershipTest extends IntegrationTest
             $ownership = new OwnershipEntity($json);
         } catch (Range $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         } catch (Runtime $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         }
 
         $this->checkOwnership($ownership, $team, self::USER_2);
@@ -147,7 +147,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function unsetOwnershipFavoriteWrongOwner(TeamsEntity $team, OwnershipEntity $ownership)
+    public function unsetOwnershipFavoriteWrongOwner(TeamsEntity $team, OwnershipEntity $ownership): void
     {
         try {
             $response = $this->getHttp()->patch(
@@ -178,7 +178,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership)
+    public function unsetOwnershipFavorite(TeamsEntity $team, OwnershipEntity $ownership): void
     {
 
         $userId = $this->_userId;
@@ -203,7 +203,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -212,10 +212,8 @@ class TeamOwnershipTest extends IntegrationTest
             $ownership = new OwnershipEntity($json);
         } catch (Range $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         } catch (Runtime $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         }
 
         $this->checkOwnership($ownership, $team, self::USER_2);
@@ -235,7 +233,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function getOwnership2(TeamsEntity $team)
+    public function getOwnership2(TeamsEntity $team): void
     {
         $ownershipEntities = $this->getOwnership($team);
         $this->assertCount(2, $ownershipEntities, "Expected only 1 ownership");
@@ -257,7 +255,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function checkOneOwnership(TeamsEntity $team, OwnershipEntity $ownership)
+    public function checkOneOwnership(TeamsEntity $team, OwnershipEntity $ownership): void
     {
         try {
             $response = $this->getHttp()->get(
@@ -272,7 +270,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'A response body is expected');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -281,10 +279,8 @@ class TeamOwnershipTest extends IntegrationTest
             $ownership = new OwnershipEntity($json);
         } catch (Range $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         } catch (Runtime $e) {
             $this->fail('Not a valid JSON: ' . $e->getMessage());
-            $ownership = null;
         }
 
         $this->checkOwnership($ownership, $team, self::USER_2);
@@ -303,7 +299,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function checkInvalidOwnership(TeamsEntity $team, OwnershipEntity $ownership)
+    public function checkInvalidOwnership(TeamsEntity $team, OwnershipEntity $ownership): void
     {
         try {
             $response = $this->getHttp()->get(
@@ -327,7 +323,7 @@ class TeamOwnershipTest extends IntegrationTest
     #[Test]
     #[Depends('postTeam')]
     #[Depends('addOwnership')]
-    public function deleteOwnership(TeamsEntity $team, OwnershipEntity $ownership)
+    public function deleteOwnership(TeamsEntity $team, OwnershipEntity $ownership): void
     {
         try {
             $response = $this->getHttp()->delete(
@@ -352,13 +348,13 @@ class TeamOwnershipTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function getOwnership3(TeamsEntity $team)
+    public function getOwnership3(TeamsEntity $team): void
     {
         $ownershipEntities = $this->getOwnership($team);
 
         $this->assertCount(1, $ownershipEntities, "Expected only 1 ownership");
 
-        /** @var $ownershipEntity OwnershipEntity */
+        /** @var OwnershipEntity $ownershipEntity */
         $ownershipEntity = $ownershipEntities->current();
         $this->checkOwnership($ownershipEntity, $team, $this->_userId);
     }
@@ -475,7 +471,7 @@ class TeamOwnershipTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param TeamsEntity $team
      *
@@ -528,7 +524,7 @@ class TeamOwnershipTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -555,7 +551,7 @@ class TeamOwnershipTest extends IntegrationTest
      * @param TeamsEntity $team
      * @param int $user_id
      */
-    private function checkOwnership(OwnershipEntity $ownership, TeamsEntity $team, $user_id)
+    private function checkOwnership(OwnershipEntity $ownership, TeamsEntity $team, int $user_id): void
     {
         $this->assertObjectHasProperty('user_id', $ownership);
         $this->assertEquals($user_id, $ownership->getUserId(), 'user_id is not matching');

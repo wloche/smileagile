@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\Range;
@@ -30,7 +32,7 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
-     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @return \Teams\Entity
      *
@@ -56,7 +58,7 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Initiate Surveys testing by creating a team
      *
-     * @use \Tests\IntegrationTests\TeamTest::postTeam()
+     * @uses \Tests\IntegrationTests\TeamTest::postTeam()
      *
      * @param \Teams\Entity $team
      *
@@ -70,7 +72,7 @@ class VoteUndoTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateTeam')]
-    public function initiateSurvey($team): \Surveys\Entity
+    public function initiateSurvey(\Teams\Entity $team): \Surveys\Entity
     {
         $teamTest = new SurveyTest('postSurvey');
         $teamTest->setUp();
@@ -95,7 +97,7 @@ class VoteUndoTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateSurvey')]
-    public function postValidVote($survey): \Votes\Entity
+    public function postValidVote(\Surveys\Entity $survey): \Votes\Entity
     {
         list($happiness, $comment) = [4, 'POST: Super duper happy!'];
         try {
@@ -115,7 +117,7 @@ class VoteUndoTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -200,7 +202,7 @@ class VoteUndoTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[Depends('undoPostValidVote')]
-    public function undoAgainPostUsedToken(\Surveys\Entity $survey, \Votes\Entity $vote)
+    public function undoAgainPostUsedToken(\Surveys\Entity $survey, \Votes\Entity $vote): void
     {
         try {
             $this->putVote($survey, $vote, [5, 'PUT 2: Token no longer valid!']);
@@ -282,10 +284,11 @@ class VoteUndoTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[Depends('undoAgainPostValidVote')]
-    public function undoPostClosedSurvey(\Surveys\Entity $survey, \Votes\Entity $vote)
+    public function undoPostClosedSurvey(\Surveys\Entity $survey, \Votes\Entity $vote): void
     {
+        //--- Refused: the test ends in the catch; accepted, it fails below (it returned the vote: a pass)
         try {
-            return $this->putVote($survey, $vote, [5, 'PUT Closed 2: too late to vote!']);
+            $this->putVote($survey, $vote, [5, 'PUT Closed 2: too late to vote!']);
         } catch (\Exception $e) {
             $this->assertEquals(409, $e->getCode());
             return;
@@ -334,7 +337,7 @@ class VoteUndoTest extends IntegrationTest
     /**
      * Serial invalid vote poster :)
      *
-     * @param int             $happiness Happiness (from invalidVotesProvider())
+     * @param mixed           $happiness Happiness, any value sent (from invalidVotesProvider())
      * @param string          $comment   Comment (from invalidVotesProvider())
      * @param int             $errorCode HTTP Error Core (from invalidVotesProvider())
      * @param \Surveys\Entity $survey    Survey
@@ -344,7 +347,7 @@ class VoteUndoTest extends IntegrationTest
     #[Depends('initiateSurvey')]
     #[Depends('undoAgainPostValidVote')]
     #[DataProvider('invalidVotesProvider')]
-    public function undoPostInvalidVotes($happiness, $comment, $errorCode, $survey, $vote): void
+    public function undoPostInvalidVotes(mixed $happiness, string $comment, int $errorCode, \Surveys\Entity $survey, \Votes\Entity $vote): void
     {
         try {
             $this->putVote($survey, $vote, [$happiness, $comment]);
@@ -365,7 +368,7 @@ class VoteUndoTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateSurvey')]
-    public function deleteVotes($survey): void
+    public function deleteVotes(\Surveys\Entity $survey): void
     {
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete votes by Env settings');
@@ -388,7 +391,7 @@ class VoteUndoTest extends IntegrationTest
     #[Test]
     #[Depends('initiateSurvey')]
     #[Depends('initiateTeam')]
-    public function finalizeSurvey($survey, $team): void
+    public function finalizeSurvey(\Surveys\Entity $survey, \Teams\Entity $team): void
     {
         $teamTest = new SurveyTest('deleteSurvey');
         $teamTest->setUp();
@@ -407,7 +410,7 @@ class VoteUndoTest extends IntegrationTest
      */
     #[Test]
     #[Depends('initiateTeam')]
-    public function finalizeTeam($team): void
+    public function finalizeTeam(\Teams\Entity $team): void
     {
         $teamTest = new TeamTest('deleteTeam');
         $teamTest->setUp();
@@ -443,7 +446,7 @@ class VoteUndoTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }

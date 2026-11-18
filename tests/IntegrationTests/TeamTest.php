@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
@@ -42,8 +44,8 @@ class TeamTest extends IntegrationTest
     /** @var int Another user, not an owner of the test team */
     private const USER_2 = 2;
 
-    /** @var \string[][] Accessible Pages */
-    private const ACCESSIBLE_PAGES_PROVIDER = [
+    /** @var array<array{0: string, 1: bool, 2?: bool}> Accessible Pages: read by CheckPagesAreAccessibleTrait (reflection) */
+    protected const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/teams', true],            // Protected page
         ['/views/teams', false, true],     // Should pass with current user_id
 
@@ -78,7 +80,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function postDupedTeam($team): Entity
+    public function postDupedTeam(Entity $team): Entity
     {
         return $this->postOneTeam(self::getTeamName());
     }
@@ -86,7 +88,7 @@ class TeamTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $team
      *
@@ -96,7 +98,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postDupedTeam')]
-    public function deleteDupedTeam($team): void
+    public function deleteDupedTeam(Entity $team): void
     {
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
@@ -116,7 +118,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function getTeams($team): void
+    public function getTeams(Entity $team): void
     {
         $response = $this->getHttp()->get('/api/teams');
 
@@ -125,12 +127,11 @@ class TeamTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
 
-        /** @var Entity $item */
         $matchFound = false;
         foreach ($json as $item) {
             try {
@@ -167,7 +168,7 @@ class TeamTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
             $this->fail('Expected a valid JSON list');
         }
@@ -200,7 +201,7 @@ class TeamTest extends IntegrationTest
 
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
             $this->fail('Expected a valid JSON list');
         }
@@ -220,7 +221,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function getOneTeam($team): void
+    public function getOneTeam(Entity $team): void
     {
         $response = $this->getHttp()->get('/api/teams/' . $team->getId());
 
@@ -229,7 +230,7 @@ class TeamTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -352,7 +353,7 @@ class TeamTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $team
      *
@@ -362,7 +363,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function deleteTeam($team): void
+    public function deleteTeam(Entity $team): void
     {
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');
@@ -374,7 +375,7 @@ class TeamTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id} (again, expect a 404)
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $team
      *
@@ -384,7 +385,7 @@ class TeamTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function reDeleteTeam($team): void
+    public function reDeleteTeam(Entity $team): void
     {
         if (Env::isProd()) {
             $this->markTestSkipped('Cannot delete teams by Env settings');

@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
@@ -65,7 +67,7 @@ class TeamTokenTest extends IntegrationTest
      */
     #[Test]
     #[Depends('postTeam')]
-    public function checkProtectedPath(Entity $team)
+    public function checkProtectedPath(Entity $team): void
     {
         $this->unsetUserId();
 
@@ -92,7 +94,7 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $team
      *
@@ -288,7 +290,7 @@ class TeamTokenTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $team
      *

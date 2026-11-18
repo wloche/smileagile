@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Fig\Http\Message\StatusCodeInterface;
@@ -54,7 +56,7 @@ class CleanupTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             echo $response->getBody();
             $this->fail('Expected a valid JSON');
@@ -102,7 +104,7 @@ class CleanupTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             echo $response->getBody();
             $this->fail('Expected a valid JSON');
@@ -146,7 +148,7 @@ class CleanupTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -172,7 +174,6 @@ class CleanupTest extends IntegrationTest
     {
         if (count($surveys) === 0) {
             $this->markTestSkipped('There was no test surveys');
-            return;
         }
 
         foreach ($surveys as $survey) {
@@ -198,7 +199,6 @@ class CleanupTest extends IntegrationTest
     {
         if (count($surveys) === 0) {
             $this->markTestSkipped('There was no test surveys');
-            return;
         }
 
         foreach ($surveys as $survey) {
@@ -226,7 +226,6 @@ class CleanupTest extends IntegrationTest
     {
         if (count($ownerships) === 0) {
             $this->markTestSkipped('There was no test ownerships');
-            return;
         }
 
         foreach ($ownerships as $ownership) {
