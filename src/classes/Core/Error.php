@@ -48,9 +48,9 @@ class Error
     ): ResponseInterface
     {
         switch (true) {
-            case $exception instanceof \Lcobucci\JWT\Token\InvalidTokenStructure:
-            case $exception instanceof \Lcobucci\JWT\Validation\RequiredConstraintsViolated:
-                //--- The login cookie cleared as a sign-out does (its path, its flags), back to the home page
+            case $exception instanceof \Lcobucci\JWT\Exception:
+                //--- A login cookie that isn't ours: not a JWT, not decodable, not signed by us. Cleared as a sign-out
+                //--- does (its path, its flags), back to the home page
                 $response = $app->getResponseFactory()->createResponse();
                 return Session::clear($response->withHeader('Location', '/')->withStatus(307 /*STATUS_TEMPORARY_REDIRECT*/));
 

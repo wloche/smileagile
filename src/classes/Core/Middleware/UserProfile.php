@@ -13,7 +13,7 @@ use Core\Exception\Runtime;
 use Users\Mapper;
 
 use Auth\Jwt;
-use Lcobucci\JWT\Validation\RequiredConstraintsViolated;
+use Lcobucci\JWT\Exception as JwtException;
 use Psr\Http\Server\MiddlewareInterface;
 use DI\Container;
 use Psr\Http\Message\ResponseInterface;
@@ -76,9 +76,9 @@ class UserProfile implements MiddlewareInterface
                 $user = $mapper->getById($userId);
                 $user->setLanguage($request->getAttribute('userLanguage'));
                 $mapper->updateLanguage($user);
-            } catch (RequiredConstraintsViolated $e) {
-                //--- Not signed by us: nobody to update (Error::error() clears the cookie)
-                $this->container->get('logger')->warning('Token with an invalid signature: ' . $e->getMessage());
+            } catch (JwtException $e) {
+                //--- Not a JWT, not decodable or not signed by us: nobody to update (Error::error() clears the cookie)
+                $this->container->get('logger')->warning('Login cookie not valid: ' . $e->getMessage());
             } catch (\Exception $e) {
                 $this->container->get('logger')->error($e->getMessage());
                 throw new Runtime('Cannot update the lang for the user');
