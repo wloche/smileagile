@@ -28,7 +28,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1144]: Dependencies: no `*` version any more, the routine updates; the Docker images on PHP 8.4's latest patch (`--pull`) and Composer 2.11; the autoloader optimized at deploy | security, DevOps
 - [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
 - [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`, `Organizations`, `OrganizationsTeams`, `Messages`, `MessagesUsers`, `Settings`, `Tokens`, `Poker`, `Roles`, `Health`, `ApiTokens`, `Admin`, `DevTools`, `McpServer`, `OAuth`, `Users`, `Auth`, `Core`, `Guest`; the scripts, `public/index.php`) | refactoring
-- [#1217]: Tests: strict and declared types, as the app (Folders: `Core`, `UnitTests`, `IntegrationTests`: the pages, MCP, OAuth, the accounts) | refactoring, testing
+- [#1217]: Tests: strict and declared types, as the app (Folders: `Core`, `UnitTests`, `IntegrationTests`: the pages, MCP, OAuth, the accounts, the teams, surveys, votes and tokens) | refactoring, testing
 
 ### Fixed
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
@@ -37,6 +37,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1146]: Public chart links: a second link asked for a team refused (422), no longer an error 500 | bug, chart
 - [#1199]: Tests: an OAuth test no longer fails when a second ticks while its token is written (its lifetime from the server's, within 5 seconds) | bug, testing
 - [#1146]: Users: a password mandatory, a text, at the sign up and a password's reset; a password or a profile's name not a text, no longer an error 500 | bug, users
+- [#1217]: Tests: a vote changed on a closed survey checked as refused; the test passed if it was accepted (it returned the vote) | bug, testing
 - [#1146]: API: a `PATCH` whose body isn't a list of operations, or an operation not an object, refused (400), no longer an error 500; an operation's path not a text refused (416) | bug
 
 ### Security
