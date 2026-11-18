@@ -21,15 +21,12 @@ use PDO;
 abstract class Repository
 {
 
-    /** @var PDO */
-    protected $db;
 
     /**
      * @param PDO $db
      */
-    public function __construct(PDO $db)
+    public function __construct(protected readonly PDO $db)
     {
-        $this->db = $db;
     }
 
     /**

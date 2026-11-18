@@ -28,8 +28,8 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class ApiController extends \Core\Controller\Api
 {
 
-    /** @var int Maximum number of active tokens per user */
-    public const MAX_ACTIVE_TOKENS = 10;
+    /** Maximum number of active tokens per user */
+    public const int MAX_ACTIVE_TOKENS = 10;
 
     /**
      * GET /api/users/current/tokens: the tokens of the logged in user (never their value nor hash)

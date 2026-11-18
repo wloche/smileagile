@@ -26,8 +26,8 @@ class Votes
     /** @var array<int, int[]> Votes per survey: sprint rank => the scores */
     private array $_votes = [];
 
-    /** @var int Max vote */
-    private const VOTE_MAX = 5;
+    /** Max vote */
+    private const int VOTE_MAX = 5;
 
     /**
      * Votes constructor

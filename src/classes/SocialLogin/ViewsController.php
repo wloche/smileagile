@@ -35,7 +35,7 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /** @var string[] The sign-in pages: never a back_uri (the only list: the sign in page drops such a back_uri) */
-    public const SIGN_IN_PAGES = [
+    public const array SIGN_IN_PAGES = [
         '/views/users/auth',
         '/views/users/signup',
         '/views/users/account-workflow',
@@ -43,10 +43,10 @@ class ViewsController extends \Core\Controller\Views
         '/views/users/reset-password',
     ];
 
-    /** @var string Where to go once signed in, without back_uri */
-    public const LANDING = '/views/teams';
-    /** @var string My Profile, the connected accounts */
-    public const PROFILE = '/views/users/current';
+    /** Where to go once signed in, without back_uri */
+    public const string LANDING = '/views/teams';
+    /** My Profile, the connected accounts */
+    public const string PROFILE = '/views/users/current';
 
     /**
      * GET /views/users/auth/{provider}: to the provider's sign in page

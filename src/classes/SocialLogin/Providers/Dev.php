@@ -25,11 +25,11 @@ use SocialLogin\Provider;
 class Dev extends Provider
 {
 
-    /** @var string Issuer of its ID tokens */
-    public const ISSUER = 'http://localhost/dev/oidc';
+    /** Issuer of its ID tokens */
+    public const string ISSUER = 'http://localhost/dev/oidc';
 
-    /** @var string Its client ID */
-    public const CLIENT_ID = 'smileagile-dev';
+    /** Its client ID */
+    public const string CLIENT_ID = 'smileagile-dev';
 
     /** @inheritDoc */
     public function getName(): string

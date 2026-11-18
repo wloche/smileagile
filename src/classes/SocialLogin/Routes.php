@@ -20,8 +20,8 @@ use Slim\Routing\RouteCollectorProxy;
 class Routes extends Abstracts
 {
 
-    /** @var string A provider's name in the routes */
-    private const PROVIDER = '{provider:[a-z]+}';
+    /** A provider's name in the routes */
+    private const string PROVIDER = '{provider:[a-z]+}';
 
     /** @inheritDoc */
     public static function views(RouteCollectorProxy $group): void

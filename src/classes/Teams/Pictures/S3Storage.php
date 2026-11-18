@@ -25,10 +25,9 @@ use Aws\S3\S3Client;
  */
 class S3Storage implements Storage
 {
-    /** @var string The objects' prefix: their key, their path behind CloudFront */
-    public const PREFIX = 'media/teams/';
+    /** The objects' prefix: their key, their path behind CloudFront */
+    public const string PREFIX = 'media/teams/';
 
-    private string $bucket;
 
     private S3Client $client;
 
@@ -36,9 +35,8 @@ class S3Storage implements Storage
      * @param string $bucket
      * @param S3Client|null $client By default: the bucket's region, the instance's role
      */
-    public function __construct(string $bucket, ?S3Client $client = null)
+    public function __construct(private readonly string $bucket, ?S3Client $client = null)
     {
-        $this->bucket = $bucket;
         $this->client = $client ?? new S3Client(['region' => Storages::region(), 'version' => '2006-03-01']);
     }
 

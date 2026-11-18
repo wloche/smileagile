@@ -26,18 +26,14 @@ use Psr\Log\LoggerInterface;
 final class NewAccountNotice
 {
 
-    private \PDO $db;
 
-    private LoggerInterface $logger;
 
     /**
      * @param \PDO $db
      * @param LoggerInterface $logger
      */
-    public function __construct(\PDO $db, LoggerInterface $logger)
+    public function __construct(private readonly \PDO $db, private readonly LoggerInterface $logger)
     {
-        $this->db = $db;
-        $this->logger = $logger;
     }
 
     /**

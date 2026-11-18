@@ -21,8 +21,8 @@ namespace SocialLogin;
 final class Mapper
 {
 
-    /** @var string Columns */
-    private const COLUMNS = 'user_identity_id, user_id, provider, subject, email, created_on, last_used_on';
+    /** Columns */
+    private const string COLUMNS = 'user_identity_id, user_id, provider, subject, email, created_on, last_used_on';
 
     /**
      * @param \PDO $db

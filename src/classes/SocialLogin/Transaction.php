@@ -30,14 +30,14 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 final class Transaction
 {
 
-    /** @var string The cookie */
-    public const COOKIE = 'social_login';
-    /** @var int Seconds to complete the flow at the provider */
-    public const TTL = 600;
-    /** @var string Sign in, or sign up */
-    public const MODE_SIGNIN = 'signin';
-    /** @var string Link to the logged in user */
-    public const MODE_LINK = 'link';
+    /** The cookie */
+    public const string COOKIE = 'social_login';
+    /** Seconds to complete the flow at the provider */
+    public const int TTL = 600;
+    /** Sign in, or sign up */
+    public const string MODE_SIGNIN = 'signin';
+    /** Link to the logged in user */
+    public const string MODE_LINK = 'link';
 
     /**
      * @param string $provider

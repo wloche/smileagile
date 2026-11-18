@@ -23,14 +23,14 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class ViewsController extends \Core\Controller\Views
 {
 
-    /** @var int Account is not created / UUID no longer valid */
-    public const ACCOUNT_NOT_CREATED = 1;
-    /** @var int Account is only created: email has to be confirmed */
-    public const ACCOUNT_EMAIL_NOT_VALIDATED = 2;
-    /** @var int Email has been confirmed: waiting for admin's activation */
-    public const ACCOUNT_EMAIL_VALIDATED = 3;
-    /** @var int Account is active: the use can login */
-    public const ACCOUNT_ACTIVE = 4;
+    /** Account is not created / UUID no longer valid */
+    public const int ACCOUNT_NOT_CREATED = 1;
+    /** Account is only created: email has to be confirmed */
+    public const int ACCOUNT_EMAIL_NOT_VALIDATED = 2;
+    /** Email has been confirmed: waiting for admin's activation */
+    public const int ACCOUNT_EMAIL_VALIDATED = 3;
+    /** Account is active: the use can login */
+    public const int ACCOUNT_ACTIVE = 4;
 
     /**
      * Authentication/Login

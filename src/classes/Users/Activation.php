@@ -27,23 +27,21 @@ namespace Users;
  */
 final class Activation
 {
-    /** @var int The auto-activations in the last hour beyond which the next sign-ups wait for an administrator */
-    public const MAX_PER_HOUR = 10;
+    /** The auto-activations in the last hour beyond which the next sign-ups wait for an administrator */
+    public const int MAX_PER_HOUR = 10;
 
-    /** @var string The role granted at the auto-activation, as an administrator would */
-    public const ROLE = \Auth\Acl::ROLE_TEAMS_OWNER;
+    /** The role granted at the auto-activation, as an administrator would */
+    public const string ROLE = \Auth\Acl::ROLE_TEAMS_OWNER;
 
-    /** @var string The OAuth authorization (an AI assistant's connection): a sign-up going back to it, from an assistant */
-    public const AUTHORIZATION_PATH = '/oauth/authorize';
+    /** The OAuth authorization (an AI assistant's connection): a sign-up going back to it, from an assistant */
+    public const string AUTHORIZATION_PATH = '/oauth/authorize';
 
-    private \PDO $db;
 
     /**
      * @param \PDO $db
      */
-    public function __construct(\PDO $db)
+    public function __construct(private readonly \PDO $db)
     {
-        $this->db = $db;
     }
 
     /**

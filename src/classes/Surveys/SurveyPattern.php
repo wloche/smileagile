@@ -19,22 +19,17 @@ use \Core\Exception\Runtime;
 class SurveyPattern
 {
 
-    private \Teams\Entity $_team;
-    /** Its last survey: none for a team's first */
-    private ?Entity $_lastSurvey;
-    /** @var int 1 week converted in seconds */
-    private const ONE_WEEK_IN_SECONDS = 7 * 24 * 60 * 60;
+    /** 1 week converted in seconds */
+    private const int ONE_WEEK_IN_SECONDS = 7 * 24 * 60 * 60;
 
     /**
      * Survey constructor
      *
      * @param \Teams\Entity $team       Team
-     * @param Entity|null   $lastSurvey Last survey
+     * @param Entity|null   $lastSurvey Its last survey: none for a team's first
      */
-    public function __construct(\Teams\Entity $team, ?Entity $lastSurvey = null)
+    public function __construct(private readonly \Teams\Entity $team, private readonly ?Entity $lastSurvey = null)
     {
-        $this->_team       = $team;
-        $this->_lastSurvey = $lastSurvey;
     }
 
     /**
@@ -54,7 +49,7 @@ class SurveyPattern
     {
         $timeShift = time();
 
-        $p = $this->_team->getSurveyPattern();
+        $p = $this->team->getSurveyPattern();
 
         if (strpos($p, '%%WEEK-1%%') !== false) {
             $timeShift = time() - self::ONE_WEEK_IN_SECONDS;
@@ -69,15 +64,15 @@ class SurveyPattern
         }
 
         if (strpos($p, '%%TEAM%%') !== false) {
-            $p = str_replace('%%TEAM%%', $this->_team->getName(), $p);
+            $p = str_replace('%%TEAM%%', $this->team->getName(), $p);
         }
 
         if (preg_match('/%%LAST\+(\d)%%/', $p, $matches) === 1) {
             $match = $matches[0];      // f.e. %%LAST+2%%
             $incr = (int) $matches[1]; // increment = LAST + incr
 
-            if ($this->_lastSurvey !== null) {
-                $lastName = $this->_lastSurvey->getName();
+            if ($this->lastSurvey !== null) {
+                $lastName = $this->lastSurvey->getName();
                 $lastIncr = self::_getPreviousIncrement($lastName, $p, $match);
                 $newIncr = $lastIncr + $incr;
                 //--- A string: strict_types, str_replace() does not accept an int since PHP 8

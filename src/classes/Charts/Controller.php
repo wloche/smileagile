@@ -22,8 +22,8 @@ use Core\Settings;
  */
 class Controller extends \Core\Controller
 {
-    /** @var int The most sprints drawn: the chart's (a public link's too) and the morale page's */
-    public const MAX_SPRINTS = 50;
+    /** The most sprints drawn: the chart's (a public link's too) and the morale page's */
+    public const int MAX_SPRINTS = 50;
 
     /**
      * Draw the chart via a given token

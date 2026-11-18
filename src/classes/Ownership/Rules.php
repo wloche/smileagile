@@ -17,7 +17,7 @@ class Rules
 {
 
     /** @var string[] Restricted Domain Name for co-ownership */
-    protected const RESTRICTED_DOMAIN_NAMES = [
+    protected const array RESTRICTED_DOMAIN_NAMES = [
         '@me.',
         '@icloud.',
         '@gmail.',

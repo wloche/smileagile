@@ -34,17 +34,17 @@ use Slim\Psr7\Factory\StreamFactory;
 class Controller extends \Core\Controller
 {
 
-    /** @var string Folder of the MCP sessions (the handshake era keeps a session between requests) */
-    private const SESSIONS_FOLDER = 'smileagile-mcp-sessions';
+    /** Folder of the MCP sessions (the handshake era keeps a session between requests) */
+    private const string SESSIONS_FOLDER = 'smileagile-mcp-sessions';
 
-    /** @var string Shown by the AI clients, f.e. on the connector's card */
-    public const TITLE = 'SmileAgile';
+    /** Shown by the AI clients, f.e. on the connector's card */
+    public const string TITLE = 'SmileAgile';
 
-    /** @var string What the server gives access to, shown by the AI clients */
-    public const DESCRIPTION = "Your teams' morale from SmileAgile: surveys, aggregated results, trends, comments and organizations, with your permissions. Prepare retrospectives and health checks; open and close surveys with a write access.";
+    /** What the server gives access to, shown by the AI clients */
+    public const string DESCRIPTION = "Your teams' morale from SmileAgile: surveys, aggregated results, trends, comments and organizations, with your permissions. Prepare retrospectives and health checks; open and close surveys with a write access.";
 
-    /** @var string Read by the AI assistant, not shown to the user: the rules of the tools */
-    public const INSTRUCTIONS = <<<'TEXT'
+    /** Read by the AI assistant, not shown to the user: the rules of the tools */
+    public const string INSTRUCTIONS = <<<'TEXT'
         SmileAgile measures the morale of agile teams: each survey (one per sprint) asks the team how happy they are, from 0 (very unhappy) to 5 (very happy), with an optional comment.
         - Start with list_teams or list_organizations to get the IDs, then list_surveys for a team.
         - The results are always aggregated: never ask nor guess who voted what.

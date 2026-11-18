@@ -34,8 +34,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiPro
     protected ?string $picture_name = null;
     protected int $survey_wording = 0;
 
-    /** @var int A name's length, the database's */
-    public const NAME_MAX_LENGTH = 45;
+    /** A name's length, the database's */
+    public const int NAME_MAX_LENGTH = 45;
 
     /**
      * Accept an array of data matching properties of this class

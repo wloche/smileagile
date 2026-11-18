@@ -22,8 +22,8 @@ use Core\Settings;
 abstract class FormatterGrid
 {
 
-    /** @var string Content type */
-    protected const CONTENT_TYPE = '';
+    /** Content type */
+    protected const string CONTENT_TYPE = '';
     protected Settings $_settings;
 
     /**

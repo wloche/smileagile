@@ -23,10 +23,10 @@ use Firebase\JWT\JWT;
 final class OidcKeys
 {
 
-    /** @var string Key ID */
-    public const KID = 'dev-1';
-    /** @var int Seconds a code or an ID token is valid */
-    public const TTL = 300;
+    /** Key ID */
+    public const string KID = 'dev-1';
+    /** Seconds a code or an ID token is valid */
+    public const int TTL = 300;
 
     /**
      * A code carrying the data

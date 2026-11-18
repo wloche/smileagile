@@ -22,8 +22,8 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  */
 class ViewsController extends \Core\Controller\Views
 {
-    /** @var int The periods of an organization's card: its sparkline */
-    public const CARD_PERIODS = 8;
+    /** The periods of an organization's card: its sparkline */
+    public const int CARD_PERIODS = 8;
 
 
     /**

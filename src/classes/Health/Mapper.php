@@ -18,8 +18,6 @@ use PDOException;
  */
 class Mapper
 {
-    /** The database: null when it can't be reached (not a \Core\Mapper: its connection is never null) */
-    private ?\PDO $db;
 
     /** The last error, set by {@see check()} */
     private ?PDOException $_error = null;
@@ -27,11 +25,10 @@ class Mapper
     /**
      * Mapper constructor: no database (null) when it can't be reached
      *
-     * @param \PDO|null $db
+     * @param \PDO|null $db The database: null when it can't be reached (not a \Core\Mapper: its connection is never null)
      */
-    public function __construct(?\PDO $db)
+    public function __construct(private readonly ?\PDO $db)
     {
-        $this->db = $db;
     }
 
     /**

@@ -22,8 +22,8 @@ use Core\Env;
  */
 final class Storages
 {
-    /** @var string The bucket's region by default: the production's */
-    public const DEFAULT_REGION = 'us-east-1';
+    /** The bucket's region by default: the production's */
+    public const string DEFAULT_REGION = 'us-east-1';
 
     /**
      * The storage of the new pictures

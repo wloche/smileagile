@@ -23,29 +23,27 @@ use Core\Exception\TooManyRequests;
  */
 final class Limits
 {
-    /** @var string An action counted per day: a team created */
-    public const TEAM = 'team';
+    /** An action counted per day: a team created */
+    public const string TEAM = 'team';
 
-    /** @var string An action counted per day: a survey created */
-    public const SURVEY = 'survey';
+    /** An action counted per day: a survey created */
+    public const string SURVEY = 'survey';
 
-    /** @var string An action counted per day: a team's picture uploaded */
-    public const PICTURE = 'picture';
+    /** An action counted per day: a team's picture uploaded */
+    public const string PICTURE = 'picture';
 
     /** @var array<string, int> The actions' daily limits */
-    public const DAILY = [self::TEAM => 6, self::SURVEY => 30, self::PICTURE => 10];
+    public const array DAILY = [self::TEAM => 6, self::SURVEY => 30, self::PICTURE => 10];
 
-    /** @var int The teams an auto-activated account can own until an administrator confirms it */
-    public const TEAMS_UNTIL_CONFIRMED = 3;
+    /** The teams an auto-activated account can own until an administrator confirms it */
+    public const int TEAMS_UNTIL_CONFIRMED = 3;
 
-    private \PDO $db;
 
     /**
      * @param \PDO $db
      */
-    public function __construct(\PDO $db)
+    public function __construct(private readonly \PDO $db)
     {
-        $this->db = $db;
     }
 
     /**

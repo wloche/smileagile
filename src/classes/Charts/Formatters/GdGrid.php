@@ -25,8 +25,8 @@ class GdGrid extends FormatterGrid
     private \GdImage $_image;
     /** @var array<int, int> The colors allocated: RGBA => GD's color */
     private array $_colorAllocatedHex = [];
-    /** @var string Content type */
-    protected const CONTENT_TYPE = 'image/png';
+    /** Content type */
+    protected const string CONTENT_TYPE = 'image/png';
 
     /**
      * Initialization
