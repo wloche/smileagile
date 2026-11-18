@@ -30,7 +30,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`, `Organizations`, `OrganizationsTeams`, `Messages`, `MessagesUsers`, `Settings`, `Tokens`, `Poker`, `Roles`, `Health`, `ApiTokens`, `Admin`, `DevTools`, `McpServer`, `OAuth`, `Users`, `Auth`, `Core`, `Guest`; the scripts, `public/index.php`) | refactoring
 - [#1217]: Tests: strict and declared types, as the app (Folders: `Core`, `UnitTests`, `IntegrationTests`) | refactoring, testing
 - [#1147]: Code: the current style in the older classes (The entities: their constructor the same, declared by `Core\DatabaseEntity`; every domain: the constructors' properties promoted and read-only, the constants typed, the properties' and methods' `_` prefix removed) | refactoring
-- [#1148]: Code: no ticket number left in the comments (68, in the classes, templates, scripts, tests and database upgrades), a test fails on a new one (`TicketNumbersTest`) | refactoring, testing
+- [#1148]: Code: no ticket number left in the comments (the classes, templates, scripts, tests and database upgrades), a test fails on a new one (`TicketNumbersTest`) | refactoring, testing
 
 ### Fixed
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing
