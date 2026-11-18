@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Exception\NotFound;
@@ -53,7 +55,7 @@ class SettingCrudTest extends IntegrationTest
      * @throws Runtime
      */
     #[Test]
-    public function getSettingsByEmptyDomain()
+    public function getSettingsByEmptyDomain(): void
     {
         $response = $this->getHttp()->get('/api/settings/' . self::TEST_DOMAIN);
 
@@ -62,7 +64,7 @@ class SettingCrudTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -80,7 +82,7 @@ class SettingCrudTest extends IntegrationTest
      * @throws Runtime
      */
     #[Test]
-    public function getSettingsByEmptyDomainKey()
+    public function getSettingsByEmptyDomainKey(): void
     {
         try {
             $response = $this->getHttp()->get('/api/settings/' . self::TEST_DOMAIN . '/' . self::TEST_KEY_1);
@@ -157,7 +159,7 @@ class SettingCrudTest extends IntegrationTest
      * @throws Runtime
      */
     #[Test]
-    public function rePostSettingTest1()
+    public function rePostSettingTest1(): void
     {
         try {
             $this->postOneSetting(
@@ -252,7 +254,8 @@ class SettingCrudTest extends IntegrationTest
     /**
      * Test GET /api/settings/:id
      *
-     * @param Entity $setting
+     * @param Entity $setting1
+     * @param Entity $setting2
      *
      * @throws Range
      * @throws NotFound

@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Core\Env;
@@ -35,8 +37,8 @@ class UserTest extends IntegrationTest
     /** User Id to be used for the tests */
     protected ?int $_userId = 1;
 
-    /** @var string[][] Accessible Pages */
-    private const ACCESSIBLE_PAGES_PROVIDER = [
+    /** @var array<array{0: string, 1: bool, 2?: bool}> Accessible Pages: read by CheckPagesAreAccessibleTrait (reflection) */
+    protected const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/users', true],        // Protected page
         ['/views/users', false, true], // Should pass with current user_id
     ];
@@ -110,7 +112,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function createUserAgain(Entity $user)
+    public function createUserAgain(Entity $user): void
     {
         try {
             $this->postUser(new Entity(self::$user));
@@ -133,7 +135,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function unsuccessfulAuthDueToEmail(Entity $user)
+    public function unsuccessfulAuthDueToEmail(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -167,7 +169,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function validateEmailWrongEmail(Entity $user)
+    public function validateEmailWrongEmail(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -200,7 +202,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function validateEmailWrongPassword(Entity $user)
+    public function validateEmailWrongPassword(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -237,7 +239,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function validateEmailWrongUuid(Entity $user)
+    public function validateEmailWrongUuid(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -274,7 +276,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function validateEmail(Entity $user)
+    public function validateEmail(Entity $user): void
     {
         $this->unsetUserId();
         $size = self::logSize();
@@ -323,7 +325,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('validateEmail')]
-    public function unsuccessfulAuthDueToInactive(Entity $user)
+    public function unsuccessfulAuthDueToInactive(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -361,7 +363,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('validateEmail')]
-    public function activateUserFailDueToMissingPermissions(Entity $user)
+    public function activateUserFailDueToMissingPermissions(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -397,7 +399,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('validateEmail')]
-    public function activateUser(Entity $user)
+    public function activateUser(Entity $user): void
     {
         $client = $this->getHttp();
         try {
@@ -419,7 +421,7 @@ class UserTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -450,7 +452,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('activateUser')]
-    public function successfulAuth(Entity $user)
+    public function successfulAuth(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -497,7 +499,7 @@ class UserTest extends IntegrationTest
     #[DataProvider('patchThemeProvider')]
     #[Depends('createUser')]
     #[Depends('successfulAuth')]
-    public function patchTheme(string $op, string $path, string $value, int $status, Entity $user)
+    public function patchTheme(string $op, string $path, string $value, int $status, Entity $user): void
     {
         $this->unsetUserId();
         $this->_userId = $user->getUserId();
@@ -544,7 +546,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('successfulAuth')]
-    public function logout(Entity $user)
+    public function logout(Entity $user): void
     {
         $this->unsetUserId();
         $this->_userId = $user->getUserId();
@@ -674,7 +676,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('validateEmail')]
-    public function inactivateUser(Entity $user)
+    public function inactivateUser(Entity $user): void
     {
         $client = $this->getHttp();
         try {
@@ -696,7 +698,7 @@ class UserTest extends IntegrationTest
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE) {
             $this->fail('Expected a valid JSON');
         }
@@ -741,8 +743,9 @@ class UserTest extends IntegrationTest
      * @throws NotFound
      * @throws Range
      * @throws Runtime
+     * @throws ClientException An answer 4xx but 400 (f.e. 409: the email used)
      */
-    private function postUser(Entity $user): ?Entity
+    private function postUser(Entity $user): Entity
     {
         try {
             $response = $this->getHttp()->post(
@@ -758,7 +761,7 @@ class UserTest extends IntegrationTest
             $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
             //--- Check the body is valid
-            $json = @json_decode($response->getBody(), true);
+            $json = @json_decode((string) $response->getBody(), true);
             if (json_last_error() !== JSON_ERROR_NONE) {
                 $this->fail('Expected a valid JSON');
             }

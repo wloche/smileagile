@@ -5,6 +5,8 @@
  * @package Tests\IntegrationTests
  */
 
+declare(strict_types=1);
+
 namespace Tests\IntegrationTests;
 
 use Auth\Acl;
@@ -44,8 +46,8 @@ class OrganizationTest extends IntegrationTest
     /** @var int Another user, not the owner of the test organization */
     private const USER_2 = 2;
 
-    /** @var string[][] Accessible Pages */
-    private const ACCESSIBLE_PAGES_PROVIDER = [
+    /** @var array<array{0: string, 1: bool, 2?: bool}> Accessible Pages: read by CheckPagesAreAccessibleTrait (reflection) */
+    protected const ACCESSIBLE_PAGES_PROVIDER = [
         ['/views/organizations', true],        // Protected page
         ['/views/organizations', false, true], // Should pass with current user_id
 
@@ -313,7 +315,7 @@ class OrganizationTest extends IntegrationTest
     /**
      * Test DELETE /teams/{team_id}
      *
-     * @use Env::isDev() to check whether the delete is authorized
+     * @uses Env::isDev() to check whether the delete is authorized
      *
      * @param Entity $organization
      *
@@ -343,7 +345,7 @@ class OrganizationTest extends IntegrationTest
     {
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
-        $json = @json_decode($response->getBody(), true);
+        $json = @json_decode((string) $response->getBody(), true);
         if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
             $this->fail('Expected a valid JSON list');
         }
