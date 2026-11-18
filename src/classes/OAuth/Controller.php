@@ -37,20 +37,20 @@ use Slim\Routing\RouteContext;
 class Controller extends \Core\Controller
 {
 
-    /** @var int Clients registered per IP and per hour */
-    public const MAX_REGISTRATIONS_PER_HOUR = 20;
-    /** @var string Anthropic's outbound addresses: Claude's hosted apps (claude.ai, Desktop, mobile) register from them, every user's connection */
-    public const ANTHROPIC_RANGE = '160.79.104.0/21';
-    /** @var int Clients registered from Anthropic's range per hour, the whole range together */
-    public const MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR = 500;
-    /** @var int Redirect URIs per client */
-    public const MAX_REDIRECT_URIS = 5;
-    /** @var int Length of a client name (`api_token.name`) */
-    public const MAX_NAME_LENGTH = 100;
-    /** @var int Seconds to answer the consent page */
-    public const CONSENT_TTL = 600;
-    /** @var string Query parameter of the reload by the site itself, so that the SameSite=strict login cookie is sent */
-    public const BOUNCE = '_bounce';
+    /** Clients registered per IP and per hour */
+    public const int MAX_REGISTRATIONS_PER_HOUR = 20;
+    /** Anthropic's outbound addresses: Claude's hosted apps (claude.ai, Desktop, mobile) register from them, every user's connection */
+    public const string ANTHROPIC_RANGE = '160.79.104.0/21';
+    /** Clients registered from Anthropic's range per hour, the whole range together */
+    public const int MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR = 500;
+    /** Redirect URIs per client */
+    public const int MAX_REDIRECT_URIS = 5;
+    /** Length of a client name (`api_token.name`) */
+    public const int MAX_NAME_LENGTH = 100;
+    /** Seconds to answer the consent page */
+    public const int CONSENT_TTL = 600;
+    /** Query parameter of the reload by the site itself, so that the SameSite=strict login cookie is sent */
+    public const string BOUNCE = '_bounce';
 
     /**
      * GET /.well-known/oauth-protected-resource[/mcp]: the protected resource metadata (RFC 9728)

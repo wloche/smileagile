@@ -26,17 +26,15 @@ use Charts\Grid;
  */
 class Morale
 {
-    /** @var int The fewest votes shown as a split or an average */
-    public const MIN_VOTES = 3;
+    /** The fewest votes shown as a split or an average */
+    public const int MIN_VOTES = 3;
 
-    private \PDO $_db;
 
     /**
      * @param \PDO $db
      */
-    public function __construct(\PDO $db)
+    public function __construct(private readonly \PDO $db)
     {
-        $this->_db = $db;
     }
 
     /**
@@ -71,7 +69,7 @@ class Morale
         }
 
         //--- The attached teams
-        $stmt = $this->_db->prepare("SELECT ot.organization_id, t.team_id, t.name
+        $stmt = $this->db->prepare("SELECT ot.organization_id, t.team_id, t.name
             FROM organization_team ot JOIN team t ON t.team_id = ot.team_id
             WHERE ot.organization_id IN ($in) ORDER BY t.name, t.team_id");
         $stmt->execute($ids);
@@ -82,7 +80,7 @@ class Morale
         }
 
         //--- Their closed surveys' votes per score, the oldest first
-        $stmt = $this->_db->prepare("SELECT ot.organization_id, s.team_id, s.survey_id, s.name,
+        $stmt = $this->db->prepare("SELECT ot.organization_id, s.team_id, s.survey_id, s.name,
                 COALESCE(s.valid_from, s.created_on) AS d, v.happiness, COUNT(v.vote_id) AS n
             FROM organization_team ot
             JOIN survey s ON s.team_id = ot.team_id AND s.is_closed = 1

@@ -6,10 +6,10 @@ use Poker\Sequence\Fibonacci;
 
 abstract class Sequence implements \Iterator, \Countable
 {
-    const QUESTION_MARK = 0b01;
-    const INFINITY = 0b10;
+    public const int QUESTION_MARK = 0b01;
+    public const int INFINITY = 0b10;
 
-    const FIBONACCI = 'Fibonacci';
+    public const string FIBONACCI = 'Fibonacci';
 
     /** {@see QUESTION_MARK}, {@see INFINITY} */
     private int $flags = 0;

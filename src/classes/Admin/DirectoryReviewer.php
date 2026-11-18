@@ -23,14 +23,14 @@ use PDO;
 class DirectoryReviewer
 {
 
-    /** @var string The script: the account (created once), the copy (deleted, then copied again from the demo) */
-    public const SCRIPT = __DIR__ . '/../../../scripts/database/datatest_organization_directory-review.sql';
+    /** The script: the account (created once), the copy (deleted, then copied again from the demo) */
+    public const string SCRIPT = __DIR__ . '/../../../scripts/database/datatest_organization_directory-review.sql';
 
-    /** @var string The reviewer's account, as the script creates it */
-    public const EMAIL = 'smileagile.io+directory-review@gmail.com';
+    /** The reviewer's account, as the script creates it */
+    public const string EMAIL = 'smileagile.io+directory-review@gmail.com';
 
-    /** @var string The copy's uuids: the demo's, `demo0` turned into `demo1` */
-    public const PREFIX = 'demo1';
+    /** The copy's uuids: the demo's, `demo0` turned into `demo1` */
+    public const string PREFIX = 'demo1';
 
     /**
      * @param PDO $db

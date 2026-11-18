@@ -29,11 +29,11 @@ use Core\Exception\Env as EnvException;
 final class Keys
 {
 
-    /** @var string Dev private key, in the system temp folder */
-    private const DEV_PRIVATE_KEY_FILE = 'smileagile-oauth-dev.key';
+    /** Dev private key, in the system temp folder */
+    private const string DEV_PRIVATE_KEY_FILE = 'smileagile-oauth-dev.key';
 
-    /** @var string Dev encryption key */
-    private const DEV_ENCRYPTION_KEY = 'devOnlyOAuthEncryptionKey-NotForProduction';
+    /** Dev encryption key */
+    private const string DEV_ENCRYPTION_KEY = 'devOnlyOAuthEncryptionKey-NotForProduction';
 
     /**
      * The private key, PEM

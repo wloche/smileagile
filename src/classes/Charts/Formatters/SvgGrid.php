@@ -32,8 +32,8 @@ class SvgGrid extends FormatterGrid
     private SVG $_image;
     private SVGDocumentFragment $_doc;
 
-    /** @var string Content type */
-    protected const CONTENT_TYPE = 'image/svg+xml';
+    /** Content type */
+    protected const string CONTENT_TYPE = 'image/svg+xml';
 
     /**
      * Initialization

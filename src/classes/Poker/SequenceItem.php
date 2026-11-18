@@ -4,21 +4,15 @@ namespace Poker;
 
 class SequenceItem
 {
-//    const QUESTION_MARK = 0b01;
-//    const INFINITE = 0b10;
+    /** A special card ("?", "&infin;"), not a number */
+    private readonly bool $isSpecial;
 
-    /** A number, or a special card: "?", "&infin;" */
-    private int|string $value = '';
-    private bool $isSpecial = false;
-
-    public function __construct(int|string $value)
+    /**
+     * @param int|string $value A number, or a special card: "?", "&infin;"
+     */
+    public function __construct(private readonly int|string $value)
     {
-        $this->value = $value;
         $this->isSpecial = !is_int($value);
-//        switch ($value) {
-//            case Sequence::INFINITE:
-//
-//        }
     }
 
     public function getValue(): int|string

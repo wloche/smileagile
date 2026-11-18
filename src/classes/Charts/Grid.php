@@ -27,12 +27,8 @@ use \Core\Settings;
  */
 final class Grid
 {
-    protected \Votes\Votes $_votes;
 
-    protected Settings $_settings;
 
-    /** GD or SVG */
-    protected FormatterGrid $_formatterGrid;
 
     /** The number of bars, set by {@see draw()} */
     private int $_nbBars = 1;
@@ -44,17 +40,17 @@ final class Grid
      * @todo Use \Votes\Votes::getMaxVote()
      * @var int Max vote
      */
-    public const VOTE_MAX = 5;
+    public const int VOTE_MAX = 5;
 
-    /** @var string The bars' scales: each score's share of the votes, or their number */
-    public const SCALE_PERCENT = 'percent';
-    public const SCALE_VOTES = 'votes';
+    /** The bars' scales: each score's share of the votes, or their number */
+    public const string SCALE_PERCENT = 'percent';
+    public const string SCALE_VOTES = 'votes';
 
     /**
      * @var int[] The scores' colors (RGBA), as the vote page's cards: 0-1 red, 2-3 amber, 4-5 green; the further from
      *            the middle, the stronger. Also the morale page's (common.scss, --score-N)
      */
-    public const SCORE_COLORS = [
+    public const array SCORE_COLORS = [
         0 => 0xEF4444FF,
         1 => 0xFCA5A5FF,
         2 => 0xF59F0AFF,
@@ -63,41 +59,41 @@ final class Grid
         5 => 0x10B77FFF,
     ];
 
-    /** @var int The text: dark grey; the grid: light grey; the usual range: lighter grey */
-    private const TEXT_COLOR = 0x374151FF;
-    private const MUTED_COLOR = 0x6B7280FF;
-    private const GRID_COLOR = 0xE5E7EBFF;
-    private const BAND_COLOR = 0xEEF0F3FF;
+    /** The text: dark grey; the grid: light grey; the usual range: lighter grey */
+    private const int TEXT_COLOR = 0x374151FF;
+    private const int MUTED_COLOR = 0x6B7280FF;
+    private const int GRID_COLOR = 0xE5E7EBFF;
+    private const int BAND_COLOR = 0xEEF0F3FF;
 
-    /** @var int The usual range of a sprint's average: from its previous sprints' */
-    public const USUAL_RANGE_SPRINTS = 4;
+    /** The usual range of a sprint's average: from its previous sprints' */
+    public const int USUAL_RANGE_SPRINTS = 4;
 
     /** @var int The layout: the legend and the numbers of votes on top, the scale on the left, the sprints' names
      *           below the bars, then the trend's panel */
-    private const MARGIN_TOP = 50;
-    private const MARGIN_RIGHT = 12;
-    private const MARGIN_LEFT = 44;
-    private const NAMES_HEIGHT = 24;
-    private const TREND_HEIGHT = 110;
-    private const MARGIN_BOTTOM = 10;
+    private const int MARGIN_TOP = 50;
+    private const int MARGIN_RIGHT = 12;
+    private const int MARGIN_LEFT = 44;
+    private const int NAMES_HEIGHT = 24;
+    private const int TREND_HEIGHT = 110;
+    private const int MARGIN_BOTTOM = 10;
 
-    /** @var int The built-in fonts (GD), their SVG size: {@see Formatters\SvgGrid::text()} */
-    private const FONT_SMALL = 2;
-    private const FONT_LARGE = 3;
+    /** The built-in fonts (GD), their SVG size: {@see Formatters\SvgGrid::text()} */
+    private const int FONT_SMALL = 2;
+    private const int FONT_LARGE = 3;
 
     /**
      * Grid constructor
      *
      * @param Settings $settings
      * @param \Votes\Votes $votes
-     * @param FormatterGrid $formatterGrid
+     * @param FormatterGrid $formatterGrid GD or SVG
      */
-    public function __construct(Settings $settings, \Votes\Votes $votes, FormatterGrid $formatterGrid)
-    {
-        $this->_settings = $settings;
-        $this->_votes    = $votes;
-        $this->_formatterGrid    = $formatterGrid;
-        $this->_formatterGrid->init();
+    public function __construct(
+        protected readonly Settings $settings,
+        protected readonly \Votes\Votes $votes,
+        protected readonly FormatterGrid $formatterGrid
+    ) {
+        $this->formatterGrid->init();
     }
 
     /**
@@ -105,7 +101,7 @@ final class Grid
      */
     final public function getImage(): string
     {
-        return $this->_formatterGrid->getImage();
+        return $this->formatterGrid->getImage();
     }
 
     /**
@@ -115,7 +111,7 @@ final class Grid
      */
     final public function getContentType(): string
     {
-        return $this->_formatterGrid->getContentType();
+        return $this->formatterGrid->getContentType();
     }
 
     /**
@@ -129,8 +125,8 @@ final class Grid
     public function draw(array $sprintNames, string $scale = self::SCALE_PERCENT, ?array $ranges = null): void
     {
         $this->_nbBars = $this->getNbSprints($sprintNames);
-        $aggregated = $this->_votes->getAggregatedPerSprint();
-        $averages = $this->_votes->getAverages();
+        $aggregated = $this->votes->getAggregatedPerSprint();
+        $averages = $this->votes->getAverages();
 
         $this->_maxVotes = 0;
         if ($scale === self::SCALE_VOTES) {
@@ -157,7 +153,7 @@ final class Grid
      */
     private function getNbSprints(array $sprintNames): int
     {
-        $nb = $this->_votes->getNbSurveys();
+        $nb = $this->votes->getNbSurveys();
         if (count($sprintNames) > 0) {
             $nb = min($nb, max(array_keys($sprintNames)));
         }
@@ -190,8 +186,8 @@ final class Grid
     {
         $x = self::MARGIN_LEFT;
         foreach (self::SCORE_COLORS as $score => $color) {
-            $this->_formatterGrid->filledRectangle($x, 8, $x + 12, 20, $color);
-            $this->_formatterGrid->text(self::FONT_SMALL, $x + 16, 7, (string) $score, self::TEXT_COLOR);
+            $this->formatterGrid->filledRectangle($x, 8, $x + 12, 20, $color);
+            $this->formatterGrid->text(self::FONT_SMALL, $x + 16, 7, (string) $score, self::TEXT_COLOR);
             $x += 36;
         }
     }
@@ -201,14 +197,14 @@ final class Grid
      */
     private function drawScale(): void
     {
-        $w = (int) $this->_settings->chart->width;
+        $w = (int) $this->settings->chart->width;
         for ($quarter = 0; $quarter <= 4; ++$quarter) {
             $y = $this->getY($quarter / 4);
-            $this->_formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
+            $this->formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
             $label = $this->_maxVotes
                 ? (string) ($this->_maxVotes * $quarter / 4)
                 : ($quarter * 25) . '%';
-            $this->_formatterGrid->text(
+            $this->formatterGrid->text(
                 self::FONT_SMALL,
                 self::MARGIN_LEFT - 6 - $this->textWidth(self::FONT_SMALL, $label), $y - 6,
                 $label, self::MUTED_COLOR
@@ -242,18 +238,18 @@ final class Grid
                 }
                 $cumulated += $n;
                 $top = $this->getY($height * $cumulated / $total);
-                $this->_formatterGrid->filledRectangle($center - $half, $top, $center + $half, $bottom, $color);
+                $this->formatterGrid->filledRectangle($center - $half, $top, $center + $half, $bottom, $color);
                 $bottom = $top;
             }
 
             $count = 'n=' . $total;
-            $this->_formatterGrid->text(
+            $this->formatterGrid->text(
                 self::FONT_SMALL, $center - (int) ($this->textWidth(self::FONT_SMALL, $count) / 2), $this->getY($height) - 16,
                 $count, self::MUTED_COLOR
             );
         } else {
             //--- No vote: a dash in the middle
-            $this->_formatterGrid->text(self::FONT_LARGE, $center - 3, $this->getY(.1) - 7, '-', self::MUTED_COLOR);
+            $this->formatterGrid->text(self::FONT_LARGE, $center - 3, $this->getY(.1) - 7, '-', self::MUTED_COLOR);
         }
 
         //--- Its name, below; shortened to its slot
@@ -261,7 +257,7 @@ final class Grid
         if (mb_strlen($name) > $maxChars) {
             $name = mb_substr($name, 0, $maxChars - 1) . '.';
         }
-        $this->_formatterGrid->text(
+        $this->formatterGrid->text(
             self::FONT_SMALL, $center - (int) ($this->textWidth(self::FONT_SMALL, $name) / 2), $this->getY(0) + 6,
             $name, self::TEXT_COLOR
         );
@@ -277,7 +273,7 @@ final class Grid
      */
     private function drawTrend(array $averages, ?array $ranges = null): void
     {
-        $w = (int) $this->_settings->chart->width;
+        $w = (int) $this->settings->chart->width;
 
         //--- The usual range: a band for each run of sprints having one
         $ranges = $ranges ?? self::usualRanges($averages);
@@ -291,7 +287,7 @@ final class Grid
                 $sprint1 = array_key_first($run);
                 [$low, $high] = $run[$sprint1];
                 $half = (int) ($this->getSlotWidth() * .25);
-                $this->_formatterGrid->filledRectangle(
+                $this->formatterGrid->filledRectangle(
                     $this->getX($sprint1) - $half, $this->getTrendY($high), $this->getX($sprint1) + $half, $this->getTrendY($low),
                     self::BAND_COLOR
                 );
@@ -303,7 +299,7 @@ final class Grid
                 foreach (array_reverse($run, true) as $r => [$low, $high]) {
                     $points[] = [$this->getX($r), $this->getTrendY($low)];
                 }
-                $this->_formatterGrid->filledPolygon($points, self::BAND_COLOR);
+                $this->formatterGrid->filledPolygon($points, self::BAND_COLOR);
             }
             $run = [];
         }
@@ -311,9 +307,9 @@ final class Grid
         //--- Its scale: 0 to 5, a line at 0, 2.5 and 5
         foreach ([0, 2.5, 5] as $value) {
             $y = $this->getTrendY($value);
-            $this->_formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
+            $this->formatterGrid->line(self::MARGIN_LEFT, $y, $w - self::MARGIN_RIGHT, $y, self::GRID_COLOR);
             $label = (string) $value;
-            $this->_formatterGrid->text(
+            $this->formatterGrid->text(
                 self::FONT_SMALL, self::MARGIN_LEFT - 6 - $this->textWidth(self::FONT_SMALL, $label), $y - 6,
                 $label, self::MUTED_COLOR
             );
@@ -334,16 +330,16 @@ final class Grid
             $y = $this->getTrendY($average);
             $status = self::rangeStatus($average, $ranges[$sprint] ?? null);
             if ($status > 0) {
-                $this->_formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[5]);
+                $this->formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[5]);
             } elseif ($status < 0) {
-                $this->_formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[0]);
+                $this->formatterGrid->circle($x, $y, 5, self::SCORE_COLORS[0]);
             } elseif ($sprint === $latest) {
-                $this->_formatterGrid->circle($x, $y, 5, self::TEXT_COLOR);
+                $this->formatterGrid->circle($x, $y, 5, self::TEXT_COLOR);
             } else {
-                $this->_formatterGrid->circle($x, $y, 5, self::TEXT_COLOR, 0xFFFFFFFF);
+                $this->formatterGrid->circle($x, $y, 5, self::TEXT_COLOR, 0xFFFFFFFF);
             }
             $label = number_format($average, 1);
-            $this->_formatterGrid->text(
+            $this->formatterGrid->text(
                 self::FONT_SMALL, $x - (int) ($this->textWidth(self::FONT_SMALL, $label) / 2), $y - 20,
                 $label, self::TEXT_COLOR
             );
@@ -401,7 +397,7 @@ final class Grid
      */
     private function getSlotWidth(): float
     {
-        $w = (int) $this->_settings->chart->width;
+        $w = (int) $this->settings->chart->width;
 
         return ($w - self::MARGIN_LEFT - self::MARGIN_RIGHT) / $this->_nbBars;
     }
@@ -425,7 +421,7 @@ final class Grid
      */
     private function getY(float $share): int
     {
-        $bottom = (int) $this->_settings->chart->height - self::MARGIN_BOTTOM - self::TREND_HEIGHT - self::NAMES_HEIGHT;
+        $bottom = (int) $this->settings->chart->height - self::MARGIN_BOTTOM - self::TREND_HEIGHT - self::NAMES_HEIGHT;
 
         return (int) round($bottom - ($bottom - self::MARGIN_TOP) * $share);
     }
@@ -438,7 +434,7 @@ final class Grid
      */
     private function getTrendY(float $average): int
     {
-        $bottom = (int) $this->_settings->chart->height - self::MARGIN_BOTTOM;
+        $bottom = (int) $this->settings->chart->height - self::MARGIN_BOTTOM;
         //--- Room for the values above the points
         $top = $bottom - self::TREND_HEIGHT + 22;
 

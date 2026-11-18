@@ -24,10 +24,10 @@ use SocialLogin\Provider;
 class Google extends Provider
 {
 
-    /** @var string Environment variable of the client ID */
-    public const ENV_CLIENT_ID = 'GOOGLE_CLIENT_ID';
-    /** @var string Environment variable of the client secret */
-    public const ENV_CLIENT_SECRET = 'GOOGLE_CLIENT_SECRET';
+    /** Environment variable of the client ID */
+    public const string ENV_CLIENT_ID = 'GOOGLE_CLIENT_ID';
+    /** Environment variable of the client secret */
+    public const string ENV_CLIENT_SECRET = 'GOOGLE_CLIENT_SECRET';
 
     /** @inheritDoc */
     public function getName(): string

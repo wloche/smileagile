@@ -22,23 +22,21 @@ use Charts\Grid;
  */
 class Dashboard
 {
-    /** @var int The closed surveys read per team: the sparkline's, and the previous ones of its usual range */
-    public const CLOSED_SURVEYS = Grid::USUAL_RANGE_SPRINTS + 6;
+    /** The closed surveys read per team: the sparkline's, and the previous ones of its usual range */
+    public const int CLOSED_SURVEYS = Grid::USUAL_RANGE_SPRINTS + 6;
 
-    /** @var int The sparkline: the last closed surveys */
-    public const SPARKLINE_SURVEYS = 6;
+    /** The sparkline: the last closed surveys */
+    public const int SPARKLINE_SURVEYS = 6;
 
-    /** @var int The participation: the numbers of votes of the last closed surveys */
-    public const PARTICIPATION_SURVEYS = 4;
+    /** The participation: the numbers of votes of the last closed surveys */
+    public const int PARTICIPATION_SURVEYS = 4;
 
-    private \PDO $_db;
 
     /**
      * @param \PDO $db
      */
-    public function __construct(\PDO $db)
+    public function __construct(private readonly \PDO $db)
     {
-        $this->_db = $db;
     }
 
     /**
@@ -85,7 +83,7 @@ class Dashboard
             WHERE r.rk <= ?
             GROUP BY r.team_id, r.survey_id, r.uuid, r.name, r.is_closed, r.d, v.happiness
             ORDER BY r.team_id, r.d, r.survey_id";
-        $stmt = $this->_db->prepare($sql);
+        $stmt = $this->db->prepare($sql);
         $stmt->execute(array_merge($teamIds, [self::CLOSED_SURVEYS]));
 
         $surveys = [];
@@ -111,7 +109,7 @@ class Dashboard
         }
 
         //--- Their organizations
-        $stmt = $this->_db->prepare("SELECT ot.team_id, o.organization_id, o.name, o.user_id
+        $stmt = $this->db->prepare("SELECT ot.team_id, o.organization_id, o.name, o.user_id
             FROM organization_team ot JOIN organization o ON o.organization_id = ot.organization_id
             WHERE ot.team_id IN ($in) ORDER BY o.name");
         $stmt->execute($teamIds);

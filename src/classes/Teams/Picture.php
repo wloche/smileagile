@@ -23,17 +23,17 @@ use Core\Exception\Unprocessable;
  */
 final class Picture
 {
-    /** @var int The Open Graph image's width: the minimum */
-    public const WIDTH = 1200;
+    /** The Open Graph image's width: the minimum */
+    public const int WIDTH = 1200;
 
-    /** @var int The Open Graph image's height: the minimum */
-    public const HEIGHT = 630;
+    /** The Open Graph image's height: the minimum */
+    public const int HEIGHT = 630;
 
-    /** @var int The upload's weight limit, in bytes (5 MB) */
-    public const MAX_BYTES = 5 * 1024 * 1024;
+    /** The upload's weight limit, in bytes (5 MB) */
+    public const int MAX_BYTES = 5 * 1024 * 1024;
 
     /** @var array<int, array{0: string, 1: string}> The accepted types: getimagesize()'s type => [extension, MIME type] */
-    public const TYPES = [
+    public const array TYPES = [
         IMAGETYPE_JPEG => ['jpg', 'image/jpeg'],
         IMAGETYPE_PNG  => ['png', 'image/png'],
     ];

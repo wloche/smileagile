@@ -28,12 +28,12 @@ use GuzzleHttp\ClientInterface;
 final class OidcClient
 {
 
-    /** @var int Seconds the provider's keys are cached */
-    public const JWKS_TTL = 3600;
-    /** @var int Seconds of clock skew tolerated */
-    public const LEEWAY = 60;
-    /** @var string The only signing algorithm accepted */
-    public const ALGORITHM = 'RS256';
+    /** Seconds the provider's keys are cached */
+    public const int JWKS_TTL = 3600;
+    /** Seconds of clock skew tolerated */
+    public const int LEEWAY = 60;
+    /** The only signing algorithm accepted */
+    public const string ALGORITHM = 'RS256';
 
     /** @var ClientInterface */
     private $http;

@@ -23,30 +23,30 @@ use Core\Exception\Range;
 class Entity extends DatabaseEntity
 {
 
-    /** @var string Prefix of the tokens, to recognize them (f.e. in a leaked secret scan) */
-    public const PREFIX = 'sa_';
+    /** Prefix of the tokens, to recognize them (f.e. in a leaked secret scan) */
+    public const string PREFIX = 'sa_';
 
-    /** @var string Scope: read only tools */
-    public const SCOPE_READ = 'read';
-    /** @var string Scope: read and write tools */
-    public const SCOPE_WRITE = 'write';
+    /** Scope: read only tools */
+    public const string SCOPE_READ = 'read';
+    /** Scope: read and write tools */
+    public const string SCOPE_WRITE = 'write';
     /** @var string[] Scopes */
-    public const SCOPES = [self::SCOPE_READ, self::SCOPE_WRITE];
+    public const array SCOPES = [self::SCOPE_READ, self::SCOPE_WRITE];
 
-    /** @var int Default lifetime, in days */
-    public const DEFAULT_EXPIRATION_DAYS = 90;
-    /** @var int Maximum lifetime, in days */
-    public const MAX_EXPIRATION_DAYS = 365;
+    /** Default lifetime, in days */
+    public const int DEFAULT_EXPIRATION_DAYS = 90;
+    /** Maximum lifetime, in days */
+    public const int MAX_EXPIRATION_DAYS = 365;
 
-    /** @var int Length of the name */
-    public const MAX_NAME_LENGTH = 100;
+    /** Length of the name */
+    public const int MAX_NAME_LENGTH = 100;
 
-    /** @var string Status: can be used */
-    public const STATUS_ACTIVE = 'active';
-    /** @var string Status: revoked by the user */
-    public const STATUS_REVOKED = 'revoked';
-    /** @var string Status: expired */
-    public const STATUS_EXPIRED = 'expired';
+    /** Status: can be used */
+    public const string STATUS_ACTIVE = 'active';
+    /** Status: revoked by the user */
+    public const string STATUS_REVOKED = 'revoked';
+    /** Status: expired */
+    public const string STATUS_EXPIRED = 'expired';
 
     protected int $api_token_id = 0;
     protected int $user_id;

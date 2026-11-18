@@ -29,7 +29,7 @@ final class Deletion
      * @var string[] Every table referencing a user, and what the deletion does with it. A new one needs its rule here,
      *               and in {@see self::delete()} (a test compares with the database)
      */
-    public const USER_REFERENCES = [
+    public const array USER_REFERENCES = [
         'api_token'      => 'deleted (cascade), with its OAuth codes and tokens',
         'mcp_access_log' => 'deleted (cascade)',
         'user_identity'  => 'deleted (cascade)',

@@ -25,8 +25,8 @@ use Core\Image;
  */
 class ViewsController extends \Core\Controller\Views
 {
-    /** @var int The comments page: its last closed surveys */
-    private const COMMENTS_LIMIT = 100;
+    /** The comments page: its last closed surveys */
+    private const int COMMENTS_LIMIT = 100;
 
     /**
      * Show the webview to Vote on a given survey_uuid

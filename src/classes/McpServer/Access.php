@@ -26,10 +26,6 @@ use PDO;
 class Access
 {
 
-    /** @var PDO */
-    private $db;
-    /** @var int */
-    private $userId;
     /** @var \Roles\Entities|null Roles of the user, loaded once */
     private $roles = null;
 
@@ -37,10 +33,8 @@ class Access
      * @param PDO $db
      * @param int $userId
      */
-    public function __construct(PDO $db, int $userId)
+    public function __construct(private readonly PDO $db, private readonly int $userId)
     {
-        $this->db = $db;
-        $this->userId = $userId;
     }
 
     /**

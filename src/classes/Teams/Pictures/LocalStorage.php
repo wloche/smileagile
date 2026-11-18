@@ -21,8 +21,8 @@ use Core\Exception\Runtime;
  */
 class LocalStorage implements Storage
 {
-    /** @var string Its web path, from /public */
-    public const WEB_PATH = '/assets/images/teams/';
+    /** Its web path, from /public */
+    public const string WEB_PATH = '/assets/images/teams/';
 
     private string $directory;
 

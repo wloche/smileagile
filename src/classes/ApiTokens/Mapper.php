@@ -23,18 +23,18 @@ use Core\Exception\Runtime;
 class Mapper extends \Core\Mapper
 {
 
-    /** @var string Columns returned to build an {@see Entity}: never the hash. Expired: compared in the database */
-    private const COLUMNS = 'api_token_id, user_id, name, token_prefix, scope, oauth_client_id, expires_on, last_used_on, revoked_on,
+    /** Columns returned to build an {@see Entity}: never the hash. Expired: compared in the database */
+    private const string COLUMNS = 'api_token_id, user_id, name, token_prefix, scope, oauth_client_id, expires_on, last_used_on, revoked_on,
         created_on, expires_on <= NOW() as is_expired';
 
-    /** @var string Prefix shown for an OAuth consent: it has no usable token value */
-    public const OAUTH_PREFIX = 'OAuth';
+    /** Prefix shown for an OAuth consent: it has no usable token value */
+    public const string OAUTH_PREFIX = 'OAuth';
 
-    /** @var int Days an OAuth consent lasts: the user consents again after */
-    public const OAUTH_EXPIRATION_DAYS = 90;
+    /** Days an OAuth consent lasts: the user consents again after */
+    public const int OAUTH_EXPIRATION_DAYS = 90;
 
-    /** @var int The rate limit's window, in seconds: its requests counted from the first one ({@see recordUse()}) */
-    public const RATE_WINDOW_SECONDS = 60;
+    /** The rate limit's window, in seconds: its requests counted from the first one ({@see recordUse()}) */
+    public const int RATE_WINDOW_SECONDS = 60;
 
     /**
      * Create a token

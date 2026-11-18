@@ -29,7 +29,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1173]: MCP: the PHP SDK 0.10; a session belongs to the access that opened it, a JSON-RPC batch refused (`-32600`, as MCP since `2025-06-18`) | MCP, DevOps
 - [#1146]: Code: strict and declared types in the older classes (Domains: `Votes`, `Surveys`, `Charts`, `Teams`, `Ownership`, `Organizations`, `OrganizationsTeams`, `Messages`, `MessagesUsers`, `Settings`, `Tokens`, `Poker`, `Roles`, `Health`, `ApiTokens`, `Admin`, `DevTools`, `McpServer`, `OAuth`, `Users`, `Auth`, `Core`, `Guest`; the scripts, `public/index.php`) | refactoring
 - [#1217]: Tests: strict and declared types, as the app (Folders: `Core`, `UnitTests`, `IntegrationTests`) | refactoring, testing
-- [#1147]: Code: the current style in the older classes (The entities: their constructor the same, declared by `Core\DatabaseEntity`; `Core`, `Auth`: the constructors' properties promoted and read-only, the constants typed) | refactoring
+- [#1147]: Code: the current style in the older classes (The entities: their constructor the same, declared by `Core\DatabaseEntity`; every domain: the constructors' properties promoted and read-only, the constants typed) | refactoring
 
 ### Fixed
 - [#809]: Tests: `composer coverage` runs again, delete the `coverages` folder | bug, testing

@@ -29,12 +29,12 @@ use PDO;
 final class Server
 {
 
-    /** @var string Lifetime of an authorization code */
-    public const AUTH_CODE_TTL = 'PT10M';
-    /** @var string Lifetime of an access token */
-    public const ACCESS_TOKEN_TTL = 'PT1H';
-    /** @var string Lifetime of a refresh token (single use) */
-    public const REFRESH_TOKEN_TTL = 'P30D';
+    /** Lifetime of an authorization code */
+    public const string AUTH_CODE_TTL = 'PT10M';
+    /** Lifetime of an access token */
+    public const string ACCESS_TOKEN_TTL = 'PT1H';
+    /** Lifetime of a refresh token (single use) */
+    public const string REFRESH_TOKEN_TTL = 'P30D';
 
     /**
      * The authorization server

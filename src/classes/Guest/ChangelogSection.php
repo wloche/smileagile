@@ -14,10 +14,10 @@ namespace Guest;
  */
 class ChangelogSection
 {
-    /** @var string /!\ Yanked version /!\ */
-    private const YANKED = '[YANKED]';
-    /** @var string /!\ HTML WIP /!\ */
-    private const WIP = '<em>(WIP)</em>';
+    /** /!\ Yanked version /!\ */
+    private const string YANKED = '[YANKED]';
+    /** /!\ HTML WIP /!\ */
+    private const string WIP = '<em>(WIP)</em>';
 
     /** @var string Version number */
     private string $version;

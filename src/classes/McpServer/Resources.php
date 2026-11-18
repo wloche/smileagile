@@ -31,11 +31,11 @@ use Slim\Views\Twig;
 class Resources
 {
 
-    /** @var string URI template of a team's chart */
-    public const CHART_URI = 'smileagile://teams/{team_id}/chart.png';
+    /** URI template of a team's chart */
+    public const string CHART_URI = 'smileagile://teams/{team_id}/chart.png';
 
     /** @var array<string, array{template: string, path: string, title: string, description: string}> Documentation pages, by URI */
-    public const DOCUMENTATION = [
+    public const array DOCUMENTATION = [
         'smileagile://docs/documentation' => [
             'template'    => 'guest.documentation.html',
             'path'        => '/views/guest/documentation',
@@ -56,23 +56,14 @@ class Resources
         ],
     ];
 
-    /** @var PDO */
-    private $db;
-    /** @var Access */
-    private $access;
-    /** @var Twig */
-    private $view;
 
     /**
      * @param PDO $db
      * @param Access $access
      * @param Twig $view The app's Twig, to render the documentation
      */
-    public function __construct(PDO $db, Access $access, Twig $view)
+    public function __construct(private readonly PDO $db, private readonly Access $access, private readonly Twig $view)
     {
-        $this->db = $db;
-        $this->access = $access;
-        $this->view = $view;
     }
 
     /**

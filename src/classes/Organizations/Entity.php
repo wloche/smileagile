@@ -31,11 +31,11 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** Aggregated Weeks when generating the chart */
     protected int $aggregated_weeks = 1;
     protected ?string $chart_filename = self::DEFAULT_CHART_FILENAME;
-    /** @var string Default chart file name */
-    private const DEFAULT_CHART_FILENAME = '%%NAME%% Happiness.png';
+    /** Default chart file name */
+    private const string DEFAULT_CHART_FILENAME = '%%NAME%% Happiness.png';
 
-    /** @var int A name's length, the database's */
-    public const NAME_MAX_LENGTH = 45;
+    /** A name's length, the database's */
+    public const int NAME_MAX_LENGTH = 45;
 
     /**
      * Accept an array of data matching properties of this class

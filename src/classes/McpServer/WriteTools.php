@@ -38,34 +38,24 @@ class WriteTools
 
     use AddsTools;
 
-    /** @var int Maximum length of a survey name (`survey.name`) */
-    public const MAX_NAME_LENGTH = 45;
+    /** Maximum length of a survey name (`survey.name`) */
+    public const int MAX_NAME_LENGTH = 45;
 
-    /** @var PDO */
-    private $db;
-    /** @var Access */
-    private $access;
-    /** @var int The personal access token, for the log */
-    private $apiTokenId;
-    /** @var string Scope of the token */
-    private $scope;
-    /** @var ServerRequestInterface|null The MCP request: the chart link is issued for its host */
-    private $request;
 
     /**
      * @param PDO $db
      * @param Access $access
-     * @param int $apiTokenId
+     * @param int $apiTokenId The personal access token, for the log
      * @param string $scope One of {@see ApiToken::SCOPES}
-     * @param ServerRequestInterface|null $request Needed by the chart link tools
+     * @param ServerRequestInterface|null $request The MCP request: the chart link is issued for its host (the chart link tools)
      */
-    public function __construct(PDO $db, Access $access, int $apiTokenId, string $scope, ?ServerRequestInterface $request = null)
-    {
-        $this->db = $db;
-        $this->access = $access;
-        $this->apiTokenId = $apiTokenId;
-        $this->scope = $scope;
-        $this->request = $request;
+    public function __construct(
+        private readonly PDO $db,
+        private readonly Access $access,
+        private readonly int $apiTokenId,
+        private readonly string $scope,
+        private readonly ?ServerRequestInterface $request = null
+    ) {
     }
 
     /**

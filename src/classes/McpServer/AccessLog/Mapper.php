@@ -19,10 +19,10 @@ namespace McpServer\AccessLog;
 class Mapper extends \Core\Mapper
 {
 
-    /** @var int Maximum number of entries returned */
-    public const MAX_LIMIT = 100;
-    /** @var int Default number of entries */
-    public const DEFAULT_LIMIT = 50;
+    /** Maximum number of entries returned */
+    public const int MAX_LIMIT = 100;
+    /** Default number of entries */
+    public const int DEFAULT_LIMIT = 50;
 
     /**
      * Log an access
