@@ -224,6 +224,13 @@ It writes `public/assets/css/smileagile.css` and `smileagile.min.css`: one style
 Compiled with [Dart Sass](https://sass-lang.com/dart-sass/) (`sass`, pure JavaScript: any current Node.js, no native
 build). While working on the styles, `npm start` recompiles `smileagile.css` on each change.
 
+The other front libraries, self-hosted from the same `package.json` (their versions there), copied into `public/` after
+an update:
+- `npm run fonts`: the Inter font and Font Awesome's fonts (`public/assets/css/fonts/`); Font Awesome's CSS is in
+  `smileagile.css` (`fontawesome.scss`)
+- `npm run jquery`: jQuery, the full build (`public/assets/js/jquery-<version>.js` and its `.min.js`, without the source
+  map's reference); `layout.html` names its version
+
 ### Troubleshooting
 - Bulma's own deprecation warnings are silenced (`--quiet-deps`, Bulma is loaded from `node_modules`): a warning
   shown comes from `scripts/mybulma/sass`.

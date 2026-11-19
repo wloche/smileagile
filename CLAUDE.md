@@ -8,8 +8,8 @@ Longer docs: `installation.md` (dev setup, tools), `aws-deployment.md` (producti
 
 ## Stack
 - PHP 8.4, Slim 4, Twig 3 (i18n: `phpmyadmin/twig-i18n-extension`), MySQL 8.4, gettext
-- Front: Bulma 1 (Sass in `scripts/mybulma/sass`, the project's styles in `common.scss`), jQuery 3, Font Awesome 6,
-  the Inter font; Font Awesome and Inter are self-hosted
+- Front: Bulma 1 (Sass in `scripts/mybulma/sass`, the project's styles in `common.scss`), jQuery 4, Font Awesome 6,
+  the Inter font; all self-hosted (`scripts/mybulma/package.json`: `npm run fonts`, `npm run jquery`)
 - Code: `src/classes` (one folder per domain: `Teams`, `Surveys`, `Votes`, `Charts`, `McpServer`...), templates in
   `src/templates`, static files in `public/`
 - Deployed on AWS Elastic Beanstalk, RDS, CloudFront
