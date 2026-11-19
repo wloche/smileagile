@@ -5242,3 +5242,6 @@ msgstr "Donne un rôle au compte avant de l'activer : coche-en un, enregistre, p
 
 msgid "An active account keeps at least one role: inactivate it first to remove them all."
 msgstr "Un compte actif garde au moins un rôle : désactive-le d'abord pour les retirer tous."
+
+msgid "The account's email isn't validated yet: it can't be activated. Send it the validation email first."
+msgstr "Le courriel du compte n'est pas encore validé : il ne peut pas être activé. Envoie-lui d'abord le courriel de validation."

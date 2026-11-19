@@ -629,7 +629,11 @@ class ApiController extends \Core\Controller\Api
                 if (!$patch->getValue() && $user->getId() === (int) $request->getAttribute('loggedUserId')) {
                     throw new Unprocessable('You cannot deactivate your own account');
                 }
-                //--- Without any role, every page would be refused once signed in: a role first
+                //--- Its email validated first (the database's `is_active_CHECK`), then a role: without any, every page
+                //--- would be refused once signed in
+                if ($patch->getValue() && $user->getIsEmailValidated() === 0) {
+                    throw new Unprocessable('The account\'s email is not validated: it can\'t be activated');
+                }
                 if ($patch->getValue() && count((new \Roles\Mapper($this->getModule('db')))->getByUserId($user->getId())) === 0) {
                     throw new Unprocessable('The account has no role: give it one before activating it');
                 }

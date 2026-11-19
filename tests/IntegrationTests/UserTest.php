@@ -264,6 +264,30 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Activated before its email is validated (the database's `is_active_CHECK`), even with a role: refused, a 422 (an
+     * error 500 before), still inactive
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    public function activateUserWithEmailNotValidated(Entity $user): void
+    {
+        Env::getDb()->prepare('INSERT INTO role (user_id, role) VALUES (:id, :role)')->execute(['id' => $user->getId(), 'role' => \Auth\Acl::ROLE_TEAMS_OWNER]);
+        try {
+            $response = $this->getHttp()->patch('/api/users/' . $user->getUserId(), [
+                'json'        => [['op' => 'replace', 'path' => '/is_active', 'value' => '1']],
+                'http_errors' => false,
+            ]);
+
+            $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+            $this->assertFalse((new \Users\Mapper(Env::getDb()))->isActive($user->getId()), 'Still inactive');
+        } finally {
+            (new \Roles\Mapper(Env::getDb()))->deleteByUserId($user->getId());
+        }
+    }
+
+    /**
      * Validate the email via POST /api/users/email-validation
      *
      * @covers \Users\ApiController::emailValidation()

@@ -143,7 +143,12 @@ class User {
 
         this.resetNotifications();
 
-        //--- Without any role, every page would be refused once signed in: a role first (checked again by the API)
+        //--- Its email validated first (the validation email's button shown until then), then a role: without any,
+        //--- every page would be refused once signed in (both checked again by the API)
+        if (bl && $("#button-email-validate").length) {
+            new Main().scrollTo($("#activate-email-422"));
+            return;
+        }
         if (bl && $('#user input[name="roles[]"]:checked').length === 0) {
             new Main().scrollTo($("#activate-422"));
             return;
@@ -159,7 +164,7 @@ class User {
             window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
             if (bl && jqXHR.status == 422) {
-                new Main().scrollTo($("#activate-422"));
+                new Main().scrollTo($($("#button-email-validate").length ? "#activate-email-422" : "#activate-422"));
             } else if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
