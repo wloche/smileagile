@@ -16,11 +16,12 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.9.x] - 2026-11-18
+## [1.9.x] - 2026-11-19
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88)
 > - [#1152]: Continuous cleanup, the technical debt
->   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 16
->   - Additional security tests: overall from 682 tests and 4060 assertions to 752 tests and 4340 assertions (CI)
+>   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 0
+>   - Additional security tests: overall from 682 tests and 4060 assertions to 817 tests and 4496 assertions
+>   - CI: the tests on every pull request and on `master` (GitHub Actions)
 
 ### Added
 - [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
