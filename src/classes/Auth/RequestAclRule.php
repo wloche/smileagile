@@ -34,7 +34,7 @@ final class RequestAclRule
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        /** @var $route Route */
+        /** @var Route $route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
         return (
             $permission !== Acl::PRIVILEGE_NONE

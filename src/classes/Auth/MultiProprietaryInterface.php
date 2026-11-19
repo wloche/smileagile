@@ -23,9 +23,9 @@ use Ownership\Entities as Owners;
 interface MultiProprietaryInterface
 {
     /**
-     * @return Owners
+     * @return Owners|null Null: not loaded
      */
-    public function getOwners();
+    public function getOwners(): ?Owners;
 
     /**
      * Is the given user a legit (potential) owner?

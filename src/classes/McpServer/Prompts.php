@@ -219,12 +219,14 @@ class Prompts
     /**
      * The only entity with this name (case insensitive) among the ones the user can read
      *
-     * @param \Core\DatabaseEntity[] $entities With getName()
+     * @template T of \Teams\Entity|\Organizations\Entity
+     *
+     * @param T[] $entities
      * @param string $name
      * @param string $type f.e. Team
      * @param string $listTool f.e. list_teams
      *
-     * @return mixed
+     * @return T
      *
      * @throws PromptGetException None, or several
      */

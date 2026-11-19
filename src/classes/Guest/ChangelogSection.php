@@ -27,8 +27,6 @@ class ChangelogSection
 
     /** Is-it the last release? */
     private bool $isLast = false;
-    /** Title */
-    private string $title = '';
     /** @var string[] Description(s) */
     private array $description = [];
 
@@ -98,7 +96,7 @@ class ChangelogSection
 
         //--- The version as a link (its definition at the bottom of CHANGELOG.md, no brackets), or as text
         $matches = [];
-        preg_match('/\[?([0-9]+\.[0-9]+\.[0-9a-z]+)\]? - ([0-9]+)-([0-9]+)-([0-9a-z]+)( \[YANKED\])?/', $title, $matches);
+        preg_match('/\[?([0-9]+\.[0-9]+\.[0-9a-z]+)\]? - ([0-9]+)-([0-9]+)-([0-9a-z]+)( ' . preg_quote(self::YANKED, '/') . ')?/', $title, $matches);
         @list(, $version, $year, $month, $day, $yanked) = $matches;
 
         $this->setVersion($version);
@@ -396,7 +394,7 @@ class ChangelogSection
         );
 
         //--- _(WIP)_ => warning tag
-        $s = str_replace('<em>(WIP)</em>', '<span class="tag is-warning">' . _('WIP') . '</span>', $s);
+        $s = str_replace(self::WIP, '<span class="tag is-warning">' . _('WIP') . '</span>', $s);
 
         //--- **Breaking:** => a change breaking the versioned interface (the MCP tools, the API), the danger tag
         $s = str_replace('<strong>Breaking:</strong>', '<span class="tag is-danger is-breaking"><span class="icon is-small"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span><span>' . _('Breaking') . '</span></span>', $s);
