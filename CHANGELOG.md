@@ -946,8 +946,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.9.1...HEAD
-[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.1
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.9.0...HEAD
+[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.0
 [1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
 [1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
 [1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
