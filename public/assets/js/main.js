@@ -205,8 +205,10 @@ class Main {
      */
     scrollTo(e) {
         e.show();
+        //--- Below the sticky navbar (a desktop): the page's own `scroll-padding-top` (common.scss), 0 on a phone
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         $([document.documentElement, document.body]).animate({
-            scrollTop: e.offset().top
+            scrollTop: Math.max(0, e.offset().top - offset - 12)
         }, 1500);
     }
 
