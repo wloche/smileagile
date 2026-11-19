@@ -4539,7 +4539,7 @@ msgid "I allow my teams' votes to be seen within my company"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:392
-msgid "Will be use in a future iteration"
+msgid "Will be used in a future iteration"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:405 /tmp/cache/i18n/user.html.php:1053

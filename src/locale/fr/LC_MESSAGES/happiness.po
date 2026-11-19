@@ -2165,7 +2165,7 @@ msgid "I allow my teams' votes to be seen within my company"
 msgstr "J'autorise les votes de mes équipes à être vus au sein de mon entreprise"
 
 #: /tmp/cache/i18n/user.html.php:368
-msgid "Will be use in a future iteration"
+msgid "Will be used in a future iteration"
 msgstr "Sera utilisé dans une prochaine itération"
 
 #: /tmp/cache/i18n/user.html.php:382
