@@ -481,7 +481,7 @@ eb deploy --label v1.1.0
 Console alternative: environment overview → **Upload and deploy**.
 
 What happens on the instance:
-- `.ebextensions/02_php-settings.config` sets `document_root: /public`, `memory_limit: 128M`, `display_errors: Off`.
+- `.ebextensions/02_php-settings.config` sets `document_root: /public`, `memory_limit: 128M`, `display_errors: Off`, and `zend.exception_ignore_args = On` (a file in `/etc/php.d/`: the `phpini` namespace doesn't take it).
 - The platform runs `composer install` with the committed `composer.lock`: the exact tested versions are installed. `.ebextensions/02_php-settings.config` sets `composer_options: --no-dev`, otherwise Composer also checks the lock's `platform-dev` section and fails on `ext-xdebug` (the release removes `require-dev` from `composer.json`, but not from `composer.lock`). A warning that the lock file "is not up to date" is expected (the release removes `require-dev` from `composer.json`).
 
 If the deployment fails, download the logs and read `eb-engine.log` (see step 7):
@@ -525,7 +525,7 @@ composer --version
 | `php -v` | PHP 8.4.x | Wrong platform: step 2.4 |
 | `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
 | `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
-| `zend.exception_ignore_args` | `On` (PHP's production default): the stack traces without the calls' arguments. The app's secrets are marked `#[\SensitiveParameter]`, but not every library's (f.e. `lcobucci/jwt`'s parser shows the login cookie) | A `.ini` in `/etc/php.d/` setting it `On`, from a `.ebextensions` file (the `phpini` namespace only takes a few settings) |
+| `zend.exception_ignore_args` | `On`: the stack traces without the calls' arguments. Set by `.ebextensions/02_php-settings.config` (`/etc/php.d/zz-smileagile.ini`): the app's secrets are marked `#[\SensitiveParameter]`, but not every library's (f.e. `lcobucci/jwt`'s parser shows the login cookie) | `ls /etc/php.d/zz-smileagile.ini`: missing, the deploy didn't apply `.ebextensions`; present, PHP-FPM not restarted since (`sudo systemctl restart php-fpm`) |
 | `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
 | `composer --version` | Composer 2, Elastic Beanstalk's: it installs `vendor/` at each deploy (`composer_options` in `.ebextensions/02_php-settings.config`: `--no-dev --optimize-autoloader`), not our images' (pinned there) | An old one: a newer platform version (step 2.4); `composer diagnose` audits its own dependencies |
 | Emails | A "Forgotten password" email arrives | See *Emails* below |
