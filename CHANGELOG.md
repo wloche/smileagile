@@ -52,6 +52,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1146]: API: a `PATCH` whose body isn't a list of operations, or an operation not an object, refused (400), no longer an error 500; an operation's path not a text refused (416) | bug
 - [#1233]: Sign-in: a malformed login cookie (not decodable, f.e. `a.b.c`) cleared, back to the home page, no longer an error 500 on the guest pages and the sign-in page | bug, users
 - [#1237]: Profile: the typo "Will be use in a future iteration" | bug
+- [#1210]: Localization: a language without translations no longer gets another one (an Italian voter got the vote page in Hindi, a Japanese one in German): the browser's next language, then English; another region of a translated language kept (`fr-CA`: French); the languages asked without translations traced (a notice) | bug, localization, votes
 
 ### Security
 - [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
@@ -1023,6 +1024,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1230]: https://github.com/wloche/team_happiness_service/issues/1230
 [#1217]: https://github.com/wloche/team_happiness_service/issues/1217
 [#1215]: https://github.com/wloche/team_happiness_service/issues/1215
+[#1210]: https://github.com/wloche/team_happiness_service/issues/1210
 [#1205]: https://github.com/wloche/team_happiness_service/issues/1205
 [#1199]: https://github.com/wloche/team_happiness_service/issues/1199
 [#1191]: https://github.com/wloche/team_happiness_service/issues/1191

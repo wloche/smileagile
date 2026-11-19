@@ -107,17 +107,16 @@ class Locale
     }
 
     /**
-     * Get the closest locale that is installed (but may not have the translations yet...)
+     * The installed locale of a locale's language (it may have no translations): itself, or another region of the same
+     * language (f.e. fr_CA: fr_FR.utf8); none for a language not installed, never another language's
      *
-     * Note: levenshtein() was not working so fine for this usecase. similar_text() seems better.
+     * @param string $locale f.e. fr_CA.utf8, fr_CA
      *
-     * @param string $locale
-     *
-     * @return string
+     * @return string|null f.e. fr_FR.utf8
      *
      * @throws Runtime
      */
-    private static function getSanitized(string $locale): string
+    private static function getSanitized(string $locale): ?string
     {
         $locale = trim($locale);
 
@@ -125,30 +124,46 @@ class Locale
             return $locale;
         }
 
-        //--- no shortest distance found, yet
-        $shortest = -1;
-        $closest = '';
-
-        $percent = 0;
-
-        $lowerLocale = strtolower($locale);
+        $language = self::getLanguage($locale);
+        $sameLanguage = null;
         foreach (self::getInstalled() as $installedLocale) {
-            $lowerInstalled = strtolower($installedLocale);
-
-            similar_text($lowerInstalled, $lowerLocale, $percent);
-            if ($percent === 100.0) {
-                //-- Exact match
+            if (strcasecmp($installedLocale, $locale) === 0) {
+                //--- Itself (f.e. fr_FR.utf8)
                 return $installedLocale;
             }
-
-            if ($percent > $shortest) {
-                //--- Better match or first one
-                $closest  = $installedLocale;
-                $shortest = $percent;
+            if ($sameLanguage === null && self::getLanguage($installedLocale) === $language) {
+                //--- Another region of the language, the first one installed
+                $sameLanguage = $installedLocale;
             }
         }
 
-        return $closest;
+        return $sameLanguage;
+    }
+
+    /**
+     * The language of a locale
+     *
+     * @param string $locale f.e. fr_CA.utf8
+     *
+     * @return string f.e. fr
+     */
+    private static function getLanguage(string $locale): string
+    {
+        return strtolower((string) strtok($locale, '_.'));
+    }
+
+    /**
+     * Trace the languages asked without translations, English aside (its texts are the originals): which languages the
+     * visitors ask for
+     *
+     * @param array<string, true> $languages f.e. ['it' => true]
+     */
+    private static function traceMissing(array $languages): void
+    {
+        unset($languages['en']);
+        if (count($languages)) {
+            trigger_error('Languages without translations: ' . implode(', ', array_keys($languages)), E_USER_NOTICE);
+        }
     }
 
     /**
@@ -169,21 +184,27 @@ class Locale
 
         $localesPath = self::getPath();
         $domain = 'happiness';
+        //--- The languages asked without translations, traced once
+        $missing = [];
         foreach ($locales as $locale) {
             if ($locale === self::DEFAULT_LOCALE) {
                 //--- Default locale: nothing to apply
+                self::traceMissing($missing);
                 return self::$locale = $locale;
             }
 
-            $locale = self::getSanitized($locale);
-
-            if (!putenv("LC_ALL=$locale")) {
+            $language = self::getLanguage($locale);
+            $installed = self::getSanitized($locale);
+            if ($installed === null || !putenv("LC_ALL=$installed")) {
+                //--- The language not installed: the next one
+                $missing[$language] = true;
                 continue;
             }
             //--- GNU gettext reads LANGUAGE before LC_ALL: unset (f.e. Composer's scripts run with LANGUAGE=C)
             putenv('LANGUAGE');
-            if (!setlocale(LC_ALL, $locale)) {
+            if (!setlocale(LC_ALL, $installed)) {
                 //--- Not installed
+                $missing[$language] = true;
                 continue;
             }
 
@@ -192,12 +213,15 @@ class Locale
 
             //--- The English text returned: no translations for this locale, the next one
             if (gettext("by") !== "by") {
-                self::$locale = $locale;
+                self::traceMissing($missing);
+                self::$locale = $installed;
                 return self::getHtmlLocale();
             }
+            $missing[$language] = true;
         }
 
         //--- No match: back to the default
+        self::traceMissing($missing);
         return self::$locale = self::DEFAULT_LOCALE;
     }
 
