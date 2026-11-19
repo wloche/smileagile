@@ -1,6 +1,6 @@
-# PHPStan: `composer phpstan`, also in CI (.github/workflows/tests.yml). Level 6: the declared types checked; today's
-# errors in phpstan-baseline.neon, so only a new one fails. The baseline shrinks as the typing tickets land
-# (regenerated: `composer phpstan-baseline`), the level raised step by step.
+# PHPStan: `composer phpstan`, also in CI (.github/workflows/tests.yml). Level 6: the declared types checked. The
+# baseline (phpstan-baseline.neon) is empty: an error is fixed, or ignored below with its reason; the baseline is for
+# a level raised (`composer phpstan-baseline`), then emptied again.
 includes:
     - phpstan-baseline.neon
 
@@ -22,3 +22,23 @@ parameters:
         -
             identifier: method.alreadyNarrowedType
             path: tests/*
+        # The environment: DEPLOYED_ENV is a constant set per build (dev, uat, prod), its comparisons always the same
+        # for PHPStan, whichever the build (the dev's or the release's)
+        -
+            identifier: identical.alwaysTrue
+            path: src/classes/Core/Env.php
+            count: 1
+        -
+            identifier: identical.alwaysFalse
+            path: src/classes/Core/Env.php
+            count: 2
+        # The organizations' morale: a reference in a loop (`$team = &$raw[...]`) PHPStan doesn't follow, `$raw` seen as
+        # always empty
+        -
+            identifier: foreach.emptyArray
+            path: src/classes/Organizations/Morale.php
+            count: 1
+        -
+            identifier: offsetAccess.notFound
+            path: src/classes/Organizations/Morale.php
+            count: 1

@@ -58,23 +58,7 @@ class XdebugCoverage implements MiddlewareInterface
 
         try {
 
-            //### Hack dependent on PHP / XDebug version ###//
-            $booleanRequired = false;
-            $refFunction = new \ReflectionFunction('xdebug_stop_code_coverage');
-            $parameters = $refFunction->getParameters();
-            foreach ($parameters as $parameter) {
-                if ($parameter->getName() === 'cleanUp') {
-                    if ($parameter->getType() == "bool") {
-                        $booleanRequired = true;
-                    }
-                }
-            }
-            if ($booleanRequired) {
-                \xdebug_stop_code_coverage(false);
-            } else {
-                \xdebug_stop_code_coverage(0);
-            }
-            //### /Hack dependent on PHP / XDebug version ###//
+            \xdebug_stop_code_coverage(false);
 
             $codeCoverage = json_encode(\xdebug_get_code_coverage());
             file_put_contents($coverageName . '.json', $codeCoverage);

@@ -35,7 +35,6 @@ class Stats
         $n = count($a);
         if ($n === 0) {
             throw new \OutOfBoundsException("The array has zero elements");
-            return false;
         }
         if ($sample && $n === 1) {
             trigger_error("The array has only 1 element", E_USER_WARNING);

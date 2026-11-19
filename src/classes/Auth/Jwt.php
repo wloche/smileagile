@@ -37,7 +37,7 @@ class Jwt
     /** The user signed in: a login's JWT */
     private ?\Users\Entity $user = null;
     /** The resource: a chart link's JWT */
-    private ?ResourceInterface $resource = null;
+    private (\Core\DatabaseEntity&ResourceInterface)|null $resource = null;
     /** Seconds before the token expires: the login's or a chart link's; null until set */
     private ?int $expiration = null;
 
@@ -67,11 +67,11 @@ class Jwt
     /**
      * Set the current Resource
      *
-     * @param ResourceInterface $resource
+     * @param \Core\DatabaseEntity&ResourceInterface $resource With an ID (f.e. a team)
      *
      * @return Jwt
      */
-    public function withResource(ResourceInterface $resource): self
+    public function withResource(\Core\DatabaseEntity&ResourceInterface $resource): self
     {
         $this->resource = $resource;
         $this->expiration = Settings::getInstance()->chart->expiration;

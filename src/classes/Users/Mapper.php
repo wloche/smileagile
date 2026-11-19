@@ -41,10 +41,8 @@ class Mapper extends \Core\Mapper
         }
 
         $entities = new Entities();
-        if ($result !== false) {
-            while ($row = $stmt->fetch()) {
-                $entities->addEntity(new Entity($row));
-            }
+        while ($row = $stmt->fetch()) {
+            $entities->addEntity(new Entity($row));
         }
 
         return $entities;
