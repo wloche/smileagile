@@ -543,6 +543,10 @@ class ApiController extends \Core\Controller\Api
         }
 
         $parsedBody = \Core\Request::getParsedObject($request);
+        //--- An active account keeps a role: without any, every page would be refused once signed in
+        if ((bool) $resource->getIsActive() && count((array) ($parsedBody['roles'] ?? [])) === 0) {
+            throw new Unprocessable('An active account keeps at least one role: inactivate it first');
+        }
         $newUser = $this->applyUpdate($resource, $parsedBody);
 
         try {

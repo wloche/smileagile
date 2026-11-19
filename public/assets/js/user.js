@@ -96,6 +96,12 @@ class User {
         }
 
         this.resetNotifications();
+
+        //--- An active account keeps a role (checked again by the API): its last one unticked, refused
+        if (this.getUserId() !== "current" && $("#button-inactivate").length && $('#user input[name="roles[]"]:checked').length === 0) {
+            new Main().scrollTo($("#roles-422"));
+            return;
+        }
         this.disableButtons();
         const data = this.serializedArrayToObject($("#user").serializeArray());
 
@@ -117,7 +123,9 @@ class User {
                 );
             }
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
+            if (jqXHR.status == 422) {
+                new Main().scrollTo($("#roles-422"));
+            } else if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
                 new Main().scrollTo($("#update-404"));

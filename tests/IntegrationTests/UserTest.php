@@ -701,6 +701,21 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Active, its last role unticked (the user form): refused, a 422, its role kept; once signed in, every page would be
+     * refused
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('activateUser')]
+    public function removeLastRoleWhileActive(Entity $user): void
+    {
+        $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $this->setRoles($user, [])->getStatusCode());
+        $this->assertSame([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user->getId())->getRoles(), 'Its role kept');
+    }
+
+    /**
      * Inactivate the user via PATCH /api/users/{user_id:[0-9]+}
      *
      * @covers \Users\ApiController::patch()
