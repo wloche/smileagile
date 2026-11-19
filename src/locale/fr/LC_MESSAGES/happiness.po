@@ -5236,3 +5236,6 @@ msgstr "Pas encore de compte ? Continue avec Google : ton compte est activé imm
 
 msgid "No account yet? A new account waits for an administrator's activation."
 msgstr "Pas encore de compte ? Un nouveau compte attend l'activation d'un administrateur."
+
+msgid "Give the account a role before activating it: tick one, submit, then activate."
+msgstr "Donne un rôle au compte avant de l'activer : coche-en un, enregistre, puis active-le."

@@ -134,6 +134,12 @@ class User {
         }
 
         this.resetNotifications();
+
+        //--- Without any role, every page would be refused once signed in: a role first (checked again by the API)
+        if (bl && $('#user input[name="roles[]"]:checked').length === 0) {
+            new Main().scrollTo($("#activate-422"));
+            return;
+        }
         this.disableButtons();
 
         let jqxhr = $.ajax({
@@ -144,7 +150,9 @@ class User {
         }).done(function (data, textStatus, jqXHR) {
             window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
+            if (bl && jqXHR.status == 422) {
+                new Main().scrollTo($("#activate-422"));
+            } else if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
                 new Main().scrollTo($("#update-404"));

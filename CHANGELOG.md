@@ -56,6 +56,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1233]: Sign-in: a malformed login cookie (not decodable, f.e. `a.b.c`) cleared, back to the home page, no longer an error 500 on the guest pages and the sign-in page | bug, users
 - [#1237]: Profile: the typo "Will be use in a future iteration" | bug
 - [#1210]: Localization: a language without translations no longer gets another one (an Italian voter got the vote page in Hindi, a Japanese one in German): the browser's next language, then English; another region of a translated language kept (`fr-CA`: French); the languages asked without translations traced (a notice) | bug, localization, votes
+- [#1247]: Users: an account without any role can't be activated (the user form, the API: a 422): once signed in, every page was refused | bug, users
 
 ### Security
 - [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
@@ -1023,6 +1024,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1247]: https://github.com/wloche/team_happiness_service/issues/1247
 [#1244]: https://github.com/wloche/team_happiness_service/issues/1244
 [#1237]: https://github.com/wloche/team_happiness_service/issues/1237
 [#1235]: https://github.com/wloche/team_happiness_service/issues/1235
