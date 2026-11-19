@@ -19,8 +19,8 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.9.x] - 2026-11-18
 Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87)
 > - [#1152]: Continuous cleanup, the technical debt
-> - PHPStan, level 6: 466 errors in 1.8.2's code, 16 in 1.9.0's (its baseline), by #1179, #1146, #1217 and #1147
-> - Tests: 682 tests and 4060 assertions in 1.8.2, 752 tests and 4340 assertions in 1.9.0 (CI)
+>   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 16
+>   - Additional security tests: overall from 682 tests and 4060 assertions to 752 tests and 4340 assertions (CI)
 
 ### Added
 - [#1142]: CI: the tests on every pull request and on `master` (GitHub Actions), on a database created from `database.sql` | testing, DevOps
