@@ -2,6 +2,8 @@
 # (scripts/docker/docker-compose-ci.yml, also runnable locally), then phpunit and PHPStan. Nothing secret: the database's root
 # password is drawn for the run, the app's is database.sql's dev one.
 # Run by hand (Actions, "Run workflow"), the suite runs several times in a row: a flaky test's hunt.
+# The images' layers in GitHub Actions' cache: only what changed rebuilt; once a month (and by hand, `no_cache`), from
+# scratch, so the system packages don't stay frozen.
 name: Tests
 
 on:
@@ -14,6 +16,13 @@ on:
         description: The suite run that many times in a row
         type: number
         default: 1
+      no_cache:
+        description: The images built from scratch (their cache refreshed)
+        type: boolean
+        default: false
+  schedule:
+    # The 1st of each month, on master: the images from scratch
+    - cron: '0 5 1 * *'
 
 permissions:
   contents: read
@@ -38,11 +47,22 @@ jobs:
           sed -i 's/DEPLOYED_ENV = self::_PROD;/DEPLOYED_ENV = self::_DEV;/' src/classes/Core/Env.php
           grep -q 'DEPLOYED_ENV = self::_DEV;' src/classes/Core/Env.php
 
-      - name: Images (as make dev_image)
-        working-directory: scripts/docker
-        run: |
-          docker build --pull -t smileagile/php-8.4-apache:8.4 - < images/Dockerfile-php-8.4-apache
-          docker build -t smileagile/webapp-dev:8.4 -f images/Dockerfile-webapp-dev .
+      - uses: docker/setup-buildx-action@v3
+
+      # As make dev_image (scripts/docker/docker-bake.hcl), each image's layers in its cache scope; php:8.4-apache
+      # pulled (a new one rebuilds); loaded in the runner's Docker for docker compose
+      - name: Images
+        uses: docker/bake-action@v6
+        with:
+          source: .
+          files: scripts/docker/docker-bake.hcl
+          load: true
+          no-cache: ${{ github.event_name == 'schedule' || inputs.no_cache == true }}
+          set: |
+            php.cache-from=type=gha,scope=php
+            php.cache-to=type=gha,scope=php,mode=max
+            webapp-dev.cache-from=type=gha,scope=webapp-dev
+            webapp-dev.cache-to=type=gha,scope=webapp-dev,mode=max
 
       - name: Start (the dependencies, the database)
         id: start

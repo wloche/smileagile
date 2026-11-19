@@ -75,6 +75,10 @@ demo data included. The pull request shows the result before its merge.
 - **Nothing secret**: the database's root password is drawn for the run, the app's is `database.sql`'s dev one. `Env.php`
   switched to dev mode in the runner only
 - **A flaky test**: Actions → *Tests* → *Run workflow*, `runs`: the suite that many times in a row on one database
+- **The images**: built as `make dev_image` by `docker buildx bake` (`scripts/docker/docker-bake.hcl`), their layers in
+  GitHub Actions' cache (one scope per image; 10 GB per repository, an entry unused for 7 days evicted): only what changed
+  is rebuilt, a new `php:8.4-apache` included. From scratch once a month (the 1st, on `master`) and by hand (*Run
+  workflow*, `no_cache`), so the system packages don't stay frozen
 - **Locally**, beside the dev stack, on a clean checkout (f.e. `git worktree add /tmp/ci HEAD`, its `Env.php` in dev mode):
   ```shell
   cd scripts/docker
