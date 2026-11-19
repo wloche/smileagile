@@ -25,7 +25,7 @@ class Env
     /** Minor version */
     private const int VERSION_MINOR = 9;
     /** Patch version */
-    private const int VERSION_PATCH = 0;
+    private const int VERSION_PATCH = 1;
 
     /** Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
     private const string DEFAULT_OG_IMAGE = '/assets/images/og-SmileAgile-v5-%s.png';
@@ -117,11 +117,8 @@ class Env
     }
 
     /**
-     * Get the relaxed host names
-     *
-     * @see https://github.com/tuupola/slim-jwt-auth/issues/135
-     * Well... Not convinced of the tweak. Relying on the X-Forwarded-Proto header seems not great as well :(
-     * In the meantime, relying on AWS stack
+     * The hosts where the login token is accepted over HTTP ({@see \Auth\JwtAuthentication}): the local ones, the
+     * site's domain and Elastic Beanstalk's own (behind CloudFront, the app is reached over HTTP)
      *
      * @return string[]
      */

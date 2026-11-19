@@ -11,7 +11,6 @@ namespace Auth;
 
 use ApiTokens\Entity as ApiToken;
 use ApiTokens\Mapper as ApiTokensMapper;
-use JimTools\JwtAuth\Exceptions\AuthorizationException;
 use Mcp\Schema\JsonRpc\Error as JsonRpcError;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseInterface;

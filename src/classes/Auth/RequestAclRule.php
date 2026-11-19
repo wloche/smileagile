@@ -14,7 +14,6 @@ namespace Auth;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Routing\Route;
 use Slim\Routing\RouteContext;
-use JimTools\JwtAuth\Rules\RuleInterface;
 
 /**
  * Class RequestAclRule
@@ -23,7 +22,7 @@ use JimTools\JwtAuth\Rules\RuleInterface;
  *
  * @package Auth
  */
-final class RequestAclRule implements RuleInterface
+final class RequestAclRule
 {
     public function __invoke(ServerRequestInterface $request): bool
     {
@@ -37,7 +36,6 @@ final class RequestAclRule implements RuleInterface
 
         /** @var $route Route */
         $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
-        // trigger_error(__METHOD__ . '(): ' . $permission, E_USER_NOTICE);
         return (
             $permission !== Acl::PRIVILEGE_NONE
             && $permission !== Acl::PRIVILEGE_GUEST

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "00a09c12bcb00c28fe8083d9851307a1",
+    "content-hash": "aeadaf045751a3d16a509e482e57909e",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -856,78 +856,6 @@
                 }
             ],
             "time": "2024-01-08T11:06:34+00:00"
-        },
-        {
-            "name": "jimtools/jwt-auth",
-            "version": "3.0.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/JimTools/jwt-auth.git",
-                "reference": "9e116b1e976b91d60c701bc37ee4c7c2a9fcadb9"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/JimTools/jwt-auth/zipball/9e116b1e976b91d60c701bc37ee4c7c2a9fcadb9",
-                "reference": "9e116b1e976b91d60c701bc37ee4c7c2a9fcadb9",
-                "shasum": ""
-            },
-            "require": {
-                "firebase/php-jwt": "^7.0",
-                "php": "~8.2 || ~8.3 || ~8.4 || ~8.5",
-                "psr/http-message": "^1.0 || ^2.0",
-                "psr/http-server-middleware": "^1.0"
-            },
-            "replace": {
-                "tuupola/slim-jwt-auth": "*"
-            },
-            "require-dev": {
-                "equip/dispatch": "^2.0",
-                "ext-openssl": "*",
-                "friendsofphp/php-cs-fixer": "^3.89",
-                "laminas/laminas-diactoros": "^3.7",
-                "phpstan/phpstan": "^2.1",
-                "phpunit/phpunit": "^11.5 || ^12.4",
-                "rector/rector": "^2.2"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "JimTools\\JwtAuth\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "James Read",
-                    "email": "james.read.18@gmail.com",
-                    "homepage": "https://github.com/jimtools",
-                    "role": "Developer"
-                }
-            ],
-            "description": "PSR-15 JWT Authentication middleware, A replacement for tuupola/slim-jwt-auth",
-            "homepage": "https://github.com/jimtools/jwt-auth",
-            "keywords": [
-                "auth",
-                "json",
-                "jwt",
-                "middleware",
-                "psr-15",
-                "psr-7"
-            ],
-            "support": {
-                "issues": "https://github.com/JimTools/jwt-auth/issues",
-                "source": "https://github.com/JimTools/jwt-auth/tree/3.0.1"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/JimTools",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-03-17T23:38:37+00:00"
         },
         {
             "name": "laminas/laminas-permissions-acl",
