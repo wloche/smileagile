@@ -162,7 +162,7 @@ Edit a user
                     <label class="checkbox">
                         <input {% if (user.isRestrictedEmail()) %}disabled{% endif %} name="is_sharing_teams_across_org" type="checkbox" value="1" {% if user.getIsSharingTeamsAcrossOrg() %} checked {% endif %}/>
                         {% trans "I allow my teams' votes to be seen within my company" %} {% trans "(users must use the same email domain address)" %}
-                        <span class="tag is-warning is-light">{% trans "Will be use in a future iteration" %}</span>
+                        <span class="tag is-warning is-light">{% trans "Will be used in a future iteration" %}</span>
                     </label>
                 </p>
             </div>

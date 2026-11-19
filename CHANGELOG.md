@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.9.x] - 2026-11-18
-Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87)
+Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88)
 > - [#1152]: Continuous cleanup, the technical debt
 >   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 16
 >   - Additional security tests: overall from 682 tests and 4060 assertions to 752 tests and 4340 assertions (CI)
@@ -50,6 +50,7 @@ Milestone: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1215]: Code: `Core\Entities`' option `KEEP_INDEXES` has its own value (the app didn't rely on it: unchanged) | bug
 - [#1146]: API: a `PATCH` whose body isn't a list of operations, or an operation not an object, refused (400), no longer an error 500; an operation's path not a text refused (416) | bug
 - [#1233]: Sign-in: a malformed login cookie (not decodable, f.e. `a.b.c`) cleared, back to the home page, no longer an error 500 on the guest pages and the sign-in page | bug, users
+- [#1237]: Profile: the typo "Will be use in a future iteration" | bug
 
 ### Security
 - [#1146]: Teams: a team's picture set by its upload only; a team created with another team's picture name could delete it at its next upload | security, refactoring
@@ -1015,6 +1016,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1237]: https://github.com/wloche/team_happiness_service/issues/1237
 [#1235]: https://github.com/wloche/team_happiness_service/issues/1235
 [#1233]: https://github.com/wloche/team_happiness_service/issues/1233
 [#1230]: https://github.com/wloche/team_happiness_service/issues/1230
