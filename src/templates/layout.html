@@ -72,7 +72,7 @@
         {% include 'layout-alternate.html' %}
         {% include 'layout-ld.html' %}
     {% endif %}
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="{{ asset('/assets/js/jquery-4.0.0.min.js') }}"></script>
     <script defer src="{{ asset('/assets/js/main.min.js') }}"></script>
     {% block javascript %}
     {% endblock %}
