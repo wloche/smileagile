@@ -34,9 +34,9 @@ class Image
 
     /**
      * Image constructor.
-     * @param string $url
+     * @param string $url Its web path, from public/ (f.e. /assets/images/og-SmileAgile-v5-en.png)
      * @param array|null $info Its size and type when it's not a local file (getimagesize()'s keys), read otherwise
-     * @throws NotFound
+     * @throws NotFound Not a file of public/ (missing, or out of it: f.e. a `../`)
      * @throws Range
      */
     private function __construct(private readonly string $url, ?array $info = null)
@@ -46,13 +46,12 @@ class Image
             $this->info = $info;
             return;
         }
-        if (file_exists($url)) {
-            $path = $url;
-        } else {
-            $path = realpath(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $url);
-            if (!$path) {
-                throw new NotFound("'$url' is not a valid URL");
-            }
+
+        //--- A file of public/ only: the path resolved, then checked to stay in it
+        $public = realpath(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public');
+        $path = realpath(dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . $url);
+        if ($public === false || $path === false || !str_starts_with($path, $public . DIRECTORY_SEPARATOR)) {
+            throw new NotFound("'$url' is not a valid URL");
         }
 
         $this->info = @getimagesize($path);
