@@ -134,7 +134,7 @@ class Mapper extends \Core\Mapper
      *
      * @throws Range
      */
-    public function getActiveByToken(string $token): ?Entity
+    public function getActiveByToken(#[\SensitiveParameter] string $token): ?Entity
     {
         $stmt = $this->db->prepare('select ' . self::COLUMNS . ' from api_token
             where token_hash = :token_hash and oauth_client_id is null and revoked_on is null and expires_on > NOW()

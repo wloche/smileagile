@@ -159,7 +159,7 @@ class Jwt
      * @throws RequiredConstraintsViolated The signature is not valid
      * @throws Exception\Env
      */
-    public static function parse(string $jwt): UnencryptedToken
+    public static function parse(#[\SensitiveParameter] string $jwt): UnencryptedToken
     {
         $config = self::getConfiguration();
 

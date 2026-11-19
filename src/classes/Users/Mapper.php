@@ -194,7 +194,7 @@ class Mapper extends \Core\Mapper
      * @throws NotFound
      * @throws Range
      */
-    public function getByUuid(string $uuid): Entity
+    public function getByUuid(#[\SensitiveParameter] string $uuid): Entity
     {
         $sql = 'SELECT *
             from user

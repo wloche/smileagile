@@ -53,7 +53,7 @@ final class OidcKeys
      *
      * @throws \Core\Exception\Env
      */
-    public static function fromCode(string $code): ?array
+    public static function fromCode(#[\SensitiveParameter] string $code): ?array
     {
         $parts = explode('.', $code);
         if (count($parts) !== 2 || !hash_equals(self::sign($parts[0]), $parts[1])) {

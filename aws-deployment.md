@@ -511,6 +511,9 @@ php -m | grep -i -E "gettext|gd|pdo_mysql|mbstring"
 locale -a | grep -E "de_DE|es_ES|fr_FR|hi_IN|ru_RU|sr_RS|te_IN"
 ```
 ```bash
+php -i | grep zend.exception_ignore_args
+```
+```bash
 curl -s http://localhost/health
 ```
 ```bash
@@ -522,6 +525,7 @@ composer --version
 | `php -v` | PHP 8.4.x | Wrong platform: step 2.4 |
 | `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
 | `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
+| `zend.exception_ignore_args` | `On` (PHP's production default): the stack traces without the calls' arguments. The app's secrets are marked `#[\SensitiveParameter]`, but not every library's (f.e. `lcobucci/jwt`'s parser shows the login cookie) | A `.ini` in `/etc/php.d/` setting it `On`, from a `.ebextensions` file (the `phpini` namespace only takes a few settings) |
 | `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
 | `composer --version` | Composer 2, Elastic Beanstalk's: it installs `vendor/` at each deploy (`composer_options` in `.ebextensions/02_php-settings.config`: `--no-dev --optimize-autoloader`), not our images' (pinned there) | An old one: a newer platform version (step 2.4); `composer diagnose` audits its own dependencies |
 | Emails | A "Forgotten password" email arrives | See *Emails* below |

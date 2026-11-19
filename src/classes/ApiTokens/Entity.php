@@ -119,7 +119,7 @@ class Entity extends DatabaseEntity
      *
      * @return string SHA-256, hexadecimal (64 characters)
      */
-    public static function hash(string $token): string
+    public static function hash(#[\SensitiveParameter] string $token): string
     {
         return hash('sha256', $token);
     }

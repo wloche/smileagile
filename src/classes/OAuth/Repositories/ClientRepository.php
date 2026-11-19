@@ -38,7 +38,7 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
      *
      * @inheritDoc
      */
-    public function validateClient(string $clientIdentifier, ?string $clientSecret, ?string $grantType): bool
+    public function validateClient(string $clientIdentifier, #[\SensitiveParameter] ?string $clientSecret, ?string $grantType): bool
     {
         $client = $this->getClientEntity($clientIdentifier);
 
