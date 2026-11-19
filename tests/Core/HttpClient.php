@@ -59,7 +59,8 @@ class HttpClient implements ClientInterface
     }
 
     /**
-     * A request with the JWT in its cookies, the test's name in its headers
+     * A request with the JWT in its cookies, the test's name in its headers. Its options (the JWT's cookie jar among
+     * them) out of the stack traces, as Guzzle's (`#[\SensitiveParameter]`)
      *
      * @param string $method
      * @param string|\Psr\Http\Message\UriInterface $uri Untyped, as Guzzle's
@@ -67,7 +68,7 @@ class HttpClient implements ClientInterface
      *
      * @return PromiseInterface
      */
-    public function requestAsync(string $method, $uri = '', array $options = []): PromiseInterface
+    public function requestAsync(string $method, $uri = '', #[\SensitiveParameter] array $options = []): PromiseInterface
     {
         //--- Absolute, so the JWT is issued for the host, as a login does (the OAuth consent page checks it)
         $absolute = $this->domainName !== '' ? Psr7\UriResolver::resolve(Psr7\Utils::uriFor('http://' . $this->domainName . '/'), Psr7\Utils::uriFor($uri)) : $uri;
@@ -89,7 +90,7 @@ class HttpClient implements ClientInterface
      *
      * @return ResponseInterface
      */
-    public function request(string $method, $uri = '', array $options = []): ResponseInterface
+    public function request(string $method, $uri = '', #[\SensitiveParameter] array $options = []): ResponseInterface
     {
         return $this->requestAsync($method, $uri, $options)->wait();
     }
@@ -97,7 +98,7 @@ class HttpClient implements ClientInterface
     /**
      * @inheritDoc
      */
-    public function send(RequestInterface $request, array $options = []): ResponseInterface
+    public function send(RequestInterface $request, #[\SensitiveParameter] array $options = []): ResponseInterface
     {
         return $this->request($request->getMethod(), $request->getUri(), ['headers' => $request->getHeaders(), 'body' => $request->getBody(), 'version' => $request->getProtocolVersion()] + $options);
     }
@@ -105,7 +106,7 @@ class HttpClient implements ClientInterface
     /**
      * @inheritDoc
      */
-    public function sendAsync(RequestInterface $request, array $options = []): PromiseInterface
+    public function sendAsync(RequestInterface $request, #[\SensitiveParameter] array $options = []): PromiseInterface
     {
         return $this->requestAsync($request->getMethod(), $request->getUri(), ['headers' => $request->getHeaders(), 'body' => $request->getBody(), 'version' => $request->getProtocolVersion()] + $options);
     }
