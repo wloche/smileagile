@@ -90,6 +90,9 @@ new \PhpMyAdmin\Twig\Extensions\I18nExtension()
 The templates stay the same: the tag and gettext behaviour are unchanged.
 
 ### 3.3 JWT authentication
+> Later (1.9.1, #1151): `jimtools/jwt-auth` replaced by our own middleware, `Auth\JwtAuthentication`, on `lcobucci/jwt`
+> (the library issuing the token); `firebase/php-jwt` kept for the Google sign-in.
+
 **Middleware**: `jimtools/jwt-auth` 3 has a new API (`src/classes/Core/App.php`):
 ```php
 use JimTools\JwtAuth\Decoder\FirebaseDecoder;

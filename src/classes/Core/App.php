@@ -21,11 +21,8 @@ use Throwable;
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
 
-use JimTools\JwtAuth\Decoder\FirebaseDecoder;
-use JimTools\JwtAuth\Exceptions\AuthorizationException;
-use JimTools\JwtAuth\Middleware\JwtAuthentication;
-use JimTools\JwtAuth\Options;
-use JimTools\JwtAuth\Secret;
+use Auth\AuthorizationException;
+use Auth\JwtAuthentication;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
@@ -91,11 +88,7 @@ class App
 
         $this->setRoutes($app);
 
-        $app->addMiddleware(new JwtAuthentication(
-            new Options(isSecure: true, relaxed: Env::getRelaxedHosts()),
-            new FirebaseDecoder(new Secret(Env::getJwtSecret(), 'HS256')),
-            [ new \Auth\RequestAclRule() ]
-        ));
+        $app->addMiddleware(new JwtAuthentication(Env::getRelaxedHosts(), new \Auth\RequestAclRule()));
 
         //--- MCP server (/mcp): personal access tokens only, checked before the JWT middleware
         $app->addMiddleware(new \Auth\McpAccessTokenMiddleware($container));
