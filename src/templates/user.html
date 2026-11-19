@@ -27,6 +27,15 @@ Edit a user
 <div id="update-403" class="notification is-danger is-hidden">
     {% trans "You are not allowed to update this user!" %}
 </div>
+<div id="activate-email-422" class="notification is-danger is-hidden">
+    {% trans "The account's email isn't validated yet: it can't be activated. Send it the validation email first." %}
+</div>
+<div id="activate-422" class="notification is-danger is-hidden">
+    {% trans "Give the account a role before activating it: tick one, submit, then activate." %}
+</div>
+<div id="roles-422" class="notification is-danger is-hidden">
+    {% trans "An active account keeps at least one role: inactivate it first to remove them all." %}
+</div>
 <div id="update-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred when updating this user." %}
     {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}

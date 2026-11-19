@@ -5236,3 +5236,12 @@ msgstr "Pas encore de compte ? Continue avec Google : ton compte est activé imm
 
 msgid "No account yet? A new account waits for an administrator's activation."
 msgstr "Pas encore de compte ? Un nouveau compte attend l'activation d'un administrateur."
+
+msgid "Give the account a role before activating it: tick one, submit, then activate."
+msgstr "Donne un rôle au compte avant de l'activer : coche-en un, enregistre, puis active-le."
+
+msgid "An active account keeps at least one role: inactivate it first to remove them all."
+msgstr "Un compte actif garde au moins un rôle : désactive-le d'abord pour les retirer tous."
+
+msgid "The account's email isn't validated yet: it can't be activated. Send it the validation email first."
+msgstr "Le courriel du compte n'est pas encore validé : il ne peut pas être activé. Envoie-lui d'abord le courriel de validation."

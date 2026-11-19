@@ -264,6 +264,30 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Activated before its email is validated (the database's `is_active_CHECK`), even with a role: refused, a 422 (an
+     * error 500 before), still inactive
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    public function activateUserWithEmailNotValidated(Entity $user): void
+    {
+        Env::getDb()->prepare('INSERT INTO role (user_id, role) VALUES (:id, :role)')->execute(['id' => $user->getId(), 'role' => \Auth\Acl::ROLE_TEAMS_OWNER]);
+        try {
+            $response = $this->getHttp()->patch('/api/users/' . $user->getUserId(), [
+                'json'        => [['op' => 'replace', 'path' => '/is_active', 'value' => '1']],
+                'http_errors' => false,
+            ]);
+
+            $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+            $this->assertFalse((new \Users\Mapper(Env::getDb()))->isActive($user->getId()), 'Still inactive');
+        } finally {
+            (new \Roles\Mapper(Env::getDb()))->deleteByUserId($user->getId());
+        }
+    }
+
+    /**
      * Validate the email via POST /api/users/email-validation
      *
      * @covers \Users\ApiController::emailValidation()
@@ -386,6 +410,40 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Activated without any role (a sign-up by the form has none): refused, a 422, still inactive; once signed in,
+     * every page would be refused
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('validateEmail')]
+    public function activateUserWithoutRole(Entity $user): void
+    {
+        $response = $this->getHttp()->patch('/api/users/' . $user->getUserId(), [
+            'json'        => [['op' => 'replace', 'path' => '/is_active', 'value' => '1']],
+            'http_errors' => false,
+        ]);
+
+        $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+        $this->assertFalse((new \Users\Mapper(Env::getDb()))->isActive($user->getId()), 'Still inactive');
+    }
+
+    /**
+     * The administrator gives it a role (the user form: ticked, submitted)
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('activateUserWithoutRole')]
+    public function giveRole(Entity $user): void
+    {
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $this->setRoles($user, [\Auth\Acl::ROLE_TEAMS_OWNER])->getStatusCode());
+        $this->assertSame([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user->getId())->getRoles());
+    }
+
+    /**
      * Activate the user via PATCH /api/users/{user_id:[0-9]+}
      *
      * @covers \Users\ApiController::patch()
@@ -399,6 +457,7 @@ class UserTest extends IntegrationTest
     #[Test]
     #[Depends('createUser')]
     #[Depends('validateEmail')]
+    #[Depends('giveRole')]
     public function activateUser(Entity $user): void
     {
         $client = $this->getHttp();
@@ -478,6 +537,9 @@ class UserTest extends IntegrationTest
 
         $this->assertNotEmpty($client->getCookieJar()->getCookieByName('token')->getValue());
         $this->assertEquals(self::LANGUAGE, $client->getCookieJar()->getCookieByName('lang')->getValue());
+        $teams = (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]))
+            ->get('/views/teams', ['headers' => ['Cookie' => 'token=' . $client->getCookieJar()->getCookieByName('token')->getValue()]]);
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $teams->getStatusCode(), 'Its teams page opens: it has a role. ' . $teams->getHeaderLine('Location'));
 
         $this->resetUserId();
     }
@@ -663,6 +725,21 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Active, its last role unticked (the user form): refused, a 422, its role kept; once signed in, every page would be
+     * refused
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('activateUser')]
+    public function removeLastRoleWhileActive(Entity $user): void
+    {
+        $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $this->setRoles($user, [])->getStatusCode());
+        $this->assertSame([\Auth\Acl::ROLE_TEAMS_OWNER], (new \Roles\Mapper(Env::getDb()))->getByUserId($user->getId())->getRoles(), 'Its role kept');
+    }
+
+    /**
      * Inactivate the user via PATCH /api/users/{user_id:[0-9]+}
      *
      * @covers \Users\ApiController::patch()
@@ -716,6 +793,20 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * Inactive, its roles removed: it can be deleted
+     *
+     * @param Entity $user
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('inactivateUser')]
+    public function removeRoles(Entity $user): void
+    {
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $this->setRoles($user, [])->getStatusCode());
+        $this->assertCount(0, (new \Roles\Mapper(Env::getDb()))->getByUserId($user->getId()));
+    }
+
+    /**
      * Test DELETE /users/{user_id}
      *
      * @covers \Users\ApiController::delete()
@@ -728,10 +819,27 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
+    #[Depends('removeRoles')]
     public function deleteUser(Entity $user): void
     {
         $response = $this->getHttp()->delete('/api/users/' . $user->getId());
         $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+    }
+
+    /**
+     * PUT /api/users/{id} as the administrator: the user form, its roles ticked
+     *
+     * @param Entity $user
+     * @param string[] $roles
+     *
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    private function setRoles(Entity $user, array $roles): \Psr\Http\Message\ResponseInterface
+    {
+        return $this->getHttp()->put('/api/users/' . $user->getUserId(), [
+            'json'        => ['email' => self::EMAIL, 'firstname' => self::$user['firstname'], 'lastname' => self::$user['lastname'], 'roles' => $roles],
+            'http_errors' => false,
+        ]);
     }
 
     /**

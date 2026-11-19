@@ -543,6 +543,10 @@ class ApiController extends \Core\Controller\Api
         }
 
         $parsedBody = \Core\Request::getParsedObject($request);
+        //--- An active account keeps a role: without any, every page would be refused once signed in
+        if ((bool) $resource->getIsActive() && count((array) ($parsedBody['roles'] ?? [])) === 0) {
+            throw new Unprocessable('An active account keeps at least one role: inactivate it first');
+        }
         $newUser = $this->applyUpdate($resource, $parsedBody);
 
         try {
@@ -624,6 +628,14 @@ class ApiController extends \Core\Controller\Api
             if ($patch->getPath() === '/is_active') {
                 if (!$patch->getValue() && $user->getId() === (int) $request->getAttribute('loggedUserId')) {
                     throw new Unprocessable('You cannot deactivate your own account');
+                }
+                //--- Its email validated first (the database's `is_active_CHECK`), then a role: without any, every page
+                //--- would be refused once signed in
+                if ($patch->getValue() && $user->getIsEmailValidated() === 0) {
+                    throw new Unprocessable('The account\'s email is not validated: it can\'t be activated');
+                }
+                if ($patch->getValue() && count((new \Roles\Mapper($this->getModule('db')))->getByUserId($user->getId())) === 0) {
+                    throw new Unprocessable('The account has no role: give it one before activating it');
                 }
 
                 $mapper->setIsActive($user, (bool) $patch->getValue());

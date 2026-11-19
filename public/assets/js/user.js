@@ -96,6 +96,12 @@ class User {
         }
 
         this.resetNotifications();
+
+        //--- An active account keeps a role (checked again by the API): its last one unticked, refused
+        if (this.getUserId() !== "current" && $("#button-inactivate").length && $('#user input[name="roles[]"]:checked').length === 0) {
+            new Main().scrollTo($("#roles-422"));
+            return;
+        }
         this.disableButtons();
         const data = this.serializedArrayToObject($("#user").serializeArray());
 
@@ -117,7 +123,9 @@ class User {
                 );
             }
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
+            if (jqXHR.status == 422) {
+                new Main().scrollTo($("#roles-422"));
+            } else if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
                 new Main().scrollTo($("#update-404"));
@@ -134,6 +142,17 @@ class User {
         }
 
         this.resetNotifications();
+
+        //--- Its email validated first (the validation email's button shown until then), then a role: without any,
+        //--- every page would be refused once signed in (both checked again by the API)
+        if (bl && $("#button-email-validate").length) {
+            new Main().scrollTo($("#activate-email-422"));
+            return;
+        }
+        if (bl && $('#user input[name="roles[]"]:checked').length === 0) {
+            new Main().scrollTo($("#activate-422"));
+            return;
+        }
         this.disableButtons();
 
         let jqxhr = $.ajax({
@@ -144,7 +163,9 @@ class User {
         }).done(function (data, textStatus, jqXHR) {
             window.location.href = "/views/users?updated_user=" + data.user_id;
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
+            if (bl && jqXHR.status == 422) {
+                new Main().scrollTo($($("#button-email-validate").length ? "#activate-email-422" : "#activate-422"));
+            } else if (jqXHR.status == 409) {
                 new Main().scrollTo($("#update-409"));
             } else if (jqXHR.status == 404) {
                 new Main().scrollTo($("#update-404"));
