@@ -177,7 +177,7 @@ class ApiController extends \Core\Controller\Api
      * @throws EnvException
      * @throws RangeException
      */
-    private function getCheckUserEmailPassword(mixed $parsedBody): Entity
+    private function getCheckUserEmailPassword(#[\SensitiveParameter] mixed $parsedBody): Entity
     {
         //--- An email and a password, texts: otherwise, as wrong credentials
         $email = is_array($parsedBody) && is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
@@ -785,7 +785,7 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequestException Missing, empty or not a text
      */
-    private static function validPassword(array $fields): string
+    private static function validPassword(#[\SensitiveParameter] array $fields): string
     {
         $password = $fields['password'] ?? null;
         if (!is_string($password) || $password === '') {

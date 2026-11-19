@@ -129,7 +129,7 @@ class Entity extends DatabaseEntity
      * Set jwt
      * @param string $jwt
      */
-    public function setJwt(string $jwt): void
+    public function setJwt(#[\SensitiveParameter] string $jwt): void
     {
         $this->jwt = $jwt;
     }

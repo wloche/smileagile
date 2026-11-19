@@ -54,9 +54,9 @@ final class Transaction
         public readonly string $mode,
         public readonly ?int $userId,
         public readonly ?string $backUri,
-        public readonly string $state,
-        public readonly string $nonce,
-        public readonly string $verifier,
+        #[\SensitiveParameter] public readonly string $state,
+        #[\SensitiveParameter] public readonly string $nonce,
+        #[\SensitiveParameter] public readonly string $verifier,
         public readonly int $expiresAt
     ) {
     }

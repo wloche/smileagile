@@ -43,7 +43,7 @@ class OriginVerify implements MiddlewareInterface
      * @param bool $enforced In production
      * @param string[] $secrets The accepted values
      */
-    public function __construct(private readonly bool $enforced, private readonly array $secrets)
+    public function __construct(private readonly bool $enforced, #[\SensitiveParameter] private readonly array $secrets)
     {
     }
 

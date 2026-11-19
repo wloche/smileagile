@@ -544,7 +544,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @throws EnvException
      */
-    public function checkPassword(string $password): bool
+    public function checkPassword(#[\SensitiveParameter] string $password): bool
     {
         $pwdPeppered = hash_hmac(self::HASHING_ALGORITHM, $password, \Core\Env::getPwdPepper());
 
@@ -561,7 +561,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      * @throws Range An empty password
      * @throws EnvException
      */
-    public function computeHash(string $password): void
+    public function computeHash(#[\SensitiveParameter] string $password): void
     {
         if ($password === '') {
             throw new Range('A password is not empty');

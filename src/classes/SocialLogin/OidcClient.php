@@ -84,7 +84,7 @@ final class OidcClient
      *
      * @throws Exception FAILED
      */
-    public function getClaims(string $code, string $redirectUri, Transaction $transaction): array
+    public function getClaims(#[\SensitiveParameter] string $code, string $redirectUri, Transaction $transaction): array
     {
         try {
             $response = $this->http->request('POST', $this->provider->getTokenEndpoint(), [
@@ -122,7 +122,7 @@ final class OidcClient
      *
      * @throws Exception FAILED
      */
-    public function validateIdToken(string $idToken, string $nonce): array
+    public function validateIdToken(#[\SensitiveParameter] string $idToken, #[\SensitiveParameter] string $nonce): array
     {
         $header = json_decode(JWT::urlsafeB64Decode(explode('.', $idToken)[0]), true);
         if (($header['alg'] ?? null) !== self::ALGORITHM) {
@@ -180,7 +180,7 @@ final class OidcClient
      *
      * @return \stdClass
      */
-    private function decode(string $idToken, array $keys): \stdClass
+    private function decode(#[\SensitiveParameter] string $idToken, array $keys): \stdClass
     {
         $leeway = JWT::$leeway;
         JWT::$leeway = self::LEEWAY;

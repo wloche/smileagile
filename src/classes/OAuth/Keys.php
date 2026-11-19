@@ -64,7 +64,7 @@ final class Keys
      *
      * @throws EnvException Neither format, or not a usable private key
      */
-    public static function parsePrivateKey(string $value): string
+    public static function parsePrivateKey(#[\SensitiveParameter] string $value): string
     {
         $value = trim($value);
 

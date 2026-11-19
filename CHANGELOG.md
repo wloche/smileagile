@@ -61,6 +61,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1146]: Departments: a department's teams its owner's only (created, updated); another user's team could be attached, its morale, its surveys' names and votes then shown in the department | security, organization
 - [#1146]: Users: a sign up takes its own fields only; a guest could create an account active, its email validated, its plan and the links' token chosen | security, users
 - [#1154]: Images: a local image read from `public/` only (the sharing images, the team pictures): a path out of it refused, a `../` or an absolute one | security, refactoring
+- [#1244]: Code: the passwords, tokens and secrets out of the stack traces (`#[\SensitiveParameter]`) | security, refactoring
 - [#1191]: Teams shared with the peers: a teammate (the same email domain, the owner sharing their teams) reads a shared team and adds it to their list, nothing else, the setting worded so ("see my teams and join them"); they could rename it, create, close or delete its surveys, publish its chart link, add anyone as an owner and remove its owners, also through their AI assistant | security, teams
 
 ## [1.8.x] - 2026-11-13
@@ -1020,6 +1021,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1244]: https://github.com/wloche/team_happiness_service/issues/1244
 [#1237]: https://github.com/wloche/team_happiness_service/issues/1237
 [#1235]: https://github.com/wloche/team_happiness_service/issues/1235
 [#1233]: https://github.com/wloche/team_happiness_service/issues/1233

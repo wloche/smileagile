@@ -388,7 +388,7 @@ class Controller extends \Core\Controller
      *
      * @throws \Core\Exception\Env
      */
-    private static function isValidConsent(int $userId, string $query, string $token, string $time): bool
+    private static function isValidConsent(int $userId, string $query, #[\SensitiveParameter] string $token, string $time): bool
     {
         return ctype_digit($time)
             && abs(time() - (int) $time) <= self::CONSENT_TTL
