@@ -1,6 +1,6 @@
 <mjml lang="{{ currentLocale() }}">
     <mj-head>
-        <mj-title>SmileAgile.io: {% trans "A sign-in method was linked" %}</mj-title>
+        <mj-title>SmileAgile.io: {% trans 'A sign-in method was linked' %}</mj-title>
     </mj-head>
 
     <mj-body>

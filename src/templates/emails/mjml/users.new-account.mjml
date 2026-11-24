@@ -1,6 +1,6 @@
 <mjml lang="{{ currentLocale() }}">
     <mj-head>
-        <mj-title>SmileAgile.io: {% trans "A new account" %}</mj-title>
+        <mj-title>SmileAgile.io: {% trans 'A new account' %}</mj-title>
     </mj-head>
 
     <mj-body>
