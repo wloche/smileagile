@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.9.x] - 2026-11-19
-Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88)
+Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
 > - [#1152]: Continuous cleanup, the technical debt
 >   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 0
 >   - Additional security tests: overall from 682 tests and 4060 assertions to 817 tests and 4496 assertions
@@ -42,6 +42,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1149]: Code: no TODO left (33: the small ones done, the theme in the user's profile ticketed in #1228, the others answered or stale) nor commented-out code; the deprecated `composer deploy` and an old Docker notebook removed | refactoring
 - [#1251]: Static analysis: PHPStan's baseline emptied (15 errors to 0): 10 fixed (dead code, docblocks, types), 5 ignored explicitly with their reason | refactoring
 - [#1240]: Emails: built with mjml 5.4.1 (4.12.0 before), without its old dependencies' deprecation warnings (dev, CI); the emails unchanged for their readers, their title also read out by screen readers | DevOps
+- [#1254]: Docs: the old icons removed (happy, unhappy: 8 PNG), unused since the rebranding | refactoring
 
 ### Removed
 - [#1230]: The planning poker pages, `/views/poker` and its rooms (404): unfinished since 2020, never linked; parked as they were on the `poker-wip` branch | refactoring
@@ -1027,6 +1028,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1254]: https://github.com/wloche/team_happiness_service/issues/1254
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251
 [#1247]: https://github.com/wloche/team_happiness_service/issues/1247
 [#1244]: https://github.com/wloche/team_happiness_service/issues/1244
