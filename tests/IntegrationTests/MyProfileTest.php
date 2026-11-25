@@ -110,6 +110,29 @@ class MyProfileTest extends IntegrationTest
     }
 
     /**
+     * The language changed in the profile: the pages' too (the lang cookie), at once, not at the next sign-in;
+     * unchanged, no cookie
+     */
+    #[Test]
+    public function theLanguageChangedSwitchesThePages(): void
+    {
+        $user = self::createUser('language');
+        $body = ['firstname' => 'Profile', 'middlename' => '', 'lastname' => 'language', 'is_sharing_teams_with_peers' => '0', 'is_sharing_teams_across_org' => '0'];
+
+        $changed = self::request('PUT', '/api/users/current', $user->getId(), $body + ['language' => 'fr-FR']);
+        $this->assertEquals(200, $changed->getStatusCode());
+        $cookies = implode("\n", $changed->getHeader('Set-Cookie'));
+        $this->assertMatchesRegularExpression('/^lang=fr-FR;/m', $cookies, 'The pages in French from now on');
+
+        $unchanged = self::request('PUT', '/api/users/current', $user->getId(), $body + ['language' => 'fr-FR']);
+        $this->assertDoesNotMatchRegularExpression('/^lang=/m', implode("\n", $unchanged->getHeader('Set-Cookie')), 'Unchanged: no cookie');
+
+        //--- The next page, with that cookie: in French
+        $page = self::request('GET', '/views/users/current', $user->getId(), null, 'lang=fr-FR');
+        $this->assertStringContainsString('<html lang="fr', (string) $page->getBody());
+    }
+
+    /**
      * A public email domain: nobody to share with, the message only (no option, no Save)
      */
     #[Test]
@@ -184,16 +207,19 @@ class MyProfileTest extends IntegrationTest
      * @param string $uri
      * @param int $userId
      * @param array<string, mixed>|null $json A body, as JSON
+     * @param string $cookies More cookies, f.e. `lang=fr-FR`
      *
      * @return \Psr\Http\Message\ResponseInterface
      */
-    private static function request(string $method, string $uri, int $userId, ?array $json = null): \Psr\Http\Message\ResponseInterface
+    private static function request(string $method, string $uri, int $userId, ?array $json = null, string $cookies = ''): \Psr\Http\Message\ResponseInterface
     {
         $user = (new \Users\Mapper(Env::getDb()))->getById($userId);
         $jwt = (string) (new \Auth\Jwt(new \GuzzleHttp\Psr7\Request('GET', 'http://localhost/')))->withUser($user);
         $client = new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
 
-        return $client->request($method, $uri, ['headers' => ['Cookie' => 'token=' . $jwt]] + ($json === null ? [] : ['json' => $json]));
+        $headers = ['Cookie' => 'token=' . $jwt . ($cookies === '' ? '' : '; ' . $cookies)];
+
+        return $client->request($method, $uri, ['headers' => $headers] + ($json === null ? [] : ['json' => $json]));
     }
 
 }
