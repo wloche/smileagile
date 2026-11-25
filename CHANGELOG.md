@@ -32,6 +32,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Fixed
 - [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
+- [#1073]: My Profile: a language changed switches the pages at once, not at the next sign-in | bug, users
 
 ## [1.9.x] - 2026-11-24
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)

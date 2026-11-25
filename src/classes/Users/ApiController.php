@@ -474,6 +474,10 @@ class ApiController extends \Core\Controller\Api
 
         unset($parsedBody['email']);
         $newUser = $this->applyUpdate($resource, $parsedBody);
+        //--- Its language changed: the pages' too, from now on (the lang cookie, Core\Middleware\Localization)
+        if ($newUser->getLanguage() !== $resource->getLanguage()) {
+            $response = Localization::setCookie((string) $newUser->getLanguage())->addToResponse($response);
+        }
         $response->getBody()->write($newUser->toPublicJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
