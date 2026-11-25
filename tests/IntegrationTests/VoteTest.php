@@ -287,7 +287,7 @@ class VoteTest extends IntegrationTest
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
         $this->assertEquals(
-            'inline; filename=" just-be-happy.png"',
+            'inline; filename="just-be-happy.png"',
             $response->getHeader('Content-Disposition')[0],
             'Wrongly Content-Disposition expected');
     }
@@ -384,7 +384,7 @@ class VoteTest extends IntegrationTest
             $response->getHeader('Content-Type')[0],
             'Wrongly Content-Type expected');
         $this->assertEquals(
-            'inline; filename=" just-be-happy.png"',
+            'inline; filename="just-be-happy.png"',
             $response->getHeader('Content-Disposition')[0],
             'Wrongly Content-Disposition expected');
     }

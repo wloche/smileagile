@@ -109,7 +109,7 @@ class Controller extends \Core\Controller
 
         return $response
             ->withHeader('Content-Type', $grid->getContentType())
-            ->withHeader('Content-Disposition' ,'inline; filename=" ' . $filename . '"');
+            ->withHeader('Content-Disposition' ,'inline; filename="' . $filename . '"');
     }
 
     /**

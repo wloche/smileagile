@@ -56,6 +56,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1199]: Tests: an OAuth test no longer fails when a second ticks while its token is written (its lifetime from the server's, within 5 seconds) | bug, testing
 - [#1146]: Users: a password mandatory, a text, at the sign up and a password's reset; a password or a profile's name not a text, no longer an error 500 | bug, users
 - [#1217]: Tests: a vote changed on a closed survey checked as refused; the test passed if it was accepted (it returned the vote) | bug, testing
+- [#1248]: Charts: the downloaded chart's file name without a leading space (" morale.png") | bug, chart
 - [#1215]: Code: `Core\Entities`' option `KEEP_INDEXES` has its own value (the app didn't rely on it: unchanged) | bug
 - [#1146]: API: a `PATCH` whose body isn't a list of operations, or an operation not an object, refused (400), no longer an error 500; an operation's path not a text refused (416) | bug
 - [#1233]: Sign-in: a malformed login cookie (not decodable, f.e. `a.b.c`) cleared, back to the home page, no longer an error 500 on the guest pages and the sign-in page | bug, users
