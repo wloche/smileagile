@@ -101,8 +101,14 @@ class SensitiveParameterTest extends UnitTest
             $frames = array_values(array_filter($e->getTrace(), fn(array $f): bool => ($f['class'] ?? '') === Jwt::class && $f['function'] === 'parse'));
             $this->assertCount(1, $frames, 'Auth\\Jwt::parse() in the trace');
             $this->assertInstanceOf(\SensitiveParameterValue::class, $frames[0]['args'][0], 'Its argument replaced');
-            $app = array_filter($e->getTrace(), fn(array $f): bool => !str_starts_with($f['class'] ?? '', 'Lcobucci\\'));
-            $this->assertStringNotContainsString('secret-1244', print_r($app, true), "The value in none of the app's frames");
+            //--- The app's frames' arguments, the texts: the whole trace printed (its objects, PHPUnit's) exhausts the memory
+            $texts = [];
+            foreach ($e->getTrace() as $frame) {
+                if (!str_starts_with($frame['class'] ?? '', 'Lcobucci\\')) {
+                    $texts = array_merge($texts, array_filter($frame['args'] ?? [], 'is_string'));
+                }
+            }
+            $this->assertNotContains($jwt, $texts, "The value in none of the app's frames");
         } finally {
             ini_set('zend.exception_ignore_args', (string) $ignoreArgs);
         }
