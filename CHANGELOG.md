@@ -41,7 +41,8 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1148]: Code: no ticket number left in the comments (the classes, templates, scripts, tests and database upgrades), a test fails on a new one (`TicketNumbersTest`) | refactoring, testing
 - [#1149]: Code: no TODO left (33: the small ones done, the theme in the user's profile ticketed in #1228, the others answered or stale) nor commented-out code; the deprecated `composer deploy` and an old Docker notebook removed | refactoring
 - [#1251]: Static analysis: PHPStan's baseline emptied (15 errors to 0): 10 fixed (dead code, docblocks, types), 5 ignored explicitly with their reason | refactoring
-- [#1254]: Docs: the old icons removed (happy, unhappy: 8 PNG), unused since the rebranding | refactoring
+- [#1240]: Emails: built with mjml 5.4.1 (4.12.0 before), without its old dependencies' deprecation warnings (dev, CI); their content labelled for screen readers | DevOps
+- [#1254]: Docs: the assets from before the rebranding removed, unused since | refactoring
 
 ### Removed
 - [#1230]: The planning poker pages, `/views/poker` and its rooms (404): unfinished since 2020, never linked; parked as they were on the `poker-wip` branch | refactoring
@@ -1031,6 +1032,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251
 [#1247]: https://github.com/wloche/team_happiness_service/issues/1247
 [#1244]: https://github.com/wloche/team_happiness_service/issues/1244
+[#1240]: https://github.com/wloche/team_happiness_service/issues/1240
 [#1237]: https://github.com/wloche/team_happiness_service/issues/1237
 [#1235]: https://github.com/wloche/team_happiness_service/issues/1235
 [#1233]: https://github.com/wloche/team_happiness_service/issues/1233

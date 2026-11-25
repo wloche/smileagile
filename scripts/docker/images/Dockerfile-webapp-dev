@@ -45,8 +45,8 @@ RUN printf "[client]\nssl-verify-server-cert = off\n" > /etc/mysql/conf.d/zz-dev
 RUN apt-get install -y cloc
 RUN apt-get install -y nodejs npm
 # mjml: global install, as /var/www/src is hidden by the app volume
-# 4.12.0: newer versions break the <mj-title> Twig tags, see src/templates/emails/mjml/mjml.sh
-RUN npm install -g mjml@4.12.0
+# The same version as src/templates/emails/mjml/mjml.sh
+RUN npm install -g mjml@5.4.1
 RUN apt-get install -y gettext
 
 # setup the app
