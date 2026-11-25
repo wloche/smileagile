@@ -220,12 +220,21 @@ class ViewsController extends \Core\Controller\Views
         /* @var $resource Entity */
         $resource = $request->getAttribute('resource');
 
+        //--- An administrator's own page: My Profile
+        if ($resource->getId() === $request->getAttribute('loggedUserId')) {
+            return $response->withHeader('Location', '/views/users/current')->withStatus(302);
+        }
+
+        $db = $this->getModule('db');
         $this->getModule('view')->render($response, 'user.html', [
-            'page_title'    => _('Users administration'),
-            'back_url'      => \Core\Request::getQueryParam($request, 'back_url'),
-            'user'          => $resource,
-            'all_roles'     => \Auth\Acl::getRoleLabels(),
-            'user_roles'    => (new \Roles\Mapper($this->getModule('db')))->getByUserId($resource->getId()),
+            'page_title'   => $resource->getFirstName() . ' ' . $resource->getLastName(),
+            'back_url'     => (string) \Core\Request::getQueryParam($request, 'back_url'),
+            'user'         => $resource,
+            'all_roles'    => \Auth\Acl::getRoleLabels(),
+            'user_roles'   => (new \Roles\Mapper($db))->getByUserId($resource->getId()),
+            'has_password' => $resource->hasPassword(),
+            'identities'   => (new \SocialLogin\Mapper($db))->getByUserId($resource->getId()),
+            'deletion'     => (new Deletion($db))->plan($resource->getId()),
         ] + $this->owned($resource));
 
         return $response;

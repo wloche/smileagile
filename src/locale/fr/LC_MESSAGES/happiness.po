@@ -3078,6 +3078,96 @@ msgstr "Aucune équipe pour l'instant."
 msgid "No department yet."
 msgstr "Aucun département pour l'instant."
 
+msgid "Back to the users"
+msgstr "Retour aux utilisateurs"
+
+msgid "Inactivate the account first."
+msgstr "Désactive d'abord le compte."
+
+msgid "A public email domain (Gmail, Outlook...)"
+msgstr "Un domaine de courriel public (Gmail, Outlook...)"
+
+msgid "Public domain"
+msgstr "Domaine public"
+
+msgid "A company's email domain"
+msgstr "Le domaine de courriel d'une entreprise"
+
+msgid "Email confirmed"
+msgstr "Courriel confirmé"
+
+msgid "Email not confirmed"
+msgstr "Courriel non confirmé"
+
+msgid "Inactive"
+msgstr "Inactif"
+
+msgid "Confirm this account? Its limits are lifted."
+msgstr "Confirmer ce compte ? Ses limites sont levées."
+
+msgid "Inactivate this account? It is signed out and can no longer sign in."
+msgstr "Désactiver ce compte ? Il est déconnecté et ne peut plus se connecter."
+
+msgid "Activate this account? It is sent the activation email."
+msgstr "Activer ce compte ? Le courriel d'activation lui est envoyé."
+
+msgid "The site's settings, messages and translations, the AI assistants' access log"
+msgstr "Les paramètres du site, ses messages et ses traductions, le journal d'accès des assistants IA"
+
+msgid "Every user: activate, confirm, give roles, delete"
+msgstr "Tous les utilisateurs : activer, confirmer, donner des rôles, supprimer"
+
+msgid "Their own teams and surveys, and the AI assistants (MCP)"
+msgstr "Ses propres équipes et sondages, et les assistants IA (MCP)"
+
+msgid "Every team and its surveys"
+msgstr "Toutes les équipes et leurs sondages"
+
+msgid "Their own departments, and the AI assistants (MCP)"
+msgstr "Ses propres départements, et les assistants IA (MCP)"
+
+msgid "Every department"
+msgstr "Tous les départements"
+
+msgid "Signed in, without any team nor department"
+msgstr "Connecté, sans équipe ni département"
+
+msgid "Save the roles"
+msgstr "Enregistrer les rôles"
+
+msgid "Activity"
+msgstr "Activité"
+
+msgid "Signed up:"
+msgstr "Inscrit le :"
+
+msgid "Email confirmed:"
+msgstr "Courriel confirmé le :"
+
+msgid "Last signed in:"
+msgstr "Dernière connexion :"
+
+msgid "Read only: the user changes it on My Profile."
+msgstr "En lecture seule : l'utilisateur le modifie dans Mon profil."
+
+msgid "Shares their teams with their colleagues:"
+msgstr "Partage ses équipes avec ses collègues :"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "No"
+msgstr "Non"
+
+msgid "Delete the user"
+msgstr "Supprimer l'utilisateur"
+
+msgid "Their account and their data are deleted: their profile, their connected accounts, the access of their AI assistants. It can't be undone."
+msgstr "Son compte et ses données sont supprimés : son profil, ses comptes connectés, l'accès de ses assistants IA. C'est irréversible."
+
+msgid "Delete this user? It cannot be undone."
+msgstr "Supprimer cet utilisateur ? C'est irréversible."
+
 msgid "Revoked"
 msgstr "Révoqué"
 
