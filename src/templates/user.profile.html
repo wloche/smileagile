@@ -42,8 +42,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
 
 {% set on_this_page %}{% trans "On this page" %}{% endset %}
 <div class="columns is-desktop is-variable is-6">
-    {#- The table of contents (a desktop) -#}
-    <div class="column is-3-desktop is-hidden-touch">
+    {#- The table of contents (a wide screen: below, the content takes the width, f.e. the tokens' table) -#}
+    <div class="column is-3-widescreen is-hidden-touch is-hidden-desktop-only">
         <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
             <p class="docs-toc-label">{{ on_this_page|trim }}</p>
             <ol>
@@ -56,8 +56,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
 
     {#- docs-content: may shrink below its widest content (a table scrolls in its container, not the page) -#}
     <div class="column docs-content">
-        {#- The jump links (a phone, a tablet) -#}
-        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+        {#- The jump links (a phone, a tablet, a narrow desktop) -#}
+        <nav class="tags docs-jump is-hidden-widescreen" aria-label="{{ on_this_page|trim }}">
             {% for section in sections %}
             <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a>
             {% endfor %}

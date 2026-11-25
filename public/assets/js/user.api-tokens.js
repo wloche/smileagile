@@ -48,8 +48,9 @@ class ApiTokens {
 
     /**
      * @param {string|undefined} filter The tab to show once loaded, f.e. "active" after a creation: else the one shown
+     * @param {Function|undefined} then Once shown
      */
-    load(filter) {
+    load(filter, then) {
         $.ajax({
             url: API_TOKENS_URL,
             type: "GET"
@@ -59,6 +60,9 @@ class ApiTokens {
             }
             $("#api-tokens-tabs").data("tokens", tokens);
             new ApiTokens().render(tokens);
+            if (then) {
+                then();
+            }
         }).fail(function () {
             $("#api-token-error").removeClass("is-hidden").show();
         });
@@ -106,13 +110,14 @@ class ApiTokens {
             let status = $("<span>").addClass("tag").text(that.label(token.status))
                 .addClass(token.status === "active" ? "is-success" : ""); // a plain tag: is-light alone is unreadable in the dark theme
 
-            const actions = $("<td>");
+            //--- The buttons spaced when they wrap (a narrow window)
+            const actions = $("<div>").addClass("buttons are-small is-justify-content-flex-end");
             //--- Expiring soon: said, its Renew (an OAuth connection: reconnected from its assistant)
             const expires = ApiTokens.time(token.expires_on);
             if (token.status === "active" && expires - now <= EXPIRING_SOON_DAYS * DAY_MS) {
-                status = status.add($("<span>").addClass("tag is-warning ml-1").attr("title", token.expires_on + " UTC")
+                status = status.add($("<span>").addClass("tag is-warning").attr("title", token.expires_on + " UTC")
                     .text(that.label("expires-soon").replace("%s", ApiTokens.relative(expires, now))));
-                actions.append(that.renewAction(token)).append(" ");
+                actions.append(that.renewAction(token));
             }
             if (token.status === "active") {
                 $("<button>").addClass("button is-small is-danger is-outlined").attr("type", "button")
@@ -130,11 +135,11 @@ class ApiTokens {
                     ? $("<span>").text(that.label("oauth")) // An OAuth consent: no token value
                     : $("<code>").text(token.token_prefix + "…")))
                 .append($("<td>").text(that.label(token.scope)))
-                .append($("<td>").append(status))
-                .append($("<td>").text(token.created_on || ""))
-                .append($("<td>").text(token.expires_on || ""))
-                .append($("<td>").text(token.last_used_on || that.label("never")))
-                .append(actions)
+                .append($("<td>").append($("<div>").addClass("tags").append(status)))
+                .append(ApiTokens.dateCell(token.created_on))
+                .append(ApiTokens.dateCell(token.expires_on))
+                .append(token.last_used_on ? ApiTokens.dateCell(token.last_used_on) : $("<td>").text(that.label("never")))
+                .append($("<td>").append(actions))
                 .appendTo(tbody);
         });
     }
@@ -198,13 +203,26 @@ class ApiTokens {
         }).done(function (token) {
             $("#api-token-value").val(token.token);
             $("#api-token-created").removeClass("is-hidden").show();
-            new Main().scrollTo($("#api-token-created"));
-            new ApiTokens().load("active");
+            //--- Once the list is reloaded (a long one takes a while), the new value in view, selected to be copied
+            new ApiTokens().load("active", function () {
+                new Main().scrollTo($("#api-token-created"));
+                $("#api-token-value").trigger("focus").trigger("select");
+            });
         }).fail(function (jqXHR) {
             const tooMany = jqXHR.status === 422 && (jqXHR.responseText || "").indexOf("Too many") !== -1;
             $(tooMany ? "#api-token-error-422" : "#api-token-error").removeClass("is-hidden").show();
             button.removeClass("is-loading").prop("disabled", false);
         });
+    }
+
+    /**
+     * A date's cell: the day only (the table narrower), its time on hover
+     *
+     * @param {string|null} date The API's, UTC: "2026-11-25 14:00:00"
+     * @returns jQuery
+     */
+    static dateCell(date) {
+        return $("<td>").text(date ? String(date).slice(0, 10) : "").attr("title", date ? date + " UTC" : null);
     }
 
     /**
