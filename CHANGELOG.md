@@ -16,6 +16,12 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.10.x] - 2026-11-24
+Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89)
+
+### Changed
+- [#946]: My Profile, AI assistants: the active tokens by default, the inactive ones (expired or revoked) in a second tab, their counts on the tabs | UX, users, MCP
+
 ## [1.9.x] - 2026-11-19
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
 > - [#1152]: Continuous cleanup, the technical debt
@@ -1030,6 +1036,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#946]: https://github.com/wloche/team_happiness_service/issues/946
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251
 [#1248]: https://github.com/wloche/team_happiness_service/issues/1248
