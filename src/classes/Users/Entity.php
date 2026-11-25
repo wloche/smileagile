@@ -38,6 +38,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** Hashing algorithm */
     private const string HASHING_ALGORITHM = 'sha256';
 
+    /** The themes a user can pick (the footer's switch); none: the system's */
+    public const array THEMES = ['dark', 'light'];
+
     /** Null until saved */
     protected ?int $user_id = null;
     /** The token of the email validation and password reset links */
@@ -48,6 +51,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     protected string $middlename = '';
     protected string $lastname;
     protected ?string $language = null;
+    /** The theme picked ({@see THEMES}), kept in the profile: null, none (the system's) */
+    protected ?string $theme = null;
 
     protected string $plan = 'beta';
     protected ?string $plan_expires = null;
@@ -123,6 +128,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $this->middlename = $data['middlename'] ?? '';
         $this->lastname   = $data['lastname'];
         $this->language   = $data['language'] ?? Locale::DEFAULT_LOCALE;
+        $this->setTheme(isset($data['theme']) ? (string) $data['theme'] : null);
 
         $this->plan         = (string) ($data['plan'] ?? 'beta');
         $this->plan_expires = isset($data['plan_expires']) ? (string) $data['plan_expires'] : null;
@@ -282,6 +288,28 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getLanguage(): ?string
     {
         return $this->language ?? Locale::DEFAULT_LOCALE;
+    }
+
+    /**
+     * Set the theme picked: anything else than {@see THEMES} (f.e. empty) is none, the system's
+     *
+     * @param string|null $theme
+     * @return self
+     */
+    public function setTheme(?string $theme): self
+    {
+        $this->theme = in_array($theme, self::THEMES, true) ? $theme : null;
+        return $this;
+    }
+
+    /**
+     * Get the theme picked
+     *
+     * @return string|null {@see THEMES}, null: none (the system's)
+     */
+    public function getTheme(): ?string
+    {
+        return $this->theme;
     }
 
     /**
