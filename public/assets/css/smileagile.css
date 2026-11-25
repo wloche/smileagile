@@ -33757,6 +33757,12 @@ html:has(.docs-nav) {
   margin-top: 1.5rem;
 }
 
+/* A page's content column beside its table of contents (f.e. My Profile): may shrink below its widest content, a wide
+   table scrolling in its own container (.table-container), not the page */
+.column.docs-content {
+  min-width: 0;
+}
+
 .content .docs-tabs ul {
   margin: 0;
 }

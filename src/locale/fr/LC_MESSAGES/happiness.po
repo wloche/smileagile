@@ -3078,6 +3078,9 @@ msgstr "Aucune équipe pour l'instant."
 msgid "No department yet."
 msgstr "Aucun département pour l'instant."
 
+msgid "Saved."
+msgstr "Enregistré."
+
 msgid "Revoked"
 msgstr "Révoqué"
 
