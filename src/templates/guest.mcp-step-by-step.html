@@ -34,9 +34,11 @@ the privacy, the troubleshooting
     ['troubleshooting', section_troubleshooting|trim]
 ] %}
 {% set other_clients %}{% trans "Other AI assistants" %}{% endset %}
+{#- The tabs' labels short, on a line on a desktop; their panes' headings in full -#}
+{% set others_tab %}{% trans "Others" %}{% endset %}
 {% set clients = [
     ['connect-claude-code', 'Claude Code'], ['connect-cursor', 'Cursor'], ['connect-claude-ai', 'claude.ai, Claude Desktop'],
-    ['connect-chatgpt', 'ChatGPT'], ['connect-antigravity', 'Gemini (Antigravity)'], ['connect-others', other_clients|trim]
+    ['connect-chatgpt', 'ChatGPT'], ['connect-antigravity', 'Antigravity'], ['connect-others', others_tab|trim]
 ] %}
 {#- The copy buttons' labels (guest.documentation.js) -#}
 {% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}

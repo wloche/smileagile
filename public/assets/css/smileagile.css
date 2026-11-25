@@ -33761,13 +33761,12 @@ html:has(.docs-nav) {
   margin: 0;
 }
 
-@media screen and (max-width: 768px) {
-  /* Every client in sight on a phone: the tabs on several lines, not scrolled */
-  .docs-tabs ul {
-    flex-wrap: wrap;
-    flex-shrink: 1;
-  }
+/* Every client in sight: the tabs on several lines when they don't fit, not scrolled (Bulma hides the scrollbar) */
+.docs-tabs ul {
+  flex-wrap: wrap;
+  flex-shrink: 1;
 }
+
 .docs-code-wrapper {
   position: relative;
 }
