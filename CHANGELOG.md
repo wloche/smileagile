@@ -16,11 +16,17 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.9.x] - 2026-11-19
+## [1.10.x] - 2026-11-24
+Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89)
+
+### Added
+- [#1175]: MCP: Gemini through Antigravity (its CLI `agy`), tested with a personal access token and with OAuth; its setup in the AI assistants' step-by-step page | MCP, documentation
+
+## [1.9.x] - 2026-11-24
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
 > - [#1152]: Continuous cleanup, the technical debt
 >   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 0
->   - Additional security tests: overall from 682 tests and 4060 assertions to 817 tests and 4496 assertions
+>   - Additional security tests: overall from 682 tests and 4060 assertions to 818 tests and 4502 assertions
 >   - CI: the tests on every pull request and on `master` (GitHub Actions)
 
 ### Added
@@ -953,8 +959,9 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.9.1...HEAD
-[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.1
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.10.0...HEAD
+[1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.0
+[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
 [1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
 [1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
 [1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
@@ -1048,6 +1055,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1191]: https://github.com/wloche/team_happiness_service/issues/1191
 [#1183]: https://github.com/wloche/team_happiness_service/issues/1183
 [#1179]: https://github.com/wloche/team_happiness_service/issues/1179
+[#1175]: https://github.com/wloche/team_happiness_service/issues/1175
 [#1173]: https://github.com/wloche/team_happiness_service/issues/1173
 [#1172]: https://github.com/wloche/team_happiness_service/issues/1172
 [#1169]: https://github.com/wloche/team_happiness_service/issues/1169
