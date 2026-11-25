@@ -182,16 +182,16 @@ activity, their profile (read only: the user changes it on My Profile), the dele
 <section class="box" id="user-delete">
     <h2 class="title is-4 has-text-danger">{% trans "Delete the user" %}</h2>
     <div class="content">
-        <p>{% trans "Their account and their data are deleted: their profile, their connected accounts, the access of their AI assistants. It can't be undone." %}</p>
+        <p>{% trans "Their account and their data will be deleted: their profile, their connected accounts, the access of their AI assistants. It can't be undone." %}</p>
         {% if deletion.teams or deletion.organizations %}
         <ul id="delete-plan">
             {% for team in deletion.teams %}
             <li>
                 <i class="fas fa-users" aria-hidden="true"></i> <strong>{{ team.name }}</strong>:
                 {% if team.owners %}
-                {% trans "kept, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
+                {% trans "will stay, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
                 {% else %}
-                <span class="has-text-danger">{% trans "deleted, with its surveys, votes and comments." %}</span>
+                <span class="has-text-danger">{% trans "will be deleted, with its surveys, votes and comments." %}</span>
                 {% endif %}
             </li>
             {% endfor %}
@@ -199,9 +199,9 @@ activity, their profile (read only: the user changes it on My Profile), the dele
             <li>
                 <i class="fas fa-sitemap" aria-hidden="true"></i> <strong>{{ organization.name }}</strong>:
                 {% if organization.owners %}
-                {% trans "kept, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
+                {% trans "will stay, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
                 {% else %}
-                <span class="has-text-danger">{% trans "deleted; its teams stay with their owners." %}</span>
+                <span class="has-text-danger">{% trans "will be deleted; its teams will stay with their owners." %}</span>
                 {% endif %}
             </li>
             {% endfor %}

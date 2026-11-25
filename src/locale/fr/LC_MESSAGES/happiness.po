@@ -3177,8 +3177,8 @@ msgstr "Non"
 msgid "Delete the user"
 msgstr "Supprimer l'utilisateur"
 
-msgid "Their account and their data are deleted: their profile, their connected accounts, the access of their AI assistants. It can't be undone."
-msgstr "Son compte et ses données sont supprimés : son profil, ses comptes connectés, l'accès de ses assistants IA. C'est irréversible."
+msgid "Their account and their data will be deleted: their profile, their connected accounts, the access of their AI assistants. It can't be undone."
+msgstr "Son compte et ses données seront supprimés : son profil, ses comptes connectés, l'accès de ses assistants IA. C'est irréversible."
 
 msgid "Delete this user? It cannot be undone."
 msgstr "Supprimer cet utilisateur ? C'est irréversible."
@@ -3842,20 +3842,20 @@ msgstr "Supprimer mon compte"
 msgid "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone."
 msgstr "Ton compte et tes données seront supprimés : ton profil, tes comptes connectés, l'accès de tes assistants IA. C'est irréversible."
 
-msgid "Your teams and departments:"
-msgstr "Tes équipes et départements :"
+msgid "Your teams and departments, once your account is deleted:"
+msgstr "Tes équipes et départements, une fois ton compte supprimé :"
 
-msgid "kept, with its other owners:"
-msgstr "reste, avec ses autres propriétaires :"
+msgid "will stay, with its other owners:"
+msgstr "restera, avec ses autres propriétaires :"
 
-msgid "deleted, with its surveys, votes and comments."
-msgstr "supprimée, avec ses sondages, votes et commentaires."
+msgid "will be deleted, with its surveys, votes and comments."
+msgstr "sera supprimée, avec ses sondages, votes et commentaires."
 
 msgid "Export it first"
 msgstr "L'exporter d'abord"
 
-msgid "deleted; its teams stay with their owners."
-msgstr "supprimé ; ses équipes restent à leurs propriétaires."
+msgid "will be deleted; its teams will stay with their owners."
+msgstr "sera supprimé ; ses équipes resteront à leurs propriétaires."
 
 msgid "Type your email to confirm"
 msgstr "Saisis ton courriel pour confirmer"

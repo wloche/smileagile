@@ -393,15 +393,15 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             <div class="content">
                 <p>{% trans "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone." %}</p>
                 {% if deletion.teams or deletion.organizations %}
-                <p>{% trans "Your teams and departments:" %}</p>
+                <p>{% trans "Your teams and departments, once your account is deleted:" %}</p>
                 <ul id="delete-account-plan">
                     {% for team in deletion.teams %}
                     <li>
                         <i class="fas fa-users" aria-hidden="true"></i> <strong>{{ team.name }}</strong>:
                         {% if team.owners %}
-                        {% trans "kept, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
+                        {% trans "will stay, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
                         {% else %}
-                        <span class="has-text-danger">{% trans "deleted, with its surveys, votes and comments." %}</span>
+                        <span class="has-text-danger">{% trans "will be deleted, with its surveys, votes and comments." %}</span>
                         <a href="/api/teams/{{ team.id }}/export" download="smileagile-team-{{ team.id }}.json">{% trans "Export it first" %}</a>
                         {% endif %}
                     </li>
@@ -410,9 +410,9 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                     <li>
                         <i class="fas fa-sitemap" aria-hidden="true"></i> <strong>{{ organization.name }}</strong>:
                         {% if organization.owners %}
-                        {% trans "kept, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
+                        {% trans "will stay, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
                         {% else %}
-                        <span class="has-text-danger">{% trans "deleted; its teams stay with their owners." %}</span>
+                        <span class="has-text-danger">{% trans "will be deleted; its teams will stay with their owners." %}</span>
                         {% endif %}
                     </li>
                     {% endfor %}

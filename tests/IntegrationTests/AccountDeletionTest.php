@@ -131,6 +131,10 @@ class AccountDeletionTest extends IntegrationTest
         $this->assertStringContainsString('href="/api/teams/' . $soleTeam . '/export"', $plan);
         $this->assertStringContainsString(self::PREFIX . 'shared team</strong>:', $plan);
         $this->assertStringContainsString('Social staying', $plan, 'The other owner named');
+        //--- In the future tense: nothing deleted yet
+        $this->assertStringContainsString('will be deleted, with its surveys, votes and comments.', $plan);
+        $this->assertStringContainsString('will stay, with its other owners:', $plan);
+        $this->assertStringContainsString('Your teams and departments, once your account is deleted:', $profile);
         $this->assertStringNotContainsString('/api/teams/' . $sharedTeam . '/export', $plan, 'Kept: no export needed');
 
         //--- Not confirmed: nothing deleted
