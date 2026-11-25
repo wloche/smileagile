@@ -8093,7 +8093,7 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   margin: 0.5rem 0;
 }
 
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 1215px) {
   .navbar > .container {
     display: block;
   }
@@ -8142,7 +8142,7 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
     padding-bottom: var(--bulma-navbar-height);
   }
 }
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 1216px) {
   .navbar,
   .navbar-menu,
   .navbar-start,

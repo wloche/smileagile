@@ -172,6 +172,9 @@ if (window.addEventListener) {
                 {% trans 'Documentation' %}
             </a>
 
+            {#- Signed in, the app's links only (they fit from the breakpoint, an administrator's in French): Pricing,
+                About and Contact in the footer -#}
+            {% if not isLogged() %}
             <a class="navbar-item" href="/views/guest/pricing">
                 {% trans 'Pricing' %}
             </a>
@@ -183,6 +186,7 @@ if (window.addEventListener) {
             <a class="navbar-item" href="/views/guest/contact">
                 {% trans 'Contact' %}
             </a>
+            {% endif %}
 
             {% if hasRole('TEAMS.OWNER') %}
             <a class="navbar-item" href="/views/teams">
@@ -279,7 +283,20 @@ if (window.addEventListener) {
                 </span>
             </span>
 
-            {#- Plain paths: url_for() is not available when the error handler renders a page -#}
+            {#- Plain paths: url_for() is not available when the error handler renders a page. About, Contact and
+                Pricing: on every page, the navbar's signed out only -#}
+            <span class="tag is-small">
+                <a href="/views/guest/about">{% trans "About" %}</a>
+            </span>
+
+            <span class="tag is-small">
+                <a href="/views/guest/contact">{% trans "Contact" %}</a>
+            </span>
+
+            <span class="tag is-small">
+                <a href="/views/guest/pricing">{% trans "Pricing" %}</a>
+            </span>
+
             <span class="tag is-small">
                 <a class="button is-ghost is-small" href="/views/guest/privacy">{% trans "Privacy policy" %}</a>
             </span>
