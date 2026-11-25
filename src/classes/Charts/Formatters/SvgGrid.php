@@ -17,6 +17,7 @@ use SVG\Nodes\Shapes\SVGLine;
 use SVG\Nodes\Shapes\SVGPolyline;
 use SVG\Nodes\Shapes\SVGRect;
 use SVG\Nodes\Structures\SVGDocumentFragment;
+use SVG\Nodes\Structures\SVGStyle;
 use SVG\Nodes\Texts\SVGText;
 use SVG\SVG;
 
@@ -40,8 +41,16 @@ class SvgGrid extends FormatterGrid
      */
     protected function prepare(): void
     {
-        $this->image = new SVG((int) $this->settings->chart->width, (int) $this->settings->chart->height);
+        $width = (int) $this->settings->chart->width;
+        $height = (int) $this->settings->chart->height;
+        $this->image = new SVG($width, $height);
         $this->doc = $this->image->getDocument();
+
+        //--- Scales to its container, its proportions kept: its size, for an image without one (an <img> alone, an
+        //--- editor); opened alone, the window's width (its style), at the top
+        $this->doc->setAttribute('viewBox', "0 0 $width $height");
+        $this->doc->setAttribute('preserveAspectRatio', 'xMidYMin meet');
+        $this->doc->addChild(new SVGStyle(':root { width: 100%; height: 100%; }'));
     }
 
     /** @inheritDoc */
