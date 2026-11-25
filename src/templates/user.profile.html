@@ -331,16 +331,16 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 </ul>
             </div>
             <div class="table-container">
-            <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
+            {#- Narrow cells: its 8 columns fit a narrow desktop -#}
+            <table class="table is-fullwidth is-hoverable is-narrow is-hidden" id="api-tokens-table">
                 <thead>
                 <tr>
                     <th>{% trans "Name" %}</th>
                     <th>{% trans "Token" %}</th>
                     <th>{% trans "Access" %}</th>
                     <th>{% trans "Status" %}</th>
-                    <th>{% trans "Created on (UTC)" %}</th>
-                    <th>{% trans "Expires on (UTC)" %}</th>
-                    <th>{% trans "Last used (UTC)" %}</th>
+                    <th>{% trans "Expires on" %}</th>
+                    <th>{% trans "Last used" %}</th>
                     <th></th>
                 </tr>
                 </thead>
@@ -369,7 +369,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                   data-expired-ago="{% trans 'Expired %s' %}"
                   data-renew="{% trans 'Renew' %}"
                   data-renew-confirm="{% trans 'Renew this token? A new one replaces it: give it to your AI assistant.' %}"
-                  data-reconnect="{% trans 'Reconnect it from your AI assistant.' %}"></span>
+                  data-reconnect="{% trans 'Reconnect it from your AI assistant.' %}"
+                  data-created-on="{% trans 'Created on %s' %}"></span>
         </section>
 
         {#- 5. What the user owns: links to it, read only -#}

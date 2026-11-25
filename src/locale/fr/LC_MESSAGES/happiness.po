@@ -3063,6 +3063,15 @@ msgstr "Renouveler ce jeton ? Un nouveau le remplace : donne-le à ton assistant
 msgid "Reconnect it from your AI assistant."
 msgstr "Reconnecte-le depuis ton assistant IA."
 
+msgid "Expires on"
+msgstr "Expire le"
+
+msgid "Last used"
+msgstr "Dernière utilisation"
+
+msgid "Created on %s"
+msgstr "Créé le %s"
+
 msgid "Sharing with my colleagues"
 msgstr "Partage avec mes collègues"
 

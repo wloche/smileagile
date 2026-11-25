@@ -3,8 +3,8 @@
  *
  * The token value is only shown once, right after its creation. The active tokens by default, the inactive ones
  * (expired or revoked) in a second tab: split here, from each token's status. The ones expiring soon highlighted, the
- * ones expired recently said above the tabs: renewed in a click (a new token, the old one revoked), an OAuth connection
- * reconnected from its AI assistant instead.
+ * ones expired recently said above the tabs; renewed in a click (a new token, the old one revoked), an expired one from
+ * its row too, whatever its age; an OAuth connection reconnected from its AI assistant instead.
  *
  * @namespace Users
  */
@@ -119,6 +119,10 @@ class ApiTokens {
                     .text(that.label("expires-soon").replace("%s", ApiTokens.relative(expires, now))));
                 actions.append(that.renewAction(token));
             }
+            //--- Expired (not revoked), whatever its age: renewed from its row too (the notice: the last days only)
+            if (token.status === "expired") {
+                actions.append(that.renewAction(token));
+            }
             if (token.status === "active") {
                 $("<button>").addClass("button is-small is-danger is-outlined").attr("type", "button")
                     .text(that.label("revoke"))
@@ -130,13 +134,12 @@ class ApiTokens {
 
             //--- .text(): the names come from the users, never as HTML
             $("<tr>")
-                .append($("<td>").text(token.name))
+                .append($("<td>").text(token.name).attr("title", token.created_on ? that.label("created-on").replace("%s", token.created_on + " UTC") : null))
                 .append($("<td>").append(token.is_oauth
                     ? $("<span>").text(that.label("oauth")) // An OAuth consent: no token value
-                    : $("<code>").text(token.token_prefix + "…")))
+                    : $("<code>").css("white-space", "nowrap").text(token.token_prefix + "…")))
                 .append($("<td>").text(that.label(token.scope)))
                 .append($("<td>").append($("<div>").addClass("tags").append(status)))
-                .append(ApiTokens.dateCell(token.created_on))
                 .append(ApiTokens.dateCell(token.expires_on))
                 .append(token.last_used_on ? ApiTokens.dateCell(token.last_used_on) : $("<td>").text(that.label("never")))
                 .append($("<td>").append(actions))
@@ -222,7 +225,7 @@ class ApiTokens {
      * @returns jQuery
      */
     static dateCell(date) {
-        return $("<td>").text(date ? String(date).slice(0, 10) : "").attr("title", date ? date + " UTC" : null);
+        return $("<td>").css("white-space", "nowrap").text(date ? String(date).slice(0, 10) : "").attr("title", date ? date + " UTC" : null);
     }
 
     /**

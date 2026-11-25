@@ -208,6 +208,9 @@ class ApiTokenTest extends IntegrationTest
         $listed = $this->getHttp()->get(self::URI);
         $statuses = array_column(json_decode((string) $listed->getBody(), true), 'status', 'api_token_id');
         $this->assertEquals('expired', $statuses[$token['api_token_id']]);
+
+        //--- Revoked: not left as "expired recently" in the user's My Profile (its notice)
+        $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
     }
 
     /**
@@ -481,7 +484,8 @@ class ApiTokenTest extends IntegrationTest
             $statuses = array_column(json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), 'status', 'api_token_id');
             $this->assertEquals('expired', $statuses[$expired['api_token_id']], 'Rolled back: not revoked');
         } finally {
-            foreach ($created as $id) {
+            //--- Revoked, the expired one too: not left as "expired recently" in the user's My Profile (its notice)
+            foreach ([...$created, $expired['api_token_id']] as $id) {
                 $this->getHttp()->delete(self::URI . '/' . $id);
             }
         }
