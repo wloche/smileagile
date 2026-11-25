@@ -65,6 +65,7 @@ class UserAdminPageTest extends IntegrationTest
 
         $this->assertStringContainsString('<input type="hidden" name="firstname" value="Admin page"/>', $page, 'The roles saved with the profile as it is');
         $this->assertStringContainsString('<input type="hidden" name="lastname" value="active"/>', $page);
+        $this->assertStringContainsString('<input type="hidden" name="is_sharing_teams_with_peers" value="0"/>', $page, 'An option off sent as 0');
         $this->assertStringContainsString('Their own teams and surveys, and the AI assistants (MCP)', $page, "A role's description");
 
         $this->assertStringContainsString('id="delete-rule"', $page, 'Active: inactivate first');

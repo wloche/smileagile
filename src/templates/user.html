@@ -115,8 +115,8 @@ activity, their profile (read only: the user changes it on My Profile), the dele
                 <input type="hidden" name="middlename" value="{{ user.getMiddleName() }}"/>
                 <input type="hidden" name="lastname" value="{{ user.getLastName() }}"/>
                 <input type="hidden" name="language" value="{{ user.getLanguage() }}"/>
-                {% if user.getIsSharingTeamsWithPeers() %}<input type="hidden" name="is_sharing_teams_with_peers" value="1"/>{% endif %}
-                {% if user.getIsSharingTeamsAcrossOrg() %}<input type="hidden" name="is_sharing_teams_across_org" value="1"/>{% endif %}
+                <input type="hidden" name="is_sharing_teams_with_peers" value="{{ user.getIsSharingTeamsWithPeers() ? 1 : 0 }}"/>
+                <input type="hidden" name="is_sharing_teams_across_org" value="{{ user.getIsSharingTeamsAcrossOrg() ? 1 : 0 }}"/>
                 {% for role, label in all_roles %}
                 <div class="field mb-2">
                     <label class="checkbox">
