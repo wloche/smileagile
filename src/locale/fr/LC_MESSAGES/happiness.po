@@ -3030,6 +3030,21 @@ msgstr "Dernière utilisation (UTC)"
 msgid "No token yet."
 msgstr "Aucun jeton pour l'instant."
 
+msgid "Your tokens"
+msgstr "Tes jetons"
+
+msgid "Active (%s)"
+msgstr "Actifs (%s)"
+
+msgid "Inactive (%s)"
+msgstr "Inactifs (%s)"
+
+msgid "No active token."
+msgstr "Aucun jeton actif."
+
+msgid "No inactive token: the expired or revoked ones show here."
+msgstr "Aucun jeton inactif : les jetons expirés ou révoqués s'affichent ici."
+
 msgid "Revoked"
 msgstr "Révoqué"
 
