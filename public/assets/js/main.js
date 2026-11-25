@@ -5,6 +5,9 @@
  */
 class Main {
 
+    /** The app's languages, the footer's links (hreflang) to a profile's (Users\Entity::LANGUAGES) */
+    static LANGUAGES = { en: "en-US", fr: "fr-FR" };
+
     logout() {
         let jqxhr = $.ajax({
             url: "/api/users/auth",
@@ -76,6 +79,38 @@ class Main {
         if ($('#theme')) {
             this.initTheme();
         }
+
+        //--- The footer's language, signed in: the profile's too (the emails, the next sign-in), then the page in it;
+        //--- a guest, or without JavaScript: the link alone (?lang=, its cookie)
+        if ($("#logout").length) {
+            $("#languages a[hreflang]").click(function (event) {
+                new Main().setLanguage($(this), event);
+            });
+        }
+    }
+
+    /**
+     * A language picked in the footer, signed in: saved in the profile (PATCH /api/users/current, /language), then its
+     * link followed; failed, the link still switches the pages. A vote page's other languages: the link as is
+     *
+     * @param link jQuery The footer's link
+     * @param event The click
+     */
+    setLanguage(link, event) {
+        const language = Main.LANGUAGES[link.attr("hreflang")];
+        if (!language) {
+            return;
+        }
+        event.preventDefault();
+        const href = link.prop("href");
+        $.ajax({
+            url: "/api/users/current",
+            type: "PATCH",
+            data: JSON.stringify([{ "op": "replace", "path": "/language", "value": language }]),
+            contentType: "application/json; charset=utf-8"
+        }).always(function () {
+            window.location.href = href;
+        });
     }
 
     initTheme() {

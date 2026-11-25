@@ -519,6 +519,17 @@ class ApiController extends \Core\Controller\Api
                         (new Mapper($this->getModule('db')))->updateTheme($user->setTheme($patch->getValue()));
                     }
                     break;
+                case '/language':
+                    //--- The footer's switch: the pages' language (its cookie); signed in, the profile's too (the
+                    //--- emails, the next sign-in): one language per user. The app's only, not a vote page's others
+                    if (!in_array($patch->getValue(), Entity::LANGUAGES, true)) {
+                        throw new RuntimeException("Language {$patch->getValue()} is not allowed: " . implode(', ', Entity::LANGUAGES) . ' only');
+                    }
+                    $response = Localization::setCookie((string) $patch->getValue())->addToResponse($response);
+                    if ($user !== null && $user->getLanguage() !== $patch->getValue()) {
+                        (new Mapper($this->getModule('db')))->updateLanguage($user->setLanguage((string) $patch->getValue()));
+                    }
+                    break;
                 default:
                     throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');
             }

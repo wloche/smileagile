@@ -604,6 +604,57 @@ class UserTest extends IntegrationTest
      * @throws Range
      * @throws Runtime
      */
+    /**
+     * The footer's language, signed in: the pages' (its cookie) and the profile's (the emails, the next sign-in): one
+     * language per user; a guest's, its cookie only; the app's languages only, not a vote page's others
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('successfulAuth')]
+    public function theFooterLanguageIsTheProfiles(Entity $user): void
+    {
+        $mapper = new \Users\Mapper(Env::getDb());
+        $browser = fn () => new \GuzzleHttp\Client(
+            ['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false, 'cookies' => true]
+        );
+        $signIn = function (\GuzzleHttp\Client $client): ?string {
+            $response = $client->post('/api/users/auth', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            return $client->getConfig('cookies')->getCookieByName('lang')?->getValue();
+        };
+        $pick = fn (\GuzzleHttp\Client $client, string $language) =>
+            $client->patch('/api/users/current', ['json' => [['op' => 'replace', 'path' => '/language', 'value' => $language]]]);
+
+        try {
+            //--- Signed in: the cookie and the profile; another browser gets it at the sign-in
+            $first = $browser();
+            $signIn($first);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $pick($first, 'en-US')->getStatusCode());
+            $this->assertSame('en-US', $first->getConfig('cookies')->getCookieByName('lang')?->getValue(), 'The pages');
+            $this->assertSame('en-US', $mapper->getById($user->getId())->getLanguage(), 'The profile');
+            $this->assertSame('en-US', $signIn($browser()), 'Another browser, at the sign-in');
+
+            //--- Not an app's language (a vote page's German): refused, the profile unchanged
+            $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $pick($first, 'de-DE')->getStatusCode());
+            $this->assertSame('en-US', $mapper->getById($user->getId())->getLanguage());
+
+            //--- A guest: its cookie only
+            $guest = $browser();
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $pick($guest, 'fr-FR')->getStatusCode());
+            $this->assertSame('fr-FR', $guest->getConfig('cookies')->getCookieByName('lang')?->getValue());
+            $this->assertSame('en-US', $mapper->getById($user->getId())->getLanguage(), 'A guest: no profile');
+        } finally {
+            //--- Back to its language, for the other tests
+            $mapper->updateLanguage($mapper->getById($user->getId())->setLanguage(self::LANGUAGE));
+        }
+    }
+
     #[Test]
     #[Depends('createUser')]
     #[Depends('successfulAuth')]
