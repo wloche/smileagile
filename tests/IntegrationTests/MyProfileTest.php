@@ -72,6 +72,11 @@ class MyProfileTest extends IntegrationTest
         }
         $this->assertStringContainsString('class="button is-primary user-submit"', $page, 'Saved as before (user.js)');
         $this->assertStringContainsString('data-relative', $page, 'The last sign-in, relative');
+
+        //--- The AI assistants' tokens: the active ones by default, the inactive ones in a second tab (user.api-tokens.js)
+        $this->assertStringContainsString('<div class="tabs is-hidden" id="api-tokens-tabs" data-selected="active">', $page);
+        $this->assertMatchesRegularExpression('/data-tab-active="[^"]*%s[^"]*"/', $page, 'Its count in its label');
+        $this->assertStringContainsString('id="api-tokens-tab-empty"', $page);
     }
 
     /**

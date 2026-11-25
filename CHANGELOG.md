@@ -29,6 +29,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1073]: My Profile on its own page: a section each, a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
 - [#1074]: Users administration, a user's page: a header, the actions confirmed first, the roles described, the activity, the profile read only, the deletion apart once inactive | UI, UX, users
 - [#1072]: Users administration: the users in tabs with their counts (awaiting activation first, auto-activated to confirm, active, inactive), a row each, its actions confirmed first, a search | UI, UX, users
+- [#946]: My Profile, AI assistants: the active tokens by default, the inactive ones (expired or revoked) in a second tab, their counts on the tabs | UX, users, MCP
 
 ### Fixed
 - [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
@@ -1180,6 +1181,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#951]: https://github.com/wloche/team_happiness_service/issues/951
 [#949]: https://github.com/wloche/team_happiness_service/issues/949
 [#948]: https://github.com/wloche/team_happiness_service/issues/948
+[#946]: https://github.com/wloche/team_happiness_service/issues/946
 [#942]: https://github.com/wloche/team_happiness_service/issues/942
 [#935]: https://github.com/wloche/team_happiness_service/issues/935
 [#932]: https://github.com/wloche/team_happiness_service/issues/932

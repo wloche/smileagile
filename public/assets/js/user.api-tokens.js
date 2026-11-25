@@ -1,7 +1,8 @@
 /**
  * Personal access tokens of the logged in user, for the MCP server
  *
- * The token value is only shown once, right after its creation.
+ * The token value is only shown once, right after its creation. The active tokens by default, the inactive ones
+ * (expired or revoked) in a second tab: split here, from each token's status.
  *
  * @namespace Users
  */
@@ -22,6 +23,10 @@ class ApiTokens {
         $("#api-token-copy").click(function () {
             new ApiTokens().copy($(this));
         });
+        $("#api-tokens-tabs li").click(function (event) {
+            event.preventDefault();
+            new ApiTokens().select($(this).attr("data-filter"));
+        });
 
         this.load();
     }
@@ -33,24 +38,61 @@ class ApiTokens {
         return $("#api-token-labels").attr("data-" + name) || name;
     }
 
-    load() {
+    /**
+     * @param {string|undefined} filter The tab to show once loaded, f.e. "active" after a creation: else the one shown
+     */
+    load(filter) {
         $.ajax({
             url: API_TOKENS_URL,
             type: "GET"
         }).done(function (tokens) {
+            if (filter) {
+                $("#api-tokens-tabs").attr("data-selected", filter);
+            }
+            $("#api-tokens-tabs").data("tokens", tokens);
             new ApiTokens().render(tokens);
         }).fail(function () {
             $("#api-token-error").removeClass("is-hidden").show();
         });
     }
 
-    render(tokens) {
-        const tbody = $("#api-tokens-table tbody").empty();
-        $("#api-tokens-table").toggleClass("is-hidden", tokens.length === 0);
-        $("#api-tokens-empty").toggleClass("is-hidden", tokens.length !== 0);
+    /**
+     * Show a tab: its tokens, from the last ones loaded
+     *
+     * @param {string} filter "active" or "inactive"
+     */
+    select(filter) {
+        $("#api-tokens-tabs").attr("data-selected", filter);
+        this.render($("#api-tokens-tabs").data("tokens") || []);
+    }
 
+    render(tokens) {
+        const tabs = $("#api-tokens-tabs");
+        const selected = tabs.attr("data-selected") === "inactive" ? "inactive" : "active";
+        const split = {
+            active: tokens.filter(token => token.status === "active"),
+            inactive: tokens.filter(token => token.status !== "active")
+        };
+        const shown = split[selected];
+
+        //--- No token at all: no tab; else a tab per status, its count
+        tabs.toggleClass("is-hidden", tokens.length === 0);
+        $("#api-tokens-empty").toggleClass("is-hidden", tokens.length !== 0);
         const that = this;
-        tokens.forEach(function (token) {
+        tabs.find("li").each(function () {
+            const filter = $(this).attr("data-filter");
+            $(this).toggleClass("is-active", filter === selected)
+                .find("a").attr("aria-selected", filter === selected ? "true" : "false")
+                .text(that.label("tab-" + filter).replace("%s", split[filter].length));
+        });
+
+        //--- An empty tab says so
+        $("#api-tokens-table").toggleClass("is-hidden", shown.length === 0);
+        $("#api-tokens-tab-empty").text(this.label("empty-" + selected))
+            .toggleClass("is-hidden", tokens.length === 0 || shown.length !== 0);
+
+        const tbody = $("#api-tokens-table tbody").empty();
+        shown.forEach(function (token) {
             const status = $("<span>").addClass("tag").text(that.label(token.status))
                 .addClass(token.status === "active" ? "is-success" : ""); // a plain tag: is-light alone is unreadable in the dark theme
 
@@ -104,7 +146,7 @@ class ApiTokens {
             $("#api-token-value").val(token.token);
             $("#api-token-created").removeClass("is-hidden").show();
             $("#api-token-name").val("");
-            new ApiTokens().load();
+            new ApiTokens().load("active");
         }).fail(function (jqXHR) {
             $(jqXHR.status === 422 ? "#api-token-error-422" : "#api-token-error").removeClass("is-hidden").show();
         }).always(function () {

@@ -314,6 +314,15 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 </div>
             </form>
 
+            {#- The active tokens by default, the inactive ones (expired or revoked) apart: their labels and counts from
+                user.api-tokens.js -#}
+            {% set tokens_tabs_label %}{% trans "Your tokens" %}{% endset %}
+            <div class="tabs is-hidden" id="api-tokens-tabs" data-selected="active">
+                <ul role="tablist" aria-label="{{ tokens_tabs_label|trim }}">
+                    <li class="is-active" data-filter="active"><a role="tab" href="#api-tokens-table" aria-selected="true"></a></li>
+                    <li data-filter="inactive"><a role="tab" href="#api-tokens-table" aria-selected="false"></a></li>
+                </ul>
+            </div>
             <div class="table-container">
             <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
                 <thead>
@@ -332,6 +341,7 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             </table>
             </div>
             <p class="is-hidden" id="api-tokens-empty">{% trans "No token yet." %}</p>
+            <p class="is-hidden" id="api-tokens-tab-empty"></p>
 
             {#- Labels used by user.api-tokens.js -#}
             <span class="is-hidden" id="api-token-labels"
@@ -343,7 +353,11 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                   data-never="{% trans 'Never' %}"
                   data-oauth="{% trans 'Connected (OAuth)' %}"
                   data-revoke="{% trans 'Revoke' %}"
-                  data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"></span>
+                  data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"
+                  data-tab-active="{% trans 'Active (%s)' %}"
+                  data-tab-inactive="{% trans 'Inactive (%s)' %}"
+                  data-empty-active="{% trans 'No active token.' %}"
+                  data-empty-inactive="{% trans 'No inactive token: the expired or revoked ones show here.' %}"></span>
         </section>
 
         {#- 5. What the user owns: links to it, read only -#}
