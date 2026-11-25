@@ -113,6 +113,46 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
+     * POST /api/users/current/tokens/{id}/renew: a token of the logged in user renewed (expiring, or expired): a new one,
+     * its name and access, the default expiration, its value in the response only; the old one revoked (one
+     * transaction: Mapper::renew())
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound Unknown, or another user's
+     * @throws Unprocessable An OAuth connection (reconnected from its AI assistant), revoked, or the limit reached
+     * @throws Range
+     * @throws Runtime
+     * @throws \Random\RandomException
+     */
+    public function renew(Request $request, Response $response, array $args): Response
+    {
+        $mapper = new Mapper($this->getModule('db'));
+        $token = $mapper->getByIdForUser((int) $args['id'], $this->getUserId($request));
+        if ($token->getOAuthClientId() !== null) {
+            throw new Unprocessable('An AI assistant\'s connection (OAuth): reconnect it from the assistant');
+        }
+        if ($token->getStatus() === Entity::STATUS_REVOKED) {
+            throw new Unprocessable('Token revoked: create a new one');
+        }
+
+        $renewed = $mapper->renew($token, self::MAX_ACTIVE_TOKENS);
+
+        //--- As a creation: the only time the new token's value is sent
+        $response->getBody()->write(json_encode(
+            $renewed['entity']->toArray() + ['token' => $renewed['token']]
+        ));
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withHeader('Cache-Control', 'no-store')
+            ->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
      * DELETE /api/users/current/tokens/{id}: revoke a token of the logged in user
      *
      * @param Request $request
