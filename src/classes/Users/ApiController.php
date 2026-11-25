@@ -474,6 +474,10 @@ class ApiController extends \Core\Controller\Api
 
         unset($parsedBody['email']);
         $newUser = $this->applyUpdate($resource, $parsedBody);
+        //--- Its language changed: the pages' too, from now on (the lang cookie, Core\Middleware\Localization)
+        if ($newUser->getLanguage() !== $resource->getLanguage()) {
+            $response = Localization::setCookie((string) $newUser->getLanguage())->addToResponse($response);
+        }
         $response->getBody()->write($newUser->toPublicJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
@@ -493,6 +497,9 @@ class ApiController extends \Core\Controller\Api
     public function patch_current(Request $request, Response $response, array $args): Response
     {
         $parsedBody = \Core\Request::getParsedBody($request);
+        //--- Signed in: their profile too (a guest route: no resource, only who, Auth\AclMiddleware); a guest: the cookie only
+        $userId = $request->getAttribute('loggedUserId');
+        $user = is_int($userId) && $userId > 0 ? (new Mapper($this->getModule('db')))->getById($userId) : null;
 
         /** @var Patch $patch */
         foreach ($parsedBody as $patch) {
@@ -507,6 +514,10 @@ class ApiController extends \Core\Controller\Api
                     }
                     $cookie = self::setCookie('theme', $patch->getValue());
                     $response = $cookie->addToResponse($response);
+                    //--- Kept in the profile: it follows the user to another browser at sign-in (Auth\Session)
+                    if ($user !== null) {
+                        (new Mapper($this->getModule('db')))->updateTheme($user->setTheme($patch->getValue()));
+                    }
                     break;
                 default:
                     throw new NotImplementedException('Path ' . $patch->getPath() . ' is not supported');

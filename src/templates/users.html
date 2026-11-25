@@ -1,13 +1,29 @@
 {#
-List the users
+The users' administration (USERS.ADMIN): the users in tabs, the ones awaiting an action first (Users\Listing), a search,
+the actions on each row (users.js), confirmed first; a user's page: user.html
 #}
+{#- Its own title below -#}
+{% set no_page_header = true %}
 {% extends "layout.html" %}
 
 {% block javascript %}
-<script defer src="{{ asset('/assets/js/users.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer src="{{ asset('/assets/js/users.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
+<div class="has-text-centered mb-5">
+    <h1 class="title is-1 is-size-2-mobile">{% trans "Users" %}</h1>
+    <p class="subtitle is-5">{% trans "Activate the new accounts, confirm the auto-activated ones, give the roles." %}</p>
+</div>
+
+<div id="users-422-role" class="notification is-danger is-hidden">
+    {% trans "This account can't be activated yet: open it to give it a role, or to send it the validation email." %}
+</div>
+<div id="users-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this user." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
 {% if updated_user %}
 <div id="update-200" class="notification is-success">
     {% trans "The user has been updated." %}
@@ -54,81 +70,111 @@ for the site administrators -#}
 </article>
 {% endif %}
 
-{% if users|length %}
-<table class="table is-hoverable is-striped is-clickable" id="users">
-    <thead>
-    <tr>
-        <th>{% trans 'First Name' %}</th>
-        <th>{% trans 'Middle Name' %}</th>
-        <th>{% trans 'Last Name' %}</th>
-        <th>{% trans 'Email' %}</th>
-        <th>{% trans 'Language' %}</th>
+{#- The search: the names, the email (its domain with it); the tab kept -#}
+{% set tab = listing.tab %}
+{% set search_label %}{% trans "Search a name or an email" %}{% endset %}
+<form method="get" action="/views/users" class="field has-addons mb-4" id="users-search" role="search">
+    <input type="hidden" name="tab" value="{{ tab }}"/>
+    <div class="control is-expanded has-icons-left">
+        <input class="input" type="search" name="q" value="{{ search }}" placeholder="{{ search_label|trim }}" aria-label="{{ search_label|trim }}">
+        <span class="icon is-left"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+    </div>
+    <div class="control">
+        <button class="button is-primary" type="submit">{% trans "Search" %}</button>
+    </div>
+</form>
 
-        <th>{% trans 'Active' %}</th>
-
-        <th>{% trans 'Created on' %}</th>
-        <th>{% trans 'Updated on' %}</th>
-        <th>{% trans 'Validated on' %}</th>
-        <th>{% trans 'Connected on' %}</th>
-    </tr>
-    </thead>
-
-    <tfoot>
-    <tr>
-        <th>{% trans 'First Name' %}</th>
-        <th>{% trans 'Middle Name' %}</th>
-        <th>{% trans 'Last Name' %}</th>
-        <th>{% trans 'Email' %}</th>
-        <th>{% trans 'Language' %}</th>
-
-        <th>{% trans 'Active' %}</th>
-
-        <th>{% trans 'Created on' %}</th>
-        <th>{% trans 'Updated on' %}</th>
-        <th>{% trans 'Validated on' %}</th>
-        <th>{% trans 'Connected on' %}</th>
-    </tr>
-    </tfoot>
-
-    <tbody>
-    {% for user in users %}
-        <tr {% if updated_user == user.getId() %} class="is-selected" {% endif %} id="user-{{ user.getId() }}">
-            <td>{{ user.getFirstName() }}</td>
-            <td>{{ user.getMiddleName() }}</td>
-            <td>{{ user.getLastName() }}</td>
-            <td>
-                {{ user.getEmail() }}
-                {% if user.getIsEmailValidated() %}
-                    <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
-                {% else %}
-                    <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span>
-                {% endif %}
-            </td>
-
-            <td>{{ user.getLanguage() }}</td>
-
-            <td>
-                {% if user.getIsActive() %}
-                    <span class="icon has-text-success"><i class="fas fa-check-circle"></i></span>
-                    {% if user.isAwaitingConfirmation() %}<span class="tag is-warning is-light">{% trans "To confirm" %}</span>{% endif %}
-                {% else %}
-                    <span class="icon has-text-danger"><i class="fas fa-times-circle"></i></span>
-                {% endif %}
-            </td>
-
-            <td>{{ user.getCreatedOn() }}</td>
-            <td>{{ user.getUpdatedOn() }}</td>
-            <td>{{ user.getValidatedOn() }}</td>
-            <td>{{ user.getConnectedOn() }}</td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
-
-{% else %}
-<div class="notification is-information">
-    {% trans "There is not user yet... strange, isn't-it?!" %}
+{#- The tabs, their counts (the search's); the address keeps the tab and the search -#}
+{% set tab_pending %}{% trans "Awaiting activation" %}{% endset %}
+{% set tab_to_confirm %}{% trans "Auto-activated, to confirm" %}{% endset %}
+{% set tab_active %}{% trans "Active" %}{% endset %}
+{% set tab_inactive %}{% trans "Inactive" %}{% endset %}
+{% set tab_labels = {'pending': tab_pending|trim, 'to-confirm': tab_to_confirm|trim, 'active': tab_active|trim, 'inactive': tab_inactive|trim} %}
+{% set query = search ? '&q=' ~ (search|url_encode) : '' %}
+<div class="tabs is-boxed docs-tabs" id="users-tabs">
+    <ul>
+        {% for key, label in tab_labels %}
+        <li{% if key == tab %} class="is-active"{% endif %} data-tab="{{ key }}">
+            <a href="/views/users?tab={{ key }}{{ query }}"{% if key == tab %} aria-current="page"{% endif %}>
+                {{ label }} <span class="tag is-rounded ml-2{% if key in ['pending', 'to-confirm'] and listing.counts[key] %} is-warning{% endif %}">{{ listing.counts[key] }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
 </div>
-{% endif %}
+
+{#- A user's page, and back here as it is: this tab and this search -#}
+{% set back_url = '/views/users?tab=' ~ tab ~ query %}
+{% set never %}{% trans "Never" %}{% endset %}
+{% set confirm_activate %}{% trans "Activate this account? It is sent the activation email." %}{% endset %}
+{% set confirm_inactivate %}{% trans "Inactivate this account? It is signed out and can no longer sign in." %}{% endset %}
+{% set confirm_confirm %}{% trans "Confirm this account? Its limits are lifted." %}{% endset %}
+{% set no_role %}{% trans "Give it a role first: open it." %}{% endset %}
+<div id="users">
+    {% for row in listing.rows %}
+    {% set user = row.user %}
+    <article class="box user-row{% if updated_user == user.getId() %} is-selected{% endif %}" id="user-{{ user.getId() }}" data-user-id="{{ user.getId() }}">
+        <div class="columns is-vcentered">
+            {#- Who: the full name (the middle one too: the search finds what's shown), the email, its domain, how they
+                sign in -#}
+            <div class="column is-4-desktop">
+                <p class="title is-5 mb-1"><a href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{{ [user.getFirstName(), user.getMiddleName(), user.getLastName()]|filter(name => name)|join(' ') }}</a></p>
+                <p class="is-size-7 mb-2 user-row-email">{{ user.getEmail() }}</p>
+                <div class="tags">
+                    {% if user.isRestrictedEmail() %}
+                    <span class="tag">{% trans "Public domain" %}</span>
+                    {% else %}
+                    <span class="tag is-info is-light">{{ user.getDomainName() }}</span>
+                    {% endif %}
+                    {% if user.hasPassword() %}<span class="tag">{% trans "Password" %}</span>{% endif %}
+                    {% for provider in row.providers %}<span class="tag">{{ provider|capitalize }}</span>{% endfor %}
+                </div>
+            </div>
+
+            {#- Its state, its roles -#}
+            <div class="column">
+                <div class="tags mb-1">
+                    {% if not user.getIsEmailValidated() %}<span class="tag is-warning is-light">{% trans "Email not confirmed" %}</span>{% endif %}
+                    {% if user.getAutoActivatedOn() %}
+                    <span class="tag {{ user.isAwaitingConfirmation() ? 'is-warning' : 'is-success' }} is-light">{% if user.isAwaitingConfirmation() %}{% trans "To confirm" %}{% else %}{% trans "Confirmed" %}{% endif %}</span>
+                    {% endif %}
+                    {% for role in row.roles %}<span class="tag is-link is-light">{{ all_roles[role] ?? role }}</span>{% else %}<span class="tag is-danger is-light">{% trans "No role" %}</span>{% endfor %}
+                </div>
+            </div>
+
+            {#- Its activity: when, relative (dates.js); what it owns -#}
+            <div class="column is-size-7">
+                <p>{% trans "Signed up:" %} <time datetime="{{ user.getCreatedOn()|replace({' ': 'T'}) }}Z" data-relative title="{{ user.getCreatedOn()|slice(0, 10)|long_date }}">{{ user.getCreatedOn()|slice(0, 10)|long_date }}</time></p>
+                <p>{% trans "Last signed in:" %}
+                    {% if user.getConnectedOn() %}<time datetime="{{ user.getConnectedOn()|replace({' ': 'T'}) }}Z" data-relative title="{{ user.getConnectedOn()|slice(0, 10)|long_date }}">{{ user.getConnectedOn()|slice(0, 10)|long_date }}</time>{% else %}{{ never|trim }}{% endif %}
+                </p>
+                <p><i class="fas fa-users" aria-hidden="true"></i> {{ row.teams }} · <i class="fas fa-sitemap" aria-hidden="true"></i> {{ row.organizations }}</p>
+            </div>
+
+            {#- The actions, confirmed first: activating needs a confirmed email and a role (else: the user's page) -#}
+            <div class="column is-narrow">
+                <div class="buttons is-right">
+                    {% if user.isAwaitingConfirmation() %}
+                    <button class="button is-success is-small users-action" type="button" data-path="/confirmed" data-value="1" data-confirm="{{ confirm_confirm|trim }}">{% trans "Confirm" %}</button>
+                    {% endif %}
+                    {% if user.getIsActive() %}
+                    <button class="button is-warning is-small users-action" type="button" data-path="/is_active" data-value="0" data-confirm="{{ confirm_inactivate|trim }}">{% trans "Inactivate" %}</button>
+                    {% elseif user.getIsEmailValidated() %}
+                    <button class="button is-success is-small users-action" type="button" data-path="/is_active" data-value="1" data-confirm="{{ confirm_activate|trim }}"{% if row.roles is empty %} disabled title="{{ no_role|trim }}"{% endif %}>{% trans "Activate" %}</button>
+                    {% endif %}
+                    <a class="button is-small" href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{% trans "Details" %}</a>
+                </div>
+                {% if not user.getIsActive() and user.getIsEmailValidated() and row.roles is empty %}
+                <p class="help has-text-right">{{ no_role|trim }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+    {% else %}
+    <p class="has-text-grey has-text-centered py-5" id="users-empty">
+        {% if search %}{% trans "No user found." %}{% else %}{% trans "No user here." %}{% endif %}
+    </p>
+    {% endfor %}
+</div>
 
 {% endblock %}

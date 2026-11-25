@@ -24,6 +24,13 @@ class User {
                 new User().submit();
             }
         );
+        //--- My Profile (user.profile.html): a Save per section, saving its own fields only
+        User.loaded = this.formData($("#user"));
+        $(".user-submit").click(
+            function () {
+                new User().submitSection($(this).closest("section"), $(this));
+            }
+        );
 
         $("#button-activate").click(
             function () {
@@ -72,6 +79,23 @@ class User {
         return o;
     }
 
+    /**
+     * A form's (or a section's) fields, an unticked checkbox as 0: the PUT's body complete, an option off said, not
+     * left out (the roles, `roles[]`: the ticked ones)
+     *
+     * @param container jQuery The form, or a part of it
+     * @returns {Object}
+     */
+    formData(container) {
+        const data = this.serializedArrayToObject(container.find(":input[name]").serializeArray());
+        container.find('input[type="checkbox"][name]:not(:checked):not(:disabled)').each(function () {
+            if (!this.name.endsWith("[]")) {
+                data[this.name] = "0";
+            }
+        });
+        return data;
+    }
+
     isFormValid() {
         //--- Removing any previously error marked
         $('#user .label.has-text-danger').removeClass("has-text-danger")
@@ -103,7 +127,7 @@ class User {
             return;
         }
         this.disableButtons();
-        const data = this.serializedArrayToObject($("#user").serializeArray());
+        const data = this.formData($("#user"));
 
         let jqxhr = $.ajax({
             url: "/api/users/" + this.getUserId(),
@@ -136,6 +160,51 @@ class User {
         });
     }
 
+    /**
+     * My Profile: a section saved, its fields as they are, the other one's as loaded (the API takes the whole profile:
+     * an unsaved change elsewhere isn't saved with it); the page kept, "Saved." said; its language changed: reloaded
+     *
+     * @param section jQuery Its <section>
+     * @param button jQuery Its Save
+     */
+    submitSection(section, button) {
+        if (section.find(".input.is-danger").length) {
+            section.find(".input.is-danger").first().focus();
+            return;
+        }
+        this.resetNotifications();
+
+        //--- The loaded profile, this section's fields replaced: an unticked checkbox is sent as nothing (off)
+        const data = Object.assign({}, User.loaded);
+        section.find(":input[name]").each(function () {
+            delete data[this.name.replace("[]", "")];
+        });
+        Object.assign(data, this.formData(section));
+
+        button.addClass("is-loading").prop("disabled", true);
+        $.ajax({
+            url: "/api/users/current",
+            type: "PUT",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function () {
+            const languageChanged = data.language !== User.loaded.language;
+            User.loaded = data;
+            if (languageChanged) {
+                window.location.reload();
+                return;
+            }
+            const saved = section.find(".user-saved").removeClass("is-hidden");
+            setTimeout(function () {
+                saved.addClass("is-hidden");
+            }, 3000);
+        }).fail(function (jqXHR) {
+            new Main().scrollTo($(jqXHR.status == 409 ? "#update-409" : "#update-error"));
+        }).always(function () {
+            button.removeClass("is-loading").prop("disabled", false);
+        });
+    }
+
     activate(bl) {
         if (!this.isFormValid()) {
             return;
@@ -151,6 +220,9 @@ class User {
         }
         if (bl && $('#user input[name="roles[]"]:checked').length === 0) {
             new Main().scrollTo($("#activate-422"));
+            return;
+        }
+        if (!this.isConfirmed($(bl ? "#button-activate" : "#button-inactivate"))) {
             return;
         }
         this.disableButtons();
@@ -180,6 +252,9 @@ class User {
      * An auto-activated account confirmed by the administrator: its quota lifted (Users\Limits)
      */
     confirm() {
+        if (!this.isConfirmed($("#button-confirm"))) {
+            return;
+        }
         this.resetNotifications();
         this.disableButtons();
 
@@ -197,7 +272,7 @@ class User {
     }
 
     delete() {
-        if (!this.isFormValid()) {
+        if (!this.isFormValid() || !this.isConfirmed($("#button-delete"))) {
             return;
         }
 
@@ -223,16 +298,26 @@ class User {
         });
     }
 
+    /**
+     * An action confirmed first, its question on its button (data-confirm); none: no question
+     *
+     * @param button jQuery
+     * @returns {boolean}
+     */
+    isConfirmed(button) {
+        const question = button.attr("data-confirm");
+        return !question || window.confirm(question);
+    }
+
     disableButtons() {
         // $('a[data-nav="previous"]').attr("disabled", "disabled");
-        $("#user button").addClass("is-loading");
-        $("#user button").prop('disabled', true);
+        //--- The form's, and an administrator's actions (user.html: outside the form)
+        $("#user button, #user-actions button, #button-delete").addClass("is-loading").prop('disabled', true);
     }
 
     enableButtons() {
         // $('a[data-nav="previous"]').removeAttr("disabled");
-        $("#user button").removeClass("is-loading");
-        $("#user button").prop('disabled', false);
+        $("#user button, #user-actions button, #button-delete").removeClass("is-loading").prop('disabled', false);
     }
 
     resetNotifications() {

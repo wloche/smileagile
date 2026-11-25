@@ -378,6 +378,22 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Update the theme picked: kept in the profile, set again at sign-in (\Auth\Session)
+     *
+     * @param Entity $user Its theme: {@see Entity::THEMES}, null for none (the system's)
+     *
+     * @throws Runtime
+     */
+    public function updateTheme(Entity $user): void
+    {
+        $stmt = $this->db->prepare('update user set theme = :theme, updated_on = now() where user_id = :user_id');
+        if (!$stmt->execute(['user_id' => $user->getUserId(), 'theme' => $user->getTheme()])) {
+            trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);
+            throw new Runtime('Could not update theme');
+        }
+    }
+
+    /**
      * Update the password (hash) + the UUID
      *
      * @param Entity $user

@@ -130,8 +130,9 @@ class AclMiddleware implements MiddlewareInterface
                 return $response->withHeader('Vary', 'Cookie');
             }
 
-            //--- Logged in: the menu (teams, organizations...) is personalized, nothing is cached
-            return $handler->handle($request)
+            //--- Logged in: the menu (teams, organizations...) is personalized, nothing is cached; who, for the routes
+            //--- that keep a choice in their profile (f.e. the theme: Users\ApiController::patch_current())
+            return $handler->handle($request->withAttribute('loggedUserId', $this->userId))
                 ->withHeader('Cache-Control', CacheControl::PRIVATE_NO_STORE)
                 ->withHeader('Vary', 'Cookie');
         }

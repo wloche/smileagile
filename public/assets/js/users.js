@@ -1,18 +1,50 @@
 /**
- * Create a team logic
+ * The users' administration (users.html): a row's actions (activate, inactivate, confirm), each confirmed first, then
+ * the page again as it was (its tab, its search), the row outlined; the directory reviewer's reset
  *
- * @namespace Teams
+ * @namespace Users
  */
 class Users {
 
     init() {
-        $("#users tr").each(function () {
-            $(this).click(function () {
-                new Users().goTo($(this));
-            });
+        $(".users-action").click(function () {
+            new Users().act($(this));
         });
         $("#directory-reviewer-reset").click(function () {
             new Users().resetDirectoryReviewer($(this));
+        });
+    }
+
+    /**
+     * A row's action, once confirmed: PATCH /api/users/{id} (the API checks again: a confirmed email and a role to
+     * activate, 422 otherwise)
+     *
+     * @param button jQuery Its user's row, the path and the value in its data attributes
+     */
+    act(button) {
+        if (!window.confirm(button.attr("data-confirm"))) {
+            return;
+        }
+        const userId = button.closest(".user-row").attr("data-user-id");
+        $(".notification[id^='users-']").addClass("is-hidden");
+        button.addClass("is-loading").prop("disabled", true);
+
+        $.ajax({
+            url: "/api/users/" + encodeURIComponent(userId),
+            type: "PATCH",
+            data: JSON.stringify([{ "op": "replace", "path": button.attr("data-path"), "value": parseInt(button.attr("data-value"), 10) }]),
+            contentType: "application/json; charset=utf-8"
+        }).done(function () {
+            //--- The same tab and search, the row outlined (it may have moved to another tab: its count says so)
+            const params = new URLSearchParams(window.location.search);
+            params.set("updated_user", userId);
+            window.location.href = window.location.pathname + "?" + params.toString() + "#user-" + userId;
+        }).fail(function (jqXHR) {
+            //--- A 422: no role (a row without a confirmed email has no Activate), or its email unconfirmed since
+            const error = jqXHR.status === 422 ? "#users-422-role" : "#users-error";
+            $(error).removeClass("is-hidden");
+            new Main().scrollTo($(error));
+            button.removeClass("is-loading").prop("disabled", false);
         });
     }
 
@@ -35,34 +67,6 @@ class Users {
             })
             .catch(() => result.removeClass("is-success").addClass("is-danger").text(button.data("failed")))
             .finally(() => button.removeClass("is-loading"));
-    }
-
-    /**
-     * Go To a subpage of /views/teams/{team_id}
-     * @param row <tr>
-     */
-    goTo(row) {
-        let id = row.attr('id');
-        let userId = this.getUserId(id);
-        if (userId) {
-            window.location.href = "/views/users/" + userId;
-        }
-    }
-
-    /**
-     * Extract the user ID
-     * @param id string f.e. user-2
-     * @returns {null|string}
-     */
-    getUserId(id) {
-        if (!id) {
-            return null;
-        }
-        const a = id.split("-");
-        if (a[0] !== "user") {
-            return null;
-        }
-        return a[1];
     }
 }
 

@@ -1,0 +1,438 @@
+{#
+My Profile: the signed-in user's own page, a section each (the documentation's look): the profile, the sharing, the
+sign-in, the AI assistants, what they own, the account's deletion. An administrator's view of a user: user.html
+#}
+{#- Its own title below, with the user's name -#}
+{% set no_page_header = true %}
+{% extends "layout.html" %}
+
+{% block javascript %}
+<script defer src="{{ asset('/assets/js/user.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.api-tokens.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.identities.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/user.delete-account.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+{% set section_profile %}{% trans "Profile" %}{% endset %}
+{% set section_sharing %}{% trans "Sharing with my colleagues" %}{% endset %}
+{% set section_sign_in %}{% trans "Sign-in" %}{% endset %}
+{% set section_ai %}{% trans "AI assistants (MCP)" %}{% endset %}
+{% set section_owned %}{% trans "My teams and departments" %}{% endset %}
+{% set section_delete %}{% trans "Delete my account" %}{% endset %}
+{#- The anchors other pages link to are kept: #connected-accounts, #api-tokens, #delete-account -#}
+{% set sections = [
+    ['profile', section_profile|trim], ['sharing', section_sharing|trim], ['connected-accounts', section_sign_in|trim],
+    ['api-tokens', section_ai|trim], ['owned', section_owned|trim], ['delete-account', section_delete|trim]
+] %}
+
+<div class="has-text-centered mb-6">
+    <h1 class="title is-1 is-size-2-mobile">{% trans "My Profile" %}</h1>
+    <p class="subtitle is-5 max-width-text mx-auto">{{ user.getFirstName() }} {{ user.getLastName() }} · {{ user.getEmail() }}</p>
+</div>
+
+<div id="update-409" class="notification is-danger is-hidden">
+    {% trans "A user with this email already exist. Please, choose another email and submit again." %}
+</div>
+<div id="update-error" class="notification is-danger is-hidden">
+    {% trans "Sorry, an error occurred when updating this user." %}
+    {% trans "Please, contact your admin for some investigation and/or try in a few minutes!" %}
+</div>
+
+{% set on_this_page %}{% trans "On this page" %}{% endset %}
+<div class="columns is-desktop is-variable is-6">
+    {#- The table of contents (a desktop) -#}
+    <div class="column is-3-desktop is-hidden-touch">
+        <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
+            <p class="docs-toc-label">{{ on_this_page|trim }}</p>
+            <ol>
+                {% for section in sections %}
+                <li><a href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a></li>
+                {% endfor %}
+            </ol>
+        </nav>
+    </div>
+
+    {#- docs-content: may shrink below its widest content (a table scrolls in its container, not the page) -#}
+    <div class="column docs-content">
+        {#- The jump links (a phone, a tablet) -#}
+        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+            {% for section in sections %}
+            <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a>
+            {% endfor %}
+        </nav>
+
+        {#- 1 and 2, one form (PUT /api/users/current): each Save saves its own section, the other one as loaded
+            (user.js) -#}
+        {% set saved %}{% trans "Saved." %}{% endset %}
+        <form name="user" id="user">
+        <section class="box docs-section" id="profile">
+            <h2 class="title is-3"><span class="docs-step">1</span> {{ section_profile|trim }}</h2>
+
+            <div class="field">
+                <label class="label" for="email">{% trans "Email" %}</label>
+                <p>
+                    {{ user.getEmail() }}
+                    {% if user.getIsEmailValidated() %}
+                    <span class="tag is-success is-light">{% trans "Confirmed" %}</span>
+                    {% else %}
+                    <span class="tag is-warning is-light">{% trans "Not confirmed" %}</span>
+                    {% endif %}
+                </p>
+                <p class="help">{% trans "To change it, contact an administrator." %}</p>
+            </div>
+
+            <div class="columns">
+                <div class="column field mb-0">
+                    <label class="label" for="firstname">{% trans "First Name" %}</label>
+                    <p class="control">
+                        <input class="input" name="firstname" id="firstname" type="text" data-validate="require" autocomplete="given-name" value="{{ user.getFirstName() }}">
+                    </p>
+                    <p class="help is-danger mandatory is-hidden">{% trans "The first name is mandatory" %}</p>
+                </div>
+                <div class="column field mb-0">
+                    <label class="label" for="middlename">{% trans "Middle Name" %}</label>
+                    <p class="control">
+                        <input class="input" name="middlename" id="middlename" type="text" autocomplete="additional-name" value="{{ user.getMiddleName() }}">
+                    </p>
+                </div>
+                <div class="column field mb-0">
+                    <label class="label" for="lastname">{% trans "Last Name" %}</label>
+                    <p class="control">
+                        <input class="input" name="lastname" id="lastname" type="text" data-validate="require" autocomplete="family-name" value="{{ user.getLastName() }}">
+                    </p>
+                    <p class="help is-danger mandatory is-hidden">{% trans "The last Name is mandatory" %}</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="language">{% trans "Language" %}</label>
+                <div class="control">
+                    <div class="select">
+                        <select name="language" id="language" autocomplete="language">
+                            <option value="en-US" {% if user.getLanguage() == 'en-US' %} selected {% endif %}>{% trans "English" %}</option>
+                            <option value="fr-FR" {% if user.getLanguage() == 'fr-FR' %} selected {% endif %}>{% trans "French" %}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            {#- When: the dates in words, the last sign-in relative (dates.js), the exact date on hover -#}
+            <p class="has-text-grey is-size-7 mb-4" id="profile-dates">
+                {% set since = user.getCreatedOn()|slice(0, 10)|long_date %}
+                {% set since_format %}{% trans "Member since %s." %}{% endset %}
+                {{ since_format|trim|format(since) }}
+                {% if user.getConnectedOn() %}
+                {% set last_format %}{% trans "Last signed in: %s." %}{% endset %}
+                {% set last %}<time datetime="{{ user.getConnectedOn()|replace({' ': 'T'}) }}Z" data-relative title="{{ user.getConnectedOn()|slice(0, 10)|long_date }}">{{ user.getConnectedOn()|slice(0, 10)|long_date }}</time>{% endset %}
+                {{ last_format|trim|format(last)|raw }}
+                {% endif %}
+            </p>
+
+            <div class="buttons">
+                <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+                <span class="has-text-success is-hidden user-saved" aria-live="polite">{{ saved|trim }}</span>
+            </div>
+        </section>
+
+        <section class="box docs-section" id="sharing">
+            <h2 class="title is-3"><span class="docs-step">2</span> {{ section_sharing|trim }}</h2>
+            {% if user.isRestrictedEmail() %}
+            {#- A public domain: nobody to share with (the option can't be on: Users\Entity), sent off -#}
+            <p>{% trans "Your email's domain is a public one (Gmail, Outlook...): there's no colleague to share with." %}</p>
+            <input type="hidden" name="is_sharing_teams_with_peers" value="0"/>
+            {% else %}
+            <div class="field">
+                <label class="checkbox">
+                    <input name="is_sharing_teams_with_peers" type="checkbox" value="1" {% if user.getIsSharingTeamsWithPeers() %} checked {% endif %}/>
+                    {% trans "My colleagues see my teams and can join them" %}
+                </label>
+                {% set domain_format %}{% trans "The colleagues signed up with an email @%s: they find your teams in their Teammates tab, and can join them as co-owners." %}{% endset %}
+                <p class="help">{{ domain_format|trim|format(user.getDomainName()) }}</p>
+            </div>
+            {% endif %}
+            {#- Not used yet: hidden, its value kept as it is -#}
+            <input type="hidden" name="is_sharing_teams_across_org" value="{{ user.getIsSharingTeamsAcrossOrg() ? 1 : 0 }}"/>
+
+            {% if not user.isRestrictedEmail() %}
+            <div class="buttons">
+                <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+                <span class="has-text-success is-hidden user-saved" aria-live="polite">{{ saved|trim }}</span>
+            </div>
+            {% endif %}
+        </section>
+        </form>
+
+        {#- 3. Sign-in: the password, the connected accounts (social login: Google...) -#}
+        <section class="box docs-section" id="connected-accounts">
+            <h2 class="title is-3"><span class="docs-step">3</span> {{ section_sign_in|trim }}</h2>
+
+            <h3 class="title is-5">{% trans "Password" %}</h3>
+            <p class="mb-5">
+                {% if has_password %}
+                {% trans "You sign in with your email and your password. To change it: Forgotten password." %}
+                {% else %}
+                {% trans "You have no password yet: set one with Forgotten password to sign in with your email too." %}
+                {% endif %}
+                <a href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
+            </p>
+
+            {% if social_accounts %}
+            <h3 class="title is-5">{% trans "Connected accounts" %}</h3>
+            <p class="mb-4">
+                {% trans "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them." %}
+                <a href="{{ url_for('guest.privacy') }}#social-login">{% trans "Privacy policy" %}</a>
+            </p>
+
+            {% if social_linked %}
+            <article class="message is-success"><div class="message-body">{{ social_linked }}</div></article>
+            {% endif %}
+            {% if social_error %}
+            <article class="message is-danger"><div class="message-body">{{ social_error }}</div></article>
+            {% endif %}
+            <article class="message is-danger is-hidden" id="identity-error-last">
+                <div class="message-body">{% trans "It's your only way to sign in: set a password first, with Forgotten password." %}</div>
+            </article>
+            <article class="message is-danger is-hidden" id="identity-error">
+                <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
+            </article>
+
+            <div class="table-container">
+            <table class="table is-fullwidth is-hoverable">
+                <tbody>
+                {% for account in social_accounts %}
+                <tr>
+                    <th>{{ account.label }}</th>
+                    {% if account.identity %}
+                    <td>
+                        <span class="tag is-success">{% trans "Connected" %}</span>
+                        {{ account.identity.email }}
+                    </td>
+                    <td class="is-size-7 has-text-grey">
+                        {% set since = account.identity.created_on|slice(0, 10)|long_date %}
+                        {% trans %}Since {{ since }}{% endtrans %}
+                    </td>
+                    <td class="has-text-right">
+                        <button class="button is-small is-danger is-outlined identity-unlink" type="button" data-provider="{{ account.name }}">{% trans "Disconnect" %}</button>
+                    </td>
+                    {% else %}
+                    <td><span class="tag">{% trans "Not connected" %}</span></td>
+                    <td></td>
+                    <td class="has-text-right">
+                        {% if account.link_url %}
+                        <a class="button is-small is-primary is-outlined" href="{{ account.link_url }}">{% trans "Connect" %}</a>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            <p class="is-size-7 has-text-grey">{% trans "Your only way to sign in can't be disconnected: set a password first." %}</p>
+
+            {#- Labels used by user.identities.js -#}
+            <span class="is-hidden" id="identity-labels"
+                  data-confirm="{% trans 'Disconnect this account? You will not be able to sign in with it anymore.' %}"></span>
+            {% endif %}
+        </section>
+
+        {#- 4. AI assistants (MCP): personal access tokens, the OAuth consents -#}
+        <section class="box docs-section" id="api-tokens">
+            <h2 class="title is-3"><span class="docs-step is-ai">4</span> {{ section_ai|trim }}</h2>
+            <p class="mb-4">
+                {% trans "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions." %}
+                {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
+                <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "How to connect an AI assistant, step by step" %}</a>
+            </p>
+
+            <div class="notification is-success is-hidden" id="api-token-created">
+                <p><strong>{% trans "Copy your token now: it won't be shown again." %}</strong></p>
+                <div class="field has-addons mt-2">
+                    <div class="control is-expanded">
+                        <input class="input is-family-monospace" type="text" id="api-token-value" readonly>
+                    </div>
+                    <div class="control">
+                        <button class="button is-dark" type="button" id="api-token-copy" data-copied="{% trans 'Copied' %}">{% trans "Copy" %}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="notification is-danger is-hidden" id="api-token-error-422">
+                {% trans "You have too many active tokens: revoke one first." %}
+            </div>
+            <div class="notification is-danger is-hidden" id="api-token-error">
+                {% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}
+            </div>
+
+            <form id="api-token-form" class="box">
+                <div class="field is-horizontal">
+                    <div class="field-label is-normal">
+                        <label class="label" for="api-token-name">{% trans "Name" %}</label>
+                    </div>
+                    <div class="field-body">
+                        <div class="field">
+                            <div class="control">
+                                <input class="input" type="text" id="api-token-name" maxlength="100" placeholder="{% trans 'f.e. Claude Code on my laptop' %}">
+                            </div>
+                            <p class="help is-danger is-hidden" id="api-token-name-mandatory">{% trans "The name is mandatory" %}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="field is-horizontal">
+                    <div class="field-label is-normal">
+                        <label class="label" for="api-token-scope">{% trans "Access" %}</label>
+                    </div>
+                    <div class="field-body">
+                        <div class="field is-narrow">
+                            <div class="control">
+                                <div class="select">
+                                    <select id="api-token-scope">
+                                        <option value="read" selected>{% trans "Read only" %}</option>
+                                        <option value="write">{% trans "Read and write" %}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field is-narrow">
+                            <div class="control">
+                                <div class="select">
+                                    <select id="api-token-expiration" aria-label="{% trans 'Expiration' %}">
+                                        <option value="30">{% trans "Expires in 30 days" %}</option>
+                                        <option value="90" selected>{% trans "Expires in 90 days" %}</option>
+                                        <option value="365">{% trans "Expires in 1 year" %}</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <button class="button is-primary" type="button" id="api-token-create">{% trans "Create a token" %}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            {#- The active tokens by default, the inactive ones (expired or revoked) apart: their labels and counts from
+                user.api-tokens.js -#}
+            {% set tokens_tabs_label %}{% trans "Your tokens" %}{% endset %}
+            <div class="tabs is-hidden" id="api-tokens-tabs" data-selected="active">
+                <ul role="tablist" aria-label="{{ tokens_tabs_label|trim }}">
+                    <li class="is-active" data-filter="active"><a role="tab" href="#api-tokens-table" aria-selected="true"></a></li>
+                    <li data-filter="inactive"><a role="tab" href="#api-tokens-table" aria-selected="false"></a></li>
+                </ul>
+            </div>
+            <div class="table-container">
+            <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
+                <thead>
+                <tr>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Token" %}</th>
+                    <th>{% trans "Access" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th>{% trans "Created on (UTC)" %}</th>
+                    <th>{% trans "Expires on (UTC)" %}</th>
+                    <th>{% trans "Last used (UTC)" %}</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            </div>
+            <p class="is-hidden" id="api-tokens-empty">{% trans "No token yet." %}</p>
+            <p class="is-hidden" id="api-tokens-tab-empty"></p>
+
+            {#- Labels used by user.api-tokens.js -#}
+            <span class="is-hidden" id="api-token-labels"
+                  data-read="{% trans 'Read only' %}"
+                  data-write="{% trans 'Read and write' %}"
+                  data-active="{% trans 'Active' %}"
+                  data-revoked="{% trans 'Revoked' %}"
+                  data-expired="{% trans 'Expired' %}"
+                  data-never="{% trans 'Never' %}"
+                  data-oauth="{% trans 'Connected (OAuth)' %}"
+                  data-revoke="{% trans 'Revoke' %}"
+                  data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"
+                  data-tab-active="{% trans 'Active (%s)' %}"
+                  data-tab-inactive="{% trans 'Inactive (%s)' %}"
+                  data-empty-active="{% trans 'No active token.' %}"
+                  data-empty-inactive="{% trans 'No inactive token: the expired or revoked ones show here.' %}"></span>
+        </section>
+
+        {#- 5. What the user owns: links to it, read only -#}
+        <section class="box docs-section" id="owned">
+            <h2 class="title is-3"><span class="docs-step">5</span> {{ section_owned|trim }}</h2>
+            <div class="columns">
+                <div class="column">
+                    <h3 class="title is-5"><i class="fas fa-users has-text-info" aria-hidden="true"></i> {% trans "Teams" %} <span class="tag is-rounded">{{ teams|length }}</span></h3>
+                    <ul id="owned-teams">
+                        {% for team in teams %}
+                        <li><a href="/views/teams/{{ team.getId() }}/morale">{{ team.getName() }}</a></li>
+                        {% else %}
+                        <li class="has-text-grey">{% trans "No team yet." %} <a href="/views/teams">{% trans "My teams" %}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="column">
+                    <h3 class="title is-5"><i class="fas fa-sitemap has-text-info" aria-hidden="true"></i> {% trans "Departments" %} <span class="tag is-rounded">{{ organizations|length }}</span></h3>
+                    <ul id="owned-organizations">
+                        {% for organization in organizations %}
+                        <li><a href="/views/organizations/{{ organization.getId() }}/morale">{{ organization.getName() }}</a></li>
+                        {% else %}
+                        <li class="has-text-grey">{% trans "No department yet." %}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        {#- 6. Delete my account: what happens to the teams and departments, an export offered, the email typed to confirm -#}
+        <section class="box docs-section" id="delete-account">
+            <h2 class="title is-3 has-text-danger"><span class="docs-step">6</span> {{ section_delete|trim }}</h2>
+            <div class="content">
+                <p>{% trans "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone." %}</p>
+                {% if deletion.teams or deletion.organizations %}
+                <p>{% trans "Your teams and departments:" %}</p>
+                <ul id="delete-account-plan">
+                    {% for team in deletion.teams %}
+                    <li>
+                        <i class="fas fa-users" aria-hidden="true"></i> <strong>{{ team.name }}</strong>:
+                        {% if team.owners %}
+                        {% trans "kept, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
+                        {% else %}
+                        <span class="has-text-danger">{% trans "deleted, with its surveys, votes and comments." %}</span>
+                        <a href="/api/teams/{{ team.id }}/export" download="smileagile-team-{{ team.id }}.json">{% trans "Export it first" %}</a>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                    {% for organization in deletion.organizations %}
+                    <li>
+                        <i class="fas fa-sitemap" aria-hidden="true"></i> <strong>{{ organization.name }}</strong>:
+                        {% if organization.owners %}
+                        {% trans "kept, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
+                        {% else %}
+                        <span class="has-text-danger">{% trans "deleted; its teams stay with their owners." %}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+
+            <article class="message is-danger is-hidden" id="delete-account-error">
+                <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
+            </article>
+
+            <div class="field">
+                <label class="label" for="delete-account-email">{% trans "Type your email to confirm" %}</label>
+                <div class="control">
+                    <input class="input" type="email" id="delete-account-email" autocomplete="off" data-email="{{ user.getEmail()|lower }}">
+                </div>
+            </div>
+            <button class="button is-danger" type="button" id="delete-account-button" disabled
+                    data-confirm="{% trans 'Delete your account? It cannot be undone.' %}">{% trans "Delete my account" %}</button>
+        </section>
+    </div>
+</div>
+{% endblock %}
