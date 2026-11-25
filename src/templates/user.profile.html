@@ -139,8 +139,9 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
         <section class="box docs-section" id="sharing">
             <h2 class="title is-3"><span class="docs-step">2</span> {{ section_sharing|trim }}</h2>
             {% if user.isRestrictedEmail() %}
-            {#- A public domain: nobody to share with (the option can't be on: Users\Entity) -#}
+            {#- A public domain: nobody to share with (the option can't be on: Users\Entity), sent off -#}
             <p>{% trans "Your email's domain is a public one (Gmail, Outlook...): there's no colleague to share with." %}</p>
+            <input type="hidden" name="is_sharing_teams_with_peers" value="0"/>
             {% else %}
             <div class="field">
                 <label class="checkbox">
@@ -152,9 +153,7 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             </div>
             {% endif %}
             {#- Not used yet: hidden, its value kept as it is -#}
-            {% if user.getIsSharingTeamsAcrossOrg() %}
-            <input type="hidden" name="is_sharing_teams_across_org" value="1"/>
-            {% endif %}
+            <input type="hidden" name="is_sharing_teams_across_org" value="{{ user.getIsSharingTeamsAcrossOrg() ? 1 : 0 }}"/>
 
             {% if not user.isRestrictedEmail() %}
             <div class="buttons">
