@@ -81,9 +81,14 @@ class ApiTokens {
     render(tokens) {
         const tabs = $("#api-tokens-tabs");
         const selected = tabs.attr("data-selected") === "inactive" ? "inactive" : "active";
+        //--- By priority of renewal: the active ones expiring first on top; the inactive ones, the expired (renewable)
+        //--- before the revoked, the most recently expired first (the likeliest still used by an AI assistant)
+        const expiry = token => ApiTokens.time(token.expires_on);
         const split = {
-            active: tokens.filter(token => token.status === "active"),
-            inactive: tokens.filter(token => token.status !== "active")
+            active: tokens.filter(token => token.status === "active").sort((a, b) => expiry(a) - expiry(b)),
+            inactive: tokens.filter(token => token.status !== "active").sort((a, b) =>
+                (a.status === "expired" ? 0 : 1) - (b.status === "expired" ? 0 : 1)
+                || (a.status === "expired" ? expiry(b) - expiry(a) : ApiTokens.time(b.revoked_on) - ApiTokens.time(a.revoked_on)))
         };
         const shown = split[selected];
         const now = Date.now();
