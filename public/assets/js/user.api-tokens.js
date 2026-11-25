@@ -3,8 +3,9 @@
  *
  * The token value is only shown once, right after its creation. The active tokens by default, the inactive ones
  * (expired or revoked) in a second tab: split here, from each token's status. The ones expiring soon highlighted, the
- * ones expired in the last 30 days said above the tabs, each renewed in a click from the notice or its row (a new token,
- * the old one revoked); older, no Renew; an OAuth connection reconnected from its AI assistant instead.
+ * ones expired in the last 30 days said above the tabs; each renewed in a click (a new token, the old one revoked), an
+ * expiring one from its row, an expired one from the notice (its row: none); an OAuth connection reconnected from its AI
+ * assistant instead.
  *
  * @namespace Users
  */
@@ -123,10 +124,6 @@ class ApiTokens {
             if (token.status === "active" && expires - now <= EXPIRING_SOON_DAYS * DAY_MS) {
                 status = status.add($("<span>").addClass("tag is-warning").attr("title", token.expires_on + " UTC")
                     .text(that.label("expires-soon").replace("%s", ApiTokens.relative(expires, now))));
-                actions.append(that.renewAction(token));
-            }
-            //--- Expired recently (not revoked): renewed from its row too, as in the notice; older, no longer an attention
-            if (recentlyExpired(token)) {
                 actions.append(that.renewAction(token));
             }
             if (token.status === "active") {
