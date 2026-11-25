@@ -35,6 +35,10 @@ class Routes extends Abstracts
         $group->post('/users/current/tokens', ApiController::class . ':create')
             ->setArgument('permission', 'users.canUpdateOwn');
 
+        /* @uses ApiController::renew() */
+        $group->post('/users/current/tokens/{id:[0-9]+}/renew', ApiController::class . ':renew')
+            ->setArgument('permission', 'users.canUpdateOwn');
+
         /* @uses ApiController::revoke() */
         $group->delete('/users/current/tokens/{id:[0-9]+}', ApiController::class . ':revoke')
             ->setArgument('permission', 'users.canUpdateOwn');

@@ -378,6 +378,116 @@ class ApiTokenTest extends IntegrationTest
     }
 
     /**
+     * Test POST /users/current/tokens/{id}/renew, an active token: a new one, its name and access, its value shown once;
+     * the old one revoked (refused by /mcp), the new one usable
+     */
+    #[Test]
+    public function renewToken(): void
+    {
+        $old = json_decode((string) $this->getHttp()->post(self::URI, ['json' => ['name' => 'ApiTokenTest renew', 'scope' => 'write', 'expires_in_days' => 3]])->getBody(), true);
+
+        $response = $this->getHttp()->post(self::URI . '/' . $old['api_token_id'] . '/renew');
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $this->assertStringContainsString('no-store', $response->getHeaderLine('Cache-Control'));
+        $new = json_decode((string) $response->getBody(), true);
+
+        $this->assertNotEquals($old['api_token_id'], $new['api_token_id']);
+        $this->assertStringStartsWith(\ApiTokens\Entity::PREFIX, $new['token'], 'Its value, once');
+        $this->assertSame(['ApiTokenTest renew', 'write', 'active'], [$new['name'], $new['scope'], $new['status']]);
+        $this->assertGreaterThan(strtotime('+89 days'), strtotime($new['expires_on'] . ' UTC'), 'The default expiration, not the old one\'s');
+
+        $statuses = array_column(json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), 'status', 'api_token_id');
+        $this->assertEquals('revoked', $statuses[$old['api_token_id']]);
+        $this->assertEquals(StatusCodeInterface::STATUS_UNAUTHORIZED, $this->mcp($old['token'], $this->initializeMessage())->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $this->mcp($new['token'], $this->initializeMessage())->getStatusCode());
+
+        $this->getHttp()->delete(self::URI . '/' . $new['api_token_id']);
+    }
+
+    /**
+     * An expired token renewed: the old one revoked too (renewed, it no longer needs attention)
+     */
+    #[Test]
+    public function renewExpiredToken(): void
+    {
+        $old = $this->createOneToken('ApiTokenTest renew expired');
+        Env::getDb()->prepare('update api_token set expires_on = NOW() - INTERVAL 2 DAY where api_token_id = :id')
+            ->execute(['id' => $old['api_token_id']]);
+
+        $response = $this->getHttp()->post(self::URI . '/' . $old['api_token_id'] . '/renew');
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $new = json_decode((string) $response->getBody(), true);
+
+        $statuses = array_column(json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), 'status', 'api_token_id');
+        $this->assertEquals('revoked', $statuses[$old['api_token_id']], 'No longer "expired": its notice gone');
+        $this->assertEquals('active', $statuses[$new['api_token_id']]);
+
+        $this->getHttp()->delete(self::URI . '/' . $new['api_token_id']);
+    }
+
+    /**
+     * Refused: another user's token (404, as the revoke), a revoked one, an OAuth connection (422: reconnected from its
+     * assistant)
+     */
+    #[Test]
+    public function renewRefused(): void
+    {
+        $client = $this->client();
+        $other = ['headers' => ['Cookie' => 'token=' . $this->loginJwt(self::USER_2)]];
+
+        $token = $this->createOneToken('ApiTokenTest renew refused');
+        $this->assertEquals(StatusCodeInterface::STATUS_NOT_FOUND, $client->post(self::URI . '/' . $token['api_token_id'] . '/renew', $other)->getStatusCode(), "Another user's");
+
+        $this->getHttp()->delete(self::URI . '/' . $token['api_token_id']);
+        $own = ['headers' => ['Cookie' => 'token=' . $this->loginJwt((int) $this->userId)]];
+        $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $client->post(self::URI . '/' . $token['api_token_id'] . '/renew', $own)->getStatusCode(), 'Revoked');
+
+        //--- An OAuth connection: no token to copy
+        $db = Env::getDb();
+        $clientId = 'apitokentest-renew-' . bin2hex(random_bytes(4));
+        $db->prepare('insert into oauth_client (client_id, name, redirect_uris, created_ip) values (?, ?, ?, ?)')
+            ->execute([$clientId, 'ApiTokenTest', '["https://example.test/cb"]', '127.0.0.1']);
+        try {
+            $consent = (new \ApiTokens\Mapper($db))->consent((int) $this->userId, $clientId, 'ApiTokenTest OAuth', 'read');
+            $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $client->post(self::URI . '/' . $consent . '/renew', $own)->getStatusCode(), 'OAuth');
+        } finally {
+            $db->prepare('delete from api_token where oauth_client_id = ?')->execute([$clientId]);
+            $db->prepare('delete from oauth_client where client_id = ?')->execute([$clientId]);
+        }
+    }
+
+    /**
+     * The active tokens' limit: an expired token renewed while the limit is reached, refused (422), nothing changed
+     * (the transaction rolled back: the old one not revoked)
+     */
+    #[Test]
+    public function renewOverTheLimit(): void
+    {
+        $expired = $this->createOneToken('ApiTokenTest renew limit expired');
+        Env::getDb()->prepare('update api_token set expires_on = NOW() - INTERVAL 1 DAY where api_token_id = :id')
+            ->execute(['id' => $expired['api_token_id']]);
+
+        $created = [];
+        $mapper = new \ApiTokens\Mapper(Env::getDb());
+        try {
+            while ($mapper->countActiveByUserId((int) $this->userId) < \ApiTokens\ApiController::MAX_ACTIVE_TOKENS) {
+                $created[] = $this->createOneToken('ApiTokenTest renew limit ' . count($created))['api_token_id'];
+            }
+
+            $own = ['headers' => ['Cookie' => 'token=' . $this->loginJwt((int) $this->userId)]];
+            $response = $this->client()->post(self::URI . '/' . $expired['api_token_id'] . '/renew', $own);
+            $this->assertEquals(StatusCodeInterface::STATUS_UNPROCESSABLE_ENTITY, $response->getStatusCode());
+
+            $statuses = array_column(json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), 'status', 'api_token_id');
+            $this->assertEquals('expired', $statuses[$expired['api_token_id']], 'Rolled back: not revoked');
+        } finally {
+            foreach ($created as $id) {
+                $this->getHttp()->delete(self::URI . '/' . $id);
+            }
+        }
+    }
+
+    /**
      * Create a token for the current user
      *
      * @param string $name

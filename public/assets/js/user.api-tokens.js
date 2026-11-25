@@ -2,11 +2,19 @@
  * Personal access tokens of the logged in user, for the MCP server
  *
  * The token value is only shown once, right after its creation. The active tokens by default, the inactive ones
- * (expired or revoked) in a second tab: split here, from each token's status.
+ * (expired or revoked) in a second tab: split here, from each token's status. The ones expiring soon highlighted, the
+ * ones expired recently said above the tabs: renewed in a click (a new token, the old one revoked), an OAuth connection
+ * reconnected from its AI assistant instead.
  *
  * @namespace Users
  */
 const API_TOKENS_URL = "/api/users/current/tokens";
+
+/** An active token expiring within these days: highlighted, Renew offered */
+const EXPIRING_SOON_DAYS = 7;
+/** A token expired within these days, not renewed: a notice above the tabs */
+const RECENTLY_EXPIRED_DAYS = 30;
+const DAY_MS = 86400000;
 
 class ApiTokens {
 
@@ -74,6 +82,8 @@ class ApiTokens {
             inactive: tokens.filter(token => token.status !== "active")
         };
         const shown = split[selected];
+        const now = Date.now();
+        this.renderExpired(tokens.filter(token => token.status === "expired" && now - ApiTokens.time(token.expires_on) <= RECENTLY_EXPIRED_DAYS * DAY_MS));
 
         //--- No token at all: no tab; else a tab per status, its count
         tabs.toggleClass("is-hidden", tokens.length === 0);
@@ -93,10 +103,17 @@ class ApiTokens {
 
         const tbody = $("#api-tokens-table tbody").empty();
         shown.forEach(function (token) {
-            const status = $("<span>").addClass("tag").text(that.label(token.status))
+            let status = $("<span>").addClass("tag").text(that.label(token.status))
                 .addClass(token.status === "active" ? "is-success" : ""); // a plain tag: is-light alone is unreadable in the dark theme
 
             const actions = $("<td>");
+            //--- Expiring soon: said, its Renew (an OAuth connection: reconnected from its assistant)
+            const expires = ApiTokens.time(token.expires_on);
+            if (token.status === "active" && expires - now <= EXPIRING_SOON_DAYS * DAY_MS) {
+                status = status.add($("<span>").addClass("tag is-warning ml-1").attr("title", token.expires_on + " UTC")
+                    .text(that.label("expires-soon").replace("%s", ApiTokens.relative(expires, now))));
+                actions.append(that.renewAction(token)).append(" ");
+            }
             if (token.status === "active") {
                 $("<button>").addClass("button is-small is-danger is-outlined").attr("type", "button")
                     .text(that.label("revoke"))
@@ -120,6 +137,97 @@ class ApiTokens {
                 .append(actions)
                 .appendTo(tbody);
         });
+    }
+
+    /**
+     * The tokens expired recently, not renewed: a notice, each with its Renew (or the reconnect hint)
+     *
+     * @param {Object[]} expired
+     */
+    renderExpired(expired) {
+        const notice = $("#api-tokens-expired").toggleClass("is-hidden", expired.length === 0);
+        const list = notice.find("ul").empty();
+        const now = Date.now();
+        const that = this;
+        expired.forEach(function (token) {
+            //--- .text(): the names come from the users, never as HTML
+            $("<li>").addClass("mb-1")
+                .append($("<strong>").text(token.name)).append(" ")
+                .append($("<span>").attr("title", token.expires_on + " UTC")
+                    .text(that.label("expired-ago").replace("%s", ApiTokens.relative(ApiTokens.time(token.expires_on), now))))
+                .append(" ").append(that.renewAction(token))
+                .appendTo(list);
+        });
+    }
+
+    /**
+     * Renew a token: its button; an OAuth connection, the reconnect hint (no token to copy)
+     *
+     * @param {Object} token
+     * @returns jQuery
+     */
+    renewAction(token) {
+        if (token.is_oauth) {
+            return $("<span>").addClass("is-size-7").text(this.label("reconnect"));
+        }
+        return $("<button>").addClass("button is-small is-warning").attr("type", "button")
+            .text(this.label("renew"))
+            .click(function () {
+                new ApiTokens().renew(token.api_token_id, $(this));
+            });
+    }
+
+    /**
+     * Renew a token, once confirmed: the new one's value shown once, as a creation (POST …/{id}/renew: the old one
+     * revoked, in one transaction)
+     *
+     * @param {number} id
+     * @param button jQuery
+     */
+    renew(id, button) {
+        if (!window.confirm(this.label("renew-confirm"))) {
+            return;
+        }
+        $(".notification[id^='api-token-']").hide();
+        button.addClass("is-loading").prop("disabled", true);
+
+        $.ajax({
+            url: API_TOKENS_URL + "/" + encodeURIComponent(id) + "/renew",
+            type: "POST",
+            contentType: "application/json; charset=utf-8"
+        }).done(function (token) {
+            $("#api-token-value").val(token.token);
+            $("#api-token-created").removeClass("is-hidden").show();
+            new Main().scrollTo($("#api-token-created"));
+            new ApiTokens().load("active");
+        }).fail(function (jqXHR) {
+            const tooMany = jqXHR.status === 422 && (jqXHR.responseText || "").indexOf("Too many") !== -1;
+            $(tooMany ? "#api-token-error-422" : "#api-token-error").removeClass("is-hidden").show();
+            button.removeClass("is-loading").prop("disabled", false);
+        });
+    }
+
+    /**
+     * @param {string} date The API's, UTC: "2026-11-25 14:00:00"
+     * @returns {number} Its time (ms)
+     */
+    static time(date) {
+        return new Date(String(date).replace(" ", "T") + "Z").getTime();
+    }
+
+    /**
+     * A time relative to now, in the page's language (dates.js), f.e. "in 3 days", "2 days ago"
+     *
+     * @param {number} time
+     * @param {number} now
+     * @returns {string}
+     */
+    static relative(time, now) {
+        if (window.Intl && Intl.RelativeTimeFormat && typeof RelativeDates !== "undefined") {
+            const format = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined, { numeric: "auto" });
+            return RelativeDates.format(format, new Date(time), new Date(now));
+        }
+        return new Date(time).toISOString().slice(0, 10);
     }
 
     create() {

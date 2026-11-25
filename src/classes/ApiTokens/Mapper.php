@@ -12,6 +12,7 @@ namespace ApiTokens;
 use Core\Exception\NotFound;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use Core\Exception\Unprocessable;
 
 /**
  * Class Mapper
@@ -283,6 +284,39 @@ class Mapper extends \Core\Mapper
         $stmt->execute(['user_id' => $userId]);
 
         return $stmt->rowCount();
+    }
+
+    /**
+     * Renew a token of a user, in a transaction: the old one revoked (active or expired: renewed, it no longer needs
+     * attention), a new one with its name and access, the default expiration; the active tokens' limit checked once the
+     * old one is revoked
+     *
+     * @param Entity $token The old one, its user's: not revoked, not an OAuth connection (the caller checks)
+     * @param int $maxActive The active tokens' limit
+     *
+     * @return array{entity: Entity, token: string} The new one, its value (shown only once)
+     *
+     * @throws Unprocessable The limit reached
+     * @throws Runtime
+     * @throws Range
+     * @throws \Random\RandomException
+     */
+    public function renew(Entity $token, int $maxActive): array
+    {
+        $this->db->beginTransaction();
+        try {
+            $this->revoke($token->getId(), $token->getUserId());
+            if ($this->countActiveByUserId($token->getUserId()) >= $maxActive) {
+                throw new Unprocessable("Too many active tokens: $maxActive maximum, revoke one first");
+            }
+            $renewed = $this->create($token->getUserId(), $token->getName(), $token->getScope(), Entity::DEFAULT_EXPIRATION_DAYS);
+            $this->db->commit();
+        } catch (\Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+
+        return $renewed;
     }
 
     /**
