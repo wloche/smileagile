@@ -38,6 +38,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     /** Hashing algorithm */
     private const string HASHING_ALGORITHM = 'sha256';
 
+    /** The app's languages, a profile's (My Profile, the footer's switch); the vote page's others: the voters' only */
+    public const array LANGUAGES = ['en-US', 'fr-FR'];
+
     /** The themes a user can pick (the footer's switch); none: the system's */
     public const array THEMES = ['dark', 'light'];
 
