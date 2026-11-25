@@ -22,7 +22,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  * Class Session
  *
  * Signs a user in, whatever the way in (password, social login): the login cookie (our JWT, SameSite=strict), the
- * user's language, `connected_on`.
+ * user's language, their theme (if they picked one), `connected_on`.
  *
  * The caller checks first that the user may sign in: email validated, account active.
  *
@@ -67,6 +67,20 @@ final class Session
             //--- The user's language, for this request and the next ones
             Locale::setLocale(Locale::parseHttpAcceptLanguage($user->getLanguage()));
             $response = Localization::setCookie($user->getLanguage())->addToResponse($response);
+
+            //--- The theme kept in their profile, picked in another browser; none: this browser's, if any
+            if ($user->getTheme() !== null) {
+                $response = (new SetCookie(
+                    'theme',
+                    $user->getTheme(),
+                    time() + Settings::getInstance()->jwt->expiration,
+                    '/',
+                    '',
+                    Env::isProd(),
+                    true,
+                    'strict'
+                ))->addToResponse($response);
+            }
         } catch (InvalidArgumentException $e) {
             throw new RuntimeException('Cannot set the cookie: ' . $e->getMessage());
         }
