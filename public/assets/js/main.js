@@ -124,11 +124,34 @@ class Main {
                 });
         }
 
-        $('#theme').click(
-            function () {
-                new Main().setTheme($("html").attr("data-theme") === "dark" ? "light" : "dark");
+        //--- Light, Dark or System: a radio group, a click or the arrow keys (the current one focusable, as a radio)
+        const choices = $("#theme [data-theme-choice]");
+        choices.click(function () {
+            new Main().setTheme($(this).attr("data-theme-choice"));
+        });
+        choices.keydown(function (event) {
+            const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
+            if (!step) {
+                return;
             }
-        );
+            event.preventDefault();
+            const next = choices.eq((choices.index(this) + step + choices.length) % choices.length);
+            next.trigger("focus");
+            new Main().setTheme(next.attr("data-theme-choice"));
+        });
+    }
+
+    /**
+     * The theme's switch: its choice checked (highlighted, focusable), the others not
+     *
+     * @param {string} choice "light", "dark" or "system"
+     */
+    static checkTheme(choice) {
+        $("#theme [data-theme-choice]").each(function () {
+            const checked = $(this).attr("data-theme-choice") === choice;
+            $(this).attr("aria-checked", checked ? "true" : "false")
+                .attr("tabindex", checked ? 0 : -1);
+        });
     }
 
     /**
@@ -142,14 +165,23 @@ class Main {
     }
 
     /**
-     * The user's choice: shown, and kept (the theme cookie); the system's theme is no longer followed
+     * The user's choice: shown, and kept (the theme cookie; signed in, the profile: Users\ApiController); System, the
+     * device's theme, followed when it changes (an empty theme)
      *
-     * @param {string} theme "dark" or "light"
+     * @param {string} choice "dark", "light" or "system"
      */
-    setTheme(theme) {
-        theme = (theme == "dark") ? "dark" : "light";
-        $("html").removeAttr("data-theme-system");
-        Main.showTheme(theme);
+    setTheme(choice) {
+        let theme;
+        if (choice === "system") {
+            $("html").attr("data-theme-system", "");
+            Main.showTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            theme = "";
+        } else {
+            theme = (choice == "dark") ? "dark" : "light";
+            $("html").removeAttr("data-theme-system");
+            Main.showTheme(theme);
+        }
+        Main.checkTheme(choice === "system" ? "system" : theme);
 
         let jqxhr = $.ajax({
             url: "/api/users/current",
