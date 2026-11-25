@@ -21,6 +21,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Changed
 - [#1073]: My Profile on its own page: a section each (profile, sharing, sign-in, AI assistants, my teams and departments, the account's deletion), a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
+- [#1072]: Users administration: the users in tabs with their counts (awaiting activation first, auto-activated to confirm, active, inactive), a row each (the domain, how they sign in, the roles, the activity, what they own), its actions confirmed first, a search; the tab and the search in the address | UI, UX, users
 - [#1074]: Users administration, a user's page: a header (the domain, how they sign in, their state), the actions confirmed first, the roles described, the activity, the profile read only, the deletion apart once inactive; back to the users' page as it was left | UI, UX, users
 
 ### Fixed
@@ -1040,6 +1041,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1072]: https://github.com/wloche/team_happiness_service/issues/1072
 [#1074]: https://github.com/wloche/team_happiness_service/issues/1074
 [#1073]: https://github.com/wloche/team_happiness_service/issues/1073
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
