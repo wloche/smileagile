@@ -25,7 +25,7 @@ use Tests\Core\IntegrationTest;
 class NavbarTest extends IntegrationTest
 {
 
-    /** @var int The first administrator (the demo data's owner) */
+    /** @var int The first administrator (USERS.ADMIN) */
     private const ADMIN = 1;
 
     /** @var list<string> The public pages moved to the footer when signed in */
@@ -56,7 +56,8 @@ class NavbarTest extends IntegrationTest
             $this->assertStringNotContainsString('href="' . $path . '"', self::navbar($page), "Not in the navbar: $path");
             $this->assertStringContainsString('href="' . $path . '"', self::footer($page), "The footer: $path");
         }
-        foreach (['/views/guest/documentation', '/views/teams', '/views/organizations', '/views/users'] as $path) {
+        //--- Documentation, and an administrator's Users (My teams, My departments: their owners', not in every database)
+        foreach (['/views/guest/documentation', '/views/users'] as $path) {
             $this->assertStringContainsString('href="' . $path . '"', self::navbar($page), "The navbar: $path");
         }
     }
