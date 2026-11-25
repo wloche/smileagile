@@ -49,7 +49,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '24');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '25');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -61,6 +61,7 @@ CREATE TABLE `team_happiness`.`user` (
                                            `middlename` VARCHAR(255),
                                            `lastname` VARCHAR(255) NOT NULL,
                                            `language` VARCHAR(5),
+                                           `theme` ENUM('dark', 'light'),
                                            `plan` VARCHAR(20) NOT NULL DEFAULT 'trial',
                                            `plan_expires` date,
                                            `is_sharing_teams_with_peers` BOOLEAN NOT NULL DEFAULT false,
