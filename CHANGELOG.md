@@ -25,7 +25,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1175]: MCP: Gemini through Antigravity (its CLI `agy`), tested with a personal access token and with OAuth; its setup in the AI assistants' step-by-step page | MCP, documentation
 - [#1228]: Users: the theme picked (dark, light) kept in the profile, set again at sign-in in another browser; signed out, the browser's only, as before | users, UI
 - [#1272]: My Profile, AI assistants: a token expiring within 7 days highlighted, one expired in the last 30 days said, each renewed in a click; no deletion | UX, users, MCP
-- [#1269]: Users: the theme back to the device's (System), beside Light and Dark, three small icons in the menu; picked signed out, kept at sign-in | users, UI
+- [#1269]: Users: adding an option to reset the theme back to the device's (System); picked signed out, kept at sign-in | users, UI
 
 ### Changed
 - [#1073]: My Profile on its own page: a section each, a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
