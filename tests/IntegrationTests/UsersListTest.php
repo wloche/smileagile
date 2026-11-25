@@ -73,6 +73,7 @@ class UsersListTest extends IntegrationTest
         foreach ($states as $name => [$validated, $active, $validatedOn, $role, $auto]) {
             $user = (new \Users\Mapper($db))->save(new \Users\Entity([
                 'email' => self::PREFIX . $name . '@acme-list.example', 'firstname' => 'List', 'lastname' => $name,
+                'middlename' => $name === 'active' ? 'Middlelisted' : '',
             ]));
             self::$ids[$name] = $user->getId();
             //--- The oldest first: a day apart
@@ -141,6 +142,12 @@ class UsersListTest extends IntegrationTest
         $this->assertStringContainsString('href="/views/users?tab=active&amp;q=' . self::PREFIX . 'deactivated"', $page, 'The tabs keep the search');
         $this->assertStringContainsString('<input type="hidden" name="tab" value="inactive"/>', $page, 'The search keeps the tab');
         $this->assertStringContainsString('/views/users/' . self::$ids['deactivated'] . '?back_url=' . rawurlencode('/views/users?tab=inactive&q=' . self::PREFIX . 'deactivated'), $page, "The way back");
+
+        //--- A middle name: shown on its card, so a match by it is seen
+        $byMiddle = self::page('?tab=active&q=middlelisted');
+        $this->assertSame([self::$ids['active']], self::rows($byMiddle));
+        $this->assertStringContainsString('>List Middlelisted active</a>', self::row($byMiddle, 'active'), 'The full name shown');
+        $this->assertStringContainsString('>List pending-old</a>', self::row(self::page('?q=' . self::PREFIX), 'pending-old'), 'No middle name: no gap');
 
         $none = self::page('?q=' . self::PREFIX . 'nobody');
         $this->assertStringContainsString('id="users-empty"', $none);

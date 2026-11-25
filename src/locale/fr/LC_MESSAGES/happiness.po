@@ -3174,8 +3174,8 @@ msgstr "Activer les nouveaux comptes, confirmer ceux activés automatiquement, d
 msgid "This account can't be activated yet: open it to give it a role, or to send it the validation email."
 msgstr "Ce compte ne peut pas encore être activé : ouvre-le pour lui donner un rôle, ou pour lui envoyer le courriel de validation."
 
-msgid "Search a name, an email, a domain"
-msgstr "Chercher un nom, un courriel, un domaine"
+msgid "Search a name or an email"
+msgstr "Chercher un nom ou un courriel"
 
 msgid "Search"
 msgstr "Chercher"

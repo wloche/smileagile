@@ -70,9 +70,9 @@ for the site administrators -#}
 </article>
 {% endif %}
 
-{#- The search: the names, the email, its domain; the tab kept -#}
+{#- The search: the names, the email (its domain with it); the tab kept -#}
 {% set tab = listing.tab %}
-{% set search_label %}{% trans "Search a name, an email, a domain" %}{% endset %}
+{% set search_label %}{% trans "Search a name or an email" %}{% endset %}
 <form method="get" action="/views/users" class="field has-addons mb-4" id="users-search" role="search">
     <input type="hidden" name="tab" value="{{ tab }}"/>
     <div class="control is-expanded has-icons-left">
@@ -115,9 +115,10 @@ for the site administrators -#}
     {% set user = row.user %}
     <article class="box user-row{% if updated_user == user.getId() %} is-selected{% endif %}" id="user-{{ user.getId() }}" data-user-id="{{ user.getId() }}">
         <div class="columns is-vcentered">
-            {#- Who: the name, the email, its domain, how they sign in -#}
+            {#- Who: the full name (the middle one too: the search finds what's shown), the email, its domain, how they
+                sign in -#}
             <div class="column is-4-desktop">
-                <p class="title is-5 mb-1"><a href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{{ user.getFirstName() }} {{ user.getLastName() }}</a></p>
+                <p class="title is-5 mb-1"><a href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{{ [user.getFirstName(), user.getMiddleName(), user.getLastName()]|filter(name => name)|join(' ') }}</a></p>
                 <p class="is-size-7 mb-2 user-row-email">{{ user.getEmail() }}</p>
                 <div class="tags">
                     {% if user.isRestrictedEmail() %}
