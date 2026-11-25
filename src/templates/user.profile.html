@@ -54,7 +54,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
         </nav>
     </div>
 
-    <div class="column">
+    {#- docs-content: may shrink below its widest content (a table scrolls in its container, not the page) -#}
+    <div class="column docs-content">
         {#- The jump links (a phone, a tablet) -#}
         <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
             {% for section in sections %}
@@ -62,7 +63,9 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             {% endfor %}
         </nav>
 
-        {#- 1 and 2, one form: saved together, as before (user.js: PUT /api/users/current) -#}
+        {#- 1 and 2, one form (PUT /api/users/current): each Save saves its own section, the other one as loaded
+            (user.js) -#}
+        {% set saved %}{% trans "Saved." %}{% endset %}
         <form name="user" id="user">
         <section class="box docs-section" id="profile">
             <h2 class="title is-3"><span class="docs-step">1</span> {{ section_profile|trim }}</h2>
@@ -127,28 +130,38 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 {% endif %}
             </p>
 
-            <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+            <div class="buttons">
+                <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+                <span class="has-text-success is-hidden user-saved" aria-live="polite">{{ saved|trim }}</span>
+            </div>
         </section>
 
         <section class="box docs-section" id="sharing">
             <h2 class="title is-3"><span class="docs-step">2</span> {{ section_sharing|trim }}</h2>
             {% if user.isRestrictedEmail() %}
+            {#- A public domain: nobody to share with (the option can't be on: Users\Entity) -#}
             <p>{% trans "Your email's domain is a public one (Gmail, Outlook...): there's no colleague to share with." %}</p>
-            {% endif %}
+            {% else %}
             <div class="field">
                 <label class="checkbox">
-                    <input {% if user.isRestrictedEmail() %}disabled{% endif %} name="is_sharing_teams_with_peers" type="checkbox" value="1" {% if user.getIsSharingTeamsWithPeers() %} checked {% endif %}/>
+                    <input name="is_sharing_teams_with_peers" type="checkbox" value="1" {% if user.getIsSharingTeamsWithPeers() %} checked {% endif %}/>
                     {% trans "My colleagues see my teams and can join them" %}
                 </label>
                 {% set domain_format %}{% trans "The colleagues signed up with an email @%s: they find your teams in their Teammates tab, and can join them as co-owners." %}{% endset %}
                 <p class="help">{{ domain_format|trim|format(user.getDomainName()) }}</p>
             </div>
+            {% endif %}
             {#- Not used yet: hidden, its value kept as it is -#}
             {% if user.getIsSharingTeamsAcrossOrg() %}
             <input type="hidden" name="is_sharing_teams_across_org" value="1"/>
             {% endif %}
 
-            <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+            {% if not user.isRestrictedEmail() %}
+            <div class="buttons">
+                <button class="button is-primary user-submit" type="button">{% trans "Save" %}</button>
+                <span class="has-text-success is-hidden user-saved" aria-live="polite">{{ saved|trim }}</span>
+            </div>
+            {% endif %}
         </section>
         </form>
 

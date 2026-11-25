@@ -19,10 +19,16 @@ class User {
             }
         });
 
-        //--- My Profile: a Save button per section (user.profile.html), the whole form saved
-        $("#button-submit, .user-submit").click(
+        $("#button-submit").click(
             function () {
                 new User().submit();
+            }
+        );
+        //--- My Profile (user.profile.html): a Save per section, saving its own fields only
+        User.loaded = this.serializedArrayToObject($("#user").serializeArray());
+        $(".user-submit").click(
+            function () {
+                new User().submitSection($(this).closest("section"), $(this));
             }
         );
 
@@ -134,6 +140,51 @@ class User {
                 new Main().scrollTo($("#update-error"));
             }
             new User().enableButtons();
+        });
+    }
+
+    /**
+     * My Profile: a section saved, its fields as they are, the other one's as loaded (the API takes the whole profile:
+     * an unsaved change elsewhere isn't saved with it); the page kept, "Saved." said; its language changed: reloaded
+     *
+     * @param section jQuery Its <section>
+     * @param button jQuery Its Save
+     */
+    submitSection(section, button) {
+        if (section.find(".input.is-danger").length) {
+            section.find(".input.is-danger").first().focus();
+            return;
+        }
+        this.resetNotifications();
+
+        //--- The loaded profile, this section's fields replaced: an unticked checkbox is sent as nothing (off)
+        const data = Object.assign({}, User.loaded);
+        section.find(":input[name]").each(function () {
+            delete data[this.name.replace("[]", "")];
+        });
+        Object.assign(data, this.serializedArrayToObject(section.find(":input[name]").serializeArray()));
+
+        button.addClass("is-loading").prop("disabled", true);
+        $.ajax({
+            url: "/api/users/current",
+            type: "PUT",
+            data: JSON.stringify(data),
+            contentType: "application/json; charset=utf-8"
+        }).done(function () {
+            const languageChanged = data.language !== User.loaded.language;
+            User.loaded = data;
+            if (languageChanged) {
+                window.location.reload();
+                return;
+            }
+            const saved = section.find(".user-saved").removeClass("is-hidden");
+            setTimeout(function () {
+                saved.addClass("is-hidden");
+            }, 3000);
+        }).fail(function (jqXHR) {
+            new Main().scrollTo($(jqXHR.status == 409 ? "#update-409" : "#update-error"));
+        }).always(function () {
+            button.removeClass("is-loading").prop("disabled", false);
         });
     }
 

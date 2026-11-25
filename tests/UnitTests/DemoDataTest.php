@@ -102,8 +102,12 @@ class DemoDataTest extends UnitTest
         $this->assertLessThan(strpos($sql, 'update setting set value = 24'), strrpos($sql, 'source '));
         $this->assertStringNotContainsString('insert into', $sql, 'No data of its own: the script');
 
+        //--- A new install at the latest upgrade's version (24, or a later one's)
         $install = (string) file_get_contents(self::ROOT . '/scripts/database/database.sql');
-        $this->assertStringContainsString("('database', 'version', '24')", $install);
+        $upgrades = glob(self::ROOT . '/scripts/database/upgrades/upgrade-*.sql') ?: [];
+        $latest = (int) preg_replace('/\D/', '', basename((string) end($upgrades)));
+        $this->assertGreaterThanOrEqual(24, $latest);
+        $this->assertStringContainsString("('database', 'version', '$latest')", $install);
         $this->assertGreaterThan(strpos($install, 'source ' . self::SCRIPTS[3]), strpos($install, 'source ' . self::REVIEW), 'After the demo it copies');
     }
 

@@ -33757,17 +33757,22 @@ html:has(.docs-nav) {
   margin-top: 1.5rem;
 }
 
+/* A page's content column beside its table of contents (f.e. My Profile): may shrink below its widest content, a wide
+   table scrolling in its own container (.table-container), not the page */
+.column.docs-content {
+  min-width: 0;
+}
+
 .content .docs-tabs ul {
   margin: 0;
 }
 
-@media screen and (max-width: 768px) {
-  /* Every client in sight on a phone: the tabs on several lines, not scrolled */
-  .docs-tabs ul {
-    flex-wrap: wrap;
-    flex-shrink: 1;
-  }
+/* Every client in sight: the tabs on several lines when they don't fit, not scrolled (Bulma hides the scrollbar) */
+.docs-tabs ul {
+  flex-wrap: wrap;
+  flex-shrink: 1;
 }
+
 .docs-code-wrapper {
   position: relative;
 }

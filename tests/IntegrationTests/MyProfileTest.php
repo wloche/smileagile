@@ -93,6 +93,22 @@ class MyProfileTest extends IntegrationTest
     }
 
     /**
+     * A public email domain: nobody to share with, the message only (no option, no Save)
+     */
+    #[Test]
+    public function aPublicDomainHasNobodyToShareWith(): void
+    {
+        $user = self::createUser('public', '@gmail.com');
+        $page = self::page('/views/users/current', $user->getId());
+        $sharing = substr($page, (int) strpos($page, 'id="sharing"'), (int) strpos($page, 'id="connected-accounts"') - (int) strpos($page, 'id="sharing"'));
+
+        $this->assertStringContainsString("there's no colleague to share with", $sharing);
+        $this->assertStringNotContainsString('type="checkbox"', $sharing);
+        $this->assertStringNotContainsString('user-submit', $sharing, 'Nothing to save');
+        $this->assertStringNotContainsString('is_sharing_teams_with_peers', $sharing, 'Nothing sent: it can\'t be on (Users\Entity)');
+    }
+
+    /**
      * An administrator's view of a user: its controls, none of My Profile's sections
      */
     #[Test]
@@ -112,15 +128,16 @@ class MyProfileTest extends IntegrationTest
      * An active Scrum Master, signed in once (its last sign-in shown)
      *
      * @param string $name
+     * @param string $domain A company's by default
      *
      * @return \Users\Entity
      */
-    private static function createUser(string $name): \Users\Entity
+    private static function createUser(string $name, string $domain = '@acme.example'): \Users\Entity
     {
         $db = Env::getDb();
         $mapper = new \Users\Mapper($db);
         $user = $mapper->save(new \Users\Entity([
-            'email' => self::PREFIX . $name . '@acme.example', 'firstname' => 'Profile', 'lastname' => $name,
+            'email' => self::PREFIX . $name . $domain, 'firstname' => 'Profile', 'lastname' => $name,
         ]));
         $user = (new \Users\Activation($db))->autoActivate($user);
 
