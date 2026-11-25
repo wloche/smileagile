@@ -191,9 +191,19 @@ class ViewsController extends \Core\Controller\Views
     public function getAll(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entities) {
+            throw new Runtime('\Users\Entities expected, got ' . get_debug_type($resource));
+        }
+        //--- The tab and the search in the address: kept by the user's page's way back (user.html)
+        $search = trim((string) \Core\Request::getQueryParam($request, 'q'));
+        $listing = (new Listing($this->getModule('db')))
+            ->list($resource, \Core\Request::getQueryParam($request, 'tab'), $search);
+
         $this->getModule('view')->render($response, 'users.html', [
             'page_title'   => _('Users administration'),
-            'users'        => $resource,
+            'listing'      => $listing,
+            'search'       => $search,
+            'all_roles'    => \Auth\Acl::getRoleLabels(),
             'updated_user' => \Core\Request::getQueryParam($request, 'updated_user', \Core\Request::TYPE_INT, null),
             'deleted_user' => \Core\Request::getQueryParam($request, 'deleted_user', \Core\Request::TYPE_INT, null),
             //--- Shown to the site administrators only (users.html): its reset is theirs

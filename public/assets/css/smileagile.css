@@ -35037,6 +35037,16 @@ html:has(.docs-nav) {
   gap: 0.35rem;
 }
 
+/* The users' administration (users.html): a row updated, or opened from an email's link (#user-<id>), outlined; a
+   long email wrapped */
+.user-row.is-selected, .user-row:target {
+  box-shadow: 0 0 0 2px var(--bulma-primary);
+}
+
+.user-row-email {
+  overflow-wrap: anywhere;
+}
+
 .content blockquote.is-primary {
   background-color: var(--bulma-primary-light);
   border-color: var(--bulma-primary);
