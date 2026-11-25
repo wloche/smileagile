@@ -19,10 +19,18 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.10.x] - 2026-11-24
 Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89)
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
+> - [#1265]: Epic: Rebranding the users' pages (the list, a user's page, My Profile)
 
 ### Added
 - [#1175]: MCP: Gemini through Antigravity (its CLI `agy`), tested with a personal access token and with OAuth; its setup in the AI assistants' step-by-step page | MCP, documentation
 - [#1228]: Users: the theme picked (dark, light) kept in the profile, set again at sign-in in another browser; signed out, the browser's only, as before | users, UI
+
+### Changed
+- [#1073]: My Profile on its own page: a section each (profile, sharing, sign-in, AI assistants, my teams and departments, the account's deletion), a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
+
+### Fixed
+- [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
+- [#1073]: My Profile: a language changed switches the pages at once, not at the next sign-in | bug, users
 
 ## [1.9.x] - 2026-11-24
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
@@ -1039,7 +1047,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
-[#1228]: https://github.com/wloche/team_happiness_service/issues/1228
+[#1265]: https://github.com/wloche/team_happiness_service/issues/1265
+[#1262]: https://github.com/wloche/team_happiness_service/issues/1262
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251
 [#1248]: https://github.com/wloche/team_happiness_service/issues/1248
@@ -1050,6 +1059,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1235]: https://github.com/wloche/team_happiness_service/issues/1235
 [#1233]: https://github.com/wloche/team_happiness_service/issues/1233
 [#1230]: https://github.com/wloche/team_happiness_service/issues/1230
+[#1228]: https://github.com/wloche/team_happiness_service/issues/1228
 [#1217]: https://github.com/wloche/team_happiness_service/issues/1217
 [#1215]: https://github.com/wloche/team_happiness_service/issues/1215
 [#1210]: https://github.com/wloche/team_happiness_service/issues/1210
@@ -1111,6 +1121,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1085]: https://github.com/wloche/team_happiness_service/issues/1085
 [#1081]: https://github.com/wloche/team_happiness_service/issues/1081
 [#1078]: https://github.com/wloche/team_happiness_service/issues/1078
+[#1073]: https://github.com/wloche/team_happiness_service/issues/1073
 [#1071]: https://github.com/wloche/team_happiness_service/issues/1071
 [#1070]: https://github.com/wloche/team_happiness_service/issues/1070
 [#1069]: https://github.com/wloche/team_happiness_service/issues/1069
