@@ -35,6 +35,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Fixed
 - [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
 - [#1073]: My Profile: a language changed switches the pages at once, not at the next sign-in | bug, users
+- [#1274]: Delete my account, a user's deletion: the plan in the future tense ("will be deleted"), not as already done | bug, UX, users
 
 ## [1.9.x] - 2026-11-24
 Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
@@ -1051,6 +1052,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1274]: https://github.com/wloche/team_happiness_service/issues/1274
 [#1272]: https://github.com/wloche/team_happiness_service/issues/1272
 [#1265]: https://github.com/wloche/team_happiness_service/issues/1265
 [#1262]: https://github.com/wloche/team_happiness_service/issues/1262
