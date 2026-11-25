@@ -21,7 +21,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
 
 ### Added
-- [#1130]: MCP: Gemini through Antigravity (its CLI `agy`), tested with a personal access token and with OAuth; its setup in the AI assistants' step-by-step page | MCP, documentation
+- [#1175]: MCP: Gemini through Antigravity (its CLI `agy`), tested with a personal access token and with OAuth; its setup in the AI assistants' step-by-step page | MCP, documentation
 - [#1228]: Users: the theme picked (dark, light) kept in the profile, set again at sign-in in another browser; signed out, the browser's only, as before | users, UI
 
 ## [1.9.x] - 2026-11-24
