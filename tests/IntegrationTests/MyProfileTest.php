@@ -84,12 +84,29 @@ class MyProfileTest extends IntegrationTest
         $page = self::page('/views/users/current', $user->getId());
         $this->assertStringContainsString('name="is_sharing_teams_with_peers" type="checkbox"', $page);
         $this->assertStringContainsString('@acme.example', $page, 'The colleagues: its domain');
-        $this->assertStringNotContainsString('is_sharing_teams_across_org', $page, 'Unused, off: nothing sent');
+        $this->assertStringContainsString('<input type="hidden" name="is_sharing_teams_across_org" value="0"/>', $page, 'Unused, off: sent off');
 
         Env::getDb()->prepare('UPDATE user SET is_sharing_teams_across_org = 1 WHERE user_id = ?')->execute([$user->getId()]);
         $page = self::page('/views/users/current', $user->getId());
         $this->assertStringContainsString('<input type="hidden" name="is_sharing_teams_across_org" value="1"/>', $page, 'On: kept');
         $this->assertStringNotContainsString('name="is_sharing_teams_across_org" type="checkbox"', $page);
+    }
+
+    /**
+     * The profile's PUT, as My Profile sends it: complete, an option off as "0" (user.js), on as "1"
+     */
+    #[Test]
+    public function anOptionOffIsSentAsZero(): void
+    {
+        $user = self::createUser('put');
+        $body = ['firstname' => 'Profile', 'middlename' => '', 'lastname' => 'put', 'language' => 'en-US', 'is_sharing_teams_across_org' => '0'];
+        $mapper = new \Users\Mapper(Env::getDb());
+
+        foreach (['1' => 1, '0' => 0] as $sent => $saved) {
+            $response = self::request('PUT', '/api/users/current', $user->getId(), $body + ['is_sharing_teams_with_peers' => $sent]);
+            $this->assertEquals(200, $response->getStatusCode(), "Sent $sent");
+            $this->assertSame($saved, $mapper->getById($user->getId())->getIsSharingTeamsWithPeers(), "Sent $sent");
+        }
     }
 
     /**
@@ -105,7 +122,7 @@ class MyProfileTest extends IntegrationTest
         $this->assertStringContainsString("there's no colleague to share with", $sharing);
         $this->assertStringNotContainsString('type="checkbox"', $sharing);
         $this->assertStringNotContainsString('user-submit', $sharing, 'Nothing to save');
-        $this->assertStringNotContainsString('is_sharing_teams_with_peers', $sharing, 'Nothing sent: it can\'t be on (Users\Entity)');
+        $this->assertStringContainsString('<input type="hidden" name="is_sharing_teams_with_peers" value="0"/>', $sharing, 'Sent off: it can\'t be on (Users\Entity)');
     }
 
     /**
@@ -154,13 +171,29 @@ class MyProfileTest extends IntegrationTest
      */
     private static function page(string $uri, int $userId): string
     {
-        $user = (new \Users\Mapper(Env::getDb()))->getById($userId);
-        $jwt = (string) (new \Auth\Jwt(new \GuzzleHttp\Psr7\Request('GET', 'http://localhost/')))->withUser($user);
-        $client = new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
-        $response = $client->get($uri, ['headers' => ['Cookie' => 'token=' . $jwt]]);
+        $response = self::request('GET', $uri, $userId);
         self::assertEquals(200, $response->getStatusCode(), $uri);
 
         return (string) $response->getBody();
+    }
+
+    /**
+     * A request, signed in as a user
+     *
+     * @param string $method
+     * @param string $uri
+     * @param int $userId
+     * @param array<string, mixed>|null $json A body, as JSON
+     *
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    private static function request(string $method, string $uri, int $userId, ?array $json = null): \Psr\Http\Message\ResponseInterface
+    {
+        $user = (new \Users\Mapper(Env::getDb()))->getById($userId);
+        $jwt = (string) (new \Auth\Jwt(new \GuzzleHttp\Psr7\Request('GET', 'http://localhost/')))->withUser($user);
+        $client = new Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]);
+
+        return $client->request($method, $uri, ['headers' => ['Cookie' => 'token=' . $jwt]] + ($json === null ? [] : ['json' => $json]));
     }
 
 }

@@ -25,7 +25,7 @@ class User {
             }
         );
         //--- My Profile (user.profile.html): a Save per section, saving its own fields only
-        User.loaded = this.serializedArrayToObject($("#user").serializeArray());
+        User.loaded = this.formData($("#user"));
         $(".user-submit").click(
             function () {
                 new User().submitSection($(this).closest("section"), $(this));
@@ -79,6 +79,23 @@ class User {
         return o;
     }
 
+    /**
+     * A form's (or a section's) fields, an unticked checkbox as 0: the PUT's body complete, an option off said, not
+     * left out (the roles, `roles[]`: the ticked ones)
+     *
+     * @param container jQuery The form, or a part of it
+     * @returns {Object}
+     */
+    formData(container) {
+        const data = this.serializedArrayToObject(container.find(":input[name]").serializeArray());
+        container.find('input[type="checkbox"][name]:not(:checked):not(:disabled)').each(function () {
+            if (!this.name.endsWith("[]")) {
+                data[this.name] = "0";
+            }
+        });
+        return data;
+    }
+
     isFormValid() {
         //--- Removing any previously error marked
         $('#user .label.has-text-danger').removeClass("has-text-danger")
@@ -110,7 +127,7 @@ class User {
             return;
         }
         this.disableButtons();
-        const data = this.serializedArrayToObject($("#user").serializeArray());
+        const data = this.formData($("#user"));
 
         let jqxhr = $.ajax({
             url: "/api/users/" + this.getUserId(),
@@ -162,7 +179,7 @@ class User {
         section.find(":input[name]").each(function () {
             delete data[this.name.replace("[]", "")];
         });
-        Object.assign(data, this.serializedArrayToObject(section.find(":input[name]").serializeArray()));
+        Object.assign(data, this.formData(section));
 
         button.addClass("is-loading").prop("disabled", true);
         $.ajax({
