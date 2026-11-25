@@ -3030,6 +3030,54 @@ msgstr "Dernière utilisation (UTC)"
 msgid "No token yet."
 msgstr "Aucun jeton pour l'instant."
 
+msgid "Sharing with my colleagues"
+msgstr "Partage avec mes collègues"
+
+msgid "Sign-in"
+msgstr "Connexion"
+
+msgid "My teams and departments"
+msgstr "Mes équipes et départements"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Not confirmed"
+msgstr "Non confirmé"
+
+msgid "To change it, contact an administrator."
+msgstr "Pour le changer, contacte un administrateur."
+
+msgid "Member since %s."
+msgstr "Membre depuis le %s."
+
+msgid "Last signed in: %s."
+msgstr "Dernière connexion : %s."
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Your email's domain is a public one (Gmail, Outlook...): there's no colleague to share with."
+msgstr "Le domaine de ton courriel est public (Gmail, Outlook...) : pas de collègue avec qui partager."
+
+msgid "My colleagues see my teams and can join them"
+msgstr "Mes collègues voient mes équipes et peuvent les rejoindre"
+
+msgid "The colleagues signed up with an email @%s: they find your teams in their Teammates tab, and can join them as co-owners."
+msgstr "Les collègues inscrits avec un courriel @%s : ils trouvent tes équipes dans leur onglet Collègues, et peuvent les rejoindre comme co-propriétaires."
+
+msgid "You sign in with your email and your password. To change it: Forgotten password."
+msgstr "Tu te connectes avec ton courriel et ton mot de passe. Pour le changer : Mot de passe oublié."
+
+msgid "Your only way to sign in can't be disconnected: set a password first."
+msgstr "Ton seul moyen de connexion ne peut pas être déconnecté : définis d'abord un mot de passe."
+
+msgid "No team yet."
+msgstr "Aucune équipe pour l'instant."
+
+msgid "No department yet."
+msgstr "Aucun département pour l'instant."
+
 msgid "Revoked"
 msgstr "Révoqué"
 

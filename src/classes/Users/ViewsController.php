@@ -217,7 +217,18 @@ class ViewsController extends \Core\Controller\Views
      */
     public function update(Request $request, Response $response, array $args): Response
     {
-        return $this->form($request, $response, ['page_title' => _('Users administration'), 'current_user' => false]);
+        /* @var $resource Entity */
+        $resource = $request->getAttribute('resource');
+
+        $this->getModule('view')->render($response, 'user.html', [
+            'page_title'    => _('Users administration'),
+            'back_url'      => \Core\Request::getQueryParam($request, 'back_url'),
+            'user'          => $resource,
+            'all_roles'     => \Auth\Acl::getRoleLabels(),
+            'user_roles'    => (new \Roles\Mapper($this->getModule('db')))->getByUserId($resource->getId()),
+        ] + $this->owned($resource));
+
+        return $response;
     }
 
     /**
@@ -234,49 +245,35 @@ class ViewsController extends \Core\Controller\Views
      */
     public function current(Request $request, Response $response, array $args): Response
     {
-        return $this->form($request, $response, ['page_title' => _('My Profile'), 'current_user' => true]);
+        /* @var $resource Entity */
+        $resource = $request->getAttribute('resource');
+
+        $this->getModule('view')->render($response, 'user.profile.html', [
+            'page_title'   => _('My Profile'),
+            'user'         => $resource,
+            'has_password' => $resource->hasPassword(),
+            'deletion'     => (new Deletion($this->getModule('db')))->plan($resource->getId()),
+        ] + \SocialLogin\Views::profile($request, $this->getModule('db'), $resource) + $this->owned($resource));
+
+        return $response;
     }
 
     /**
-     * Generic user form
+     * What a user owns: their teams and departments
      *
-     * @param Request $request
-     * @param Response $response
-     * @param array $args
+     * @param Entity $user
      *
-     * @return Response
+     * @return array{teams: \Teams\Entities, organizations: \Organizations\Entities}
      *
      * @throws Range
      * @throws Runtime
      */
-    private function form(Request $request, Response $response, $args): Response
+    private function owned(Entity $user): array
     {
-        /* @var $resource Entity */
-        $resource = $request->getAttribute('resource');
-
-        $mapper = new \Roles\Mapper($this->getModule('db'));
-        $roles = $mapper->getByUserId($resource->getId());
-
-        $teamsMapper = new \Teams\Mapper($this->getModule('db'));
-        $teams = $teamsMapper->getByUserId($resource->getUserId());
-
-        $organizationsMapper = new \Organizations\Mapper($this->getModule('db'));
-        $organizations = $organizationsMapper->getByUserId($resource->getUserId());
-
-        $this->getModule('view')->render($response, 'user.html', [
-            'page_title'    => $args['page_title'],
-            'current_user'     => $args['current_user'],
-            'back_url'      => \Core\Request::getQueryParam($request, 'back_url'),
-            'user'          => $resource,
-            'all_roles'     => \Auth\Acl::getRoleLabels(),
-            'user_roles'    => $roles,
-            'teams'         => $teams,
-            'organizations' => $organizations
-        ] + ($args['current_user'] ? \SocialLogin\Views::profile($request, $this->getModule('db'), $resource) + [
-            'deletion' => (new Deletion($this->getModule('db')))->plan($resource->getId()),
-        ] : []));
-
-        return $response;
+        return [
+            'teams'         => (new \Teams\Mapper($this->getModule('db')))->getByUserId($user->getUserId()),
+            'organizations' => (new \Organizations\Mapper($this->getModule('db')))->getByUserId($user->getUserId()),
+        ];
     }
 
 }

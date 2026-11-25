@@ -19,7 +19,8 @@ class User {
             }
         });
 
-        $("#button-submit").click(
+        //--- My Profile: a Save button per section (user.profile.html), the whole form saved
+        $("#button-submit, .user-submit").click(
             function () {
                 new User().submit();
             }

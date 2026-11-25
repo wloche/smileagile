@@ -52,7 +52,7 @@ class ApiTokens {
         const that = this;
         tokens.forEach(function (token) {
             const status = $("<span>").addClass("tag").text(that.label(token.status))
-                .addClass(token.status === "active" ? "is-success" : "is-light");
+                .addClass(token.status === "active" ? "is-success" : ""); // a plain tag: is-light alone is unreadable in the dark theme
 
             const actions = $("<td>");
             if (token.status === "active") {

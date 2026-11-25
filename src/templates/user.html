@@ -1,15 +1,10 @@
 {#
-Edit a user
+An administrator's view of a user (USERS.ADMIN); My Profile: user.profile.html
 #}
 {% extends "layout.html" %}
 
 {% block javascript %}
 <script defer src="{{ asset('/assets/js/user.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
-{% if current_user %}
-<script defer src="{{ asset('/assets/js/user.api-tokens.min.js') }}"></script>
-<script defer src="{{ asset('/assets/js/user.identities.min.js') }}"></script>
-<script defer src="{{ asset('/assets/js/user.delete-account.min.js') }}"></script>
-{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -64,7 +59,7 @@ Edit a user
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input {% if (current_user) %}disabled{% endif %} class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
+                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autofocus data-validate="require" data-handler="email" autocomplete=" email" value="{{ user.getEmail() }}">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
                 <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
@@ -144,7 +139,7 @@ Edit a user
             <div class="field">
                 {% for role, label in all_roles %}
                 <p class="control">
-                    <label class="checkbox"><input {% if (current_user) %}disabled{% endif %} name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
+                    <label class="checkbox"><input name="roles[]" type="checkbox" value="{{ role }}" {% if user_roles.has(role) %} checked {% endif %}/>{{ label }}</label>
                 </p>
                 {% endfor %}
             </div>
@@ -305,14 +300,6 @@ Edit a user
     #}
     <div class="field is-grouped is-grouped-centered">
         <div class="control">
-        {% if current_user %}
-            <button id="button-cancel" class="button is-danger is-medium" type="button">
-                {% trans 'Cancel' %}
-            </button>
-            <button id="button-submit" class="button is-primary is-medium" type="button">
-                {% trans 'Submit' %}
-            </button>
-        {% else %}
             <button id="button-cancel" class="button is-danger is-medium" type="button">
                 {% trans 'Cancel' %}
             </button>
@@ -341,241 +328,10 @@ Edit a user
             <button id="button-delete" class="button is-danger is-medium is-outlined" type="button">
                 {% trans 'Delete' %}
             </button>
-        {% endif %}
         </div>
     </div>
 
 </form>
-
-{% if current_user and social_accounts %}
-{#
-Connected accounts: social login (Google...)
-#}
-<section class="section px-0" id="connected-accounts">
-    <h2 class="title is-4">{% trans "Connected accounts" %}</h2>
-    <p class="mb-4">
-        {% trans "Sign in to SmileAgile with these accounts too. SmileAgile only receives your name and your email from them." %}
-        <a href="{{ url_for('guest.privacy') }}#social-login">{% trans "Privacy policy" %}</a>
-    </p>
-
-    {% if social_linked %}
-    <article class="message is-success"><div class="message-body">{{ social_linked }}</div></article>
-    {% endif %}
-    {% if social_error %}
-    <article class="message is-danger"><div class="message-body">{{ social_error }}</div></article>
-    {% endif %}
-    <article class="message is-danger is-hidden" id="identity-error-last">
-        <div class="message-body">{% trans "It's your only way to sign in: set a password first, with Forgotten password." %}</div>
-    </article>
-    <article class="message is-danger is-hidden" id="identity-error">
-        <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
-    </article>
-
-    <table class="table is-fullwidth is-hoverable">
-        <tbody>
-        {% for account in social_accounts %}
-        <tr>
-            <th>{{ account.label }}</th>
-            {% if account.identity %}
-            <td>
-                <span class="tag is-success">{% trans "Connected" %}</span>
-                {{ account.identity.email }}
-            </td>
-            <td class="is-size-7 has-text-grey">
-                {% set since = account.identity.created_on|date('Y-m-d') %}
-                {% trans %}Since {{ since }}{% endtrans %}
-            </td>
-            <td class="has-text-right">
-                <button class="button is-small is-danger is-outlined identity-unlink" type="button" data-provider="{{ account.name }}">{% trans "Disconnect" %}</button>
-            </td>
-            {% else %}
-            <td><span class="tag is-light">{% trans "Not connected" %}</span></td>
-            <td></td>
-            <td class="has-text-right">
-                {% if account.link_url %}
-                <a class="button is-small is-primary is-outlined" href="{{ account.link_url }}">{% trans "Connect" %}</a>
-                {% endif %}
-            </td>
-            {% endif %}
-        </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-    {% if not has_password %}
-    <p class="is-size-7 has-text-grey">
-        {% trans "You have no password yet: set one with Forgotten password to sign in with your email too." %}
-        <a href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
-    </p>
-    {% endif %}
-
-    {#- Labels used by user.identities.js -#}
-    <span class="is-hidden" id="identity-labels"
-          data-confirm="{% trans 'Disconnect this account? You will not be able to sign in with it anymore.' %}"></span>
-</section>
-{% endif %}
-
-{% if current_user %}
-{#
-AI assistants (MCP): personal access tokens
-#}
-<section class="section px-0" id="api-tokens">
-    <h2 class="title is-4"><i class="fas fa-robot has-text-ai" aria-hidden="true"></i> {% trans "AI assistants (MCP)" %}</h2>
-    <p class="mb-4">
-        {% trans "Personal access tokens let an AI assistant (Claude Code, Claude Desktop, Cursor...) read your teams' data through the SmileAgile MCP server, with your permissions." %}
-        {% trans "Treat a token like a password: anyone who has it can read your teams' data." %}
-        <a href="{{ url_for('guest.mcpStepByStep') }}">{% trans "How to connect an AI assistant, step by step" %}</a>
-    </p>
-
-    <div class="notification is-success is-hidden" id="api-token-created">
-        <p><strong>{% trans "Copy your token now: it won't be shown again." %}</strong></p>
-        <div class="field has-addons mt-2">
-            <div class="control is-expanded">
-                <input class="input is-family-monospace" type="text" id="api-token-value" readonly>
-            </div>
-            <div class="control">
-                <button class="button is-dark" type="button" id="api-token-copy" data-copied="{% trans 'Copied' %}">{% trans "Copy" %}</button>
-            </div>
-        </div>
-    </div>
-    <div class="notification is-danger is-hidden" id="api-token-error-422">
-        {% trans "You have too many active tokens: revoke one first." %}
-    </div>
-    <div class="notification is-danger is-hidden" id="api-token-error">
-        {% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}
-    </div>
-
-    <form id="api-token-form" class="box">
-        <div class="field is-horizontal">
-            <div class="field-label is-normal">
-                <label class="label" for="api-token-name">{% trans "Name" %}</label>
-            </div>
-            <div class="field-body">
-                <div class="field">
-                    <div class="control">
-                        <input class="input" type="text" id="api-token-name" maxlength="100" placeholder="{% trans 'f.e. Claude Code on my laptop' %}">
-                    </div>
-                    <p class="help is-danger is-hidden" id="api-token-name-mandatory">{% trans "The name is mandatory" %}</p>
-                </div>
-            </div>
-        </div>
-        <div class="field is-horizontal">
-            <div class="field-label is-normal">
-                <label class="label" for="api-token-scope">{% trans "Access" %}</label>
-            </div>
-            <div class="field-body">
-                <div class="field is-narrow">
-                    <div class="control">
-                        <div class="select">
-                            <select id="api-token-scope">
-                                <option value="read" selected>{% trans "Read only" %}</option>
-                                <option value="write">{% trans "Read and write" %}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="field is-narrow">
-                    <div class="control">
-                        <div class="select">
-                            <select id="api-token-expiration" aria-label="{% trans 'Expiration' %}">
-                                <option value="30">{% trans "Expires in 30 days" %}</option>
-                                <option value="90" selected>{% trans "Expires in 90 days" %}</option>
-                                <option value="365">{% trans "Expires in 1 year" %}</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="field">
-                    <div class="control">
-                        <button class="button is-primary" type="button" id="api-token-create">{% trans "Create a token" %}</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </form>
-
-    <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
-        <thead>
-        <tr>
-            <th>{% trans "Name" %}</th>
-            <th>{% trans "Token" %}</th>
-            <th>{% trans "Access" %}</th>
-            <th>{% trans "Status" %}</th>
-            <th>{% trans "Created on (UTC)" %}</th>
-            <th>{% trans "Expires on (UTC)" %}</th>
-            <th>{% trans "Last used (UTC)" %}</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-    <p class="is-hidden" id="api-tokens-empty">{% trans "No token yet." %}</p>
-
-    {#- Labels used by user.api-tokens.js -#}
-    <span class="is-hidden" id="api-token-labels"
-          data-read="{% trans 'Read only' %}"
-          data-write="{% trans 'Read and write' %}"
-          data-active="{% trans 'Active' %}"
-          data-revoked="{% trans 'Revoked' %}"
-          data-expired="{% trans 'Expired' %}"
-          data-never="{% trans 'Never' %}"
-          data-oauth="{% trans 'Connected (OAuth)' %}"
-          data-revoke="{% trans 'Revoke' %}"
-          data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"></span>
-</section>
-{% endif %}
-
-{% if current_user %}
-{#
-Delete my account: what happens to the teams and organizations, an export offered, the email typed to confirm
-#}
-<section class="section px-0" id="delete-account">
-    <h2 class="title is-4 has-text-danger">{% trans "Delete my account" %}</h2>
-    <div class="content">
-        <p>{% trans "Your account and your data will be deleted: your profile, your connected accounts, the access of your AI assistants. It can't be undone." %}</p>
-        {% if deletion.teams or deletion.organizations %}
-        <p>{% trans "Your teams and departments:" %}</p>
-        <ul id="delete-account-plan">
-            {% for team in deletion.teams %}
-            <li>
-                <i class="fas fa-users" aria-hidden="true"></i> <strong>{{ team.name }}</strong>:
-                {% if team.owners %}
-                {% trans "kept, with its other owners:" %} {{ team.owners|map(owner => owner.name)|join(', ') }}
-                {% else %}
-                <span class="has-text-danger">{% trans "deleted, with its surveys, votes and comments." %}</span>
-                <a href="/api/teams/{{ team.id }}/export" download="smileagile-team-{{ team.id }}.json">{% trans "Export it first" %}</a>
-                {% endif %}
-            </li>
-            {% endfor %}
-            {% for organization in deletion.organizations %}
-            <li>
-                <i class="fas fa-sitemap" aria-hidden="true"></i> <strong>{{ organization.name }}</strong>:
-                {% if organization.owners %}
-                {% trans "kept, with its other owners:" %} {{ organization.owners|map(owner => owner.name)|join(', ') }}
-                {% else %}
-                <span class="has-text-danger">{% trans "deleted; its teams stay with their owners." %}</span>
-                {% endif %}
-            </li>
-            {% endfor %}
-        </ul>
-        {% endif %}
-    </div>
-
-    <article class="message is-danger is-hidden" id="delete-account-error">
-        <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
-    </article>
-
-    <div class="box">
-        <div class="field">
-            <label class="label" for="delete-account-email">{% trans "Type your email to confirm" %}</label>
-            <div class="control">
-                <input class="input" type="email" id="delete-account-email" autocomplete="off" data-email="{{ user.getEmail()|lower }}">
-            </div>
-        </div>
-        <button class="button is-danger" type="button" id="delete-account-button" disabled
-                data-confirm="{% trans 'Delete your account? It cannot be undone.' %}">{% trans "Delete my account" %}</button>
-    </div>
-</section>
-{% endif %}
 
 {% else %}
 <div class="notification is-information">
