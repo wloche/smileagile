@@ -31,6 +31,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1074]: Users administration, a user's page: a header, the actions confirmed first, the roles described, the activity, the profile read only, the deletion apart once inactive | UI, UX, users
 - [#1072]: Users administration: the users in tabs with their counts (awaiting activation first, auto-activated to confirm, active, inactive), a row each, its actions confirmed first, a search | UI, UX, users
 - [#946]: My Profile, AI assistants: the active tokens by default, the inactive ones (expired or revoked) in a second tab, their counts on the tabs | UX, users, MCP
+- [#1271]: The footer's language, signed in: the profile's too (its emails, the next sign-in), one language per user; a guest's, the browser's only, as before | users, localization
 
 ### Fixed
 - [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
@@ -1054,6 +1055,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1274]: https://github.com/wloche/team_happiness_service/issues/1274
 [#1272]: https://github.com/wloche/team_happiness_service/issues/1272
+[#1271]: https://github.com/wloche/team_happiness_service/issues/1271
 [#1265]: https://github.com/wloche/team_happiness_service/issues/1265
 [#1262]: https://github.com/wloche/team_happiness_service/issues/1262
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
