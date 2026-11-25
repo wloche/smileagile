@@ -36,7 +36,7 @@ the privacy, the troubleshooting
 {% set other_clients %}{% trans "Other AI assistants" %}{% endset %}
 {% set clients = [
     ['connect-claude-code', 'Claude Code'], ['connect-cursor', 'Cursor'], ['connect-claude-ai', 'claude.ai, Claude Desktop'],
-    ['connect-chatgpt', 'ChatGPT'], ['connect-others', other_clients|trim]
+    ['connect-chatgpt', 'ChatGPT'], ['connect-antigravity', 'Gemini (Antigravity)'], ['connect-others', other_clients|trim]
 ] %}
 {#- The copy buttons' labels (guest.documentation.js) -#}
 {% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
@@ -167,6 +167,16 @@ the privacy, the troubleshooting
                 <p>{% trans "In ChatGPT's settings, turn on the developer mode (Apps or Connectors, Advanced settings), then create a connector with the address of the MCP server and the OAuth authentication." %}</p>
                 <p>{% trans "SmileAgile asks you to log in and to allow the access, as for claude.ai." %}</p>
                 <p>{% trans "The developer mode depends on your ChatGPT plan: check OpenAI's help." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="connect-antigravity" role="tabpanel">
+                <h3 class="is-sr-only">Gemini (Antigravity)</h3>
+                <p>{% trans "With a personal Google account, Gemini's command line is now Antigravity's (agy): Gemini CLI no longer accepts these accounts." %}</p>
+                <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>agy mcp add --header "Authorization: Bearer sa_..." smileagile {{ mcp_url }}</pre>
+                <p>{% trans "Or without the header: then, in Antigravity, /mcp, smileagile, Authenticate. SmileAgile asks you to log in and to allow the access, then a code is shown: paste it into Antigravity." %}</p>
+                <p>{% trans "In a command (agy -p), Antigravity can't ask before using a tool: allow SmileAgile's tools for it, f.e.:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>agy --settings '{"permissions":{"allow":["mcp(smileagile/*)"]}}' -p "Prepare my next retrospective for the team Phoenix."</pre>
             </div>
 
             <div class="docs-tab-pane" id="connect-others" role="tabpanel">
