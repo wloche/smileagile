@@ -595,6 +595,55 @@ class UserTest extends IntegrationTest
     }
 
     /**
+     * The theme picked while signed in is kept in the profile: another browser gets it at sign-in; none picked (the
+     * system's), no cookie; a guest's choice, its cookie only
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('successfulAuth')]
+    public function theThemeFollowsTheUserAtSignIn(Entity $user): void
+    {
+        $mapper = new \Users\Mapper(Env::getDb());
+        //--- A browser of its own, signed in by the password: its cookies, the theme's
+        $browser = fn () => new \GuzzleHttp\Client(
+            ['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false, 'cookies' => true]
+        );
+        $signIn = function (\GuzzleHttp\Client $client): ?string {
+            $response = $client->post('/api/users/auth', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            return $client->getConfig('cookies')->getCookieByName('theme')?->getValue();
+        };
+        $pick = function (\GuzzleHttp\Client $client, string $theme): void {
+            $response = $client->patch('/api/users/current', ['json' => [['op' => 'replace', 'path' => '/theme', 'value' => $theme]]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+        };
+
+        //--- Picked in a browser: in the profile, then in another browser at sign-in
+        $first = $browser();
+        $signIn($first);
+        $pick($first, 'dark');
+        $this->assertSame('dark', $mapper->getById($user->getId())->getTheme(), 'Kept in the profile');
+        $this->assertSame('dark', $signIn($browser()), 'Another browser gets it at sign-in');
+
+        //--- Back to the system's: none in the profile, no cookie at sign-in
+        $pick($first, '');
+        $this->assertNull($mapper->getById($user->getId())->getTheme());
+        $this->assertNull($signIn($browser()), 'None picked: no theme cookie');
+
+        //--- A guest's choice: its cookie only, no profile changed
+        $guest = $browser();
+        $pick($guest, 'light');
+        $this->assertSame('light', $guest->getConfig('cookies')->getCookieByName('theme')?->getValue());
+        $this->assertNull($mapper->getById($user->getId())->getTheme(), 'A guest: no profile');
+    }
+
+    /**
      * Logout via DELETE /api/users/auth
      *
      * @covers \Users\ApiController::logout()
