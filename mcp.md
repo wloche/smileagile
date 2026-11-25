@@ -130,12 +130,13 @@ The directory's reviewers sign in like any user (OAuth) and try the read and the
 | `sprint_health_check`, team `Phoenix` (after the previous one) | The open survey's participation (0 votes), the last sprints' morale: a green / amber / red status | `get_team`, `list_surveys`, `get_open_survey_participation`, `get_morale_trend` |
 
 ## Personal access tokens
-A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/current`): name, access (read only, or read and write), expiration (30 days, 90 days by default, 1 year). The token is shown **once**, right after its creation; the list then shows its first characters only (f.e. `sa_AbCd…`), its status, and when it was last used. A token can be revoked at any time.
+A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/current`): name, access (read only, or read and write), expiration (30 days, 90 days by default, 1 year). The token is shown **once**, right after its creation; the list then shows its first characters only (f.e. `sa_AbCd…`), its status, and when it was last used: the active ones by default, the expired or revoked ones in a second tab. A token can be revoked at any time, never deleted (its MCP access log goes with it: `on delete cascade`). One expiring within 7 days is highlighted, one expired in the last 30 days said above the tabs, each with **Renew** (an OAuth connection: reconnected from its AI assistant).
 
 | API (logged in user) | |
 |---|---|
 | `GET /api/users/current/tokens` | The user's tokens, never their value |
 | `POST /api/users/current/tokens` | Create one: `{"name": "…", "scope": "read"\|"write", "expires_in_days": 1…365}`; the value is in the response (`token`), and only there. `422` with 10 active tokens already |
+| `POST /api/users/current/tokens/{id}/renew` | Renew it, in one transaction: a new one with its name and access, the default expiration (90 days), its value in the response (`201`, `token`), the old one revoked (active or expired). `404` if unknown or another user's; `422` if revoked, an OAuth connection, or 10 active tokens already (the old one revoked first) |
 | `DELETE /api/users/current/tokens/{id}` | Revoke it (`404` if unknown, already revoked, or another user's) |
 
 ## OAuth (web connectors)

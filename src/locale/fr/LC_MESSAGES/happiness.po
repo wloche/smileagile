@@ -3045,6 +3045,33 @@ msgstr "Aucun jeton actif."
 msgid "No inactive token: the expired or revoked ones show here."
 msgstr "Aucun jeton inactif : les jetons expirés ou révoqués s'affichent ici."
 
+msgid "These tokens expired recently: an AI assistant using them can no longer connect."
+msgstr "Ces jetons ont expiré récemment : un assistant IA qui les utilise ne peut plus se connecter."
+
+msgid "Expires %s"
+msgstr "Expire %s"
+
+msgid "Expired %s"
+msgstr "Expiré %s"
+
+msgid "Renew"
+msgstr "Renouveler"
+
+msgid "Renew this token? A new one replaces it: give it to your AI assistant."
+msgstr "Renouveler ce jeton ? Un nouveau le remplace : donne-le à ton assistant IA."
+
+msgid "Reconnect it from your AI assistant."
+msgstr "Reconnecte-le depuis ton assistant IA."
+
+msgid "Expires on"
+msgstr "Expire le"
+
+msgid "Last used"
+msgstr "Dernière utilisation"
+
+msgid "Created on %s"
+msgstr "Créé le %s"
+
 msgid "Sharing with my colleagues"
 msgstr "Partage avec mes collègues"
 

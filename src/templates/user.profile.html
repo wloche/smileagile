@@ -42,8 +42,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
 
 {% set on_this_page %}{% trans "On this page" %}{% endset %}
 <div class="columns is-desktop is-variable is-6">
-    {#- The table of contents (a desktop) -#}
-    <div class="column is-3-desktop is-hidden-touch">
+    {#- The table of contents (a wide screen: below, the content takes the width, f.e. the tokens' table) -#}
+    <div class="column is-3-widescreen is-hidden-touch is-hidden-desktop-only">
         <nav class="docs-toc" aria-label="{{ on_this_page|trim }}">
             <p class="docs-toc-label">{{ on_this_page|trim }}</p>
             <ol>
@@ -56,8 +56,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
 
     {#- docs-content: may shrink below its widest content (a table scrolls in its container, not the page) -#}
     <div class="column docs-content">
-        {#- The jump links (a phone, a tablet) -#}
-        <nav class="tags docs-jump is-hidden-desktop" aria-label="{{ on_this_page|trim }}">
+        {#- The jump links (a phone, a tablet, a narrow desktop) -#}
+        <nav class="tags docs-jump is-hidden-widescreen" aria-label="{{ on_this_page|trim }}">
             {% for section in sections %}
             <a class="tag is-medium is-rounded" href="#{{ section[0] }}">{{ loop.index }}. {{ section[1] }}</a>
             {% endfor %}
@@ -314,6 +314,13 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 </div>
             </form>
 
+            {#- The tokens expired in the last days, not renewed: an AI assistant using them can't connect anymore
+                (user.api-tokens.js) -#}
+            <div class="notification is-warning is-light is-hidden" id="api-tokens-expired" aria-live="polite">
+                <p class="mb-2"><strong>{% trans "These tokens expired recently: an AI assistant using them can no longer connect." %}</strong></p>
+                <ul></ul>
+            </div>
+
             {#- The active tokens by default, the inactive ones (expired or revoked) apart: their labels and counts from
                 user.api-tokens.js -#}
             {% set tokens_tabs_label %}{% trans "Your tokens" %}{% endset %}
@@ -324,16 +331,16 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 </ul>
             </div>
             <div class="table-container">
-            <table class="table is-fullwidth is-hoverable is-hidden" id="api-tokens-table">
+            {#- Narrow cells: its 8 columns fit a narrow desktop -#}
+            <table class="table is-fullwidth is-hoverable is-narrow is-hidden" id="api-tokens-table">
                 <thead>
                 <tr>
                     <th>{% trans "Name" %}</th>
                     <th>{% trans "Token" %}</th>
                     <th>{% trans "Access" %}</th>
                     <th>{% trans "Status" %}</th>
-                    <th>{% trans "Created on (UTC)" %}</th>
-                    <th>{% trans "Expires on (UTC)" %}</th>
-                    <th>{% trans "Last used (UTC)" %}</th>
+                    <th>{% trans "Expires on" %}</th>
+                    <th>{% trans "Last used" %}</th>
                     <th></th>
                 </tr>
                 </thead>
@@ -357,7 +364,13 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                   data-tab-active="{% trans 'Active (%s)' %}"
                   data-tab-inactive="{% trans 'Inactive (%s)' %}"
                   data-empty-active="{% trans 'No active token.' %}"
-                  data-empty-inactive="{% trans 'No inactive token: the expired or revoked ones show here.' %}"></span>
+                  data-empty-inactive="{% trans 'No inactive token: the expired or revoked ones show here.' %}"
+                  data-expires-soon="{% trans 'Expires %s' %}"
+                  data-expired-ago="{% trans 'Expired %s' %}"
+                  data-renew="{% trans 'Renew' %}"
+                  data-renew-confirm="{% trans 'Renew this token? A new one replaces it: give it to your AI assistant.' %}"
+                  data-reconnect="{% trans 'Reconnect it from your AI assistant.' %}"
+                  data-created-on="{% trans 'Created on %s' %}"></span>
         </section>
 
         {#- 5. What the user owns: links to it, read only -#}
