@@ -400,10 +400,32 @@ html:has(.docs-nav) {
 
 
 /* Appearance / Theme*/
-/* The theme button: the other theme's icon (the sun in the dark theme, the moon in the light one) */
-[data-theme="dark"] #theme > .dark,
-[data-theme="light"] #theme > .light {
-  display: none;
+/* The theme's switch (Light, Dark, System): a quiet setting, not an action like the account's buttons; small icons
+   without borders, grey, the current one in the brand's color on a pale background (aria-checked: main.js) */
+.navbar .theme-switch {
+  gap: 0.125rem;
+  margin-bottom: 0;
+  margin-right: 0.5rem;
+}
+.theme-switch .button {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--bulma-text-weak);
+  margin-bottom: 0;
+}
+.theme-switch .button:hover {
+  background-color: var(--bulma-background-hover);
+  color: var(--bulma-text);
+}
+.theme-switch .button[aria-checked="true"] {
+  background-color: var(--bulma-primary-soft);
+  color: var(--bulma-primary-on-scheme);
+}
+/* Without Bulma's shadow, the keyboard's focus still seen (the arrows move it) */
+.theme-switch .button:focus-visible {
+  outline: 2px solid var(--bulma-primary-on-scheme);
+  outline-offset: 1px;
 }
 
 @media screen and (min-width: 1024px) {

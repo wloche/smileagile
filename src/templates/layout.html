@@ -206,10 +206,23 @@ if (window.addEventListener) {
         <div class="navbar-end">
             <div class="navbar-item">
                 <div class="buttons">
-                    <button class="button is-info is-outlined" id="theme">
-                        <i class="fa-solid fa-moon dark"></i>
-                        <i class="fa-solid fa-sun light"></i>
-                    </button>
+                    {#- The theme: Light, Dark or System (the device's, followed: main.js), a radio group; the current one
+                        from its cookie (none: System), highlighted; quiet, a setting next to the account's buttons (common.scss) -#}
+                    {%- set theme_current = getTheme() ?: 'system' -%}
+                    {%- set theme_label %}{% trans "Theme" %}{% endset -%}
+                    {%- set theme_light %}{% trans "Light" %}{% endset -%}
+                    {%- set theme_dark %}{% trans "Dark" %}{% endset -%}
+                    {%- set theme_system %}{% trans "System" %}{% endset -%}
+                    {%- set theme_system_title %}{% trans "System: follow your device's setting" %}{% endset %}
+                    <div class="buttons theme-switch" id="theme" role="radiogroup" aria-label="{{ theme_label|trim }}">
+                        {%- for choice in [['light', 'fa-sun', theme_light|trim, theme_light|trim], ['dark', 'fa-moon', theme_dark|trim, theme_dark|trim], ['system', 'fa-circle-half-stroke', theme_system|trim, theme_system_title|trim]] %}
+                        <button class="button is-small" type="button" role="radio"
+                                data-theme-choice="{{ choice[0] }}" aria-checked="{{ choice[0] == theme_current ? 'true' : 'false' }}"
+                                tabindex="{{ choice[0] == theme_current ? 0 : -1 }}" aria-label="{{ choice[2] }}" title="{{ choice[3] }}">
+                            <span class="icon"><i class="fa-solid {{ choice[1] }}" aria-hidden="true"></i></span>
+                        </button>
+                        {%- endfor %}
+                    </div>
                     {% if isLogged() %}
                     <button class="button is-info is-outlined" id="profile">
                         {% trans 'My Profile' %}

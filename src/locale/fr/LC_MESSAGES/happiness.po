@@ -3246,6 +3246,21 @@ msgstr "Détails"
 msgid "Saved."
 msgstr "Enregistré."
 
+msgid "Theme"
+msgstr "Thème"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "System"
+msgstr "Système"
+
+msgid "System: follow your device's setting"
+msgstr "Système : suivre le réglage de ton appareil"
+
 msgid "Revoked"
 msgstr "Révoqué"
 

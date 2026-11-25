@@ -512,11 +512,16 @@ class ApiController extends \Core\Controller\Api
                     if (!in_array($patch->getValue(), ['', 'dark', 'light'])) {
                         throw new RuntimeException("Theme {$patch->getValue()} is not allowed, empty, dark or light only");
                     }
+                    //--- '': System, the device's (Users\Entity: null)
                     $cookie = self::setCookie('theme', $patch->getValue());
                     $response = $cookie->addToResponse($response);
-                    //--- Kept in the profile: it follows the user to another browser at sign-in (Auth\Session)
                     if ($user !== null) {
+                        //--- Kept in the profile: it follows the user to another browser at sign-in (Auth\Session)
                         (new Mapper($this->getModule('db')))->updateTheme($user->setTheme($patch->getValue()));
+                        $response = \Auth\Session::expire(\Auth\Session::THEME_GUEST)->addToResponse($response);
+                    } else {
+                        //--- A guest's pick, marked: it wins at the sign-in (no flip), unlike a cookie left by a sign-out
+                        $response = self::setCookie(\Auth\Session::THEME_GUEST, '1')->addToResponse($response);
                     }
                     break;
                 case '/language':

@@ -655,6 +655,64 @@ class UserTest extends IntegrationTest
         }
     }
 
+    /**
+     * The theme at the sign-in: a pick made signed out (its marker) wins, saved into the profile (no flip); a cookie
+     * left without the marker (f.e. by another user's sign-out) doesn't change the profile; System (none) clears it
+     *
+     * @param Entity $user
+     *
+     * @throws NotFound
+     * @throws Range
+     * @throws Runtime
+     */
+    #[Test]
+    #[Depends('createUser')]
+    #[Depends('successfulAuth')]
+    public function aThemePickedSignedOutWinsAtSignIn(Entity $user): void
+    {
+        $mapper = new \Users\Mapper(Env::getDb());
+        $jar = fn () => new \GuzzleHttp\Cookie\CookieJar();
+        $client = fn (\GuzzleHttp\Cookie\CookieJar $cookies) => new \GuzzleHttp\Client(
+            ['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false, 'cookies' => $cookies]
+        );
+        $signIn = function (\GuzzleHttp\Client $browser): \Psr\Http\Message\ResponseInterface {
+            $response = $browser->post('/api/users/auth', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            return $response;
+        };
+        $mapper->updateTheme($mapper->getById($user->getId())->setTheme('light'));
+
+        try {
+            //--- Picked signed out: the cookie and its marker; at the sign-in, into the profile, the marker gone
+            $cookies = $jar();
+            $browser = $client($cookies);
+            $response = $browser->patch('/api/users/current', ['json' => [['op' => 'replace', 'path' => '/theme', 'value' => 'dark']]]);
+            $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
+            $this->assertSame('1', $cookies->getCookieByName(\Auth\Session::THEME_GUEST)?->getValue(), 'Marked: a guest\'s pick');
+            $signIn($browser);
+            $this->assertSame('dark', $mapper->getById($user->getId())->getTheme(), 'The guest\'s pick wins: no flip');
+            $this->assertSame('dark', $cookies->getCookieByName('theme')?->getValue());
+            $this->assertNull($cookies->getCookieByName(\Auth\Session::THEME_GUEST), 'The marker gone');
+
+            //--- System picked signed out: the profile's none
+            $cookies = $jar();
+            $browser = $client($cookies);
+            $browser->patch('/api/users/current', ['json' => [['op' => 'replace', 'path' => '/theme', 'value' => '']]]);
+            $signIn($browser);
+            $this->assertNull($mapper->getById($user->getId())->getTheme(), 'System: none');
+
+            //--- A cookie left without the marker (another user's sign-out): the profile unchanged; System clears it
+            $response = $signIn($client(\GuzzleHttp\Cookie\CookieJar::fromArray(['theme' => 'light'], 'localhost')));
+            $this->assertNull($mapper->getById($user->getId())->getTheme(), 'Not a pick: the profile unchanged');
+            //--- The response's own cookie, expired (a jar keeps a cookie set by hand: as logout(), the header checked)
+            $expired = array_filter($response->getHeader('Set-Cookie'), fn (string $header): bool => str_starts_with($header, 'theme='));
+            $this->assertCount(1, $expired);
+            $this->assertTrue(\GuzzleHttp\Cookie\SetCookie::fromString((string) current($expired))->isExpired(), 'System: the cookie left cleared');
+        } finally {
+            $mapper->updateTheme($mapper->getById($user->getId())->setTheme(null));
+        }
+    }
+
     #[Test]
     #[Depends('createUser')]
     #[Depends('successfulAuth')]
