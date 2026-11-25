@@ -179,7 +179,7 @@ class TeamTokenTest extends IntegrationTest
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
 
         $this->assertEquals('image/png', $response->getHeaderLine('Content-Type'));
-        $this->assertEquals('inline; filename=" morale.png"', $response->getHeaderLine('Content-Disposition'));
+        $this->assertEquals('inline; filename="morale.png"', $response->getHeaderLine('Content-Disposition'));
 
         $this->resetUserId();
     }

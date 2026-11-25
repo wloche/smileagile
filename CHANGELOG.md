@@ -43,6 +43,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1251]: Static analysis: PHPStan's baseline emptied (15 errors to 0): 10 fixed (dead code, docblocks, types), 5 ignored explicitly with their reason | refactoring
 - [#1240]: Emails: built with mjml 5.4.1 (4.12.0 before), without its old dependencies' deprecation warnings (dev, CI); their content labelled for screen readers | DevOps
 - [#1254]: Docs: the assets from before the rebranding removed, unused since | refactoring
+- [#1248]: Charts: the SVG chart scales to its container (a page, an embedded image), its proportions kept; opened alone, the window's width | enhancement, UI, chart
 
 ### Removed
 - [#1230]: The planning poker pages, `/views/poker` and its rooms (404): unfinished since 2020, never linked; parked as they were on the `poker-wip` branch | refactoring
@@ -55,6 +56,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1199]: Tests: an OAuth test no longer fails when a second ticks while its token is written (its lifetime from the server's, within 5 seconds) | bug, testing
 - [#1146]: Users: a password mandatory, a text, at the sign up and a password's reset; a password or a profile's name not a text, no longer an error 500 | bug, users
 - [#1217]: Tests: a vote changed on a closed survey checked as refused; the test passed if it was accepted (it returned the vote) | bug, testing
+- [#1248]: Charts: the downloaded chart's file name without a leading space (" morale.png") | bug, chart
 - [#1215]: Code: `Core\Entities`' option `KEEP_INDEXES` has its own value (the app didn't rely on it: unchanged) | bug
 - [#1146]: API: a `PATCH` whose body isn't a list of operations, or an operation not an object, refused (400), no longer an error 500; an operation's path not a text refused (416) | bug
 - [#1233]: Sign-in: a malformed login cookie (not decodable, f.e. `a.b.c`) cleared, back to the home page, no longer an error 500 on the guest pages and the sign-in page | bug, users
@@ -1030,6 +1032,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251
+[#1248]: https://github.com/wloche/team_happiness_service/issues/1248
 [#1247]: https://github.com/wloche/team_happiness_service/issues/1247
 [#1244]: https://github.com/wloche/team_happiness_service/issues/1244
 [#1240]: https://github.com/wloche/team_happiness_service/issues/1240

@@ -117,6 +117,22 @@ class ChartGridTest extends UnitTest
     }
 
     #[Test]
+    public function theSvgScalesToItsContainer(): void
+    {
+        $grid = new Grid(Settings::getInstance(), self::votes(), new SvgGrid());
+        $grid->draw([1 => 'WK1', 2 => 'WK2', 3 => 'WK3']);
+        $width = Settings::getInstance()->chart->width;
+        $height = Settings::getInstance()->chart->height;
+
+        $root = simplexml_load_string($grid->getImage());
+        $this->assertNotFalse($root);
+        $this->assertSame("0 0 $width $height", (string) $root['viewBox'], 'Its drawing scales');
+        $this->assertSame((string) $width, (string) $root['width'], 'Its size, for an image without one');
+        $this->assertSame((string) $height, (string) $root['height']);
+        $this->assertStringContainsString('width: 100%', (string) $root->style, 'Opened alone: the window\'s width');
+    }
+
+    #[Test]
     public function thePngHasTheChartSize(): void
     {
         $grid = new Grid(Settings::getInstance(), self::votes(), new GdGrid());
