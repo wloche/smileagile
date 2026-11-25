@@ -222,6 +222,9 @@ class User {
             new Main().scrollTo($("#activate-422"));
             return;
         }
+        if (!this.isConfirmed($(bl ? "#button-activate" : "#button-inactivate"))) {
+            return;
+        }
         this.disableButtons();
 
         let jqxhr = $.ajax({
@@ -249,6 +252,9 @@ class User {
      * An auto-activated account confirmed by the administrator: its quota lifted (Users\Limits)
      */
     confirm() {
+        if (!this.isConfirmed($("#button-confirm"))) {
+            return;
+        }
         this.resetNotifications();
         this.disableButtons();
 
@@ -266,7 +272,7 @@ class User {
     }
 
     delete() {
-        if (!this.isFormValid()) {
+        if (!this.isFormValid() || !this.isConfirmed($("#button-delete"))) {
             return;
         }
 
@@ -292,16 +298,26 @@ class User {
         });
     }
 
+    /**
+     * An action confirmed first, its question on its button (data-confirm); none: no question
+     *
+     * @param button jQuery
+     * @returns {boolean}
+     */
+    isConfirmed(button) {
+        const question = button.attr("data-confirm");
+        return !question || window.confirm(question);
+    }
+
     disableButtons() {
         // $('a[data-nav="previous"]').attr("disabled", "disabled");
-        $("#user button").addClass("is-loading");
-        $("#user button").prop('disabled', true);
+        //--- The form's, and an administrator's actions (user.html: outside the form)
+        $("#user button, #user-actions button, #button-delete").addClass("is-loading").prop('disabled', true);
     }
 
     enableButtons() {
         // $('a[data-nav="previous"]').removeAttr("disabled");
-        $("#user button").removeClass("is-loading");
-        $("#user button").prop('disabled', false);
+        $("#user button, #user-actions button, #button-delete").removeClass("is-loading").prop('disabled', false);
     }
 
     resetNotifications() {

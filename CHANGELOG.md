@@ -26,7 +26,8 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1228]: Users: the theme picked (dark, light) kept in the profile, set again at sign-in in another browser; signed out, the browser's only, as before | users, UI
 
 ### Changed
-- [#1073]: My Profile on its own page: a section each (profile, sharing, sign-in, AI assistants, my teams and departments, the account's deletion), a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
+- [#1073]: My Profile on its own page: a section each, a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
+- [#1074]: Users administration, a user's page: a header, the actions confirmed first, the roles described, the activity, the profile read only, the deletion apart once inactive | UI, UX, users
 
 ### Fixed
 - [#1073]: My Profile: the grey tags (Not connected, a token revoked or expired) readable in the dark theme | bug, UI
@@ -1121,6 +1122,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1085]: https://github.com/wloche/team_happiness_service/issues/1085
 [#1081]: https://github.com/wloche/team_happiness_service/issues/1081
 [#1078]: https://github.com/wloche/team_happiness_service/issues/1078
+[#1074]: https://github.com/wloche/team_happiness_service/issues/1074
 [#1073]: https://github.com/wloche/team_happiness_service/issues/1073
 [#1071]: https://github.com/wloche/team_happiness_service/issues/1071
 [#1070]: https://github.com/wloche/team_happiness_service/issues/1070
