@@ -3,8 +3,8 @@
  *
  * The token value is only shown once, right after its creation. The active tokens by default, the inactive ones
  * (expired or revoked) in a second tab: split here, from each token's status. The ones expiring soon highlighted, the
- * ones expired recently said above the tabs; renewed in a click (a new token, the old one revoked), an expired one from
- * its row too, whatever its age; an OAuth connection reconnected from its AI assistant instead.
+ * ones expired in the last 30 days said above the tabs, each renewed in a click from the notice or its row (a new token,
+ * the old one revoked); older, no Renew; an OAuth connection reconnected from its AI assistant instead.
  *
  * @namespace Users
  */
@@ -92,7 +92,8 @@ class ApiTokens {
         };
         const shown = split[selected];
         const now = Date.now();
-        this.renderExpired(tokens.filter(token => token.status === "expired" && now - ApiTokens.time(token.expires_on) <= RECENTLY_EXPIRED_DAYS * DAY_MS));
+        const recentlyExpired = token => token.status === "expired" && now - ApiTokens.time(token.expires_on) <= RECENTLY_EXPIRED_DAYS * DAY_MS;
+        this.renderExpired(tokens.filter(recentlyExpired));
 
         //--- No token at all: no tab; else a tab per status, its count
         tabs.toggleClass("is-hidden", tokens.length === 0);
@@ -124,8 +125,8 @@ class ApiTokens {
                     .text(that.label("expires-soon").replace("%s", ApiTokens.relative(expires, now))));
                 actions.append(that.renewAction(token));
             }
-            //--- Expired (not revoked), whatever its age: renewed from its row too (the notice: the last days only)
-            if (token.status === "expired") {
+            //--- Expired recently (not revoked): renewed from its row too, as in the notice; older, no longer an attention
+            if (recentlyExpired(token)) {
                 actions.append(that.renewAction(token));
             }
             if (token.status === "active") {
@@ -158,7 +159,8 @@ class ApiTokens {
      * @param {Object[]} expired
      */
     renderExpired(expired) {
-        const notice = $("#api-tokens-expired").toggleClass("is-hidden", expired.length === 0);
+        //--- Shown with .toggle(), not only its class: user.js hides the page's notifications inline at load (.hide())
+        const notice = $("#api-tokens-expired").removeClass("is-hidden").toggle(expired.length > 0);
         const list = notice.find("ul").empty();
         const now = Date.now();
         const that = this;
