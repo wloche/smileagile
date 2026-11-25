@@ -3168,6 +3168,39 @@ msgstr "Son compte et ses données sont supprimés : son profil, ses comptes con
 msgid "Delete this user? It cannot be undone."
 msgstr "Supprimer cet utilisateur ? C'est irréversible."
 
+msgid "Activate the new accounts, confirm the auto-activated ones, give the roles."
+msgstr "Activer les nouveaux comptes, confirmer ceux activés automatiquement, donner les rôles."
+
+msgid "This account can't be activated yet: open it to give it a role, or to send it the validation email."
+msgstr "Ce compte ne peut pas encore être activé : ouvre-le pour lui donner un rôle, ou pour lui envoyer le courriel de validation."
+
+msgid "Search a name, an email, a domain"
+msgstr "Chercher un nom, un courriel, un domaine"
+
+msgid "Search"
+msgstr "Chercher"
+
+msgid "Awaiting activation"
+msgstr "En attente d'activation"
+
+msgid "Auto-activated, to confirm"
+msgstr "Activés automatiquement, à confirmer"
+
+msgid "Give it a role first: open it."
+msgstr "Donne-lui d'abord un rôle : ouvre-le."
+
+msgid "No role"
+msgstr "Aucun rôle"
+
+msgid "No user found."
+msgstr "Aucun utilisateur trouvé."
+
+msgid "No user here."
+msgstr "Aucun utilisateur ici."
+
+msgid "Details"
+msgstr "Détails"
+
 msgid "Revoked"
 msgstr "Révoqué"
 
