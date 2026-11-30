@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.10.x] - 2026-11-24
+## [1.10.x] - 2026-11-30
 Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89)
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
 > - [#1265]: Epic: Rebranding the users' pages (the list, a user's page, My Profile)
