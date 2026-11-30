@@ -5488,3 +5488,21 @@ msgstr "Un compte actif garde au moins un rôle : désactive-le d'abord pour les
 
 msgid "The account's email isn't validated yet: it can't be activated. Send it the validation email first."
 msgstr "Le courriel du compte n'est pas encore validé : il ne peut pas être activé. Envoie-lui d'abord le courriel de validation."
+
+msgid "Inactivate the account"
+msgstr "Désactiver le compte"
+
+msgid "Reset the reviewer's data"
+msgstr "Réinitialiser les données du relecteur"
+
+msgid "Disconnect the account"
+msgstr "Déconnecter le compte"
+
+msgid "Revoke the token"
+msgstr "Révoquer le jeton"
+
+msgid "Renew the token"
+msgstr "Renouveler le jeton"
+
+msgid "Delete your account"
+msgstr "Supprimer ton compte"

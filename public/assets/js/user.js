@@ -222,9 +222,19 @@ class User {
             new Main().scrollTo($("#activate-422"));
             return;
         }
-        if (!this.isConfirmed($(bl ? "#button-activate" : "#button-inactivate"))) {
-            return;
-        }
+        this.isConfirmed($(bl ? "#button-activate" : "#button-inactivate")).then(function (confirmed) {
+            if (confirmed) {
+                new User().sendActivate(bl);
+            }
+        });
+    }
+
+    /**
+     * Activate or inactivate the account, confirmed
+     *
+     * @param {boolean} bl
+     */
+    sendActivate(bl) {
         this.disableButtons();
 
         let jqxhr = $.ajax({
@@ -252,9 +262,17 @@ class User {
      * An auto-activated account confirmed by the administrator: its quota lifted (Users\Limits)
      */
     confirm() {
-        if (!this.isConfirmed($("#button-confirm"))) {
-            return;
-        }
+        this.isConfirmed($("#button-confirm")).then(function (confirmed) {
+            if (confirmed) {
+                new User().sendConfirm();
+            }
+        });
+    }
+
+    /**
+     * The account confirmed, confirmed by the administrator
+     */
+    sendConfirm() {
         this.resetNotifications();
         this.disableButtons();
 
@@ -272,10 +290,20 @@ class User {
     }
 
     delete() {
-        if (!this.isFormValid() || !this.isConfirmed($("#button-delete"))) {
+        if (!this.isFormValid()) {
             return;
         }
+        this.isConfirmed($("#button-delete")).then(function (confirmed) {
+            if (confirmed) {
+                new User().sendDelete();
+            }
+        });
+    }
 
+    /**
+     * The user deleted, confirmed
+     */
+    sendDelete() {
         this.resetNotifications();
         this.disableButtons();
 
@@ -299,14 +327,14 @@ class User {
     }
 
     /**
-     * An action confirmed first, its question on its button (data-confirm); none: no question
+     * An action confirmed first, in the app's modal (confirm.js), its texts on its button (data-confirm...); no
+     * question: confirmed
      *
      * @param button jQuery
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      */
     isConfirmed(button) {
-        const question = button.attr("data-confirm");
-        return !question || window.confirm(question);
+        return button.attr("data-confirm") ? Confirm.askFor(button) : Promise.resolve(true);
     }
 
     disableButtons() {

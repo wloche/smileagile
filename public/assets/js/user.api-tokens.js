@@ -130,7 +130,7 @@ class ApiTokens {
                 $("<button>").addClass("button is-small is-danger is-outlined").attr("type", "button")
                     .text(that.label("revoke"))
                     .click(function () {
-                        new ApiTokens().revoke(token.api_token_id, $(this));
+                        new ApiTokens().revoke(token, $(this));
                     })
                     .appendTo(actions);
             }
@@ -185,7 +185,7 @@ class ApiTokens {
         return $("<button>").addClass("button is-small is-warning").attr("type", "button")
             .text(this.label("renew"))
             .click(function () {
-                new ApiTokens().renew(token.api_token_id, $(this));
+                new ApiTokens().renew(token, $(this));
             });
     }
 
@@ -193,13 +193,26 @@ class ApiTokens {
      * Renew a token, once confirmed: the new one's value shown once, as a creation (POST …/{id}/renew: the old one
      * revoked, in one transaction)
      *
+     * @param {{api_token_id: number, name: string}} token
+     * @param button jQuery
+     */
+    renew(token, button) {
+        const that = this;
+        Confirm.ask({title: this.label("renew-title"), message: this.label("renew-confirm"), item: token.name, action: this.label("renew")})
+            .then(function (confirmed) {
+                if (confirmed) {
+                    that.sendRenew(token.api_token_id, button);
+                }
+            });
+    }
+
+    /**
+     * A token renewed, confirmed
+     *
      * @param {number} id
      * @param button jQuery
      */
-    renew(id, button) {
-        if (!window.confirm(this.label("renew-confirm"))) {
-            return;
-        }
+    sendRenew(id, button) {
         $(".notification[id^='api-token-']").hide();
         button.addClass("is-loading").prop("disabled", true);
 
@@ -287,10 +300,29 @@ class ApiTokens {
         });
     }
 
-    revoke(id, button) {
-        if (!window.confirm(this.label("confirm"))) {
-            return;
-        }
+    /**
+     * Revoke a token, once confirmed
+     *
+     * @param {{api_token_id: number, name: string}} token
+     * @param button jQuery
+     */
+    revoke(token, button) {
+        const that = this;
+        Confirm.ask({title: this.label("revoke-title"), message: this.label("confirm"), item: token.name, action: this.label("revoke"), danger: true})
+            .then(function (confirmed) {
+                if (confirmed) {
+                    that.sendRevoke(token.api_token_id, button);
+                }
+            });
+    }
+
+    /**
+     * A token revoked, confirmed
+     *
+     * @param {number} id
+     * @param button jQuery
+     */
+    sendRevoke(id, button) {
         button.addClass("is-loading").prop("disabled", true);
 
         $.ajax({

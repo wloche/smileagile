@@ -7,6 +7,7 @@ the actions on each row (users.js), confirmed first; a user's page: user.html
 {% extends "layout.html" %}
 
 {% block javascript %}
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/users.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
 {% endblock %}
@@ -56,8 +57,11 @@ for the site administrators -#}
         {% set confirm %}{% trans "Reset the reviewer's data? Its copy of the demo goes back to the demo's, and what was added to it is deleted. The account stays." %}{% endset %}
         {% set done %}{% trans "The reviewer's data has been reset." %}{% endset %}
         {% set failed %}{% trans "The reset failed." %}{% endset %}
+        {% set confirm_title %}{% trans "Reset the reviewer's data" %}{% endset %}
+        {#- Red in the confirmation: what was added to its copy is deleted -#}
         <button class="button is-warning" type="button" id="directory-reviewer-reset"
-                data-confirm="{{ confirm|trim }}" data-done="{{ done|trim }}" data-failed="{{ failed|trim }}"
+                data-confirm="{{ confirm|trim }}" data-confirm-title="{{ confirm_title|trim }}" data-confirm-item="{{ reviewer.email }}" data-confirm-danger
+                data-done="{{ done|trim }}" data-failed="{{ failed|trim }}"
                 data-copy="{{ copy|trim }}">
             <span class="icon"><i class="fas fa-rotate-left" aria-hidden="true"></i></span>
             <span>{% trans "Reset its data" %}</span>
@@ -109,16 +113,22 @@ for the site administrators -#}
 {% set confirm_activate %}{% trans "Activate this account? It is sent the activation email." %}{% endset %}
 {% set confirm_inactivate %}{% trans "Inactivate this account? It is signed out and can no longer sign in." %}{% endset %}
 {% set confirm_confirm %}{% trans "Confirm this account? Its limits are lifted." %}{% endset %}
+{% set title_activate %}{% trans "Activate the account" %}{% endset %}
+{% set title_inactivate %}{% trans "Inactivate the account" %}{% endset %}
+{% set title_confirm %}{% trans "Confirm the account" %}{% endset %}
 {% set no_role %}{% trans "Give it a role first: open it." %}{% endset %}
 <div id="users">
     {% for row in listing.rows %}
     {% set user = row.user %}
+    {%- set user_name = [user.getFirstName(), user.getMiddleName(), user.getLastName()]|filter(name => name)|join(' ') %}
+    {#- The confirmations' item: who, the email telling apart two of the same name -#}
+    {%- set confirm_item = user_name ? user_name ~ ' (' ~ user.getEmail() ~ ')' : user.getEmail() %}
     <article class="box user-row{% if updated_user == user.getId() %} is-selected{% endif %}" id="user-{{ user.getId() }}" data-user-id="{{ user.getId() }}">
         <div class="columns is-vcentered">
             {#- Who: the full name (the middle one too: the search finds what's shown), the email, its domain, how they
                 sign in -#}
             <div class="column is-4-desktop">
-                <p class="title is-5 mb-1"><a href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{{ [user.getFirstName(), user.getMiddleName(), user.getLastName()]|filter(name => name)|join(' ') }}</a></p>
+                <p class="title is-5 mb-1"><a href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{{ user_name }}</a></p>
                 <p class="is-size-7 mb-2 user-row-email">{{ user.getEmail() }}</p>
                 <div class="tags">
                     {% if user.isRestrictedEmail() %}
@@ -155,12 +165,12 @@ for the site administrators -#}
             <div class="column is-narrow">
                 <div class="buttons is-right">
                     {% if user.isAwaitingConfirmation() %}
-                    <button class="button is-success is-small users-action" type="button" data-path="/confirmed" data-value="1" data-confirm="{{ confirm_confirm|trim }}">{% trans "Confirm" %}</button>
+                    <button class="button is-success is-small users-action" type="button" data-path="/confirmed" data-value="1" data-confirm="{{ confirm_confirm|trim }}" data-confirm-title="{{ title_confirm|trim }}" data-confirm-item="{{ confirm_item }}">{% trans "Confirm" %}</button>
                     {% endif %}
                     {% if user.getIsActive() %}
-                    <button class="button is-warning is-small users-action" type="button" data-path="/is_active" data-value="0" data-confirm="{{ confirm_inactivate|trim }}">{% trans "Inactivate" %}</button>
+                    <button class="button is-warning is-small users-action" type="button" data-path="/is_active" data-value="0" data-confirm="{{ confirm_inactivate|trim }}" data-confirm-title="{{ title_inactivate|trim }}" data-confirm-item="{{ confirm_item }}" data-confirm-danger>{% trans "Inactivate" %}</button>
                     {% elseif user.getIsEmailValidated() %}
-                    <button class="button is-success is-small users-action" type="button" data-path="/is_active" data-value="1" data-confirm="{{ confirm_activate|trim }}"{% if row.roles is empty %} disabled title="{{ no_role|trim }}"{% endif %}>{% trans "Activate" %}</button>
+                    <button class="button is-success is-small users-action" type="button" data-path="/is_active" data-value="1" data-confirm="{{ confirm_activate|trim }}" data-confirm-title="{{ title_activate|trim }}" data-confirm-item="{{ confirm_item }}"{% if row.roles is empty %} disabled title="{{ no_role|trim }}"{% endif %}>{% trans "Activate" %}</button>
                     {% endif %}
                     <a class="button is-small" href="/views/users/{{ user.getId() }}?back_url={{ back_url|url_encode }}">{% trans "Details" %}</a>
                 </div>
@@ -177,4 +187,5 @@ for the site administrators -#}
     {% endfor %}
 </div>
 
+{% include 'confirm.html' %}
 {% endblock %}

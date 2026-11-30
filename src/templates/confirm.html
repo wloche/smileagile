@@ -1,0 +1,23 @@
+{#
+The confirmations' modal (confirm.js), instead of the browser's box: its title, question, item and action filled in for
+each one; the app's look, as My teams' modals (teams.html). Included once by the pages asking (their `data-confirm`)
+#}
+<div class="modal" id="confirm-modal">
+    <div class="modal-background"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message">
+        <header class="modal-card-head">
+            <p class="modal-card-title" id="confirm-modal-title"></p>
+            <button class="delete" type="button" aria-label="{% trans 'close' %}"></button>
+        </header>
+        <section class="modal-card-body">
+            <p id="confirm-modal-message"></p>
+            <p class="mt-3"><strong id="confirm-modal-item"></strong></p>
+        </section>
+        <footer class="modal-card-foot">
+            <div class="buttons">
+                <button class="button" type="button" id="confirm-modal-action"></button>
+                <button class="button cancel" type="button">{% trans "Cancel" %}</button>
+            </div>
+        </footer>
+    </div>
+</div>
