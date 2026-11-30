@@ -64,6 +64,8 @@ class OAuthTest extends IntegrationTest
         $this->assertEquals('http://localhost/oauth/register', $server['registration_endpoint']);
         $this->assertEquals(['S256'], $server['code_challenge_methods_supported']);
         $this->assertEquals(['none'], $server['token_endpoint_auth_methods_supported']);
+        $this->assertTrue($server['client_id_metadata_document_supported'], 'Client ID Metadata Documents');
+        $this->assertTrue($server['authorization_response_iss_parameter_supported'], 'RFC 9207');
     }
 
     /**
@@ -341,6 +343,7 @@ class OAuthTest extends IntegrationTest
         $query = self::redirectQuery($this->post($url, $form));
         $this->assertArrayHasKey('code', $query, json_encode($query));
         $this->assertEquals('xyz', $query['state']);
+        $this->assertEquals('http://localhost', $query['iss'] ?? null, 'The issuer (RFC 9207)');
 
         return ['code' => $query['code'], 'verifier' => $pkce['verifier']];
     }

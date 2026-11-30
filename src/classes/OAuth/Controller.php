@@ -23,8 +23,12 @@ use Slim\Routing\RouteContext;
  *
  * OAuth 2.1 for the web connectors, per the MCP authorization specification:
  * - discovery: protected resource metadata (RFC 9728) and authorization server metadata (RFC 8414)
- * - dynamic client registration (RFC 7591): public clients, https or loopback redirect URIs, rate limited per IP
- * - authorization: login, then a consent page; authorization code with PKCE (S256 only)
+ * - dynamic client registration (RFC 7591): public clients, https or loopback redirect URIs, rate limited per IP; the
+ *   clients never used removed after a week
+ * - or Client ID Metadata Documents: the client ID is the https URL of its metadata, fetched and checked
+ *   (ClientMetadata, Repositories\ClientRepository), no registration
+ * - authorization: login, then a consent page; authorization code with PKCE (S256 only); the responses name the
+ *   issuer (RFC 9207: `iss`)
  * - token: the authorization code or a refresh token (rotated)
  *
  * A consent is an `api_token` row (the user, the chosen scope, the revocation in My Profile): the codes and tokens
@@ -88,16 +92,18 @@ class Controller extends \Core\Controller
         $base = \Core\Request::baseUrl($request);
 
         return self::json($response, [
-            'issuer'                                => $base,
-            'authorization_endpoint'                => $base . '/oauth/authorize',
-            'token_endpoint'                        => $base . '/oauth/token',
-            'registration_endpoint'                 => $base . '/oauth/register',
-            'scopes_supported'                      => ApiToken::SCOPES,
-            'response_types_supported'              => ['code'],
-            'response_modes_supported'              => ['query'],
-            'grant_types_supported'                 => ['authorization_code', 'refresh_token'],
-            'token_endpoint_auth_methods_supported' => ['none'],
-            'code_challenge_methods_supported'      => ['S256'],
+            'issuer'                                         => $base,
+            'authorization_endpoint'                         => $base . '/oauth/authorize',
+            'token_endpoint'                                 => $base . '/oauth/token',
+            'registration_endpoint'                          => $base . '/oauth/register',
+            'scopes_supported'                               => ApiToken::SCOPES,
+            'response_types_supported'                       => ['code'],
+            'response_modes_supported'                       => ['query'],
+            'grant_types_supported'                          => ['authorization_code', 'refresh_token'],
+            'token_endpoint_auth_methods_supported'          => ['none'],
+            'code_challenge_methods_supported'               => ['S256'],
+            'client_id_metadata_document_supported'          => true,
+            'authorization_response_iss_parameter_supported' => true,
         ]);
     }
 
@@ -149,7 +155,9 @@ class Controller extends \Core\Controller
 
         //--- The limit per IP; Anthropic's range shared by all of Claude's users: its own limit, for the whole range
         $ip = self::clientIp($request);
-        $clients = new Repositories\ClientRepository($this->getModule('db'));
+        $clients = new Repositories\ClientRepository($this->getModule('db'), $ip);
+        //--- The clients never used, first (some clients register at every session)
+        $clients->deleteUnused();
         $tooMany = \Core\Request::ipInRange($ip, self::ANTHROPIC_RANGE)
             ? $clients->countRecentInRange(self::ANTHROPIC_RANGE) >= self::MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR
             : $clients->countRecentByIp($ip) >= self::MAX_REGISTRATIONS_PER_HOUR;
@@ -185,7 +193,7 @@ class Controller extends \Core\Controller
     public function authorize(Request $request, Response $response, array $args): Response
     {
         $db = $this->getModule('db');
-        $server = Server::authorization($db);
+        $server = Server::authorization($db, self::clientIp($request));
         $request = self::withKnownScopes($request);
         $query = self::canonicalQuery($request);
 
@@ -197,11 +205,11 @@ class Controller extends \Core\Controller
         }
 
         if ($authRequest->getCodeChallengeMethod() !== 'S256') {
-            return self::errorRedirect($response, $authRequest, 'invalid_request', 'PKCE with S256 is required');
+            return self::withIssuer($request, self::errorRedirect($response, $authRequest, 'invalid_request', 'PKCE with S256 is required'));
         }
         $resource = $request->getQueryParams()['resource'] ?? null;
         if ($resource !== null && !self::isThisResource($request, $resource)) {
-            return self::errorRedirect($response, $authRequest, 'invalid_target', 'The resource must be ' . \Core\Request::baseUrl($request) . '/mcp');
+            return self::withIssuer($request, self::errorRedirect($response, $authRequest, 'invalid_target', 'The resource must be ' . \Core\Request::baseUrl($request) . '/mcp'));
         }
 
         //--- Logged in? The SameSite=strict cookie isn't sent when coming from the client's site: reload from here once
@@ -230,7 +238,7 @@ class Controller extends \Core\Controller
                 return self::json($response, ['error' => 'invalid_request', 'error_description' => 'The consent page expired, start again from the AI assistant'], 400);
             }
             if (!$allowed || ($body['decision'] ?? '') !== 'allow') {
-                return self::errorRedirect($response, $authRequest, 'access_denied', 'The user denied the access');
+                return self::withIssuer($request, self::errorRedirect($response, $authRequest, 'access_denied', 'The user denied the access'));
             }
 
             $scope = ($writeRequested && ($body['allow_write'] ?? '') === '1') ? ApiToken::SCOPE_WRITE : ApiToken::SCOPE_READ;
@@ -239,7 +247,7 @@ class Controller extends \Core\Controller
             $authRequest->setUser(new Entities\User($consentId));
             $authRequest->setAuthorizationApproved(true);
 
-            return $server->completeAuthorizationRequest($authRequest, $response);
+            return self::withIssuer($request, $server->completeAuthorizationRequest($authRequest, $response));
         }
 
         $time = (string) time();
@@ -247,6 +255,8 @@ class Controller extends \Core\Controller
             'page_title'      => _('Connect an AI assistant'),
             'allowed'         => $allowed,
             'client_name'     => $client->getName(),
+            //--- A metadata document's client: its host, who published it (the draft, 10.6); a name is anyone's
+            'client_host'     => ClientMetadata::isUrl($client->getIdentifier()) ? (string) parse_url($client->getIdentifier(), PHP_URL_HOST) : null,
             'redirect_host'   => (string) parse_url(self::redirectUri($authRequest), PHP_URL_HOST),
             'write_requested' => $writeRequested,
             'expiration_days' => \ApiTokens\Mapper::OAUTH_EXPIRATION_DAYS,
@@ -277,7 +287,7 @@ class Controller extends \Core\Controller
         }
 
         try {
-            $response = Server::authorization($this->getModule('db'))->respondToAccessTokenRequest($request, $response);
+            $response = Server::authorization($this->getModule('db'), self::clientIp($request))->respondToAccessTokenRequest($request, $response);
         } catch (OAuthServerException $e) {
             $response = $e->generateHttpResponse($response);
         }
@@ -409,13 +419,13 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * A redirect URI a client can register: https, or http on the loopback; no fragment
+     * A redirect URI a client can register (or a metadata document list): https, or http on the loopback; no fragment
      *
      * @param string $uri
      *
      * @return bool
      */
-    private static function isValidRedirectUri(string $uri): bool
+    public static function isValidRedirectUri(string $uri): bool
     {
         $parts = parse_url($uri);
         if ($parts === false || strlen($uri) > 2000 || isset($parts['fragment']) || empty($parts['host'])) {
@@ -449,6 +459,27 @@ class Controller extends \Core\Controller
         return $response
             ->withHeader('Location', $redirectUri . (str_contains($redirectUri, '?') ? '&' : '?') . http_build_query($params))
             ->withStatus(302);
+    }
+
+    /**
+     * An authorization response back to the client, its issuer added (RFC 9207: a client talking to several servers
+     * knows which answered; the metadata documents' draft requires it)
+     *
+     * @param Request $request
+     * @param Response $response
+     *
+     * @return Response
+     */
+    private static function withIssuer(Request $request, Response $response): Response
+    {
+        $location = $response->getHeaderLine('Location');
+        if ($location === '' || preg_match('/[?&]iss=/', $location)) {
+            return $response;
+        }
+        [$uri, $fragment] = array_pad(explode('#', $location, 2), 2, null);
+        $uri .= (str_contains($uri, '?') ? '&' : '?') . 'iss=' . rawurlencode(\Core\Request::baseUrl($request));
+
+        return $response->withHeader('Location', $uri . ($fragment !== null ? '#' . $fragment : ''));
     }
 
     /**
