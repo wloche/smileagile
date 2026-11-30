@@ -19,7 +19,7 @@ use Tests\Core\IntegrationTest;
  *
  * The footer's language switch (layout.html): a link per other language, `?lang=xx` relative to the page, crawlable
  * (every page links to its versions in the other languages, the French ones' canonical address); the current one not a
- * link. The vote page: its 8 languages.
+ * link. The vote page: its 8 languages in a selector.
  *
  * @package Tests\IntegrationTests
  */
@@ -50,7 +50,8 @@ class LanguageLinksTest extends IntegrationTest
     }
 
     /**
-     * The vote page: its 8 languages, in their codes' order, the current one and a link per other one
+     * The vote page: its 8 languages in a selector (not indexed: no link needed), in their codes' order, the current one
+     * selected, its label in the page's language; no list of links
      */
     #[Test]
     public function votePage(): void
@@ -60,17 +61,17 @@ class LanguageLinksTest extends IntegrationTest
             $this->markTestSkipped('No open survey');
         }
 
-        $switch = self::switch("/views/surveys/$uuid/votes?lang=de");
-        $this->assertEquals('Deutsch', $switch['current']);
-        $this->assertEquals(['en', 'es', 'fr', 'hi', 'ru', 'sr', 'te'], array_keys($switch['links']));
-        foreach ($switch['links'] as $language => $href) {
-            $this->assertEquals("?lang=$language", $href);
-        }
+        foreach (['de' => 'Sprache', 'te' => 'భాష'] as $language => $label) {
+            $page = self::page("/views/surveys/$uuid/votes?lang=$language");
+            $this->assertStringNotContainsString('<ul id="languages">', $page, "$language: no list");
+            $this->assertStringContainsString('<label class="is-sr-only" for="language-select-lang">' . $label . '</label>', $page, "$language: its label");
 
-        //--- Telugu, the last one: current, the others links
-        $switch = self::switch("/views/surveys/$uuid/votes?lang=te");
-        $this->assertEquals('తెలుగు', $switch['current']);
-        $this->assertEquals(['de', 'en', 'es', 'fr', 'hi', 'ru', 'sr'], array_keys($switch['links']));
+            preg_match('#<select id="language-select-lang" name="lang">(.*?)</select>#s', $page, $select);
+            preg_match_all('#<option value="([a-z]+)" lang="[a-z]+"( selected)?>#', $select[1] ?? '', $options, PREG_SET_ORDER);
+            $this->assertEquals(['de', 'en', 'es', 'fr', 'hi', 'ru', 'sr', 'te'], array_column($options, 1), "$language: the 8, in order");
+            $selected = array_values(array_filter($options, fn(array $option): bool => ($option[2] ?? '') !== ''));
+            $this->assertEquals([$language], array_column($selected, 1), "$language: selected");
+        }
     }
 
     /**

@@ -80,6 +80,11 @@ class Main {
             this.initTheme();
         }
 
+        //--- The vote page's language selector: the page reloaded in the one picked (?lang=, its cookie)
+        $("#language-select-lang").change(function () {
+            $(this).closest("form").trigger("submit");
+        });
+
         //--- The footer's language, signed in: the profile's too (the emails, the next sign-in), then the page in it;
         //--- a guest, or without JavaScript: the link alone (?lang=, its cookie)
         if ($("#logout").length) {

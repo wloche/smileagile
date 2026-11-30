@@ -180,122 +180,235 @@ msgid ""
 "Employee Retention and Engagement by assessing trends in team satisfaction"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:262
+#: /tmp/cache/i18n/layout.html.php:264
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:295 /tmp/cache/i18n/layout.html.php:297
+#: /tmp/cache/i18n/layout.html.php:297 /tmp/cache/i18n/layout.html.php:299
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:334
+#: /tmp/cache/i18n/layout.html.php:336
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:340
+#: /tmp/cache/i18n/layout.html.php:344 /tmp/cache/i18n/layout.html.php:576
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:346
+#: /tmp/cache/i18n/layout.html.php:350 /tmp/cache/i18n/layout.html.php:562
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:352
+#: /tmp/cache/i18n/layout.html.php:356 /tmp/cache/i18n/layout.html.php:569
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:362
+#: /tmp/cache/i18n/layout.html.php:369
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:375
+#: /tmp/cache/i18n/layout.html.php:382
 msgid "My departments"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:388
+#: /tmp/cache/i18n/layout.html.php:395
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:409
+#: /tmp/cache/i18n/layout.html.php:410
+msgid "Theme"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:415
+msgid "Light"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:420
+msgid "Dark"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:425
+msgid "System"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:430
+msgid "System: follow your device's setting"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:475
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:419
+#: /tmp/cache/i18n/layout.html.php:485
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:427
+#: /tmp/cache/i18n/layout.html.php:493
 msgid "Get Started Free"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:433
+#: /tmp/cache/i18n/layout.html.php:499
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:456
+#: /tmp/cache/i18n/layout.html.php:522
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:461
+#: /tmp/cache/i18n/layout.html.php:527
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:482
+#: /tmp/cache/i18n/layout.html.php:548
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:486
+#: /tmp/cache/i18n/layout.html.php:552
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:496
+#: /tmp/cache/i18n/layout.html.php:583
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:503
+#: /tmp/cache/i18n/layout.html.php:590
 msgid "Terms and conditions"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:510
+#: /tmp/cache/i18n/layout.html.php:597
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:529
+#: /tmp/cache/i18n/layout.html.php:616
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:534
+#: /tmp/cache/i18n/layout.html.php:621
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:539
+#: /tmp/cache/i18n/layout.html.php:626
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:544
+#: /tmp/cache/i18n/layout.html.php:631
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:549
+#: /tmp/cache/i18n/layout.html.php:636
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:554
+#: /tmp/cache/i18n/layout.html.php:641
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:559
+#: /tmp/cache/i18n/layout.html.php:646
 msgid "Serbian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:564
+#: /tmp/cache/i18n/layout.html.php:651
 msgid "Telugu"
+msgstr ""
+
+#: /tmp/cache/i18n/layout.html.php:664
+msgid "Language"
 msgstr ""
 
 #: /tmp/cache/i18n/vote-og.html.php:53
 msgid "Time to go voting!"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:45
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:50
+#: /tmp/cache/i18n/report-issue.html.php:50
+msgid "Hi Webmaster,"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:55
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:60
+msgid "--- YOUR FEEDBACK ---"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:65
+msgid "* What I love about the product so far: "
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:70
+msgid "* Features or improvements I would love to see: "
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:75
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:80
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:85
+msgid "* Approximate Team Size: "
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:90
+msgid "Cheers!"
+msgstr ""
+
+#: /tmp/cache/i18n/contact-me.html.php:98
+msgid "Contact me"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:45
+msgid "[SmileAgile Bug] Issue Report"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:55
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:60
+msgid "--- ISSUE DETAILS ---"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:65
+msgid "* What happened: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:70
+msgid "* What I expected to see: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:75
+msgid "* Steps to reproduce: "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:80
+msgid "--- ENVIRONMENT ---"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:85
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:90
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:95
+msgid "Thanks!"
+msgstr ""
+
+#: /tmp/cache/i18n/report-issue.html.php:103
+msgid "Report an issue"
 msgstr ""

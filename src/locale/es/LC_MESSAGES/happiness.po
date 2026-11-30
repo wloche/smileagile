@@ -787,7 +787,7 @@ msgstr "Acerca de"
 
 #: /tmp/cache/i18n/layout.html.php:167
 msgid "Report an issue"
-msgstr ""
+msgstr "Informar de un problema"
 
 #: /tmp/cache/i18n/layout.html.php:186
 #: /tmp/cache/i18n/users.account-workflow.html.php:193
@@ -1434,3 +1434,84 @@ msgstr "¡Es hora de votar!"
 
 msgid "Telugu"
 msgstr "Telugu"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "System: follow your device's setting"
+msgstr "Sistema: seguir el ajuste de tu dispositivo"
+
+msgid "[SmileAgile Bug] Issue Report"
+msgstr "[SmileAgile Bug] Informe de un problema"
+
+msgid "Hi Webmaster,"
+msgstr "Hola, Webmaster:"
+
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr "¡Encontré un error en SmileAgile.io y quiero ayudarte a corregirlo!"
+
+msgid "--- ISSUE DETAILS ---"
+msgstr "--- DETALLES DEL PROBLEMA ---"
+
+msgid "* What happened: "
+msgstr "* Qué pasó: "
+
+msgid "* What I expected to see: "
+msgstr "* Qué esperaba ver: "
+
+msgid "* Steps to reproduce: "
+msgstr "* Pasos para reproducirlo: "
+
+msgid "--- ENVIRONMENT ---"
+msgstr "--- ENTORNO ---"
+
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr "* Dispositivo/Navegador (p. ej., Mac Safari, Windows Chrome): "
+
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr "* ¿Está relacionado con la integración de IA / MCP? [Sí / No]"
+
+msgid "Thanks!"
+msgstr "¡Gracias!"
+
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] Consultas generales e ideas"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "¡Uso SmileAgile con mi equipo y quería ponerme en contacto!"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- MIS COMENTARIOS ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* Lo que me gusta del producto hasta ahora: "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* Funciones o mejoras que me gustaría ver: "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- CONTEXTO DEL EQUIPO (OPCIONAL) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* Mi rol (p. ej., Scrum Master, Product Owner, desarrollador): "
+
+msgid "* Approximate Team Size: "
+msgstr "* Tamaño aproximado del equipo: "
+
+msgid "Cheers!"
+msgstr "¡Saludos!"
+
+msgid "Contact me"
+msgstr "Contactarme"

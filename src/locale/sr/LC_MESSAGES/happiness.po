@@ -804,7 +804,7 @@ msgstr "О нама"
 
 #: /tmp/cache/i18n/layout.html.php:167
 msgid "Report an issue"
-msgstr ""
+msgstr "Пријави проблем"
 
 #: /tmp/cache/i18n/layout.html.php:186
 #: /tmp/cache/i18n/users.account-workflow.html.php:193
@@ -1464,3 +1464,84 @@ msgstr "Време је за гласање!"
 
 msgid "Telugu"
 msgstr "Телугу"
+
+msgid "Language"
+msgstr "Језик"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Light"
+msgstr "Светла"
+
+msgid "Dark"
+msgstr "Тамна"
+
+msgid "System"
+msgstr "Системска"
+
+msgid "System: follow your device's setting"
+msgstr "Системска: према подешавању вашег уређаја"
+
+msgid "[SmileAgile Bug] Issue Report"
+msgstr "[SmileAgile Bug] Пријава проблема"
+
+msgid "Hi Webmaster,"
+msgstr "Здраво, вебмастеру,"
+
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr "Пронашао/ла сам грешку на SmileAgile.io и желим да помогнем да се исправи!"
+
+msgid "--- ISSUE DETAILS ---"
+msgstr "--- ДЕТАЉИ ПРОБЛЕМА ---"
+
+msgid "* What happened: "
+msgstr "* Шта се десило: "
+
+msgid "* What I expected to see: "
+msgstr "* Шта сам очекивао/ла да видим: "
+
+msgid "* Steps to reproduce: "
+msgstr "* Кораци за понављање: "
+
+msgid "--- ENVIRONMENT ---"
+msgstr "--- ОКРУЖЕЊЕ ---"
+
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr "* Уређај/прегледач (нпр. Mac Safari, Windows Chrome): "
+
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr "* Да ли је ово повезано са интеграцијом ВИ / MCP? [Да / Не]"
+
+msgid "Thanks!"
+msgstr "Хвала!"
+
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] Општа питања и идеје"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "Користим SmileAgile са својим тимом и желео/ла сам да се јавим!"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- МОЈЕ МИШЉЕЊЕ ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* Шта ми се до сада допада у производу: "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* Функције или побољшања која бих волео/ла да видим: "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- КОНТЕКСТ ТИМА (ОПЦИОНО) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* Моја улога (нпр. Scrum Master, Product Owner, програмер): "
+
+msgid "* Approximate Team Size: "
+msgstr "* Приближна величина тима: "
+
+msgid "Cheers!"
+msgstr "Поздрав!"
+
+msgid "Contact me"
+msgstr "Контактирај ме"
