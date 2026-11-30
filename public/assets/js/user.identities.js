@@ -16,9 +16,19 @@ class Identities {
     }
 
     unlink(button) {
-        if (!window.confirm($("#identity-labels").attr("data-confirm"))) {
-            return;
-        }
+        Confirm.askFor(button).then(function (confirmed) {
+            if (confirmed) {
+                new Identities().send(button);
+            }
+        });
+    }
+
+    /**
+     * The account disconnected, confirmed
+     *
+     * @param button jQuery
+     */
+    send(button) {
         $("#identity-error, #identity-error-last").addClass("is-hidden");
         button.addClass("is-loading").prop("disabled", true);
 

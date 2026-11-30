@@ -16,15 +16,25 @@ class Users {
     }
 
     /**
-     * A row's action, once confirmed: PATCH /api/users/{id} (the API checks again: a confirmed email and a role to
+     * A row's action, once confirmed (the app's modal: confirm.js): PATCH /api/users/{id} (the API checks again: a confirmed email and a role to
      * activate, 422 otherwise)
      *
      * @param button jQuery Its user's row, the path and the value in its data attributes
      */
     act(button) {
-        if (!window.confirm(button.attr("data-confirm"))) {
-            return;
-        }
+        Confirm.askFor(button).then(function (confirmed) {
+            if (confirmed) {
+                new Users().patch(button);
+            }
+        });
+    }
+
+    /**
+     * A row's action, confirmed
+     *
+     * @param button jQuery
+     */
+    patch(button) {
         const userId = button.closest(".user-row").attr("data-user-id");
         $(".notification[id^='users-']").addClass("is-hidden");
         button.addClass("is-loading").prop("disabled", true);
@@ -53,9 +63,19 @@ class Users {
      * @param button The reset button, its texts in its data attributes (the page's language)
      */
     resetDirectoryReviewer(button) {
-        if (!window.confirm(button.data("confirm"))) {
-            return;
-        }
+        Confirm.askFor(button).then(function (confirmed) {
+            if (confirmed) {
+                new Users().reset(button);
+            }
+        });
+    }
+
+    /**
+     * The directory reviewer's reset, confirmed
+     *
+     * @param button jQuery
+     */
+    reset(button) {
         const result = $("#directory-reviewer-result");
         button.addClass("is-loading");
         fetch("/api/admin/directory-reviewer/reset", {method: "POST", headers: {"Content-Type": "application/json"}})

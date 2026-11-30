@@ -23,9 +23,20 @@ class DeleteAccount {
     }
 
     delete(button) {
-        if (!window.confirm(button.attr("data-confirm"))) {
-            return;
-        }
+        const that = this;
+        Confirm.askFor(button).then(function (confirmed) {
+            if (confirmed) {
+                that.send(button);
+            }
+        });
+    }
+
+    /**
+     * The account deleted, confirmed: signed out
+     *
+     * @param button jQuery
+     */
+    send(button) {
         $("#delete-account-error").addClass("is-hidden");
         button.addClass("is-loading").prop("disabled", true);
 

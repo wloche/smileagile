@@ -101,9 +101,9 @@ class UsersListTest extends IntegrationTest
         $this->assertSame([self::$ids['pending-old'], self::$ids['pending-norole']], self::rows($page), 'The oldest first');
 
         $old = self::row($page, 'pending-old');
-        $this->assertMatchesRegularExpression('/data-path="\/is_active" data-value="1" data-confirm="[^"]+">/', $old, 'Activate, confirmed first');
+        $this->assertMatchesRegularExpression('/data-path="\/is_active" data-value="1" data-confirm="[^"]+" data-confirm-title="Activate the account" data-confirm-item="[^"]+">/', $old, 'Activate, confirmed first (its title, its user)');
         $noRole = self::row($page, 'pending-norole');
-        $this->assertMatchesRegularExpression('/data-value="1" data-confirm="[^"]+" disabled title="/', $noRole, 'No role: disabled');
+        $this->assertMatchesRegularExpression('/data-value="1" data-confirm="[^"]+" data-confirm-title="[^"]+" data-confirm-item="[^"]+" disabled title="/', $noRole, 'No role: disabled');
         $this->assertStringContainsString('No role', $noRole);
     }
 

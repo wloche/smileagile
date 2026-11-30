@@ -7,6 +7,7 @@ activity, their profile (read only: the user changes it on My Profile), the dele
 {% extends "layout.html" %}
 
 {% block javascript %}
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/user.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
 {% endblock %}
@@ -77,14 +78,17 @@ activity, their profile (read only: the user changes it on My Profile), the dele
         {% endif %}
     </div>
 
+    {#- The confirmations' item: who, the email telling apart two of the same name -#}
+    {%- set user_name = [user.getFirstName(), user.getMiddleName(), user.getLastName()]|filter(name => name)|join(' ') %}
+    {%- set confirm_item = user_name ? user_name ~ ' (' ~ user.getEmail() ~ ')' : user.getEmail() %}
     <div class="buttons" id="user-actions">
         {% if user.isAwaitingConfirmation() %}
-        <button id="button-confirm" class="button is-success" type="button" data-confirm="{% trans 'Confirm this account? Its limits are lifted.' %}">{% trans 'Confirm' %}</button>
+        <button id="button-confirm" class="button is-success" type="button" data-confirm="{% trans 'Confirm this account? Its limits will be lifted.' %}" data-confirm-title="{% trans 'Confirm the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Confirm' %}</button>
         {% endif %}
         {% if user.getIsActive() %}
-        <button id="button-inactivate" class="button is-warning" type="button" data-confirm="{% trans 'Inactivate this account? It is signed out and can no longer sign in.' %}">{% trans 'Inactivate' %}</button>
+        <button id="button-inactivate" class="button is-warning" type="button" data-confirm="{% trans 'Inactivate this account? It will be signed out and will no longer be able to sign in.' %}" data-confirm-title="{% trans 'Inactivate the account' %}" data-confirm-item="{{ confirm_item }}" data-confirm-danger>{% trans 'Inactivate' %}</button>
         {% else %}
-        <button id="button-activate" class="button is-success" type="button" data-confirm="{% trans 'Activate this account? It is sent the activation email.' %}">{% trans 'Activate' %}</button>
+        <button id="button-activate" class="button is-success" type="button" data-confirm="{% trans 'Activate this account? It will be sent the activation email.' %}" data-confirm-title="{% trans 'Activate the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Activate' %}</button>
         {% endif %}
         {% if user.getIsEmailValidated() == 0 %}
         <button id="button-email-validate" class="button is-link is-outlined" type="button" data-uuid="{{ user.getUuid() }}">{% trans 'Send validation email' %}</button>
@@ -211,7 +215,8 @@ activity, their profile (read only: the user changes it on My Profile), the dele
     {% if user.getIsActive() %}
     <p class="has-text-grey" id="delete-rule">{% trans "Inactivate the account first." %}</p>
     {% else %}
-    <button id="button-delete" class="button is-danger is-outlined" type="button" data-confirm="{% trans 'Delete this user? It cannot be undone.' %}">{% trans "Delete the user" %}</button>
+    <button id="button-delete" class="button is-danger is-outlined" type="button" data-confirm="{% trans 'Delete this user? It cannot be undone.' %}" data-confirm-title="{% trans 'Delete the user' %}" data-confirm-item="{{ confirm_item }}">{% trans "Delete the user" %}</button>
     {% endif %}
 </section>
+{% include 'confirm.html' %}
 {% endblock %}

@@ -7,6 +7,7 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
 {% extends "layout.html" %}
 
 {% block javascript %}
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/user.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/user.api-tokens.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/user.identities.min.js') }}"></script>
@@ -198,6 +199,9 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 <div class="message-body">{% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}</div>
             </article>
 
+            {#- Disconnecting one: confirmed first (user.identities.js) -#}
+            {% set identity_confirm %}{% trans 'Disconnect this account? You will not be able to sign in with it anymore.' %}{% endset %}
+            {% set identity_title %}{% trans 'Disconnect the account' %}{% endset %}
             <div class="table-container">
             <table class="table is-fullwidth is-hoverable">
                 <tbody>
@@ -214,7 +218,9 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                         {% trans %}Since {{ since }}{% endtrans %}
                     </td>
                     <td class="has-text-right">
-                        <button class="button is-small is-danger is-outlined identity-unlink" type="button" data-provider="{{ account.name }}">{% trans "Disconnect" %}</button>
+                        <button class="button is-small is-danger is-outlined identity-unlink" type="button" data-provider="{{ account.name }}"
+                                data-confirm="{{ identity_confirm|trim }}" data-confirm-title="{{ identity_title|trim }}"
+                                data-confirm-item="{{ account.label }} ({{ account.identity.email }})">{% trans "Disconnect" %}</button>
                     </td>
                     {% else %}
                     <td><span class="tag">{% trans "Not connected" %}</span></td>
@@ -232,9 +238,6 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             </div>
             <p class="is-size-7 has-text-grey">{% trans "Your only way to sign in can't be disconnected: set a password first." %}</p>
 
-            {#- Labels used by user.identities.js -#}
-            <span class="is-hidden" id="identity-labels"
-                  data-confirm="{% trans 'Disconnect this account? You will not be able to sign in with it anymore.' %}"></span>
             {% endif %}
         </section>
 
@@ -361,6 +364,7 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                   data-oauth="{% trans 'Connected (OAuth)' %}"
                   data-revoke="{% trans 'Revoke' %}"
                   data-confirm="{% trans 'Revoke this token? The AI assistants using it will lose their access.' %}"
+                  data-revoke-title="{% trans 'Revoke the token' %}"
                   data-tab-active="{% trans 'Active (%s)' %}"
                   data-tab-inactive="{% trans 'Inactive (%s)' %}"
                   data-empty-active="{% trans 'No active token.' %}"
@@ -368,7 +372,8 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                   data-expires-soon="{% trans 'Expires %s' %}"
                   data-expired-ago="{% trans 'Expired %s' %}"
                   data-renew="{% trans 'Renew' %}"
-                  data-renew-confirm="{% trans 'Renew this token? A new one replaces it: give it to your AI assistant.' %}"
+                  data-renew-confirm="{% trans 'Renew this token? A new one will replace it: give it to your AI assistant.' %}"
+                  data-renew-title="{% trans 'Renew the token' %}"
                   data-reconnect="{% trans 'Reconnect it from your AI assistant.' %}"
                   data-created-on="{% trans 'Created on %s' %}"></span>
         </section>
@@ -444,8 +449,10 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
                 </div>
             </div>
             <button class="button is-danger" type="button" id="delete-account-button" disabled
-                    data-confirm="{% trans 'Delete your account? It cannot be undone.' %}">{% trans "Delete my account" %}</button>
+                    data-confirm="{% trans 'Delete your account? It cannot be undone.' %}" data-confirm-title="{% trans 'Delete your account' %}"
+                    data-confirm-item="{{ user.getEmail() }}">{% trans "Delete my account" %}</button>
         </section>
     </div>
 </div>
+{% include 'confirm.html' %}
 {% endblock %}
