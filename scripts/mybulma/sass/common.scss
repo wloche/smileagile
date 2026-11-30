@@ -26,6 +26,11 @@ div.field p.control {
 .footer .content {
   margin: 0;
 }
+/* Its tags wrap their text on a phone (the version's wider than a 320 px screen: the tags' rule, below), centered */
+.footer .tag {
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
 /** Footer:languages **/
 #languages {
@@ -35,6 +40,12 @@ div.field p.control {
 }
 #languages li {
   display: inline;
+}
+/* The vote page's: a selector, its globe before it */
+#language-select {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 #languages li::before {
   content: "|";
@@ -642,7 +653,8 @@ html:has(.docs-nav) {
   background-color: var(--bulma-scheme-main-bis);
 }
 
-/* The vote: the moods as cards, 6 in a row (3 on a phone); 0-1 in red, 2-3 in amber, 4-5 in green */
+/* The vote: the moods as cards, 6 in a row (3 on a tablet, 2 on a phone: a row per sentiment); 0-1 in red, 2-3 in amber,
+   4-5 in green */
 .vote-form {
   border-top: 4px solid var(--bulma-primary);
 }
@@ -652,14 +664,21 @@ html:has(.docs-nav) {
   padding: 0;
   min-width: 0;
 }
+/* The columns as narrow as the screen (minmax: not their longest word's width), the labels hyphenated (the page's lang)
+   or broken: "Extremadamente feliz", "Несчастлив/несчастлива" on a 320 px screen */
 .mood-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
+}
+@media screen and (min-width: 480px) {
+  .mood-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media screen and (min-width: 769px) {
   .mood-cards {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 .mood-card {
@@ -706,6 +725,8 @@ html:has(.docs-nav) {
   font-size: var(--bulma-size-7);
   line-height: 1.2;
   color: var(--bulma-text-weak);
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 /* Chosen: the mood's color, its face filled */
 .mood-card:has(.mood-input:checked) {
@@ -1220,7 +1241,7 @@ html:has(.docs-nav) {
 }
 .teams-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); /* One column on a 320 px screen */
   gap: 1.25rem;
   margin-bottom: 1.5rem;
 }
@@ -1452,4 +1473,42 @@ html:has(.docs-nav) {
 }
 .user-row-email {
   overflow-wrap: anywhere;
+}
+
+/* Phones: nothing wider than the screen (no sideways scroll from 320 px)
+   - a word longer than its line broken there, only then (an email, a file's path in code)
+   - the columns' gap: Bulma's default on a phone (a wider one, `is-8`, outgrows the section's padding: 8 px each side)
+   - a tag wider than its container, a button: its text wraps (Bulma's: one line); a group's tags and the footer's on
+     any screen (About's, in a narrow column), every tag and button on a phone (not in a table on a wider one: its
+     column would narrow) */
+body {
+  overflow-wrap: break-word;
+}
+.tags .tag,
+.footer .tag {
+  height: auto;
+  min-height: 2em;
+  white-space: normal;
+}
+@media screen and (max-width: 768px) {
+  .columns.columns { /* As specific as Bulma's `.columns.is-8`, after it */
+    --bulma-column-gap: 0.75rem;
+  }
+  .tag {
+    height: auto;
+    min-height: 2em;
+    white-space: normal;
+  }
+  .button {
+    height: auto;
+    min-height: var(--bulma-control-height);
+    white-space: normal;
+  }
+}
+/* A tablet: a gap at most the section's padding (1.5rem: `is-6`) */
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+  .columns.is-7,
+  .columns.is-8 {
+    --bulma-column-gap: 1.5rem;
+  }
 }

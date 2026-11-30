@@ -266,3 +266,87 @@ msgstr "वोट करने का समय!"
 
 msgid "Telugu"
 msgstr "तेलुगु"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Theme"
+msgstr "थीम"
+
+msgid "Light"
+msgstr "लाइट"
+
+msgid "Dark"
+msgstr "डार्क"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "System: follow your device's setting"
+msgstr "सिस्टम: अपने डिवाइस की सेटिंग का पालन करें"
+
+msgid "[SmileAgile Bug] Issue Report"
+msgstr "[SmileAgile Bug] समस्या की रिपोर्ट"
+
+msgid "Hi Webmaster,"
+msgstr "नमस्ते वेबमास्टर,"
+
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr "मुझे SmileAgile.io पर एक बग मिला और मैं इसे ठीक करने में आपकी मदद करना चाहता/चाहती हूँ!"
+
+msgid "--- ISSUE DETAILS ---"
+msgstr "--- समस्या का विवरण ---"
+
+msgid "* What happened: "
+msgstr "* क्या हुआ: "
+
+msgid "* What I expected to see: "
+msgstr "* मुझे क्या दिखने की उम्मीद थी: "
+
+msgid "* Steps to reproduce: "
+msgstr "* दोहराने के चरण: "
+
+msgid "--- ENVIRONMENT ---"
+msgstr "--- परिवेश ---"
+
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr "* डिवाइस/ब्राउज़र (जैसे Mac Safari, Windows Chrome): "
+
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr "* क्या यह AI / MCP इंटीग्रेशन से संबंधित है? [हाँ / नहीं]"
+
+msgid "Thanks!"
+msgstr "धन्यवाद!"
+
+msgid "Report an issue"
+msgstr "समस्या की रिपोर्ट करें"
+
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] सामान्य प्रश्न और विचार"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "मैं अपनी टीम के साथ SmileAgile का उपयोग कर रहा/रही हूँ और संपर्क करना चाहता/चाहती था/थी!"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- मेरी प्रतिक्रिया ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* अब तक उत्पाद में मुझे क्या पसंद है: "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* सुविधाएँ या सुधार जो मैं देखना चाहूँगा/चाहूँगी: "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- टीम का संदर्भ (वैकल्पिक) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* मेरी भूमिका (जैसे Scrum Master, Product Owner, डेवलपर): "
+
+msgid "* Approximate Team Size: "
+msgstr "* टीम का अनुमानित आकार: "
+
+msgid "Cheers!"
+msgstr "शुभकामनाएँ!"
+
+msgid "Contact me"
+msgstr "मुझसे संपर्क करें"

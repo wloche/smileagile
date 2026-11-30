@@ -318,7 +318,9 @@ if (window.addEventListener) {
     <div class="content has-text-left">
         {#- The language switch: a link per other language (the server switches on ?lang=, keeps the choice in its
             cookie), relative to the page: crawlable, every page links to its versions in the other languages (the French
-            pages' canonical address, ?lang=fr); the current one not a link. The vote page: its 8 languages -#}
+            pages' canonical address, ?lang=fr); the current one not a link. The vote page: its 8 languages in a selector
+            (not indexed: no link needed; the browser's language by default, a switch the exception), the page reloaded
+            in the one picked (main.js) -#}
         {%- set footer_language = (currentLocale()|lower|replace({'_': '-'})|split('-'))|first -%}
         {%- set title_de %}{% trans 'German' %}{% endset -%}
         {%- set title_en %}{% trans 'English' %}{% endset -%}
@@ -332,6 +334,20 @@ if (window.addEventListener) {
             ? [['de', 'Deutsch', title_de], ['en', 'English', title_en], ['es', 'Español', title_es], ['fr', 'Français', title_fr],
                ['hi', 'हिन्दी', title_hi], ['ru', 'Русский', title_ru], ['sr', 'Српски', title_sr], ['te', 'తెలుగు', title_te]]
             : [['en', 'English', title_en], ['fr', 'Français', title_fr]] %}
+        {% if show_all_languages %}
+        {%- set language_label %}{% trans 'Language' %}{% endset %}
+        <form id="language-select" method="get">
+            <label class="is-sr-only" for="language-select-lang">{{ language_label|trim }}</label>
+            <span class="icon is-small" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+            <div class="select is-small">
+                <select id="language-select-lang" name="lang">
+                    {% for language in footer_languages %}
+                    <option value="{{ language[0] }}" lang="{{ language[0] }}"{% if language[0] == footer_language %} selected{% endif %}>{{ language[1] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+        {% else %}
         <ul id="languages">
             {% for language in footer_languages %}
             <li>
@@ -343,6 +359,7 @@ if (window.addEventListener) {
             </li>
             {% endfor %}
         </ul>
+        {% endif %}
     </div>
 </footer>
 

@@ -266,3 +266,87 @@ msgstr "ఓటు వేసే సమయం!"
 
 msgid "Telugu"
 msgstr "తెలుగు"
+
+msgid "Language"
+msgstr "భాష"
+
+msgid "Theme"
+msgstr "థీమ్"
+
+msgid "Light"
+msgstr "లైట్"
+
+msgid "Dark"
+msgstr "డార్క్"
+
+msgid "System"
+msgstr "సిస్టమ్"
+
+msgid "System: follow your device's setting"
+msgstr "సిస్టమ్: మీ పరికరం సెట్టింగ్‌ను అనుసరించండి"
+
+msgid "[SmileAgile Bug] Issue Report"
+msgstr "[SmileAgile Bug] సమస్య నివేదిక"
+
+msgid "Hi Webmaster,"
+msgstr "నమస్తే వెబ్‌మాస్టర్,"
+
+msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
+msgstr "నేను SmileAgile.ioలో ఒక బగ్‌ను కనుగొన్నాను, దాన్ని సరిచేయడంలో మీకు సహాయం చేయాలనుకుంటున్నాను!"
+
+msgid "--- ISSUE DETAILS ---"
+msgstr "--- సమస్య వివరాలు ---"
+
+msgid "* What happened: "
+msgstr "* ఏమి జరిగింది: "
+
+msgid "* What I expected to see: "
+msgstr "* నేను ఏమి చూడాలని ఆశించాను: "
+
+msgid "* Steps to reproduce: "
+msgstr "* పునరావృతం చేసే దశలు: "
+
+msgid "--- ENVIRONMENT ---"
+msgstr "--- వాతావరణం ---"
+
+msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
+msgstr "* పరికరం/బ్రౌజర్ (ఉదా. Mac Safari, Windows Chrome): "
+
+msgid "* Is this related to the AI / MCP integration? [Yes / No]"
+msgstr "* ఇది AI / MCP ఇంటిగ్రేషన్‌కు సంబంధించినదా? [అవును / కాదు]"
+
+msgid "Thanks!"
+msgstr "ధన్యవాదాలు!"
+
+msgid "Report an issue"
+msgstr "సమస్యను నివేదించండి"
+
+msgid "[SmileAgile Feedback] General Inquiry & Ideas"
+msgstr "[SmileAgile Feedback] సాధారణ ప్రశ్నలు & ఆలోచనలు"
+
+msgid "I've been using SmileAgile with my team and wanted to reach out!"
+msgstr "నేను నా బృందంతో SmileAgileను ఉపయోగిస్తున్నాను, మిమ్మల్ని సంప్రదించాలనుకున్నాను!"
+
+msgid "--- YOUR FEEDBACK ---"
+msgstr "--- నా అభిప్రాయం ---"
+
+msgid "* What I love about the product so far: "
+msgstr "* ఇప్పటివరకు ఉత్పత్తిలో నాకు నచ్చినవి: "
+
+msgid "* Features or improvements I would love to see: "
+msgstr "* నేను చూడాలనుకునే ఫీచర్లు లేదా మెరుగుదలలు: "
+
+msgid "--- TEAM CONTEXT (OPTIONAL) ---"
+msgstr "--- బృంద సందర్భం (ఐచ్ఛికం) ---"
+
+msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
+msgstr "* నా పాత్ర (ఉదా. Scrum Master, Product Owner, డెవలపర్): "
+
+msgid "* Approximate Team Size: "
+msgstr "* బృందం సుమారు పరిమాణం: "
+
+msgid "Cheers!"
+msgstr "శుభాకాంక్షలు!"
+
+msgid "Contact me"
+msgstr "నన్ను సంప్రదించండి"
