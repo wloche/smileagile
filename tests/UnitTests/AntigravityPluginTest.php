@@ -38,9 +38,10 @@ class AntigravityPluginTest extends UnitTest
         $plugin = self::json('plugin.json');
 
         $this->assertMatchesRegularExpression('/^[a-z0-9]+(-[a-z0-9]+)*$/', $plugin['name'], 'Kebab-case');
-        foreach (['displayName', 'description', 'version', 'logo', 'author', 'suggestedPrompts'] as $field) {
+        foreach (['displayName', 'description', 'logo', 'author', 'suggestedPrompts'] as $field) {
             $this->assertNotEmpty($plugin[$field] ?? null, "The Marketplace's: $field");
         }
+        $this->assertArrayNotHasKey('version', $plugin, "The service's, set by antigravity-plugin.sh: none in the source");
         $this->assertDoesNotMatchRegularExpression('/^(antigravity|gemini|claude|cursor)/i', $plugin['name'] . ' ' . $plugin['displayName']);
         $length = mb_strlen($plugin['description']);
         $this->assertTrue($length >= 120 && $length <= 160, "The description: 120 to 160 characters ($length)");

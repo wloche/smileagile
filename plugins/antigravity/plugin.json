@@ -2,7 +2,6 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "smileagile",
   "displayName": "SmileAgile",
-  "version": "0.0.0",
   "description": "Your agile team's morale, sprint after sprint: anonymous surveys, trends and comments, for your AI assistant to prepare the retrospectives.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

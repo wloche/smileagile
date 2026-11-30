@@ -3,7 +3,8 @@
 # - plugins/antigravity/: its manifest (plugin.json), its MCP server (mcp_config.json, no OAuth client: Antigravity
 #   connects with its Client ID Metadata Document), its README and its logo
 # - skills/<name>/SKILL.md: the skills, as for their zips (skills-zip.sh), copied in
-# - its version: the app's (Core\Env)
+# - its version: the service's (Core\Env), set here only (none in plugin.json's source): the plugin ships with the
+#   service's skills and server, released with it
 # Then checked with `agy plugin validate --strict` when agy is installed.
 #
 # Usage: ./scripts/source/antigravity-plugin.sh <folder> [MCP server URL]
@@ -38,12 +39,14 @@ for folder in "$ROOT"/skills/*/; do
 done
 [ $count -gt 0 ] || die "No skill in skills/"
 
-#--- The app's version; the MCP server's URL if given
+#--- The service's version; the MCP server's URL if given
 php -r '
   require $argv[1] . "/src/classes/Core/Env.php";
   [$manifest, $config, $url] = [$argv[2] . "/plugin.json", $argv[2] . "/mcp_config.json", $argv[3]];
   $plugin = json_decode(file_get_contents($manifest), true);
-  $plugin["version"] = \Core\Env::getVersion();
+  //--- After the display name, as the docs order it
+  $at = array_search("displayName", array_keys($plugin), true) + 1;
+  $plugin = array_slice($plugin, 0, $at) + ["version" => \Core\Env::getVersion()] + array_slice($plugin, $at);
   file_put_contents($manifest, json_encode($plugin, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
   if ($url !== "") {
       $mcp = json_decode(file_get_contents($config), true);
