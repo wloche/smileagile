@@ -40,15 +40,16 @@ final class Server
      * The authorization server
      *
      * @param PDO $db
+     * @param string|null $ip The requester's: the client metadata documents' fetch limit
      *
      * @return AuthorizationServer
      *
      * @throws \Core\Exception\Env
      */
-    public static function authorization(PDO $db): AuthorizationServer
+    public static function authorization(PDO $db, ?string $ip = null): AuthorizationServer
     {
         $server = new AuthorizationServer(
-            new Repositories\ClientRepository($db),
+            new Repositories\ClientRepository($db, $ip),
             new Repositories\AccessTokenRepository($db),
             new Repositories\ScopeRepository($db),
             new CryptKey(Keys::privateKey(), null, false),

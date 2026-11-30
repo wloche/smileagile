@@ -3585,7 +3585,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/oauth.consent.html.php:78
-#: src/classes/OAuth/Controller.php:247
+#: src/classes/OAuth/Controller.php:255
 msgid "Connect an AI assistant"
 msgstr ""
 
@@ -3593,46 +3593,50 @@ msgstr ""
 msgid "asks to access your SmileAgile data on your behalf."
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:95
+#: /tmp/cache/i18n/oauth.consent.html.php:94
+msgid "Published by:"
+msgstr ""
+
+#: /tmp/cache/i18n/oauth.consent.html.php:103
 msgid "After your answer, you'll be sent back to:"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:101
+#: /tmp/cache/i18n/oauth.consent.html.php:109
 msgid "Only continue if you started this connection from this AI assistant."
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:106
+#: /tmp/cache/i18n/oauth.consent.html.php:114
 msgid "It will be able to:"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:111
+#: /tmp/cache/i18n/oauth.consent.html.php:119
 msgid ""
 "Read your teams, surveys, aggregated results, comments and departments, as "
 "you see them in SmileAgile"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:119
+#: /tmp/cache/i18n/oauth.consent.html.php:127
 msgid ""
 "If you allow it below: create, close and reopen surveys, and publish or "
 "revoke a team's chart link"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:127
+#: /tmp/cache/i18n/oauth.consent.html.php:135
 #, php-format
 msgid ""
 "Never who voted what. You can revoke this access at any time in My Profile, "
 "AI assistants (MCP). It expires after %expiration_days% days."
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:153
+#: /tmp/cache/i18n/oauth.consent.html.php:161
 msgid "Also allow changes (surveys, chart links)"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:164
+#: /tmp/cache/i18n/oauth.consent.html.php:172
 msgid "Allow"
 msgstr ""
 
-#: /tmp/cache/i18n/oauth.consent.html.php:172
+#: /tmp/cache/i18n/oauth.consent.html.php:180
 msgid "Deny"
 msgstr ""
 

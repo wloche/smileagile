@@ -5506,3 +5506,6 @@ msgstr "Renouveler le jeton"
 
 msgid "Delete your account"
 msgstr "Supprimer ton compte"
+
+msgid "Published by:"
+msgstr "Publié par :"

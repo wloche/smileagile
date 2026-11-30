@@ -21,6 +21,8 @@ OAuth consent: an AI assistant (MCP client) asks to access SmileAgile on behalf 
                     <p>
                         {# The name is chosen by whoever registered the client: outside the trans tag, which doesn't escape #}
                         <strong>{{ client_name }}</strong> {% trans "asks to access your SmileAgile data on your behalf." %}
+                        {#- A metadata document's client: the host publishing it, checked (its name is anyone's choice) -#}
+                        {% if client_host %}<br>{% trans "Published by:" %} <code>{{ client_host }}</code>{% endif %}
                     </p>
                     <p>
                         {% trans "After your answer, you'll be sent back to:" %} <code>{{ redirect_host }}</code><br>

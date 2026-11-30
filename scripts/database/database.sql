@@ -22,6 +22,7 @@ DROP TABLE IF EXISTS `team_happiness`.`oauth_refresh_token`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_access_token`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_auth_code`;
 DROP TABLE IF EXISTS `team_happiness`.`api_token`;
+DROP TABLE IF EXISTS `team_happiness`.`oauth_client_fetch`;
 DROP TABLE IF EXISTS `team_happiness`.`oauth_client`;
 DROP TABLE IF EXISTS `team_happiness`.`token`;
 DROP TABLE IF EXISTS `team_happiness`.`message_user`;
@@ -49,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '25');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '26');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -247,15 +248,26 @@ CREATE TABLE `team_happiness`.`token` (
 );
 
 CREATE TABLE `team_happiness`.`oauth_client` (
-                                              `client_id` VARCHAR(64) NOT NULL,
+                                              `client_id` VARCHAR(255) NOT NULL,
                                               `name` VARCHAR(100) NOT NULL,
                                               `redirect_uris` TEXT NOT NULL,
                                               `created_ip` VARCHAR(45),
+                                              `metadata_expires_on` DATETIME,
 
                                               `created_on` DATETIME NOT NULL  DEFAULT NOW(),
 
                                               PRIMARY KEY (`client_id`),
-                                              INDEX `oauth_client_created_IDX` (`created_ip` ASC, `created_on` ASC)
+                                              INDEX `oauth_client_created_IDX` (`created_ip` ASC, `created_on` ASC),
+                                              INDEX `oauth_client_created_on_IDX` (`created_on` ASC)
+);
+
+CREATE TABLE `team_happiness`.`oauth_client_fetch` (
+                                              `client_id` VARCHAR(255) NOT NULL,
+                                              `ip` VARCHAR(45),
+                                              `fetched_on` DATETIME NOT NULL  DEFAULT NOW(),
+
+                                              INDEX `oauth_client_fetch_ip_IDX` (`ip` ASC, `fetched_on` ASC),
+                                              INDEX `oauth_client_fetch_on_IDX` (`fetched_on` ASC)
 );
 
 CREATE TABLE `team_happiness`.`api_token` (
@@ -265,7 +277,7 @@ CREATE TABLE `team_happiness`.`api_token` (
                                               `token_hash` CHAR(64) NOT NULL,
                                               `token_prefix` VARCHAR(16) NOT NULL,
                                               `scope` ENUM('read', 'write') NOT NULL DEFAULT 'read',
-                                              `oauth_client_id` VARCHAR(64),
+                                              `oauth_client_id` VARCHAR(255),
 
                                               `expires_on` DATETIME NOT NULL,
                                               `last_used_on` DATETIME,
