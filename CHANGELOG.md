@@ -27,6 +27,7 @@ Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1272]: My Profile, AI assistants: a token expiring within 7 days highlighted, one expired in the last 30 days said, each renewed in a click; no deletion | UX, users, MCP
 - [#1269]: Users: adding an option to reset the theme back to the device's (System); picked signed out, kept at sign-in | users, UI
 - [#1258]: MCP OAuth: Client ID Metadata Documents, an AI assistant connecting with its metadata's address instead of registering a client (Antigravity at every session); the clients never used removed after a week | MCP, security
+- [#1261]: MCP: an Antigravity plugin, the MCP server and the 4 skills in one install, signing in without a registration; built and validated, not published yet | MCP, Skills
 
 ### Changed
 - [#1073]: My Profile on its own page: a section each, a table of contents; the sharing option explained, the unused one hidden; the last sign-in relative | UI, UX, users
@@ -1067,6 +1068,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1269]: https://github.com/wloche/team_happiness_service/issues/1269
 [#1265]: https://github.com/wloche/team_happiness_service/issues/1265
 [#1262]: https://github.com/wloche/team_happiness_service/issues/1262
+[#1261]: https://github.com/wloche/team_happiness_service/issues/1261
 [#1258]: https://github.com/wloche/team_happiness_service/issues/1258
 [#1254]: https://github.com/wloche/team_happiness_service/issues/1254
 [#1251]: https://github.com/wloche/team_happiness_service/issues/1251

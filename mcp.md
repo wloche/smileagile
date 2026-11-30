@@ -129,6 +129,14 @@ The directory's reviewers sign in like any user (OAuth) and try the read and the
 | "Create the survey of Phoenix's next sprint, and give me its link" | A write: an open survey named with the team's pattern (`Phoenix Sprint 29`), its vote link; the assistant asks first | `create_survey` |
 | `sprint_health_check`, team `Phoenix` (after the previous one) | The open survey's participation (0 votes), the last sprints' morale: a green / amber / red status | `get_team`, `list_surveys`, `get_open_survey_participation`, `get_morale_trend` |
 
+### Antigravity's plugin: the server and the skills in one install
+For Antigravity (its CLI `agy`, its App, its IDE), a plugin bundles the MCP server and the 4 agent skills ([#1261](https://github.com/wloche/team_happiness_service/issues/1261)): its sources in [`plugins/antigravity`](plugins/antigravity) (`plugin.json`, `mcp_config.json`, `README.md`, `assets/logo.svg`), the skills copied in from [`skills/`](skills).
+
+- **No OAuth client in it**: `mcp_config.json` names the server's address only, so Antigravity connects with its Client ID Metadata Document (above, OAuth), no registration. A fixed `clientId` (the docs' `antigravity-marketplace-client`) is only for servers without CIMD nor dynamic registration.
+- **Built** by [`scripts/source/antigravity-plugin.sh`](scripts/source/antigravity-plugin.sh) `<folder> [MCP server URL]`: `<folder>/smileagile`, the service's version (none in the source's `plugin.json`), then `agy plugin validate --strict` (the Marketplace's checks) when `agy` is installed. `AntigravityPluginTest` checks the sources in CI.
+- **Tried on the dev stack**: `./scripts/source/antigravity-plugin.sh <folder> http://localhost:8080/mcp`, `agy plugin install <folder>/smileagile`, then in `agy`: `/plugin`, *smileagile*, *Sign in*. `agy plugin uninstall smileagile` to remove it.
+- **Not published yet** (to decide on #1261): a public repository for `agy plugin install https://github.com/<owner>/<repo>`, then Antigravity's Marketplace (its partner interest form).
+
 ## Personal access tokens
 A user creates them in **My Profile → AI assistants (MCP)** (`/views/users/current`): name, access (read only, or read and write), expiration (30 days, 90 days by default, 1 year). The token is shown **once**, right after its creation; the list then shows its first characters only (f.e. `sa_AbCd…`), its status, and when it was last used: the active ones by default, the expired or revoked ones in a second tab. A token can be revoked at any time, never deleted (its MCP access log goes with it: `on delete cascade`). One expiring within 7 days is highlighted, one expired in the last 30 days said above the tabs, each with **Renew** (an OAuth connection: reconnected from its AI assistant).
 
