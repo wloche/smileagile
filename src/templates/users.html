@@ -54,7 +54,7 @@ for the site administrators -#}
             {% set copy %}{% trans "Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset" %}{% endset %}
             <span id="directory-reviewer-copy">{{ copy|trim|format(reviewer.teams, reviewer.surveys, reviewer.added_surveys) }}</span>
         </p>
-        {% set confirm %}{% trans "Reset the reviewer's data? Its copy of the demo goes back to the demo's, and what was added to it is deleted. The account stays." %}{% endset %}
+        {% set confirm %}{% trans "Reset the reviewer's data? Its copy of the demo will go back to the demo's, and what was added to it will be deleted. The account will stay." %}{% endset %}
         {% set done %}{% trans "The reviewer's data has been reset." %}{% endset %}
         {% set failed %}{% trans "The reset failed." %}{% endset %}
         {% set confirm_title %}{% trans "Reset the reviewer's data" %}{% endset %}
@@ -110,9 +110,9 @@ for the site administrators -#}
 {#- A user's page, and back here as it is: this tab and this search -#}
 {% set back_url = '/views/users?tab=' ~ tab ~ query %}
 {% set never %}{% trans "Never" %}{% endset %}
-{% set confirm_activate %}{% trans "Activate this account? It is sent the activation email." %}{% endset %}
-{% set confirm_inactivate %}{% trans "Inactivate this account? It is signed out and can no longer sign in." %}{% endset %}
-{% set confirm_confirm %}{% trans "Confirm this account? Its limits are lifted." %}{% endset %}
+{% set confirm_activate %}{% trans "Activate this account? It will be sent the activation email." %}{% endset %}
+{% set confirm_inactivate %}{% trans "Inactivate this account? It will be signed out and will no longer be able to sign in." %}{% endset %}
+{% set confirm_confirm %}{% trans "Confirm this account? Its limits will be lifted." %}{% endset %}
 {% set title_activate %}{% trans "Activate the account" %}{% endset %}
 {% set title_inactivate %}{% trans "Inactivate the account" %}{% endset %}
 {% set title_confirm %}{% trans "Confirm the account" %}{% endset %}

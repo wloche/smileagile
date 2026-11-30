@@ -2336,8 +2336,8 @@ msgstr "Dernière utilisation par un assistant IA :"
 msgid "Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset"
 msgstr "Sa copie de la démo : %1$d équipes, %2$d sondages, dont %3$d ajoutés depuis sa réinitialisation"
 
-msgid "Reset the reviewer's data? Its copy of the demo goes back to the demo's, and what was added to it is deleted. The account stays."
-msgstr "Réinitialiser les données du relecteur ? Sa copie de la démo redevient identique à la démo, et ce qui y a été ajouté est supprimé. Le compte reste."
+msgid "Reset the reviewer's data? Its copy of the demo will go back to the demo's, and what was added to it will be deleted. The account will stay."
+msgstr "Réinitialiser les données du relecteur ? Sa copie de la démo redeviendra identique à la démo, et ce qui y a été ajouté sera supprimé. Le compte restera."
 
 msgid "The reviewer's data has been reset."
 msgstr "Les données du relecteur ont été réinitialisées."
@@ -3057,8 +3057,8 @@ msgstr "Expiré %s"
 msgid "Renew"
 msgstr "Renouveler"
 
-msgid "Renew this token? A new one replaces it: give it to your AI assistant."
-msgstr "Renouveler ce jeton ? Un nouveau le remplace : donne-le à ton assistant IA."
+msgid "Renew this token? A new one will replace it: give it to your AI assistant."
+msgstr "Renouveler ce jeton ? Un nouveau le remplacera : donne-le à ton assistant IA."
 
 msgid "Reconnect it from your AI assistant."
 msgstr "Reconnecte-le depuis ton assistant IA."
@@ -3144,14 +3144,14 @@ msgstr "Courriel non confirmé"
 msgid "Inactive"
 msgstr "Inactif"
 
-msgid "Confirm this account? Its limits are lifted."
-msgstr "Confirmer ce compte ? Ses limites sont levées."
+msgid "Confirm this account? Its limits will be lifted."
+msgstr "Confirmer ce compte ? Ses limites seront levées."
 
-msgid "Inactivate this account? It is signed out and can no longer sign in."
-msgstr "Désactiver ce compte ? Il est déconnecté et ne peut plus se connecter."
+msgid "Inactivate this account? It will be signed out and will no longer be able to sign in."
+msgstr "Désactiver ce compte ? Il sera déconnecté et ne pourra plus se connecter."
 
-msgid "Activate this account? It is sent the activation email."
-msgstr "Activer ce compte ? Le courriel d'activation lui est envoyé."
+msgid "Activate this account? It will be sent the activation email."
+msgstr "Activer ce compte ? Le courriel d'activation lui sera envoyé."
 
 msgid "The site's settings, messages and translations, the AI assistants' access log"
 msgstr "Les paramètres du site, ses messages et ses traductions, le journal d'accès des assistants IA"

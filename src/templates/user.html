@@ -83,12 +83,12 @@ activity, their profile (read only: the user changes it on My Profile), the dele
     {%- set confirm_item = user_name ? user_name ~ ' (' ~ user.getEmail() ~ ')' : user.getEmail() %}
     <div class="buttons" id="user-actions">
         {% if user.isAwaitingConfirmation() %}
-        <button id="button-confirm" class="button is-success" type="button" data-confirm="{% trans 'Confirm this account? Its limits are lifted.' %}" data-confirm-title="{% trans 'Confirm the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Confirm' %}</button>
+        <button id="button-confirm" class="button is-success" type="button" data-confirm="{% trans 'Confirm this account? Its limits will be lifted.' %}" data-confirm-title="{% trans 'Confirm the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Confirm' %}</button>
         {% endif %}
         {% if user.getIsActive() %}
-        <button id="button-inactivate" class="button is-warning" type="button" data-confirm="{% trans 'Inactivate this account? It is signed out and can no longer sign in.' %}" data-confirm-title="{% trans 'Inactivate the account' %}" data-confirm-item="{{ confirm_item }}" data-confirm-danger>{% trans 'Inactivate' %}</button>
+        <button id="button-inactivate" class="button is-warning" type="button" data-confirm="{% trans 'Inactivate this account? It will be signed out and will no longer be able to sign in.' %}" data-confirm-title="{% trans 'Inactivate the account' %}" data-confirm-item="{{ confirm_item }}" data-confirm-danger>{% trans 'Inactivate' %}</button>
         {% else %}
-        <button id="button-activate" class="button is-success" type="button" data-confirm="{% trans 'Activate this account? It is sent the activation email.' %}" data-confirm-title="{% trans 'Activate the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Activate' %}</button>
+        <button id="button-activate" class="button is-success" type="button" data-confirm="{% trans 'Activate this account? It will be sent the activation email.' %}" data-confirm-title="{% trans 'Activate the account' %}" data-confirm-item="{{ confirm_item }}">{% trans 'Activate' %}</button>
         {% endif %}
         {% if user.getIsEmailValidated() == 0 %}
         <button id="button-email-validate" class="button is-link is-outlined" type="button" data-uuid="{{ user.getUuid() }}">{% trans 'Send validation email' %}</button>

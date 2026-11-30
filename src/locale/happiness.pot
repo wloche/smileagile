@@ -4598,7 +4598,7 @@ msgid "Auto-activated (Google Workspace), confirmed"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:269 /tmp/cache/i18n/users.html.php:368
-msgid "Confirm this account? Its limits are lifted."
+msgid "Confirm this account? Its limits will be lifted."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:275 /tmp/cache/i18n/users.html.php:568
@@ -4606,7 +4606,9 @@ msgid "Confirm"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:284 /tmp/cache/i18n/users.html.php:363
-msgid "Inactivate this account? It is signed out and can no longer sign in."
+msgid ""
+"Inactivate this account? It will be signed out and will no longer be able to "
+"sign in."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:286 /tmp/cache/i18n/users.html.php:378
@@ -4618,7 +4620,7 @@ msgid "Inactivate"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:296 /tmp/cache/i18n/users.html.php:358
-msgid "Activate this account? It is sent the activation email."
+msgid "Activate this account? It will be sent the activation email."
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:302 /tmp/cache/i18n/users.html.php:602
@@ -5067,7 +5069,8 @@ msgid "Renew"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:979
-msgid "Renew this token? A new one replaces it: give it to your AI assistant."
+msgid ""
+"Renew this token? A new one will replace it: give it to your AI assistant."
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:983
@@ -5255,8 +5258,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:187
 msgid ""
-"Reset the reviewer's data? Its copy of the demo goes back to the demo's, and "
-"what was added to it is deleted. The account stays."
+"Reset the reviewer's data? Its copy of the demo will go back to the demo's, "
+"and what was added to it will be deleted. The account will stay."
 msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:193
