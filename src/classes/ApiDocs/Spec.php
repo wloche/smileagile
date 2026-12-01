@@ -53,10 +53,12 @@ use Psr\Log\LoggerInterface;
         **Questions:** [the contact page](https://www.smileagile.io/views/guest/contact).
         MD,
     title: 'SmileAgile API',
-    //--- Its email the app's support address (Settings: contact_support), public already ("Report an issue"): the
-    //--- clients show it (Postman's "Contact Support": the name and the email, not the URL)
-    contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io/views/guest/contact', email: 'support@smileagile.io'),
-    license: new OA\License(name: 'Proprietary'),
+    //--- Its URL the site (Swagger UI's "Website"), its email the app's support address (Settings: contact_support), public
+    //--- already ("Report an issue"): Postman's "Contact Support" shows the name and the email, not the URL
+    termsOfService: 'https://www.smileagile.io/views/guest/terms',
+    contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io', email: 'support@smileagile.io'),
+    //--- A URL: the clients show a license with one only (Postman)
+    license: new OA\License(name: 'Proprietary', url: 'https://www.smileagile.io/views/guest/terms'),
 )]
 #[OA\SecurityScheme(
     securityScheme: 'cookieAuth',

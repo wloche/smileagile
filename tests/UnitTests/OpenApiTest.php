@@ -119,6 +119,7 @@ class OpenApiTest extends UnitTest
         $this->assertSame('3.1.0', $openapi->openapi);
         $this->assertSame(\Core\Env::getVersion(), $openapi->info->version);
         $this->assertSame(\Core\Env::getSupportEmail(), $openapi->info->contact->email, "The contact: the app's support address");
+        $this->assertStringStartsWith('https://', $openapi->info->license->url, 'The license with a URL: the clients show it then only');
         $this->assertTrue($openapi->validate(), 'swagger-php');
 
         $ids = [];
