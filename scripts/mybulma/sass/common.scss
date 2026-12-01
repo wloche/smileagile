@@ -200,6 +200,13 @@ img.screenshot {
   top: calc(var(--bulma-navbar-height) + 1.5rem);
 }
 
+/* The API reference (guest.api-reference.html): Swagger UI's version badges (the API's, OAS's) hold a `pre`, which
+   Bulma gives its light background and size: transparent, at the badge's size, its white text readable */
+.swagger-ui .info .title small pre {
+  background-color: transparent;
+  font-size: inherit;
+}
+
 /* The documentation's sub pages (documentation-nav.html): a bar recalling the documentation, sticky (under the navbar
    on a desktop, where the navbar sticks); on a phone, its entries scroll sideways. The anchors land under it, and the
    table of contents sticks under it */

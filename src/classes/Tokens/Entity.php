@@ -13,12 +13,24 @@ use Auth\Acl;
 use Core\DatabaseEntity;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package Tokens
  */
+#[OA\Schema(
+    schema: 'ChartLink',
+    description: "A team's public chart link: `/views/teams/{team_id}/chart/token/{jwt}`, readable without signing in",
+    required: ['token_id', 'resource', 'resource_id', 'jwt'],
+    properties: [
+        new OA\Property(property: 'token_id', type: 'integer'),
+        new OA\Property(property: 'resource', type: 'string', enum: ['teams']),
+        new OA\Property(property: 'resource_id', type: 'integer', description: 'The team'),
+        new OA\Property(property: 'jwt', type: 'string', description: "The link's token"),
+    ],
+)]
 class Entity extends DatabaseEntity
 {
     /** 0 until saved; null for an empty one (the ACL's check on creation) */

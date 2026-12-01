@@ -15,12 +15,23 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package Settings
  */
+#[OA\Schema(
+    schema: 'Setting',
+    required: ['domain', 'key', 'value'],
+    properties: [
+        new OA\Property(property: 'setting_id', type: 'integer'),
+        new OA\Property(property: 'domain', type: 'string', example: 'sprints'),
+        new OA\Property(property: 'key', type: 'string', example: 'num'),
+        new OA\Property(property: 'value', type: 'string', description: 'A text: a number or a boolean kept as its text', example: '12'),
+    ],
+)]
 class Entity extends DatabaseEntity implements ResourceInterface
 {
     /** 0 until saved; null for an empty one (the ACL's check on creation) */

@@ -14,12 +14,26 @@ use Core\DatabaseEntity;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package Ownership
  */
+#[OA\Schema(
+    schema: 'Ownership',
+    description: "A user owning a team",
+    required: ['user_id', 'resource', 'team_id'],
+    properties: [
+        new OA\Property(property: 'ownership_id', type: 'integer'),
+        new OA\Property(property: 'user_id', type: 'integer'),
+        new OA\Property(property: 'resource', type: 'string', enum: ['teams']),
+        new OA\Property(property: 'team_id', type: 'integer'),
+        new OA\Property(property: 'organization_id', type: ['integer', 'null']),
+        new OA\Property(property: 'is_favorite', type: ['integer', 'null'], enum: [0, 1, null], description: "Its owner's favorite"),
+    ],
+)]
 class Entity extends DatabaseEntity
 {
     /** 0 until saved; null for an empty one (the ACL's check on creation) */

@@ -179,6 +179,27 @@ Result web page can be found at `~/team_happiness_service/docs/coverage-report/i
 ## Testing the MCP server
 See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
 
+## The API's OpenAPI description
+Generated from the code (`ApiDocs\Spec`): an attribute on each API route's controller method (`#[OA\Get(...)]`), the
+schemas on the entities. `OpenApiTest` fails on a route not described, a description without a route, a server-only
+route not tagged so, or a description that isn't valid OpenAPI 3.1.
+
+- The dev stack serves the full one, generated at each request: <http://localhost:8080/openapi.yaml> (or `.json`), the
+  server-only routes too; the reference page: <http://localhost:8080/views/guest/documentation/API>
+- The release builds the public one (`release.sh`, before `composer install --no-dev`: swagger-php is a dev
+  dependency), `public/openapi.yaml` and `.json`, without the server-only routes:
+  `php scripts/source/openapi.php <folder> [server URL]`
+
+### In an API client (Postman...)
+1. Import `http://localhost:8080/openapi.yaml` by its address (Postman: Import, the URL; "OpenAPI 3.1 Specification
+   with a Postman Collection" keeps the collection linked to it): its base URL comes with it (`baseUrl`, the dev stack's
+   address). Leave Postman's Agent Mode unticked until the token is set: without it, its requests answer `401`
+2. A login token: `docker exec -w /var/www/src smileagile-web-dev php scripts/source/mint-jwt.php <user_id>` (1 hour; the
+   demo's administrator: 1), set as the collection's Bearer token (its Authorization tab); or `POST /api/users/auth`, its
+   `token` cookie's value
+3. The "Server only" folder answers `403`: those routes accept the instance itself only (production's description
+   leaves them out)
+
 ## Generating the emails templates
 ```shell
 root@15e28dc69410:/var/www/src# composer emails
@@ -230,6 +251,9 @@ an update:
   `smileagile.css` (`fontawesome.scss`)
 - `npm run jquery`: jQuery, the full build (`public/assets/js/jquery-<version>.js` and its `.min.js`, without the source
   map's reference); `layout.html` names its version
+- `npm run swagger-ui`: Swagger UI, the API reference's viewer (`public/assets/js/swagger-ui-<version>.min.js`, its
+  `.min.css` in `public/assets/css/`, its licenses in `public/assets/swagger-ui/`); `guest.api-reference.html` names its
+  version
 
 ### Troubleshooting
 - Bulma's own deprecation warnings are silenced (`--quiet-deps`, Bulma is loaded from `node_modules`): a warning

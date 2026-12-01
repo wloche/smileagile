@@ -3,7 +3,6 @@
  * Class App
  *
  * @package Core
- * @OA\Info(title="Team Happiness", version="1.1.0")
  */
 
 declare(strict_types=1);

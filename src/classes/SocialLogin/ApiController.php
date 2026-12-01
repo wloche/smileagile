@@ -11,6 +11,7 @@ namespace SocialLogin;
 use Core\Exception\NotFound as NotFoundException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use OpenApi\Attributes as OA;
 
 /**
  * Class ApiController
@@ -41,6 +42,20 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception\Range
      * @throws \Core\Exception\Runtime
      */
+    #[OA\Delete(
+        path: '/api/users/current/identities/{provider}',
+        operationId: 'unlinkIdentity',
+        summary: 'Unlink a sign-in provider (Google)',
+        description: 'Refused when it is your last way to sign in',
+        tags: ['Profile'],
+        parameters: [new OA\Parameter(name: 'provider', in: 'path', required: true, schema: new OA\Schema(type: 'string', example: 'google'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Unlinked'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 404, description: 'Not linked', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 409, description: 'Your last way to sign in: set a password first', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function unlink(Request $request, Response $response, array $args): Response
     {
         $userId = (int) $request->getAttribute('loggedUserId');

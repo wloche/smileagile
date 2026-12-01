@@ -9,11 +9,34 @@ declare(strict_types=1);
 
 namespace Votes;
 
+use OpenApi\Attributes as OA;
+
 /**
  * Class Entity
  *
  * @package Votes
  */
+#[OA\Schema(
+    schema: 'Vote',
+    description: 'A vote, anonymous: never who voted',
+    required: ['vote_id', 'survey_id', 'happiness', 'undo_token'],
+    properties: [
+        new OA\Property(property: 'vote_id', type: 'integer'),
+        new OA\Property(property: 'survey_id', type: 'integer'),
+        new OA\Property(property: 'teammate_id', type: ['integer', 'null'], description: 'Always null: anonymous'),
+        new OA\Property(property: 'happiness', type: 'integer', minimum: 0, maximum: 5, description: '0, very unhappy, to 5, very happy'),
+        new OA\Property(property: 'comment', type: ['string', 'null'], maxLength: 500),
+        new OA\Property(property: 'undo_token', type: 'string', pattern: '^[a-z0-9]{36}$', description: "The voter's, to change their vote while the survey is open"),
+    ],
+)]
+#[OA\Schema(
+    schema: 'VoteInput',
+    required: ['happiness'],
+    properties: [
+        new OA\Property(property: 'happiness', type: 'integer', minimum: 0, maximum: 5, example: 4),
+        new OA\Property(property: 'comment', type: 'string', maxLength: 500, description: 'Optional; shown as text, never as HTML', example: 'Great teamwork on the release'),
+    ],
+)]
 class Entity extends \Core\DatabaseEntity
 {
     /** Null unless read from the database: a new vote until saved, an updated one (found by its undo token) */

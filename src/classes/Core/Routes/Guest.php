@@ -46,6 +46,10 @@ class Guest extends Abstracts
         $group->get('/guest/documentation/Skills-StepByStep', GuestViewsController::class . ':skillsStepByStep')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST)
             ->setName('guest.skillsStepByStep');
+        /* @uses GuestViewsController::apiReference() */
+        $group->get('/guest/documentation/API', GuestViewsController::class . ':apiReference')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
+            ->setName('guest.apiReference');
         /* @uses GuestViewsController::faq() */
         $group->get('/guest/faq', GuestViewsController::class . ':faq')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST)

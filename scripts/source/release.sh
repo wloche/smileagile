@@ -112,6 +112,11 @@ deployedEnv "$flavor"
 
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 tput bold; echo "Composer install"; tput sgr0
+# The API's OpenAPI description first: zircote/swagger-php is a dev dependency (production's server, UAT's relative)
+composer -q install || die "composer install (dev) failed"
+openapi_server="https://www.smileagile.io"
+[ "$flavor" = "prod" ] || openapi_server="/"
+php ./scripts/source/openapi.php public "$openapi_server" || die "openapi failed"
 composer -q install --no-dev || die "composer install failed"
 
 # Minify them all!

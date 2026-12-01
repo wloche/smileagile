@@ -45,30 +45,37 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
     <p class="subtitle is-5 max-width-text mx-auto">{% trans "How SmileAgile works for the voters, the Scrum Masters and their departments, how it keeps the votes anonymous, and how to contribute." %}</p>
 </div>
 
-{#- Get started: the guides; two by two on a tablet -#}
+{#- Get started: the guides, as the sub pages' bar (documentation-nav.html); two by two on a tablet, three on a desktop, five on a wide screen -#}
 <div class="columns is-multiline is-variable is-5 mb-6" id="get-started">
-    <div class="column is-half-tablet is-one-quarter-desktop">
+    <div class="column is-half-tablet is-one-third-desktop is-one-fifth-widescreen">
         <a class="box docs-start" href="{{ url_for('guest.smStepByStep') }}">
             <span class="icon is-medium has-text-primary"><i class="fas fa-shoe-prints fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "Scrum Master: Step by step" %}</strong>
             <span class="has-text-grey">{% trans "Sign up, create a team, run its first survey, read the results." %}</span>
         </a>
     </div>
-    <div class="column is-half-tablet is-one-quarter-desktop">
+    <div class="column is-half-tablet is-one-third-desktop is-one-fifth-widescreen">
         <a class="box docs-start is-ai" href="{{ url_for('guest.mcpStepByStep') }}">
             <span class="icon is-medium has-text-ai"><i class="fas fa-robot fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "AI assistants (MCP): Step by step" %}</strong>
             <span class="has-text-grey">{% trans "Connect Claude, ChatGPT, Cursor... to your teams' morale." %}</span>
         </a>
     </div>
-    <div class="column is-half-tablet is-one-quarter-desktop">
+    <div class="column is-half-tablet is-one-third-desktop is-one-fifth-widescreen">
         <a class="box docs-start is-ai" href="{{ url_for('guest.skillsStepByStep') }}">
             <span class="icon is-medium has-text-ai"><i class="fas fa-wand-magic-sparkles fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "AI skills: Step by step" %}</strong>
             <span class="has-text-grey">{% trans "Teach your AI assistant how to prepare your retrospectives from your team's morale." %}</span>
         </a>
     </div>
-    <div class="column is-half-tablet is-one-quarter-desktop">
+    <div class="column is-half-tablet is-one-third-desktop is-one-fifth-widescreen">
+        <a class="box docs-start" href="{{ url_for('guest.apiReference') }}">
+            <span class="icon is-medium has-text-primary"><i class="fas fa-code fa-lg" aria-hidden="true"></i></span>
+            <strong class="docs-start-title">{% trans "API reference" %}</strong>
+            <span class="has-text-grey">{% trans "The REST API, in OpenAPI 3.1: for your scripts and agents." %}</span>
+        </a>
+    </div>
+    <div class="column is-half-tablet is-one-third-desktop is-one-fifth-widescreen">
         <a class="box docs-start" href="{{ url_for('guest.faq') }}">
             <span class="icon is-medium has-text-primary"><i class="fas fa-circle-question fa-lg" aria-hidden="true"></i></span>
             <strong class="docs-start-title">{% trans "FAQ" %}</strong>
@@ -239,6 +246,11 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
                 {% trans "We were not ashamed at all when comparing the code base of the other legitimate 'Java' teams, especially when comparing the performance and scaling!" %}
             </p>
             <p>{% trans "Today: PHP 8.4, Slim 4, Twig 3, Bulma 1 and MySQL 8.4, on AWS." %}</p>
+            <p>
+                {% set api_reference %}<a href="{{ url_for('guest.apiReference') }}">{% trans "API reference" %}</a>{% endset %}
+                {% set api %}{% trans "The REST API is described in OpenAPI 3.1: %s." %}{% endset %}
+                {{ api|trim|format(api_reference|trim)|raw }}
+            </p>
 
             <h3 class="title is-4 mt-6" id="translations">{{ translations|trim }}</h3>
             <blockquote class="is-success">{% trans "Willing to help and support a new language? You are more than welcome!" %}</blockquote>
