@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.10.x] - 2026-11-30
-Milestone: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89)
+Milestones: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89), [V1.10.1](https://github.com/wloche/team_happiness_service/milestone/91)
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
 > - [#1265]: Epic: Rebranding the users' pages (the list, a user's page, My Profile)
 
@@ -982,8 +982,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.10.0...HEAD
-[1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.0
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...HEAD
+[1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.1
 [1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
 [1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
 [1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
@@ -1060,6 +1060,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1292]: https://github.com/wloche/team_happiness_service/issues/1292
 [#1279]: https://github.com/wloche/team_happiness_service/issues/1279
 [#1276]: https://github.com/wloche/team_happiness_service/issues/1276
 [#1274]: https://github.com/wloche/team_happiness_service/issues/1274
