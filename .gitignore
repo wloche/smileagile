@@ -70,3 +70,8 @@ __pycache__/
 # The API's OpenAPI description: built at release (scripts/source/openapi.php); the dev stack serves its own
 /public/openapi.yaml
 /public/openapi.json
+
+# Postman's workspace, synced to this folder by its desktop app (its workspace's IDs): local only; the API's collection
+# comes from its OpenAPI description (installation.md)
+/.postman/
+/postman/
