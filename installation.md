@@ -179,6 +179,17 @@ Result web page can be found at `~/team_happiness_service/docs/coverage-report/i
 ## Testing the MCP server
 See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
 
+## The API's OpenAPI description
+Generated from the code (`ApiDocs\Spec`): an attribute on each API route's controller method (`#[OA\Get(...)]`), the
+schemas on the entities. `OpenApiTest` fails on a route not described, a description without a route, a server-only
+route not tagged so, or a description that isn't valid OpenAPI 3.1.
+
+- The dev stack serves the full one, generated at each request: <http://localhost:8080/openapi.yaml> (or `.json`), the
+  server-only routes too; the reference page: <http://localhost:8080/views/guest/documentation/API>
+- The release builds the public one (`release.sh`, before `composer install --no-dev`: swagger-php is a dev
+  dependency), `public/openapi.yaml` and `.json`, without the server-only routes:
+  `php scripts/source/openapi.php <folder> [server URL]`
+
 ## Generating the emails templates
 ```shell
 root@15e28dc69410:/var/www/src# composer emails
@@ -230,6 +241,9 @@ an update:
   `smileagile.css` (`fontawesome.scss`)
 - `npm run jquery`: jQuery, the full build (`public/assets/js/jquery-<version>.js` and its `.min.js`, without the source
   map's reference); `layout.html` names its version
+- `npm run swagger-ui`: Swagger UI, the API reference's viewer (`public/assets/js/swagger-ui-<version>.min.js`, its
+  `.min.css` in `public/assets/css/`, its licenses in `public/assets/swagger-ui/`); `guest.api-reference.html` names its
+  version
 
 ### Troubleshooting
 - Bulma's own deprecation warnings are silenced (`--quiet-deps`, Bulma is loaded from `node_modules`): a warning

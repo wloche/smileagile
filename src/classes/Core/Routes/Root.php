@@ -40,6 +40,10 @@ class Root extends Abstracts
         /* @uses GuestViewsController::skills() */
         $group->get('/skills.zip', GuestViewsController::class . ':skills')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        //--- The API's OpenAPI description: the dev stack's, generated; elsewhere, a static file built at release
+        /* @uses \ApiDocs\Controller::spec() */
+        $group->get('/openapi.{format:yaml|json}', \ApiDocs\Controller::class . ':spec')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
 
         //--- Chrome DevTools workspace, DEV only
         if (Env::isDev()) {

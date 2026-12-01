@@ -12,12 +12,38 @@ namespace Organizations;
 use \Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Laminas\Permissions\Acl\ProprietaryInterface;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package Organizations
  */
+#[OA\Schema(
+    schema: 'Department',
+    description: 'A department (an organization): teams, their morale together',
+    required: ['organization_id', 'uuid', 'name'],
+    properties: [
+        new OA\Property(property: 'organization_id', type: 'integer'),
+        new OA\Property(property: 'user_id', type: 'integer', description: 'Its owner'),
+        new OA\Property(property: 'uuid', ref: '#/components/schemas/Uuid'),
+        new OA\Property(property: 'name', type: 'string', example: 'Engineering'),
+        new OA\Property(property: 'day_shift', type: 'integer', description: "Days taken off a survey's opening date to pick its week (3: opened Monday to Wednesday, the previous week)"),
+        new OA\Property(property: 'aggregated_weeks', type: 'integer', minimum: 1, description: "Weeks aggregated in the department's chart"),
+        new OA\Property(property: 'chart_filename', type: ['string', 'null']),
+    ],
+)]
+#[OA\Schema(
+    schema: 'DepartmentInput',
+    required: ['name'],
+    properties: [
+        new OA\Property(property: 'name', type: 'string', example: 'Engineering'),
+        new OA\Property(property: 'day_shift', type: 'integer'),
+        new OA\Property(property: 'aggregated_weeks', type: 'integer', minimum: 1),
+        new OA\Property(property: 'chart_filename', type: 'string'),
+        new OA\Property(property: 'teams', type: 'array', items: new OA\Items(type: 'integer'), description: 'Its teams: yours, or attached already'),
+    ],
+)]
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {
     /** Null until saved, and for an empty one (a new one's form, the ACL's check on creation) */

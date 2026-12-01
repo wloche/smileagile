@@ -25,6 +25,7 @@ use Core\Message\Post;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Messages
@@ -47,6 +48,17 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
+    #[OA\Get(
+        path: '/api/messages',
+        operationId: 'listMessages',
+        summary: 'List the messages',
+        tags: ['Administration'],
+        responses: [
+            new OA\Response(response: 200, description: 'The messages', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Message'))),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+        ],
+    )]
     public function getAll(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
@@ -71,6 +83,19 @@ class ApiController extends Api
      * @throws Range
      * @throws Runtime
      */
+    #[OA\Get(
+        path: '/api/messages/{id}',
+        operationId: 'getMessage',
+        summary: 'Get a message',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 200, description: 'The message', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
     public function getOne(Request $request, Response $response, array $args): Response
     {
         $resource = self::message($request);
@@ -94,6 +119,21 @@ class ApiController extends Api
      * @throws Runtime
      * @throws UnprocessableException
      */
+    #[OA\Post(
+        path: '/api/messages',
+        operationId: 'createMessage',
+        summary: 'Write a message',
+        tags: ['Administration'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+        responses: [
+            new OA\Response(response: 201, description: 'The message created', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OA\Response(response: 422, description: 'It exists already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function create(Request $request, Response $response, array $args): Response
     {
         $parsedBody = \Core\Request::getParsedObject($request);
@@ -132,6 +172,19 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Range
      */
+    #[OA\Delete(
+        path: '/api/messages/{id}',
+        operationId: 'deleteMessage',
+        summary: 'Delete a message',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Deleted'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
     public function delete(Request $request, Response $response, array $args): Response
     {
         $resource = self::message($request);
@@ -157,6 +210,24 @@ class ApiController extends Api
      * @throws Conflict
      * @throws UnprocessableException|BadRequestException
      */
+    #[OA\Put(
+        path: '/api/messages/{id}',
+        operationId: 'updateMessage',
+        summary: 'Update a message',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+        responses: [
+            new OA\Response(response: 200, description: 'The message updated', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 409, ref: '#/components/responses/Conflict'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OA\Response(response: 422, description: 'Its ID or author changed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = self::message($request);
@@ -201,6 +272,35 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
+    #[OA\Post(
+        path: '/api/messages/{id}/send',
+        operationId: 'sendMessage',
+        summary: 'Send a message',
+        description: 'By email, to the users with its roles',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 200, description: 'Sent', content: new OA\JsonContent(ref: '#/components/schemas/MessageSent')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+        ],
+    )]
+    #[OA\Post(
+        path: '/api/messages/{id}/send/{user_id}',
+        operationId: 'sendMessageToUser',
+        summary: 'Send a message to one user',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')), new OA\Parameter(name: 'user_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 200, description: 'Sent', content: new OA\JsonContent(ref: '#/components/schemas/MessageSent')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+        ],
+    )]
     public function send(Request $request, Response $response, array $args): Response
     {
         $resource = self::message($request);

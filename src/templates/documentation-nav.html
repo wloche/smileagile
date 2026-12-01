@@ -1,13 +1,14 @@
 {#
 The documentation's sub pages (the guides, the FAQ): a bar recalling the documentation (guest.documentation.html, its
 start boxes, smaller), sticky under the navbar; the page's entry highlighted
-- docs_page: the current page: scrum-master, ai-assistants, skills, faq
+- docs_page: the current page: scrum-master, ai-assistants, skills, api, faq
 A new guide: its entry here, and its start box on the documentation (guest.documentation.html)
 #}
 {% set docs_label %}{% trans "Documentation" %}{% endset %}
 {% set docs_sm %}{% trans "Scrum Master" %}{% endset %}
 {% set docs_ai %}{% trans "AI assistants" %}{% endset %}
 {% set docs_skills %}{% trans "AI skills" %}{% endset %}
+{% set docs_api %}{% trans "API" %}{% endset %}
 {% set docs_faq %}{% trans "FAQ" %}{% endset %}
 {#- [the page, its address, its icon, its label, an AI feature (its color)] -#}
 {% set docs_entries = [
@@ -15,6 +16,7 @@ A new guide: its entry here, and its start box on the documentation (guest.docum
     ['scrum-master', url_for('guest.smStepByStep'), 'fa-shoe-prints', docs_sm|trim, false],
     ['ai-assistants', url_for('guest.mcpStepByStep'), 'fa-robot', docs_ai|trim, true],
     ['skills', url_for('guest.skillsStepByStep'), 'fa-wand-magic-sparkles', docs_skills|trim, true],
+    ['api', url_for('guest.apiReference'), 'fa-code', docs_api|trim, false],
     ['faq', url_for('guest.faq'), 'fa-circle-question', docs_faq|trim, false]
 ] %}
 <nav class="docs-nav" aria-label="{{ docs_label|trim }}">

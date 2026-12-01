@@ -11,12 +11,21 @@ namespace OrganizationsTeams;
 
 use \Core\Exception\Range;
 use Core\Exception\Runtime;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package OrganizationsTeams
  */
+#[OA\Schema(
+    schema: 'DepartmentTeam',
+    required: ['organization_id', 'team_id'],
+    properties: [
+        new OA\Property(property: 'organization_id', type: 'integer'),
+        new OA\Property(property: 'team_id', type: 'integer'),
+    ],
+)]
 class Entity extends \Core\DatabaseEntity
 {
     /** Null for an empty one only (the ACL's check on creation) */

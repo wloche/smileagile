@@ -14,12 +14,48 @@ use Ownership\Entity   as Owner;
 use Auth\MultiProprietaryInterface;
 use \Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Entity
  *
  * @package Teams
  */
+#[OA\Schema(
+    schema: 'Team',
+    required: ['team_id', 'uuid', 'name', 'survey_pattern', 'survey_wording'],
+    properties: [
+        new OA\Property(property: 'team_id', type: 'integer', example: 12),
+        new OA\Property(property: 'uuid', ref: '#/components/schemas/Uuid'),
+        new OA\Property(property: 'name', type: 'string', maxLength: self::NAME_MAX_LENGTH, example: 'Phoenix'),
+        new OA\Property(property: 'survey_pattern', ref: '#/components/schemas/SurveyPattern'),
+        new OA\Property(property: 'chart_filename', type: ['string', 'null'], description: "The chart's file name, when downloaded"),
+        new OA\Property(property: 'picture_name', type: ['string', 'null'], description: 'Its sharing picture, set by its upload'),
+        new OA\Property(property: 'survey_wording', ref: '#/components/schemas/SurveyWording'),
+    ],
+)]
+#[OA\Schema(
+    schema: 'TeamInput',
+    required: ['name'],
+    properties: [
+        new OA\Property(property: 'name', type: 'string', maxLength: self::NAME_MAX_LENGTH, example: 'Phoenix'),
+        new OA\Property(property: 'survey_pattern', ref: '#/components/schemas/SurveyPattern'),
+        new OA\Property(property: 'chart_filename', type: 'string'),
+        new OA\Property(property: 'survey_wording', ref: '#/components/schemas/SurveyWording'),
+    ],
+)]
+#[OA\Schema(
+    schema: 'SurveyPattern',
+    description: "The next survey's proposed name: `%%YEAR%%`, `%%WEEK%%`, `%%WEEK-1%%`, `%%LAST+1%%`, `%%LAST+2%%` and `%%TEAM%%` replaced",
+    type: 'string',
+    example: 'Sprint %%YEAR%% WK%%WEEK%% %%TEAM%%',
+)]
+#[OA\Schema(
+    schema: 'SurveyWording',
+    description: "The vote page's questions: 0, the last sprint; 1, the previous week; 2, this week; 3, since the last survey",
+    type: 'integer',
+    enum: [0, 1, 2, 3],
+)]
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, MultiProprietaryInterface
 {
     /** Null until saved, and for an empty team (a new one's form, the ACL's check on creation) */

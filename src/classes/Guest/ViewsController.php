@@ -127,6 +127,25 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The REST API's reference: its OpenAPI description (/openapi.yaml, /openapi.json) in Swagger UI
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    public function apiReference(Request $request, Response $response, array $args): Response
+    {
+        $this->getModule('view')->render($response, 'guest.api-reference.html', [
+            'page_title' => _('API reference'),
+            'base_url'   => \Core\Request::baseUrl($request),
+        ]);
+
+        return $response;
+    }
+
+    /**
      * All the agent skills at once: a stable address (the skills' README, a post), redirected to the current version's
      * zip, versioned as the CSS and the JS (long cached); the redirect itself isn't, a release changes it
      *

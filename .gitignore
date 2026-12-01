@@ -66,3 +66,7 @@ zips/
 # Python caches (scripts/aws/mail-forward)
 __pycache__/
 *.pyc
+
+# The API's OpenAPI description: built at release (scripts/source/openapi.php); the dev stack serves its own
+/public/openapi.yaml
+/public/openapi.json

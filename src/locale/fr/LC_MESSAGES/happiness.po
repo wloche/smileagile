@@ -5509,3 +5509,53 @@ msgstr "Supprimer ton compte"
 
 msgid "Published by:"
 msgstr "Publié par :"
+
+msgid "API"
+msgstr "API"
+
+msgid "API reference"
+msgstr "Référence de l'API"
+
+msgid ""
+"SmileAgile's REST API, described in OpenAPI 3.1: the teams, their surveys "
+"and anonymous votes, the departments, the access, the errors."
+msgstr ""
+"L'API REST de SmileAgile, décrite en OpenAPI 3.1 : les équipes, leurs "
+"sondages et leurs votes anonymes, les départements, l'accès, les erreurs."
+
+msgid "The REST API the web app uses, described in OpenAPI 3.1."
+msgstr "L'API REST qu'utilise l'application, décrite en OpenAPI 3.1."
+
+msgid ""
+"Sign in with %s: the login token comes back in the %s cookie. Send it back "
+"as that cookie, or in the %s header."
+msgstr ""
+"Connecte-toi avec %s : le jeton de connexion revient dans le cookie %s. "
+"Renvoie-le dans ce cookie, ou dans l'en-tête %s."
+
+msgid "The votes need no sign-in: the voting link is enough."
+msgstr "Les votes se passent de connexion : le lien de vote suffit."
+
+msgid ""
+"For an AI assistant, prefer the MCP server: its own access tokens or sign-"
+"in, its tools made for the retrospectives."
+msgstr ""
+"Pour un assistant IA, préfère le serveur MCP : ses propres jetons d'accès ou "
+"sa connexion, ses outils faits pour les rétrospectives."
+
+msgid ""
+"The votes are anonymous: the results are aggregated, never who voted what."
+msgstr ""
+"Les votes sont anonymes : les résultats sont agrégés, jamais qui a voté quoi."
+
+msgid "The description: %s, %s."
+msgstr "La description : %s, %s."
+
+msgid "The reference needs JavaScript; the description itself:"
+msgstr "La référence a besoin de JavaScript ; la description elle-même :"
+
+msgid "The REST API is described in OpenAPI 3.1: %s."
+msgstr "L'API REST est décrite en OpenAPI 3.1 : %s."
+
+msgid "The REST API, in OpenAPI 3.1: for your scripts and agents."
+msgstr "L'API REST, en OpenAPI 3.1 : pour tes scripts et tes agents."

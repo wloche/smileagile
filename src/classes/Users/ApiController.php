@@ -39,6 +39,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use HansOtt\PSR7Cookies\SetCookie;
 
 use Core\Env;
+use OpenApi\Attributes as OA;
 
 /**
  * Class ApiController
@@ -67,6 +68,21 @@ class ApiController extends \Core\Controller\Api
      *
      * @uses \Auth\Session::start()
      */
+    #[OA\Post(
+        path: '/api/users/auth',
+        operationId: 'signIn',
+        summary: 'Sign in',
+        description: 'The login token in the `token` cookie (`Set-Cookie`): send it back as that cookie, or as `Authorization: Bearer <token>`',
+        security: [],
+        tags: ['Account'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Credentials')),
+        responses: [
+            new OA\Response(response: 204, description: 'Signed in', headers: [new OA\Header(header: 'Set-Cookie', description: 'The `token` cookie: the login token', schema: new OA\Schema(type: 'string'))]),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 404, description: 'Wrong email or password', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 416, description: 'The email not validated, or the account not activated yet', content: new OA\JsonContent(ref: '#/components/schemas/AccountWorkflow')),
+        ],
+    )]
     public function auth(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
@@ -111,6 +127,17 @@ class ApiController extends \Core\Controller\Api
      * @return Response
      * @throws RuntimeException
      */
+    #[OA\Delete(
+        path: '/api/users/auth',
+        operationId: 'signOut',
+        summary: 'Sign out',
+        description: 'The `token` cookie cleared',
+        security: [],
+        tags: ['Account'],
+        responses: [
+            new OA\Response(response: 201, description: 'Signed out'),
+        ],
+    )]
     public function logout(Request $request, Response $response, array $args): Response
     {
         try {
@@ -140,6 +167,28 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws RuntimeException
      */
+    #[OA\Post(
+        path: '/api/users/email-validation',
+        operationId: 'validateEmail',
+        summary: "Validate an account's email",
+        description: "From the validation email's link",
+        security: [],
+        tags: ['Account'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['uuid', 'email', 'password'],
+            properties: [
+                new OA\Property(property: 'uuid', ref: '#/components/schemas/Uuid', description: "The link's"),
+                new OA\Property(property: 'email', type: 'string', format: 'email'),
+                new OA\Property(property: 'password', type: 'string', format: 'password'),
+            ],
+        )),
+        responses: [
+            new OA\Response(response: 204, description: 'Validated'),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 404, description: 'Wrong credentials', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+        ],
+    )]
     public function emailValidation(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
@@ -214,6 +263,22 @@ class ApiController extends \Core\Controller\Api
      * @throws RuntimeException
      * @throws DevException
      */
+    #[OA\Post(
+        path: '/api/users/forgotten-password',
+        operationId: 'forgottenPassword',
+        summary: 'Forgotten password',
+        description: 'An email with a link to set a new password, when the account exists; the same answer otherwise',
+        security: [],
+        tags: ['Account'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['email'],
+            properties: [new OA\Property(property: 'email', type: 'string', format: 'email')],
+        )),
+        responses: [
+            new OA\Response(response: 204, description: 'Done'),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+        ],
+    )]
     public function forgottenPassword(Request $request, Response $response, array $args): Response
     {
         $parsedBody = \Core\Request::getParsedObject($request);
@@ -254,6 +319,28 @@ class ApiController extends \Core\Controller\Api
      * @return Response
      * @throws \Exception
      */
+    #[OA\Post(
+        path: '/api/users/reset-password/{user_uuid}',
+        operationId: 'resetPassword',
+        summary: 'Set a new password',
+        description: "From the forgotten password email's link",
+        security: [],
+        tags: ['Account'],
+        parameters: [new OA\Parameter(name: 'user_uuid', description: "The link's", in: 'path', required: true, schema: new OA\Schema(ref: '#/components/schemas/Uuid'))],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['email', 'password', 'password_confirm'],
+            properties: [
+                new OA\Property(property: 'email', type: 'string', format: 'email'),
+                new OA\Property(property: 'password', type: 'string', format: 'password'),
+                new OA\Property(property: 'password_confirm', type: 'string', format: 'password'),
+            ],
+        )),
+        responses: [
+            new OA\Response(response: 201, description: 'The password set'),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, description: 'An unknown or expired link, another email, or the passwords different'),
+        ],
+    )]
     public function resetPassword(Request $request, Response $response, array $args): Response
     {
         $uuid = $args['user_uuid'];
@@ -320,7 +407,24 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws RuntimeException
      */
-    function setPassword(Request $request, Response $response, array $args): Response
+    #[OA\Patch(
+        path: '/api/users/{user_id}/password',
+        operationId: 'setUserPassword',
+        summary: "Set a user's password",
+        description: 'JSON Patch, `replace` on `/`, the password as its value',
+        security: [],
+        tags: [\ApiDocs\Spec::SERVER_ONLY],
+        parameters: [new OA\Parameter(name: 'user_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Patch'))),
+        responses: [
+            new OA\Response(response: 204, description: 'The password set'),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+        ],
+    )]
+    public function setPassword(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof Entity) {
@@ -369,6 +473,23 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws EnvException
      */
+    #[OA\Post(
+        path: '/backdoor/password',
+        operationId: 'checkPassword',
+        summary: 'Check a password',
+        description: 'The rules a new password follows',
+        security: [],
+        tags: [\ApiDocs\Spec::SERVER_ONLY],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['password'],
+            properties: [new OA\Property(property: 'password', type: 'string', format: 'password')],
+        )),
+        responses: [
+            new OA\Response(response: 200, description: 'Valid'),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+        ],
+    )]
     public function password(Request $request, Response $response, array $args): Response
     {
         //---- Check the user credentials
@@ -405,6 +526,31 @@ class ApiController extends \Core\Controller\Api
      * @throws EnvException
      * @throws DevException
      */
+    #[OA\Post(
+        path: '/api/users',
+        operationId: 'signUp',
+        summary: 'Sign up',
+        description: 'An email to validate, then an administrator activates the account',
+        security: [],
+        tags: ['Account'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['email', 'password', 'firstname', 'lastname'],
+            properties: [
+                new OA\Property(property: 'email', type: 'string', format: 'email'),
+                new OA\Property(property: 'password', type: 'string', format: 'password'),
+                new OA\Property(property: 'firstname', type: 'string'),
+                new OA\Property(property: 'middlename', type: 'string'),
+                new OA\Property(property: 'lastname', type: 'string'),
+                new OA\Property(property: 'language', type: 'string', enum: ['en-US', 'fr-FR']),
+            ],
+        )),
+        responses: [
+            new OA\Response(response: 201, description: 'The account created', content: new OA\JsonContent(ref: '#/components/schemas/User')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 409, description: 'An account with this email exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+        ],
+    )]
     public function create(Request $request, Response $response, array $args): Response
     {
         $parsedBody = \Core\Request::getParsedObject($request);
@@ -459,6 +605,22 @@ class ApiController extends \Core\Controller\Api
      * @throws RuntimeException
      * @throws ForbiddenException
      */
+    #[OA\Put(
+        path: '/api/users/current',
+        operationId: 'updateProfile',
+        summary: 'Update your profile',
+        description: 'Your email unchanged',
+        tags: ['Profile'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Profile')),
+        responses: [
+            new OA\Response(response: 200, description: 'Your profile', content: new OA\JsonContent(ref: '#/components/schemas/User')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 409, description: "Sharing refused for your email's domain", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+        ],
+    )]
     public function update_current(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
@@ -494,6 +656,24 @@ class ApiController extends \Core\Controller\Api
      * @throws NotImplementedException
      * @throws RuntimeException
      */
+    #[OA\Patch(
+        path: '/api/users/current',
+        operationId: 'setPreferences',
+        summary: 'Set your theme or language',
+        description: 'JSON Patch, `replace` on `/theme` (`dark`, `light`, empty: the device\'s) or `/language`. Signed in, kept in your profile; otherwise, in a cookie',
+        security: [],
+        tags: ['Profile'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            type: 'array',
+            items: new OA\Items(ref: '#/components/schemas/Patch'),
+            example: [['op' => 'replace', 'path' => '/theme', 'value' => 'dark']],
+        )),
+        responses: [
+            new OA\Response(response: 204, description: 'Set'),
+            new OA\Response(response: 400, description: 'A theme or a language not allowed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+        ],
+    )]
     public function patch_current(Request $request, Response $response, array $args): Response
     {
         $parsedBody = \Core\Request::getParsedBody($request);
@@ -557,6 +737,31 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws RuntimeException
      */
+    #[OA\Put(
+        path: '/api/users/{user_id}',
+        operationId: 'updateUser',
+        summary: 'Update a user',
+        description: 'Their profile, their email, their roles',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'user_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(allOf: [
+            new OA\Schema(ref: '#/components/schemas/Profile'),
+            new OA\Schema(properties: [
+                new OA\Property(property: 'email', type: 'string', format: 'email'),
+                new OA\Property(property: 'roles', type: 'array', items: new OA\Items(type: 'string', enum: \Auth\Acl::ROLES)),
+            ]),
+        ])),
+        responses: [
+            new OA\Response(response: 200, description: 'The user', content: new OA\JsonContent(ref: '#/components/schemas/User')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 409, ref: '#/components/responses/Conflict'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OA\Response(response: 422, description: 'An active account without a role', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function update(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
@@ -613,6 +818,29 @@ class ApiController extends \Core\Controller\Api
      * @throws RuntimeException
      * @throws DevException
      */
+    #[OA\Patch(
+        path: '/api/users/{user_id}',
+        operationId: 'activateUser',
+        summary: 'Activate a user, or confirm their account',
+        description: 'JSON Patch, `replace` on `/is_active` (1 or 0) or `/confirmed` (an account active at once, confirmed: its limits lifted)',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'user_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            type: 'array',
+            items: new OA\Items(ref: '#/components/schemas/Patch'),
+            example: [['op' => 'replace', 'path' => '/is_active', 'value' => 1]],
+        )),
+        responses: [
+            new OA\Response(response: 201, description: 'The user', content: new OA\JsonContent(ref: '#/components/schemas/User')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OA\Response(response: 422, description: 'Your own account, its email not validated, or without a role', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+        ],
+    )]
     public function patch(Request $request, Response $response, array $args): Response
     {
         $user_id = (int) $args['user_id'];
@@ -712,6 +940,21 @@ class ApiController extends \Core\Controller\Api
      * @throws RangeException
      * @throws Unprocessable
      */
+    #[OA\Delete(
+        path: '/api/users/{user_id}',
+        operationId: 'deleteUser',
+        summary: 'Delete a user',
+        description: 'An inactive one only',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'user_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Deleted'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 422, description: 'The account is active', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function delete(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');
@@ -747,6 +990,23 @@ class ApiController extends \Core\Controller\Api
      * @throws RuntimeException
      * @throws Unprocessable The email doesn't match
      */
+    #[OA\Delete(
+        path: '/api/users/current',
+        operationId: 'deleteAccount',
+        summary: 'Delete your account',
+        description: 'Confirmed by its email; then signed out',
+        tags: ['Profile'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['email'],
+            properties: [new OA\Property(property: 'email', type: 'string', format: 'email', description: "Your account's")],
+        )),
+        responses: [
+            new OA\Response(response: 204, description: 'Deleted, signed out'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 422, description: "Not your account's email", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function delete_current(Request $request, Response $response, array $args): Response
     {
         $resource = $request->getAttribute('resource');

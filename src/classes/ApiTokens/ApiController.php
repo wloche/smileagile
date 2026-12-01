@@ -17,6 +17,7 @@ use Core\Exception\Unprocessable;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use OpenApi\Attributes as OA;
 
 /**
  * Class ApiController
@@ -42,6 +43,17 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws Range
      */
+    #[OA\Get(
+        path: '/api/users/current/tokens',
+        operationId: 'listAccessTokens',
+        summary: 'List your access tokens',
+        description: 'Your personal access tokens and your AI assistants\' connections (OAuth), never their values',
+        tags: ['Profile'],
+        responses: [
+            new OA\Response(response: 200, description: 'Your tokens', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/AccessToken'))),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+        ],
+    )]
     public function getAll(Request $request, Response $response, array $args): Response
     {
         $mapper = new Mapper($this->getModule('db'));
@@ -71,6 +83,27 @@ class ApiController extends \Core\Controller\Api
      * @throws Unprocessable Too many active tokens
      * @throws \Random\RandomException
      */
+    #[OA\Post(
+        path: '/api/users/current/tokens',
+        operationId: 'createAccessToken',
+        summary: 'Create an access token',
+        description: 'For the MCP server (`/mcp`). Its value is in this response only. 10 active tokens at most',
+        tags: ['Profile'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['name'],
+            properties: [
+                new OA\Property(property: 'name', type: 'string', maxLength: 100, example: 'Claude Code'),
+                new OA\Property(property: 'scope', type: 'string', enum: ['read', 'write'], default: 'read'),
+                new OA\Property(property: 'expires_in_days', type: 'integer', minimum: 1, maximum: 365, default: 90),
+            ],
+        )),
+        responses: [
+            new OA\Response(response: 201, description: 'The token, its value included', content: new OA\JsonContent(ref: '#/components/schemas/NewAccessToken')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 422, description: 'Too many active tokens', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function create(Request $request, Response $response, array $args): Response
     {
         $body = \Core\Request::getParsedBody($request);
@@ -129,6 +162,20 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws \Random\RandomException
      */
+    #[OA\Post(
+        path: '/api/users/current/tokens/{id}/renew',
+        operationId: 'renewAccessToken',
+        summary: 'Renew an access token',
+        description: 'A new token, the same name and access, the default expiration; its value in this response only. The old one revoked',
+        tags: ['Profile'],
+        parameters: [new OA\Parameter(name: 'id', description: "The token's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 201, description: 'The new token, its value included', content: new OA\JsonContent(ref: '#/components/schemas/NewAccessToken')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 422, description: 'An AI assistant\'s connection (reconnect it from the assistant), a revoked token, or the limit reached', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function renew(Request $request, Response $response, array $args): Response
     {
         $mapper = new Mapper($this->getModule('db'));
@@ -163,6 +210,18 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws NotFound Unknown, already revoked, or belongs to another user
      */
+    #[OA\Delete(
+        path: '/api/users/current/tokens/{id}',
+        operationId: 'revokeAccessToken',
+        summary: 'Revoke an access token',
+        tags: ['Profile'],
+        parameters: [new OA\Parameter(name: 'id', description: "The token's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Revoked'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 404, description: 'Unknown, revoked already, or not yours', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function revoke(Request $request, Response $response, array $args): Response
     {
         $mapper = new Mapper($this->getModule('db'));

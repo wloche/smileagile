@@ -14,6 +14,7 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Env;
 use Fig\Http\Message\StatusCodeInterface;
+use OpenApi\Attributes as OA;
 
 /**
  * Class Controller
@@ -33,6 +34,18 @@ class Controller extends \Core\Controller
      *
      * @return Response
      */
+    #[OA\Get(
+        path: '/backdoor/info',
+        operationId: 'instanceInfo',
+        summary: "The instance's details",
+        description: "Its user, the code's path, its folders, the teams' pictures' storage",
+        security: [],
+        tags: [\ApiDocs\Spec::SERVER_ONLY],
+        responses: [
+            new OA\Response(response: 200, description: 'The details', content: new OA\JsonContent(type: 'object', additionalProperties: true)),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+        ],
+    )]
     public function info(Request $request, Response $response, array $args): Response
     {
         $message = [
@@ -76,6 +89,17 @@ class Controller extends \Core\Controller
      *
      * @return Response
      */
+    #[OA\Get(
+        path: '/health',
+        operationId: 'health',
+        summary: "The service's health",
+        security: [],
+        tags: ['Health'],
+        responses: [
+            new OA\Response(response: 200, description: 'Running', content: new OA\JsonContent(ref: '#/components/schemas/Health')),
+            new OA\Response(response: 503, description: 'The database unreachable', content: new OA\JsonContent(ref: '#/components/schemas/Health')),
+        ],
+    )]
     public function health(Request $request, Response $response, array $args): Response
     {
         try {

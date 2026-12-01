@@ -12,7 +12,8 @@
     "@fortawesome/fontawesome-free": "6.7.2",
     "bulma": "^1.0.4",
     "jquery": "4.0.0",
-    "sass": "^1.107.1"
+    "sass": "^1.107.1",
+    "swagger-ui-dist": "5.34.1"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -20,6 +21,7 @@
     "min-css-build": "find sass -name 'smile*.scss' -exec sh -c 'sass --no-source-map --load-path=node_modules --quiet-deps --style=compressed $0 ../../public/assets/css/$(basename $0 .scss).min.css' {} \\;",
     "fonts": "mkdir -p ../../public/assets/css/fonts/inter && for subset in latin latin-ext cyrillic cyrillic-ext; do cp node_modules/@fontsource-variable/inter/files/inter-$subset-wght-normal.woff2 ../../public/assets/css/fonts/inter/; done && cp node_modules/@fontsource-variable/inter/LICENSE ../../public/assets/css/fonts/inter/LICENSE.txt && mkdir -p ../../public/assets/css/fonts/fontawesome && for style in solid-900 regular-400 brands-400; do cp node_modules/@fortawesome/fontawesome-free/webfonts/fa-$style.woff2 ../../public/assets/css/fonts/fontawesome/; done && cp node_modules/@fortawesome/fontawesome-free/LICENSE.txt ../../public/assets/css/fonts/fontawesome/LICENSE.txt",
     "jquery": "v=$(node -p \"require('./node_modules/jquery/package.json').version\") && rm -f ../../public/assets/js/jquery-*.js && cp node_modules/jquery/dist/jquery.js ../../public/assets/js/jquery-$v.js && sed '/sourceMappingURL/d' node_modules/jquery/dist/jquery.min.js > ../../public/assets/js/jquery-$v.min.js",
+    "swagger-ui": "v=$(node -p \"require('./node_modules/swagger-ui-dist/package.json').version\") && rm -f ../../public/assets/js/swagger-ui-*.js ../../public/assets/css/swagger-ui-*.css && cp node_modules/swagger-ui-dist/swagger-ui-bundle.js ../../public/assets/js/swagger-ui-$v.min.js && sed '/sourceMappingURL/d' node_modules/swagger-ui-dist/swagger-ui.css > ../../public/assets/css/swagger-ui-$v.min.css && mkdir -p ../../public/assets/swagger-ui && for f in LICENSE NOTICE swagger-ui-bundle.js.LICENSE.txt; do cp node_modules/swagger-ui-dist/$f ../../public/assets/swagger-ui/$(basename $f .txt).txt; done",
     "css-watch": "sass --no-source-map --load-path=node_modules --quiet-deps --watch sass/smileagile.scss:../../public/assets/css/smileagile.css",
     "start": "npm run css-watch",
     "clean": "rm -f ../../public/assets/css/smileagile*.css"

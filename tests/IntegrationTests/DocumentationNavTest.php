@@ -29,7 +29,8 @@ class DocumentationNavTest extends IntegrationTest
     /** @var string[] The bar's entries, in its order */
     private const ENTRIES = [
         '/views/guest/documentation', '/views/guest/documentation/ScrumMaster-StepByStep',
-        '/views/guest/documentation/MCP-StepByStep', '/views/guest/documentation/Skills-StepByStep', '/views/guest/faq',
+        '/views/guest/documentation/MCP-StepByStep', '/views/guest/documentation/Skills-StepByStep',
+        '/views/guest/documentation/API', '/views/guest/faq',
     ];
 
     /**
@@ -41,6 +42,7 @@ class DocumentationNavTest extends IntegrationTest
             'Scrum Master'  => ['/views/guest/documentation/ScrumMaster-StepByStep', 'scrum-master'],
             'AI assistants' => ['/views/guest/documentation/MCP-StepByStep', 'ai-assistants'],
             'AI skills'     => ['/views/guest/documentation/Skills-StepByStep', 'skills'],
+            'API reference' => ['/views/guest/documentation/API', 'documentation'],
             'FAQ'           => ['/views/guest/faq', 'faq'],
         ];
     }
@@ -74,7 +76,7 @@ class DocumentationNavTest extends IntegrationTest
     }
 
     /**
-     * The main page: its start boxes, not the bar
+     * The main page: its start boxes, the bar's entries, not the bar
      */
     #[Test]
     public function mainPage(): void
@@ -82,10 +84,11 @@ class DocumentationNavTest extends IntegrationTest
         $page = self::page('/views/guest/documentation');
 
         $this->assertStringNotContainsString('class="docs-nav"', $page);
-        foreach (array_slice(self::ENTRIES, 1) as $path) {
-            $this->assertStringContainsString('<a class="box docs-start', substr($page, strpos($page, 'id="get-started"')), $path);
-            $this->assertStringContainsString('href="' . $path . '"', $page, $path);
-        }
+        //--- The boxes: the bar's entries, in its order (the documentation itself aside)
+        $start = (int) strpos($page, 'id="get-started"');
+        $boxes = substr($page, $start, (int) strpos($page, 'class="docs-toc"', $start) - $start);
+        preg_match_all('#<a class="box docs-start[^"]*" href="([^"]+)"#', $boxes, $links);
+        $this->assertEquals(array_slice(self::ENTRIES, 1), $links[1], 'A box per entry of the bar');
     }
 
     /**

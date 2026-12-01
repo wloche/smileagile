@@ -15,6 +15,7 @@ use Core\Exception;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use OpenApi\Attributes as OA;
 
 /**
  * Class ApiController
@@ -40,6 +41,19 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
+    #[OA\Get(
+        path: '/api/teams/{id}/token',
+        operationId: 'getChartLink',
+        summary: "Get a team's public chart link",
+        tags: ['Teams'],
+        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 200, description: 'Its chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
     public function getForTeam(Request $request, Response $response, array $args): Response
     {
         $resource = self::team($request);
@@ -66,6 +80,21 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
+    #[OA\Post(
+        path: '/api/teams/{id}/token',
+        operationId: 'createChartLink',
+        summary: "Publish a team's chart link",
+        description: 'Anyone with the link sees its morale chart, without signing in',
+        tags: ['Teams'],
+        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 201, description: 'The chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 422, description: 'Published already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
     public function createForTeam(Request $request, Response $response, array $args): Response
     {
         $resource = self::team($request);
@@ -114,6 +143,19 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
+    #[OA\Delete(
+        path: '/api/teams/{id}/token',
+        operationId: 'revokeChartLink',
+        summary: "Revoke a team's chart link",
+        tags: ['Teams'],
+        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Revoked: the link no longer works'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
     public function revokeForTeam(Request $request, Response $response, array $args): Response
     {
         $resource = self::team($request);
