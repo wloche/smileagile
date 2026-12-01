@@ -704,6 +704,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | Symptom | Cause | Fix |
 |---|---|---|
 | `aws`/`eb`: `Unable to locate credentials`, expired token, or `LoginError ... refreshing a login session profile` | The `aws login` session ended | `aws login --region us-east-1` |
+| `/oauth/authorize`: `403`, `server: CloudFront`, `x-cache: Error from cloudfront`, with `redirect_uri=http://localhost:<port>/…` (Claude Code, `agy`) | The WAF's `EC2MetaDataSSRF_QUERYARGUMENTS` (web ACL → **Sampled requests**, action `BLOCK`, column "Rule inside rule group") | Step 8.7: the rule on Count |
 | `/oauth/authorize`: `500`, `Invalid key supplied` or `OAUTH_PRIVATE_KEY is not a valid RSA private key` in the logs | The private key's line breaks were lost on the way (systemd turns `\n` into `n`), or the value isn't a key | Step 8.2: store it base64-encoded on one line |
 | `aws login`: `400 Bad Request` after the sign-in page, while the console session works | The IAM user lacks `SignInLocalDevelopmentAccess` (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`) | Step 0.1b: attach the AWS managed policy `SignInLocalDevelopmentAccess` to the user, then `aws login` again |
 | `aws rds create-db-snapshot`: `AccessDenied ... is not authorized to perform: rds:CreateDBSnapshot` | The deploy user has no RDS permission, or the snapshot isn't named `smileagile-before-*` | Step 0.1b, 3: the inline policy `SmileagileSnapshotBeforeDeploy`, and a `smileagile-before-<version>` name |
@@ -784,6 +785,18 @@ Then watch the instance for a few days (CloudWatch, `CPUUtilization` and, with t
 
 ### 8.6 Rollback
 Deploy the previous version (step 6). The database can stay on version 18: the new tables are ignored by 1.1, and the new `api_token` column is nullable. Restore the snapshot of step 8.1 only if the upgrade itself failed.
+
+### 8.7 The WAF: the redirect to a local AI assistant
+The desktop AI assistants (Claude Code, Antigravity's `agy`) get the OAuth code on the user's machine: `redirect_uri=http://localhost:<port>/callback` or `http://127.0.0.1:<port>/callback`. The web ACL's **Core rule set** (`AWS-AWSManagedRulesCommonRuleSet`, step 10.2, 3) blocks such a URL in any query value: **`EC2MetaDataSSRF_QUERYARGUMENTS`** (the cloud metadata address, and with it `localhost` and the IP addresses). A `403` from CloudFront, before the instance: the assistant can't sign in.
+
+In the web ACL → the rule group → its rules: `EC2MetaDataSSRF_QUERYARGUMENTS` → override to **Count** (it then only labels the requests). An exception for `/oauth/authorize` only isn't possible: the free plan's rules can't inspect the URI path.
+
+Why it's safe: the app fetches a URL taken from a request in one place only, a client's metadata document (`OAuth\ClientMetadata`, `mcp.md`): https only, every address its host resolves to public (loopback, private, link-local such as `169.254.169.254` refused), pinned for the connection. The rule's siblings (`EC2MetaDataSSRF_BODY`, `_COOKIE`, `_URIPATH`) stay on Block.
+
+| Check | Expected |
+|---|---|
+| `curl -s -o /dev/null -w '%{http_code}' 'https://www.smileagile.io/?x=http%3A%2F%2Flocalhost'` | `200`, not `403` |
+| Claude Code: `/mcp` → smileagile → Re-authenticate | The consent page, then "Connected" |
 
 ## 9. Social login: Google
 Users sign up and sign in with their Google account (OpenID Connect, `SocialLogin\*`), besides email and password. The button appears on the sign in and sign up pages once the Google client is configured; without it, nothing changes. Apple and Microsoft follow the same pattern.
