@@ -224,7 +224,7 @@ class Controller extends \Core\Controller
     }
 
     /**
-     * Delete any votes on an open survey
+     * Delete all the votes of an open survey: a voter changes their own vote with its undo token only ({@see put()})
      *
      * @uses Votes::getSurveyByUuid()
      *
@@ -234,27 +234,36 @@ class Controller extends \Core\Controller
      *
      * @return Response
      *
-     * @throws Conflict
-     * @throws Runtime  Missing {survey_id} in the path
-     * @throws NotFound Survey does not exist
+     * @throws Conflict The survey closed
+     * @throws Runtime  Missing {survey_id} in the path, or no team resource
+     * @throws NotFound Survey does not exist, or another team's
      */
     #[OA\Delete(
-        path: '/surveys/{survey_uuid}/votes',
+        path: '/api/teams/{team_id}/surveys/{survey_uuid}/votes',
         operationId: 'deleteVotes',
         summary: "Delete an open survey's votes",
-        security: [],
+        description: "All of them: the team's owners only",
         tags: ['Votes'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
+        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id'), new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
         responses: [
             new OA\Response(response: 204, description: 'Deleted'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
             new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
             new OA\Response(response: 409, description: 'The survey is closed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
         ],
     )]
     public function deleteAll(Request $request, Response $response, array $args): Response
     {
+        $team = $request->getAttribute('resource');
+        if (!$team instanceof \Teams\Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($team));
+        }
         $survey = Votes::getSurveyByUuid($this, $args);
-        $this->getModule('logger')->info("DELETE votes #{$args['survey_uuid']}");
+        if ($survey->getTeamId() !== $team->getTeamId()) {
+            throw new NotFound('Survey does not exist');
+        }
+        $this->getModule('logger')->info("DELETE votes #{$args['survey_uuid']} of team #{$team->getTeamId()}");
 
         $mapper = new Mapper($this->getModule('db'));
         $mapper->deleteBySurveyId($survey);

@@ -100,6 +100,10 @@ class Routes extends Abstracts
         /* @uses SurveysApiController::delete() */
         $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}', SurveysApiController::class . ':delete')
             ->setArgument('permission', 'teams.surveys.canDeleteOwn');
+        //- An open survey's votes
+        /* @uses \Votes\Controller::deleteAll() */
+        $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}/votes', \Votes\Controller::class . ':deleteAll')
+            ->setArgument('permission', 'teams.surveys.canDeleteOwn');
     }
 
 }
