@@ -37,9 +37,9 @@ use Psr\Log\LoggerInterface;
 )]
 #[OA\Info(
     version: '0.0.0',
-    description: <<<'MD'
-        SmileAgile's REST API: the teams, their surveys (one per sprint) and the votes, the departments, the users and
-        the administration, as the web app uses them.
+    description: \Core\Product::SUMMARY . "\n\n" . <<<'MD'
+        Its REST API: the teams, their surveys and the votes, the departments, the users and the administration, as the
+        web app uses them.
 
         **Access:** sign in with `POST /api/users/auth`. The login token comes back in the `token` cookie; send it
         back as that cookie, or in the `Authorization` header: `Bearer eyJ0eXAiOiJKV1Qi...`. The personal access

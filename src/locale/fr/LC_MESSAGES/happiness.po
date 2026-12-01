@@ -5568,3 +5568,6 @@ msgstr ""
 "Pour l'essayer depuis un client d'API (Postman, Insomnia, Bruno...) : importe "
 "%s par son adresse, il suivra les évolutions de l'API. Puis connecte-toi avec "
 "%s et copie le cookie %s qu'il pose dans le jeton Bearer de la collection."
+
+msgid "For the AI agents, the site's index: %s (the llms.txt convention)."
+msgstr "Pour les agents IA, l'index du site : %s (la convention llms.txt)."

@@ -52,6 +52,10 @@ The REST API's reference: its OpenAPI description, generated from the code (ApiD
         {% set client %}{% trans "To try it from an API client (Postman, Insomnia, Bruno...): import %s by its address, so it follows the API's changes. Then sign in with %s and copy the %s cookie it sets into the collection's Bearer token." %}{% endset %}
         {{ client|trim|format('<code>' ~ base_url|e ~ '/openapi.yaml</code>', '<code>POST /api/users/auth</code>', '<code>token</code>')|raw }}
     </p>
+    <p>
+        {% set agents %}{% trans "For the AI agents, the site's index: %s (the llms.txt convention)." %}{% endset %}
+        {{ agents|trim|format('<a href="/llms.txt">/llms.txt</a>')|raw }}
+    </p>
 </div>
 
 <div id="swagger-ui" class="api-reference" data-url="/openapi.json">

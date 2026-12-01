@@ -22,6 +22,7 @@ Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Added
 - [#1185]: API: its OpenAPI 3.1 description, generated from the code (`/openapi.yaml`, `/openapi.json`), each route checked by a test; a reference page in the documentation (Swagger UI) | API, documentation
+- [#1298]: Agents: an `/llms.txt`, the site's index for the AI agents (llmstxt.org): the MCP server, the skills, the OpenAPI description, the documentation; `robots.txt` points to it | API, MCP, documentation
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes

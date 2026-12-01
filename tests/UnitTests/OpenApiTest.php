@@ -37,7 +37,7 @@ class OpenApiTest extends UnitTest
     private const string API = '#^/(api/|surveys/|health$|backdoor/)#';
 
     /** @var string The routes outside the API: the pages, this description, OAuth and MCP (their own standards), the dev tools */
-    private const string NOT_API = '#^(/views/|/$|/sitemap\.xml$|/skills\.zip$|/openapi\.|/\.well-known/|/oauth/|/mcp$|/dev/|/\{path:)#';
+    private const string NOT_API = '#^(/views/|/$|/sitemap\.xml$|/skills\.zip$|/llms\.txt$|/openapi\.|/\.well-known/|/oauth/|/mcp$|/dev/|/\{path:)#';
 
     /** @var string The OpenAPI 3.1 schema, its ID */
     private const string SCHEMA_ID = 'https://spec.openapis.org/oas/3.1/schema/2022-10-07';

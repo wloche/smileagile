@@ -8,3 +8,5 @@ Disallow: /api
 Disallow: /health
 
 Sitemap: https://www.smileagile.io/sitemap.xml
+
+# For the AI agents, the site's index (llmstxt.org): https://www.smileagile.io/llms.txt

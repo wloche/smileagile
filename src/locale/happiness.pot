@@ -22,7 +22,7 @@ msgid "On this page"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:548
-#: src/classes/Guest/ViewsController.php:355
+#: src/classes/Guest/ViewsController.php:372
 msgid "Changelog"
 msgstr ""
 
@@ -211,7 +211,7 @@ msgstr ""
 #: /tmp/cache/i18n/documentation-nav.html.php:70
 #: /tmp/cache/i18n/guest.documentation.html.php:235
 #: /tmp/cache/i18n/layout.html.php:597
-#: src/classes/Guest/ViewsController.php:234
+#: src/classes/Guest/ViewsController.php:251
 msgid "FAQ"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:70
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:70
 #: /tmp/cache/i18n/layout.html.php:344 /tmp/cache/i18n/layout.html.php:576
-#: src/classes/Guest/ViewsController.php:311
+#: src/classes/Guest/ViewsController.php:328
 msgid "Pricing"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:72
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:72
 #: /tmp/cache/i18n/layout.html.php:350 /tmp/cache/i18n/layout.html.php:562
-#: src/classes/Guest/ViewsController.php:329
+#: src/classes/Guest/ViewsController.php:346
 msgid "About"
 msgstr ""
 
@@ -252,7 +252,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.terms.html.php:151
 #: /tmp/cache/i18n/guest.terms.html.php:349 /tmp/cache/i18n/layout.html.php:356
 #: /tmp/cache/i18n/layout.html.php:569
-#: src/classes/Guest/ViewsController.php:292
+#: src/classes/Guest/ViewsController.php:309
 msgid "Contact"
 msgstr ""
 
@@ -920,7 +920,12 @@ msgid ""
 "%s cookie it sets into the collection's Bearer token."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.api-reference.html.php:188
+#: /tmp/cache/i18n/guest.api-reference.html.php:187
+#, php-format
+msgid "For the AI agents, the site's index: %s (the llms.txt convention)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.api-reference.html.php:200
 msgid "The reference needs JavaScript; the description itself:"
 msgstr ""
 
@@ -1309,7 +1314,7 @@ msgstr ""
 #: /tmp/cache/i18n/user.profile.html.php:566
 #: /tmp/cache/i18n/users.signup.html.php:411
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:252
+#: src/classes/Guest/ViewsController.php:269
 msgid "Privacy policy"
 msgstr ""
 
@@ -2815,7 +2820,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:559
 #: /tmp/cache/i18n/layout.html.php:590
 #: /tmp/cache/i18n/users.signup.html.php:405
-#: src/classes/Guest/ViewsController.php:273
+#: src/classes/Guest/ViewsController.php:290
 msgid "Terms and conditions"
 msgstr ""
 
