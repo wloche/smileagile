@@ -370,7 +370,7 @@ class VoteUndoTest extends IntegrationTest
             $this->markTestSkipped('Cannot delete votes by Env settings');
         }
 
-        $response = $this->getHttp()->delete('/surveys/' . $survey->getUuid() . '/votes');
+        $response = $this->getHttp()->delete('/api/teams/' . $survey->getTeamId() . '/surveys/' . $survey->getUuid() . '/votes');
         $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
     }
 

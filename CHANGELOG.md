@@ -23,6 +23,9 @@ Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Added
 - [#1185]: API: its OpenAPI 3.1 description, generated from the code (`/openapi.yaml`, `/openapi.json`), each route checked by a test; a reference page in the documentation (Swagger UI) | API, documentation
 
+### Security
+- [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
+
 ## [1.10.x] - 2026-11-30
 Milestones: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89), [V1.10.1](https://github.com/wloche/team_happiness_service/milestone/91)
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
