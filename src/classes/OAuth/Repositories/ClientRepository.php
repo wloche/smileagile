@@ -41,9 +41,14 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
      * @param PDO $db
      * @param string|null $ip The requester's: the fetches' rate limit
      * @param ClientMetadata|null $metadata The documents' fetch (tests: a mock)
+     * @param string|null $redirectUri The authorization request's: on localhost, its port allowed (Client::allowLocalhostPort)
      */
-    public function __construct(PDO $db, private readonly ?string $ip = null, private readonly ?ClientMetadata $metadata = null)
-    {
+    public function __construct(
+        PDO $db,
+        private readonly ?string $ip = null,
+        private readonly ?ClientMetadata $metadata = null,
+        private readonly ?string $redirectUri = null
+    ) {
         parent::__construct($db);
     }
 
@@ -64,6 +69,7 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
         if (ClientMetadata::isUrl($clientIdentifier) && ($client === null || $row['expired'])) {
             $client = $this->fetchClient($clientIdentifier, $client);
         }
+        $client?->allowLocalhostPort($this->redirectUri);
 
         return $this->loaded[$clientIdentifier] = $client;
     }

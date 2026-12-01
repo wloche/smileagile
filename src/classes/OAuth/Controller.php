@@ -193,7 +193,8 @@ class Controller extends \Core\Controller
     public function authorize(Request $request, Response $response, array $args): Response
     {
         $db = $this->getModule('db');
-        $server = Server::authorization($db, self::clientIp($request));
+        $redirectUri = $request->getQueryParams()['redirect_uri'] ?? null;
+        $server = Server::authorization($db, self::clientIp($request), is_string($redirectUri) ? $redirectUri : null);
         $request = self::withKnownScopes($request);
         $query = self::canonicalQuery($request);
 
