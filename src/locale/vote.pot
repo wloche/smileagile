@@ -90,7 +90,7 @@ msgstr ""
 msgid "Want to track the morale of your own team?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:236
+#: /tmp/cache/i18n/vote.html.php:236 /tmp/cache/i18n/layout.html.php:109
 msgid ""
 "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, "
 "sprint after sprint, and better retrospectives."
@@ -173,11 +173,6 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:96
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
-msgstr ""
-
-#: /tmp/cache/i18n/layout.html.php:109
-msgid ""
-"Employee Retention and Engagement by assessing trends in team satisfaction"
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:264

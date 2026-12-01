@@ -279,9 +279,6 @@ msgstr "%s | SmileAgile: Teamstimmung für Scrum Master"
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr "SmileAgile: Behalten Sie die Zufriedenheit Ihres agilen Teams im Blick"
 
-msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
-msgstr "Mitarbeiterbindung und Engagement durch die Trends der Teamzufriedenheit"
-
 msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
 msgstr "Diese Website benötigt einen ES6-kompatiblen Browser, Zeit für ein Update!"
 

@@ -186,9 +186,6 @@ msgstr "%s | SmileAgile: స్క్రమ్ మాస్టర్ల కో�
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr "SmileAgile: మీ ఎజైల్ బృందం సంతోషాన్ని గమనిస్తూ ఉండండి"
 
-msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
-msgstr "బృందం సంతృప్తి ధోరణుల ద్వారా ఉద్యోగుల నిలుపుదల మరియు నిమగ్నత"
-
 msgid "This website requires a browser ES6 compatible, it's about time for an upgrade!"
 msgstr "ఈ వెబ్‌సైట్‌కు ES6 అనుకూల బ్రౌజర్ అవసరం, అప్‌డేట్ చేసే సమయం వచ్చింది!"
 

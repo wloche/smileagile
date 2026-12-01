@@ -4179,10 +4179,6 @@ msgstr "%s | SmileAgile : moral des équipes agiles"
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr "SmileAgile : prends le pouls du bonheur de ton équipe"
 
-#. The site's description, for the pages without their own summary
-msgid "Employee Retention and Engagement by assessing trends in team satisfaction"
-msgstr "Fidéliser et engager les équipes, grâce aux tendances de leur satisfaction"
-
 #. The pages' title labels (layout.html's seo_label): 50-60 characters with the brand
 msgid "Privacy"
 msgstr "Confidentialité"
