@@ -185,6 +185,23 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The site's index for the AI agents (https://llmstxt.org): the MCP server, the skills, the REST API's OpenAPI
+     * description, the documentation; its links the address it's reached at, as the sitemap
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function llmsTxt(Request $request, Response $response, array $args): Response
+    {
+        $response->getBody()->write((new LlmsTxt(\Core\Request::baseUrl($request)))->toMarkdown());
+
+        return $response->withHeader('Content-Type', 'text/markdown; charset=utf-8');
+    }
+
+    /**
      * The contacts for the vulnerability reports (RFC 9116): the security address, as the privacy policy, whose Security
      * section is the policy
      *

@@ -38,6 +38,7 @@ class ApiReferenceTest extends IntegrationTest
         $this->assertStringContainsString('<link rel="service-desc" href="/openapi.json" type="application/json" />', $html);
         $this->assertStringContainsString('<link rel="service-desc" href="/openapi.yaml" type="application/yaml" />', $html);
         $this->assertStringContainsString('id="swagger-ui" class="api-reference" data-url="/openapi.json"', $html);
+        $this->assertStringContainsString('<a href="/llms.txt">/llms.txt</a>', $html, "The site's index for the AI agents");
     }
 
     /**
