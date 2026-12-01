@@ -25,6 +25,12 @@ use Tests\Core\IntegrationTest;
 class SeoTest extends IntegrationTest
 {
 
+    /** @var array<string, string> The site's description, a page's without its own (layout.html): the vote page's line */
+    public const array DEFAULT_DESCRIPTION = [
+        'en' => 'SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives.',
+        'fr' => "SmileAgile est un outil simple et anonyme pour les Scrum Masters : le moral de l'équipe, sprint après sprint, et de meilleures rétrospectives.",
+    ];
+
     /**
      * @return array
      */
@@ -104,7 +110,7 @@ class SeoTest extends IntegrationTest
                 $this->assertGreaterThanOrEqual(50, mb_strlen($title), "$path, $language: $title");
                 $this->assertLessThanOrEqual(60, mb_strlen($title), "$path, $language: $title");
                 $this->assertLessThanOrEqual(160, mb_strlen($description), "$path, $language: $description");
-                $this->assertStringNotContainsString('Employee Retention', $description, "$path, $language: its own description");
+                $this->assertNotSame(self::DEFAULT_DESCRIPTION[$language], $description, "$path, $language: its own description");
             }
         }
     }
@@ -125,6 +131,22 @@ class SeoTest extends IntegrationTest
         $this->assertStringContainsString('<meta property="og:locale" content="en_US" />', $html);
         $this->assertStringContainsString('<meta property="og:locale:alternate" content="fr_FR" />', $html);
         $this->assertStringNotContainsString('de_DE', $html);
+    }
+
+    /**
+     * A page without its own description: the site's, within the limits, the old one gone (with its keywords)
+     */
+    #[Test]
+    public function defaultDescription(): void
+    {
+        foreach (['en', 'fr'] as $language) {
+            $html = (string) self::guest()->get('/views/users/auth?lang=' . $language)->getBody();
+            preg_match('#<meta name="description" content="([^"]+)" />#', $html, $description);
+
+            $this->assertSame(self::DEFAULT_DESCRIPTION[$language], html_entity_decode($description[1] ?? '', ENT_QUOTES), $language);
+            $this->assertLessThanOrEqual(160, mb_strlen(self::DEFAULT_DESCRIPTION[$language]));
+            $this->assertStringNotContainsString('Employee Retention', $html, "$language: the old description, the old keywords");
+        }
     }
 
     /**

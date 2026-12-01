@@ -71,7 +71,7 @@ class DocumentationNavTest extends IntegrationTest
             $image = "og-SmileAgile-v5-$ogPage-$language.png";
             $this->assertStringContainsString('<meta property="og:image" content="https://www.smileagile.io/assets/images/' . $image . '" />', $page, "$path, $language");
             $this->assertFileExists(dirname(__DIR__, 2) . '/public/assets/images/' . $image);
-            $this->assertStringNotContainsString('Employee Retention', self::description($page), "$path, $language: its own description");
+            $this->assertNotSame(SeoTest::DEFAULT_DESCRIPTION[$language], html_entity_decode(self::description($page), ENT_QUOTES), "$path, $language: its own description");
         }
     }
 

@@ -19,7 +19,8 @@
         - seo_url: its address in its language (the French one: ?lang=fr), the canonical one
         - seo_title: its title, the brand and what SmileAgile is (50-60 characters), the home: the headline; a page can
           give a shorter label than its heading for it (seo_label)
-        - seo_description: its own summary (og_description) when it has one, else the site's -#}
+        - seo_description: its own summary (og_description) when it has one, else the site's: the vote page's own line
+          (vote.html), translated in its 8 languages: the vote page, the signed-in pages use it -#}
     {%- set seo_language = currentLocale()|lower starts with 'fr' ? 'fr' : 'en' -%}
     {#- An error page: no current_url() (rendered by the error handler), the home's address -#}
     {%- set seo_path = 'https://www.smileagile.io/' ~ (page_title != 'Error' ? current_url()|trim('/') : '') -%}
@@ -37,12 +38,12 @@
     {%- if og_description ?? false -%}
         {%- set seo_description = (og_description ~ '')|trim -%}
     {%- else -%}
-        {%- set seo_description -%}{% trans "Employee Retention and Engagement by assessing trends in team satisfaction" %}{%- endset -%}
+        {%- set seo_description -%}{% trans "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, sprint after sprint, and better retrospectives." %}{%- endset -%}
         {%- set seo_description = (seo_description ~ '')|trim -%}
     {%- endif %}
     <title>{{ seo_title }}</title>
     <meta name="description" content="{{ seo_description }}" />
-    <meta name="keywords" content="Agile, Smile, Smile Agile, Employee Retention, Employee Engagement, Charts, Team, Engagement, Team Engagement, Happiness, Mood" />
+    <meta name="keywords" content="SmileAgile, Agile, Scrum Master, team morale, anonymous survey, sprint, retrospective, team happiness, AI assistant, MCP" />
     <meta name="author" content="Wilfried Loche" />
 
     {% if og_include %}
