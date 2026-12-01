@@ -53,7 +53,9 @@ use Psr\Log\LoggerInterface;
         **Questions:** [the contact page](https://www.smileagile.io/views/guest/contact).
         MD,
     title: 'SmileAgile API',
-    contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io/views/guest/contact'),
+    //--- Its email the app's support address (Settings: contact_support), public already ("Report an issue"): the
+    //--- clients show it (Postman's "Contact Support": the name and the email, not the URL)
+    contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io/views/guest/contact', email: 'support@smileagile.io'),
     license: new OA\License(name: 'Proprietary'),
 )]
 #[OA\SecurityScheme(
