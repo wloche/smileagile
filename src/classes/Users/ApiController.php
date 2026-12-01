@@ -72,7 +72,7 @@ class ApiController extends \Core\Controller\Api
         path: '/api/users/auth',
         operationId: 'signIn',
         summary: 'Sign in',
-        description: 'The login token in the `token` cookie (`Set-Cookie`): send it back as that cookie, or as `Authorization: Bearer <token>`',
+        description: 'The login token in the `token` cookie (`Set-Cookie`): send it back as that cookie, or in the `Authorization` header (`Bearer`, then the token)',
         security: [],
         tags: ['Account'],
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Credentials')),

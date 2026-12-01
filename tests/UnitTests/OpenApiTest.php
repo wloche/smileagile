@@ -128,6 +128,14 @@ class OpenApiTest extends UnitTest
             $ids[] = $operation->operationId;
         }
         $this->assertSame([], array_values(array_diff_assoc($ids, array_unique($ids))), 'Unique operation IDs');
+
+        //--- Rendered as Markdown by the clients (Swagger UI, Postman): no `<word>`, taken for an HTML tag and dropped; no
+        //--- relative link, broken outside the site
+        preg_match_all('#"(?:description|summary)": ?"((?:[^"\\\\]|\\\\.)*)"#', $openapi->toJson(), $texts);
+        foreach ($texts[1] as $text) {
+            $this->assertDoesNotMatchRegularExpression('#<[a-z_]+>#i', $text, 'A placeholder in angle brackets');
+            $this->assertDoesNotMatchRegularExpression('#\]\(/#', $text, 'A relative link');
+        }
     }
 
     /**

@@ -42,12 +42,15 @@ use Psr\Log\LoggerInterface;
         the administration, as the web app uses them.
 
         **Access:** sign in with `POST /api/users/auth`. The login token comes back in the `token` cookie; send it
-        back as that cookie, or in the `Authorization: Bearer <token>` header. The personal access tokens and OAuth work
-        on the MCP server (`/mcp`) only, for the AI assistants: see [the AI assistants, step by step](/views/guest/documentation/MCP-StepByStep).
+        back as that cookie, or in the `Authorization` header: `Bearer eyJ0eXAiOiJKV1Qi...`. The personal access
+        tokens and OAuth work on the MCP server (`/mcp`) only, for the AI assistants: see
+        [the AI assistants, step by step](https://www.smileagile.io/views/guest/documentation/MCP-StepByStep).
 
         **Anonymity:** the results are aggregated, never who voted what.
 
-        **Errors:** a JSON object, `{"error": "<message>"}`, with the status.
+        **Errors:** a JSON object with the status, f.e. `{"error": "Team does not exist"}`.
+
+        **Questions:** [the contact page](https://www.smileagile.io/views/guest/contact).
         MD,
     title: 'SmileAgile API',
     contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io/views/guest/contact'),
