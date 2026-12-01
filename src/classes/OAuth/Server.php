@@ -41,15 +41,16 @@ final class Server
      *
      * @param PDO $db
      * @param string|null $ip The requester's: the client metadata documents' fetch limit
+     * @param string|null $redirectUri The authorization request's: on localhost, any port
      *
      * @return AuthorizationServer
      *
      * @throws \Core\Exception\Env
      */
-    public static function authorization(PDO $db, ?string $ip = null): AuthorizationServer
+    public static function authorization(PDO $db, ?string $ip = null, ?string $redirectUri = null): AuthorizationServer
     {
         $server = new AuthorizationServer(
-            new Repositories\ClientRepository($db, $ip),
+            new Repositories\ClientRepository($db, $ip, redirectUri: $redirectUri),
             new Repositories\AccessTokenRepository($db),
             new Repositories\ScopeRepository($db),
             new CryptKey(Keys::privateKey(), null, false),

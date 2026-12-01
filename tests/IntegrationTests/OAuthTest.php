@@ -191,6 +191,28 @@ class OAuthTest extends IntegrationTest
     }
 
     /**
+     * A redirect URI on localhost registered without a port (Claude Code's metadata document): any port, the code
+     * exchanged; another path, scheme or host refused (not redirected)
+     */
+    #[Test]
+    public function localhostWithoutPort(): void
+    {
+        $client = ['client_id' => bin2hex(random_bytes(16))];
+        Env::getDb()->prepare('insert into oauth_client (client_id, name, redirect_uris) values (:client_id, :name, :redirect_uris)')
+            ->execute(['client_id' => $client['client_id'], 'name' => self::NAME . ' portless', 'redirect_uris' => json_encode(['http://localhost/oauth/callback'])]);
+
+        $code = $this->authorize($client, false);
+        $tokens = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code['code'], 'code_verifier' => $code['verifier']] + self::clientParams($client));
+        $this->assertEquals(200, $tokens['status'], (string) json_encode($tokens['body']));
+
+        foreach (['http://localhost:6274/other/callback', 'https://localhost:6274/oauth/callback', 'http://localhost.evil.example:6274/oauth/callback'] as $uri) {
+            $refused = $this->get(self::authorizeUrl($client, self::pkce()['challenge'], ['redirect_uri' => $uri]));
+            $this->assertGreaterThanOrEqual(400, $refused->getStatusCode(), $uri);
+            $this->assertEmpty($refused->getHeaderLine('Location'), $uri);
+        }
+    }
+
+    /**
      * The consent page: the client's name escaped, its redirect host; deny, or an expired answer
      *
      * @param array $client

@@ -188,7 +188,7 @@ Database version 26 (`upgrade-00026.sql`): `oauth_client.client_id` and `api_tok
 Outside production, without them: a key generated once in the system temp folder (`smileagile-oauth-dev.key`) and a fixed encryption key.
 
 **Security review** (acceptance criteria of #926):
-- Public clients only, no secret to leak; PKCE required, `S256` only (league's default `plain` refused); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252); an unknown client or redirect URI gets an error page, never a redirect.
+- Public clients only, no secret to leak; PKCE required, `S256` only (league's default `plain` refused); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252; `127.0.0.1` and `[::1]` by league, `localhost` registered without a port by `Client::allowLocalhostPort`, as in Claude Code's metadata document); an unknown client or redirect URI gets an error page, never a redirect.
 - Anyone can register a client, with any name: the consent page shows the **host it redirects to**, and the name is escaped (outside the `trans` tag, which doesn't escape).
 - Consent: the answer is a `POST` with a token binding the user, the request's parameters and the time (HMAC, 10 minutes), on top of the `SameSite=strict` cookie (CSRF); the page can't be framed (`X-Frame-Options: DENY`). The user needs the same roles as for `/mcp` (`TEAMS.OWNER` or `ORGANIZATIONS.OWNER`).
 - The login cookie is checked as the JWT middleware does (signature, expiry), plus its issuer.
