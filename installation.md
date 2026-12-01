@@ -190,6 +190,16 @@ route not tagged so, or a description that isn't valid OpenAPI 3.1.
   dependency), `public/openapi.yaml` and `.json`, without the server-only routes:
   `php scripts/source/openapi.php <folder> [server URL]`
 
+### In an API client (Postman...)
+1. Import `http://localhost:8080/openapi.yaml` by its address (Postman: Import, the URL; "OpenAPI 3.1 Specification
+   with a Postman Collection" keeps the collection linked to it): its base URL comes with it (`baseUrl`, the dev stack's
+   address). Leave Postman's Agent Mode unticked until the token is set: without it, its requests answer `401`
+2. A login token: `docker exec -w /var/www/src smileagile-web-dev php scripts/source/mint-jwt.php <user_id>` (1 hour; the
+   demo's administrator: 1), set as the collection's Bearer token (its Authorization tab); or `POST /api/users/auth`, its
+   `token` cookie's value
+3. The "Server only" folder answers `403`: those routes accept the instance itself only (production's description
+   leaves them out)
+
 ## Generating the emails templates
 ```shell
 root@15e28dc69410:/var/www/src# composer emails

@@ -912,7 +912,15 @@ msgstr ""
 msgid "The description: %s, %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.api-reference.html.php:176
+#: /tmp/cache/i18n/guest.api-reference.html.php:175
+#, php-format
+msgid ""
+"To try it from an API client (Postman, Insomnia, Bruno...): import %s by its "
+"address, so it follows the API's changes. Then sign in with %s and copy the "
+"%s cookie it sets into the collection's Bearer token."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.api-reference.html.php:188
 msgid "The reference needs JavaScript; the description itself:"
 msgstr ""
 

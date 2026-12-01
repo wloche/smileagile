@@ -44,8 +44,8 @@ class Controller extends \Core\Controller
             throw new NotFound('Not found');
         }
 
-        //--- Relative: wherever the dev stack is reached (localhost:8080, a tunnel)
-        $openapi = Spec::build(true, '/');
+        //--- The address it's reached at (localhost:8080, a tunnel): an API client's import gets its base URL from it
+        $openapi = Spec::build(true, \Core\Request::baseUrl($request));
         $yaml = $args['format'] === 'yaml';
         $response->getBody()->write($yaml ? $openapi->toYaml() : $openapi->toJson());
 

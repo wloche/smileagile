@@ -41,7 +41,8 @@ class ApiReferenceTest extends IntegrationTest
     }
 
     /**
-     * The dev stack's description: generated, both formats, its server relative, the server-only routes included
+     * The dev stack's description: generated, both formats, its server the address it's reached at, the server-only routes
+     * included
      */
     #[Test]
     public function devDescription(): void
@@ -51,7 +52,8 @@ class ApiReferenceTest extends IntegrationTest
         $this->assertStringStartsWith('application/json', $json->getHeaderLine('Content-Type'));
         $openapi = json_decode((string) $json->getBody(), true);
         $this->assertSame('3.1.0', $openapi['openapi'] ?? null);
-        $this->assertSame([['url' => '/']], $openapi['servers']);
+        $this->assertSame([['url' => 'http://localhost']], $openapi['servers'], 'Its address, absolute: an API client\'s base URL');
+        $this->assertSame([['bearerAuth' => []], ['cookieAuth' => []]], $openapi['security'], 'The Bearer first, for the API clients');
         $this->assertContains(Spec::SERVER_ONLY, array_column($openapi['tags'], 'name'), 'The full description');
 
         $yaml = self::guest()->get('/openapi.yaml');

@@ -32,7 +32,8 @@ use Psr\Log\LoggerInterface;
  */
 #[OA\OpenApi(
     openapi: OA\OpenApi::VERSION_3_1_0,
-    security: [['cookieAuth' => []], ['bearerAuth' => []]],
+    //--- The Bearer first: the API clients (Postman...) take the first one, and can't send a cookie scheme
+    security: [['bearerAuth' => []], ['cookieAuth' => []]],
 )]
 #[OA\Info(
     version: '0.0.0',

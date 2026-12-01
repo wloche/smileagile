@@ -5559,3 +5559,12 @@ msgstr "L'API REST est décrite en OpenAPI 3.1 : %s."
 
 msgid "The REST API, in OpenAPI 3.1: for your scripts and agents."
 msgstr "L'API REST, en OpenAPI 3.1 : pour tes scripts et tes agents."
+
+msgid ""
+"To try it from an API client (Postman, Insomnia, Bruno...): import %s by its "
+"address, so it follows the API's changes. Then sign in with %s and copy the "
+"%s cookie it sets into the collection's Bearer token."
+msgstr ""
+"Pour l'essayer depuis un client d'API (Postman, Insomnia, Bruno...) : importe "
+"%s par son adresse, il suivra les évolutions de l'API. Puis connecte-toi avec "
+"%s et copie le cookie %s qu'il pose dans le jeton Bearer de la collection."
