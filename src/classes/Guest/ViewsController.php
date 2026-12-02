@@ -101,6 +101,7 @@ class ViewsController extends \Core\Controller\Views
         $this->getModule('view')->render($response, 'guest.mcp-step-by-step.html', [
             'page_title' => _('AI assistants (MCP): Step by step'),
             'mcp_url'    => \Core\Request::baseUrl($request) . '/mcp',
+            'base_url'   => \Core\Request::baseUrl($request),
         ]);
 
         return $response;

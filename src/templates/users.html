@@ -9,6 +9,7 @@ the actions on each row (users.js), confirmed first; a user's page: user.html
 {% block javascript %}
 <script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/users.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/users.oauth-clients.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
 {% endblock %}
 
@@ -70,6 +71,94 @@ for the site administrators -#}
         {% else %}
         <p>{% trans "No account yet: the database upgrade creates it." %}</p>
         {% endif %}
+    </div>
+</article>
+{% endif %}
+
+{#- The confidential OAuth clients (Admin\OAuthClientsController, users.oauth-clients.js): an AI assistant whose
+administrator enters a client ID and a secret (f.e. Gemini Enterprise), for the site administrators. The secret shown
+once, at the creation and at each new secret; deleting a client disconnects its users -#}
+{% if hasRole('ADMIN') %}
+{% set never %}{% trans "Never" %}{% endset %}
+{% set rotate_confirm %}{% trans "Create a new secret for this client? The current one will stop working at once: enter the new one in the AI assistant. Its users stay connected." %}{% endset %}
+{% set rotate_title %}{% trans "New secret" %}{% endset %}
+{% set delete_confirm %}{% trans "Delete this client? Its users will be disconnected, and the AI assistant will no longer connect with it." %}{% endset %}
+{% set delete_title %}{% trans "Delete the client" %}{% endset %}
+{% set failed %}{% trans "The request failed:" %}{% endset %}
+<article class="message is-info" id="oauth-clients"
+         data-never="{{ never|trim }}" data-failed="{{ failed|trim }}"
+         data-rotate-confirm="{{ rotate_confirm|trim }}" data-rotate-title="{{ rotate_title|trim }}"
+         data-delete-confirm="{{ delete_confirm|trim }}" data-delete-title="{{ delete_title|trim }}">
+    <div class="message-header">
+        <p>{% trans "OAuth clients (Gemini Enterprise)" %}</p>
+    </div>
+    <div class="message-body content">
+        <p>{% trans "For an AI assistant whose administrator enters a client ID and a secret (f.e. Gemini Enterprise): create its client here, then give them both. Its users still sign in to SmileAgile and allow the access." %}</p>
+
+        <div class="table-container">
+            <table class="table is-fullwidth is-narrow" id="oauth-clients-table"{% if not oauth_clients %} hidden{% endif %}>
+                <thead>
+                <tr>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Redirect URIs" %}</th>
+                    <th>{% trans "Created" %}</th>
+                    <th>{% trans "Users connected" %}</th>
+                    <th>{% trans "Last use" %}</th>
+                    <th><span class="is-sr-only">{% trans "Actions" %}</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for client in oauth_clients %}
+                <tr data-client-id="{{ client.client_id }}" data-name="{{ client.name }}">
+                    <td>{{ client.name }}<br><code class="is-size-7">{{ client.client_id }}</code></td>
+                    <td class="is-size-7">{% for uri in client.redirect_uris %}{{ uri }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+                    <td>{{ client.created_on }}{% if client.created_by %}<br><span class="is-size-7">{{ client.created_by }}</span>{% endif %}</td>
+                    <td>{{ client.consents }}</td>
+                    <td>{{ client.last_used_on ?: never|trim }}</td>
+                    <td class="has-text-right">
+                        <div class="buttons is-right">
+                            <button class="button is-small oauth-client-rotate" type="button">{% trans "New secret" %}</button>
+                            <button class="button is-small is-danger is-outlined oauth-client-delete" type="button">{% trans "Delete" %}</button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p id="oauth-clients-empty"{% if oauth_clients %} hidden{% endif %}>{% trans "No client yet." %}</p>
+        {#- A new row's buttons (users.oauth-clients.js) -#}
+        <template id="oauth-clients-template">
+            <div class="buttons is-right">
+                <button class="button is-small oauth-client-rotate" type="button">{% trans "New secret" %}</button>
+                <button class="button is-small is-danger is-outlined oauth-client-delete" type="button">{% trans "Delete" %}</button>
+            </div>
+        </template>
+
+        {#- The secret, shown once: after a creation or a new secret -#}
+        <div class="notification is-warning" id="oauth-client-secret" hidden aria-live="polite">
+            <p><strong>{% trans "Copy them now: the secret won't be shown again." %}</strong></p>
+            <p>{% trans "Client ID:" %} <code id="oauth-client-secret-id"></code><br>
+               {% trans "Client secret:" %} <code id="oauth-client-secret-value"></code></p>
+        </div>
+        <p class="help is-danger" id="oauth-clients-result" aria-live="polite"></p>
+
+        <form id="oauth-client-form">
+            <div class="field">
+                <label class="label" for="oauth-client-name">{% trans "Name" %}</label>
+                <div class="control">
+                    <input class="input" type="text" id="oauth-client-name" name="name" maxlength="100" required placeholder="Gemini Enterprise, Acme">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="oauth-client-uris">{% trans "Redirect URIs, one per line" %}</label>
+                <div class="control">
+                    <textarea class="textarea" id="oauth-client-uris" name="redirect_uris" rows="2" required>https://vertexaisearch.cloud.google.com/oauth-redirect</textarea>
+                </div>
+                <p class="help">{% trans "Gemini Enterprise's, by default." %}</p>
+            </div>
+            <button class="button is-info" type="submit">{% trans "Create the client" %}</button>
+        </form>
     </div>
 </article>
 {% endif %}

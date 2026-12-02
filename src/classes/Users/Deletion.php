@@ -39,6 +39,7 @@ final class Deletion
         'team'           => 'handed to another owner, or deleted with its content',
         'organization'   => 'handed to another owner, or deleted with its content',
         'message'        => 'kept, without its author',
+        'oauth_client'   => 'kept, without its creator (set null: a confidential client created by an administrator)',
         'message_user'   => 'deleted',
     ];
 

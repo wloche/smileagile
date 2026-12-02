@@ -1,0 +1,219 @@
+<?php
+/**
+ * Class OAuthClientsController
+ *
+ * @package Admin
+ */
+
+declare(strict_types=1);
+
+namespace Admin;
+
+use Core\Exception\BadRequest;
+use Core\Exception\NotFound;
+use Fig\Http\Message\StatusCodeInterface;
+use OAuth\Controller as OAuthController;
+use OAuth\Repositories\ClientRepository;
+use OpenApi\Attributes as OA;
+use Psr\Http\Message\ResponseInterface as Response;
+use Psr\Http\Message\ServerRequestInterface as Request;
+
+/**
+ * Class OAuthClientsController
+ *
+ * The confidential OAuth clients, a site administrator's: an AI assistant connecting with a client ID and a secret
+ * entered by its own administrator (f.e. a company's Gemini Enterprise: no dynamic registration). The secret is shown
+ * once, at the creation and at each rotation, stored hashed; deleting a client disconnects its users. The users still
+ * sign in and allow the access (the consent page), as with the other clients
+ *
+ * @package Admin
+ */
+#[OA\Schema(
+    schema: 'OAuthClient',
+    description: 'A confidential OAuth client: never its secret',
+    required: ['client_id', 'name', 'redirect_uris', 'created_on', 'consents'],
+    properties: [
+        new OA\Property(property: 'client_id', type: 'string', pattern: '^[0-9a-f]{32}$'),
+        new OA\Property(property: 'name', type: 'string', example: 'Gemini Enterprise, Acme'),
+        new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string')),
+        new OA\Property(property: 'secret_created_on', ref: '#/components/schemas/Timestamp'),
+        new OA\Property(property: 'created_on', ref: '#/components/schemas/Timestamp'),
+        new OA\Property(property: 'created_by', type: ['string', 'null'], description: 'The administrator who created it'),
+        new OA\Property(property: 'consents', type: 'integer', description: 'Its users connected'),
+        new OA\Property(property: 'last_used_on', ref: '#/components/schemas/Timestamp'),
+    ],
+)]
+#[OA\Schema(
+    schema: 'OAuthClientSecret',
+    description: 'A confidential client\'s ID and secret: the secret shown this once',
+    required: ['client_id', 'client_secret'],
+    properties: [
+        new OA\Property(property: 'client_id', type: 'string', pattern: '^[0-9a-f]{32}$'),
+        new OA\Property(property: 'client_secret', type: 'string', pattern: '^[0-9a-f]{64}$'),
+        new OA\Property(property: 'name', type: 'string'),
+        new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string')),
+    ],
+)]
+class OAuthClientsController extends \Core\Controller\Api
+{
+
+    /**
+     * The confidential clients
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     */
+    #[OA\Get(
+        path: '/api/admin/oauth-clients',
+        operationId: 'listOAuthClients',
+        summary: 'List the confidential OAuth clients',
+        description: 'The clients created by an administrator (f.e. Gemini Enterprise\'s), never their secret: their users connected, their last use',
+        tags: ['Administration'],
+        responses: [
+            new OA\Response(response: 200, description: 'The clients', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/OAuthClient'))),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+        ],
+    )]
+    public function getAll(Request $request, Response $response, array $args): Response
+    {
+        $response->getBody()->write((string) json_encode((new ClientRepository($this->getModule('db')))->listConfidential()));
+
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * A confidential client created: its secret in the response only
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws BadRequest A name or a redirect URI refused
+     * @throws \Random\RandomException
+     */
+    #[OA\Post(
+        path: '/api/admin/oauth-clients',
+        operationId: 'createOAuthClient',
+        summary: 'Create a confidential OAuth client',
+        description: 'Its client ID and secret, for the AI assistant\'s administrator: the secret in this response only',
+        tags: ['Administration'],
+        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+            required: ['name', 'redirect_uris'],
+            properties: [
+                new OA\Property(property: 'name', type: 'string', maxLength: OAuthController::MAX_NAME_LENGTH, example: 'Gemini Enterprise, Acme'),
+                new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string'), maxItems: OAuthController::MAX_REDIRECT_URIS, example: ['https://vertexaisearch.cloud.google.com/oauth-redirect']),
+            ],
+        )),
+        responses: [
+            new OA\Response(response: 201, description: 'The client, its secret included', content: new OA\JsonContent(ref: '#/components/schemas/OAuthClientSecret')),
+            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+        ],
+    )]
+    public function create(Request $request, Response $response, array $args): Response
+    {
+        $body = \Core\Request::getParsedObject($request);
+        $name = is_string($body['name'] ?? null) ? trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $body['name']) ?? '') : '';
+        if ($name === '' || mb_strlen($name) > OAuthController::MAX_NAME_LENGTH) {
+            throw new BadRequest('"name" is mandatory, ' . OAuthController::MAX_NAME_LENGTH . ' characters maximum');
+        }
+        $uris = $body['redirect_uris'] ?? null;
+        if (!is_array($uris) || !$uris || count($uris) > OAuthController::MAX_REDIRECT_URIS) {
+            throw new BadRequest('"redirect_uris": 1 to ' . OAuthController::MAX_REDIRECT_URIS . ' URIs');
+        }
+        foreach ($uris as $uri) {
+            if (!is_string($uri) || !OAuthController::isValidRedirectUri($uri)) {
+                throw new BadRequest('Redirect URIs must be https, or http on localhost, without a fragment');
+            }
+        }
+
+        $created = (new ClientRepository($this->getModule('db')))->createConfidential($name, array_values($uris), (int) $request->getAttribute('loggedUserId'));
+        $this->getModule('logger')->info("OAuth client {$created['client_id']} created by user #{$request->getAttribute('loggedUserId')}: $name");
+
+        $response->getBody()->write((string) json_encode($created + ['name' => $name, 'redirect_uris' => array_values($uris)]));
+
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * A confidential client's new secret: the previous one refused at once, its users still connected
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array{client_id: string} $args
+     *
+     * @return Response
+     *
+     * @throws NotFound Not a confidential client
+     * @throws \Random\RandomException
+     */
+    #[OA\Post(
+        path: '/api/admin/oauth-clients/{client_id}/secret',
+        operationId: 'rotateOAuthClientSecret',
+        summary: "Rotate a confidential OAuth client's secret",
+        description: 'A new secret, in this response only; the previous one refused at once (to enter in the AI assistant), its users still connected',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'client_id', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
+        responses: [
+            new OA\Response(response: 200, description: 'The new secret', content: new OA\JsonContent(ref: '#/components/schemas/OAuthClientSecret')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
+    public function rotateSecret(Request $request, Response $response, array $args): Response
+    {
+        $secret = (new ClientRepository($this->getModule('db')))->rotateSecret($args['client_id']);
+        if ($secret === null) {
+            throw new NotFound('No confidential client with this ID');
+        }
+        $this->getModule('logger')->info("OAuth client {$args['client_id']}: its secret rotated by user #{$request->getAttribute('loggedUserId')}");
+
+        $response->getBody()->write((string) json_encode(['client_id' => $args['client_id'], 'client_secret' => $secret]));
+
+        return $response->withHeader('Content-Type', 'application/json');
+    }
+
+    /**
+     * A confidential client deleted: its users disconnected
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array{client_id: string} $args
+     *
+     * @return Response
+     *
+     * @throws NotFound Not a confidential client
+     */
+    #[OA\Delete(
+        path: '/api/admin/oauth-clients/{client_id}',
+        operationId: 'deleteOAuthClient',
+        summary: 'Delete a confidential OAuth client',
+        description: 'Its users disconnected (their connections revoked); the AI assistant can no longer connect with it',
+        tags: ['Administration'],
+        parameters: [new OA\Parameter(name: 'client_id', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Deleted'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
+    public function delete(Request $request, Response $response, array $args): Response
+    {
+        if (!(new ClientRepository($this->getModule('db')))->deleteConfidential($args['client_id'])) {
+            throw new NotFound('No confidential client with this ID');
+        }
+        $this->getModule('logger')->info("OAuth client {$args['client_id']} deleted by user #{$request->getAttribute('loggedUserId')}");
+
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+}

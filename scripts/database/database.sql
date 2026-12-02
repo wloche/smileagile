@@ -50,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '26');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '27');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -251,6 +251,9 @@ CREATE TABLE `team_happiness`.`oauth_client` (
                                               `client_id` VARCHAR(255) NOT NULL,
                                               `name` VARCHAR(100) NOT NULL,
                                               `redirect_uris` TEXT NOT NULL,
+                                              `client_secret_hash` VARCHAR(255),
+                                              `secret_created_on` DATETIME,
+                                              `created_by` INT,
                                               `created_ip` VARCHAR(45),
                                               `metadata_expires_on` DATETIME,
 
@@ -258,7 +261,9 @@ CREATE TABLE `team_happiness`.`oauth_client` (
 
                                               PRIMARY KEY (`client_id`),
                                               INDEX `oauth_client_created_IDX` (`created_ip` ASC, `created_on` ASC),
-                                              INDEX `oauth_client_created_on_IDX` (`created_on` ASC)
+                                              INDEX `oauth_client_created_on_IDX` (`created_on` ASC),
+                                              CONSTRAINT oauth_client_created_by_FK
+                                                  FOREIGN KEY (created_by) REFERENCES `user`(`user_id`) ON DELETE SET NULL
 );
 
 CREATE TABLE `team_happiness`.`oauth_client_fetch` (

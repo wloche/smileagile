@@ -1,0 +1,287 @@
+<?php
+/**
+ * Class OAuthConfidentialClientTest
+ *
+ * @package Tests\IntegrationTests
+ */
+
+declare(strict_types=1);
+
+namespace Tests\IntegrationTests;
+
+use Core\Env;
+use GuzzleHttp\Client;
+use OAuth\Repositories\ClientRepository;
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Test;
+use Psr\Http\Message\ResponseInterface;
+use Tests\Core\IntegrationTest;
+
+/**
+ * Class OAuthConfidentialClientTest
+ *
+ * A confidential OAuth client (Admin\OAuthClientsController), as Gemini Enterprise's: created by a site administrator,
+ * its secret shown once; the authorization code without PKCE (with it too), the token endpoint checking the secret in
+ * HTTP Basic or in the body (without it: invalid_request, a wrong one: invalid_client); its secret rotated, the previous one refused; deleted, its users disconnected; never
+ * removed as unused. The public clients unchanged (OAuthTest)
+ *
+ * Fixtures: the clients named after this class, deleted at the end with their consents and tokens
+ *
+ * @package Tests\IntegrationTests
+ */
+class OAuthConfidentialClientTest extends IntegrationTest
+{
+
+    /** User Id to be used for the tests: a site administrator */
+    protected ?int $userId = 1;
+
+    /** @var int Another user, not an administrator */
+    private const USER_2 = 2;
+
+    /** @var string Name of the fixtures */
+    private const NAME = 'OAuthConfidentialClientTest';
+
+    /** @var string Its redirect URI (Gemini Enterprise's) */
+    private const REDIRECT_URI = 'https://vertexaisearch.cloud.google.com/oauth-redirect';
+
+    /** @var string The administration's address */
+    private const URI = '/api/admin/oauth-clients';
+
+    /**
+     * Created by an administrator: its ID, its secret in the response only; listed without it; the input checked
+     *
+     * @return array{client_id: string, client_secret: string}
+     */
+    #[Test]
+    public function create(): array
+    {
+        self::deleteFixtures();
+        foreach ([
+            ['redirect_uris' => [self::REDIRECT_URI]],
+            ['name' => self::NAME, 'redirect_uris' => []],
+            ['name' => self::NAME, 'redirect_uris' => ['http://evil.example/cb']],
+            ['name' => self::NAME, 'redirect_uris' => array_fill(0, 11, self::REDIRECT_URI)],
+        ] as $invalid) {
+            $this->assertSame(400, $this->getHttp()->post(self::URI, ['json' => $invalid, 'http_errors' => false])->getStatusCode(), (string) json_encode($invalid));
+        }
+
+        $response = $this->getHttp()->post(self::URI, ['json' => ['name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI]]]);
+        $this->assertSame(201, $response->getStatusCode());
+        $client = (array) json_decode((string) $response->getBody(), true);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $client['client_id']);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $client['client_secret']);
+
+        $listed = array_column((array) json_decode((string) $this->getHttp()->get(self::URI)->getBody(), true), null, 'client_id');
+        $this->assertSame(self::NAME, $listed[$client['client_id']]['name']);
+        $this->assertSame([self::REDIRECT_URI], $listed[$client['client_id']]['redirect_uris']);
+        $this->assertArrayNotHasKey('client_secret', $listed[$client['client_id']], 'Never its secret again');
+        $this->assertStringNotContainsString($client['client_secret'], (string) $this->getHttp()->get(self::URI)->getBody());
+
+        return $client;
+    }
+
+    /**
+     * Not an administrator: refused (the list, a creation, a rotation, a deletion)
+     *
+     * @param array{client_id: string, client_secret: string} $client
+     */
+    #[Test]
+    #[Depends('create')]
+    public function administratorsOnly(array $client): void
+    {
+        $this->userId = self::USER_2;
+        $http = $this->getHttp();
+
+        $this->assertSame(403, $http->get(self::URI, ['http_errors' => false])->getStatusCode());
+        $this->assertSame(403, $http->post(self::URI, ['json' => ['name' => self::NAME . ' 2', 'redirect_uris' => [self::REDIRECT_URI]], 'http_errors' => false])->getStatusCode());
+        $this->assertSame(403, $http->post(self::URI . "/{$client['client_id']}/secret", ['http_errors' => false])->getStatusCode());
+        $this->assertSame(403, $http->delete(self::URI . "/{$client['client_id']}", ['http_errors' => false])->getStatusCode());
+        $this->assertSame(401, self::guest()->get(self::URI)->getStatusCode(), 'Not signed in');
+    }
+
+    /**
+     * The authorization code without PKCE (Gemini Enterprise's checkbox off); the token endpoint: the secret in HTTP
+     * Basic or in the body, a missing or wrong one refused; with PKCE too
+     *
+     * @param array{client_id: string, client_secret: string} $client
+     *
+     * @return array{refresh_token: string, access_token: string}
+     */
+    #[Test]
+    #[Depends('create')]
+    public function tokenWithItsSecret(array $client): array
+    {
+        //--- Refused: without its secret (league: the parameter missing), with a wrong one
+        $refused = [
+            'no secret'    => [[], [], 400, 'invalid_request'],
+            'wrong secret' => [['client_secret' => str_repeat('0', 64)], [], 401, 'invalid_client'],
+            'wrong Basic'  => [[], ['auth' => [$client['client_id'], str_repeat('0', 64)]], 401, 'invalid_client'],
+        ];
+        foreach ($refused as $case => [$params, $options, $status, $error]) {
+            $answer = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $this->authorize($client), 'client_id' => $client['client_id'], 'redirect_uri' => self::REDIRECT_URI] + $params, $options);
+            $this->assertSame($status, $answer['status'], $case . ': ' . json_encode($answer['body']));
+            $this->assertSame($error, $answer['body']['error'] ?? null, $case);
+        }
+
+        //--- HTTP Basic (Gemini Enterprise's default)
+        $basic = $this->tokenRequest(
+            ['grant_type' => 'authorization_code', 'code' => $this->authorize($client), 'redirect_uri' => self::REDIRECT_URI],
+            ['auth' => [$client['client_id'], $client['client_secret']]]
+        );
+        $this->assertSame(200, $basic['status'], (string) json_encode($basic['body']));
+        $this->assertNotEmpty($basic['body']['access_token']);
+
+        //--- In the body
+        $post = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $this->authorize($client), 'redirect_uri' => self::REDIRECT_URI,
+            'client_id' => $client['client_id'], 'client_secret' => $client['client_secret']]);
+        $this->assertSame(200, $post['status'], (string) json_encode($post['body']));
+
+        //--- With PKCE too
+        $verifier = rtrim(strtr(base64_encode(random_bytes(48)), '+/', '-_'), '=');
+        $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
+        $pkce = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $this->authorize($client, $challenge), 'redirect_uri' => self::REDIRECT_URI,
+            'code_verifier' => $verifier, 'client_id' => $client['client_id'], 'client_secret' => $client['client_secret']]);
+        $this->assertSame(200, $pkce['status'], (string) json_encode($pkce['body']));
+
+        $mcp = self::guest()->post('/mcp', ['headers' => ['Authorization' => "Bearer {$basic['body']['access_token']}", 'Accept' => 'application/json, text/event-stream'],
+            'json' => ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize', 'params' => ['protocolVersion' => '2025-11-25', 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => self::NAME, 'version' => '1']]]]);
+        $this->assertSame(200, $mcp->getStatusCode(), 'The MCP server with its access token');
+
+        return ['refresh_token' => $basic['body']['refresh_token'], 'access_token' => $basic['body']['access_token']];
+    }
+
+    /**
+     * Its secret rotated: the previous one refused at once, the new one accepted (the refresh token grant), its users
+     * still connected
+     *
+     * @param array{client_id: string, client_secret: string} $client
+     * @param array{refresh_token: string, access_token: string} $tokens
+     *
+     * @return array{client_id: string, client_secret: string}
+     */
+    #[Test]
+    #[Depends('create')]
+    #[Depends('tokenWithItsSecret')]
+    public function rotate(array $client, array $tokens): array
+    {
+        $rotated = (array) json_decode((string) $this->getHttp()->post(self::URI . "/{$client['client_id']}/secret")->getBody(), true);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $rotated['client_secret']);
+        $this->assertNotSame($client['client_secret'], $rotated['client_secret']);
+
+        $old = $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token']], ['auth' => [$client['client_id'], $client['client_secret']]]);
+        $this->assertSame(401, $old['status'], 'The previous secret refused');
+
+        $new = $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token']], ['auth' => [$client['client_id'], $rotated['client_secret']]]);
+        $this->assertSame(200, $new['status'], (string) json_encode($new['body']));
+
+        $this->assertSame(404, $this->getHttp()->post(self::URI . '/' . str_repeat('a', 32) . '/secret', ['http_errors' => false])->getStatusCode(), 'Unknown');
+
+        return ['client_id' => $client['client_id'], 'client_secret' => $rotated['client_secret'], 'access_token' => (string) $new['body']['access_token']];
+    }
+
+    /**
+     * Never removed as unused (a week without consent: a public client would be)
+     *
+     * @param array{client_id: string, client_secret: string} $client
+     */
+    #[Test]
+    #[Depends('create')]
+    public function neverRemovedAsUnused(array $client): void
+    {
+        $db = Env::getDb();
+        $db->prepare('insert into oauth_client (client_id, name, redirect_uris, client_secret_hash, created_on) values (:id, :name, :uris, :hash, NOW() - INTERVAL 30 DAY)')
+            ->execute(['id' => str_repeat('c', 32), 'name' => self::NAME . ' unused', 'uris' => json_encode([self::REDIRECT_URI]), 'hash' => password_hash('x', PASSWORD_DEFAULT)]);
+
+        (new ClientRepository($db))->deleteUnused();
+
+        $stmt = $db->prepare('select count(*) from oauth_client where client_id = :id');
+        $stmt->execute(['id' => str_repeat('c', 32)]);
+        $this->assertSame(1, (int) $stmt->fetchColumn());
+    }
+
+    /**
+     * Deleted: its users disconnected (their tokens refused), the client unknown
+     *
+     * @param array{client_id: string, client_secret: string, access_token: string} $client
+     */
+    #[Test]
+    #[Depends('rotate')]
+    public function delete(array $client): void
+    {
+        $this->assertSame(204, $this->getHttp()->delete(self::URI . "/{$client['client_id']}")->getStatusCode());
+        $this->assertSame(404, $this->getHttp()->delete(self::URI . "/{$client['client_id']}", ['http_errors' => false])->getStatusCode());
+
+        $mcp = self::guest()->post('/mcp', ['headers' => ['Authorization' => "Bearer {$client['access_token']}"], 'json' => new \stdClass()]);
+        $this->assertSame(401, $mcp->getStatusCode(), 'Its tokens refused');
+
+        self::deleteFixtures();
+    }
+
+    /**
+     * Sign in, consent, a code: without PKCE, or with its challenge
+     *
+     * @param array{client_id: string, client_secret: string} $client
+     * @param string|null $challenge
+     *
+     * @return string The code
+     */
+    private function authorize(array $client, ?string $challenge = null): string
+    {
+        $url = '/oauth/authorize?' . http_build_query(array_filter([
+            'response_type'         => 'code',
+            'client_id'             => $client['client_id'],
+            'redirect_uri'          => self::REDIRECT_URI,
+            'scope'                 => 'read',
+            'state'                 => 'xyz',
+            'code_challenge'        => $challenge,
+            'code_challenge_method' => $challenge === null ? null : 'S256',
+        ]));
+        $page = $this->getHttp()->get($url, ['allow_redirects' => false, 'http_errors' => false]);
+        $this->assertSame(200, $page->getStatusCode(), 'The consent page');
+        preg_match('/name="consent_token" value="([0-9a-f]+)"/', (string) $page->getBody(), $token);
+        preg_match('/name="consent_time" value="(\d+)"/', (string) $page->getBody(), $time);
+
+        $allowed = $this->getHttp()->post($url, ['form_params' => ['decision' => 'allow', 'consent_token' => $token[1] ?? '', 'consent_time' => $time[1] ?? ''],
+            'allow_redirects' => false, 'http_errors' => false]);
+        $location = $allowed->getHeaderLine('Location');
+        $this->assertStringStartsWith(self::REDIRECT_URI . '?', $location, (string) $allowed->getBody());
+        parse_str((string) parse_url($location, PHP_URL_QUERY), $query);
+        $this->assertSame('http://localhost', $query['iss'] ?? null, 'The issuer (RFC 9207)');
+
+        return (string) $query['code'];
+    }
+
+    /**
+     * POST /oauth/token, form encoded
+     *
+     * @param array<string, string> $params
+     * @param array<string, mixed> $options F.e. HTTP Basic (`auth`)
+     *
+     * @return array{status: int, body: array<string, mixed>}
+     */
+    private function tokenRequest(array $params, array $options = []): array
+    {
+        $response = self::guest()->post('/oauth/token', ['form_params' => $params] + $options);
+
+        return ['status' => $response->getStatusCode(), 'body' => (array) json_decode((string) $response->getBody(), true)];
+    }
+
+    /**
+     * A client without cookies
+     *
+     * @return Client
+     */
+    private static function guest(): Client
+    {
+        return new Client(['base_uri' => 'http://localhost/', 'http_errors' => false, 'allow_redirects' => false]);
+    }
+
+    /**
+     * The fixtures: their consents and tokens deleted with them
+     */
+    private static function deleteFixtures(): void
+    {
+        Env::getDb()->prepare('delete from oauth_client where name like :name')->execute(['name' => self::NAME . '%']);
+    }
+
+}

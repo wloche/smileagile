@@ -24,6 +24,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1185]: API: its OpenAPI 3.1 description, generated from the code (`/openapi.yaml`, `/openapi.json`), each route checked by a test; a reference page in the documentation (Swagger UI) | API, documentation
 - [#1298]: Agents: an `/llms.txt`, the site's index for the AI agents (llmstxt.org): the MCP server, the skills, the OpenAPI description, the documentation; `robots.txt` points to it | API, MCP, documentation
 - [#1301]: Agents: an `/llms-full.txt`, the documentation's guides in Markdown in one file; the MCP server's resources, the same guides: the skills', the FAQ and the API reference too | MCP, documentation
+- [#1259]: MCP OAuth: confidential clients for Gemini Enterprise, a client ID and a secret created by an administrator on the users page (the secret shown once), PKCE optional for them; its setup in the AI assistants' step-by-step page | enhancement, MCP
 
 ### Changed
 - [#1302]: SEO: the site's default description (the vote page, the signed-in pages), the vote page's own line in its 8 languages; its keywords too | SEO, enhancement

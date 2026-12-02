@@ -159,7 +159,7 @@ For the clients that can't take a personal access token, f.e. the web connectors
 | `GET /.well-known/oauth-authorization-server` | Authorization server metadata (RFC 8414) |
 | `POST /oauth/register` | Dynamic client registration (RFC 7591): public clients only (`token_endpoint_auth_method: none`), 1 to 10 redirect URIs (the Gemini app's connector registers 6), https or http on the loopback, no fragment. 20 per IP and per hour; from Anthropic's range, 500 an hour for the whole range (below). The clients never used removed after a week |
 | `GET /oauth/authorize` | Login, then the consent page; `POST`: the user's answer |
-| `POST /oauth/token` | The authorization code (with its PKCE verifier) or a refresh token, for tokens |
+| `POST /oauth/token` | The authorization code (with its PKCE verifier) or a refresh token, for tokens; a confidential client's secret (below) in HTTP Basic or the body |
 
 `/mcp` without a valid token answers `401` with `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource/mcp"`: that's how a client discovers the rest.
 
@@ -184,6 +184,13 @@ Database version 26 (`upgrade-00026.sql`): `oauth_client.client_id` and `api_tok
 
 **Signing up while connecting** ([#1134](https://github.com/wloche/team_happiness_service/issues/1134)): the login page, coming from `/oauth/authorize`, says how to get an account usable at once. A Google sign-up going back to `/oauth/authorize` is **active at once** (`Users\Activation::isAiAssistantSignUp()`), so the assistant's first connection works, with the Workspace sign-ups' guardrails: a surge (`MAX_PER_HOUR` auto-activations in the last hour) falls back to the administrator, `TEAMS_UNTIL_CONFIRMED` teams until an administrator confirms it, the administrators emailed ("from an AI assistant's connection"). A weak signal (anyone can start an authorization): the guardrails are what hold. An email-and-password sign-up still waits for an administrator.
 
+**Confidential clients** (Gemini Enterprise, whose administrator enters a client ID and a secret: no dynamic registration). A site administrator creates one on the users page (`Admin\OAuthClientsController`, `/api/admin/oauth-clients`, `oauthClients.canManage`): a name, its redirect URIs (Gemini Enterprise's: `https://vertexaisearch.cloud.google.com/oauth-redirect`); its client ID (32 hexadecimal characters) and its **secret, shown once** (64, stored hashed: `password_hash`), then given to the assistant's administrator, with the authorization URL (`/oauth/authorize`), the token URL (`/oauth/token`) and the scopes (`read write`). Then:
+- The token endpoint checks its secret, in HTTP Basic (`client_secret_basic`, Gemini Enterprise's default) or in the body (`client_secret_post`): missing, `invalid_request`; wrong, `invalid_client`. Announced in the discovery (`token_endpoint_auth_methods_supported`)
+- PKCE optional for it (Gemini Enterprise's checkbox), `S256` only when sent; still required for the public clients
+- Each user still logs in and allows the access (the consent page), as with the other clients
+- A new secret (the users page): the previous one refused at once, the users still connected. Deleted: its users disconnected (their consents and tokens with it). Never removed as unused (created before anyone's consent)
+- Tested locally (`OAuthConfidentialClientTest`), not with a Gemini Enterprise tenant yet
+
 **Secrets**, environment variables mandatory in production (`OAuth\Keys`); without them, the OAuth endpoints and OAuth access tokens fail, the personal access tokens keep working:
 - `OAUTH_PRIVATE_KEY`: RSA private key, signs the access tokens: **base64-encoded on one line** (`openssl genrsa 2048 | base64 | tr -d '\n'`), as systemd, between Elastic Beanstalk and php-fpm, alters the backslashes of a PEM stored with `\n` (`aws-deployment.md` 8.2). A PEM still works. An invalid value fails with a clear message (`OAuth\Keys::parsePrivateKey()`)
 - `OAUTH_ENCRYPTION_KEY`: 32 characters at least, encrypts the codes and refresh tokens. `openssl rand -base64 32`
@@ -191,7 +198,7 @@ Database version 26 (`upgrade-00026.sql`): `oauth_client.client_id` and `api_tok
 Outside production, without them: a key generated once in the system temp folder (`smileagile-oauth-dev.key`) and a fixed encryption key.
 
 **Security review** (acceptance criteria of #926):
-- Public clients only, no secret to leak; PKCE required, `S256` only (league's default `plain` refused); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252; `127.0.0.1` and `[::1]` by league, `localhost` registered without a port by `Client::allowLocalhostPort`, as in Claude Code's metadata document); an unknown client or redirect URI gets an error page, never a redirect.
+- Public clients, no secret to leak, PKCE required, `S256` only (league's default `plain` refused); the confidential ones created by an administrator only, their secret hashed and shown once, PKCE optional for them (above); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252; `127.0.0.1` and `[::1]` by league, `localhost` registered without a port by `Client::allowLocalhostPort`, as in Claude Code's metadata document); an unknown client or redirect URI gets an error page, never a redirect.
 - Anyone can register a client, with any name: the consent page shows the **host it redirects to**, and the name is escaped (outside the `trans` tag, which doesn't escape).
 - Consent: the answer is a `POST` with a token binding the user, the request's parameters and the time (HMAC, 10 minutes), on top of the `SameSite=strict` cookie (CSRF); the page can't be framed (`X-Frame-Options: DENY`). The user needs the same roles as for `/mcp` (`TEAMS.OWNER` or `ORGANIZATIONS.OWNER`).
 - The login cookie is checked as the JWT middleware does (signature, expiry), plus its issuer.
