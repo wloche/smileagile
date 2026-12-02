@@ -16,7 +16,8 @@ use League\OAuth2\Server\Entities\Traits\EntityTrait;
 /**
  * Class Client
  *
- * A client registered dynamically: public (no secret), authorization code with PKCE only.
+ * A client: public (no secret: registered dynamically, or a metadata document), authorization code with PKCE; or
+ * confidential (a secret, created by an administrator: f.e. Gemini Enterprise's), PKCE optional.
  *
  * @package OAuth\Entities
  */
@@ -29,13 +30,14 @@ class Client implements ClientEntityInterface
      * @param string $identifier
      * @param string $name
      * @param string[] $redirectUris
+     * @param bool $confidential With a secret, created by an administrator (the token endpoint checks it, PKCE optional)
      */
-    public function __construct(string $identifier, string $name, array $redirectUris)
+    public function __construct(string $identifier, string $name, array $redirectUris, bool $confidential = false)
     {
         $this->setIdentifier($identifier);
         $this->name = $name;
         $this->redirectUri = $redirectUris;
-        $this->isConfidential = false;
+        $this->isConfidential = $confidential;
     }
 
     /**

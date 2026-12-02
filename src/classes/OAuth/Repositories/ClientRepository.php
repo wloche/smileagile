@@ -59,11 +59,13 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
             return $this->loaded[$clientIdentifier];
         }
 
-        $stmt = $this->db->prepare('select client_id, name, redirect_uris, metadata_expires_on <= NOW() as expired
+        $stmt = $this->db->prepare('select client_id, name, redirect_uris, metadata_expires_on <= NOW() as expired,
+                client_secret_hash is not null as confidential
             from oauth_client where client_id = :client_id');
         $stmt->execute(['client_id' => $clientIdentifier]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        $client = $row === false ? null : new Client($row['client_id'], $row['name'], json_decode($row['redirect_uris'], true));
+        $client = $row === false ? null
+            : new Client($row['client_id'], $row['name'], json_decode($row['redirect_uris'], true), (bool) $row['confidential']);
 
         //--- A metadata document's: fetched when unknown or expired
         if (ClientMetadata::isUrl($clientIdentifier) && ($client === null || $row['expired'])) {
@@ -143,7 +145,9 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
      */
     public function deleteUnused(): int
     {
+        //--- Not the confidential ones: created by an administrator before anyone's consent
         $stmt = $this->db->prepare('delete from oauth_client where created_on < NOW() - INTERVAL ' . self::UNUSED_DAYS . ' DAY
+            and client_secret_hash is null
             and not exists (select 1 from api_token where api_token.oauth_client_id = oauth_client.client_id)');
         $stmt->execute();
 
@@ -158,10 +162,20 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     public function validateClient(string $clientIdentifier, #[\SensitiveParameter] ?string $clientSecret, ?string $grantType): bool
     {
         $client = $this->getClientEntity($clientIdentifier);
+        if (!$client instanceof Client || ($grantType !== null && !$client->supportsGrantType($grantType))) {
+            return false;
+        }
+        if (!$client->isConfidential()) {
+            //--- A public client: no secret
+            return $clientSecret === null || $clientSecret === '';
+        }
 
-        return $client instanceof Client
-            && ($clientSecret === null || $clientSecret === '')
-            && ($grantType === null || $client->supportsGrantType($grantType));
+        //--- A confidential client: its secret (HTTP Basic or the body), against its hash
+        $stmt = $this->db->prepare('select client_secret_hash from oauth_client where client_id = :client_id');
+        $stmt->execute(['client_id' => $clientIdentifier]);
+        $hash = $stmt->fetchColumn();
+
+        return is_string($clientSecret) && $clientSecret !== '' && is_string($hash) && password_verify($clientSecret, $hash);
     }
 
     /**
@@ -182,6 +196,115 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
             ->execute(['client_id' => $clientId, 'name' => $name, 'redirect_uris' => (string) json_encode(array_values($redirectUris)), 'ip' => $ip]);
 
         return $clientId;
+    }
+
+    /**
+     * A confidential client, created by an administrator (f.e. for a company's Gemini Enterprise): its ID, its secret
+     * (returned this once, stored hashed)
+     *
+     * @param string $name
+     * @param string[] $redirectUris Checked by the caller (Controller::isValidRedirectUri())
+     * @param int $createdBy The administrator
+     *
+     * @return array{client_id: string, client_secret: string}
+     *
+     * @throws \Random\RandomException
+     */
+    public function createConfidential(string $name, array $redirectUris, int $createdBy): array
+    {
+        $clientId = bin2hex(random_bytes(16));
+        $secret = self::newSecret();
+        $this->db->prepare('insert into oauth_client (client_id, name, redirect_uris, client_secret_hash, secret_created_on, created_by)
+                values (:client_id, :name, :redirect_uris, :hash, NOW(), :created_by)')
+            ->execute([
+                'client_id'     => $clientId,
+                'name'          => $name,
+                'redirect_uris' => (string) json_encode(array_values($redirectUris)),
+                'hash'          => password_hash($secret, PASSWORD_DEFAULT),
+                'created_by'    => $createdBy,
+            ]);
+
+        return ['client_id' => $clientId, 'client_secret' => $secret];
+    }
+
+    /**
+     * A confidential client's new secret (returned this once): the previous one refused at once; its consents kept
+     *
+     * @param string $clientId
+     *
+     * @return string|null Null: not a confidential client
+     *
+     * @throws \Random\RandomException
+     */
+    public function rotateSecret(string $clientId): ?string
+    {
+        $secret = self::newSecret();
+        $stmt = $this->db->prepare('update oauth_client set client_secret_hash = :hash, secret_created_on = NOW()
+            where client_id = :client_id and client_secret_hash is not null');
+        $stmt->execute(['hash' => password_hash($secret, PASSWORD_DEFAULT), 'client_id' => $clientId]);
+
+        return $stmt->rowCount() === 1 ? $secret : null;
+    }
+
+    /**
+     * The confidential clients: never their secret; their consents (the users connected) and last use
+     *
+     * @return list<array{client_id: string, name: string, redirect_uris: string[], secret_created_on: string|null,
+     *     created_on: string, created_by: string|null, consents: int, last_used_on: string|null}>
+     */
+    public function listConfidential(): array
+    {
+        $stmt = $this->db->query("select c.client_id, c.name, c.redirect_uris, c.secret_created_on, c.created_on,
+                trim(concat(u.firstname, ' ', u.lastname)) as created_by,
+                count(t.api_token_id) as consents, max(t.last_used_on) as last_used_on
+            from oauth_client c
+            left join user u on u.user_id = c.created_by
+            left join api_token t on t.oauth_client_id = c.client_id and t.revoked_on is null
+            where c.client_secret_hash is not null
+            group by c.client_id, c.name, c.redirect_uris, c.secret_created_on, c.created_on, u.firstname, u.lastname
+            order by c.created_on desc");
+        $clients = [];
+        foreach ($stmt === false ? [] : $stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $clients[] = [
+                'client_id'         => (string) $row['client_id'],
+                'name'              => (string) $row['name'],
+                'redirect_uris'     => (array) json_decode((string) $row['redirect_uris'], true),
+                'secret_created_on' => $row['secret_created_on'],
+                'created_on'        => (string) $row['created_on'],
+                'created_by'        => $row['created_by'] === '' ? null : $row['created_by'],
+                'consents'          => (int) $row['consents'],
+                'last_used_on'      => $row['last_used_on'],
+            ];
+        }
+
+        return $clients;
+    }
+
+    /**
+     * A confidential client deleted: its consents and tokens with it (the users disconnected)
+     *
+     * @param string $clientId
+     *
+     * @return bool False: not a confidential client
+     */
+    public function deleteConfidential(string $clientId): bool
+    {
+        $stmt = $this->db->prepare('delete from oauth_client where client_id = :client_id and client_secret_hash is not null');
+        $stmt->execute(['client_id' => $clientId]);
+
+        return $stmt->rowCount() === 1;
+    }
+
+    /**
+     * A new secret: 32 random bytes, hexadecimal (64 characters, within bcrypt's 72)
+     *
+     * @return string
+     *
+     * @throws \Random\RandomException
+     */
+    private static function newSecret(): string
+    {
+        return bin2hex(random_bytes(32));
     }
 
     /**

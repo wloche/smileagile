@@ -101,7 +101,8 @@ class Controller extends \Core\Controller
             'response_types_supported'                       => ['code'],
             'response_modes_supported'                       => ['query'],
             'grant_types_supported'                          => ['authorization_code', 'refresh_token'],
-            'token_endpoint_auth_methods_supported'          => ['none'],
+            //--- none: the public clients; a secret: the confidential ones, created by an administrator
+            'token_endpoint_auth_methods_supported'          => ['none', 'client_secret_basic', 'client_secret_post'],
             'code_challenge_methods_supported'               => ['S256'],
             'client_id_metadata_document_supported'          => true,
             'authorization_response_iss_parameter_supported' => true,
@@ -206,7 +207,10 @@ class Controller extends \Core\Controller
             return $e->generateHttpResponse($response);
         }
 
-        if ($authRequest->getCodeChallengeMethod() !== 'S256') {
+        //--- PKCE, S256 only; optional for a confidential client (its secret at the token endpoint: f.e. Gemini Enterprise)
+        $method = $authRequest->getCodeChallengeMethod();
+        $withoutPkce = ($method === null || $method === '') && $authRequest->getCodeChallenge() === null && $authRequest->getClient()->isConfidential();
+        if ($method !== 'S256' && !$withoutPkce) {
             return self::withIssuer($request, self::errorRedirect($response, $authRequest, 'invalid_request', 'PKCE with S256 is required'));
         }
         $resource = $request->getQueryParams()['resource'] ?? null;

@@ -35,6 +35,20 @@ class Routes extends Abstracts
         /* @uses ApiController::resetDirectoryReviewer() */
         $group->post('/admin/directory-reviewer/reset', ApiController::class . ':resetDirectoryReviewer')
             ->setArgument('permission', 'directoryReviewer.canReset');
+
+        //- The confidential OAuth clients (f.e. Gemini Enterprise's): their secret shown once
+        /* @uses OAuthClientsController::getAll() */
+        $group->get('/admin/oauth-clients', OAuthClientsController::class . ':getAll')
+            ->setArgument('permission', 'oauthClients.canManage');
+        /* @uses OAuthClientsController::create() */
+        $group->post('/admin/oauth-clients', OAuthClientsController::class . ':create')
+            ->setArgument('permission', 'oauthClients.canManage');
+        /* @uses OAuthClientsController::rotateSecret() */
+        $group->post('/admin/oauth-clients/{client_id:[0-9a-f]{32}}/secret', OAuthClientsController::class . ':rotateSecret')
+            ->setArgument('permission', 'oauthClients.canManage');
+        /* @uses OAuthClientsController::delete() */
+        $group->delete('/admin/oauth-clients/{client_id:[0-9a-f]{32}}', OAuthClientsController::class . ':delete')
+            ->setArgument('permission', 'oauthClients.canManage');
     }
 
 }

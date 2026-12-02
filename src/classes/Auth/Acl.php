@@ -188,6 +188,7 @@ class Acl extends LaminasAcl
                 'locales.canRead',
                 'mcp.accessLogs.canRead',
                 'directoryReviewer.canReset', // The directory reviewer's copy of the demo, back to the demo's
+                'oauthClients.canManage',     // The confidential OAuth clients (f.e. Gemini Enterprise's)
             ]
         );
         $this->allow(

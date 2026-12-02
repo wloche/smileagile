@@ -208,6 +208,7 @@ class ViewsController extends \Core\Controller\Views
             'deleted_user' => \Core\Request::getQueryParam($request, 'deleted_user', \Core\Request::TYPE_INT, null),
             //--- Shown to the site administrators only (users.html): its reset is theirs
             'directory_reviewer' => (new \Admin\DirectoryReviewer($this->getModule('db')))->status(),
+            'oauth_clients'      => (new \OAuth\Repositories\ClientRepository($this->getModule('db')))->listConfidential(),
         ]);
 
         return $response;

@@ -63,7 +63,7 @@ class OAuthTest extends IntegrationTest
         $this->assertEquals('http://localhost', $server['issuer']);
         $this->assertEquals('http://localhost/oauth/register', $server['registration_endpoint']);
         $this->assertEquals(['S256'], $server['code_challenge_methods_supported']);
-        $this->assertEquals(['none'], $server['token_endpoint_auth_methods_supported']);
+        $this->assertEquals(['none', 'client_secret_basic', 'client_secret_post'], $server['token_endpoint_auth_methods_supported'], "Public clients, and the confidential ones (an administrator's)");
         $this->assertTrue($server['client_id_metadata_document_supported'], 'Client ID Metadata Documents');
         $this->assertTrue($server['authorization_response_iss_parameter_supported'], 'RFC 9207');
     }

@@ -5567,3 +5567,95 @@ msgstr ""
 
 msgid "For the AI agents, the site's index: %s (the llms.txt convention)."
 msgstr "Pour les agents IA, l'index du site : %s (la convention llms.txt)."
+
+msgid ""
+"Create a new secret for this client? The current one will stop working at "
+"once: enter the new one in the AI assistant. Its users stay connected."
+msgstr ""
+"Créer un nouveau secret pour ce client ? L'actuel cessera de fonctionner "
+"aussitôt : saisis le nouveau dans l'assistant IA. Ses utilisateurs restent "
+"connectés."
+
+msgid "New secret"
+msgstr "Nouveau secret"
+
+msgid ""
+"Delete this client? Its users will be disconnected, and the AI assistant "
+"will no longer connect with it."
+msgstr ""
+"Supprimer ce client ? Ses utilisateurs seront déconnectés, et l'assistant IA "
+"ne pourra plus se connecter avec lui."
+
+msgid "Delete the client"
+msgstr "Supprimer le client"
+
+msgid "The request failed:"
+msgstr "La requête a échoué :"
+
+msgid "OAuth clients (Gemini Enterprise)"
+msgstr "Clients OAuth (Gemini Enterprise)"
+
+msgid ""
+"For an AI assistant whose administrator enters a client ID and a secret "
+"(f.e. Gemini Enterprise): create its client here, then give them both. Its "
+"users still sign in to SmileAgile and allow the access."
+msgstr ""
+"Pour un assistant IA dont l'administrateur saisit un identifiant client et un "
+"secret (p. ex. Gemini Enterprise) : crée son client ici, puis transmets-lui "
+"les deux. Ses utilisateurs se connectent toujours à SmileAgile et autorisent "
+"l'accès."
+
+msgid "Redirect URIs"
+msgstr "URI de redirection"
+
+msgid "Created"
+msgstr "Créé"
+
+msgid "Users connected"
+msgstr "Utilisateurs connectés"
+
+msgid "Last use"
+msgstr "Dernière utilisation"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "No client yet."
+msgstr "Aucun client pour l'instant."
+
+msgid "Copy them now: the secret won't be shown again."
+msgstr "Copie-les maintenant : le secret ne sera plus affiché."
+
+msgid "Client ID:"
+msgstr "Identifiant client :"
+
+msgid "Client secret:"
+msgstr "Secret client :"
+
+msgid "Redirect URIs, one per line"
+msgstr "URI de redirection, une par ligne"
+
+msgid "Gemini Enterprise's, by default."
+msgstr "Celle de Gemini Enterprise, par défaut."
+
+msgid "Create the client"
+msgstr "Créer le client"
+
+msgid ""
+"Gemini Enterprise asks its administrator for an OAuth client ID and secret: "
+"%s, with its redirect URI."
+msgstr ""
+"Gemini Enterprise demande à son administrateur un identifiant client OAuth et "
+"un secret : %s, avec son URI de redirection."
+
+msgid "ask us for them"
+msgstr "demande-les-nous"
+
+msgid ""
+"Then, in its custom MCP server data store: the authorization URL %s, the "
+"token URL %s, the scopes %s. Its users then log in to SmileAgile and allow "
+"the access, as with claude.ai."
+msgstr ""
+"Puis, dans son data store de serveur MCP personnalisé : l'URL d'autorisation "
+"%s, l'URL du jeton %s, les scopes %s. Ses utilisateurs se connectent ensuite "
+"à SmileAgile et autorisent l'accès, comme avec claude.ai."

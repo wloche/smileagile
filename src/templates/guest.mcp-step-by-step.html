@@ -184,6 +184,16 @@ the privacy, the troubleshooting
             <div class="docs-tab-pane" id="connect-others" role="tabpanel">
                 <h3 class="is-sr-only">{{ other_clients|trim }}</h3>
                 <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
+                <h3 class="title is-5" id="connect-gemini-enterprise">Gemini Enterprise</h3>
+                <p>
+                    {% set enterprise %}{% trans "Gemini Enterprise asks its administrator for an OAuth client ID and secret: %s, with its redirect URI." %}{% endset %}
+                    {% set ask_us %}<a href="/views/guest/contact">{% trans "ask us for them" %}</a>{% endset %}
+                    {{ enterprise|trim|format(ask_us|trim)|raw }}
+                </p>
+                <p>
+                    {% set enterprise_urls %}{% trans "Then, in its custom MCP server data store: the authorization URL %s, the token URL %s, the scopes %s. Its users then log in to SmileAgile and allow the access, as with claude.ai." %}{% endset %}
+                    {{ enterprise_urls|trim|format('<code>' ~ base_url|e ~ '/oauth/authorize</code>', '<code>' ~ base_url|e ~ '/oauth/token</code>', '<code>read write</code>')|raw }}
+                </p>
             </div>
         </section>
 

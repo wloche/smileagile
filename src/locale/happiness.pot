@@ -22,7 +22,7 @@ msgid "On this page"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:185 /tmp/cache/i18n/layout.html.php:555
-#: src/classes/Guest/ViewsController.php:401
+#: src/classes/Guest/ViewsController.php:402
 msgid "Changelog"
 msgstr ""
 
@@ -189,7 +189,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/documentation-nav.html.php:53
 #: /tmp/cache/i18n/guest.documentation.html.php:608
-#: src/classes/Auth/Acl.php:223
+#: src/classes/Auth/Acl.php:224
 msgid "Scrum Master"
 msgstr ""
 
@@ -211,7 +211,7 @@ msgstr ""
 #: /tmp/cache/i18n/documentation-nav.html.php:73
 #: /tmp/cache/i18n/guest.documentation.html.php:238
 #: /tmp/cache/i18n/layout.html.php:604
-#: src/classes/Guest/ViewsController.php:280
+#: src/classes/Guest/ViewsController.php:281
 msgid "FAQ"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:73
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:73
 #: /tmp/cache/i18n/layout.html.php:351 /tmp/cache/i18n/layout.html.php:583
-#: src/classes/Guest/ViewsController.php:357
+#: src/classes/Guest/ViewsController.php:358
 msgid "Pricing"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:75
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:75
 #: /tmp/cache/i18n/layout.html.php:357 /tmp/cache/i18n/layout.html.php:569
-#: src/classes/Guest/ViewsController.php:375
+#: src/classes/Guest/ViewsController.php:376
 msgid "About"
 msgstr ""
 
@@ -252,7 +252,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.terms.html.php:154
 #: /tmp/cache/i18n/guest.terms.html.php:352 /tmp/cache/i18n/layout.html.php:363
 #: /tmp/cache/i18n/layout.html.php:576
-#: src/classes/Guest/ViewsController.php:338
+#: src/classes/Guest/ViewsController.php:339
 msgid "Contact"
 msgstr ""
 
@@ -402,7 +402,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:341
 #: /tmp/cache/i18n/layout.html.php:482
 #: /tmp/cache/i18n/user.profile.html.php:139
-#: src/classes/Users/ViewsController.php:271
+#: src/classes/Users/ViewsController.php:272
 msgid "My Profile"
 msgstr ""
 
@@ -535,13 +535,13 @@ msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:142
 #: /tmp/cache/i18n/emails/users.new-account.html.php:142
-#: /tmp/cache/i18n/user.html.php:274 /tmp/cache/i18n/users.html.php:386
+#: /tmp/cache/i18n/user.html.php:274 /tmp/cache/i18n/users.html.php:653
 msgid "Confirm the account"
 msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.new-account.mjml.php:144
 #: /tmp/cache/i18n/emails/users.new-account.html.php:144
-#: /tmp/cache/i18n/user.html.php:301 /tmp/cache/i18n/users.html.php:376
+#: /tmp/cache/i18n/user.html.php:301 /tmp/cache/i18n/users.html.php:643
 msgid "Activate the account"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.api-reference.html.php:125
 #: /tmp/cache/i18n/guest.documentation.html.php:222
 #: /tmp/cache/i18n/guest.documentation.html.php:727
-#: src/classes/Guest/ViewsController.php:141
+#: src/classes/Guest/ViewsController.php:142
 msgid "API reference"
 msgstr ""
 
@@ -1073,10 +1073,10 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:206
 #: /tmp/cache/i18n/guest.documentation.html.php:491
 #: /tmp/cache/i18n/guest.home.html.php:283
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:727
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:760
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:179
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:619
-#: src/classes/Guest/ViewsController.php:121
+#: src/classes/Guest/ViewsController.php:122
 msgid "AI skills: Step by step"
 msgstr ""
 
@@ -1314,7 +1314,7 @@ msgstr ""
 #: /tmp/cache/i18n/user.profile.html.php:569
 #: /tmp/cache/i18n/users.signup.html.php:414
 #: /tmp/cache/i18n/users.social-login.html.php:115
-#: src/classes/Guest/ViewsController.php:298
+#: src/classes/Guest/ViewsController.php:299
 msgid "Privacy policy"
 msgstr ""
 
@@ -1331,7 +1331,7 @@ msgid "What they can do"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:602
-#: src/classes/Auth/Acl.php:217
+#: src/classes/Auth/Acl.php:218
 msgid "Guest"
 msgstr ""
 
@@ -1824,7 +1824,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:182
 #: /tmp/cache/i18n/guest.home.html.php:328
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:648
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:681
 msgid "Example: a fictional team"
 msgstr ""
 
@@ -1912,40 +1912,40 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:324
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:644
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:677
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:601
 msgid "What It Looks Like"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:334
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:628
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:654
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:661
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:687
 msgid "Prepare my next retrospective for the team Phoenix."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:340
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:660
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:693
 msgid ""
 "<strong>Morale:</strong> 3.1 out of 5, down from 3.8 over the last 3 "
 "sprints; 7 votes out of 8."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:344
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:664
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:697
 msgid ""
 "<strong>Themes from the comments:</strong> the requirements changing during "
 "the sprint (3 comments), the pairing sessions appreciated (2)."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:348
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:668
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:701
 msgid ""
 "<strong>A topic to raise:</strong> what would help us settle the scope at "
 "the sprint planning?"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:352
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:672
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:705
 msgid ""
 "<strong>A format:</strong> Mad / Sad / Glad, to let the frustration out "
 "first."
@@ -2252,176 +2252,195 @@ msgid ""
 "personal access token in the Authorization header, or with OAuth."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:619
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:615
+#, php-format
+msgid ""
+"Gemini Enterprise asks its administrator for an OAuth client ID and secret: "
+"%s, with its redirect URI."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:622
+msgid "ask us for them"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:635
+#, php-format
+msgid ""
+"Then, in its custom MCP server data store: the authorization URL %s, the "
+"token URL %s, the scopes %s. Its users then log in to SmileAgile and allow "
+"the access, as with claude.ai."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:652
 msgid "Ask in your own words, f.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:624
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:657
 msgid "How is the morale of my teams this month?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:632
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:665
 msgid "Which teams of my department should I watch?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:636
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:669
 msgid "Create the survey of this sprint and give me the link to share."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:680
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:713
 msgid "Tools"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:684
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:717
 msgid ""
 "Read: the teams, the surveys, their aggregated results, the morale trend, "
 "the participation of an open survey, the departments (organizations, in the "
 "tools), and the comments of a closed survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:688
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:721
 msgid ""
 "Write, with a Read and write access: create, close and reopen a survey, "
 "publish or revoke a team's chart link. The assistant asks you before "
 "changing anything."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:692
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:725
 msgid "Prompts"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:696
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:729
 msgid ""
 "Ready-made requests: Prepare my retrospective, Sprint health check, "
 "Organization report. In Claude Code, f.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:704
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:737
 msgid "Resources"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:708
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:741
 msgid "A team's morale chart, as an image, and this documentation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:712
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:745
 msgid "Skills"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:718
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:751
 #, php-format
 msgid ""
 "Teach your assistant a method, f.e. a minute-by-minute retrospective script "
 "or SMART action items, from your teams' data: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:743
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:776
 msgid ""
 "From the survey to the retrospective, f.e. for the team Phoenix, with a Read "
 "and write access:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:749
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:782
 msgid "Before the end of the sprint, check that no survey is open yet:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:752
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:785
 msgid "Is there an open survey for my teams?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:757
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:790
 msgid "Open the survey and invite the team:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:760
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:793
 msgid ""
 "Open the survey of this sprint for Phoenix, and write an email inviting the "
 "team to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:763
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:796
 msgid ""
 "SmileAgile doesn't send the email: your teammates' addresses are not shared "
 "with the assistant. It writes the email for you to send, or sends it with "
 "its own email connector (Gmail, Outlook...) if you connected one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:769
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:802
 msgid ""
 "Two days, then one day before the retrospective, check the participation:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:772
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:805
 msgid ""
 "Our retrospective is on Thursday: how many people have voted for Phoenix? If "
 "it's below usual, write a reminder."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:775
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:808
 msgid ""
 "The assistant doesn't act by itself: ask it on those days, or schedule it if "
 "your assistant can, f.e. a scheduled task in Claude Code. The Sprint health "
 "check prompt does this check too."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:781
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:814
 msgid "On the day, close the survey and prepare the retrospective:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:784
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:817
 msgid "Close the Phoenix survey and prepare my retrospective, with the chart."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:787
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:820
 msgid ""
 "The assistant asks you before closing the survey. The comments become "
 "readable once it is closed: the Prepare my retrospective prompt then "
 "suggests topics to raise and a format."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:801
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:834
 msgid ""
 "The results are aggregated: never who voted what, also for the comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:805
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:838
 msgid ""
 "The comments are written by the voters: the assistant gets them as text to "
 "analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:809
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:842
 msgid "Each read of the comments and each change is logged."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:813
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:846
 msgid ""
 "The voters are told, on the vote page, that their comments may be analyzed "
 "with AI tools."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:817
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:850
 msgid ""
 "What the assistant does with the data depends on its provider: check its "
 "privacy settings."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:830
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:863
 msgid "The token is wrong, revoked or expired: create a new one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:834
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:867
 msgid "Your account needs to own a team or a department."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:842
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:875
 #, php-format
 msgid ""
 "Too many requests: %d a minute per token or connection. The message says how "
 "many seconds to wait before retrying."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:857
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:890
 msgid ""
 "Claude Code already has a server with this name, f.e. with an older token: "
 "remove it first, then add it again. Use the name given to claude mcp add, "
@@ -2821,7 +2840,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:562
 #: /tmp/cache/i18n/layout.html.php:597
 #: /tmp/cache/i18n/users.signup.html.php:408
-#: src/classes/Guest/ViewsController.php:319
+#: src/classes/Guest/ViewsController.php:320
 msgid "Terms and conditions"
 msgstr ""
 
@@ -3477,7 +3496,7 @@ msgstr ""
 msgid "My departments"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:402 /tmp/cache/i18n/users.html.php:92
+#: /tmp/cache/i18n/layout.html.php:402 /tmp/cache/i18n/users.html.php:96
 msgid "Users"
 msgstr ""
 
@@ -3664,7 +3683,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/oauth.consent.html.php:81
-#: src/classes/OAuth/Controller.php:256
+#: src/classes/OAuth/Controller.php:261
 msgid "Connect an AI assistant"
 msgstr ""
 
@@ -3738,7 +3757,7 @@ msgstr ""
 #: /tmp/cache/i18n/team.html.php:114 /tmp/cache/i18n/teams.html.php:221
 #: /tmp/cache/i18n/teams.html.php:264 /tmp/cache/i18n/user.html.php:128
 #: /tmp/cache/i18n/user.html.php:149 /tmp/cache/i18n/user.profile.html.php:162
-#: /tmp/cache/i18n/users.html.php:111
+#: /tmp/cache/i18n/users.html.php:115
 msgid ""
 "Please, contact your admin for some investigation and/or try in a few "
 "minutes!"
@@ -4610,7 +4629,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:125 /tmp/cache/i18n/user.profile.html.php:159
-#: /tmp/cache/i18n/users.html.php:108
+#: /tmp/cache/i18n/users.html.php:112
 msgid "Sorry, an error occurred when updating this user."
 msgstr ""
 
@@ -4634,7 +4653,7 @@ msgstr ""
 msgid "A public email domain (Gmail, Outlook...)"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:176 /tmp/cache/i18n/users.html.php:440
+#: /tmp/cache/i18n/user.html.php:176 /tmp/cache/i18n/users.html.php:707
 msgid "Public domain"
 msgstr ""
 
@@ -4644,7 +4663,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:195 /tmp/cache/i18n/user.profile.html.php:528
 #: /tmp/cache/i18n/users.auth.html.php:189
-#: /tmp/cache/i18n/users.auth.html.php:197 /tmp/cache/i18n/users.html.php:454
+#: /tmp/cache/i18n/users.auth.html.php:197 /tmp/cache/i18n/users.html.php:721
 #: /tmp/cache/i18n/users.reset-password.html.php:182
 #: /tmp/cache/i18n/users.reset-password.html.php:190
 #: /tmp/cache/i18n/users.signup.html.php:206
@@ -4658,16 +4677,16 @@ msgstr ""
 msgid "Email confirmed"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:222 /tmp/cache/i18n/users.html.php:480
+#: /tmp/cache/i18n/user.html.php:222 /tmp/cache/i18n/users.html.php:747
 msgid "Email not confirmed"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:231 /tmp/cache/i18n/user.profile.html.php:922
-#: /tmp/cache/i18n/users.html.php:294
+#: /tmp/cache/i18n/users.html.php:561
 msgid "Active"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:237 /tmp/cache/i18n/users.html.php:299
+#: /tmp/cache/i18n/user.html.php:237 /tmp/cache/i18n/users.html.php:566
 msgid "Inactive"
 msgstr ""
 
@@ -4680,33 +4699,33 @@ msgstr ""
 msgid "Auto-activated (Google Workspace), confirmed"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:272 /tmp/cache/i18n/users.html.php:371
+#: /tmp/cache/i18n/user.html.php:272 /tmp/cache/i18n/users.html.php:638
 msgid "Confirm this account? Its limits will be lifted."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:278 /tmp/cache/i18n/users.html.php:571
+#: /tmp/cache/i18n/user.html.php:278 /tmp/cache/i18n/users.html.php:838
 msgid "Confirm"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:287 /tmp/cache/i18n/users.html.php:366
+#: /tmp/cache/i18n/user.html.php:287 /tmp/cache/i18n/users.html.php:633
 msgid ""
 "Inactivate this account? It will be signed out and will no longer be able to "
 "sign in."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:289 /tmp/cache/i18n/users.html.php:381
+#: /tmp/cache/i18n/user.html.php:289 /tmp/cache/i18n/users.html.php:648
 msgid "Inactivate the account"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:293 /tmp/cache/i18n/users.html.php:586
+#: /tmp/cache/i18n/user.html.php:293 /tmp/cache/i18n/users.html.php:853
 msgid "Inactivate"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:299 /tmp/cache/i18n/users.html.php:361
+#: /tmp/cache/i18n/user.html.php:299 /tmp/cache/i18n/users.html.php:628
 msgid "Activate this account? It will be sent the activation email."
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:305 /tmp/cache/i18n/users.html.php:605
+#: /tmp/cache/i18n/user.html.php:305 /tmp/cache/i18n/users.html.php:872
 msgid "Activate"
 msgstr ""
 
@@ -4751,7 +4770,7 @@ msgstr ""
 msgid "Activity"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:454 /tmp/cache/i18n/users.html.php:524
+#: /tmp/cache/i18n/user.html.php:454 /tmp/cache/i18n/users.html.php:791
 msgid "Signed up:"
 msgstr ""
 
@@ -4759,12 +4778,13 @@ msgstr ""
 msgid "Email confirmed:"
 msgstr ""
 
-#: /tmp/cache/i18n/user.html.php:472 /tmp/cache/i18n/users.html.php:534
+#: /tmp/cache/i18n/user.html.php:472 /tmp/cache/i18n/users.html.php:801
 msgid "Last signed in:"
 msgstr ""
 
 #: /tmp/cache/i18n/user.html.php:488 /tmp/cache/i18n/user.profile.html.php:934
-#: /tmp/cache/i18n/users.html.php:141 /tmp/cache/i18n/users.html.php:356
+#: /tmp/cache/i18n/users.html.php:145 /tmp/cache/i18n/users.html.php:259
+#: /tmp/cache/i18n/users.html.php:623
 msgid "Never"
 msgstr ""
 
@@ -4860,7 +4880,7 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: /tmp/cache/i18n/user.profile.html.php:305 /tmp/cache/i18n/users.html.php:493
+#: /tmp/cache/i18n/user.profile.html.php:305 /tmp/cache/i18n/users.html.php:760
 msgid "Confirmed"
 msgstr ""
 
@@ -5026,7 +5046,8 @@ msgid "You have too many active tokens: revoke one first."
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:771
-#: /tmp/cache/i18n/user.profile.html.php:877
+#: /tmp/cache/i18n/user.profile.html.php:877 /tmp/cache/i18n/users.html.php:329
+#: /tmp/cache/i18n/users.html.php:489
 msgid "Name"
 msgstr ""
 
@@ -5302,106 +5323,194 @@ msgstr ""
 msgid "Your email..."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:96
+#: /tmp/cache/i18n/users.html.php:100
 msgid ""
 "Activate the new accounts, confirm the auto-activated ones, give the roles."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:103
+#: /tmp/cache/i18n/users.html.php:107
 msgid ""
 "This account can't be activated yet: open it to give it a role, or to send "
 "it the validation email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:120
+#: /tmp/cache/i18n/users.html.php:124
 msgid "The user has been updated."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:130
+#: /tmp/cache/i18n/users.html.php:134
 msgid "The user has been deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:148
+#: /tmp/cache/i18n/users.html.php:152
 msgid "Directory reviewer (Anthropic)"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:165
+#: /tmp/cache/i18n/users.html.php:169
 msgid "Last sign-in:"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:171
+#: /tmp/cache/i18n/users.html.php:175
 msgid "Last AI assistant use:"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:179
+#: /tmp/cache/i18n/users.html.php:183
 #, php-format
 msgid ""
 "Its copy of the demo: %1$d teams, %2$d surveys, %3$d added since its reset"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:190
+#: /tmp/cache/i18n/users.html.php:194
 msgid ""
 "Reset the reviewer's data? Its copy of the demo will go back to the demo's, "
 "and what was added to it will be deleted. The account will stay."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:196
+#: /tmp/cache/i18n/users.html.php:200
 msgid "The reviewer's data has been reset."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:202
+#: /tmp/cache/i18n/users.html.php:206
 msgid "The reset failed."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:208
+#: /tmp/cache/i18n/users.html.php:212
 msgid "Reset the reviewer's data"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:233
+#: /tmp/cache/i18n/users.html.php:237
 msgid "Reset its data"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:242
+#: /tmp/cache/i18n/users.html.php:246
 msgid "No account yet: the database upgrade creates it."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:255
-msgid "Search a name or an email"
+#: /tmp/cache/i18n/users.html.php:264
+msgid ""
+"Create a new secret for this client? The current one will stop working at "
+"once: enter the new one in the AI assistant. Its users stay connected."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:277
-msgid "Search"
+#: /tmp/cache/i18n/users.html.php:269 /tmp/cache/i18n/users.html.php:428
+#: /tmp/cache/i18n/users.html.php:460
+msgid "New secret"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:274
+msgid ""
+"Delete this client? Its users will be disconnected, and the AI assistant "
+"will no longer connect with it."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:279
+msgid "Delete the client"
 msgstr ""
 
 #: /tmp/cache/i18n/users.html.php:284
+msgid "The request failed:"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:309
+msgid "OAuth clients (Gemini Enterprise)"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:315
+msgid ""
+"For an AI assistant whose administrator enters a client ID and a secret "
+"(f.e. Gemini Enterprise): create its client here, then give them both. Its "
+"users still sign in to SmileAgile and allow the access."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:333
+msgid "Redirect URIs"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:337
+msgid "Created"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:341
+msgid "Users connected"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:345
+msgid "Last use"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:349
+msgid "Actions"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:432 /tmp/cache/i18n/users.html.php:464
+msgid "Delete"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:454
+msgid "No client yet."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:472
+msgid "Copy them now: the secret won't be shown again."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:476
+msgid "Client ID:"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:480
+msgid "Client secret:"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:498
+msgid "Redirect URIs, one per line"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:505
+msgid "Gemini Enterprise's, by default."
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:510
+msgid "Create the client"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:522
+msgid "Search a name or an email"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:544
+msgid "Search"
+msgstr ""
+
+#: /tmp/cache/i18n/users.html.php:551
 msgid "Awaiting activation"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:289
+#: /tmp/cache/i18n/users.html.php:556
 msgid "Auto-activated, to confirm"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:391
+#: /tmp/cache/i18n/users.html.php:658
 msgid "Give it a role first: open it."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:491
+#: /tmp/cache/i18n/users.html.php:758
 msgid "To confirm"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:511
+#: /tmp/cache/i18n/users.html.php:778
 msgid "No role"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:615
+#: /tmp/cache/i18n/users.html.php:882
 msgid "Details"
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:641
+#: /tmp/cache/i18n/users.html.php:908
 msgid "No user found."
 msgstr ""
 
-#: /tmp/cache/i18n/users.html.php:643
+#: /tmp/cache/i18n/users.html.php:910
 msgid "No user here."
 msgstr ""
 
@@ -5641,23 +5750,23 @@ msgstr ""
 msgid "Time to go voting!"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:219
+#: src/classes/Auth/Acl.php:220
 msgid "Site Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:221
+#: src/classes/Auth/Acl.php:222
 msgid "Users Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:224
+#: src/classes/Auth/Acl.php:225
 msgid "Teams Administrator"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:226
+#: src/classes/Auth/Acl.php:227
 msgid "Department Owner"
 msgstr ""
 
-#: src/classes/Auth/Acl.php:227
+#: src/classes/Auth/Acl.php:228
 msgid "Departments Administrator"
 msgstr ""
 
