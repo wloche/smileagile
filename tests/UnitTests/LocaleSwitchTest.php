@@ -46,4 +46,44 @@ class LocaleSwitchTest extends UnitTest
         }
     }
 
+    /**
+     * French, then the default asked (no language: an empty list, as a request without cookie, parameter nor header;
+     * or the default exactly): English, the French undone (the process's locale, kept from one request to the next)
+     */
+    #[Test]
+    public function defaultUndoesAPreviousLanguage(): void
+    {
+        $current = Locale::getLocale();
+        try {
+            foreach (['no language' => [], 'the default' => [Locale::DEFAULT_LOCALE], 'none installed' => ['xx_XX']] as $case => $locales) {
+                Locale::setLocale(Locale::parseHttpAcceptLanguage('fr_FR'));
+                $this->assertEquals('par', _('by'), "$case: in French first");
+
+                //--- A language without translations is traced (a notice): expected here
+                set_error_handler(static fn (): bool => true, E_USER_NOTICE);
+                try {
+                    $this->assertSame(Locale::DEFAULT_LOCALE, Locale::setLocale($locales), $case);
+                } finally {
+                    restore_error_handler();
+                }
+                $this->assertEquals('by', _('by'), "$case: back to English");
+                $this->assertSame(Locale::DEFAULT_LOCALE, Locale::getLocale(), $case);
+            }
+        } finally {
+            Locale::setLocale(Locale::parseHttpAcceptLanguage($current));
+        }
+    }
+
+    /**
+     * The reset keeps UTF-8 for the locale-aware functions, when the system has it
+     */
+    #[Test]
+    public function resetKeepsUtf8(): void
+    {
+        Locale::reset();
+
+        $this->assertMatchesRegularExpression('/^C(\.(UTF-8|utf8))?$/', (string) setlocale(LC_ALL, '0'));
+        $this->assertSame('Équipe.png', basename('/tmp/Équipe.png'));
+    }
+
 }

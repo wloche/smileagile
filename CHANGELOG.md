@@ -28,6 +28,9 @@ Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Changed
 - [#1302]: SEO: the site's default description (the vote page, the signed-in pages), the vote page's own line in its 8 languages; its keywords too | SEO, enhancement
 
+### Fixed
+- [#1305]: Languages: a request without one (no cookie, parameter nor header) in English again, no longer in a previous request's language | bug, localization
+
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
 - [#1295]: CVE-2026-133763 to 133768, CVE-2026-133770 to 133772: Twig 3.31.1, its advisories (its sandbox, an autoescaping) | enhancement, refactoring
