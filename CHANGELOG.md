@@ -34,6 +34,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1305]: Languages: a request without one (no cookie, parameter nor header) in English again, no longer in a previous request's language | bug, localization
 - [#1260]: MCP OAuth: the Gemini app's connector can register: up to 10 redirect URIs per client (it registers 6, refused above 5 so far) | testing, MCP
 - [#1309]: API: the reference page's health example shows the app's version; `openapi.yaml` served as YAML; the deploy user allowed to upload a large release | bug, API, DevOps
+- [#1316]: Users page, OAuth clients: the secret's notice gone with its client's deletion | bug, UI
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
