@@ -110,13 +110,17 @@ cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDE
 # Check isEnv is true
 deployedEnv "$flavor"
 
-${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
-tput bold; echo "Composer install"; tput sgr0
-# The API's OpenAPI description first: zircote/swagger-php is a dev dependency (production's server, UAT's relative)
-composer -q install || die "composer install (dev) failed"
+# The API's OpenAPI description first, from the composer.json as committed: zircote/swagger-php is a dev dependency,
+# and yaml_update.py removes require-dev (production's server, UAT's relative); without Xdebug (the tests' coverage, not
+# in the build image)
+tput bold; echo "OpenAPI description"; tput sgr0
+composer -q install --ignore-platform-req=ext-xdebug || die "composer install (dev) failed"
 openapi_server="https://www.smileagile.io"
 [ "$flavor" = "prod" ] || openapi_server="/"
 php ./scripts/source/openapi.php public "$openapi_server" || die "openapi failed"
+
+${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
+tput bold; echo "Composer install"; tput sgr0
 composer -q install --no-dev || die "composer install failed"
 
 # Minify them all!
