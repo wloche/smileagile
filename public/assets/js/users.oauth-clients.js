@@ -79,6 +79,7 @@ class OAuthClients {
             if (confirmed) {
                 this.request("DELETE", "/api/admin/oauth-clients/" + row.data("client-id"))
                     .then(() => {
+                        this.hideSecret(row.data("client-id"));
                         row.remove();
                         this.toggleEmpty();
                     });
@@ -121,6 +122,19 @@ class OAuthClients {
         $("#oauth-client-secret-id").text(clientId);
         $("#oauth-client-secret-value").text(secret);
         $("#oauth-client-secret").prop("hidden", false)[0].scrollIntoView({block: "nearest"});
+    }
+
+    /**
+     * The secret hidden, its values cleared, when it's the deleted client's (another one's, still to copy, stays)
+     *
+     * @param clientId string
+     */
+    hideSecret(clientId) {
+        if ($("#oauth-client-secret-id").text() !== clientId) {
+            return;
+        }
+        $("#oauth-client-secret-id, #oauth-client-secret-value").text("");
+        $("#oauth-client-secret").prop("hidden", true);
     }
 
     /**
