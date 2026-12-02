@@ -30,6 +30,7 @@ Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
+- [#1295]: CVE-2026-133763 to 133768, CVE-2026-133770 to 133772: Twig 3.31.1, its advisories (its sandbox, an autoescaping) | enhancement, refactoring
 
 ## [1.10.x] - 2026-11-30
 Milestones: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89), [V1.10.1](https://github.com/wloche/team_happiness_service/milestone/91)
