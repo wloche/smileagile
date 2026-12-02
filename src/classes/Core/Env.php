@@ -26,6 +26,8 @@ class Env
     private const int VERSION_MINOR = 11;
     /** Patch version */
     private const int VERSION_PATCH = 1;
+    /** The version, a constant: usable where only constants are (f.e. the OpenAPI description's attributes) */
+    public const string VERSION = self::VERSION_MAJOR . '.' . self::VERSION_MINOR . '.' . self::VERSION_PATCH;
 
     /** Default Open Graph image (web path from /public) of the pages without a specific one: %s, its language */
     private const string DEFAULT_OG_IMAGE = '/assets/images/og-SmileAgile-v5-%s.png';
@@ -85,7 +87,7 @@ class Env
      */
     public static function getVersion(): string
     {
-        return implode('.', [self::VERSION_MAJOR, self::VERSION_MINOR, self::VERSION_PATCH]);
+        return self::VERSION;
     }
 
     /**

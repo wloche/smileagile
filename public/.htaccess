@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# The API's OpenAPI description (public/openapi.yaml, built at release): its type, not text/plain (production's Apache
+# doesn't map .yaml)
+AddType application/yaml .yaml
+
 # The images moved under /assets/: the addresses already out there (the sharing images cached by the social platforms,
 # the emails sent, the README) redirected; straight to https behind CloudFront (it talks to Apache over http)
 RewriteCond %{HTTP:CloudFront-Forwarded-Proto} =https

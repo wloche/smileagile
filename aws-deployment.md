@@ -129,11 +129,36 @@ Signing in as the account's root user works, but root can do everything (includi
    Check it (back as the deploy user): `aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier test-1` is refused (not `smileagile-before-*`), `smileagile-before-<version>` works.
 
    Why both resources: `CreateDBSnapshot` checks the database **and** the new snapshot's name; the name is what keeps the user to `smileagile-before-*`. `DescribeDBSnapshots` only reads metadata (for `aws rds wait db-snapshot-available`), and can't be restricted to a resource. Deliberately **not** allowed: deleting (`DeleteDBSnapshot`), restoring (`RestoreDBInstanceFromDBSnapshot`), sharing with other accounts (`ModifyDBSnapshotAttribute`), copying (`CopyDBSnapshot`): those stay with the account owner. The worst a leaked deploy user can do with it: snapshots, billed per GB-month.
-4. **Lock the root user**: MFA on, no access keys, and use it only for what the deploy user can't do.
+4. **Allow the upload of a large release** (1.11.0 and later, about 8 MB with Swagger UI): past its threshold, the EB CLI uploads the zip to the release bucket in parts, and `AdministratorAccess-AWSElasticBeanstalk` doesn't allow listing them (`NotAuthorizedError ... s3:ListBucketMultipartUploads on resource "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>"`). An inline policy, the release bucket only. Save it as `eb-multipart-policy.json` (outside the repository, as the snapshot's):
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "ListTheReleaseUploads",
+         "Effect": "Allow",
+         "Action": "s3:ListBucketMultipartUploads",
+         "Resource": "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>"
+       },
+       {
+         "Sid": "UploadTheReleaseInParts",
+         "Effect": "Allow",
+         "Action": ["s3:PutObject", "s3:ListMultipartUploadParts", "s3:AbortMultipartUpload"],
+         "Resource": "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>/*"
+       }
+     ]
+   }
+   ```
+   Attach it as the account owner (or an administrator), as step 3:
+   ```bash
+   aws iam put-user-policy --user-name smileagile-deployer --policy-name SmileagileEbMultipartUpload --policy-document file://eb-multipart-policy.json
+   ```
+   Check it: `eb deploy` as the deploy user. Never deploy with the root user's credentials instead (step 5).
+5. **Lock the root user**: MFA on, no access keys, and use it only for what the deploy user can't do.
 
 **Why a managed policy, not a narrower one.** A first policy allowed only the Elastic Beanstalk calls on this application and the release bucket (`SmileagileDeploy`, #910). It wasn't enough: `eb setenv` and `eb deploy` change the environment, and Elastic Beanstalk applies the change through the environment's CloudFormation stack, then EC2 and Auto Scaling, **with the caller's permissions**. The first missing action was `cloudformation:GetTemplate` on `awseb-<environment-id>-stack`, and more would follow (`UpdateStack`, the EC2 and Auto Scaling calls). `AdministratorAccess-AWSElasticBeanstalk` is maintained by AWS for exactly these commands. If `SmileagileDeploy` is still attached, it's redundant: detach it (`aws iam detach-user-policy --user-name smileagile-deployer --policy-arn arn:aws:iam::<account-id>:policy/SmileagileDeploy`).
 
-What this user can do: deploy and configure Elastic Beanstalk environments, and the services they drive (CloudFormation, EC2, Auto Scaling, its S3 bucket, CloudWatch…); create the snapshot of `smileagile-db` before a deploy (step 3). It's broader than "this application only": keep it for deploying. What it can't do: IAM users and policies, billing, account settings, CloudFront, Route 53, deleting or restoring a snapshot. Use an administrator user for those (f.e. the CloudFront behavior of step 8.3).
+What this user can do: deploy and configure Elastic Beanstalk environments, and the services they drive (CloudFormation, EC2, Auto Scaling, its S3 bucket, CloudWatch…); create the snapshot of `smileagile-db` before a deploy (step 3); upload a large release in parts (step 4). It's broader than "this application only": keep it for deploying. What it can't do: IAM users and policies, billing, account settings, CloudFront, Route 53, deleting or restoring a snapshot. Use an administrator user for those (f.e. the CloudFront behavior of step 8.3).
 
 The EB CLI error `LoginError ... refreshing a login session profile` is not a permission error: the session expired, run `aws login` again.
 
@@ -708,6 +733,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `/oauth/authorize`: `500`, `Invalid key supplied` or `OAUTH_PRIVATE_KEY is not a valid RSA private key` in the logs | The private key's line breaks were lost on the way (systemd turns `\n` into `n`), or the value isn't a key | Step 8.2: store it base64-encoded on one line |
 | `aws login`: `400 Bad Request` after the sign-in page, while the console session works | The IAM user lacks `SignInLocalDevelopmentAccess` (`signin:AuthorizeOAuth2Access`, `signin:CreateOAuth2Token`) | Step 0.1b: attach the AWS managed policy `SignInLocalDevelopmentAccess` to the user, then `aws login` again |
 | `aws rds create-db-snapshot`: `AccessDenied ... is not authorized to perform: rds:CreateDBSnapshot` | The deploy user has no RDS permission, or the snapshot isn't named `smileagile-before-*` | Step 0.1b, 3: the inline policy `SmileagileSnapshotBeforeDeploy`, and a `smileagile-before-<version>` name |
+| `eb deploy`: `NotAuthorizedError ... is not authorized to perform: s3:ListBucketMultipartUploads on resource "arn:aws:s3:::elasticbeanstalk-us-east-1-<account-id>"` | The release zip past the EB CLI's multipart threshold (about 8 MB since 1.11.0): its upload in parts, not allowed by the managed policy | Step 0.1b, 4: the inline policy `SmileagileEbMultipartUpload`; not the root user's credentials |
 | `aws iam put-user-policy`: `MalformedPolicyDocument: Syntax errors in policy` | The policy's file name given without `file://`: the CLI sends the name as the policy | `--policy-document file://snapshot-policy.json` |
 | `eb setenv` / `eb deploy`: `is not authorized to perform: cloudformation:GetTemplate` (or another CloudFormation, EC2, Auto Scaling action) | The deploy user only has a narrow Elastic Beanstalk policy: the changes go through the environment's CloudFormation stack, with the caller's permissions | Step 0.1b: attach `AdministratorAccess-AWSElasticBeanstalk` to the user |
 | Deploy fails on `packages: yum: mariadb-devel` (`.ebextensions/20_database.config`) | Package name on Amazon Linux 2023 is `mariadb105-devel` | Replace it with `mariadb105` (the client is enough), or remove the `packages:` block: the `container_commands` script exits immediately anyway |
