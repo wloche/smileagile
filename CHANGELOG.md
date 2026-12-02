@@ -27,6 +27,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 
 ### Changed
 - [#1302]: SEO: the site's default description (the vote page, the signed-in pages), the vote page's own line in its 8 languages; its keywords too | SEO, enhancement
+- [#1313]: Documentation: a terminal on the production instance and its database, with Session Manager (no SSH key, the password never typed) | documentation, DevOps
 
 ### Fixed
 - [#1305]: Languages: a request without one (no cookie, parameter nor header) in English again, no longer in a previous request's language | bug, localization
