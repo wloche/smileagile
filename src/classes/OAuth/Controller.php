@@ -47,8 +47,9 @@ class Controller extends \Core\Controller
     public const string ANTHROPIC_RANGE = '160.79.104.0/21';
     /** Clients registered from Anthropic's range per hour, the whole range together */
     public const int MAX_ANTHROPIC_REGISTRATIONS_PER_HOUR = 500;
-    /** Redirect URIs per client */
-    public const int MAX_REDIRECT_URIS = 5;
+    /** Redirect URIs per client: the Gemini app's connector registers 6 (Google's relay: its sandbox, test and production
+     *  callbacks, each under /r/ and /a/) */
+    public const int MAX_REDIRECT_URIS = 10;
     /** Length of a client name (`api_token.name`) */
     public const int MAX_NAME_LENGTH = 100;
     /** Seconds to answer the consent page */

@@ -83,13 +83,24 @@ class OAuthTest extends IntegrationTest
             ['client_name' => self::NAME, 'redirect_uris' => ['http://evil.example/cb']],
             ['client_name' => self::NAME, 'redirect_uris' => ['https://client.example/cb#fragment']],
             ['client_name' => self::NAME, 'redirect_uris' => []],
-            ['client_name' => self::NAME, 'redirect_uris' => array_fill(0, 6, 'https://client.example/cb')],
+            ['client_name' => self::NAME, 'redirect_uris' => array_fill(0, Controller::MAX_REDIRECT_URIS + 1, 'https://client.example/cb')],
             ['client_name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI], 'token_endpoint_auth_method' => 'client_secret_basic'],
             ['client_name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI], 'grant_types' => ['client_credentials']],
         ];
         foreach ($refused as $metadata) {
             $this->assertEquals(400, $guest->post('/oauth/register', ['json' => $metadata])->getStatusCode(), json_encode($metadata));
         }
+
+        //--- The Gemini app's connector: 6 redirect URIs at once, on Google's relay (a connector's own ID)
+        $gemini = [];
+        foreach (['oauth-redirect-sandbox', 'oauth-redirect-test', 'oauth-redirect'] as $host) {
+            foreach (['r', 'a'] as $path) {
+                $gemini[] = "https://$host.googleusercontent.com/$path/user_bound_custom-mcp-0123456789abcdef01234567";
+            }
+        }
+        $registered = $guest->post('/oauth/register', ['json' => ['client_name' => self::NAME . ' Gemini', 'redirect_uris' => $gemini]]);
+        $this->assertEquals(201, $registered->getStatusCode(), (string) $registered->getBody());
+        $this->assertSame($gemini, json_decode((string) $registered->getBody(), true)['redirect_uris']);
 
         $response = $guest->post('/oauth/register', ['json' => ['client_name' => self::NAME . ' <b>bold</b>', 'redirect_uris' => [self::REDIRECT_URI]]]);
         $this->assertEquals(201, $response->getStatusCode());
