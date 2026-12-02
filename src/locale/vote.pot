@@ -1,409 +1,409 @@
-#: /tmp/cache/i18n/vote.html.php:105
+#: /tmp/cache/i18n/vote.html.php:108
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:110
+#: /tmp/cache/i18n/vote.html.php:113
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:115
+#: /tmp/cache/i18n/vote.html.php:118
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:120
+#: /tmp/cache/i18n/vote.html.php:123
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:125
+#: /tmp/cache/i18n/vote.html.php:128
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:130
+#: /tmp/cache/i18n/vote.html.php:133
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:159
+#: /tmp/cache/i18n/vote.html.php:162
 msgid "Your vote is 100% anonymous. No account needed."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:166
+#: /tmp/cache/i18n/vote.html.php:169
 msgid "You already voted for this survey, thanks again!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:172
+#: /tmp/cache/i18n/vote.html.php:175
 msgid "Once submitted, this vote will replace your prior vote."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:178
+#: /tmp/cache/i18n/vote.html.php:181
 msgid ""
 "Sorry, an error occurred. Please, contact Wil for some investigation and... "
 "keep voting!!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:187
+#: /tmp/cache/i18n/vote.html.php:190
 msgid "Thank you for voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:191
+#: /tmp/cache/i18n/vote.html.php:194
 msgid "Your vote was added anonymously to your team's results."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:197
+#: /tmp/cache/i18n/vote.html.php:200
 msgid "Trophy"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:200
+#: /tmp/cache/i18n/vote.html.php:203
 msgid ""
 "Congrats! You are the first one to vote. Spread the word about your well "
 "deserved trophy!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:205
+#: /tmp/cache/i18n/vote.html.php:208
 msgid "Medal"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:208
+#: /tmp/cache/i18n/vote.html.php:211
 msgid ""
 "Yahoo, you got the second place today, spread the word about your well "
 "deserved second place!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:213
+#: /tmp/cache/i18n/vote.html.php:216
 msgid "Award"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:216
+#: /tmp/cache/i18n/vote.html.php:219
 msgid ""
 "That was close, you complete the podium today, congrats! Spread the word on "
 "how you were so close!"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:223
+#: /tmp/cache/i18n/vote.html.php:226
 msgid "Have you misclicked? No worries, use this link: "
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:226
+#: /tmp/cache/i18n/vote.html.php:229
 msgid "Re-vote"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:232
+#: /tmp/cache/i18n/vote.html.php:235
 msgid "Want to track the morale of your own team?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:236 /tmp/cache/i18n/layout.html.php:113
+#: /tmp/cache/i18n/vote.html.php:239 /tmp/cache/i18n/layout.html.php:116
 msgid ""
 "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, "
 "sprint after sprint, and better retrospectives."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:241
+#: /tmp/cache/i18n/vote.html.php:244
 msgid "Discover SmileAgile"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:245
+#: /tmp/cache/i18n/vote.html.php:248
 msgid "Read more about this product"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:260
+#: /tmp/cache/i18n/vote.html.php:263
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:266
+#: /tmp/cache/i18n/vote.html.php:269
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:272
+#: /tmp/cache/i18n/vote.html.php:275
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:278
+#: /tmp/cache/i18n/vote.html.php:281
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:288
+#: /tmp/cache/i18n/vote.html.php:291
 msgid "Your happiness level is required :)."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:338
+#: /tmp/cache/i18n/vote.html.php:341
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:344
+#: /tmp/cache/i18n/vote.html.php:347
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:350
+#: /tmp/cache/i18n/vote.html.php:353
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:356
+#: /tmp/cache/i18n/vote.html.php:359
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:362
+#: /tmp/cache/i18n/vote.html.php:365
 msgid "(optional)"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:367
+#: /tmp/cache/i18n/vote.html.php:370
 msgid "Add a comment..."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:372
+#: /tmp/cache/i18n/vote.html.php:375
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:380
+#: /tmp/cache/i18n/vote.html.php:383
 msgid ""
 "Your comments are read by your team's managers, who may analyze results and "
 "comments with AI tools. Anonymous votes stay anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:396
+#: /tmp/cache/i18n/vote.html.php:399
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:408
+#: /tmp/cache/i18n/vote.html.php:411
 msgid "Vote"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:92
+#: /tmp/cache/i18n/layout.html.php:95
 #, php-format
 msgid "%s | SmileAgile: team morale for Scrum Masters"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:100
+#: /tmp/cache/i18n/layout.html.php:103
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:268
+#: /tmp/cache/i18n/layout.html.php:271
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:301 /tmp/cache/i18n/layout.html.php:303
+#: /tmp/cache/i18n/layout.html.php:304 /tmp/cache/i18n/layout.html.php:306
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:340
+#: /tmp/cache/i18n/layout.html.php:343
 msgid "Documentation"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:348 /tmp/cache/i18n/layout.html.php:580
+#: /tmp/cache/i18n/layout.html.php:351 /tmp/cache/i18n/layout.html.php:583
 msgid "Pricing"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:354 /tmp/cache/i18n/layout.html.php:566
+#: /tmp/cache/i18n/layout.html.php:357 /tmp/cache/i18n/layout.html.php:569
 msgid "About"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:360 /tmp/cache/i18n/layout.html.php:573
+#: /tmp/cache/i18n/layout.html.php:363 /tmp/cache/i18n/layout.html.php:576
 msgid "Contact"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:373
+#: /tmp/cache/i18n/layout.html.php:376
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:386
+#: /tmp/cache/i18n/layout.html.php:389
 msgid "My departments"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:399
+#: /tmp/cache/i18n/layout.html.php:402
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:414
+#: /tmp/cache/i18n/layout.html.php:417
 msgid "Theme"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:419
+#: /tmp/cache/i18n/layout.html.php:422
 msgid "Light"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:424
+#: /tmp/cache/i18n/layout.html.php:427
 msgid "Dark"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:429
+#: /tmp/cache/i18n/layout.html.php:432
 msgid "System"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:434
+#: /tmp/cache/i18n/layout.html.php:437
 msgid "System: follow your device's setting"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:479
+#: /tmp/cache/i18n/layout.html.php:482
 msgid "My Profile"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:489
+#: /tmp/cache/i18n/layout.html.php:492
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:497
+#: /tmp/cache/i18n/layout.html.php:500
 msgid "Get Started Free"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:503
+#: /tmp/cache/i18n/layout.html.php:506
 msgid "Log in"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:526
+#: /tmp/cache/i18n/layout.html.php:529
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:531
+#: /tmp/cache/i18n/layout.html.php:534
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:552
+#: /tmp/cache/i18n/layout.html.php:555
 msgid "Changelog"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:556
+#: /tmp/cache/i18n/layout.html.php:559
 msgid "by"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:587
+#: /tmp/cache/i18n/layout.html.php:590
 msgid "Privacy policy"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:594
+#: /tmp/cache/i18n/layout.html.php:597
 msgid "Terms and conditions"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:601
+#: /tmp/cache/i18n/layout.html.php:604
 msgid "FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:620
+#: /tmp/cache/i18n/layout.html.php:623
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:625
+#: /tmp/cache/i18n/layout.html.php:628
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:630
+#: /tmp/cache/i18n/layout.html.php:633
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:635
+#: /tmp/cache/i18n/layout.html.php:638
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:640
+#: /tmp/cache/i18n/layout.html.php:643
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:645
+#: /tmp/cache/i18n/layout.html.php:648
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:650
+#: /tmp/cache/i18n/layout.html.php:653
 msgid "Serbian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:655
+#: /tmp/cache/i18n/layout.html.php:658
 msgid "Telugu"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:668
+#: /tmp/cache/i18n/layout.html.php:671
 msgid "Language"
 msgstr ""
 
-#: /tmp/cache/i18n/vote-og.html.php:53
+#: /tmp/cache/i18n/vote-og.html.php:56
 msgid "Time to go voting!"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:45
+#: /tmp/cache/i18n/contact-me.html.php:48
 msgid "[SmileAgile Feedback] General Inquiry & Ideas"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:50
-#: /tmp/cache/i18n/report-issue.html.php:50
+#: /tmp/cache/i18n/contact-me.html.php:53
+#: /tmp/cache/i18n/report-issue.html.php:53
 msgid "Hi Webmaster,"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:55
+#: /tmp/cache/i18n/contact-me.html.php:58
 msgid "I've been using SmileAgile with my team and wanted to reach out!"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:60
+#: /tmp/cache/i18n/contact-me.html.php:63
 msgid "--- YOUR FEEDBACK ---"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:65
+#: /tmp/cache/i18n/contact-me.html.php:68
 msgid "* What I love about the product so far: "
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:70
+#: /tmp/cache/i18n/contact-me.html.php:73
 msgid "* Features or improvements I would love to see: "
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:75
+#: /tmp/cache/i18n/contact-me.html.php:78
 msgid "--- TEAM CONTEXT (OPTIONAL) ---"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:80
+#: /tmp/cache/i18n/contact-me.html.php:83
 msgid "* My Role (e.g., Scrum Master, Product Owner, Developer): "
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:85
+#: /tmp/cache/i18n/contact-me.html.php:88
 msgid "* Approximate Team Size: "
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:90
+#: /tmp/cache/i18n/contact-me.html.php:93
 msgid "Cheers!"
 msgstr ""
 
-#: /tmp/cache/i18n/contact-me.html.php:98
+#: /tmp/cache/i18n/contact-me.html.php:101
 msgid "Contact me"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:45
+#: /tmp/cache/i18n/report-issue.html.php:48
 msgid "[SmileAgile Bug] Issue Report"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:55
+#: /tmp/cache/i18n/report-issue.html.php:58
 msgid "I found a bug on SmileAgile.io and wanted to help you fix it!"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:60
+#: /tmp/cache/i18n/report-issue.html.php:63
 msgid "--- ISSUE DETAILS ---"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:65
+#: /tmp/cache/i18n/report-issue.html.php:68
 msgid "* What happened: "
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:70
+#: /tmp/cache/i18n/report-issue.html.php:73
 msgid "* What I expected to see: "
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:75
+#: /tmp/cache/i18n/report-issue.html.php:78
 msgid "* Steps to reproduce: "
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:80
+#: /tmp/cache/i18n/report-issue.html.php:83
 msgid "--- ENVIRONMENT ---"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:85
+#: /tmp/cache/i18n/report-issue.html.php:88
 msgid "* Device/Browser (e.g., Mac Safari, Windows Chrome): "
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:90
+#: /tmp/cache/i18n/report-issue.html.php:93
 msgid "* Is this related to the AI / MCP integration? [Yes / No]"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:95
+#: /tmp/cache/i18n/report-issue.html.php:98
 msgid "Thanks!"
 msgstr ""
 
-#: /tmp/cache/i18n/report-issue.html.php:103
+#: /tmp/cache/i18n/report-issue.html.php:106
 msgid "Report an issue"
 msgstr ""

@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.11.x] - 2026-11-30
+## [1.11.x] - 2026-12-02
 Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92)
 > - [#1297]: Epic: the REST API, described in OpenAPI
 
@@ -1001,7 +1001,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...HEAD
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.11.0...HEAD
+[1.11.x]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...v1.11.0
 [1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.1
 [1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
 [1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
@@ -1079,6 +1080,13 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1305]: https://github.com/wloche/team_happiness_service/issues/1305
+[#1302]: https://github.com/wloche/team_happiness_service/issues/1302
+[#1301]: https://github.com/wloche/team_happiness_service/issues/1301
+[#1298]: https://github.com/wloche/team_happiness_service/issues/1298
+[#1297]: https://github.com/wloche/team_happiness_service/issues/1297
+[#1296]: https://github.com/wloche/team_happiness_service/issues/1296
+[#1295]: https://github.com/wloche/team_happiness_service/issues/1295
 [#1292]: https://github.com/wloche/team_happiness_service/issues/1292
 [#1279]: https://github.com/wloche/team_happiness_service/issues/1279
 [#1276]: https://github.com/wloche/team_happiness_service/issues/1276
@@ -1108,6 +1116,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1205]: https://github.com/wloche/team_happiness_service/issues/1205
 [#1199]: https://github.com/wloche/team_happiness_service/issues/1199
 [#1191]: https://github.com/wloche/team_happiness_service/issues/1191
+[#1185]: https://github.com/wloche/team_happiness_service/issues/1185
 [#1183]: https://github.com/wloche/team_happiness_service/issues/1183
 [#1179]: https://github.com/wloche/team_happiness_service/issues/1179
 [#1175]: https://github.com/wloche/team_happiness_service/issues/1175
