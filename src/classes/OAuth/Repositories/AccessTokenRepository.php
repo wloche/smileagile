@@ -13,6 +13,7 @@ use League\OAuth2\Server\Entities\AccessTokenEntityInterface;
 use League\OAuth2\Server\Entities\ClientEntityInterface;
 use League\OAuth2\Server\Repositories\AccessTokenRepositoryInterface;
 use OAuth\Entities\AccessToken;
+use PDO;
 
 /**
  * Class AccessTokenRepository
@@ -24,10 +25,22 @@ use OAuth\Entities\AccessToken;
 class AccessTokenRepository extends Repository implements AccessTokenRepositoryInterface
 {
 
+    /**
+     * @param PDO $db
+     * @param string|null $issuer The authorization server's, to issue tokens; not needed to check their revocation
+     */
+    public function __construct(PDO $db, private readonly ?string $issuer = null)
+    {
+        parent::__construct($db);
+    }
+
     /** @inheritDoc */
     public function getNewToken(ClientEntityInterface $clientEntity, array $scopes, string|null $userIdentifier = null): AccessTokenEntityInterface
     {
-        $token = new AccessToken();
+        if ($this->issuer === null) {
+            throw new \LogicException('An issuer is needed to issue an access token');
+        }
+        $token = new AccessToken($this->issuer);
         $token->setClient($clientEntity);
         foreach ($scopes as $scope) {
             $token->addScope($scope);

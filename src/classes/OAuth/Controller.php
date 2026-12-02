@@ -196,7 +196,7 @@ class Controller extends \Core\Controller
     {
         $db = $this->getModule('db');
         $redirectUri = $request->getQueryParams()['redirect_uri'] ?? null;
-        $server = Server::authorization($db, self::clientIp($request), is_string($redirectUri) ? $redirectUri : null);
+        $server = Server::authorization($db, \Core\Request::baseUrl($request), self::clientIp($request), is_string($redirectUri) ? $redirectUri : null);
         $request = self::withKnownScopes($request);
         $query = self::canonicalQuery($request);
 
@@ -293,7 +293,7 @@ class Controller extends \Core\Controller
         }
 
         try {
-            $response = Server::authorization($this->getModule('db'), self::clientIp($request))->respondToAccessTokenRequest($request, $response);
+            $response = Server::authorization($this->getModule('db'), \Core\Request::baseUrl($request), self::clientIp($request))->respondToAccessTokenRequest($request, $response);
         } catch (OAuthServerException $e) {
             $response = $e->generateHttpResponse($response);
         }

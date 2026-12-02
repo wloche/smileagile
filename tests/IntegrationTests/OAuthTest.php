@@ -279,6 +279,7 @@ class OAuthTest extends IntegrationTest
         $this->assertLessThanOrEqual($ttl, $tokens['body']['expires_in']);
         $this->assertGreaterThanOrEqual($ttl - 5, $tokens['body']['expires_in']);
         $this->assertNotEmpty($tokens['body']['refresh_token']);
+        $this->assertIssuedForThisServer($tokens['body']['access_token'], $client['client_id']);
         $this->assertEquals(400, $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code['code'], 'code_verifier' => $code['verifier']] + self::clientParams($client))['status'], 'Single use');
 
         //--- The consent: an api_token row, with the scope chosen
@@ -295,6 +296,7 @@ class OAuthTest extends IntegrationTest
         $refreshed = $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $tokens['body']['refresh_token']] + self::clientParams($client));
         $this->assertEquals(200, $refreshed['status'], json_encode($refreshed['body']));
         $this->assertNotEquals($access, $refreshed['body']['access_token']);
+        $this->assertIssuedForThisServer($refreshed['body']['access_token'], $client['client_id']);
         $this->assertEquals(400, $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $tokens['body']['refresh_token']] + self::clientParams($client))['status'], 'Rotated');
 
         return ['consent_id' => (int) $consent['api_token_id']] + $refreshed['body'];
@@ -326,11 +328,13 @@ class OAuthTest extends IntegrationTest
      * Allowed without changes: a read consent, no write tool
      *
      * @param array $client
+     *
+     * @return string The access token
      */
     #[Test]
     #[Depends('register')]
     #[Depends('revokedInMyProfile')]
-    public function allowReadOnly(array $client): void
+    public function allowReadOnly(array $client): string
     {
         $code = $this->authorize($client, false);
         $tokens = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code['code'], 'code_verifier' => $code['verifier']] + self::clientParams($client));
@@ -343,13 +347,46 @@ class OAuthTest extends IntegrationTest
 
         //--- A personal access token's route doesn't take the login JWT, nor does it take a forged OAuth one
         $this->assertEquals(401, $this->mcpPost($access . 'x', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'])->getStatusCode());
+
+        return $access;
+    }
+
+    /**
+     * /mcp takes the tokens issued for it only (RFC 8707): signed with the server's key, another audience or another
+     * issuer refused; a token issued before the audience (the client in it, no issuer) accepted until it expires
+     *
+     * @param array $client
+     * @param string $access
+     */
+    #[Test]
+    #[Depends('register')]
+    #[Depends('allowReadOnly')]
+    public function issuedForThisServer(array $client, string $access): void
+    {
+        $claims = self::claims($access);
+        $tools = ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'];
+
+        //--- The same token, signed again: accepted (the check itself), then its audience or its issuer changed
+        $this->assertEquals(200, $this->mcpPost(self::signed($claims), $tools, $this->mcpSession($access))->getStatusCode());
+        $this->assertEquals(401, $this->mcpPost(self::signed(['aud' => 'https://elsewhere.example/mcp'] + $claims), $tools)->getStatusCode(), 'Another audience');
+        $this->assertEquals(401, $this->mcpPost(self::signed(['aud' => $client['client_id']] + $claims), $tools)->getStatusCode(), 'The client as the audience, with an issuer');
+        $this->assertEquals(401, $this->mcpPost(self::signed(['iss' => 'https://elsewhere.example'] + $claims), $tools)->getStatusCode(), 'Another issuer');
+        $withoutClient = $claims;
+        unset($withoutClient['client_id']);
+        $this->assertEquals(401, $this->mcpPost(self::signed($withoutClient), $tools)->getStatusCode(), 'No client');
+
+        //--- Issued before: league's token, the client as its audience, no issuer
+        $before = ['aud' => $client['client_id']] + $claims;
+        unset($before['iss'], $before['client_id']);
+        $before = self::signed($before);
+        $this->assertEquals(200, $this->mcpPost($before, $tools, $this->mcpSession($before))->getStatusCode(), 'Issued before the audience');
     }
 
     /**
      * Delete the clients, their consents and tokens
      */
     #[Test]
-    #[Depends('allowReadOnly')]
+    #[Depends('issuedForThisServer')]
     public function deleteTheFixtures(): void
     {
         self::deleteFixtures(Env::getDb());
@@ -379,6 +416,48 @@ class OAuthTest extends IntegrationTest
         $this->assertEquals('http://localhost', $query['iss'] ?? null, 'The issuer (RFC 9207)');
 
         return ['code' => $query['code'], 'verifier' => $pkce['verifier']];
+    }
+
+    /**
+     * An access token issued for this server: its issuer, the MCP server as its audience, its client in `client_id`
+     *
+     * @param string $accessToken
+     * @param string $clientId
+     */
+    private function assertIssuedForThisServer(string $accessToken, string $clientId): void
+    {
+        $claims = self::claims($accessToken);
+        $this->assertEquals('http://localhost', $claims['iss'] ?? null, 'The issuer');
+        $this->assertEquals('http://localhost/mcp', $claims['aud'] ?? null, 'The audience: the MCP server');
+        $this->assertEquals($clientId, $claims['client_id'] ?? null, 'The client');
+    }
+
+    /**
+     * A JWT's claims, not checked
+     *
+     * @param string $jwt
+     *
+     * @return array<string, mixed>
+     */
+    private static function claims(string $jwt): array
+    {
+        return (array) json_decode(base64_decode(strtr(explode('.', $jwt)[1], '-_', '+/')), true);
+    }
+
+    /**
+     * A JWT signed with the server's key, f.e. an access token with claims changed
+     *
+     * @param array<string, mixed> $claims
+     *
+     * @return string
+     */
+    private static function signed(array $claims): string
+    {
+        $encode = static fn (string $json): string => rtrim(strtr(base64_encode($json), '+/', '-_'), '=');
+        $unsigned = $encode((string) json_encode(['typ' => 'JWT', 'alg' => 'RS256'])) . '.' . $encode((string) json_encode($claims));
+        openssl_sign($unsigned, $signature, \OAuth\Keys::privateKey(), OPENSSL_ALGO_SHA256);
+
+        return $unsigned . '.' . $encode($signature);
     }
 
     /**

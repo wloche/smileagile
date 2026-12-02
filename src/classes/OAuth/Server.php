@@ -22,7 +22,7 @@ use PDO;
  *
  * The OAuth 2.1 servers, with league/oauth2-server:
  * - authorization server: authorization code with PKCE (public clients), refresh token rotated
- * - resource server: checks the access tokens sent to /mcp
+ * - resource server: checks the access tokens sent to /mcp, issued for it ({@see AccessTokenValidator})
  *
  * @package OAuth
  */
@@ -40,6 +40,7 @@ final class Server
      * The authorization server
      *
      * @param PDO $db
+     * @param string $issuer The authorization server's, the access tokens' issuer (f.e. https://www.smileagile.io)
      * @param string|null $ip The requester's: the client metadata documents' fetch limit
      * @param string|null $redirectUri The authorization request's: on localhost, any port
      *
@@ -47,11 +48,11 @@ final class Server
      *
      * @throws \Core\Exception\Env
      */
-    public static function authorization(PDO $db, ?string $ip = null, ?string $redirectUri = null): AuthorizationServer
+    public static function authorization(PDO $db, string $issuer, ?string $ip = null, ?string $redirectUri = null): AuthorizationServer
     {
         $server = new AuthorizationServer(
             new Repositories\ClientRepository($db, $ip, redirectUri: $redirectUri),
-            new Repositories\AccessTokenRepository($db),
+            new Repositories\AccessTokenRepository($db, $issuer),
             new Repositories\ScopeRepository($db),
             new CryptKey(Keys::privateKey(), null, false),
             Keys::encryptionKey()
@@ -77,14 +78,17 @@ final class Server
      * The resource server, for /mcp
      *
      * @param PDO $db
+     * @param string $issuer The authorization server's, the one the tokens must name
      *
      * @return ResourceServer
      *
      * @throws \Core\Exception\Env
      */
-    public static function resource(PDO $db): ResourceServer
+    public static function resource(PDO $db, string $issuer): ResourceServer
     {
-        return new ResourceServer(new Repositories\AccessTokenRepository($db), new CryptKey(Keys::publicKey(), null, false));
+        $tokens = new Repositories\AccessTokenRepository($db);
+
+        return new ResourceServer($tokens, new CryptKey(Keys::publicKey(), null, false), new AccessTokenValidator($tokens, $issuer));
     }
 
 }
