@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.11.x] - 2026-12-02
-Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92)
+Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93)
 > - [#1297]: Epic: the REST API, described in OpenAPI
 
 ### Added
@@ -30,6 +30,7 @@ Milestone: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Fixed
 - [#1305]: Languages: a request without one (no cookie, parameter nor header) in English again, no longer in a previous request's language | bug, localization
+- [#1260]: MCP OAuth: the Gemini app's connector can register: up to 10 redirect URIs per client (it registers 6, refused above 5 so far) | testing, MCP
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
