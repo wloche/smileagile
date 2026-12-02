@@ -21,8 +21,8 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:548
-#: src/classes/Guest/ViewsController.php:372
+#: /tmp/cache/i18n/changelog.html.php:182 /tmp/cache/i18n/layout.html.php:552
+#: src/classes/Guest/ViewsController.php:401
 msgid "Changelog"
 msgstr ""
 
@@ -182,7 +182,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:68
 #: /tmp/cache/i18n/guest.documentation.html.php:51
 #: /tmp/cache/i18n/guest.documentation.html.php:154
-#: /tmp/cache/i18n/layout.html.php:336 /tmp/cache/i18n/teams.html.php:673
+#: /tmp/cache/i18n/layout.html.php:340 /tmp/cache/i18n/teams.html.php:673
 #: src/classes/Guest/ViewsController.php:66
 msgid "Documentation"
 msgstr ""
@@ -210,8 +210,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/documentation-nav.html.php:70
 #: /tmp/cache/i18n/guest.documentation.html.php:235
-#: /tmp/cache/i18n/layout.html.php:597
-#: src/classes/Guest/ViewsController.php:251
+#: /tmp/cache/i18n/layout.html.php:601
+#: src/classes/Guest/ViewsController.php:280
 msgid "FAQ"
 msgstr ""
 
@@ -223,8 +223,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:70
 #: /tmp/cache/i18n/emails/users.new-account.html.php:70
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:70
-#: /tmp/cache/i18n/layout.html.php:344 /tmp/cache/i18n/layout.html.php:576
-#: src/classes/Guest/ViewsController.php:328
+#: /tmp/cache/i18n/layout.html.php:348 /tmp/cache/i18n/layout.html.php:580
+#: src/classes/Guest/ViewsController.php:357
 msgid "Pricing"
 msgstr ""
 
@@ -236,8 +236,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:72
 #: /tmp/cache/i18n/emails/users.new-account.html.php:72
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:72
-#: /tmp/cache/i18n/layout.html.php:350 /tmp/cache/i18n/layout.html.php:562
-#: src/classes/Guest/ViewsController.php:346
+#: /tmp/cache/i18n/layout.html.php:354 /tmp/cache/i18n/layout.html.php:566
+#: src/classes/Guest/ViewsController.php:375
 msgid "About"
 msgstr ""
 
@@ -250,9 +250,9 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.html.php:74
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:74
 #: /tmp/cache/i18n/guest.terms.html.php:151
-#: /tmp/cache/i18n/guest.terms.html.php:349 /tmp/cache/i18n/layout.html.php:356
-#: /tmp/cache/i18n/layout.html.php:569
-#: src/classes/Guest/ViewsController.php:309
+#: /tmp/cache/i18n/guest.terms.html.php:349 /tmp/cache/i18n/layout.html.php:360
+#: /tmp/cache/i18n/layout.html.php:573
+#: src/classes/Guest/ViewsController.php:338
 msgid "Contact"
 msgstr ""
 
@@ -271,8 +271,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.new-account.txt.php:131
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:92
 #: /tmp/cache/i18n/emails/users.validate-email.txt.php:66
-#: /tmp/cache/i18n/layout.html.php:552 src/classes/Admin/ApiController.php:65
-#: src/classes/Core/Locale.php:215
+#: /tmp/cache/i18n/layout.html.php:556 src/classes/Admin/ApiController.php:65
+#: src/classes/Core/Locale.php:227
 msgid "by"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/emails/mjml/users.activated-account.mjml.php:76
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:86
-#: /tmp/cache/i18n/layout.html.php:499 /tmp/cache/i18n/teams.html.php:239
+#: /tmp/cache/i18n/layout.html.php:503 /tmp/cache/i18n/teams.html.php:239
 #: /tmp/cache/i18n/users.account-workflow.html.php:213
 #: /tmp/cache/i18n/users.account-workflow.html.php:269
 #: /tmp/cache/i18n/users.reset-password.html.php:112
@@ -400,7 +400,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/mjml/users.identity-linked.mjml.php:76
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:84
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:338
-#: /tmp/cache/i18n/layout.html.php:475
+#: /tmp/cache/i18n/layout.html.php:479
 #: /tmp/cache/i18n/user.profile.html.php:136
 #: src/classes/Users/ViewsController.php:271
 msgid "My Profile"
@@ -1310,11 +1310,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:567
 #: /tmp/cache/i18n/guest.faq.html.php:89
-#: /tmp/cache/i18n/guest.terms.html.php:104 /tmp/cache/i18n/layout.html.php:583
+#: /tmp/cache/i18n/guest.terms.html.php:104 /tmp/cache/i18n/layout.html.php:587
 #: /tmp/cache/i18n/user.profile.html.php:566
 #: /tmp/cache/i18n/users.signup.html.php:411
 #: /tmp/cache/i18n/users.social-login.html.php:112
-#: src/classes/Guest/ViewsController.php:269
+#: src/classes/Guest/ViewsController.php:298
 msgid "Privacy policy"
 msgstr ""
 
@@ -2454,7 +2454,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.pricing.html.php:110
-#: /tmp/cache/i18n/layout.html.php:493
+#: /tmp/cache/i18n/layout.html.php:497
 msgid "Get Started Free"
 msgstr ""
 
@@ -2818,9 +2818,9 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:559
-#: /tmp/cache/i18n/layout.html.php:590
+#: /tmp/cache/i18n/layout.html.php:594
 #: /tmp/cache/i18n/users.signup.html.php:405
-#: src/classes/Guest/ViewsController.php:290
+#: src/classes/Guest/ViewsController.php:319
 msgid "Terms and conditions"
 msgstr ""
 
@@ -3436,32 +3436,32 @@ msgstr ""
 msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:88
+#: /tmp/cache/i18n/layout.html.php:92
 #, php-format
 msgid "%s | SmileAgile: team morale for Scrum Masters"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:96
+#: /tmp/cache/i18n/layout.html.php:100
 msgid "SmileAgile: keep a pulse on your agile team's happiness"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:109 /tmp/cache/i18n/vote.html.php:236
+#: /tmp/cache/i18n/layout.html.php:113 /tmp/cache/i18n/vote.html.php:236
 msgid ""
 "SmileAgile is a simple, anonymous tool for Scrum Masters: the team morale, "
 "sprint after sprint, and better retrospectives."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:264
+#: /tmp/cache/i18n/layout.html.php:268
 msgid ""
 "This website requires a browser ES6 compatible, it's about time for an "
 "upgrade!"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:297 /tmp/cache/i18n/layout.html.php:299
+#: /tmp/cache/i18n/layout.html.php:301 /tmp/cache/i18n/layout.html.php:303
 msgid "SmileAgile.io: Home"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:369
+#: /tmp/cache/i18n/layout.html.php:373
 #: /tmp/cache/i18n/teams.comments.html.php:120
 #: /tmp/cache/i18n/teams.html.php:488 /tmp/cache/i18n/teams.morale.html.php:91
 #: /tmp/cache/i18n/user.profile.html.php:1031
@@ -3469,88 +3469,88 @@ msgstr ""
 msgid "My teams"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:382
+#: /tmp/cache/i18n/layout.html.php:386
 #: /tmp/cache/i18n/organizations.html.php:114
 #: /tmp/cache/i18n/organizations.morale.html.php:142
 #: src/classes/Organizations/ViewsController.php:72
 msgid "My departments"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:395 /tmp/cache/i18n/users.html.php:89
+#: /tmp/cache/i18n/layout.html.php:399 /tmp/cache/i18n/users.html.php:89
 msgid "Users"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:410
+#: /tmp/cache/i18n/layout.html.php:414
 msgid "Theme"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:415
+#: /tmp/cache/i18n/layout.html.php:419
 msgid "Light"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:420
+#: /tmp/cache/i18n/layout.html.php:424
 msgid "Dark"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:425
+#: /tmp/cache/i18n/layout.html.php:429
 msgid "System"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:430
+#: /tmp/cache/i18n/layout.html.php:434
 msgid "System: follow your device's setting"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:485
+#: /tmp/cache/i18n/layout.html.php:489
 msgid "Log out"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:522
+#: /tmp/cache/i18n/layout.html.php:526
 msgid "Maintenance"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:527
+#: /tmp/cache/i18n/layout.html.php:531
 msgid ""
 "A maintenance is on its way. The service is in read only mode so you should "
 "not loose any data."
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:616
+#: /tmp/cache/i18n/layout.html.php:620
 msgid "German"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:621 /tmp/cache/i18n/user.html.php:583
+#: /tmp/cache/i18n/layout.html.php:625 /tmp/cache/i18n/user.html.php:583
 #: /tmp/cache/i18n/user.profile.html.php:381
 #: /tmp/cache/i18n/users.signup.html.php:336
 msgid "English"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:626
+#: /tmp/cache/i18n/layout.html.php:630
 msgid "Spanish"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:631 /tmp/cache/i18n/user.html.php:581
+#: /tmp/cache/i18n/layout.html.php:635 /tmp/cache/i18n/user.html.php:581
 #: /tmp/cache/i18n/user.profile.html.php:389
 #: /tmp/cache/i18n/users.signup.html.php:344
 msgid "French"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:636
+#: /tmp/cache/i18n/layout.html.php:640
 msgid "Hindi"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:641
+#: /tmp/cache/i18n/layout.html.php:645
 msgid "Russian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:646
+#: /tmp/cache/i18n/layout.html.php:650
 msgid "Serbian"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:651
+#: /tmp/cache/i18n/layout.html.php:655
 msgid "Telugu"
 msgstr ""
 
-#: /tmp/cache/i18n/layout.html.php:664 /tmp/cache/i18n/user.html.php:577
+#: /tmp/cache/i18n/layout.html.php:668 /tmp/cache/i18n/user.html.php:577
 #: /tmp/cache/i18n/user.profile.html.php:369
 #: /tmp/cache/i18n/users.signup.html.php:321
 msgid "Language"
@@ -5659,104 +5659,104 @@ msgstr ""
 msgid "Departments Administrator"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277
+#: src/classes/Core/Locale.php:289
 msgid "January"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277
+#: src/classes/Core/Locale.php:289
 msgid "February"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277
+#: src/classes/Core/Locale.php:289
 msgid "March"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277
+#: src/classes/Core/Locale.php:289
 msgid "April"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277 src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:289 src/classes/Core/Locale.php:312
 msgid "May"
 msgstr ""
 
-#: src/classes/Core/Locale.php:277
+#: src/classes/Core/Locale.php:289
 msgid "June"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "July"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "August"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "September"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "October"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "November"
 msgstr ""
 
-#: src/classes/Core/Locale.php:278
+#: src/classes/Core/Locale.php:290
 msgid "December"
 msgstr ""
 
-#: src/classes/Core/Locale.php:282
+#: src/classes/Core/Locale.php:294
 #, php-format
 msgid "%1$s %2$d, %3$d"
 msgstr ""
 
-#: src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:312
 msgid "Jan"
 msgstr ""
 
-#: src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:312
 msgid "Feb"
 msgstr ""
 
-#: src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:312
 msgid "Mar"
 msgstr ""
 
-#: src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:312
 msgid "Apr"
 msgstr ""
 
-#: src/classes/Core/Locale.php:300
+#: src/classes/Core/Locale.php:312
 msgid "Jun"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Jul"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Aug"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Sep"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Oct"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Nov"
 msgstr ""
 
-#: src/classes/Core/Locale.php:301
+#: src/classes/Core/Locale.php:313
 msgid "Dec"
 msgstr ""
 
-#: src/classes/Core/Locale.php:305
+#: src/classes/Core/Locale.php:317
 #, php-format
 msgid "%1$s %2$d"
 msgstr ""

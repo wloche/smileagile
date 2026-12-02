@@ -202,6 +202,35 @@ class ViewsController extends \Core\Controller\Views
     }
 
     /**
+     * The documentation in full, for the AI agents (https://llmstxt.org): the guides in Markdown, one after the other
+     * (Guides, the MCP server's resources); in English whatever the visitor's language, its addresses the one it's
+     * reached at. The privacy policy and the terms linked only
+     *
+     * @param Request  $request
+     * @param Response $response
+     * @param array    $args
+     *
+     * @return Response
+     */
+    public function llmsFullTxt(Request $request, Response $response, array $args): Response
+    {
+        \Core\Locale::reset();
+        $host = \Core\Request::baseUrl($request);
+        $guides = new Guides($this->getModule('view'));
+
+        $parts = [
+            "# SmileAgile: the documentation in full\n\n> " . \Core\Product::SUMMARY . "\n\n"
+            . "Its index: $host/llms.txt. The privacy policy: $host/views/guest/privacy; the terms of use: $host/views/guest/terms.\n",
+        ];
+        foreach (array_keys(Guides::PAGES) as $name) {
+            $parts[] = $guides->markdown($name, $host);
+        }
+        $response->getBody()->write(implode("\n---\n\n", $parts));
+
+        return $response->withHeader('Content-Type', 'text/markdown; charset=utf-8');
+    }
+
+    /**
      * The contacts for the vulnerability reports (RFC 9116): the security address, as the privacy policy, whose Security
      * section is the policy
      *
