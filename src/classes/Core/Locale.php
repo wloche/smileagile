@@ -167,15 +167,18 @@ class Locale
     }
 
     /**
-     * Back to the default locale, English, whatever the request set before (f.e. its language's cookie): gettext then
-     * returns the strings as written. {@see setLocale()} leaves a locale already set as it is when asked the default
+     * Back to the default locale, English, whatever was set before: gettext then returns the strings as written. The
+     * locale is the process's (putenv(), setlocale()): an Apache process keeps it from one request to the next, a
+     * request without a language (no cookie, parameter nor header) would otherwise get the previous one's. UTF-8 kept
+     * for the locale-aware functions (f.e. basename()) when the system has it
      */
-    public static function reset(): void
+    public static function reset(): string
     {
-        putenv('LC_ALL=C');
+        $locale = setlocale(LC_ALL, 'C.UTF-8', 'C.utf8', 'C') ?: 'C';
+        putenv("LC_ALL=$locale");
         putenv('LANGUAGE');
-        setlocale(LC_ALL, 'C');
-        self::$locale = self::DEFAULT_LOCALE;
+
+        return self::$locale = self::DEFAULT_LOCALE;
     }
 
     /**
@@ -190,8 +193,8 @@ class Locale
     public static function setLocale(array $locales): string
     {
         if (!count($locales)) {
-            //--- no locales provided (XHR queries?)
-            return self::$locale = self::DEFAULT_LOCALE;
+            //--- No language asked (no cookie, parameter nor header: f.e. curl, an agent): the default, a previous one undone
+            return self::reset();
         }
 
         $localesPath = self::getPath();
@@ -200,9 +203,9 @@ class Locale
         $missing = [];
         foreach ($locales as $locale) {
             if ($locale === self::DEFAULT_LOCALE) {
-                //--- Default locale: nothing to apply
+                //--- The default locale: a previous one undone
                 self::traceMissing($missing);
-                return self::$locale = $locale;
+                return self::reset();
             }
 
             $language = self::getLanguage($locale);
@@ -232,9 +235,9 @@ class Locale
             $missing[$language] = true;
         }
 
-        //--- No match: back to the default
+        //--- No match: back to the default, a previous one undone
         self::traceMissing($missing);
-        return self::$locale = self::DEFAULT_LOCALE;
+        return self::reset();
     }
 
     /**
