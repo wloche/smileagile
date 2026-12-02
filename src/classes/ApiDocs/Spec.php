@@ -36,7 +36,7 @@ use Psr\Log\LoggerInterface;
     security: [['bearerAuth' => []], ['cookieAuth' => []]],
 )]
 #[OA\Info(
-    version: '0.0.0',
+    version: Env::VERSION,
     description: \Core\Product::SUMMARY . "\n\n" . <<<'MD'
         Its REST API: the teams, their surveys and the votes, the departments, the users and the administration, as the
         web app uses them.
@@ -99,7 +99,7 @@ use Psr\Log\LoggerInterface;
             properties: [
                 new OA\Property(property: 'app', type: 'object', properties: [
                     new OA\Property(property: 'name', type: 'string'),
-                    new OA\Property(property: 'version', type: 'string', example: '1.10.1'),
+                    new OA\Property(property: 'version', type: 'string', example: Env::VERSION),
                     new OA\Property(property: 'message', type: 'string'),
                     new OA\Property(property: 'success', type: 'boolean'),
                 ]),
@@ -184,7 +184,6 @@ class Spec
             throw new \RuntimeException('No OpenAPI description generated');
         }
 
-        $openapi->info->version = Env::getVersion();
         $openapi->servers = [new \OpenApi\Annotations\Server(['url' => $server])];
         if (!$full) {
             self::withoutServerOnly($openapi);
