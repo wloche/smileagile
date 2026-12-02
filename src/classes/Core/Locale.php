@@ -167,6 +167,18 @@ class Locale
     }
 
     /**
+     * Back to the default locale, English, whatever the request set before (f.e. its language's cookie): gettext then
+     * returns the strings as written. {@see setLocale()} leaves a locale already set as it is when asked the default
+     */
+    public static function reset(): void
+    {
+        putenv('LC_ALL=C');
+        putenv('LANGUAGE');
+        setlocale(LC_ALL, 'C');
+        self::$locale = self::DEFAULT_LOCALE;
+    }
+
+    /**
      * Set a locale from a prioritized list
      *
      * @param string[] $locales Prioritized locales

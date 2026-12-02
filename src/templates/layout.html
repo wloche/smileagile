@@ -1,3 +1,5 @@
+{#- content_only: the page's content alone, its own variables set (the machines' Markdown of a guide: Guest\Guides) -#}
+{%- if content_only ?? false -%}{{ block('content') }}{%- else -%}
 <!DOCTYPE html>
 {#- The theme: the user's choice (the theme cookie), else the system's (data-theme-system, light without JavaScript) -#}
 <html lang="{{ currentLocale() }}" data-theme="{{ getTheme() ?: 'light' }}"{% if not getTheme() %} data-theme-system{% endif %}>
@@ -366,3 +368,4 @@ if (window.addEventListener) {
 
 </body>
 </html>
+{%- endif -%}

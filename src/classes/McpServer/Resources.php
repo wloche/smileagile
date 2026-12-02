@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace McpServer;
 
 use Core\Settings;
-use League\HTMLToMarkdown\HtmlConverter;
 use Mcp\Server\Exception\ResourceNotFoundException;
 use Mcp\Schema\Annotations;
 use Mcp\Schema\Enum\Role;
@@ -34,27 +33,8 @@ class Resources
     /** URI template of a team's chart */
     public const string CHART_URI = 'smileagile://teams/{team_id}/chart.png';
 
-    /** @var array<string, array{template: string, path: string, title: string, description: string}> Documentation pages, by URI */
-    public const array DOCUMENTATION = [
-        'smileagile://docs/documentation' => [
-            'template'    => 'guest.documentation.html',
-            'path'        => '/views/guest/documentation',
-            'title'       => 'SmileAgile documentation',
-            'description' => 'How SmileAgile works: teams, surveys, votes, charts, comments, organizations.',
-        ],
-        'smileagile://docs/scrum-master-step-by-step' => [
-            'template'    => 'guest.sm-step-by-step.html',
-            'path'        => '/views/guest/documentation/ScrumMaster-StepByStep',
-            'title'       => 'Scrum Master step by step',
-            'description' => 'The Scrum Master guide, step by step: sign up, create a team, create, share and close a survey, read the results.',
-        ],
-        'smileagile://docs/mcp-step-by-step' => [
-            'template'    => 'guest.mcp-step-by-step.html',
-            'path'        => '/views/guest/documentation/MCP-StepByStep',
-            'title'       => 'AI assistants (MCP) step by step',
-            'description' => 'Connecting an AI assistant to SmileAgile: tokens, Claude Code, Cursor, claude.ai, what to ask, privacy, troubleshooting.',
-        ],
-    ];
+    /** The documentation's guides (Guest\Guides), by name: smileagile://docs/{name} */
+    public const string DOCUMENTATION_URI = 'smileagile://docs/';
 
 
     /**
@@ -85,11 +65,11 @@ class Resources
             new Annotations([Role::User, Role::Assistant], 0.5)
         );
 
-        foreach (self::DOCUMENTATION as $uri => $page) {
+        foreach (\Guest\Guides::PAGES as $name => $page) {
             $builder->addResource(
-                fn (): array => $this->documentation($uri),
-                $uri,
-                basename($uri),
+                fn (): array => $this->documentation($name),
+                self::DOCUMENTATION_URI . $name,
+                $name,
                 $page['title'],
                 $page['description'],
                 'text/markdown',
@@ -128,41 +108,17 @@ class Resources
     }
 
     /**
-     * A documentation page, in Markdown
+     * A documentation's guide, in Markdown (Guest\Guides), its addresses the production's
      *
-     * @param string $uri One of {@see DOCUMENTATION}
+     * @param string $name One of {@see \Guest\Guides::PAGES}
      *
      * @return array{text: string, mimeType: string}
      */
-    public function documentation(string $uri): array
+    public function documentation(string $name): array
     {
-        $page = self::DOCUMENTATION[$uri];
         $host = 'https://' . Settings::getInstance()->host->domain_name;
-        $html = $this->view->fetchBlock($page['template'], 'content', ['page_title' => $page['title'], 'mcp_url' => $host . '/mcp']);
 
-        $html = preg_replace(
-            [
-                '#<article\b[^>]*\bclass="panel\b.*?</article>#is',                 // The page's navigation
-                '#<nav\b.*?</nav>#is',                                              // Its table of contents
-                '#<i\b[^>]*\bclass="[^"]*\bfa-([a-z0-9-]+)[^"]*"[^>]*>\s*</i>#i', // Icons: their name, f.e. [chart-line]
-                '#<a\b(?![^>]*\bhref=)[^>]*>(.*?)</a>#is',                       // Buttons without a link: their text
-                '#\b(src|href)="/(?!/)#i',                                       // Relative URLs: on the site
-            ],
-            ['', '', '[$1]', '$1', '$1="' . $host . '/'],
-            $html
-        );
-
-        $converter = new HtmlConverter(['strip_tags' => true, 'remove_nodes' => 'script style', 'hard_break' => true]);
-        $markdown = preg_replace(
-            ['/\\\\\[([a-z0-9-]+)\\\\\]/', "/[ \t]+\n/", "/\n{3,}/", '/^[ \t]+/m'], // The icons' brackets, escaped by the converter
-            ['[$1]', "\n", "\n\n", ''],
-            $converter->convert($html)
-        );
-        $markdown = trim($markdown);
-
-        $source = $host . $page['path'];
-
-        return ['text' => "# {$page['title']}\n\nSource: $source\n\n$markdown\n", 'mimeType' => 'text/markdown'];
+        return ['text' => (new \Guest\Guides($this->view))->markdown($name, $host), 'mimeType' => 'text/markdown'];
     }
 
 }

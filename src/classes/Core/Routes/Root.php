@@ -37,6 +37,9 @@ class Root extends Abstracts
         /* @uses GuestViewsController::llmsTxt() */
         $group->get('/llms.txt', GuestViewsController::class . ':llmsTxt')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        /* @uses GuestViewsController::llmsFullTxt() */
+        $group->get('/llms-full.txt', GuestViewsController::class . ':llmsFullTxt')
+            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::securityTxt() */
         $group->get('/.well-known/security.txt', GuestViewsController::class . ':securityTxt')
             ->setArgument('permission', Acl::PRIVILEGE_GUEST);

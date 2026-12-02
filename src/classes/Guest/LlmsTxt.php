@@ -16,7 +16,8 @@ namespace Guest;
  * machine-readable parts are (the MCP server, the skills, the REST API's OpenAPI description) and its documentation.
  * Markdown, in English, its links absolute (the address it's reached at, as the sitemap)
  *
- * A new documentation page gets its entry here (LlmsTxtTest checks each guide is listed)
+ * A new documentation page gets its entry here (LlmsTxtTest checks each guide is listed), and in Guides (the guides in
+ * full, the MCP server's resources)
  *
  * @package Guest
  */
@@ -57,6 +58,7 @@ class LlmsTxt
             ['/views/guest/documentation', 'Documentation', 'How SmileAgile works for the voters, the Scrum Masters and their departments; the anonymity; the roles'],
             ['/views/guest/documentation/ScrumMaster-StepByStep', 'Scrum Master, step by step', 'Signing up, creating a team, running its first survey, reading the results'],
             ['/views/guest/faq', 'FAQ', 'The short answers: anonymity, languages, pricing'],
+            ['/llms-full.txt', 'The documentation in full', 'The guides, in Markdown, in one file'],
         ],
         'Optional' => [
             ['/views/guest/privacy', 'Privacy policy', 'What is stored, the anonymity of the votes, the security contacts'],

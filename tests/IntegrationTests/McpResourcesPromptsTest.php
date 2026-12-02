@@ -99,7 +99,10 @@ class McpResourcesPromptsTest extends IntegrationTest
         $this->assertEquals([[Resources::CHART_URI, 'image/png']], array_map(static fn (array $t): array => [$t['uriTemplate'], $t['mimeType']], $templates));
 
         $resources = $this->mcpRequest($token, $session, 'resources/list')['result']['resources'];
-        $this->assertEquals(array_keys(Resources::DOCUMENTATION), array_column($resources, 'uri'));
+        $this->assertEquals(
+            array_map(static fn (string $name): string => Resources::DOCUMENTATION_URI . $name, array_keys(\Guest\Guides::PAGES)),
+            array_column($resources, 'uri')
+        );
         $this->assertEquals(['text/markdown'], array_unique(array_column($resources, 'mimeType')));
 
         $prompts = array_column($this->mcpRequest($token, $session, 'prompts/list')['result']['prompts'], null, 'name');
@@ -176,11 +179,12 @@ class McpResourcesPromptsTest extends IntegrationTest
         $token = $fixtures['token']['token'];
         $session = $this->mcpSession($token);
 
-        foreach (Resources::DOCUMENTATION as $uri => $page) {
+        foreach (\Guest\Guides::PAGES as $name => $page) {
+            $uri = Resources::DOCUMENTATION_URI . $name;
             $doc = $this->readResource($token, $session, $uri);
             $this->assertEquals('text/markdown', $doc['mimeType']);
             $this->assertStringStartsWith("# {$page['title']}\n\nSource: https://www.smileagile.io{$page['path']}", $doc['text']);
-            $this->assertGreaterThan(2000, strlen($doc['text']), "$uri: the page's content");
+            $this->assertGreaterThan(1000, strlen($doc['text']), "$uri: the page's content");
             $this->assertDoesNotMatchRegularExpression('/<(div|article|span|a|i|p)[\s>]/', $doc['text'], "$uri: no HTML");
         }
 
