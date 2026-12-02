@@ -515,15 +515,30 @@ eb logs --all
 ```
 
 ### 2.8 Check the instance
-**Shell with Session Manager** (no SSH key needed). The instance role needs the Session Manager policy, once:
+**A terminal on the instance, with Session Manager** (no SSH key, no port open). Once:
+- on the Mac, the Session Manager plugin: `brew install --cask session-manager-plugin` (step 0.1)
+- the instance role, the Session Manager policy:
+  ```bash
+  aws iam attach-role-policy --role-name aws-elasticbeanstalk-ec2-role --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+  ```
+
+Then, signed in (`aws login`), the running instance's ID (it changes when the environment replaces its instance; also in `eb health`, or the folder name of `eb logs --all`):
 ```bash
-aws iam attach-role-policy --role-name aws-elasticbeanstalk-ec2-role --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+aws ec2 describe-instances --filters "Name=tag:elasticbeanstalk:environment-name,Values=Smileagile-prod-env" "Name=instance-state-name,Values=running" --query "Reservations[].Instances[].InstanceId" --output text
 ```
-Then, with the instance ID from step 1.2:
 ```bash
 aws ssm start-session --target <instance-id>
 ```
-(Alternative: `eb ssh`, if the environment has an EC2 key pair: it opens port 22 for its session only, see 12.1.)
+`exit` closes it. `TargetNotConnected`: the instance role without the policy above (a few minutes after attaching it). `AccessDenied`: the user can't start a session (`ssm:StartSession`): an administrator's credentials. `eb ssh` needs the environment's EC2 key pair (`aws-eb`) in `~/.ssh` (`The EB CLI cannot find your SSH key file`): Session Manager instead.
+
+**The database, from the instance** (the MySQL client, `mariadb1011`, is installed by `.ebextensions/20_database.config`). Its settings are the environment's properties (step 2.6): read with `get-config`, the password never typed nor shown (`MYSQL_PWD`, not `-p<password>`, visible in the process list):
+```bash
+cfg() { sudo /opt/elasticbeanstalk/bin/get-config environment -k "$1"; }
+```
+```bash
+MYSQL_PWD="$(cfg RDS_PASSWORD)" mysql -h "$(cfg RDS_HOSTNAME)" -P "$(cfg RDS_PORT)" -u "$(cfg RDS_USERNAME)" team_happiness -e "SELECT * FROM setting\G"
+```
+Without `-e`, an interactive `mysql>` prompt; `\G` ends a query with one column per line (f.e. a client's redirect URIs: `SELECT client_id, name, redirect_uris, created_ip, created_on FROM oauth_client ORDER BY created_on DESC LIMIT 3\G`). The production data: read before changing anything, and a snapshot first for a change (step 0.1b, 3).
 
 On the instance:
 ```bash
