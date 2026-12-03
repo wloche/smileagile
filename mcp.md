@@ -157,7 +157,7 @@ For the clients that can't take a personal access token, f.e. the web connectors
 |---|---|
 | `GET /.well-known/oauth-protected-resource[/mcp]` | Protected resource metadata (RFC 9728): the resource `…/mcp`, its authorization server, the scopes `read` and `write` |
 | `GET /.well-known/oauth-authorization-server` | Authorization server metadata (RFC 8414) |
-| `POST /oauth/register` | Dynamic client registration (RFC 7591): public clients only (`token_endpoint_auth_method: none`), 1 to 10 redirect URIs (the Gemini app's connector registers 6), https or http on the loopback, no fragment. 20 per IP and per hour; from Anthropic's range, 500 an hour for the whole range (below). The clients never used removed after a week |
+| `POST /oauth/register` | Dynamic client registration (RFC 7591): public clients (`token_endpoint_auth_method: none`), or with a secret when the client asks for one (`client_secret_basic`, `client_secret_post`: the Gemini app's connector, since the discovery announces them), returned once in the response (`client_secret`, `client_secret_expires_at: 0`), stored hashed; 1 to 10 redirect URIs (the Gemini app's connector registers 6), https or http on the loopback, no fragment. 20 per IP and per hour; from Anthropic's range, 500 an hour for the whole range (below). The clients never used removed after a week |
 | `GET /oauth/authorize` | Login, then the consent page; `POST`: the user's answer |
 | `POST /oauth/token` | The authorization code (with its PKCE verifier) or a refresh token, for tokens; a confidential client's secret (below) in HTTP Basic or the body |
 
@@ -189,6 +189,7 @@ Database version 26 (`upgrade-00026.sql`): `oauth_client.client_id` and `api_tok
 - PKCE optional for it (Gemini Enterprise's checkbox), `S256` only when sent; still required for the public clients
 - Each user still logs in and allows the access (the consent page), as with the other clients
 - A new secret (the users page): the previous one refused at once, the users still connected. Deleted: its users disconnected (their consents and tokens with it). Never removed as unused (created before anyone's consent)
+- A client registered dynamically with a secret (`/oauth/register`, above) is confidential too (its secret checked, PKCE optional), but not an administrator's: not on the users page, removed when unused as the public ones. An administrator's client: a secret and no `created_ip` (`ClientRepository::ADMINISTERED`)
 - Tested locally (`OAuthConfidentialClientTest`), not with a Gemini Enterprise tenant yet
 
 **Secrets**, environment variables mandatory in production (`OAuth\Keys`); without them, the OAuth endpoints and OAuth access tokens fail, the personal access tokens keep working:
@@ -198,7 +199,7 @@ Database version 26 (`upgrade-00026.sql`): `oauth_client.client_id` and `api_tok
 Outside production, without them: a key generated once in the system temp folder (`smileagile-oauth-dev.key`) and a fixed encryption key.
 
 **Security review** (acceptance criteria of #926):
-- Public clients, no secret to leak, PKCE required, `S256` only (league's default `plain` refused); the confidential ones created by an administrator only, their secret hashed and shown once, PKCE optional for them (above); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252; `127.0.0.1` and `[::1]` by league, `localhost` registered without a port by `Client::allowLocalhostPort`, as in Claude Code's metadata document); an unknown client or redirect URI gets an error page, never a redirect.
+- Public clients, no secret to leak, PKCE required, `S256` only (league's default `plain` refused); the confidential ones created by an administrator, or registered asking for a secret, their secret hashed and shown once, PKCE optional for them (above); redirect URIs registered, then matched exactly (loopback: any port, RFC 8252; `127.0.0.1` and `[::1]` by league, `localhost` registered without a port by `Client::allowLocalhostPort`, as in Claude Code's metadata document); an unknown client or redirect URI gets an error page, never a redirect.
 - Anyone can register a client, with any name: the consent page shows the **host it redirects to**, and the name is escaped (outside the `trans` tag, which doesn't escape).
 - Consent: the answer is a `POST` with a token binding the user, the request's parameters and the time (HMAC, 10 minutes), on top of the `SameSite=strict` cookie (CSRF); the page can't be framed (`X-Frame-Options: DENY`). The user needs the same roles as for `/mcp` (`TEAMS.OWNER` or `ORGANIZATIONS.OWNER`).
 - The login cookie is checked as the JWT middleware does (signature, expiry), plus its issuer.

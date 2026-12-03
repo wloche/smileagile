@@ -50,6 +50,8 @@ class Controller extends \Core\Controller
     /** Redirect URIs per client: the Gemini app's connector registers 6 (Google's relay: its sandbox, test and production
      *  callbacks, each under /r/ and /a/) */
     public const int MAX_REDIRECT_URIS = 10;
+    /** The token endpoint's client authentications: none (public), the secret in HTTP Basic or in the body */
+    public const array TOKEN_AUTH_METHODS = ['none', 'client_secret_basic', 'client_secret_post'];
     /** Length of a client name (`api_token.name`) */
     public const int MAX_NAME_LENGTH = 100;
     /** Seconds to answer the consent page */
@@ -102,7 +104,7 @@ class Controller extends \Core\Controller
             'response_modes_supported'                       => ['query'],
             'grant_types_supported'                          => ['authorization_code', 'refresh_token'],
             //--- none: the public clients; a secret: the confidential ones, created by an administrator
-            'token_endpoint_auth_methods_supported'          => ['none', 'client_secret_basic', 'client_secret_post'],
+            'token_endpoint_auth_methods_supported'          => self::TOKEN_AUTH_METHODS,
             'code_challenge_methods_supported'               => ['S256'],
             'client_id_metadata_document_supported'          => true,
             'authorization_response_iss_parameter_supported' => true,
@@ -138,10 +140,10 @@ class Controller extends \Core\Controller
             }
         }
 
-        //--- Public clients: no secret
+        //--- Public clients (no secret), or a secret when the client asks for one (the discovery announces them)
         $authMethod = $body['token_endpoint_auth_method'] ?? 'none';
-        if ($authMethod !== 'none') {
-            return self::registrationError($response, 'invalid_client_metadata', 'Only public clients: "token_endpoint_auth_method" must be "none"');
+        if (!in_array($authMethod, self::TOKEN_AUTH_METHODS, true)) {
+            return self::registrationError($response, 'invalid_client_metadata', '"token_endpoint_auth_method": ' . implode(', ', self::TOKEN_AUTH_METHODS));
         }
         $grantTypes = $body['grant_types'] ?? ['authorization_code', 'refresh_token'];
         if (!is_array($grantTypes) || array_diff($grantTypes, ['authorization_code', 'refresh_token'])) {
@@ -168,17 +170,22 @@ class Controller extends \Core\Controller
                 ->withHeader('Retry-After', '3600');
         }
 
-        $clientId = $clients->create($name, $uris, $ip);
+        $client = $clients->register($name, $uris, (string) $ip, $authMethod !== 'none');
 
+        //--- The secret in this response only (RFC 7591), it doesn't expire
         return self::json($response, [
-            'client_id'                  => $clientId,
+            'client_id'                  => $client['client_id'],
             'client_id_issued_at'        => time(),
+        ] + ($client['client_secret'] === null ? [] : [
+            'client_secret'              => $client['client_secret'],
+            'client_secret_expires_at'   => 0,
+        ]) + [
             'client_name'                => $name,
             'redirect_uris'              => array_values($uris),
             'grant_types'                => ['authorization_code', 'refresh_token'],
             'response_types'             => ['code'],
-            'token_endpoint_auth_method' => 'none',
-        ], 201);
+            'token_endpoint_auth_method' => $authMethod,
+        ], 201)->withHeader('Cache-Control', 'no-store');
     }
 
     /**

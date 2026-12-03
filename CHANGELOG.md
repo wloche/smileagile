@@ -16,8 +16,8 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.11.x] - 2026-12-02
-Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95)
+## [1.11.x] - 2026-12-03
+Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
 > - [#1297]: Epic: the REST API, described in OpenAPI
 
 ### Added
@@ -36,6 +36,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1260]: MCP OAuth: the Gemini app's connector can register: up to 10 redirect URIs per client (it registers 6, refused above 5 so far) | testing, MCP
 - [#1309]: API: the reference page's health example shows the app's version; `openapi.yaml` served as YAML; the deploy user allowed to upload a large release | bug, API, DevOps
 - [#1316]: Users page, OAuth clients: the secret's notice gone with its client's deletion | bug, UI
+- [#1320]: MCP OAuth: a client registering with a secret gets one: the Gemini app's connector registers again | bug, MCP
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
@@ -1007,8 +1008,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.11.2...HEAD
-[1.11.x]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...v1.11.2
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.11.3...HEAD
+[1.11.x]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...v1.11.3
 [1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.1
 [1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
 [1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
@@ -1086,6 +1087,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1318]: https://github.com/wloche/team_happiness_service/issues/1318
+[#1316]: https://github.com/wloche/team_happiness_service/issues/1316
 [#1313]: https://github.com/wloche/team_happiness_service/issues/1313
 [#1309]: https://github.com/wloche/team_happiness_service/issues/1309
 [#1305]: https://github.com/wloche/team_happiness_service/issues/1305

@@ -23,7 +23,7 @@ use Tests\Core\IntegrationTest;
  * A confidential OAuth client (Admin\OAuthClientsController), as Gemini Enterprise's: created by a site administrator,
  * its secret shown once; the authorization code without PKCE (with it too), the token endpoint checking the secret in
  * HTTP Basic or in the body (without it: invalid_request, a wrong one: invalid_client); its secret rotated, the previous one refused; deleted, its users disconnected; never
- * removed as unused. The public clients unchanged (OAuthTest)
+ * removed as unused. A client registered dynamically with a secret, as the Gemini app's. The public clients unchanged (OAuthTest)
  *
  * Fixtures: the clients named after this class, deleted at the end with their consents and tokens
  *
@@ -197,6 +197,48 @@ class OAuthConfidentialClientTest extends IntegrationTest
         $stmt = $db->prepare('select count(*) from oauth_client where client_id = :id');
         $stmt->execute(['id' => str_repeat('c', 32)]);
         $this->assertSame(1, (int) $stmt->fetchColumn());
+    }
+
+    /**
+     * Registered dynamically with a secret (the Gemini app's connector): the secret in the response only, checked at
+     * the token endpoint; not an administrator's client (not listed, no rotation nor deletion there), removed when unused
+     */
+    #[Test]
+    public function registeredWithASecret(): void
+    {
+        $register = fn(string $method): ResponseInterface => self::guest()->post('/oauth/register', ['json' => [
+            'client_name' => self::NAME . " registered $method", 'redirect_uris' => [self::REDIRECT_URI], 'token_endpoint_auth_method' => $method,
+        ]]);
+        $response = $register('client_secret_basic');
+        $this->assertSame(201, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame('no-store', $response->getHeaderLine('Cache-Control'));
+        $client = (array) json_decode((string) $response->getBody(), true);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $client['client_secret'] ?? '');
+        $this->assertSame(0, $client['client_secret_expires_at'] ?? null);
+        $this->assertSame('client_secret_basic', $client['token_endpoint_auth_method']);
+
+        //--- Its secret at the token endpoint, PKCE optional; a wrong one refused
+        $code = $this->authorize($client);
+        $wrong = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $code, 'redirect_uri' => self::REDIRECT_URI], ['auth' => [$client['client_id'], str_repeat('0', 64)]]);
+        $this->assertSame(401, $wrong['status'], 'A wrong secret');
+        $tokens = $this->tokenRequest(['grant_type' => 'authorization_code', 'code' => $this->authorize($client), 'redirect_uri' => self::REDIRECT_URI], ['auth' => [$client['client_id'], $client['client_secret']]]);
+        $this->assertSame(200, $tokens['status'], (string) json_encode($tokens['body']));
+
+        //--- Not an administrator's client
+        $this->assertStringNotContainsString($client['client_id'], (string) $this->getHttp()->get(self::URI)->getBody(), 'Not listed');
+        $this->assertSame(404, $this->getHttp()->post(self::URI . "/{$client['client_id']}/secret", ['http_errors' => false])->getStatusCode(), 'No rotation');
+        $this->assertSame(404, $this->getHttp()->delete(self::URI . "/{$client['client_id']}", ['http_errors' => false])->getStatusCode(), 'No deletion');
+
+        //--- In the body too; removed when unused, as the public clients (the first one kept: its consent)
+        $post = (array) json_decode((string) $register('client_secret_post')->getBody(), true);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $post['client_secret'] ?? '');
+        $db = Env::getDb();
+        $db->prepare('update oauth_client set created_on = NOW() - INTERVAL 30 DAY where client_id in (:post, :basic)')
+            ->execute(['post' => $post['client_id'], 'basic' => $client['client_id']]);
+        (new ClientRepository($db))->deleteUnused();
+        $stmt = $db->prepare('select client_id from oauth_client where client_id in (:post, :basic)');
+        $stmt->execute(['post' => $post['client_id'], 'basic' => $client['client_id']]);
+        $this->assertSame([$client['client_id']], $stmt->fetchAll(\PDO::FETCH_COLUMN));
     }
 
     /**
