@@ -43,7 +43,7 @@ class LlmsTxt
     private const array SECTIONS = [
         'MCP server' => [
             ['/mcp', 'MCP server', 'Streamable HTTP. Sign in with OAuth (discovery: `/.well-known/oauth-protected-resource/mcp`; a Client ID Metadata Document, or a dynamic registration) or with a personal access token (`Authorization: Bearer`, created in My Profile). Tools: the teams, the departments, the surveys, their aggregated results and comments, the morale trends; with a write access, creating, closing and reopening a survey, publishing a team\'s chart link'],
-            ['/views/guest/documentation/MCP-StepByStep', 'AI assistants (MCP), step by step', 'Connecting Claude, ChatGPT, Cursor, Gemini (Antigravity)...: the access, what to ask, the privacy, the troubleshooting'],
+            ['/views/guest/documentation/MCP-StepByStep', 'AI assistants (MCP), step by step', 'Connecting Claude, ChatGPT, Cursor, Gemini (the app, Antigravity)...: the access, what to ask, the privacy, the troubleshooting'],
         ],
         'Skills' => [
             ['/skills.zip', 'Agent skills', 'Four skills in a zip, on the MCP server\'s data: a retrospective\'s script, SMART action items, the tensions nobody names, and the tools\' orchestration'],
