@@ -41,8 +41,9 @@ troubleshooting
     ['elephants-in-the-room-detector', skill_elephants|trim]
 ] %}
 {% set other_assistants %}{% trans "Other AI assistants" %}{% endset %}
+{#- A tab per assistant, its clients under it (a heading each, keeping their anchors) -#}
 {% set assistants = [
-    ['install-claude-code', 'Claude Code'], ['install-claude-ai', 'claude.ai, Claude Desktop'], ['install-others', other_assistants|trim]
+    ['install-claude', 'Claude'], ['install-gemini', 'Gemini'], ['install-others', other_assistants|trim]
 ] %}
 {#- The copy buttons' labels (guest.documentation.js) -#}
 {% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
@@ -136,22 +137,29 @@ troubleshooting
                 </ul>
             </nav>
 
-            <div class="docs-tab-pane" id="install-claude-code" role="tabpanel">
-                <h3 class="is-sr-only">Claude Code</h3>
+            <div class="docs-tab-pane" id="install-claude" role="tabpanel">
+                <h3 class="is-sr-only">Claude</h3>
+                <h4 class="title is-5" id="install-claude-code">Claude Code</h4>
                 <p>{% trans "In a terminal: download the skills and unzip them in your skills folder, for all your projects:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>curl -L -o smileagile-skills.zip {{ skills_url }}
 unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
                 <p>{% trans "For one project only, unzip them in its .claude/skills folder instead. A new Claude Code session picks them up." %}</p>
-            </div>
-
-            <div class="docs-tab-pane" id="install-claude-ai" role="tabpanel">
-                <h3 class="is-sr-only">claude.ai, Claude Desktop</h3>
+                <h4 class="title is-5" id="install-claude-ai">claude.ai, Claude Desktop</h4>
                 <ol>
                     <li>{% trans "Download the skills one at a time (above): Claude takes one skill per zip." %}</li>
                     <li>{% trans "In Claude: Settings, Capabilities, Skills, Upload skill, then choose a skill's zip. Do it for each skill." %}</li>
                     <li>{% trans "Turn the skills on. If Claude asks for it, turn on code execution too, on the same page." %}</li>
                 </ol>
                 <p>{% trans "On a Team or Enterprise plan, an owner may have to allow the skills first." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="install-gemini" role="tabpanel">
+                <h3 class="is-sr-only">Gemini</h3>
+                <ol>
+                    <li>{% trans "Download all the skills (above) and unzip them: a folder per skill." %}</li>
+                    {% set gemini_upload %}{% trans "In Gemini: Customize (%s), Skills, Create, Upload skill, then choose a skill's folder. Do it for each skill: Gemini takes one skill at a time." %}{% endset %}
+                    <li>{{ gemini_upload|trim|format('<a href="https://gemini.google.com/customize" rel="noreferrer" target="_blank">gemini.google.com/customize</a>')|raw }}</li>
+                </ol>
             </div>
 
             <div class="docs-tab-pane" id="install-others" role="tabpanel">

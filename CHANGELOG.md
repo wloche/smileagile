@@ -25,6 +25,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1298]: Agents: an `/llms.txt`, the site's index for the AI agents (llmstxt.org): the MCP server, the skills, the OpenAPI description, the documentation; `robots.txt` points to it | API, MCP, documentation
 - [#1301]: Agents: an `/llms-full.txt`, the documentation's guides in Markdown in one file; the MCP server's resources, the same guides: the skills', the FAQ and the API reference too | MCP, documentation
 - [#1259]: MCP OAuth: confidential clients for Gemini Enterprise, a client ID and a secret created by an administrator on the users page (the secret shown once), PKCE optional for them; its setup in the AI assistants' step-by-step page | enhancement, MCP
+- [#1312]: MCP: the Gemini app's connector in the AI assistants' step-by-step page (gemini.google.com, its Mac app too), a Gemini tab in the skills'; their clients grouped by assistant (Claude, ChatGPT, Gemini, Cursor) | testing, MCP
 
 ### Changed
 - [#1302]: SEO: the site's default description (the vote page, the signed-in pages), the vote page's own line in its 8 languages; its keywords too | SEO, enhancement
@@ -1088,9 +1089,12 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1322]: https://github.com/wloche/team_happiness_service/issues/1322
+[#1320]: https://github.com/wloche/team_happiness_service/issues/1320
 [#1318]: https://github.com/wloche/team_happiness_service/issues/1318
 [#1316]: https://github.com/wloche/team_happiness_service/issues/1316
 [#1313]: https://github.com/wloche/team_happiness_service/issues/1313
+[#1312]: https://github.com/wloche/team_happiness_service/issues/1312
 [#1309]: https://github.com/wloche/team_happiness_service/issues/1309
 [#1305]: https://github.com/wloche/team_happiness_service/issues/1305
 [#1302]: https://github.com/wloche/team_happiness_service/issues/1302

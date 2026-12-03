@@ -67,24 +67,31 @@ class Documentation {
     }
 
     /**
-     * The tabs: their links point to their panes (without JavaScript, every pane shows)
+     * The tabs: their links point to their panes (without JavaScript, every pane shows). The address opens the pane
+     * holding its anchor, a pane's or a heading's in it (f.e. a client under its assistant's tab), brought into view
      */
     initTabs() {
+        const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
         document.querySelectorAll('.docs-tabs').forEach(tabs => {
             const links = [...tabs.querySelectorAll('a[role="tab"]')];
+            const pane = link => document.getElementById(link.getAttribute('aria-controls'));
             const show = selected => links.forEach(link => {
                 const active = link === selected;
                 link.parentElement.classList.toggle('is-active', active);
                 link.setAttribute('aria-selected', active ? 'true' : 'false');
-                document.getElementById(link.getAttribute('aria-controls'))?.classList.toggle('is-hidden', !active);
+                pane(link)?.classList.toggle('is-hidden', !active);
             });
             links.forEach(link => link.addEventListener('click', event => {
                 event.preventDefault();
                 show(link);
                 history.replaceState(null, '', link.getAttribute('href'));
             }));
-            show(links.find(link => link.getAttribute('href') === location.hash) ?? links[0]);
+            show(links.find(link => target && pane(link)?.contains(target)) ?? links[0]);
         });
+        //--- The panes hidden after the browser's scroll to the anchor: brought back into view
+        if (target?.closest('.docs-tab-pane')) {
+            target.scrollIntoView();
+        }
     }
 
     /**

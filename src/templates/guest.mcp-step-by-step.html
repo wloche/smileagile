@@ -34,11 +34,12 @@ the privacy, the troubleshooting
     ['troubleshooting', section_troubleshooting|trim]
 ] %}
 {% set other_clients %}{% trans "Other AI assistants" %}{% endset %}
-{#- The tabs' labels short, on a line on a desktop; their panes' headings in full -#}
+{#- A tab per assistant, its clients under it (a heading each, keeping their anchors): the tabs' labels short, on a line
+    on a desktop -#}
 {% set others_tab %}{% trans "Others" %}{% endset %}
 {% set clients = [
-    ['connect-claude-code', 'Claude Code'], ['connect-cursor', 'Cursor'], ['connect-claude-ai', 'claude.ai, Claude Desktop'],
-    ['connect-chatgpt', 'ChatGPT'], ['connect-antigravity', 'Antigravity'], ['connect-others', others_tab|trim]
+    ['connect-claude', 'Claude'], ['connect-chatgpt', 'ChatGPT'], ['connect-gemini', 'Gemini'], ['connect-cursor', 'Cursor'],
+    ['connect-others', others_tab|trim]
 ] %}
 {#- The copy buttons' labels (guest.documentation.js) -#}
 {% set copy_labels %}data-copy="{% trans 'Copy' %}" data-copied="{% trans 'Copied' %}"{% endset %}
@@ -116,7 +117,7 @@ the privacy, the troubleshooting
             <p>{% trans "claude.ai, ChatGPT and the other web connectors don't need a token: they ask for your consent instead (next step)." %}</p>
         </section>
 
-        {#- 3. Connect your AI assistant: a tab per client -#}
+        {#- 3. Connect your AI assistant: a tab per assistant -#}
         <section class="box docs-section" id="connect">
             <h2 class="title is-3"><span class="docs-step is-ai">3</span> {{ section_connect|trim }}</h2>
             <p>{% trans "The address of the MCP server:" %}</p>
@@ -131,29 +132,13 @@ the privacy, the troubleshooting
                 </ul>
             </nav>
 
-            <div class="docs-tab-pane" id="connect-claude-code" role="tabpanel">
-                <h3 class="is-sr-only">Claude Code</h3>
+            <div class="docs-tab-pane" id="connect-claude" role="tabpanel">
+                <h3 class="is-sr-only">Claude</h3>
+                <h4 class="title is-5" id="connect-claude-code">Claude Code</h4>
                 <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>claude mcp add --transport http smileagile {{ mcp_url }} --header "Authorization: Bearer sa_..."</pre>
                 <p>{% trans "Then, in a new session, /mcp shows smileagile as connected." %}</p>
-            </div>
-
-            <div class="docs-tab-pane" id="connect-cursor" role="tabpanel">
-                <h3 class="is-sr-only">Cursor</h3>
-                <p>{% trans "In the file ~/.cursor/mcp.json, with your token instead of sa_...:" %}</p>
-                <pre class="docs-code" {{ copy_labels|trim|raw }}>{
-  "mcpServers": {
-    "smileagile": {
-      "url": "{{ mcp_url }}",
-      "headers": { "Authorization": "Bearer sa_..." }
-    }
-  }
-}</pre>
-                <p>{% trans "Or only the address, without the headers: Cursor then asks for your consent, as claude.ai does. Restart Cursor after changing the file." %}</p>
-            </div>
-
-            <div class="docs-tab-pane" id="connect-claude-ai" role="tabpanel">
-                <h3 class="is-sr-only">claude.ai, Claude Desktop</h3>
+                <h4 class="title is-5" id="connect-claude-ai">claude.ai, Claude Desktop</h4>
                 <p>{% trans "No token to copy: Customize (or Settings), Connectors, Add custom connector, with the address of the MCP server." %}</p>
                 <p>{% trans "SmileAgile asks you to log in, then shows what the assistant will be able to do: allow it, and also allow changes if you want it to create or close surveys." %}</p>
                 {% set alt %}{% trans "The consent an AI assistant asks for" %}{% endset %}
@@ -171,29 +156,55 @@ the privacy, the troubleshooting
                 <p>{% trans "The developer mode depends on your ChatGPT plan: check OpenAI's help." %}</p>
             </div>
 
-            <div class="docs-tab-pane" id="connect-antigravity" role="tabpanel">
-                <h3 class="is-sr-only">Gemini (Antigravity)</h3>
+            <div class="docs-tab-pane" id="connect-gemini" role="tabpanel">
+                <h3 class="is-sr-only">Gemini</h3>
+                <h4 class="title is-5" id="connect-gemini-app">Gemini (gemini.google.com, Mac)</h4>
+                <p>
+                    {% set gemini_add %}{% trans "No token to copy: in Gemini, Customize (%s), Connectors, + Custom, Cloud MCP, with the address of the MCP server, the client ID and secret empty." %}{% endset %}
+                    {{ gemini_add|trim|format('<a href="https://gemini.google.com/customize" rel="noreferrer" target="_blank">gemini.google.com/customize</a>')|raw }}
+                </p>
+                <p>{% trans "Gemini, then Google, ask you to allow the connection; SmileAgile then asks you to log in and to allow the access, as for claude.ai." %}</p>
+                <p>{% trans "Added on the web, the connector also works in Gemini's Mac app, with the same Google account." %}</p>
+                <p>
+                    {% set gemini_client %}{% trans "If Gemini says the automatic registration failed and asks for a client ID and secret: %s, with its redirect URI (Copy redirect URI), then enter them." %}{% endset %}
+                    {% set ask_us %}<a href="/views/guest/contact">{% trans "ask us for them" %}</a>{% endset %}
+                    {{ gemini_client|trim|format(ask_us|trim)|raw }}
+                </p>
+                <h4 class="title is-5" id="connect-antigravity">Antigravity (agy)</h4>
                 <p>{% trans "With a personal Google account, Gemini's command line is now Antigravity's (agy): Gemini CLI no longer accepts these accounts." %}</p>
                 <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>agy mcp add --header "Authorization: Bearer sa_..." smileagile {{ mcp_url }}</pre>
                 <p>{% trans "Or without the header: then, in Antigravity, /mcp, smileagile, Authenticate. SmileAgile asks you to log in and to allow the access, then a code is shown: paste it into Antigravity." %}</p>
                 <p>{% trans "In a command (agy -p), Antigravity can't ask before using a tool: allow SmileAgile's tools for it, f.e.:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>agy --settings '{"permissions":{"allow":["mcp(smileagile/*)"]}}' -p "Prepare my next retrospective for the team Phoenix."</pre>
-            </div>
-
-            <div class="docs-tab-pane" id="connect-others" role="tabpanel">
-                <h3 class="is-sr-only">{{ other_clients|trim }}</h3>
-                <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
-                <h3 class="title is-5" id="connect-gemini-enterprise">Gemini Enterprise</h3>
+                <h4 class="title is-5" id="connect-gemini-enterprise">Gemini Enterprise</h4>
                 <p>
                     {% set enterprise %}{% trans "Gemini Enterprise asks its administrator for an OAuth client ID and secret: %s, with its redirect URI." %}{% endset %}
-                    {% set ask_us %}<a href="/views/guest/contact">{% trans "ask us for them" %}</a>{% endset %}
                     {{ enterprise|trim|format(ask_us|trim)|raw }}
                 </p>
                 <p>
                     {% set enterprise_urls %}{% trans "Then, in its custom MCP server data store: the authorization URL %s, the token URL %s, the scopes %s. Its users then log in to SmileAgile and allow the access, as with claude.ai." %}{% endset %}
                     {{ enterprise_urls|trim|format('<code>' ~ base_url|e ~ '/oauth/authorize</code>', '<code>' ~ base_url|e ~ '/oauth/token</code>', '<code>read write</code>')|raw }}
                 </p>
+            </div>
+
+            <div class="docs-tab-pane" id="connect-cursor" role="tabpanel">
+                <h3 class="is-sr-only">Cursor</h3>
+                <p>{% trans "In the file ~/.cursor/mcp.json, with your token instead of sa_...:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>{
+  "mcpServers": {
+    "smileagile": {
+      "url": "{{ mcp_url }}",
+      "headers": { "Authorization": "Bearer sa_..." }
+    }
+  }
+}</pre>
+                <p>{% trans "Or only the address, without the headers: Cursor then asks for your consent, as claude.ai does. Restart Cursor after changing the file." %}</p>
+            </div>
+
+            <div class="docs-tab-pane" id="connect-others" role="tabpanel">
+                <h3 class="is-sr-only">{{ other_clients|trim }}</h3>
+                <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
             </div>
         </section>
 
