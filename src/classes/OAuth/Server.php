@@ -13,7 +13,6 @@ use DateInterval;
 use League\OAuth2\Server\AuthorizationServer;
 use League\OAuth2\Server\CryptKey;
 use League\OAuth2\Server\Grant\AuthCodeGrant;
-use League\OAuth2\Server\Grant\RefreshTokenGrant;
 use League\OAuth2\Server\ResourceServer;
 use PDO;
 
@@ -21,7 +20,8 @@ use PDO;
  * Class Server
  *
  * The OAuth 2.1 servers, with league/oauth2-server:
- * - authorization server: authorization code with PKCE (public clients), refresh token rotated
+ * - authorization server: authorization code with PKCE (required for the public clients), refresh token rotated for the
+ *   public clients, kept for the ones with a secret ({@see PersistentRefreshTokenGrant})
  * - resource server: checks the access tokens sent to /mcp, issued for it ({@see AccessTokenValidator})
  *
  * @package OAuth
@@ -33,7 +33,7 @@ final class Server
     public const string AUTH_CODE_TTL = 'PT10M';
     /** Lifetime of an access token */
     public const string ACCESS_TOKEN_TTL = 'PT1H';
-    /** Lifetime of a refresh token (single use) */
+    /** Lifetime of a refresh token: single use (a public client), or extended on each refresh (a client with a secret) */
     public const string REFRESH_TOKEN_TTL = 'P30D';
 
     /**
@@ -55,7 +55,8 @@ final class Server
             new Repositories\AccessTokenRepository($db, $issuer),
             new Repositories\ScopeRepository($db),
             new CryptKey(Keys::privateKey(), null, false),
-            Keys::encryptionKey()
+            Keys::encryptionKey(),
+            new TokenResponse()
         );
         $server->setDefaultScope(\ApiTokens\Entity::SCOPE_READ);
 
@@ -67,7 +68,7 @@ final class Server
         $authCode->setRefreshTokenTTL(new DateInterval(self::REFRESH_TOKEN_TTL));
         $server->enableGrantType($authCode, new DateInterval(self::ACCESS_TOKEN_TTL));
 
-        $refresh = new RefreshTokenGrant(new Repositories\RefreshTokenRepository($db));
+        $refresh = new PersistentRefreshTokenGrant(new Repositories\RefreshTokenRepository($db));
         $refresh->setRefreshTokenTTL(new DateInterval(self::REFRESH_TOKEN_TTL));
         $server->enableGrantType($refresh, new DateInterval(self::ACCESS_TOKEN_TTL));
 
