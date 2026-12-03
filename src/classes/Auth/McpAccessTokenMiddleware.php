@@ -122,7 +122,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     }
 
     /**
-     * The consent of an OAuth access token: signed with the OAuth key, not expired nor revoked, and its consent
+     * The consent of an OAuth access token: signed with the OAuth key, issued for this server, not expired nor revoked, and its consent
      * (`api_token`, for this client) still active
      *
      * @param ServerRequestInterface $request
@@ -135,7 +135,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     private function oauthConsent(ServerRequestInterface $request, ApiTokensMapper $mapper): ApiToken
     {
         try {
-            $validated = \OAuth\Server::resource($this->container->get('db'))->validateAuthenticatedRequest($request);
+            $validated = \OAuth\Server::resource($this->container->get('db'), \Core\Request::baseUrl($request))->validateAuthenticatedRequest($request);
         } catch (\League\OAuth2\Server\Exception\OAuthServerException $e) {
             throw new AuthorizationException('Invalid, revoked or expired OAuth access token');
         }
