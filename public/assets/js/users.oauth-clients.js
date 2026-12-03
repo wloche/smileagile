@@ -25,7 +25,7 @@ class OAuthClients {
     }
 
     /**
-     * A new client: its name, its redirect URIs (one per line)
+     * A new client: its name, its redirect URIs (one per line); the form reset once created, kept as typed if refused
      *
      * @param form jQuery
      */
@@ -39,7 +39,8 @@ class OAuthClients {
             .then(client => {
                 this.showSecret(client.client_id, client.client_secret);
                 this.addRow(client);
-                $("#oauth-client-name").val("");
+                //--- Ready for the next one: the name empty, the redirect URIs back to their default
+                form[0].reset();
             })
             .finally(() => button.removeClass("is-loading"));
     }
