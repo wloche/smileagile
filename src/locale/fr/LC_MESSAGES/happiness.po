@@ -5553,8 +5553,8 @@ msgstr "La référence a besoin de JavaScript ; la description elle-même :"
 msgid "The REST API is described in OpenAPI 3.1: %s."
 msgstr "L'API REST est décrite en OpenAPI 3.1 : %s."
 
-msgid "The REST API, in OpenAPI 3.1: for your scripts and agents."
-msgstr "L'API REST, en OpenAPI 3.1 : pour tes scripts et tes agents."
+msgid "The REST API, in OpenAPI 3.1: for your scripts."
+msgstr "L'API REST, en OpenAPI 3.1 : pour tes scripts."
 
 msgid ""
 "To try it from an API client (Postman, Insomnia, Bruno...): import %s by its "

@@ -1088,7 +1088,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:226
-msgid "The REST API, in OpenAPI 3.1: for your scripts and agents."
+msgid "The REST API, in OpenAPI 3.1: for your scripts."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:242
