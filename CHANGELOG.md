@@ -37,6 +37,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1309]: API: the reference page's health example shows the app's version; `openapi.yaml` served as YAML; the deploy user allowed to upload a large release | bug, API, DevOps
 - [#1316]: Users page, OAuth clients: the secret's notice gone with its client's deletion | bug, UI
 - [#1320]: MCP OAuth: a client registering with a secret gets one: the Gemini app's connector registers again | bug, MCP
+- [#1322]: Users page, OAuth clients: the form reset after a creation, the redirect URIs back to their default | bug, UI
 
 ### Security
 - [#1296]: Votes: an open survey's votes deleted by its team's owners only | bug, security, votes
