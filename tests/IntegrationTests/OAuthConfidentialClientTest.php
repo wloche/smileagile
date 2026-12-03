@@ -11,6 +11,8 @@ namespace Tests\IntegrationTests;
 
 use Core\Env;
 use GuzzleHttp\Client;
+use League\OAuth2\Server\CryptTrait;
+use OAuth\Keys;
 use OAuth\Repositories\ClientRepository;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
@@ -157,7 +159,7 @@ class OAuthConfidentialClientTest extends IntegrationTest
      * @param array{client_id: string, client_secret: string} $client
      * @param array{refresh_token: string, access_token: string} $tokens
      *
-     * @return array{client_id: string, client_secret: string}
+     * @return array{client_id: string, client_secret: string, access_token: string, refresh_token: string}
      */
     #[Test]
     #[Depends('create')]
@@ -173,10 +175,12 @@ class OAuthConfidentialClientTest extends IntegrationTest
 
         $new = $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $tokens['refresh_token']], ['auth' => [$client['client_id'], $rotated['client_secret']]]);
         $this->assertSame(200, $new['status'], (string) json_encode($new['body']));
+        $this->assertSame($tokens['refresh_token'], $new['body']['refresh_token'] ?? null, 'Its refresh token kept');
 
         $this->assertSame(404, $this->getHttp()->post(self::URI . '/' . str_repeat('a', 32) . '/secret', ['http_errors' => false])->getStatusCode(), 'Unknown');
 
-        return ['client_id' => $client['client_id'], 'client_secret' => $rotated['client_secret'], 'access_token' => (string) $new['body']['access_token']];
+        return ['client_id' => $client['client_id'], 'client_secret' => $rotated['client_secret'], 'access_token' => (string) $new['body']['access_token'],
+            'refresh_token' => $tokens['refresh_token']];
     }
 
     /**
@@ -242,9 +246,57 @@ class OAuthConfidentialClientTest extends IntegrationTest
     }
 
     /**
-     * Deleted: its users disconnected (their tokens refused), the client unknown
+     * Its refresh token kept (Google's persistent linking): the same one returned and usable again, its stored expiry
+     * extended and checked (not the one in it), the previous access token revoked at each refresh; its consent revoked,
+     * refused. A public client's rotated: OAuthTest
      *
-     * @param array{client_id: string, client_secret: string, access_token: string} $client
+     * @param array{client_id: string, client_secret: string, access_token: string, refresh_token: string} $client
+     */
+    #[Test]
+    #[Depends('rotate')]
+    public function refreshTokenKept(array $client): void
+    {
+        $db = Env::getDb();
+        $refresh = fn(string $token): array => $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $token], ['auth' => [$client['client_id'], $client['client_secret']]]);
+        $payload = (array) self::crypt($client['refresh_token']);
+        $id = (string) $payload['refresh_token_id'];
+        $setExpiry = fn(string $expiry) => $db->prepare("update oauth_refresh_token set expires_on = $expiry where identifier = :id")->execute(['id' => $id]);
+
+        //--- Refreshed twice: the same refresh token, a new access token each time, the previous one refused
+        $setExpiry('NOW() + INTERVAL 1 DAY');
+        $first = $refresh($client['refresh_token']);
+        $this->assertSame(200, $first['status'], (string) json_encode($first['body']));
+        $this->assertSame($client['refresh_token'], $first['body']['refresh_token'] ?? null);
+        $stmt = $db->prepare('select expires_on > NOW() + INTERVAL 29 DAY from oauth_refresh_token where identifier = :id');
+        $stmt->execute(['id' => $id]);
+        $this->assertSame(1, (int) $stmt->fetchColumn(), 'Its expiry extended');
+
+        $second = $refresh($client['refresh_token']);
+        $this->assertSame(200, $second['status'], (string) json_encode($second['body']));
+        $this->assertSame($client['refresh_token'], $second['body']['refresh_token'] ?? null);
+        $this->assertNotSame($first['body']['access_token'], $second['body']['access_token']);
+        $this->assertSame(401, $this->mcpStatus((string) $first['body']['access_token']), 'The previous access token revoked');
+        $this->assertSame(200, $this->mcpStatus((string) $second['body']['access_token']));
+
+        //--- Its stored expiry counts: the one in it passed, still accepted; the stored one passed, refused
+        $this->assertSame(200, $refresh((string) self::crypt(['expire_time' => time() - 60] + $payload))['status'], 'The expiry in it ignored');
+        $setExpiry('NOW() - INTERVAL 1 MINUTE');
+        $expired = $refresh($client['refresh_token']);
+        $this->assertSame(400, $expired['status']);
+        $this->assertSame('invalid_grant', $expired['body']['error'] ?? null);
+        $setExpiry('NOW() + INTERVAL 30 DAY');
+
+        //--- Its consent revoked (My Profile): refused
+        $this->assertSame(200, $refresh($client['refresh_token'])['status']);
+        $db->prepare('update api_token set revoked_on = NOW() where api_token_id = (select api_token_id from oauth_refresh_token where identifier = :id)')
+            ->execute(['id' => $id]);
+        $this->assertSame(400, $refresh($client['refresh_token'])['status'], 'Its consent revoked');
+    }
+
+    /**
+     * Deleted: its users disconnected (their tokens refused, the kept refresh token too), the client unknown
+     *
+     * @param array{client_id: string, client_secret: string, access_token: string, refresh_token: string} $client
      */
     #[Test]
     #[Depends('rotate')]
@@ -255,6 +307,8 @@ class OAuthConfidentialClientTest extends IntegrationTest
 
         $mcp = self::guest()->post('/mcp', ['headers' => ['Authorization' => "Bearer {$client['access_token']}"], 'json' => new \stdClass()]);
         $this->assertSame(401, $mcp->getStatusCode(), 'Its tokens refused');
+        $refresh = $this->tokenRequest(['grant_type' => 'refresh_token', 'refresh_token' => $client['refresh_token']], ['auth' => [$client['client_id'], $client['client_secret']]]);
+        $this->assertSame(401, $refresh['status'], 'Its refresh token refused');
 
         self::deleteFixtures();
     }
@@ -306,6 +360,43 @@ class OAuthConfidentialClientTest extends IntegrationTest
         $response = self::guest()->post('/oauth/token', ['form_params' => $params] + $options);
 
         return ['status' => $response->getStatusCode(), 'body' => (array) json_decode((string) $response->getBody(), true)];
+    }
+
+    /**
+     * /mcp's answer to an access token (initialize)
+     *
+     * @param string $accessToken
+     *
+     * @return int
+     */
+    private function mcpStatus(string $accessToken): int
+    {
+        return self::guest()->post('/mcp', ['headers' => ['Authorization' => "Bearer $accessToken", 'Accept' => 'application/json, text/event-stream'],
+            'json' => ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'initialize', 'params' => ['protocolVersion' => '2025-11-25', 'capabilities' => new \stdClass(), 'clientInfo' => ['name' => self::NAME, 'version' => '1']]]])->getStatusCode();
+    }
+
+    /**
+     * A refresh token's payload, decrypted (league's encryption, the server's key), or encrypted again: to forge one
+     *
+     * @param string|array<string, mixed> $token The token to read, or a payload to encrypt
+     *
+     * @return array<string, mixed>|string
+     */
+    private static function crypt(string|array $token): array|string
+    {
+        $crypt = new class {
+            use CryptTrait {
+                encrypt as public;
+                decrypt as public;
+            }
+
+            public function __construct()
+            {
+                $this->setEncryptionKey(Keys::encryptionKey());
+            }
+        };
+
+        return is_string($token) ? (array) json_decode($crypt->decrypt($token), true) : $crypt->encrypt((string) json_encode($token));
     }
 
     /**

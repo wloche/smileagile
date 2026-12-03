@@ -31,6 +31,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1302]: SEO: the site's default description (the vote page, the signed-in pages), the vote page's own line in its 8 languages; its keywords too | SEO, enhancement
 - [#1313]: Documentation: a terminal on the production instance and its database, with Session Manager (no SSH key, the password never typed) | documentation, DevOps
 - [#1318]: MCP OAuth: the access tokens issued for the MCP server, its address as their audience and the site as their issuer, checked on each request | enhancement, security, MCP
+- [#1325]: MCP OAuth: a client with a secret keeps its refresh token: the same one returned at each refresh, its expiry extended (Google's persistent linking); a public client's still single use | enhancement, security, MCP
 
 ### Fixed
 - [#1305]: Languages: a request without one (no cookie, parameter nor header) in English again, no longer in a previous request's language | bug, localization
@@ -1089,6 +1090,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1325]: https://github.com/wloche/team_happiness_service/issues/1325
 [#1322]: https://github.com/wloche/team_happiness_service/issues/1322
 [#1320]: https://github.com/wloche/team_happiness_service/issues/1320
 [#1318]: https://github.com/wloche/team_happiness_service/issues/1318
