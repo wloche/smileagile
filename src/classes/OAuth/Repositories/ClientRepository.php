@@ -20,8 +20,10 @@ use PDO;
 /**
  * Class ClientRepository
  *
- * The clients (`oauth_client`), public, no secret:
- * - registered dynamically (RFC 7591): a hexadecimal ID
+ * The clients (`oauth_client`):
+ * - registered dynamically (RFC 7591): a hexadecimal ID; public (no secret), or with a secret when it asks for one
+ *   (f.e. the Gemini app's connector)
+ * - created by an administrator on the users page: a secret (f.e. a company's Gemini Enterprise)
  * - or a Client ID Metadata Document: the ID is its https URL, fetched (OAuth\ClientMetadata), then kept in its row
  *   until it expires: one row per client; fetched again after, the one kept used meanwhile if the fetch fails for a
  *   while (the draft, 6.2). The fetches limited per IP, as the registrations (a request makes the server fetch a URL)
@@ -33,6 +35,9 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
 
     /** Days a client without any consent is kept: removed at a registration after (Antigravity registered one per session) */
     public const int UNUSED_DAYS = 7;
+
+    /** The clients created by an administrator (the users page): a secret, not registered from an address */
+    private const string ADMINISTERED = 'client_secret_hash is not null and created_ip is null';
 
     /** @var array<string, Client|null> The clients met in this request: a document fetched once */
     private array $loaded = [];
@@ -145,9 +150,9 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
      */
     public function deleteUnused(): int
     {
-        //--- Not the confidential ones: created by an administrator before anyone's consent
+        //--- Not an administrator's: created before anyone's consent
         $stmt = $this->db->prepare('delete from oauth_client where created_on < NOW() - INTERVAL ' . self::UNUSED_DAYS . ' DAY
-            and client_secret_hash is null
+            and not (' . self::ADMINISTERED . ')
             and not exists (select 1 from api_token where api_token.oauth_client_id = oauth_client.client_id)');
         $stmt->execute();
 
@@ -155,7 +160,7 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     }
 
     /**
-     * A public client: known, without a secret, and the grant is one it supports
+     * A client: known, the grant is one it supports; a public one without a secret, a confidential one with its secret
      *
      * @inheritDoc
      */
@@ -179,23 +184,33 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     }
 
     /**
-     * Register a client
+     * Register a client (RFC 7591): public, or with a secret (returned this once, stored hashed) when it asks for one
      *
      * @param string $name
      * @param string[] $redirectUris
-     * @param string|null $ip
+     * @param string $ip The registering address: the limit per IP, and not an administrator's client
+     * @param bool $withSecret
      *
-     * @return string The client ID
+     * @return array{client_id: string, client_secret: string|null}
      *
      * @throws \Random\RandomException
      */
-    public function create(string $name, array $redirectUris, ?string $ip): string
+    public function register(string $name, array $redirectUris, string $ip, bool $withSecret = false): array
     {
         $clientId = bin2hex(random_bytes(16));
-        $this->db->prepare('insert into oauth_client (client_id, name, redirect_uris, created_ip) values (:client_id, :name, :redirect_uris, :ip)')
-            ->execute(['client_id' => $clientId, 'name' => $name, 'redirect_uris' => (string) json_encode(array_values($redirectUris)), 'ip' => $ip]);
+        $secret = $withSecret ? self::newSecret() : null;
+        $this->db->prepare('insert into oauth_client (client_id, name, redirect_uris, client_secret_hash, secret_created_on, created_ip)
+                values (:client_id, :name, :redirect_uris, :hash, if(:with_secret, NOW(), null), :ip)')
+            ->execute([
+                'client_id'     => $clientId,
+                'name'          => $name,
+                'redirect_uris' => (string) json_encode(array_values($redirectUris)),
+                'hash'          => $secret === null ? null : password_hash($secret, PASSWORD_DEFAULT),
+                'with_secret'   => (int) $withSecret,
+                'ip'            => $ip,
+            ]);
 
-        return $clientId;
+        return ['client_id' => $clientId, 'client_secret' => $secret];
     }
 
     /**
@@ -228,11 +243,11 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     }
 
     /**
-     * A confidential client's new secret (returned this once): the previous one refused at once; its consents kept
+     * An administrator's client's new secret (returned this once): the previous one refused at once; its consents kept
      *
      * @param string $clientId
      *
-     * @return string|null Null: not a confidential client
+     * @return string|null Null: not an administrator's client
      *
      * @throws \Random\RandomException
      */
@@ -240,14 +255,14 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     {
         $secret = self::newSecret();
         $stmt = $this->db->prepare('update oauth_client set client_secret_hash = :hash, secret_created_on = NOW()
-            where client_id = :client_id and client_secret_hash is not null');
+            where client_id = :client_id and ' . self::ADMINISTERED);
         $stmt->execute(['hash' => password_hash($secret, PASSWORD_DEFAULT), 'client_id' => $clientId]);
 
         return $stmt->rowCount() === 1 ? $secret : null;
     }
 
     /**
-     * The confidential clients: never their secret; their consents (the users connected) and last use
+     * The administrators' clients (the users page): never their secret; their consents (the users connected) and last use
      *
      * @return list<array{client_id: string, name: string, redirect_uris: string[], secret_created_on: string|null,
      *     created_on: string, created_by: string|null, consents: int, last_used_on: string|null}>
@@ -260,7 +275,7 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
             from oauth_client c
             left join user u on u.user_id = c.created_by
             left join api_token t on t.oauth_client_id = c.client_id and t.revoked_on is null
-            where c.client_secret_hash is not null
+            where c.client_secret_hash is not null and c.created_ip is null
             group by c.client_id, c.name, c.redirect_uris, c.secret_created_on, c.created_on, u.firstname, u.lastname
             order by c.created_on desc");
         $clients = [];
@@ -281,15 +296,15 @@ class ClientRepository extends Repository implements ClientRepositoryInterface
     }
 
     /**
-     * A confidential client deleted: its consents and tokens with it (the users disconnected)
+     * An administrator's client deleted: its consents and tokens with it (the users disconnected)
      *
      * @param string $clientId
      *
-     * @return bool False: not a confidential client
+     * @return bool False: not an administrator's client
      */
     public function deleteConfidential(string $clientId): bool
     {
-        $stmt = $this->db->prepare('delete from oauth_client where client_id = :client_id and client_secret_hash is not null');
+        $stmt = $this->db->prepare('delete from oauth_client where client_id = :client_id and ' . self::ADMINISTERED);
         $stmt->execute(['client_id' => $clientId]);
 
         return $stmt->rowCount() === 1;

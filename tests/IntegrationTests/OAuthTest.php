@@ -69,7 +69,7 @@ class OAuthTest extends IntegrationTest
     }
 
     /**
-     * Registration: a public client; the invalid metadata refused
+     * Registration: a public client; the invalid metadata refused (a client with a secret: OAuthConfidentialClientTest)
      *
      * @return array The client
      */
@@ -84,7 +84,7 @@ class OAuthTest extends IntegrationTest
             ['client_name' => self::NAME, 'redirect_uris' => ['https://client.example/cb#fragment']],
             ['client_name' => self::NAME, 'redirect_uris' => []],
             ['client_name' => self::NAME, 'redirect_uris' => array_fill(0, Controller::MAX_REDIRECT_URIS + 1, 'https://client.example/cb')],
-            ['client_name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI], 'token_endpoint_auth_method' => 'client_secret_basic'],
+            ['client_name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI], 'token_endpoint_auth_method' => 'private_key_jwt'],
             ['client_name' => self::NAME, 'redirect_uris' => [self::REDIRECT_URI], 'grant_types' => ['client_credentials']],
         ];
         foreach ($refused as $metadata) {
