@@ -1022,8 +1022,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.12.0...HEAD
-[1.12.x]: https://github.com/wloche/team_happiness_service/compare/v1.11.4...v1.12.0
+[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.11.4...HEAD
 [1.11.x]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...v1.11.4
 [1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.1
 [1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
@@ -1199,8 +1198,8 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1097]: https://github.com/wloche/team_happiness_service/issues/1097
 [#1094]: https://github.com/wloche/team_happiness_service/issues/1094
 [#1093]: https://github.com/wloche/team_happiness_service/issues/1093
-[#1092]: https://github.com/wloche/team_happiness_service/issues/1092
 [#1091]: https://github.com/wloche/team_happiness_service/issues/1091
+[#1092]: https://github.com/wloche/team_happiness_service/issues/1092
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087
