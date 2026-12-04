@@ -20,8 +20,8 @@ use PHPUnit\Framework\Attributes\Test;
 /**
  * Class McpCommentsTest
  *
- * The comments tool of the MCP server: closed surveys only, never who wrote a comment, comments returned as
- * untrusted data, each read logged.
+ * The comments tools of the MCP server (a survey's, a team's last ones): closed surveys only, never who wrote a comment,
+ * comments returned as untrusted data, each read logged.
  *
  * Fixtures, created in the database and deleted at the end: a team of user #1 with 2 teammates, a closed and
  * non-anonymous survey (a comment written to manipulate the AI, a regular one, an empty one, a blank one) and an open
@@ -116,6 +116,11 @@ class McpCommentsTest extends IntegrationTest
         $this->assertTrue($tools['get_survey_comments']['annotations']['readOnlyHint']);
         $this->assertStringContainsString(ReadOnlyTools::UNTRUSTED_NOTE, $tools['get_survey_comments']['description']);
         $this->assertEquals(['survey_uuid'], $tools['get_survey_comments']['inputSchema']['required']);
+
+        $this->assertArrayHasKey('get_comment_history', $tools);
+        $this->assertTrue($tools['get_comment_history']['annotations']['readOnlyHint']);
+        $this->assertStringContainsString(ReadOnlyTools::UNTRUSTED_NOTE, $tools['get_comment_history']['description']);
+        $this->assertEquals(['team_id'], $tools['get_comment_history']['inputSchema']['required']);
     }
 
     /**
@@ -353,6 +358,131 @@ class McpCommentsTest extends IntegrationTest
 
         Env::getDb()->prepare('delete from api_token where api_token_id = :id')->execute(['id' => $token['api_token_id']]);
         $this->assertEquals([], $ofToken(), 'Deleted with the token');
+    }
+
+    /**
+     * A team's comments over its last closed surveys: the oldest survey first, its comments sorted by happiness then
+     * text, untrusted data, never who wrote them; the open survey left out; one log entry per survey returned
+     *
+     * After the access log's own tests: it logs the closed survey again.
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function commentHistory(array $fixtures): void
+    {
+        $db = Env::getDb();
+        $uuid = bin2hex(random_bytes(18));
+        $db->prepare('insert into survey (uuid, name, is_anonymous, is_closed, team_id, valid_from) values (:uuid, :name, 0, 1, :team_id, CURDATE() - INTERVAL 14 DAY)')
+            ->execute(['uuid' => $uuid, 'name' => self::NAME . ' older', 'team_id' => $fixtures['team_id']]);
+        $olderId = (int) $db->lastInsertId();
+        foreach ([[5, 'History b', $fixtures['teammates'][0]], [2, 'History z', $fixtures['teammates'][1]], [5, 'History a', null], [0, '', null]] as [$happiness, $comment, $teammateId]) {
+            $db->prepare('insert into vote (survey_id, teammate_id, happiness, comment) values (:survey_id, :teammate_id, :happiness, :comment)')
+                ->execute(['survey_id' => $olderId, 'teammate_id' => $teammateId, 'happiness' => $happiness, 'comment' => $comment]);
+        }
+
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+        $result = $this->callTool($token, $session, 'get_comment_history', ['team_id' => $fixtures['team_id']]);
+        $this->assertFalse($result['isError'], $result['text']);
+        $this->assertSame($fixtures['team_id'], $result['data']['team_id']);
+
+        //--- The closed surveys, the oldest first; the open one left out
+        $surveys = $result['data']['surveys'];
+        $this->assertSame([$uuid, $fixtures['closed']['uuid']], array_column($surveys, 'survey_uuid'));
+        $this->assertSame([4, 4], array_column($surveys, 'votes'));
+        $this->assertStringNotContainsString(self::OPEN_COMMENT, $result['text']);
+
+        //--- Per survey, untrusted data with the note, by happiness then text, the empty ones left out
+        foreach ($surveys as $survey) {
+            $this->assertSame(['note', 'count', 'comments'], array_keys($survey['untrusted_voter_comments']));
+            $this->assertSame(ReadOnlyTools::UNTRUSTED_NOTE, $survey['untrusted_voter_comments']['note']);
+        }
+        $this->assertSame([
+            ['happiness' => 2, 'comment' => 'History z'],
+            ['happiness' => 5, 'comment' => 'History a'],
+            ['happiness' => 5, 'comment' => 'History b'],
+        ], $surveys[0]['untrusted_voter_comments']['comments']);
+        $this->assertSame([
+            ['happiness' => 1, 'comment' => self::INJECTION],
+            ['happiness' => 4, 'comment' => self::COMMENT],
+        ], $surveys[1]['untrusted_voter_comments']['comments']);
+
+        //--- Never who wrote them, although the surveys are not anonymous
+        foreach (['Alice', 'Bob', '@mcp-comments.test', 'teammate', 'vote_id', 'created_on'] as $forbidden) {
+            $this->assertStringNotContainsString($forbidden, $result['text'], "No \"$forbidden\"");
+        }
+
+        //--- One entry per survey returned
+        $entry = ['api_token_id' => $fixtures['token']['api_token_id'], 'user_id' => $this->userId, 'tool' => 'get_comment_history'];
+        $this->assertSame([$entry], self::accessLog($olderId));
+        $this->assertContains($entry, self::accessLog($fixtures['closed']['survey_id']));
+        $this->assertSame([], self::accessLog($fixtures['open']['survey_id']), 'The open survey: not logged');
+
+        //--- The last ones only: the most recent
+        $last = $this->callTool($token, $session, 'get_comment_history', ['team_id' => $fixtures['team_id'], 'sprints' => 1]);
+        $this->assertSame([$fixtures['closed']['uuid']], array_column($last['data']['surveys'], 'survey_uuid'));
+        $this->assertCount(1, self::accessLog($olderId), 'Not returned: not logged');
+    }
+
+    /**
+     * get_comment_history's errors, as the other tools': another user's or an unknown team, `sprints` out of bounds (as
+     * get_morale_trend); a team without closed surveys: none, nothing logged; without a token: refused
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function commentHistoryErrors(array $fixtures): void
+    {
+        $token = $fixtures['token']['token'];
+        $session = $this->mcpSession($token);
+
+        //--- Another user: not found, as an unknown team
+        $this->userId = self::USER_2;
+        $other = $this->createAccessToken(self::NAME . ' history user 2');
+        try {
+            $otherSession = $this->mcpSession($other['token']);
+            $notMine = $this->callTool($other['token'], $otherSession, 'get_comment_history', ['team_id' => $fixtures['team_id']]);
+            $unknown = $this->callTool($other['token'], $otherSession, 'get_comment_history', ['team_id' => 999999999]);
+        } finally {
+            $this->revokeAccessToken($other);
+            $this->userId = 1;
+        }
+        $this->assertTrue($notMine['isError']);
+        $this->assertSame("Team #{$fixtures['team_id']} not found", $notMine['text']);
+        $this->assertSame('Team #999999999 not found', $unknown['text']);
+        $this->assertNotContains(['api_token_id' => $other['api_token_id'], 'user_id' => self::USER_2, 'tool' => 'get_comment_history'], self::accessLog($fixtures['closed']['survey_id']));
+
+        //--- `sprints` out of bounds: refused by its schema, as get_morale_trend
+        foreach ([0, ReadOnlyTools::MAX_LIMIT + 1] as $sprints) {
+            $error = fn (string $tool): ?int => $this->mcpRequest($token, $session, 'tools/call', [
+                'name' => $tool, 'arguments' => ['team_id' => $fixtures['team_id'], 'sprints' => $sprints],
+            ])['error']['code'] ?? null;
+            $this->assertSame(-32602, $error('get_comment_history'), "sprints $sprints: invalid params");
+            $this->assertSame($error('get_morale_trend'), $error('get_comment_history'), "sprints $sprints: as get_morale_trend");
+        }
+
+        //--- A team without closed surveys: none
+        $db = Env::getDb();
+        $db->prepare('insert into team (uuid, name) values (uuid(), :name)')->execute(['name' => self::NAME]);
+        $emptyId = (int) $db->lastInsertId();
+        $db->prepare("insert into ownership (user_id, resource, team_id) values (:user_id, 'teams', :team_id)")
+            ->execute(['user_id' => $this->userId, 'team_id' => $emptyId]);
+        $empty = $this->callTool($token, $session, 'get_comment_history', ['team_id' => $emptyId]);
+        $this->assertFalse($empty['isError'], $empty['text']);
+        $this->assertSame([], $empty['data']['surveys']);
+
+        //--- Without a token to log the reads: refused, nothing logged
+        $logged = count(self::accessLog($fixtures['closed']['survey_id']));
+        try {
+            (new ReadOnlyTools($db, $this->userId))->getCommentHistory($fixtures['team_id'], 10);
+            $this->fail('The comments should be refused without a token');
+        } catch (ToolCallException $e) {
+            $this->assertSame('This tool needs a personal access token', $e->getMessage());
+        }
+        $this->assertCount($logged, self::accessLog($fixtures['closed']['survey_id']), 'Nothing logged');
     }
 
     /**

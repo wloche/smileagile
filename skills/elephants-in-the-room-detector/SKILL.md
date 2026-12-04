@@ -22,7 +22,7 @@ topics nobody names, without blaming anyone.
 A survey's anonymous comments, with their happiness (0 to 5) when known: pasted by the user, or a closed survey's
 through the SmileAgile MCP server (`list_surveys`, then `get_survey_comments`; see the skill
 `smileagile-mcp-orchestrator`). The morale trend (`get_morale_trend`) helps: a theme growing with a falling morale
-matters more.
+matters more; over several sprints (`get_comment_history`), a theme coming back.
 
 ## Detection framework
 Scan the comments for subtle signals:
