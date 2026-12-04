@@ -31,18 +31,18 @@ class OwnershipRulesTest extends UnitTest
     public static function restrictedEmailsProvider(): array
     {
         return [
-            ['will@me.fr'],
-            ['wilfried@me.com'],
-            ['wloche@icloud.uk.com'],
-            ['wilfried.wl.loche@gmail.com'],
-            ['wloche@gmail.fr'],
-            ['wloche@hotmail.com'],
-            ['wloche@hotmail.fr'],
-            ['wloche@outlook.fr'],
-            ['wloche@live.fr'],
-            ['wloche@zoho.com'],
-            ['wloche@yahoo.fr'],
-            ['wloche@aol.fr'],
+            ['jane@me.fr'],
+            ['jane@me.com'],
+            ['jane@icloud.uk.com'],
+            ['jane.doe@gmail.com'],
+            ['jane@gmail.fr'],
+            ['jane@hotmail.com'],
+            ['jane@hotmail.fr'],
+            ['jane@outlook.fr'],
+            ['jane@live.fr'],
+            ['jane@zoho.com'],
+            ['jane@yahoo.fr'],
+            ['jane@aol.fr'],
         ];
     }
 
@@ -68,10 +68,10 @@ class OwnershipRulesTest extends UnitTest
     public static function unrestrictedEmailsProvider(): array
     {
         return [
-            ['wilfried.loche@adp.com'],
-            ['wilfried.loche@bmwgroup.com'],
-            ['wilfried.loche@expedia.com'],
-            ['wloche@spoton.com'],
+            ['jane.doe@acme.example'],
+            ['jane.doe@home.example'],              // "me." but not right after the "@"
+            ['jane.doe@notgmail.example'],
+            ['jane.doe@outlook-partner.example'],
             [''],
         ];
     }
