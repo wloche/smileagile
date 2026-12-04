@@ -15,6 +15,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
+- [#1330]: Tests: fictitious email addresses in the ownership rules' test, no personal ones | testing
 
 ## [1.12.x] - 2026-12-04
 Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97)
@@ -1098,6 +1099,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
+[#1330]: https://github.com/wloche/team_happiness_service/issues/1330
 [#1325]: https://github.com/wloche/team_happiness_service/issues/1325
 [#1322]: https://github.com/wloche/team_happiness_service/issues/1322
 [#1320]: https://github.com/wloche/team_happiness_service/issues/1320
