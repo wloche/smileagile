@@ -5308,6 +5308,9 @@ msgstr "Des plaintes vagues transformées en 2 ou 3 expériences SMART pour le p
 msgid "The tensions nobody names in the comments, framed as safe questions for the retrospective."
 msgstr "Les tensions que personne ne nomme dans les commentaires, formulées en questions sans risque pour la rétrospective."
 
+msgid "The topics the team keeps raising over the last sprints: the chronic ones, and the ones it has solved."
+msgstr "Les sujets que l'équipe soulève sprint après sprint : ceux qui sont récurrents et ceux qu'elle a résolus."
+
 msgid "A skill teaches your AI assistant a method: how to prepare a retrospective, how to turn complaints into action items. You install it once; the assistant uses it when your request calls for it."
 msgstr "Une compétence apprend une méthode à ton assistant IA : comment préparer une rétrospective, comment transformer des plaintes en actions. Tu l'installes une fois ; l'assistant l'utilise quand ta demande s'y prête."
 
@@ -5370,6 +5373,9 @@ msgstr "Transforme les plaintes du dernier sprint de Phoenix en actions pour le 
 
 msgid "Is there something the team Phoenix doesn't dare to say?"
 msgstr "Y a-t-il quelque chose que l'équipe Phoenix n'ose pas dire ?"
+
+msgid "What does the team Phoenix keep complaining about, sprint after sprint?"
+msgstr "De quoi l'équipe Phoenix se plaint-elle sprint après sprint ?"
 
 msgid "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-scripting for Phoenix."
 msgstr "Pour être sûr qu'une compétence est utilisée, nomme-la, par ex. : Utilise la compétence agile-retrospective-scripting pour Phoenix."

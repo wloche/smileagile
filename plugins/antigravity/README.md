@@ -4,10 +4,11 @@
 
 ## What's inside
 - **SmileAgile's MCP server** (`https://www.smileagile.io/mcp`): your teams, their surveys, the aggregated results, the comments, the morale trends, your departments. With your permission, it can also create, close and reopen surveys, and publish a team's chart link.
-- **4 skills:**
+- **5 skills:**
   - `smileagile-mcp-orchestrator`: which tools to call, in which order, and the rules they keep
   - `agile-retrospective-scripting`: a retrospective's script from the sprint's results and comments
-  - `elephants-in-the-room-detector`: the topics the comments keep coming back to
+  - `elephants-in-the-room-detector`: the tensions nobody names in the comments
+  - `recurring-pain-points-detector`: the topics the team keeps raising, sprint after sprint
   - `smart-action-item-generator`: action items from what the team said
 
 ## Connecting
