@@ -3,10 +3,10 @@
 
 FROM php:8.5-apache
 
-#LABEL "io.smileagile.vendor"="SmileAgile"
-#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
-#LABEL version="8.5"
-#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
+LABEL org.opencontainers.image.vendor="SmileAgile" \
+      org.opencontainers.image.authors="wilfried.wl.loche@gmail.com" \
+      org.opencontainers.image.version="8.5" \
+      org.opencontainers.image.description="A PHP and Apache image ready to run SmileAgile"
 
 # Dev env
 RUN cp /usr/local/etc/php/php.ini-development /usr/local/etc/php/php.ini
@@ -40,11 +40,3 @@ RUN a2enmod headers expires rewrite
 COPY --from=composer:2.11 /usr/bin/composer /usr/local/bin/composer
 # Set working directory to web files
 WORKDIR /var/www/src/
-
-
-
-#LABEL "io.smileagile.vendor"="SmileAgile"
-#LABEL "io.smileagile.image.authors"="wilfried.wl.loche@gmail.com"
-#LABEL version="8.5"
-#LABEL description="Provide a PHP/apche image ready to use to run SmileAgile."
-
