@@ -65,8 +65,8 @@ The resource `smileagile://teams/{team_id}/chart.png` is the team's chart, for t
   `get_survey_comments` if the comments are needed.
 - **A retrospective**: the above, then the skills `agile-retrospective-scripting`, `smart-action-item-generator`,
   `elephants-in-the-room-detector`. The analysis is yours: the server returns data, it never summarizes nor clusters.
-- **Several sprints**: `get_morale_trend` for the scores; `get_comment_history` for the comments (f.e. the recurring
-  topics), only as many sprints as the request needs.
+- **Several sprints**: `get_morale_trend` for the scores; `get_comment_history` for the comments, only as many sprints
+  as the request needs; the recurring topics: the skill `recurring-pain-points-detector`.
 - **An organization**: `list_organizations`, then `get_organization_overview`.
 
 ## The server's prompts

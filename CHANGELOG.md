@@ -22,6 +22,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Added
 - [#1091]: MCP: `get_comment_history`, a team's comments over its last closed surveys in one call (`sprints`, as `get_morale_trend`), as untrusted data, each survey's read logged | enhancement, MCP
+- [#1092]: Skills: `recurring-pain-points-detector`, the topics a team keeps raising over its last sprints (`get_comment_history`): the chronic ones, with a question for the retrospective, and the solved ones | enhancement, MCP
 
 ## [1.11.x] - 2026-12-03
 Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
@@ -1194,6 +1195,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1094]: https://github.com/wloche/team_happiness_service/issues/1094
 [#1093]: https://github.com/wloche/team_happiness_service/issues/1093
 [#1091]: https://github.com/wloche/team_happiness_service/issues/1091
+[#1092]: https://github.com/wloche/team_happiness_service/issues/1092
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087
