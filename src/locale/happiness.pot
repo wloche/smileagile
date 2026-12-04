@@ -2321,7 +2321,7 @@ msgstr ""
 msgid ""
 "Read: the teams, the surveys, their aggregated results, the morale trend, "
 "the participation of an open survey, the departments (organizations, in the "
-"tools), and the comments of a closed survey."
+"tools), and the comments of a closed survey or of the last sprints."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:753

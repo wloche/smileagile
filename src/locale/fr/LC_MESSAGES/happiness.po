@@ -3385,8 +3385,8 @@ msgstr "Crée le sondage de ce sprint et donne-moi le lien à partager."
 msgid "Tools"
 msgstr "Outils"
 
-msgid "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the departments (organizations, in the tools), and the comments of a closed survey."
-msgstr "Lecture : les équipes, les sondages, leurs résultats agrégés, l'évolution du moral, la participation d'un sondage ouvert, les départements (organizations, dans les outils), et les commentaires d'un sondage clôturé."
+msgid "Read: the teams, the surveys, their aggregated results, the morale trend, the participation of an open survey, the departments (organizations, in the tools), and the comments of a closed survey or of the last sprints."
+msgstr "Lecture : les équipes, les sondages, leurs résultats agrégés, l'évolution du moral, la participation d'un sondage ouvert, les départements (organizations, dans les outils), et les commentaires d'un sondage clôturé ou des derniers sprints."
 
 msgid "Write, with a Read and write access: create, close and reopen a survey, publish or revoke a team's chart link. The assistant asks you before changing anything."
 msgstr "Écriture, avec un accès Lecture et écriture : créer, clôturer et rouvrir un sondage, publier ou révoquer le lien du graphique d'une équipe. L'assistant te demande avant de modifier quoi que ce soit."

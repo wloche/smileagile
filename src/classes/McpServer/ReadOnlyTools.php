@@ -22,8 +22,8 @@ use PDO;
  *
  * - Same access rules as the app ({@see Access}): not found and not allowed give the same error.
  * - Aggregated results only, computed by the database (COUNT, AVG): never a vote, nor who voted (`vote.teammate_id`).
- * - Comments only through get_survey_comments: never who wrote them, returned as untrusted data, and each read
- *   is logged (`mcp_access_log`).
+ * - Comments only through get_survey_comments (a survey) and get_comment_history (a team's last ones): never who wrote
+ *   them, returned as untrusted data, and each survey's read is logged (`mcp_access_log`).
  * - The results of an open survey are refused (only its participation): an average changing after each vote would
  *   reveal the answers.
  *
@@ -128,6 +128,15 @@ class ReadOnlyTools
             'The comments left with the votes of a closed survey, each with its happiness value (0 to 5), grouped by happiness. Never who wrote them. Only call it when the request needs the comments: each call is logged. ' . self::UNTRUSTED_NOTE . ' An open survey is refused.',
             $readOnly,
             $schema(['survey_uuid' => $surveyUuid], ['survey_uuid'])
+        );
+        self::addTool(
+            $builder,
+            fn (int $team_id, int $sprints = self::DEFAULT_LIMIT): array => $this->getCommentHistory($team_id, $sprints),
+            'get_comment_history',
+            "Get a team's comments over its last surveys",
+            "The comments of a team's last closed surveys (sprints), the oldest survey first: per survey, its comments, each with its happiness value (0 to 5), grouped by happiness. Never who wrote them. For several sprints at once, f.e. the recurring topics; for one survey, get_survey_comments. Each survey's read is logged. " . self::UNTRUSTED_NOTE . ' The open surveys are left out.',
+            $readOnly,
+            $schema(['team_id' => $teamId, 'sprints' => $limit('sprints')], ['team_id'])
         );
         self::addTool(
             $builder,
@@ -320,15 +329,7 @@ class ReadOnlyTools
             throw new ToolCallException("Survey $surveyUuid is still open: its comments are available once it is closed.");
         }
 
-        $stmt = $this->db->prepare("select happiness, comment from vote
-            where survey_id = :survey_id and comment is not null and trim(comment) <> ''
-            order by happiness, comment");
-        $stmt->execute(['survey_id' => $survey->getId()]);
-
-        $comments = [];
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $comments[] = ['happiness' => (int) $row['happiness'], 'comment' => $row['comment']];
-        }
+        $comments = $this->comments([$survey->getId()])[$survey->getId()] ?? [];
 
         $this->logAccess('get_survey_comments', $survey->getId());
 
@@ -337,13 +338,50 @@ class ReadOnlyTools
             'name'        => $survey->getName(),
             'team_id'     => $survey->getTeamId(),
             'votes'       => (int) (new \Votes\Mapper($this->db))->getCountBySurveyId($survey->getId()),
-            //--- Dedicated field: the voters' text is never mixed with the data of the tool
-            'untrusted_voter_comments' => [
-                'note'     => self::UNTRUSTED_NOTE,
-                'count'    => count($comments),
-                'comments' => $comments,
-            ],
+            'untrusted_voter_comments' => self::untrusted($comments),
         ];
+    }
+
+    /**
+     * A team's comments over its last closed surveys, as untrusted data; each survey's read is logged
+     *
+     * As get_survey_comments, survey by survey (the oldest first, as get_morale_trend): the open surveys left out, the
+     * comments sorted by happiness then text, never who wrote them.
+     *
+     * @param int $teamId
+     * @param int $sprints
+     *
+     * @return array
+     */
+    public function getCommentHistory(int $teamId, int $sprints): array
+    {
+        $team = $this->readableTeam($teamId, 'teams.surveys.canViewOwn');
+        $this->tokenId();
+
+        $stmt = $this->db->prepare('select s.survey_id, s.uuid, s.name, s.valid_from, s.valid_to, count(v.vote_id) as votes
+            from survey s left join vote v on v.survey_id = s.survey_id
+            where s.team_id = :team_id and s.is_closed = 1
+            group by s.survey_id
+            order by coalesce(s.valid_from, s.created_on) desc, s.survey_id desc
+            limit ' . self::limit($sprints));
+        $stmt->execute(['team_id' => $teamId]);
+        $surveys = array_reverse($stmt->fetchAll(PDO::FETCH_ASSOC));
+
+        $comments = $this->comments(array_map(static fn (array $row): int => (int) $row['survey_id'], $surveys));
+        $history = [];
+        foreach ($surveys as $row) {
+            $this->logAccess('get_comment_history', (int) $row['survey_id']);
+            $history[] = [
+                'survey_uuid' => $row['uuid'],
+                'name'        => $row['name'],
+                'valid_from'  => $row['valid_from'],
+                'valid_to'    => $row['valid_to'],
+                'votes'       => (int) $row['votes'],
+                'untrusted_voter_comments' => self::untrusted($comments[(int) $row['survey_id']] ?? []),
+            ];
+        }
+
+        return ['team_id' => $team->getId(), 'name' => $team->getName(), 'surveys' => $history];
     }
 
     /**
@@ -453,6 +491,55 @@ class ReadOnlyTools
     }
 
     /**
+     * Surveys' comments, the empty ones left out, sorted by happiness then text: the order doesn't tell who voted when
+     *
+     * @param int[] $surveyIds
+     *
+     * @return array<int, list<array{happiness: int, comment: string}>> Per survey ID
+     */
+    private function comments(array $surveyIds): array
+    {
+        if (!$surveyIds) {
+            return [];
+        }
+        $stmt = $this->db->prepare("select survey_id, happiness, comment from vote
+            where survey_id in (" . implode(',', array_fill(0, count($surveyIds), '?')) . ") and comment is not null and trim(comment) <> ''
+            order by survey_id, happiness, comment");
+        $stmt->execute(array_values($surveyIds));
+
+        $comments = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $comments[(int) $row['survey_id']][] = ['happiness' => (int) $row['happiness'], 'comment' => (string) $row['comment']];
+        }
+
+        return $comments;
+    }
+
+    /**
+     * The voters' comments in their dedicated field, never mixed with the tool's data, with the note
+     *
+     * @param list<array{happiness: int, comment: string}> $comments
+     *
+     * @return array
+     */
+    private static function untrusted(array $comments): array
+    {
+        return ['note' => self::UNTRUSTED_NOTE, 'count' => count($comments), 'comments' => $comments];
+    }
+
+    /**
+     * The personal access token, to log the reads
+     *
+     * @return int
+     *
+     * @throws ToolCallException Without a token: nothing is returned if it cannot be logged
+     */
+    private function tokenId(): int
+    {
+        return $this->apiTokenId ?? throw new ToolCallException('This tool needs a personal access token');
+    }
+
+    /**
      * Log an access through the MCP server (`mcp_access_log`)
      *
      * @param string $tool
@@ -462,11 +549,7 @@ class ReadOnlyTools
      */
     private function logAccess(string $tool, ?int $surveyId = null): void
     {
-        if ($this->apiTokenId === null) {
-            throw new ToolCallException('This tool needs a personal access token');
-        }
-
-        (new AccessLog\Mapper($this->db))->log($this->apiTokenId, $this->userId, $tool, $surveyId);
+        (new AccessLog\Mapper($this->db))->log($this->tokenId(), $this->userId, $tool, $surveyId);
     }
 
     /**
