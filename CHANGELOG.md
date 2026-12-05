@@ -28,7 +28,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Changed
 - [#1330]: Tests: fictitious email addresses in the ownership rules' test, no personal ones | testing
 - [#1332]: Scripts: no personal email address in the QA data, the author-change script removed; the Docker images' labels, the authors included, with the OCI keys; the translators' name fixed | DevOps
-- [#1336]: License: the copyright years up to 2026, ISC in `composer.json` (was "proprietary") | documentation
+- [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
 
 ## [1.11.x] - 2026-12-03
 Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
