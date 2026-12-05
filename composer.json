@@ -1,5 +1,5 @@
 {
-    "license": "proprietary",
+    "license": "ISC",
     "require": {
         "slim/slim": "^4.15",
         "slim/psr7": "^1.8",

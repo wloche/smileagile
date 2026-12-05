@@ -57,8 +57,9 @@ use Psr\Log\LoggerInterface;
     //--- already ("Report an issue"): Postman's "Contact Support" shows the name and the email, not the URL
     termsOfService: 'https://www.smileagile.io/views/guest/terms',
     contact: new OA\Contact(name: 'SmileAgile', url: 'https://www.smileagile.io', email: 'support@smileagile.io'),
-    //--- A URL: the clients show a license with one only (Postman)
-    license: new OA\License(name: 'Proprietary', url: 'https://www.smileagile.io/views/guest/terms'),
+    //--- The code's license (LICENSE); a URL, not the SPDX identifier (one or the other): the clients show a license
+    //--- with one only (Postman)
+    license: new OA\License(name: 'ISC', url: 'https://opensource.org/license/isc-license-txt'),
 )]
 #[OA\SecurityScheme(
     securityScheme: 'cookieAuth',
