@@ -185,6 +185,26 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
+     * The public chart's file name, cleaned: a quote adds no parameter to the header
+     *
+     * @param Entity       $team
+     * @param TokensEntity $token
+     */
+    #[Test]
+    #[Depends('postTeam')]
+    #[Depends('postTeamToken')]
+    public function checkJwtPathFilenameCleaned(Entity $team, TokensEntity $token): void
+    {
+        $this->unsetUserId();
+
+        $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart/token/{$token->getJwt()}?filename=" . rawurlencode('a";x=y.png'));
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
+        $this->assertEquals('inline; filename="axy.png"', $response->getHeaderLine('Content-Disposition'));
+
+        $this->resetUserId();
+    }
+
+    /**
      * The public chart: its number of sprints capped (Charts\Controller::MAX_SPRINTS), a huge one drawn as the most
      *
      * @param Entity       $team

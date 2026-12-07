@@ -393,6 +393,22 @@ class VoteTest extends IntegrationTest
     }
 
     /**
+     * The chart's file name, cleaned: a quote adds no parameter to the header, a line break is no error
+     *
+     * @param \Teams\Entity $team
+     */
+    #[Test]
+    #[Depends('initiateTeam')]
+    public function getChartWithAnUnsafeFilename(\Teams\Entity $team): void
+    {
+        foreach (['a";x=y.png' => 'inline; filename="axy.png"', "a\nb.png" => 'inline; filename="a-b.png"'] as $filename => $expected) {
+            $response = $this->getHttp()->get("/views/teams/{$team->getId()}/chart?filename=" . rawurlencode($filename), ['http_errors' => false]);
+            $this->assertEquals(200, $response->getStatusCode(), $filename);
+            $this->assertEquals($expected, $response->getHeaderLine('Content-Disposition'), $filename);
+        }
+    }
+
+    /**
      * The team's morale page: its closed surveys' votes per score, average and comments, for the stacked bars
      *
      * @param \Teams\Entity $team
