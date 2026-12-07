@@ -35,12 +35,14 @@ troubleshooting
 {% set skill_smart %}{% trans "Vague complaints turned into 2 or 3 SMART experiments for the next sprint." %}{% endset %}
 {% set skill_elephants %}{% trans "The tensions nobody names in the comments, framed as safe questions for the retrospective." %}{% endset %}
 {% set skill_recurring %}{% trans "The topics the team keeps raising over the last sprints: the chronic ones, and the ones it has solved." %}{% endset %}
+{% set skill_organization %}{% trans "A department's cross-team retrospective: the topics its teams share, never ranking them." %}{% endset %}
 {% set skills = [
     ['smileagile-mcp-orchestrator', skill_orchestrator|trim],
     ['agile-retrospective-scripting', skill_retro|trim],
     ['smart-action-item-generator', skill_smart|trim],
     ['elephants-in-the-room-detector', skill_elephants|trim],
-    ['recurring-pain-points-detector', skill_recurring|trim]
+    ['recurring-pain-points-detector', skill_recurring|trim],
+    ['organization-retrospective-scripting', skill_organization|trim]
 ] %}
 {% set other_assistants %}{% trans "Other AI assistants" %}{% endset %}
 {#- A tab per assistant, its clients under it (a heading each, keeping their anchors) -#}
@@ -180,6 +182,7 @@ unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
                 <li><em>{% trans "Turn the complaints of Phoenix's last sprint into action items for the next one." %}</em> <code>smart-action-item-generator</code></li>
                 <li><em>{% trans "Is there something the team Phoenix doesn't dare to say?" %}</em> <code>elephants-in-the-room-detector</code></li>
                 <li><em>{% trans "What does the team Phoenix keep complaining about, sprint after sprint?" %}</em> <code>recurring-pain-points-detector</code></li>
+                <li><em>{% trans "Prepare a cross-team retrospective for the department Mythical Creatures." %}</em> <code>organization-retrospective-scripting</code></li>
             </ul>
             <p>{% trans "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-scripting for Phoenix." %}</p>
 

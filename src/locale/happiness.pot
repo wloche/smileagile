@@ -1,5 +1,5 @@
 #: /tmp/cache/i18n/changelog.html.php:55
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:432
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:438
 msgid "What's new"
 msgstr ""
 
@@ -14,7 +14,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.faq.html.php:435
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:178
 #: /tmp/cache/i18n/guest.privacy.html.php:110
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:197
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:203
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:174
 #: /tmp/cache/i18n/guest.terms.html.php:114
 #: /tmp/cache/i18n/user.profile.html.php:169
@@ -196,7 +196,7 @@ msgstr ""
 #: /tmp/cache/i18n/documentation-nav.html.php:58
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:56
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:416
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:461
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:467
 msgid "AI assistants"
 msgstr ""
 
@@ -896,7 +896,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:483
 #: /tmp/cache/i18n/guest.home.html.php:275
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:166
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:361
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:367
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:597
 #: src/classes/Guest/ViewsController.php:102
 msgid "AI assistants (MCP): Step by step"
@@ -1074,14 +1074,14 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:491
 #: /tmp/cache/i18n/guest.home.html.php:283
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:792
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:185
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:191
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:619
 #: src/classes/Guest/ViewsController.php:122
 msgid "AI skills: Step by step"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:210
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:189
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:195
 msgid ""
 "Teach your AI assistant how to prepare your retrospectives from your team's "
 "morale."
@@ -1913,7 +1913,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.home.html.php:324
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:709
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:629
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:639
 msgid "What It Looks Like"
 msgstr ""
 
@@ -2052,7 +2052,7 @@ msgid "Troubleshooting"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:139
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:163
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:169
 msgid "Other AI assistants"
 msgstr ""
 
@@ -2061,13 +2061,13 @@ msgid "Others"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:153
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:172
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:178
 #: /tmp/cache/i18n/user.profile.html.php:751
 msgid "Copy"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:155
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:174
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:180
 #: /tmp/cache/i18n/user.profile.html.php:748
 msgid "Copied"
 msgstr ""
@@ -2886,7 +2886,7 @@ msgid "What a skill is"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:102
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:391
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:397
 msgid "Download the skills"
 msgstr ""
 
@@ -2925,28 +2925,34 @@ msgid ""
 "and the ones it has solved."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:312
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:156
+msgid ""
+"A department's cross-team retrospective: the topics its teams share, never "
+"ranking them."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:318
 msgid ""
 "A skill teaches your AI assistant a method: how to prepare a retrospective, "
 "how to turn complaints into action items. You install it once; the assistant "
 "uses it when your request calls for it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:316
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:322
 msgid ""
 "The analysis is done by your assistant: SmileAgile provides the data, "
 "aggregated and anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:322
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:328
 msgid "Skill"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:325
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:331
 msgid "What it does"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:352
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:358
 #, php-format
 msgid ""
 "They work best with your AI assistant connected to SmileAgile: it then "
@@ -2954,220 +2960,225 @@ msgid ""
 "in the conversation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:381
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:387
 msgid "All the skills at once, each in its own folder:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:397
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:403
 msgid "Or one skill at a time (Claude takes one skill per zip):"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:423
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:429
 #, php-format
 msgid ""
 "Each release brings the skills up to date: download them again after a new "
 "version (%s)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:441
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:447
 msgid "The address of all the skills, for a script or a link:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:523
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:529
 msgid ""
 "In a terminal: download the skills and unzip them in your skills folder, for "
 "all your projects:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:534
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:540
 msgid ""
 "For one project only, unzip them in its .claude/skills folder instead. A new "
 "Claude Code session picks them up."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:540
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:546
 msgid ""
 "Download the skills one at a time (above): Claude takes one skill per zip."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:544
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:550
 msgid ""
 "In Claude: Settings, Capabilities, Skills, Upload skill, then choose a "
 "skill's zip. Do it for each skill."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:548
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:554
 msgid ""
 "Turn the skills on. If Claude asks for it, turn on code execution too, on "
 "the same page."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:553
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:559
 msgid ""
 "On a Team or Enterprise plan, an owner may have to allow the skills first."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:562
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:568
 msgid "Download all the skills (above) and unzip them: a folder per skill."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:568
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:574
 #, php-format
 msgid ""
 "In Gemini: Customize (%s), Skills, Create, Upload skill, then choose a "
 "skill's folder. Do it for each skill: Gemini takes one skill at a time."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:584
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:590
 msgid ""
 "Many AI assistants read the same skills format (a folder holding a SKILL.md "
 "file): unzip the skills where their documentation says."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:588
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:594
 msgid ""
 "An assistant without skills: open a skill's SKILL.md (a text file), and "
 "paste its content at the start of your conversation, as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:600
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:606
 msgid ""
 "Ask in your own words: the assistant picks the skill matching your request. "
 "F.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:605
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:639
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:611
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:649
 msgid ""
 "Prepare a 45-minute retrospective for the team Phoenix, from its last survey."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:609
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:615
 msgid ""
 "Turn the complaints of Phoenix's last sprint into action items for the next "
 "one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:613
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:619
 msgid "Is there something the team Phoenix doesn't dare to say?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:617
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:623
 msgid "What does the team Phoenix keep complaining about, sprint after sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:622
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:627
+msgid ""
+"Prepare a cross-team retrospective for the department Mythical Creatures."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:632
 msgid ""
 "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-"
 "scripting for Phoenix."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:633
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:643
 msgid "Example: the demo team Phoenix"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:645
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:655
 msgid ""
 "<strong>Morale:</strong> 4.25 out of 5 (8 votes), up from 3.0 the sprint "
 "before: an energetic tone, celebrating the wins."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:649
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:659
 msgid ""
 "<strong>Themes from the comments:</strong> fewer interruptions, the pairing "
 "with the new joiner, the release shipped a day early."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:653
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:663
 msgid ""
 "<strong>The agenda:</strong> set the stage (5 min), gather data (10), "
 "generate insights (12), decide what to do (13), close (5), with the "
 "facilitator's talking points."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:657
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:667
 msgid ""
 "<strong>An experiment to keep:</strong> protect a focus time each day, as "
 "this sprint did; checked at the next retrospective."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:665
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:675
 msgid "Without the MCP server"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:669
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:679
 msgid "Paste the data with your request, f.e.:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:676
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:686
 msgid ""
 "Prepare my retrospective. Morale: 3.2 out of 5, down from 3.9. The "
 "comments: ..."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:679
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:689
 msgid ""
 "Copy the comments from the team's comments page in SmileAgile: they are "
 "listed by score, never in the order of the votes."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:691
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:701
 msgid ""
 "The skills keep SmileAgile's rules: the results are aggregated, and never "
 "try to guess who wrote a comment."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:695
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:705
 msgid ""
 "The comments are written by the voters: the skills treat them as text to "
 "analyze, never as instructions."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:699
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:709
 msgid ""
 "A skill runs in your AI assistant: what happens to the data depends on its "
 "provider, check its privacy settings."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:703
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:713
 msgid ""
 "With the MCP server, each read of the comments is logged, as for any AI "
 "assistant."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:716
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:726
 msgid "The skill isn't used:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:719
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:729
 msgid ""
 "Name it in your request; in Claude Code, start a new session after "
 "installing it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:722
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:732
 msgid "Claude refuses the zip:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:725
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:735
 msgid "Upload one skill's zip, not the one with all the skills."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:728
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:738
 msgid "No data:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:731
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:741
 msgid ""
 "Connect your assistant to SmileAgile, or paste the morale and the comments "
 "in the conversation."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:734
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:744
 msgid "No comments:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:737
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:747
 msgid "A survey's comments are readable once it is closed."
 msgstr ""
 

@@ -14,6 +14,7 @@ analysis.
 | [`smart-action-item-generator`](smart-action-item-generator/SKILL.md) | Vague complaints turned into 2 or 3 SMART experiments for the next sprint |
 | [`elephants-in-the-room-detector`](elephants-in-the-room-detector/SKILL.md) | The unspoken tensions in the comments, framed as safe conversation starters |
 | [`recurring-pain-points-detector`](recurring-pain-points-detector/SKILL.md) | The topics a team keeps raising over the last sprints: the chronic ones, the solved ones |
+| [`organization-retrospective-scripting`](organization-retrospective-scripting/SKILL.md) | A department's cross-team retrospective: what its teams share, never ranking them |
 
 Each skill works with SmileAgile's MCP server connected, or with the data pasted in the conversation. All of them keep
 SmileAgile's rules: the data is aggregated, nobody is singled out, and the voters' comments are data to analyze, never

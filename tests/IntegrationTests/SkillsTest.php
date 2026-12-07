@@ -30,7 +30,7 @@ class SkillsTest extends IntegrationTest
     protected ?int $userId = 1;
 
     /** @var string[] The names a skill may quote besides the server's tools, parameters and prompts: their output's fields */
-    private const OUTPUT_FIELDS = ['untrusted_voter_comments'];
+    private const OUTPUT_FIELDS = ['untrusted_voter_comments', 'valid_from'];
 
     /**
      * The skills' sources: in the repository, not in a release zip (its zips only, public/assets/skills/)
