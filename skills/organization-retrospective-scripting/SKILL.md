@@ -18,23 +18,22 @@ signals from the **local** ones, and prepares a cross-team session on the system
   the session is about what the teams share. A team's own dip belongs to its own retrospective.
 - **The small numbers stay hidden.** In the session's material, no team's average for a period under 3 votes; never
   infer a hidden figure from the department's totals.
-- **Say what you didn't see.** When some teams' scores or comments weren't readable, say so: their signals are missing,
-  not absent.
+- **Say what you didn't see.** When some teams' comments weren't readable, or their figures hidden, say so: their
+  signals are missing, not absent.
 - Answer in the language of the conversation.
 
 ## The data
 
 ### With the SmileAgile MCP server (see the skill `smileagile-mcp-orchestrator`)
-1. **The department:** `list_organizations` (its `organization_id`), then
-   `get_organization_overview(organization_id, periods)`: its teams, and per period (its dates) the department's
-   surveys, votes and average (none under 3 votes). 4 to 6 periods by default.
-2. **The readable teams:** `list_teams`; the department's teams in that list are the ones the user may read. The others
-   (a department's owner who doesn't own a team) answer "not found": don't call them, count them in the department's
-   totals only.
-3. **Each readable team's morale:** `get_morale_trend(team_id, sprints)`, over the same dates: a sprint belongs to the
-   period holding its `date` (from `from` to `to`), as on the department's page.
-4. **Their comments, if the request needs them:** `get_comment_history(team_id, sprints)` per readable team (each
-   survey's read is logged: only the sprints of the periods).
+1. **The department and its teams' morale:** `list_organizations` (its `organization_id`), then
+   `get_organization_overview(organization_id, periods)`: per period (its dates), the department's surveys, votes,
+   average and `status` against its usual range, then the same for each of its teams, as its morale page shows them;
+   the small numbers `hidden`. All its teams, the ones the user doesn't own too. 4 to 6 periods by default.
+2. **The readable teams:** `list_teams`; the department's teams in that list are the ones whose comments the user may
+   read. The others answer "not found": don't call them.
+3. **Their comments, if the request needs them:** `get_comment_history(team_id, sprints)` per readable team (each
+   survey's read is logged: only the sprints of the periods); a sprint belongs to the period holding its `date` (from
+   `from` to `to`).
 
 ### Pasted
 The periods' averages and votes per team, and the comments if any.
@@ -55,7 +54,7 @@ In Markdown, for the facilitator:
 
 ```markdown
 ## [Department]: cross-team retrospective, [first period] to [last period]
-**Read:** [N] teams of [M] ([the scores only | the scores and the comments]); [the teams not read, if any: their signals are missing].
+**Read:** the scores of [M] teams[, the comments of N of them]; [the teams whose comments weren't read, or whose figures were hidden, if any: their signals are missing].
 
 ### The department's trend
 [2 or 3 sentences: the average and the participation over the periods, their direction. No team ranked.]

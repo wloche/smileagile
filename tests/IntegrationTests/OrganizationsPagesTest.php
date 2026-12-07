@@ -235,6 +235,85 @@ class OrganizationsPagesTest extends IntegrationTest
     }
 
     /**
+     * The AI assistants' overview shows what the morale page shows, to the same user: the periods and their teams, the
+     * hidden ones included; "theirs", a team the department's owner can't read, with its figures
+     */
+    #[Test]
+    public function theOverviewShowsWhatThePageShows(): void
+    {
+        [$organizationId, $mine, $theirs] = $this->mixedOrganization();
+
+        //--- 4 weeks before (the usual ranges), then a dip of "mine" after the hidden week
+        $db = Env::getDb();
+        $sprints = ['2026-09-07' => [4, 3], '2026-09-14' => [4, 3], '2026-09-21' => [4, 4], '2026-09-28' => [4, 3], '2026-10-14' => [1, 5]];
+        foreach ($sprints as $date => $scores) {
+            foreach ([$mine => [$scores[0], 5], $theirs => [$scores[1], 4]] as $teamId => [$score, $votes]) {
+                $db->prepare("INSERT INTO survey (uuid, name, is_anonymous, is_closed, team_id, valid_from) VALUES (UUID(), :name, 1, 1, :team, :date)")
+                    ->execute(['name' => "Sprint $date", 'team' => $teamId, 'date' => $date]);
+                $surveyId = (int) $db->lastInsertId();
+                for ($i = 0; $i < $votes; ++$i) {
+                    $db->prepare("INSERT INTO vote (survey_id, happiness) VALUES (:survey, :score)")->execute(['survey' => $surveyId, 'score' => $score]);
+                }
+            }
+        }
+
+        [$html, $overview, $trend] = $this->withTemporaryRoles(self::USER_2, [\Auth\Acl::ROLE_ORGANIZATIONS_OWNER], function () use ($organizationId, $theirs): array {
+            $html = (string) $this->getHttp()->get("/views/organizations/$organizationId/morale?lang=en&nb_periods=10")->getBody();
+            $token = $this->createAccessToken(self::PREFIX . 'mcp');
+            try {
+                $session = $this->mcpSession($token['token']);
+                $overview = $this->callTool($token['token'], $session, 'get_organization_overview', ['organization_id' => $organizationId, 'periods' => 10]);
+                $trend = $this->callTool($token['token'], $session, 'get_morale_trend', ['team_id' => $theirs]);
+            } finally {
+                $this->revokeAccessToken($token);
+            }
+
+            return [$html, $overview, $trend];
+        });
+
+        preg_match('#<script type="application/json" id="morale-data">(.+?)</script>#s', $html, $data);
+        $periods = json_decode($data[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertFalse($overview['isError'], $overview['text']);
+        $this->assertCount(6, $periods);
+
+        //--- The page's figures, under the tools' names
+        $distribution = fn (?array $counts): ?array => $counts === null ? null
+            : array_map(fn (int $happiness, int $votes): array => ['happiness' => $happiness, 'votes' => $votes], array_keys($counts), $counts);
+        $status = fn (array $row): ?string => $row['average'] === null ? null : [1 => 'above', -1 => 'below', 0 => 'usual'][$row['status']];
+        $expected = array_map(fn (array $period): array => [
+            'period'       => $period['name'],
+            'from'         => $period['from'],
+            'to'           => $period['to'],
+            'surveys'      => array_sum(array_map(fn (array $team): int => count($team['surveys']), $period['teams'])),
+            'votes'        => $period['total'],
+            'distribution' => $distribution($period['counts']),
+            'average'      => $period['average'],
+            'status'       => $status($period),
+            'hidden'       => $period['hidden'],
+            'teams'        => array_map(fn (array $team): array => [
+                'team_id'      => $team['id'],
+                'name'         => $team['name'],
+                'surveys'      => $team['surveys'],
+                'votes'        => $team['total'],
+                'distribution' => $distribution($team['counts']),
+                'average'      => $team['average'],
+                'status'       => $status($team),
+                'hidden'       => $team['hidden'],
+            ], $period['teams']),
+        ], $periods);
+        $this->assertEquals($expected, $overview['data']['trend']);
+
+        //--- Its cases: the hidden week; "theirs" shown though not the viewer's; the dip, below the usual range
+        $byFrom = array_column($overview['data']['trend'], null, 'from');
+        $this->assertTrue($byFrom['2026-10-05']['hidden']);
+        $this->assertNull($byFrom['2026-10-05']['distribution']);
+        $last = array_column($byFrom['2026-10-12']['teams'], null, 'team_id');
+        $this->assertSame([5, 'below'], [$last[$mine]['votes'], $last[$mine]['status']]);
+        $this->assertEquals([4, 5, 'above'], [$last[$theirs]['votes'], $last[$theirs]['average'], $last[$theirs]['status']]);
+        $this->assertTrue($trend['isError'], "\"theirs\"' own trend: not the viewer's");
+    }
+
+    /**
      * Removing "theirs" would show its hidden votes (the periods before and after): refused, nothing changed; kept by
      * the form, which sends it back
      */

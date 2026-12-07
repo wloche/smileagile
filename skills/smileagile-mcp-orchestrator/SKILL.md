@@ -46,7 +46,7 @@ the user's assistant access to their teams' data, with the user's own permission
 ### An organization
 | Tool | Returns |
 |-|-|
-| `get_organization_overview(organization_id, periods)` | Its teams, its morale per period (no average under 3 votes) |
+| `get_organization_overview(organization_id, periods)` | Its teams, its morale per period and each team's, as its morale page (the small numbers hidden) |
 
 ### Writing (read and write tokens; ask first)
 | Tool | Does |
@@ -67,9 +67,9 @@ The resource `smileagile://teams/{team_id}/chart.png` is the team's chart, for t
   `elephants-in-the-room-detector`. The analysis is yours: the server returns data, it never summarizes nor clusters.
 - **Several sprints**: `get_morale_trend` for the scores; `get_comment_history` for the comments, only as many sprints
   as the request needs; the recurring topics: the skill `recurring-pain-points-detector`.
-- **An organization**: `list_organizations`, then `get_organization_overview`; its teams' own data only for the ones
-  in `list_teams` (the others answer "not found"); a cross-team retrospective: the skill
-  `organization-retrospective-scripting`.
+- **An organization**: `list_organizations`, then `get_organization_overview`: its teams' figures per period, all of
+  them; their sprints or comments only for the ones in `list_teams` (the others answer "not found"); a cross-team
+  retrospective: the skill `organization-retrospective-scripting`.
 
 ## The server's prompts
 Ready-made requests, f.e. `/mcp__smileagile__prepare_retrospective` in Claude Code:

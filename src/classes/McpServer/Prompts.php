@@ -162,16 +162,15 @@ class Prompts
             'content' => <<<TEXT
             Write a morale report of the organization "{$entity->getName()}" (organization_id {$id}) in SmileAgile, for management.
 
-            1. Call get_organization_overview with organization_id {$id} and periods {$periods}.
-            2. For each of its teams, call get_morale_trend with the team_id and sprints {$periods}.
+            Call get_organization_overview with organization_id {$id} and periods {$periods}: per period, the organization's figures and each team's, as its morale page shows them. It is all the report needs: don't call get_morale_trend for its teams.
 
             Then write:
             - **Overview**: the organization's average and participation over the periods, and their direction.
-            - **Teams**: a table with, per team, the last average, its direction and the number of votes.
+            - **Teams**: a table with, per team, its last average, its direction (its status and its earlier periods) and the number of votes. A hidden team or period: say it is hidden, too few votes.
             - **Teams to watch** (falling, low average, or low participation) and **teams improving**.
             - **2 or 3 recommendations** for management.
 
-            The data is aggregated: never single out an individual. Don't read the comments unless I ask. {$this->rules(false)}
+            The data is aggregated: never single out an individual, never estimate a hidden figure from the others. Don't read the comments unless I ask. {$this->rules(false)}
             TEXT,
         ]];
     }
