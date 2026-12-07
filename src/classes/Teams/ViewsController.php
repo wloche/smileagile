@@ -106,7 +106,7 @@ class ViewsController extends \Core\Controller\Views
             'shared_teams' => $shared,
             'cards'        => $cards,
             'departments'  => $departments,
-            'departments_morale' => (new \Organizations\Morale($db))->get($departments, 1),
+            'departments_morale' => (new \Organizations\Morale($db))->get($departments, 1, $userId),
             'user_id'      => $userId,
             'updated_team' => CoreRequest::getQueryParam($request, 'updated_team', CoreRequest::TYPE_INT),
             'survey_op'    => CoreRequest::getQueryParam($request, 'survey_op', CoreRequest::TYPE_STRING),

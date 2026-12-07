@@ -31,6 +31,9 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1332]: Scripts: no personal email address in the QA data, the author-change script removed; the Docker images' labels, the authors included, with the OCI keys; the translators' name fixed | DevOps
 - [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
 
+### Security
+- [#1338]: Departments: a small team's hidden votes no longer found from the viewer's own teams (the page, the chart, the MCP overview), nor by removing it | bug, security, organization, MCP, teams
+
 ## [1.11.x] - 2026-12-03
 Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
 > - [#1297]: Epic: the REST API, described in OpenAPI
@@ -1208,6 +1211,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1091]: https://github.com/wloche/team_happiness_service/issues/1091
 [#1092]: https://github.com/wloche/team_happiness_service/issues/1092
 [#1333]: https://github.com/wloche/team_happiness_service/issues/1333
+[#1338]: https://github.com/wloche/team_happiness_service/issues/1338
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087

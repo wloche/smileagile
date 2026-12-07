@@ -119,7 +119,7 @@ msgid "close"
 msgstr ""
 
 #: /tmp/cache/i18n/confirm.html.php:62
-#: /tmp/cache/i18n/organization.html.php:287 /tmp/cache/i18n/team.html.php:494
+#: /tmp/cache/i18n/organization.html.php:327 /tmp/cache/i18n/team.html.php:494
 #: /tmp/cache/i18n/teams.html.php:295 /tmp/cache/i18n/teams.html.php:378
 #: /tmp/cache/i18n/users.forgotten-password.html.php:120
 msgid "Cancel"
@@ -3889,11 +3889,15 @@ msgstr ""
 msgid "Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:276
+#: /tmp/cache/i18n/organization.html.php:294
+msgid "Not yours: ask an administrator to remove it."
+msgstr ""
+
+#: /tmp/cache/i18n/organization.html.php:316
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:292 /tmp/cache/i18n/team.html.php:499
+#: /tmp/cache/i18n/organization.html.php:332 /tmp/cache/i18n/team.html.php:499
 #: /tmp/cache/i18n/users.auth.html.php:210
 #: /tmp/cache/i18n/users.forgotten-password.html.php:125
 #: /tmp/cache/i18n/users.reset-password.html.php:235
@@ -4015,7 +4019,7 @@ msgid "Its teams"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:73
-msgid "Fewer than 3 votes: hidden, so nobody can tell who voted what."
+msgid "Too few votes: hidden, so nobody can tell who voted what."
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:78
@@ -4024,7 +4028,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:83
 msgid ""
-"Fewer than 3 votes in this period: hidden, so nobody can tell who voted what."
+"Too few votes in this period: hidden, so nobody can tell who voted what."
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:108
@@ -5983,7 +5987,7 @@ msgstr ""
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: src/classes/Organizations/ViewsController.php:248
+#: src/classes/Organizations/ViewsController.php:220
 msgid "Create a department"
 msgstr ""
 

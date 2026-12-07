@@ -99,10 +99,10 @@ class ViewsController extends \Core\Controller\Views
 
         $periods = self::getPeriodsShown($request);
         $db = $this->getModule('db');
-        $morale = (new Morale($db))->get([$resource], $periods)[$resource->getId()];
+        $morale = (new Morale($db))->get([$resource], $periods, (int) $request->getAttribute('loggedUserId'))[$resource->getId()];
 
         //--- The teams the user may open: a link each
-        $readable = self::readableTeams($db, (int) $request->getAttribute('loggedUserId'), array_column($morale['teams'], 'id'));
+        $readable = Morale::readableTeams($db, (int) $request->getAttribute('loggedUserId'), array_column($morale['teams'], 'id'));
         foreach ($morale['periods'] as &$period) {
             foreach ($period['teams'] as &$team) {
                 $team['readable'] = in_array($team['id'], $readable, true);
@@ -153,7 +153,7 @@ class ViewsController extends \Core\Controller\Views
      */
     public static function getCards(\PDO $db, array $organizations, int $userId): array
     {
-        $cards = (new Morale($db))->get($organizations, self::CARD_PERIODS);
+        $cards = (new Morale($db))->get($organizations, self::CARD_PERIODS, $userId);
 
         //--- The teams' own latest morale (the teams' cards), hidden under Morale::MIN_VOTES votes
         $teamIds = [];
@@ -161,7 +161,7 @@ class ViewsController extends \Core\Controller\Views
             $teamIds = array_merge($teamIds, array_column($card['teams'], 'id'));
         }
         $teamCards = (new \Teams\Dashboard($db))->getCards($teamIds);
-        $readable = self::readableTeams($db, $userId, $teamIds);
+        $readable = Morale::readableTeams($db, $userId, $teamIds);
 
         foreach ($cards as &$card) {
             foreach ($card['teams'] as &$team) {
@@ -177,34 +177,6 @@ class ViewsController extends \Core\Controller\Views
         unset($card);
 
         return $cards;
-    }
-
-    /**
-     * The teams a user may open (its morale, its comments): the ones they own, all for a TEAMS.ADMIN
-     *
-     * @param \PDO $db
-     * @param int $userId
-     * @param int[] $teamIds
-     * @return int[]
-     */
-    public static function readableTeams(\PDO $db, int $userId, array $teamIds): array
-    {
-        $teamIds = array_values(array_unique(array_map('intval', $teamIds)));
-        if (!$teamIds) {
-            return [];
-        }
-
-        $stmt = $db->prepare('SELECT 1 FROM role WHERE user_id = ? AND role = ?');
-        $stmt->execute([$userId, \Auth\Acl::ROLE_TEAMS_ADMIN]);
-        if ($stmt->fetchColumn()) {
-            return $teamIds;
-        }
-
-        $in = implode(',', array_fill(0, count($teamIds), '?'));
-        $stmt = $db->prepare("SELECT team_id FROM ownership WHERE resource = 'teams' AND user_id = ? AND team_id IN ($in)");
-        $stmt->execute(array_merge([$userId], $teamIds));
-
-        return array_map('intval', $stmt->fetchAll(\PDO::FETCH_COLUMN));
     }
 
     /**
@@ -266,14 +238,28 @@ class ViewsController extends \Core\Controller\Views
             $orgTeams = $mapper->getTeamsByOrganization($resource);
         }
 
+        $userId = (int) $request->getAttribute('loggedUserId');
         $mapper = new \Teams\Mapper($this->getModule('db'));
-        $userTeams = $mapper->getByUserId((int) $request->getAttribute('loggedUserId'));
+        $userTeams = $mapper->getByUserId($userId);
+
+        //--- The attached teams not the user's: kept, removed only if the user can read them (a TEAMS.ADMIN)
+        $userTeamIds = array_map('intval', $userTeams->toArray('team_id'));
+        $otherTeams = [];
+        /** @var \Teams\Entity $team */
+        foreach ($orgTeams ?? [] as $team) {
+            if (!in_array($team->getId(), $userTeamIds, true)) {
+                $otherTeams[] = $team;
+            }
+        }
+        $readable = Morale::readableTeams($this->getModule('db'), $userId, array_map(fn ($team) => $team->getId(), $otherTeams));
 
         $this->getModule('view')->render($response, 'organization.html', [
             'page_title'   => $title,
             'organization' => $resource,
             'orgTeamsIds'  => $orgTeams ? $orgTeams->toArray('team_id') : [],
-            'userTeams'    => $userTeams
+            'userTeams'    => $userTeams,
+            'otherTeams'   => $otherTeams,
+            'readable'     => $readable,
         ]);
 
         return $response;

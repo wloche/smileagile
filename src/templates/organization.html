@@ -89,7 +89,7 @@ Edit a organization
     <p class="subtitle is-4">{% trans "Attached teams" %}</p>
 
 
-    {% if userTeams|length %}
+    {% if userTeams|length or otherTeams|length %}
     <div class="field is-horizontal">
         <div class="field-label is-normal">
             <label class="label">{% trans "Teams" %}</label>
@@ -99,6 +99,18 @@ Edit a organization
                 {% for team in userTeams %}
                 <p class="control">
                     <label class="checkbox"><input name="teams[]" type="checkbox" value="{{ team.getId() }}" {% if team.getId() in orgTeamsIds %} checked {% endif %}/>{{  team.getName() }}</label>
+                </p>
+                {% endfor %}
+                {#- The attached teams not the user's: kept (removing one would reveal its hidden votes), unless an administrator's #}
+                {% for team in otherTeams %}
+                <p class="control">
+                    {% if team.getId() in readable %}
+                    <label class="checkbox"><input name="teams[]" type="checkbox" value="{{ team.getId() }}" checked/>{{ team.getName() }}</label>
+                    {% else %}
+                    <input name="teams[]" type="hidden" value="{{ team.getId() }}"/>
+                    <label class="checkbox" disabled><input type="checkbox" checked disabled/>{{ team.getName() }}</label>
+                    <span class="help">{% trans "Not yours: ask an administrator to remove it." %}</span>
+                    {% endif %}
                 </p>
                 {% endfor %}
             </div>
