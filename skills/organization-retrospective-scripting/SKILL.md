@@ -32,8 +32,7 @@ signals from the **local** ones, and prepares a cross-team session on the system
    (a department's owner who doesn't own a team) answer "not found": don't call them, count them in the department's
    totals only.
 3. **Each readable team's morale:** `get_morale_trend(team_id, sprints)`, over the same dates: a sprint belongs to the
-   period holding its start (`valid_from`), as the department's periods. A survey without dates can't be placed
-   exactly: align the teams' latest sprints with the latest periods, and say the alignment is approximate.
+   period holding its `date` (from `from` to `to`), as on the department's page.
 4. **Their comments, if the request needs them:** `get_comment_history(team_id, sprints)` per readable team (each
    survey's read is logged: only the sprints of the periods).
 

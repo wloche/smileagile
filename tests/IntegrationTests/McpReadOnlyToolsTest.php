@@ -268,6 +268,54 @@ class McpReadOnlyToolsTest extends IntegrationTest
     }
 
     /**
+     * A survey's date: its start, else its creation day (a survey without dates); the same in the three tools, and in
+     * the organization's period holding it
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function aSurveysDate(array $fixtures): void
+    {
+        $db = Env::getDb();
+        $uuid = bin2hex(random_bytes(18));
+        $db->prepare('insert into survey (uuid, name, is_anonymous, is_closed, team_id, created_on) values (:uuid, :name, 1, 1, :team_id, NOW() - INTERVAL 30 DAY)')
+            ->execute(['uuid' => $uuid, 'name' => self::NAME . ' undated', 'team_id' => $fixtures['team_id']]);
+        $surveyId = (int) $db->lastInsertId();
+        foreach ([3, 3, 3, 3] as $happiness) {
+            $db->prepare('insert into vote (survey_id, happiness) values (:survey_id, :happiness)')
+                ->execute(['survey_id' => $surveyId, 'happiness' => $happiness]);
+        }
+        $created = (string) $db->query("select date(created_on) from survey where survey_id = $surveyId")->fetchColumn();
+        $started = (string) $db->query('select CURDATE()')->fetchColumn();
+
+        try {
+            $token = $fixtures['token']['token'];
+            $session = $this->mcpSession($token);
+            $dates = [$uuid => $created, $fixtures['closed'] => $started];
+
+            $surveys = $this->callTool($token, $session, 'list_surveys', ['team_id' => $fixtures['team_id'], 'status' => 'closed']);
+            $this->assertEquals($dates, array_column($surveys['data'], 'date', 'survey_uuid'), 'list_surveys');
+            $this->assertNull(array_column($surveys['data'], 'valid_from', 'survey_uuid')[$uuid], 'valid_from: unchanged, null without dates');
+
+            $trend = $this->callTool($token, $session, 'get_morale_trend', ['team_id' => $fixtures['team_id']]);
+            $this->assertEquals($dates, array_column($trend['data']['trend'], 'date', 'survey_uuid'), 'get_morale_trend');
+
+            $history = $this->callTool($token, $session, 'get_comment_history', ['team_id' => $fixtures['team_id']]);
+            $this->assertEquals($dates, array_column($history['data']['surveys'], 'date', 'survey_uuid'), 'get_comment_history');
+
+            //--- The organization's period holding that date: the undated survey's 4 votes
+            $overview = $this->callTool($token, $session, 'get_organization_overview', ['organization_id' => $fixtures['organization_id']]);
+            $periods = array_values(array_filter($overview['data']['trend'], fn (array $period): bool => $period['from'] <= $created && $created <= $period['to']));
+            $this->assertCount(1, $periods, $overview['text']);
+            $this->assertSame(4, $periods[0]['votes']);
+        } finally {
+            $db->exec("delete from vote where survey_id = $surveyId");
+            $db->exec("delete from survey where survey_id = $surveyId");
+        }
+    }
+
+    /**
      * Another user: the team, its surveys and the organization are not found, as for an unknown ID
      *
      * @param array $fixtures

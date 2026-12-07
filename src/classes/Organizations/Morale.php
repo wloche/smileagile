@@ -85,8 +85,9 @@ class Morale
         }
 
         //--- Their closed surveys' votes per score, the oldest first
+        $date = \Surveys\Mapper::dateSql('s');
         $stmt = $this->db->prepare("SELECT ot.organization_id, s.team_id, s.survey_id, s.name,
-                COALESCE(s.valid_from, s.created_on) AS d, v.happiness, COUNT(v.vote_id) AS n
+                {$date} AS d, v.happiness, COUNT(v.vote_id) AS n
             FROM organization_team ot
             JOIN survey s ON s.team_id = ot.team_id AND s.is_closed = 1
             LEFT JOIN vote v ON v.survey_id = s.survey_id
