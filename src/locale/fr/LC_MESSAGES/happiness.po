@@ -1637,6 +1637,9 @@ msgstr "Nom du fichier..."
 msgid "Attached teams"
 msgstr "Équipes rattachées"
 
+msgid "Not yours: ask an administrator to remove it."
+msgstr "Pas la tienne : demande à un administrateur de la retirer."
+
 #: /tmp/cache/i18n/organization.html.php:222 /tmp/cache/i18n/user.html.php:479
 msgid "Teams"
 msgstr "Équipes"
@@ -4675,14 +4678,14 @@ msgstr "La plage habituelle : la moyenne des 4 périodes précédentes, à leur 
 msgid "Its teams"
 msgstr "Ses équipes"
 
-msgid "Fewer than 3 votes: hidden, so nobody can tell who voted what."
-msgstr "Moins de 3 votes : masqué, pour que personne ne puisse savoir qui a voté quoi."
+msgid "Too few votes: hidden, so nobody can tell who voted what."
+msgstr "Trop peu de votes : masqué, pour que personne ne puisse savoir qui a voté quoi."
 
 msgid "No closed survey in this period."
 msgstr "Aucun sondage clôturé sur cette période."
 
-msgid "Fewer than 3 votes in this period: hidden, so nobody can tell who voted what."
-msgstr "Moins de 3 votes sur cette période : masqué, pour que personne ne puisse savoir qui a voté quoi."
+msgid "Too few votes in this period: hidden, so nobody can tell who voted what."
+msgstr "Trop peu de votes sur cette période : masqué, pour que personne ne puisse savoir qui a voté quoi."
 
 msgid "%d week per period"
 msgstr "%d semaine par période"

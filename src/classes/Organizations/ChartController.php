@@ -54,7 +54,8 @@ class ChartController extends \Core\Controller\Views
         //--- Its periods (Organizations\Periods: its own day shift and weeks), the morale page's: the latest ones, the
         //--- small numbers hidden (no bar)
         $periods = ViewsController::getPeriodsShown($request);
-        $morale = (new Morale($this->getModule('db')))->get([$resource], $periods)[$resource->getId()];
+        $morale = (new Morale($this->getModule('db')))
+            ->get([$resource], $periods, (int) $request->getAttribute('loggedUserId'))[$resource->getId()];
 
         $votes = new \Votes\Votes(max(1, count($morale['periods'])));
         $labels = [];

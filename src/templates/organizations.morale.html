@@ -6,9 +6,9 @@ comment), the small teams hidden (Organizations\Morale)
 {% set morale_image = '/views/organizations/' ~ organization.getId() ~ '/chart?nb_periods=' ~ nb_periods %}
 {% set range_help %}{% trans "The usual range: the average of the 4 previous periods, give or take their variation." %}{% endset %}
 {% set teams_title %}{% trans "Its teams" %}{% endset %}
-{% set fewer_votes %}{% trans "Fewer than 3 votes: hidden, so nobody can tell who voted what." %}{% endset %}
+{% set fewer_votes %}{% trans "Too few votes: hidden, so nobody can tell who voted what." %}{% endset %}
 {% set no_survey %}{% trans "No closed survey in this period." %}{% endset %}
-{% set hidden_period %}{% trans "Fewer than 3 votes in this period: hidden, so nobody can tell who voted what." %}{% endset %}
+{% set hidden_period %}{% trans "Too few votes in this period: hidden, so nobody can tell who voted what." %}{% endset %}
 {% set morale_i18n = {
     'rangeHelp': range_help|trim,
     'teams': teams_title|trim,

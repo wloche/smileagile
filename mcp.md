@@ -32,7 +32,7 @@ All read-only (`readOnlyHint`, idempotent), in `McpServer\ReadOnlyTools`. Happin
 | `get_morale_trend` | `team_id`, `sprints` (1–52) | The last closed surveys, the oldest first: votes and average (the team's chart) |
 | `get_open_survey_participation` | `survey_uuid` | Number of votes so far, no results |
 | `list_organizations` | — | The organizations the user can read: ID, name, number of teams |
-| `get_organization_overview` | `organization_id`, `periods` (1–52) | The organization's teams, and its trend per period (year.week, as its chart): surveys, votes, average |
+| `get_organization_overview` | `organization_id`, `periods` (1–52) | The organization's teams, and its trend per period (year.week, as its chart): surveys, votes, average (none under 3 votes, nor when, with the teams the user can read, it would reveal a small team's votes: [#1338](https://github.com/wloche/team_happiness_service/issues/1338)) |
 
 Rules ([#922](https://github.com/wloche/team_happiness_service/issues/922)):
 - **Same access as the app**: each tool loads the team, survey or organization, then checks it with `Auth\Acl` and the user's roles (`teams.canReadOwn`, `teams.surveys.canViewOwn`, `organizations.canReadOwn`). `TEAMS.ADMIN` / `ORGANIZATIONS.ADMIN` read everything, as in the app. Not found and not allowed give the same error (f.e. `Team #12 not found`), so the IDs can't be probed.

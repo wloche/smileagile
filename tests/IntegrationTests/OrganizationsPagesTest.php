@@ -19,17 +19,23 @@ use Tests\Core\IntegrationTest;
  * Class OrganizationsPagesTest
  *
  * The organizations' cards and morale page: their periods as dates, a big team shown, a small one hidden, and the
- * hidden numbers never sent to the browser
+ * hidden numbers never sent to the browser; with teams the viewer doesn't own, the hidden numbers not revealed by the
+ * viewer's own teams (the page, the AI assistants' overview), nor by removing a team
  *
  * @package Tests\IntegrationTests
  */
 class OrganizationsPagesTest extends IntegrationTest
 {
+    use McpClientTrait;
+
     /** The organization's owner (the tests' user) */
     protected ?int $userId = 1;
 
     /** @var string The fixtures' names */
     private const PREFIX = 'organizations-pages-test-';
+
+    /** @var int A user owning a department of its team and of a team of user #1 */
+    private const USER_2 = 2;
 
     #[BeforeClass]
     #[AfterClass]
@@ -158,5 +164,133 @@ class OrganizationsPagesTest extends IntegrationTest
         $this->assertSame(200, $response->getStatusCode());
         $svg = (string) $response->getBody();
         $this->assertStringContainsString('>Oct 5<', $svg, 'The period labelled with its first day');
+    }
+
+    /**
+     * A department of user #2: its team "mine" (5 votes, score 4) and user #1's "theirs" (2 votes, scores 1 and 2), a
+     * closed survey each on Wed Oct 7, 2026; the user #2 of the test, a department owner
+     *
+     * @return array{0: int, 1: int, 2: int} The organization's ID, "mine"'s, "theirs"'
+     */
+    private function mixedOrganization(): array
+    {
+        self::deleteFixtures();
+        $db = Env::getDb();
+        $db->prepare("INSERT INTO organization (user_id, uuid, name, day_shift, aggregated_weeks) VALUES (:user, UUID(), :name, 0, 1)")
+            ->execute(['user' => self::USER_2, 'name' => self::PREFIX . 'mixed']);
+        $organizationId = (int) $db->lastInsertId();
+
+        $ids = [];
+        foreach (['mine' => [self::USER_2, [4, 4, 4, 4, 4]], 'theirs' => [1, [1, 2]]] as $name => [$owner, $scores]) {
+            $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . $name]);
+            $teamId = $ids[] = (int) $db->lastInsertId();
+            $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user, 'teams', :team)")
+                ->execute(['user' => $owner, 'team' => $teamId]);
+            $db->prepare("INSERT INTO organization_team (organization_id, team_id) VALUES (:org, :team)")
+                ->execute(['org' => $organizationId, 'team' => $teamId]);
+            $db->prepare("INSERT INTO survey (uuid, name, is_anonymous, is_closed, team_id, valid_from) VALUES (UUID(), :name, 1, 1, :team, '2026-10-07')")
+                ->execute(['name' => "$name Sprint 1", 'team' => $teamId]);
+            $surveyId = (int) $db->lastInsertId();
+            foreach ($scores as $score) {
+                $db->prepare("INSERT INTO vote (survey_id, happiness) VALUES (:survey, :score)")->execute(['survey' => $surveyId, 'score' => $score]);
+            }
+        }
+        $this->userId = self::USER_2;
+
+        return [$organizationId, $ids[0], $ids[1]];
+    }
+
+    /**
+     * The owner of "mine" knows its 5 votes: the period's split and average, minus "mine", would reveal "theirs": hidden,
+     * on the page and in the AI assistants' overview
+     */
+    #[Test]
+    public function theViewersOwnTeamsDontRevealAHiddenOne(): void
+    {
+        [$organizationId] = $this->mixedOrganization();
+
+        [$html, $overview] = $this->withTemporaryRoles(self::USER_2, [\Auth\Acl::ROLE_ORGANIZATIONS_OWNER], function () use ($organizationId): array {
+            $html = (string) $this->getHttp()->get("/views/organizations/$organizationId/morale?lang=en")->getBody();
+            $token = $this->createAccessToken(self::PREFIX . 'mcp');
+            try {
+                $overview = $this->callTool($token['token'], $this->mcpSession($token['token']), 'get_organization_overview', ['organization_id' => $organizationId]);
+            } finally {
+                $this->revokeAccessToken($token);
+            }
+
+            return [$html, $overview];
+        });
+
+        preg_match('#<script type="application/json" id="morale-data">(.+?)</script>#s', $html, $data);
+        [$period] = json_decode($data[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertTrue($period['hidden']);
+        $this->assertNull($period['counts']);
+        $this->assertNull($period['average']);
+        $this->assertSame([true, true], array_column($period['teams'], 'hidden'));
+
+        $this->assertFalse($overview['isError'], $overview['text']);
+        [$trend] = $overview['data']['trend'];
+        $this->assertSame(7, $trend['votes']);
+        $this->assertNull($trend['average']);
+    }
+
+    /**
+     * Removing "theirs" would show its hidden votes (the periods before and after): refused, nothing changed; kept by
+     * the form, which sends it back
+     */
+    #[Test]
+    public function aTeamNotYoursCantBeRemoved(): void
+    {
+        [$organizationId, $mine, $theirs] = $this->mixedOrganization();
+        $uri = "/api/organizations/$organizationId";
+
+        [$refused, $kept, $form] = $this->withTemporaryRoles(self::USER_2, [\Auth\Acl::ROLE_ORGANIZATIONS_OWNER], fn (): array => [
+            $this->getHttp()->put($uri, ['http_errors' => false, 'json' => ['name' => self::PREFIX . 'renamed', 'teams' => [$mine]]]),
+            $this->getHttp()->put($uri, ['http_errors' => false, 'json' => ['name' => self::PREFIX . 'mixed', 'teams' => [$mine, $theirs]]]),
+            (string) $this->getHttp()->get("/views/organizations/$organizationId?lang=en")->getBody(),
+        ]);
+
+        $this->assertSame(403, $refused->getStatusCode());
+        $this->assertStringContainsString("#$theirs", (string) $refused->getBody());
+        $this->assertStringContainsString('administrator', (string) $refused->getBody());
+        $stmt = Env::getDb()->prepare('SELECT name FROM organization WHERE organization_id = ?');
+        $stmt->execute([$organizationId]);
+        $this->assertSame(self::PREFIX . 'mixed', $stmt->fetchColumn(), 'Refused before any change');
+        $this->assertSame(200, $kept->getStatusCode(), 'Kept: fine');
+        $this->assertSame([$mine, $theirs], $this->teamsOf($organizationId));
+
+        $this->assertStringContainsString('<input name="teams[]" type="hidden" value="' . $theirs . '"/>', $form, 'The form sends it back');
+        $this->assertStringContainsString('Not yours: ask an administrator to remove it.', $form);
+    }
+
+    /**
+     * A TEAMS.ADMIN reads every team: it removes one it doesn't own
+     */
+    #[Test]
+    public function anAdministratorRemovesATeam(): void
+    {
+        [$organizationId, $mine, $theirs] = $this->mixedOrganization();
+        $this->userId = self::USER_2;
+
+        $response = $this->withTemporaryRoles(self::USER_2, [\Auth\Acl::ROLE_ORGANIZATIONS_OWNER, \Auth\Acl::ROLE_TEAMS_ADMIN], fn () =>
+            $this->getHttp()->put("/api/organizations/$organizationId", ['http_errors' => false, 'json' => ['name' => self::PREFIX . 'mixed', 'teams' => [$mine]]]));
+
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame([$mine], $this->teamsOf($organizationId));
+        $this->assertNotContains($theirs, $this->teamsOf($organizationId));
+    }
+
+    /**
+     * An organization's teams
+     *
+     * @param int $organizationId
+     * @return int[]
+     */
+    private function teamsOf(int $organizationId): array
+    {
+        $stmt = Env::getDb()->prepare('SELECT team_id FROM organization_team WHERE organization_id = ? ORDER BY team_id');
+        $stmt->execute([$organizationId]);
+
+        return array_map('intval', $stmt->fetchAll(\PDO::FETCH_COLUMN));
     }
 }

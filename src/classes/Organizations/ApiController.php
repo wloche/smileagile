@@ -166,7 +166,8 @@ class ApiController extends \Core\Controller\Api
 
     /**
      * Update an organization, and its teams: the form's checked ones (none checked: no `teams`), the user's own or
-     * attached already
+     * attached already; a team removed: one the user can read (its hidden votes would show in the periods before and
+     * after)
      *
      * @param Request $request
      * @param Response $response
@@ -179,13 +180,13 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequest
      * @throws NotImplemented
      * @throws Range
-     * @throws Forbidden A team neither the user's nor attached already
+     * @throws Forbidden A team neither the user's nor attached already, or a team removed the user can't read
      */
     #[OA\Put(
         path: '/api/organizations/{id}',
         operationId: 'updateDepartment',
         summary: 'Update a department and its teams',
-        description: 'Its teams replaced by `teams`: yours, or attached already',
+        description: "Its teams replaced by `teams`: yours, or attached already; a team that isn't yours can't be removed (an administrator removes it)",
         tags: ['Departments'],
         parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
         requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/DepartmentInput')),
@@ -193,7 +194,7 @@ class ApiController extends \Core\Controller\Api
             new OA\Response(response: 200, description: 'The department updated', content: new OA\JsonContent(ref: '#/components/schemas/Department')),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 403, description: "Not this department, a team not yours added, or one removed", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
             new OA\Response(response: 409, description: 'A department with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
             new OA\Response(response: 416, ref: '#/components/responses/Range'),
@@ -218,10 +219,12 @@ class ApiController extends \Core\Controller\Api
         $organization = $resource->fromArray($parsedBody);
 
         //--- Its teams checked before any change
-        $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId((int) $request->getAttribute('loggedUserId'));
+        $userId = (int) $request->getAttribute('loggedUserId');
+        $userTeams = (new \Teams\Mapper($this->getModule('db')))->getByUserId($userId);
         $orgTeamsMapper = new \OrganizationsTeams\Mapper($this->getModule('db'));
         $attached = array_map('intval', $orgTeamsMapper->getTeamsByOrganization($resource)->toArray('team_id'));
-        $teamIds = self::teamIds($parsedBody['teams'] ?? [], $userTeams, $attached);
+        $readable = Morale::readableTeams($this->getModule('db'), $userId, $attached);
+        $teamIds = self::teamIds($parsedBody['teams'] ?? [], $userTeams, $attached, $readable);
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -236,25 +239,27 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- (de)Attach teams
-        $orgTeamsMapper->updateTeams($resource, $teamIds, $userTeams);
+        $orgTeamsMapper->updateTeams($resource, $teamIds, $userTeams, $readable);
 
         $response->getBody()->write($newOrg->toJson());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(200);
     }
 
     /**
-     * The teams asked for an organization (its form's checkboxes): the user's own, or attached already
+     * The teams asked for an organization (its form's checkboxes): the user's own, or attached already; the ones left out
+     * of the attached ones, removed: the ones the user can read only
      *
      * @param mixed $teams The request's `teams`
      * @param \Teams\Entities $userTeams The user's teams
      * @param int[] $attached The organization's teams already
+     * @param int[] $readable The attached teams the user can read ({@see Morale::readableTeams()})
      *
      * @return int[]
      *
      * @throws Range Not a list of IDs
-     * @throws Forbidden A team neither the user's nor attached already
+     * @throws Forbidden A team neither the user's nor attached already, or a team removed the user can't read
      */
-    private static function teamIds(mixed $teams, \Teams\Entities $userTeams, array $attached = []): array
+    private static function teamIds(mixed $teams, \Teams\Entities $userTeams, array $attached = [], array $readable = []): array
     {
         if (!is_array($teams)) {
             throw new Range('"teams" must be a list of team IDs');
@@ -277,6 +282,8 @@ class ApiController extends \Core\Controller\Api
             }
             $ids[] = $id;
         }
+
+        \OrganizationsTeams\Mapper::checkRemoved($attached, $ids, $userTeams, $readable);
 
         return array_values(array_unique($ids));
     }

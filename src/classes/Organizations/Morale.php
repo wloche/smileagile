@@ -22,6 +22,10 @@ use Charts\Grid;
  * the period's total minus theirs would reveal it), the next smallest teams are hidden too; a period with fewer votes
  * than that in all shows no split nor average either. The hidden numbers never leave the server.
  *
+ * The teams the viewer can read (theirs, all for a TEAMS.ADMIN) are known to them, from their own pages: they cover no
+ * other team's votes. While the hidden votes of the teams the viewer can't read are fewer than {@see MIN_VOTES}, the
+ * next smallest of these teams is hidden too, or, none left, the period's split and average.
+ *
  * @package Organizations
  */
 class Morale
@@ -42,6 +46,7 @@ class Morale
      *
      * @param Entity[] $organizations
      * @param int $periods The periods kept, the latest ones (their usual ranges computed on all)
+     * @param int $userId The viewer: the teams they can read hide nothing ({@see readableTeams()})
      * @return array[] Organization ID => [
      *     teams: the attached teams, by name: [id, name],
      *     weeks: weeks per period,
@@ -51,7 +56,7 @@ class Morale
      *         survey in the period: not listed)]
      * ]
      */
-    public function get(array $organizations, int $periods): array
+    public function get(array $organizations, int $periods, int $userId): array
     {
         $byId = [];
         foreach ($organizations as $organization) {
@@ -104,8 +109,11 @@ class Morale
             unset($team);
         }
 
+        //--- The teams the viewer can read
+        $readable = self::readableTeams($this->db, $userId, array_keys($names));
+
         foreach ($raw as $orgId => $byPeriod) {
-            $result[$orgId]['periods'] = self::periods(Periods::of($byId[$orgId]), $byPeriod, $names, $periods);
+            $result[$orgId]['periods'] = self::periods(Periods::of($byId[$orgId]), $byPeriod, $names, $periods, $readable);
         }
 
         return $result;
@@ -118,9 +126,10 @@ class Morale
      * @param array $byPeriod Key => team ID => [counts, surveys]
      * @param string[] $names Team ID => name
      * @param int $kept The latest periods kept
+     * @param int[] $readable The teams the viewer can read
      * @return array {@see get()}
      */
-    public static function periods(Periods $periods, array $byPeriod, array $names, int $kept): array
+    public static function periods(Periods $periods, array $byPeriod, array $names, int $kept, array $readable = []): array
     {
         ksort($byPeriod);
 
@@ -164,6 +173,17 @@ class Morale
                 ];
             }
             $total = array_sum($counts);
+            $teamRows = self::hideSmallTeams($rows, $readable);
+
+            //--- The hidden votes of the teams the viewer can't read: too few left, the period's total would reveal them
+            $totals = array_column($rows, 'total', 'id');
+            $unknown = 0;
+            foreach ($teamRows as $row) {
+                if ($row['hidden'] && !in_array($row['id'], $readable, true)) {
+                    $unknown += $totals[$row['id']];
+                }
+            }
+
             $result[] = [
                 'key'     => $key,
                 'from'    => $from,
@@ -173,8 +193,8 @@ class Morale
                 'counts'  => $counts,
                 'total'   => $total,
                 'average' => self::average($counts),
-                'hidden'  => $total > 0 && $total < self::MIN_VOTES,
-                'teams'   => self::hideSmallTeams($rows),
+                'hidden'  => ($total > 0 && $total < self::MIN_VOTES) || ($unknown > 0 && $unknown < self::MIN_VOTES),
+                'teams'   => $teamRows,
             ];
         }
 
@@ -199,12 +219,14 @@ class Morale
 
     /**
      * The teams too small to show, hidden: under {@see MIN_VOTES} votes, then the next smallest while the hidden votes
-     * would be revealed by the period's total (fewer than {@see MIN_VOTES})
+     * would be revealed by the period's total (fewer than {@see MIN_VOTES}); then the same with the teams the viewer
+     * can't read only: the ones they can read are known to them, they cover nothing
      *
      * @param array $rows The period's teams
+     * @param int[] $readable The teams the viewer can read
      * @return array The teams, by name, the hidden ones without their split nor average
      */
-    public static function hideSmallTeams(array $rows): array
+    public static function hideSmallTeams(array $rows, array $readable = []): array
     {
         $hidden = 0;
         foreach ($rows as &$row) {
@@ -216,13 +238,12 @@ class Morale
         unset($row);
 
         //--- The smallest shown teams join the hidden ones until their votes can't be told apart
-        $shown = array_keys(array_filter($rows, fn ($row) => !$row['hidden'] && $row['total'] > 0));
-        usort($shown, fn ($a, $b) => $rows[$a]['total'] <=> $rows[$b]['total']);
-        while ($hidden > 0 && $hidden < self::MIN_VOTES && $shown) {
-            $i = array_shift($shown);
-            $rows[$i]['hidden'] = true;
-            $hidden += $rows[$i]['total'];
-        }
+        self::hideNext($rows, $hidden, fn (array $row): bool => true);
+
+        //--- The same with the teams the viewer can't read: the others' votes are known to them
+        $unreadable = fn (array $row): bool => !in_array($row['id'], $readable, true);
+        $unknown = array_sum(array_column(array_filter($rows, fn ($row) => $row['hidden'] && $unreadable($row)), 'total'));
+        self::hideNext($rows, $unknown, $unreadable);
 
         foreach ($rows as &$row) {
             if ($row['hidden']) {
@@ -237,6 +258,52 @@ class Morale
         usort($rows, fn ($a, $b) => strcasecmp($a['name'], $b['name']));
 
         return $rows;
+    }
+
+    /**
+     * The smallest shown teams hidden, among some, while the hidden votes are fewer than {@see MIN_VOTES}
+     *
+     * @param array $rows The period's teams
+     * @param int $hidden The hidden votes
+     * @param callable(array): bool $among The teams that may be hidden
+     */
+    private static function hideNext(array &$rows, int $hidden, callable $among): void
+    {
+        $shown = array_keys(array_filter($rows, fn ($row) => !$row['hidden'] && $row['total'] > 0 && $among($row)));
+        usort($shown, fn ($a, $b) => $rows[$a]['total'] <=> $rows[$b]['total']);
+        while ($hidden > 0 && $hidden < self::MIN_VOTES && $shown) {
+            $i = array_shift($shown);
+            $rows[$i]['hidden'] = true;
+            $hidden += $rows[$i]['total'];
+        }
+    }
+
+    /**
+     * The teams a user can read (their morale, their comments): the ones they own, all for a TEAMS.ADMIN
+     *
+     * @param \PDO $db
+     * @param int $userId
+     * @param int[] $teamIds
+     * @return int[]
+     */
+    public static function readableTeams(\PDO $db, int $userId, array $teamIds): array
+    {
+        $teamIds = array_values(array_unique(array_map('intval', $teamIds)));
+        if (!$teamIds) {
+            return [];
+        }
+
+        $stmt = $db->prepare('SELECT 1 FROM role WHERE user_id = ? AND role = ?');
+        $stmt->execute([$userId, \Auth\Acl::ROLE_TEAMS_ADMIN]);
+        if ($stmt->fetchColumn()) {
+            return $teamIds;
+        }
+
+        $in = implode(',', array_fill(0, count($teamIds), '?'));
+        $stmt = $db->prepare("SELECT team_id FROM ownership WHERE resource = 'teams' AND user_id = ? AND team_id IN ($in)");
+        $stmt->execute(array_merge([$userId], $teamIds));
+
+        return array_map('intval', $stmt->fetchAll(\PDO::FETCH_COLUMN));
     }
 
     /**

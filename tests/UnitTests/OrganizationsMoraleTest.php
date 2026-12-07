@@ -96,6 +96,56 @@ class OrganizationsMoraleTest extends UnitTest
     }
 
     #[Test]
+    public function theViewersOwnTeamsCoverNoHiddenVotes(): void
+    {
+        $teams = [
+            self::team(1, 'Mine small', [3 => 1]),
+            self::team(2, 'Theirs small', [1 => 2]),
+            self::team(3, 'Theirs big', [4 => 6]),
+            self::team(4, 'Mine big', [5 => 4]),
+        ];
+
+        //--- 3 hidden votes: enough for a viewer who reads no team, nothing more hidden
+        $byName = array_column(Morale::hideSmallTeams($teams), null, 'name');
+        $this->assertFalse($byName['Theirs big']['hidden']);
+        $this->assertFalse($byName['Mine big']['hidden']);
+
+        //--- The owner of "Mine ...": "Mine small"'s vote known, 2 hidden votes left: "Theirs big" hides them
+        $byName = array_column(Morale::hideSmallTeams($teams, [1, 4]), null, 'name');
+        $this->assertTrue($byName['Theirs small']['hidden']);
+        $this->assertTrue($byName['Theirs big']['hidden'], 'The total minus the known teams would reveal "Theirs small"');
+        $this->assertFalse($byName['Mine big']['hidden'], 'Known to the viewer: it covers nothing');
+
+        //--- A viewer reading all the teams: as today
+        $this->assertEquals(Morale::hideSmallTeams($teams), Morale::hideSmallTeams($teams, [1, 2, 3, 4]));
+    }
+
+    #[Test]
+    public function aPeriodIsHiddenWhenOnlyTheViewersTeamsCouldCoverASmallOne(): void
+    {
+        $byPeriod = ['2026.41' => [
+            1 => ['counts' => self::counts([4 => 5]), 'surveys' => [7 => 'Mine Sprint 1']],
+            2 => ['counts' => self::counts([1 => 1, 2 => 1]), 'surveys' => [8 => 'Theirs Sprint 1']],
+        ]];
+        $names = [1 => 'Mine', 2 => 'Theirs'];
+
+        //--- Read by the owner of "Mine": the total minus "Mine" would reveal "Theirs"
+        [$period] = Morale::periods(new Periods(0, 1), $byPeriod, $names, 1, [1]);
+        $this->assertTrue($period['hidden']);
+        $this->assertNull($period['counts']);
+        $this->assertNull($period['average']);
+        $this->assertSame(7, $period['total'], 'The number of votes only');
+
+        //--- Read by a viewer reading none, or both: shown, "Mine" hidden with "Theirs"
+        foreach ([[], [1, 2]] as $readable) {
+            [$period] = Morale::periods(new Periods(0, 1), $byPeriod, $names, 1, $readable);
+            $this->assertFalse($period['hidden'], json_encode($readable));
+            $this->assertSame([0, 1, 1, 0, 5, 0], $period['counts']);
+            $this->assertSame([true, true], array_column($period['teams'], 'hidden'));
+        }
+    }
+
+    #[Test]
     public function aPeriodWithFewVotesIsHiddenAndTheRangesUseTheEarlierPeriods(): void
     {
         $byPeriod = [];
