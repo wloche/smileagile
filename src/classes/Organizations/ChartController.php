@@ -77,12 +77,9 @@ class ChartController extends \Core\Controller\Views
 
         $response->getBody()->write($grid->getImage());
 
-        $filename = \Core\Request::getQueryParam($request, 'filename')
-            ?: Settings::getInstance()->chart->filename;
-
         return $response
             ->withHeader('Content-Type', $grid->getContentType())
-            ->withHeader('Content-Disposition' ,'inline; filename="' . $filename . '"');
+            ->withHeader('Content-Disposition', \Charts\Controller::contentDisposition(\Core\Request::getQueryParam($request, 'filename'), $grid->getContentType()));
     }
 
 }

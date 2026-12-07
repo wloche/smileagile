@@ -167,6 +167,27 @@ class OrganizationsPagesTest extends IntegrationTest
     }
 
     /**
+     * The department's chart: an SVG, its file name cleaned and with its extension
+     */
+    #[Test]
+    public function theChartsFilenameIsCleaned(): void
+    {
+        $organizationId = $this->organization();
+
+        foreach ([
+            'a";x=y.png'         => 'inline; filename="axy.svg"',
+            "a\nb"               => 'inline; filename="a-b.svg"',
+            'Mythical Créatures' => "inline; filename=\"Mythical-Cr_atures.svg\"; filename*=UTF-8''Mythical-Cr%C3%A9atures.svg",
+            ''                   => 'inline; filename="happiness.svg"',
+        ] as $filename => $expected) {
+            $response = $this->getHttp()->get("/views/organizations/$organizationId/chart?filename=" . rawurlencode((string) $filename), ['http_errors' => false]);
+            $this->assertSame(200, $response->getStatusCode(), (string) $filename);
+            $this->assertSame('image/svg+xml', $response->getHeaderLine('Content-Type'));
+            $this->assertSame($expected, $response->getHeaderLine('Content-Disposition'), (string) $filename);
+        }
+    }
+
+    /**
      * A department of user #2: its team "mine" (5 votes, score 4) and user #1's "theirs" (2 votes, scores 1 and 2), a
      * closed survey each on Wed Oct 7, 2026; the user #2 of the test, a department owner
      *

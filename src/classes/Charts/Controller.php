@@ -25,6 +25,9 @@ class Controller extends \Core\Controller
     /** The most sprints drawn: the chart's (a public link's too) and the morale page's */
     public const int MAX_SPRINTS = 50;
 
+    /** The longest file name of a chart, its extension included */
+    public const int MAX_FILENAME = 100;
+
     /**
      * Draw the chart via a given token
      *
@@ -104,12 +107,9 @@ class Controller extends \Core\Controller
 
         $response->getBody()->write($grid->getImage());
 
-        $filename = \Core\Request::getQueryParam($request, 'filename')
-            ?: Settings::getInstance()->chart->filename;
-
         return $response
             ->withHeader('Content-Type', $grid->getContentType())
-            ->withHeader('Content-Disposition' ,'inline; filename="' . $filename . '"');
+            ->withHeader('Content-Disposition', self::contentDisposition(\Core\Request::getQueryParam($request, 'filename'), $grid->getContentType()));
     }
 
     /**
@@ -209,6 +209,58 @@ class Controller extends \Core\Controller
         $nbSprints = (int) (\Core\Request::getQueryParam($request, 'nb_sprints') ?: Settings::getInstance()->sprints->num);
 
         return max(1, min(self::MAX_SPRINTS, $nbSprints));
+    }
+
+    /**
+     * A chart's Content-Disposition, its file name f.e. from the query cleaned (a header never carries a request's raw
+     * text): letters, digits, "-", "_" and "." only, the spaces as "-", the image's extension; a name with accents kept
+     * readable with filename* (RFC 6266), its ASCII name as the fallback
+     *
+     * @param string|null $filename The name asked for; empty once cleaned: the default one (Settings chart.filename)
+     * @param string $contentType The image's: its extension
+     * @return string
+     */
+    public static function contentDisposition(?string $filename, string $contentType): string
+    {
+        $extension = $contentType === 'image/svg+xml' ? 'svg' : 'png';
+
+        $name = self::cleanFilename((string) $filename);
+        if ($name === '') {
+            $name = self::cleanFilename((string) Settings::getInstance()->chart->filename);
+        }
+        if ($name === '') {
+            $name = 'chart';
+        }
+        //--- The fallback: the accented letters as "_"
+        $ascii = trim((string) preg_replace('/[^\x00-\x7F]/u', '_', $name), '_');
+        if ($ascii === '') {
+            $ascii = 'chart';
+        }
+
+        $header = "inline; filename=\"$ascii.$extension\"";
+        if ($ascii !== $name) {
+            $header .= "; filename*=UTF-8''" . rawurlencode("$name.$extension");
+        }
+
+        return $header;
+    }
+
+    /**
+     * A file name cleaned: letters, digits, "-", "_" and "." only, the spaces as "-", without its extension (.png, .svg),
+     * short enough for one to be added ({@see MAX_FILENAME})
+     *
+     * @param string $name
+     * @return string Empty: nothing left, or not UTF-8
+     */
+    private static function cleanFilename(string $name): string
+    {
+        if (!mb_check_encoding($name, 'UTF-8')) {
+            return '';
+        }
+        $name = (string) preg_replace('/\.(png|svg)$/iu', '', trim($name));
+        $name = (string) preg_replace(['/\s+/u', '/[^\p{L}\p{M}\p{N}._-]+/u', '/-{2,}/'], ['-', '', '-'], $name);
+
+        return trim(mb_substr(trim($name, '-._'), 0, self::MAX_FILENAME - 4), '-._');
     }
 
     /**

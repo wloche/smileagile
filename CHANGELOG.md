@@ -37,6 +37,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 
 ### Security
 - [#1338]: Departments: a small team's hidden votes no longer found from the viewer's own teams (the page, the chart, the MCP overview), nor by removing it | bug, security, organization, MCP, teams
+- [#1345]: Charts: the `filename` parameter cleaned before the download's header, the image's extension forced, an accented name kept readable | bug, chart, security
 
 ## [1.11.x] - 2026-12-03
 Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
@@ -1218,6 +1219,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1338]: https://github.com/wloche/team_happiness_service/issues/1338
 [#1341]: https://github.com/wloche/team_happiness_service/issues/1341
 [#1342]: https://github.com/wloche/team_happiness_service/issues/1342
+[#1345]: https://github.com/wloche/team_happiness_service/issues/1345
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087
