@@ -1638,7 +1638,7 @@ msgid "Attached teams"
 msgstr "Équipes rattachées"
 
 msgid "Not yours: ask an administrator to remove it."
-msgstr "Pas à toi : demande à un administrateur de la retirer."
+msgstr "Pas la tienne : demande à un administrateur de la retirer."
 
 #: /tmp/cache/i18n/organization.html.php:222 /tmp/cache/i18n/user.html.php:479
 msgid "Teams"
