@@ -173,7 +173,7 @@ class ReadOnlyTools
             fn (int $organization_id, int $periods = self::DEFAULT_LIMIT): array => $this->getOrganizationOverview($organization_id, $periods),
             'get_organization_overview',
             "Get an organization's overview",
-            "An organization's teams, and its morale trend across them, the oldest period first: per period (its dates, as the organization's chart and morale page), the number of surveys, of votes and the average happiness (0 to 5; null under 3 votes, or when, with the teams the user can read, it would reveal a small team's votes, to keep the votes anonymous).",
+            "An organization's teams, and its morale trend across them, the oldest period first, as the organization's morale page shows it: per period (its dates), the number of surveys, of votes, the votes per happiness value (0 to 5), the average happiness and its status against its usual range (above, below, usual), then the same per team with a closed survey in the period (its surveys' names). Hidden (hidden: true: the split, average and status null; a hidden team's votes too) under 3 votes, or when, with the teams the user can read, it would reveal a small team's votes, to keep the votes anonymous: never estimate a hidden figure. A team the user can't read is listed too: use these figures, get_morale_trend answers \"not found\" for it.",
             $readOnly,
             $schema([
                 'organization_id' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Organization ID, from list_organizations'],
@@ -298,12 +298,6 @@ class ReadOnlyTools
             $sum += (int) $row['happiness'] * (int) $row['votes'];
         }
 
-        //--- Explicit pairs: a bare list would leave the happiness value to its position
-        $distribution = [];
-        foreach ($counts as $happiness => $count) {
-            $distribution[] = ['happiness' => $happiness, 'votes' => $count];
-        }
-
         return [
             'survey_uuid'  => $survey->getUuid(),
             'name'         => $survey->getName(),
@@ -312,7 +306,7 @@ class ReadOnlyTools
             'valid_to'     => $survey->getValidTo(),
             'votes'        => $votes,
             'average'      => $votes ? round($sum / $votes, 2) : null,
-            'distribution' => $distribution,
+            'distribution' => self::distribution($counts),
         ];
     }
 
@@ -473,20 +467,37 @@ class ReadOnlyTools
             $teams[] = ['team_id' => $team->getId(), 'name' => $team->getName()];
         }
 
-        //--- The organization's periods, as its chart and its morale page (Organizations\Periods: its day shift, its
-        //--- weeks): dated; a period with too few votes has no average (Organizations\Morale::MIN_VOTES), the teams the
-        //--- user can read hiding nothing
+        //--- The organization's periods and their teams, as its chart and its morale page: the same rows
+        //--- (Organizations\Morale: its day shift, its weeks; the small numbers hidden, the teams the user can read
+        //--- hiding nothing), under the tools' names
         $trend = [];
         $morale = (new \Organizations\Morale($this->db))
             ->get([$organization], self::limit($periods), $this->userId)[$organization->getId()];
         foreach ($morale['periods'] as $period) {
+            $teams = [];
+            foreach ($period['teams'] as $team) {
+                $teams[] = [
+                    'team_id'      => $team['id'],
+                    'name'         => $team['name'],
+                    'surveys'      => $team['surveys'],
+                    'votes'        => $team['total'],
+                    'distribution' => self::distribution($team['counts']),
+                    'average'      => self::number($team['average']),
+                    'status'       => $team['average'] === null ? null : self::status($team['status']),
+                    'hidden'       => $team['hidden'],
+                ];
+            }
             $trend[] = [
-                'period'  => $period['name'],
-                'from'    => $period['from'],
-                'to'      => $period['to'],
-                'surveys' => array_sum(array_map(fn (array $team): int => count($team['surveys']), $period['teams'])),
-                'votes'   => $period['total'],
-                'average' => $period['average'] === null ? null : self::number($period['average']),
+                'period'       => $period['name'],
+                'from'         => $period['from'],
+                'to'           => $period['to'],
+                'surveys'      => array_sum(array_map(fn (array $team): int => count($team['surveys']), $period['teams'])),
+                'votes'        => $period['total'],
+                'distribution' => self::distribution($period['counts']),
+                'average'      => self::number($period['average']),
+                'status'       => $period['average'] === null ? null : self::status($period['status']),
+                'hidden'       => $period['hidden'],
+                'teams'        => $teams,
             ];
         }
 
@@ -496,6 +507,38 @@ class ReadOnlyTools
             'teams'           => $teams,
             'trend'           => $trend,
         ];
+    }
+
+    /**
+     * Votes per happiness value, as explicit pairs: a bare list would leave the value to its position
+     *
+     * @param int[]|null $counts Happiness => votes; null: hidden
+     *
+     * @return array{happiness: int, votes: int}[]|null
+     */
+    private static function distribution(?array $counts): ?array
+    {
+        if ($counts === null) {
+            return null;
+        }
+        $distribution = [];
+        foreach ($counts as $happiness => $votes) {
+            $distribution[] = ['happiness' => $happiness, 'votes' => $votes];
+        }
+
+        return $distribution;
+    }
+
+    /**
+     * An average against its usual range, as the morale page's arrows
+     *
+     * @param int $status 1 above, -1 below, 0 within it or none yet
+     *
+     * @return string above, below or usual
+     */
+    private static function status(int $status): string
+    {
+        return $status > 0 ? 'above' : ($status < 0 ? 'below' : 'usual');
     }
 
     /**

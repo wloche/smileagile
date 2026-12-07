@@ -32,13 +32,14 @@ All read-only (`readOnlyHint`, idempotent), in `McpServer\ReadOnlyTools`. Happin
 | `get_morale_trend` | `team_id`, `sprints` (1–52) | The last closed surveys, the oldest first: `date`, votes and average (the team's chart) |
 | `get_open_survey_participation` | `survey_uuid` | Number of votes so far, no results |
 | `list_organizations` | — | The organizations the user can read: ID, name, number of teams |
-| `get_organization_overview` | `organization_id`, `periods` (1–52) | The organization's teams, and its trend per period (year.week, as its chart): surveys, votes, average (none under 3 votes, nor when, with the teams the user can read, it would reveal a small team's votes: [#1338](https://github.com/wloche/team_happiness_service/issues/1338)) |
+| `get_organization_overview` | `organization_id`, `periods` (1–52) | The organization's teams, and its trend per period (year.week, as its chart): surveys, votes, `distribution`, average, `status` (`above`, `below`, `usual`: against its usual range), `hidden`, and its `teams` with the same figures, as its morale page shows them ([#1342](https://github.com/wloche/team_happiness_service/issues/1342)); hidden under 3 votes, or when, with the teams the user can read, it would reveal a small team's votes ([#1338](https://github.com/wloche/team_happiness_service/issues/1338)) |
 
 Rules ([#922](https://github.com/wloche/team_happiness_service/issues/922)):
 - **Same access as the app**: each tool loads the team, survey or organization, then checks it with `Auth\Acl` and the user's roles (`teams.canReadOwn`, `teams.surveys.canViewOwn`, `organizations.canReadOwn`). `TEAMS.ADMIN` / `ORGANIZATIONS.ADMIN` read everything, as in the app. Not found and not allowed give the same error (f.e. `Team #12 not found`), so the IDs can't be probed.
 - **Aggregated only**, computed by the database (`COUNT`, `AVG`): never a vote, nor who voted (`vote.teammate_id`).
 - **No results for an open survey**: an average changing after each vote would reveal the answers; only its participation.
 - **A survey's `date`** ([#1341](https://github.com/wloche/team_happiness_service/issues/1341)): its start (`valid_from`), else its creation day (a survey without dates): the one that orders a team's surveys and places them in an organization's periods, one definition for both (`Surveys\Mapper::dateSql()`).
+- **The organization's overview is its morale page** ([#1342](https://github.com/wloche/team_happiness_service/issues/1342)): the same rows (`Organizations\Morale::get()`), for the same user, the hidden ones included; a team the user can't read is listed with its figures, as on the page, while its own tools answer "not found".
 - **Comments only through `get_survey_comments` and `get_comment_history`**: the other tools never return them.
 - Invalid inputs (f.e. `limit: 500`) are refused by the SDK before the tool runs (`-32602`, from the input schema).
 
@@ -109,7 +110,7 @@ In `McpServer\Prompts` ([#924](https://github.com/wloche/team_happiness_service/
 |---|---|---|
 | `prepare_retrospective` | `team` | The trend, the results and comments of the last closed survey, the chart; then the morale, themes from the comments, 3 to 5 topics to raise and a retrospective format |
 | `sprint_health_check` | `team` | The participation of the open survey and the last sprints' morale: a short green / amber / red report. No comments |
-| `organization_report` | `organization`, `periods` (1–52, 8 by default) | The organization's trend and each team's: a report for management. No comments |
+| `organization_report` | `organization`, `periods` (1–52, 8 by default) | The organization's trend and each team's, from `get_organization_overview` only (a department's owner may not read its teams): a report for management. No comments |
 
 - **`team` / `organization`: an ID or a name** (case insensitive), among the ones the user can read. Several with this name: an error listing their IDs.
 - **A prompt fetches no data**: it checks the team or organization can be read (same access as the tools), then tells the assistant which tools to call, so the tools' rules apply. The prompts reading comments repeat that they're untrusted data; the others say not to read them unless asked.
@@ -131,7 +132,7 @@ The directory's reviewers sign in like any user (OAuth) and try the read and the
 | Prompt | What it does | Tools |
 |---|---|---|
 | `prepare_retrospective`, team `Phoenix` | The morale trend (the dip around sprint 14, the recovery), the last sprint's results and comments, topics to raise, a format | `get_morale_trend`, `list_surveys`, `get_survey_results`, `get_survey_comments` |
-| `organization_report`, organization `Mythical Creatures` | The department's trend across its 3 teams, the teams to watch, recommendations | `get_organization_overview`, `get_morale_trend` |
+| `organization_report`, organization `Mythical Creatures` | The department's trend across its 3 teams, the teams to watch, recommendations | `get_organization_overview` |
 | "Create the survey of Phoenix's next sprint, and give me its link" | A write: an open survey named with the team's pattern (`Phoenix Sprint 29`), its vote link; the assistant asks first | `create_survey` |
 | `sprint_health_check`, team `Phoenix` (after the previous one) | The open survey's participation (0 votes), the last sprints' morale: a green / amber / red status | `get_team`, `list_surveys`, `get_open_survey_participation`, `get_morale_trend` |
 

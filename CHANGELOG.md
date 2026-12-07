@@ -32,6 +32,9 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1332]: Scripts: no personal email address in the QA data, the author-change script removed; the Docker images' labels, the authors included, with the OCI keys; the translators' name fixed | DevOps
 - [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
 
+### Fixed
+- [#1342]: MCP: `get_organization_overview` shows what the department's morale page shows: per period, its split, its status against its usual range and its teams' figures; `organization_report` uses it, no longer failing on the teams its user doesn't own | bug, MCP, organization, Skills
+
 ### Security
 - [#1338]: Departments: a small team's hidden votes no longer found from the viewer's own teams (the page, the chart, the MCP overview), nor by removing it | bug, security, organization, MCP, teams
 
@@ -1214,6 +1217,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1333]: https://github.com/wloche/team_happiness_service/issues/1333
 [#1338]: https://github.com/wloche/team_happiness_service/issues/1338
 [#1341]: https://github.com/wloche/team_happiness_service/issues/1341
+[#1342]: https://github.com/wloche/team_happiness_service/issues/1342
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087

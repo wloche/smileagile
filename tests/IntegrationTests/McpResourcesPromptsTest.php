@@ -250,6 +250,9 @@ class McpResourcesPromptsTest extends IntegrationTest
         $report = $this->getPrompt($token, $session, 'organization_report', ['organization' => self::NAME, 'periods' => '4']);
         $this->assertStringContainsString("(organization_id {$fixtures['organization_id']})", $report);
         $this->assertStringContainsString("get_organization_overview with organization_id {$fixtures['organization_id']} and periods 4", $report);
+        //--- The teams' figures from the overview: a department owner may not read its teams ("not found")
+        $this->assertStringContainsString("don't call get_morale_trend", $report);
+        $this->assertStringNotContainsString('For each of its teams', $report);
 
         $default = $this->getPrompt($token, $session, 'organization_report', ['organization' => (string) $fixtures['organization_id']]);
         $this->assertStringContainsString('periods ' . \McpServer\Prompts::DEFAULT_PERIODS, $default);
