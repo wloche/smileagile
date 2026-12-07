@@ -46,7 +46,7 @@ class LlmsTxt
             ['/views/guest/documentation/MCP-StepByStep', 'AI assistants (MCP), step by step', 'Connecting Claude, ChatGPT, Cursor, Gemini (the app, Antigravity)...: the access, what to ask, the privacy, the troubleshooting'],
         ],
         'Skills' => [
-            ['/skills.zip', 'Agent skills', 'Five skills in a zip, on the MCP server\'s data: a retrospective\'s script, SMART action items, the tensions nobody names, the recurring pain points, and the tools\' orchestration'],
+            ['/skills.zip', 'Agent skills', 'Six skills in a zip, on the MCP server\'s data: a retrospective\'s script, a department\'s cross-team retrospective, SMART action items, the tensions nobody names, the recurring pain points, and the tools\' orchestration'],
             ['/views/guest/documentation/Skills-StepByStep', 'AI skills, step by step', 'Installing and using the skills'],
         ],
         'REST API' => [

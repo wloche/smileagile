@@ -24,6 +24,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 ### Added
 - [#1091]: MCP: `get_comment_history`, a team's comments over its last closed surveys in one call (`sprints`, as `get_morale_trend`), as untrusted data, each survey's read logged | enhancement, MCP
 - [#1092]: Skills: `recurring-pain-points-detector`, the topics a team keeps raising over its last sprints (`get_comment_history`): the chronic ones, with a question for the retrospective, and the solved ones | enhancement, MCP
+- [#1333]: Skills: `organization-retrospective-scripting`, a department's cross-team retrospective: the signals its teams share apart from each team's own, never ranking them; the comments of the teams the user owns only | enhancement, Skills, organization
 
 ### Changed
 - [#1330]: Tests: fictitious email addresses in the ownership rules' test, no personal ones | testing
@@ -1206,6 +1207,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1093]: https://github.com/wloche/team_happiness_service/issues/1093
 [#1091]: https://github.com/wloche/team_happiness_service/issues/1091
 [#1092]: https://github.com/wloche/team_happiness_service/issues/1092
+[#1333]: https://github.com/wloche/team_happiness_service/issues/1333
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087

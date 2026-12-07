@@ -5311,6 +5311,9 @@ msgstr "Les tensions que personne ne nomme dans les commentaires, formulées en 
 msgid "The topics the team keeps raising over the last sprints: the chronic ones, and the ones it has solved."
 msgstr "Les sujets que l'équipe soulève sprint après sprint : ceux qui sont récurrents et ceux qu'elle a résolus."
 
+msgid "A department's cross-team retrospective: the topics its teams share, never ranking them."
+msgstr "La rétrospective inter-équipes d'un département : les sujets que ses équipes partagent, sans jamais les classer."
+
 msgid "A skill teaches your AI assistant a method: how to prepare a retrospective, how to turn complaints into action items. You install it once; the assistant uses it when your request calls for it."
 msgstr "Une compétence apprend une méthode à ton assistant IA : comment préparer une rétrospective, comment transformer des plaintes en actions. Tu l'installes une fois ; l'assistant l'utilise quand ta demande s'y prête."
 
@@ -5376,6 +5379,9 @@ msgstr "Y a-t-il quelque chose que l'équipe Phoenix n'ose pas dire ?"
 
 msgid "What does the team Phoenix keep complaining about, sprint after sprint?"
 msgstr "De quoi l'équipe Phoenix se plaint-elle sprint après sprint ?"
+
+msgid "Prepare a cross-team retrospective for the department Mythical Creatures."
+msgstr "Prépare une rétrospective inter-équipes pour le département Mythical Creatures."
 
 msgid "To be sure a skill is used, name it, f.e.: Use the skill agile-retrospective-scripting for Phoenix."
 msgstr "Pour être sûr qu'une compétence est utilisée, nomme-la, par ex. : Utilise la compétence agile-retrospective-scripting pour Phoenix."
