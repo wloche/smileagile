@@ -223,19 +223,10 @@ class Controller extends \Core\Controller
     public static function contentDisposition(?string $filename, string $contentType): string
     {
         $extension = $contentType === 'image/svg+xml' ? 'svg' : 'png';
-        $clean = static function (string $name): string {
-            if (!mb_check_encoding($name, 'UTF-8')) {
-                return '';
-            }
-            $name = (string) preg_replace('/\.(png|svg)$/iu', '', trim($name));
-            $name = (string) preg_replace(['/\s+/u', '/[^\p{L}\p{M}\p{N}._-]+/u', '/-{2,}/'], ['-', '', '-'], $name);
 
-            return trim(mb_substr(trim($name, '-._'), 0, self::MAX_FILENAME - 4), '-._');
-        };
-
-        $name = $clean((string) $filename);
+        $name = self::cleanFilename((string) $filename);
         if ($name === '') {
-            $name = $clean((string) Settings::getInstance()->chart->filename);
+            $name = self::cleanFilename((string) Settings::getInstance()->chart->filename);
         }
         if ($name === '') {
             $name = 'chart';
@@ -252,6 +243,24 @@ class Controller extends \Core\Controller
         }
 
         return $header;
+    }
+
+    /**
+     * A file name cleaned: letters, digits, "-", "_" and "." only, the spaces as "-", without its extension (.png, .svg),
+     * short enough for one to be added ({@see MAX_FILENAME})
+     *
+     * @param string $name
+     * @return string Empty: nothing left, or not UTF-8
+     */
+    private static function cleanFilename(string $name): string
+    {
+        if (!mb_check_encoding($name, 'UTF-8')) {
+            return '';
+        }
+        $name = (string) preg_replace('/\.(png|svg)$/iu', '', trim($name));
+        $name = (string) preg_replace(['/\s+/u', '/[^\p{L}\p{M}\p{N}._-]+/u', '/-{2,}/'], ['-', '', '-'], $name);
+
+        return trim(mb_substr(trim($name, '-._'), 0, self::MAX_FILENAME - 4), '-._');
     }
 
     /**
