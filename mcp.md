@@ -25,11 +25,11 @@ All read-only (`readOnlyHint`, idempotent), in `McpServer\ReadOnlyTools`. Happin
 |---|---|---|
 | `list_teams` | — | The teams the user can read: ID, name |
 | `get_team` | `team_id` | Name, owners (`user_id` and name, no emails: two accounts may share a name), number of open and closed surveys, votes per closed survey (min, max, average) |
-| `list_surveys` | `team_id`, `status` (`open`, `closed`, `all`), `limit` (1–52) | The surveys, the most recent first: UUID, name, status, anonymous or not, dates, number of votes |
+| `list_surveys` | `team_id`, `status` (`open`, `closed`, `all`), `limit` (1–52) | The surveys, the most recent first: UUID, name, `date`, status, anonymous or not, dates (`valid_from`, `valid_to`: null if not set), number of votes |
 | `get_survey_results` | `survey_uuid` | A **closed** survey: number of votes, average, votes per happiness value |
 | `get_survey_comments` | `survey_uuid` | A **closed** survey's comments, each with its happiness value, as untrusted data; logged (see [Comments](#comments)) |
-| `get_comment_history` | `team_id`, `sprints` (1–52) | The comments of the last closed surveys, the oldest first, per survey as `get_survey_comments`; each survey's read logged |
-| `get_morale_trend` | `team_id`, `sprints` (1–52) | The last closed surveys, the oldest first: votes and average (the team's chart) |
+| `get_comment_history` | `team_id`, `sprints` (1–52) | The comments of the last closed surveys, the oldest first, per survey its `date` and its comments as `get_survey_comments`; each survey's read logged |
+| `get_morale_trend` | `team_id`, `sprints` (1–52) | The last closed surveys, the oldest first: `date`, votes and average (the team's chart) |
 | `get_open_survey_participation` | `survey_uuid` | Number of votes so far, no results |
 | `list_organizations` | — | The organizations the user can read: ID, name, number of teams |
 | `get_organization_overview` | `organization_id`, `periods` (1–52) | The organization's teams, and its trend per period (year.week, as its chart): surveys, votes, average (none under 3 votes, nor when, with the teams the user can read, it would reveal a small team's votes: [#1338](https://github.com/wloche/team_happiness_service/issues/1338)) |
@@ -38,6 +38,7 @@ Rules ([#922](https://github.com/wloche/team_happiness_service/issues/922)):
 - **Same access as the app**: each tool loads the team, survey or organization, then checks it with `Auth\Acl` and the user's roles (`teams.canReadOwn`, `teams.surveys.canViewOwn`, `organizations.canReadOwn`). `TEAMS.ADMIN` / `ORGANIZATIONS.ADMIN` read everything, as in the app. Not found and not allowed give the same error (f.e. `Team #12 not found`), so the IDs can't be probed.
 - **Aggregated only**, computed by the database (`COUNT`, `AVG`): never a vote, nor who voted (`vote.teammate_id`).
 - **No results for an open survey**: an average changing after each vote would reveal the answers; only its participation.
+- **A survey's `date`** ([#1341](https://github.com/wloche/team_happiness_service/issues/1341)): its start (`valid_from`), else its creation day (a survey without dates): the one that orders a team's surveys and places them in an organization's periods, one definition for both (`Surveys\Mapper::dateSql()`).
 - **Comments only through `get_survey_comments` and `get_comment_history`**: the other tools never return them.
 - Invalid inputs (f.e. `limit: 500`) are refused by the SDK before the tool runs (`-32602`, from the input schema).
 

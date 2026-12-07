@@ -25,6 +25,19 @@ class Mapper extends \Core\Mapper
     public const int DEFAULT_LIMIT = 10;
 
     /**
+     * A survey's date, in SQL: its start, else its creation (always set). It orders a team's surveys and places them in
+     * an organization's periods; the MCP tools return it
+     *
+     * @param string $alias The survey table's alias
+     *
+     * @return string
+     */
+    public static function dateSql(string $alias): string
+    {
+        return "COALESCE($alias.valid_from, $alias.created_on)";
+    }
+
+    /**
      * Get last n closed surveys
      *
      * @param int $team_id
@@ -43,13 +56,13 @@ class Mapper extends \Core\Mapper
         }
 
         $sql = 'SELECT svy.survey_id, svy.uuid, svy.name, svy.team_id,
-                COALESCE(svy.valid_from, svy.created_on) as valid_from,
+                ' . self::dateSql('svy') . ' as valid_from,
                 COALESCE(svy.valid_to, svy.updated_on) as valid_to,
                 svy.is_anonymous, svy.is_closed
             from survey svy
             where svy.team_id = :team_id'
             . (($is_closed !== null)?' and svy.is_closed = :is_closed':'')
-            . " order by COALESCE(svy.valid_from, svy.created_on) desc, survey_id desc
+            . " order by " . self::dateSql('svy') . " desc, survey_id desc
             limit $limit";
 
         $stmt = $this->db->prepare($sql);

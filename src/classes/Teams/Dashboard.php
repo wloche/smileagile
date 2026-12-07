@@ -68,13 +68,14 @@ class Dashboard
         }
 
         //--- The recent surveys of each team, open and closed apart, their votes per score
+        $date = \Surveys\Mapper::dateSql('s');
         $in = implode(',', array_fill(0, count($teamIds), '?'));
         $sql = "SELECT r.team_id, r.survey_id, r.uuid, r.name, r.is_closed, r.d, v.happiness, COUNT(v.vote_id) AS n
             FROM (
-                SELECT s.team_id, s.survey_id, s.uuid, s.name, s.is_closed, COALESCE(s.valid_from, s.created_on) AS d,
+                SELECT s.team_id, s.survey_id, s.uuid, s.name, s.is_closed, {$date} AS d,
                     ROW_NUMBER() OVER (
                         PARTITION BY s.team_id, s.is_closed
-                        ORDER BY COALESCE(s.valid_from, s.created_on) DESC, s.survey_id DESC
+                        ORDER BY {$date} DESC, s.survey_id DESC
                     ) AS rk
                 FROM survey s
                 WHERE s.team_id IN ($in)
