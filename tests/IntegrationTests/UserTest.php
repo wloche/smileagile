@@ -1043,7 +1043,7 @@ class UserTest extends IntegrationTest
             }
         }
 
-        //--- Never the secrets: the uuid only goes by email (to validate it), the hash and the api_key never leave
+        //--- Never the secrets: the uuid only goes by email (to validate it), the hash never leaves
         self::assertNoSecrets($json);
         $this->assertIsInt($json['user_id'] ?? null, 'user_id is supposed to be an INT');
 

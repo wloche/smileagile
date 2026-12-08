@@ -11,8 +11,8 @@ USE `team_happiness` ;
 -- The reviewer: an active account, a Scrum Master and a department owner (no administrator role), created without a
 -- password: the maintainer sets it ("Forgot password": the email lands in the service's mailbox) and gives it in the
 -- directory's submission form only, never here
-insert into user (email, uuid, api_key, firstname, lastname, language, hash, is_active, is_email_validated, validated_on)
-    select 'smileagile.io+directory-review@gmail.com', uuid(), uuid(), 'Directory', 'Reviewer', 'en', '###', 1, 1, NOW()
+insert into user (email, uuid, firstname, lastname, language, hash, is_active, is_email_validated, validated_on)
+    select 'smileagile.io+directory-review@gmail.com', uuid(), 'Directory', 'Reviewer', 'en', '###', 1, 1, NOW()
     from dual where not exists (select 1 from user where email = 'smileagile.io+directory-review@gmail.com');
 set @reviewer = (select user_id from user where email = 'smileagile.io+directory-review@gmail.com');
 insert ignore into role (user_id, role) values (@reviewer, 'TEAMS.OWNER'), (@reviewer, 'ORGANIZATIONS.OWNER');

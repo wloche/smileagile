@@ -224,12 +224,12 @@ class Mapper extends \Core\Mapper
         $entity = clone $user;
 
         $sql = 'insert into user
-            (uuid, api_key, 
+            (uuid,
              email, firstname, middlename, lastname, language,
              plan, plan_expires, 
              is_sharing_teams_with_peers, is_sharing_teams_across_org,
              is_email_validated, is_active, hash) values
-            (:uuid, :api_key, 
+            (:uuid,
              :email, :firstname, :middlename, :lastname, :language, 
              :plan, :plan_expires, 
              :is_sharing_teams_with_peers, :is_sharing_teams_across_org,

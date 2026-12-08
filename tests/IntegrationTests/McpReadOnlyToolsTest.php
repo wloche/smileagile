@@ -437,7 +437,7 @@ class McpReadOnlyToolsTest extends IntegrationTest
         $db = Env::getDb();
         $user = (new \Users\Mapper($db))->getById($this->userId);
         $email = 'mcp-owner-' . bin2hex(random_bytes(4)) . '@example.com';
-        $db->prepare('insert into user (uuid, email, firstname, lastname, hash, api_key) values (uuid(), :email, :firstname, :lastname, :hash, uuid())')
+        $db->prepare('insert into user (uuid, email, firstname, lastname, hash) values (uuid(), :email, :firstname, :lastname, :hash)')
             ->execute(['email' => $email, 'firstname' => $user->getFirstname(), 'lastname' => $user->getLastname(), 'hash' => 'x']);
         $twinId = (int) $db->lastInsertId();
 

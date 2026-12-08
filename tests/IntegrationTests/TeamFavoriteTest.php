@@ -56,8 +56,8 @@ class TeamFavoriteTest extends IntegrationTest
     public function notOwnedTeam(): void
     {
         $db = Env::getDb();
-        $db->prepare("INSERT INTO user (uuid, api_key, email, firstname, lastname, hash, is_email_validated, is_active)
-            VALUES (UUID(), UUID(), :email, 'Team', 'Favorite', '', 1, 1)")->execute(['email' => self::PREFIX . 'owner@example.com']);
+        $db->prepare("INSERT INTO user (uuid, email, firstname, lastname, hash, is_email_validated, is_active)
+            VALUES (UUID(), :email, 'Team', 'Favorite', '', 1, 1)")->execute(['email' => self::PREFIX . 'owner@example.com']);
         $ownerId = (int) $db->lastInsertId();
         $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . 'team']);
         $teamId = (int) $db->lastInsertId();
