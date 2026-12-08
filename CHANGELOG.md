@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.12.x] - 2026-12-04
+## [1.12.x] - 2026-12-08
 Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
