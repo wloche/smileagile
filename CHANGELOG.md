@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.12.x] - 2026-12-08
-Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97)
+Milestones: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97), [V1.12.1](https://github.com/wloche/team_happiness_service/milestone/98)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
 
@@ -33,6 +33,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1332]: Scripts: no personal email address in the QA data, the author-change script removed; the Docker images' labels, the authors included, with the OCI keys; the translators' name fixed | DevOps
 - [#115]: Code: the unused `Core\Controller\Service` class removed; the REST controllers derive `Core\Controller\Api`, under `/api` | enhancement, refactoring
 - [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
+- [#1348]: Tests: the one-time tests of the database upgrades 19 and 28 removed, both live in production | refactoring, testing
 
 ### Fixed
 - [#982]: Accounts: the unused `user.api_key` column dropped, its index, a copy of the uuid's, too | bug, refactoring, users
@@ -1226,6 +1227,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#982]: https://github.com/wloche/team_happiness_service/issues/982
 [#115]: https://github.com/wloche/team_happiness_service/issues/115
 [#78]: https://github.com/wloche/team_happiness_service/issues/78
+[#1348]: https://github.com/wloche/team_happiness_service/issues/1348
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087
