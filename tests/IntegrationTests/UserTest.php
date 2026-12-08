@@ -476,7 +476,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid
@@ -788,7 +788,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'Expected an empty response body');
 
         //--- The cookies expired by the response, so removed from the client's jar (Guzzle drops an expired cookie)
@@ -929,7 +929,7 @@ class UserTest extends IntegrationTest
         }
 
         //--- Basic
-        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $response->getStatusCode());
         $this->assertNotEmpty((string) $response->getBody(), 'Expected a response body');
 
         //--- Check the body is valid

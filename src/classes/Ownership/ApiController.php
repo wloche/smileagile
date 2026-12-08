@@ -323,7 +323,7 @@ class ApiController extends Api
             example: [['op' => 'replace', 'path' => '/is_favorite', 'value' => true]],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The ownership updated', content: new OA\JsonContent(ref: '#/components/schemas/Ownership')),
+            new OA\Response(response: 200, description: 'The ownership updated', content: new OA\JsonContent(ref: '#/components/schemas/Ownership')),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
             new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
@@ -359,7 +359,7 @@ class ApiController extends Api
         $mapper->update($entity);
         $response->getBody()->write($entity->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_OK);
     }
 
     /**

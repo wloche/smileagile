@@ -389,7 +389,7 @@ class ApiController extends Api
             example: [['op' => 'replace', 'path' => '/value', 'value' => 0]],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The setting updated', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
+            new OA\Response(response: 200, description: 'The setting updated', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
             new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
@@ -427,7 +427,7 @@ class ApiController extends Api
         $mapper->update($setting);
         $response->getBody()->write($setting->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_OK);
     }
 
     /**

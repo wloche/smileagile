@@ -90,7 +90,7 @@ class UserLimitsTest extends IntegrationTest
         $this->assertTrue(self::user($user->getId())->isAwaitingConfirmation());
 
         $response = self::guest()->patch('/api/users/' . $user->getId(), $confirm + $admin);
-        $this->assertEquals(201, $response->getStatusCode(), 'As the other patches');
+        $this->assertEquals(200, $response->getStatusCode(), 'As the other patches');
         $this->assertNotNull(self::user($user->getId())->getConfirmedOn());
         $this->assertFalse(self::user($user->getId())->isAwaitingConfirmation());
         $page = (string) self::guest()->get('/views/users/' . $user->getId(), $admin)->getBody();
