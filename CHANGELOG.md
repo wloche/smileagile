@@ -1041,7 +1041,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/smileagile/compare/v1.11.4...HEAD
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.12.1...HEAD
+[1.12.x]: https://github.com/wloche/smileagile/compare/v1.11.4...v1.12.1
 [1.11.x]: https://github.com/wloche/smileagile/compare/v1.10.1...v1.11.4
 [1.10.x]: https://github.com/wloche/smileagile/compare/v1.9.2...v1.10.1
 [1.9.x]: https://github.com/wloche/smileagile/compare/v1.8.2...v1.9.2
@@ -1120,8 +1121,17 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1358]: https://github.com/wloche/smileagile/issues/1358
+[#1356]: https://github.com/wloche/smileagile/issues/1356
+[#1354]: https://github.com/wloche/smileagile/issues/1354
+[#1348]: https://github.com/wloche/smileagile/issues/1348
+[#1345]: https://github.com/wloche/smileagile/issues/1345
+[#1342]: https://github.com/wloche/smileagile/issues/1342
+[#1341]: https://github.com/wloche/smileagile/issues/1341
+[#1338]: https://github.com/wloche/smileagile/issues/1338
 [#1336]: https://github.com/wloche/smileagile/issues/1336
 [#1334]: https://github.com/wloche/smileagile/issues/1334
+[#1333]: https://github.com/wloche/smileagile/issues/1333
 [#1332]: https://github.com/wloche/smileagile/issues/1332
 [#1330]: https://github.com/wloche/smileagile/issues/1330
 [#1325]: https://github.com/wloche/smileagile/issues/1325
@@ -1220,20 +1230,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1097]: https://github.com/wloche/smileagile/issues/1097
 [#1094]: https://github.com/wloche/smileagile/issues/1094
 [#1093]: https://github.com/wloche/smileagile/issues/1093
-[#1091]: https://github.com/wloche/smileagile/issues/1091
 [#1092]: https://github.com/wloche/smileagile/issues/1092
-[#1333]: https://github.com/wloche/smileagile/issues/1333
-[#1338]: https://github.com/wloche/smileagile/issues/1338
-[#1341]: https://github.com/wloche/smileagile/issues/1341
-[#1342]: https://github.com/wloche/smileagile/issues/1342
-[#1345]: https://github.com/wloche/smileagile/issues/1345
-[#982]: https://github.com/wloche/smileagile/issues/982
-[#115]: https://github.com/wloche/smileagile/issues/115
-[#78]: https://github.com/wloche/smileagile/issues/78
-[#1348]: https://github.com/wloche/smileagile/issues/1348
-[#1354]: https://github.com/wloche/smileagile/issues/1354
-[#1356]: https://github.com/wloche/smileagile/issues/1356
-[#1358]: https://github.com/wloche/smileagile/issues/1358
+[#1091]: https://github.com/wloche/smileagile/issues/1091
 [#1090]: https://github.com/wloche/smileagile/issues/1090
 [#1089]: https://github.com/wloche/smileagile/issues/1089
 [#1087]: https://github.com/wloche/smileagile/issues/1087
@@ -1285,6 +1283,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#985]: https://github.com/wloche/smileagile/issues/985
 [#984]: https://github.com/wloche/smileagile/issues/984
 [#983]: https://github.com/wloche/smileagile/issues/983
+[#982]: https://github.com/wloche/smileagile/issues/982
 [#981]: https://github.com/wloche/smileagile/issues/981
 [#978]: https://github.com/wloche/smileagile/issues/978
 [#977]: https://github.com/wloche/smileagile/issues/977
@@ -1497,4 +1496,6 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#170]: https://github.com/wloche/smileagile/issues/170
 [#169]: https://github.com/wloche/smileagile/issues/169
 [#142]: https://github.com/wloche/smileagile/issues/142
+[#115]: https://github.com/wloche/smileagile/issues/115
 [#82]: https://github.com/wloche/smileagile/issues/82
+[#78]: https://github.com/wloche/smileagile/issues/78
