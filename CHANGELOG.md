@@ -26,6 +26,7 @@ Milestones: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1092]: Skills: `recurring-pain-points-detector`, the topics a team keeps raising over its last sprints (`get_comment_history`): the chronic ones, with a question for the retrospective, and the solved ones | enhancement, MCP
 - [#1333]: Skills: `organization-retrospective-scripting`, a department's cross-team retrospective: the signals its teams share apart from each team's own, never ranking them; the comments of the teams the user owns only | enhancement, Skills, organization
 - [#1341]: MCP: a survey's `date` in `list_surveys`, `get_morale_trend` and `get_comment_history`: its start, else its creation day, the one placing it in a department's periods; `organization-retrospective-scripting` places each sprint by it | enhancement, MCP, Skills
+- [#1354]: Repository: `SECURITY.md`, how to report a vulnerability (the security email, GitHub's private reporting) | security, DevOps
 
 ### Changed
 - [#78]: **Breaking:** API: the changes no longer answer `201 Created`: `200` with the record (a survey's, an ownership's, a user's `PATCH`, the maintenance switch), `204` without (sign-out, password reset) | bug, API
@@ -1228,6 +1229,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#115]: https://github.com/wloche/team_happiness_service/issues/115
 [#78]: https://github.com/wloche/team_happiness_service/issues/78
 [#1348]: https://github.com/wloche/team_happiness_service/issues/1348
+[#1354]: https://github.com/wloche/team_happiness_service/issues/1354
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087
