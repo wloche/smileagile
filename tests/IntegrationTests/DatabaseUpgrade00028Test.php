@@ -90,15 +90,12 @@ class DatabaseUpgrade00028Test extends IntegrationTest
     }
 
     /**
-     * database.sql, a new install, and the upgrade's version are the same
+     * A new install without it either (its version, the latest upgrade's: {@see \Tests\UnitTests\DemoDataTest})
      */
     #[Test]
-    public function aNewInstallIsAtItsVersion(): void
+    public function aNewInstallHasNoApiKey(): void
     {
-        $sql = (string) file_get_contents(__DIR__ . '/../../scripts/database/database.sql');
-
-        $this->assertStringContainsString("('database', 'version', '28')", $sql);
-        $this->assertStringNotContainsString('api_key', $sql);
+        $this->assertStringNotContainsString('api_key', (string) file_get_contents(__DIR__ . '/../../scripts/database/database.sql'));
     }
 
     /**
