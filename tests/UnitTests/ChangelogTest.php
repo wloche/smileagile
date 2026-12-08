@@ -61,7 +61,7 @@ class ChangelogTest extends UnitTest
         ### Fixed
         - [#7]: an older fix
 
-        [Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...HEAD
+        [Unreleased]: https://github.com/wloche/smileagile/compare/v1.7.0...HEAD
         MD;
 
     /**

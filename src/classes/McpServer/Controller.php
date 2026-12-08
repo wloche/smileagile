@@ -27,7 +27,7 @@ use Slim\Psr7\Factory\StreamFactory;
  * MCP server (Streamable HTTP): the server and its transport; the tools are in {@see ReadOnlyTools} and {@see WriteTools},
  * the resources in {@see Resources}, the prompts in {@see Prompts}.
  *
- * @see https://github.com/wloche/team_happiness_service/issues/920
+ * @see https://github.com/wloche/smileagile/issues/920
  *
  * @package McpServer
  */

@@ -44,7 +44,7 @@ class ChangelogSection
     private string $security = '';
 
     /** GitHub link to issue */
-    private string $issuesLink = 'https://github.com/wloche/team_happiness_service/issues/';
+    private string $issuesLink = 'https://github.com/wloche/smileagile/issues/';
     /** GitHub link to account */
     private string $accountLink = 'https://github.com/';
 
@@ -353,7 +353,7 @@ class ChangelogSection
     /**
      * Replaces using GigHub patterns
      *
-     * - #nnn => issue link, https://github.com/wloche/team_happiness_service/issues/nnn
+     * - #nnn => issue link, https://github.com/wloche/smileagile/issues/nnn
      * - @xxx => username
      * | xxx[, xxx]* => tags
      * _(WIP)_ => warning tag

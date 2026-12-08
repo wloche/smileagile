@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.12.x] - 2026-12-08
-Milestones: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97), [V1.12.1](https://github.com/wloche/team_happiness_service/milestone/98)
+Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
 
@@ -36,6 +36,7 @@ Milestones: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
 - [#1348]: Tests: the one-time tests of the database upgrades 19 and 28 removed, both live in production | refactoring, testing
 - [#1356]: Repository: the default branch renamed `main` (was `master`), the tests run on it | DevOps
+- [#1358]: Repository: renamed `smileagile` (was `team_happiness_service`), the links on the new address | DevOps
 
 ### Fixed
 - [#982]: Accounts: the unused `user.api_key` column dropped, its index, a copy of the uuid's, too | bug, refactoring, users
@@ -46,7 +47,7 @@ Milestones: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1345]: Charts: the `filename` parameter cleaned before the download's header, the image's extension forced, an accented name kept readable | bug, chart, security
 
 ## [1.11.x] - 2026-12-03
-Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone/92), [V1.11.1](https://github.com/wloche/team_happiness_service/milestone/93), [V1.11.2](https://github.com/wloche/team_happiness_service/milestone/94), [V1.11.3](https://github.com/wloche/team_happiness_service/milestone/95), [V1.11.4](https://github.com/wloche/team_happiness_service/milestone/96)
+Milestones: [V1.11.0](https://github.com/wloche/smileagile/milestone/92), [V1.11.1](https://github.com/wloche/smileagile/milestone/93), [V1.11.2](https://github.com/wloche/smileagile/milestone/94), [V1.11.3](https://github.com/wloche/smileagile/milestone/95), [V1.11.4](https://github.com/wloche/smileagile/milestone/96)
 > - [#1297]: Epic: the REST API, described in OpenAPI
 
 ### Added
@@ -75,7 +76,7 @@ Milestones: [V1.11.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1295]: CVE-2026-133763 to 133768, CVE-2026-133770 to 133772: Twig 3.31.1, its advisories (its sandbox, an autoescaping) | enhancement, refactoring
 
 ## [1.10.x] - 2026-11-30
-Milestones: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone/89), [V1.10.1](https://github.com/wloche/team_happiness_service/milestone/91)
+Milestones: [V1.10.0](https://github.com/wloche/smileagile/milestone/89), [V1.10.1](https://github.com/wloche/smileagile/milestone/91)
 > - [#1262]: Epic: Gemini through Antigravity (agy, the App, the IDE)
 > - [#1265]: Epic: Rebranding the users' pages (the list, a user's page, My Profile)
 
@@ -104,7 +105,7 @@ Milestones: [V1.10.0](https://github.com/wloche/team_happiness_service/milestone
 - [#1292]: MCP OAuth: Claude Code signs in again with its metadata document, its redirect on `localhost` accepted on any port | bug, MCP
 
 ## [1.9.x] - 2026-11-24
-Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/87), [V1.9.1](https://github.com/wloche/team_happiness_service/milestone/88), [V1.9.2](https://github.com/wloche/team_happiness_service/milestone/90)
+Milestones: [V1.9.0](https://github.com/wloche/smileagile/milestone/87), [V1.9.1](https://github.com/wloche/smileagile/milestone/88), [V1.9.2](https://github.com/wloche/smileagile/milestone/90)
 > - [#1152]: Continuous cleanup, the technical debt
 >   - PHPStan, level 6: reduced from 466 errors in 1.8.2's code to 0
 >   - Additional security tests: overall from 682 tests and 4060 assertions to 818 tests and 4502 assertions
@@ -161,7 +162,7 @@ Milestones: [V1.9.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1191]: Teams shared with the peers: a teammate (the same email domain, the owner sharing their teams) reads a shared team and adds it to their list, nothing else, the setting worded so ("see my teams and join them"); they could rename it, create, close or delete its surveys, publish its chart link, add anyone as an owner and remove its owners, also through their AI assistant | security, teams
 
 ## [1.8.x] - 2026-11-13
-Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/85), [V1.8.2](https://github.com/wloche/team_happiness_service/milestone/86)
+Milestones: [V1.8.0](https://github.com/wloche/smileagile/milestone/85), [V1.8.2](https://github.com/wloche/smileagile/milestone/86)
 > - [#1130]: The MCP server, ready for Anthropic's software directory
 > - [#1152]: Continuous cleanup, the technical debt
 
@@ -189,7 +190,7 @@ Milestones: [V1.8.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1172]: CVE-2026-123792 (`symfony/yaml`, dev only), GHSA-f4rf-6ghj-mhr6 (`mcp/sdk`), GHSA-6prc-h956-hxjq (`symfony/filesystem`), `mcp/sdk` 0.9.0 and Symfony's 8.1.11 | security, DevOps
 
 ## [1.7.x] - 2026-10-28
-Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/84)
+Milestone: [V1.7.0](https://github.com/wloche/smileagile/milestone/84)
 > - [#1104]: Upgrading to Keep a Changelog 2.0.0
 
 ### Added
@@ -211,7 +212,7 @@ Milestone: [V1.7.0](https://github.com/wloche/team_happiness_service/milestone/8
 - [#1108]: CHANGELOG: a heading per 0.3.6x version, newest first | documentation
 
 ## [1.6.x] - 2026-10-27
-Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/82), [V1.6.1](https://github.com/wloche/team_happiness_service/milestone/83)
+Milestones: [V1.6.0](https://github.com/wloche/smileagile/milestone/82), [V1.6.1](https://github.com/wloche/smileagile/milestone/83)
 > - Security: AWS EB upgrade
 > - [#1085]: Propose skills to ease reusability
 
@@ -236,7 +237,7 @@ Milestones: [V1.6.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1087]: Ignore the local secret and credential files | DevOps, bug, security
 
 ## [1.5.x] - 2026-10-19
-Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/80), [V1.5.1](https://github.com/wloche/team_happiness_service/milestone/81)
+Milestones: [V1.5.0](https://github.com/wloche/smileagile/milestone/80), [V1.5.1](https://github.com/wloche/smileagile/milestone/81)
 > - Team pictures are not dependent on Git Repo
 > - Registration workflow improvements
 > - Contact and support are smileagile.io addresses
@@ -255,7 +256,7 @@ Milestones: [V1.5.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1068]: Sign in from the account workflow lands back on it, not on My teams; welcome a user without a team | UX, bug, onboarding, users
 
 ## [1.4.x] - 2026-10-15
-Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/76), [V1.4.1](https://github.com/wloche/team_happiness_service/milestone/77), [V1.4.2](https://github.com/wloche/team_happiness_service/milestone/78), [V1.4.3](https://github.com/wloche/team_happiness_service/milestone/79)
+Milestones: [V1.4.0](https://github.com/wloche/smileagile/milestone/76), [V1.4.1](https://github.com/wloche/smileagile/milestone/77), [V1.4.2](https://github.com/wloche/smileagile/milestone/78), [V1.4.3](https://github.com/wloche/smileagile/milestone/79)
 > - [#990] Rebranding
 > - Morale charts refreshed
 > - Documentation updated, consistent, and easy to read
@@ -298,7 +299,7 @@ Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1016]: "Report an issue" was a placeholder page: now an email to the support, prefilled to describe the bug (English, French); the page removed; signing in before validating the email leads to the account workflow, no longer to that page | bug, onboarding
 
 ## [1.3.x] - 2026-10-13
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/74)
+[Milestone](https://github.com/wloche/smileagile/milestone/74)
 > - [#977] Social login: sign up and sign in with Google, then Apple and Microsoft
 
 ### Added
@@ -314,7 +315,7 @@ Milestones: [V1.4.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#981]: A deactivated account kept its web session, personal access tokens and OAuth connectors: now signed out on its next request (the login cookie cleared), its tokens and consents revoked for good; an admin can't deactivate themselves | bug, security, users, MCP
 
 ## [1.2.x] - 2026-10-05
-Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/72), [V1.2.1](https://github.com/wloche/team_happiness_service/milestone/73)
+Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1](https://github.com/wloche/smileagile/milestone/73)
 > - [#919] MCP server for SmileAgile: AI assistants (Claude Code, Claude Desktop, claude.ai, Cursor…) read the teams' morale with the user's permissions
 > - Personal access tokens (read or write), and OAuth 2.1 for the web connectors
 > - MCP server enhancements
@@ -349,7 +350,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#942]: Open redirect: the login page followed any back_uri (e.g. `?back_uri=//evil.example`) | bug, security
 
 ## [1.1.x] - 2026-09-30
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/71)
+[Milestone](https://github.com/wloche/smileagile/milestone/71)
 > - PHP 8.3 to PHP 8.4
 > - MySQL 8.0.42 to 8.4.9
 > - PHPUnit 10.5 to 13: attributes instead of annotations
@@ -397,7 +398,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#929] `GET /api/teams` returns the teams checked by the ACL, as `GET /api/organizations` does. The lists (API and pages) follow the roles: `TEAMS.ADMIN` gets all the teams, `ORGANIZATIONS.ADMIN` all the organizations, the other users their own ones only | bug, security
 
 ## [1.0.x] - 2024-08-16 [YANKED]
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/70)
+[Milestone](https://github.com/wloche/smileagile/milestone/70)
 > - ~~Bugfixes on emails~~ => v1.1.0
 > - **MySQL 5.7 to MySQL 8.0 upgrade**: This one was done on AWS only, no application updates
 > - ~~PHP 7.4 to PHP 8.3~~ => v1.1.0
@@ -416,7 +417,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#875] Email validation bug users | bug users
 
 ## [0.68.x] - 2023-06-11
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/69)
+[Milestone](https://github.com/wloche/smileagile/milestone/69)
 > - Bugfix on user deletion + French localization
 > - Happy BDay to me!!
 
@@ -429,14 +430,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#862] User email validation: BE works but UI hangs | bug, users
 
 ## [0.67.x] - 2022-10-25
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/68)
+[Milestone](https://github.com/wloche/smileagile/milestone/68)
 > - Publish a chart publicly (via API only)
 
 ### Added
 - [#838] [API] Publish a chart publicly | chart, teams
 
 ## [0.66.x] - 2022-10-12
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/67)
+[Milestone](https://github.com/wloche/smileagile/milestone/67)
 > - SEO on the changelog
 > - User XP updates around the survey + UI fixes
 > - Celebrating 2 years at [SpotOn](https://www.spoton.com/)!
@@ -454,7 +455,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#845] Review the active team | bug, teams, UI
 
 ## [0.65.x] - 2022-09-29
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/66)
+[Milestone](https://github.com/wloche/smileagile/milestone/66)
 > - Can delete a User
 > - Referenced/categorized by Zscaler
 > - Mandate PHP 7.4 (Already using it for quite some time!)
@@ -474,7 +475,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#830] Production failure: cannot login | bug, DevOps, security, users
 
 ## [0.64.x] - 2022-09-01
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/65)
+[Milestone](https://github.com/wloche/smileagile/milestone/65)
 > - Dark mode!
 
 ### Added
@@ -488,7 +489,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#814] Dark Mode support: debug on initial load | bug, UI
 
 ## [0.63.x] - 2022-08-22
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/64)
+[Milestone](https://github.com/wloche/smileagile/milestone/64)
 > - Re-Vote!
 
 ### Added
@@ -500,7 +501,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#797] Change webmaster@smileagile.com | bug, DevOps
 
 ## [0.62.x] - 2022-06-19
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/63)
+[Milestone](https://github.com/wloche/smileagile/milestone/63)
 > - Maintenance
 
 ### Changed
@@ -508,7 +509,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#794] AWS ELB error: Severe status on health | DevOps
 
 ## [0.61.x] - 2022-06-19
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/62)
+[Milestone](https://github.com/wloche/smileagile/milestone/62)
 > - Finalize AWS Graviton
 > - Instead of the open the link, copy the survey URL
 
@@ -520,7 +521,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#789] JS Minifiy error | bug, DevOps
 
 ## [0.60.x] - 2022-05-25
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/61)
+[Milestone](https://github.com/wloche/smileagile/milestone/61)
 > - Send messages (emails) to users
 > - Forced migration to AWS Graviton!
 
@@ -533,7 +534,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#776] prod env screwed up :( | bug, DevOps
 
 ## [0.59.x] - 2022-05-20
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/60)
+[Milestone](https://github.com/wloche/smileagile/milestone/60)
 > - Run on AWS Graviton platform (Prep work)
 
 ### Added
@@ -543,7 +544,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#764] CRUD on /settings | DevOps, enhancement
 
 ## [0.58.x] - 2022-04-14
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/59)
+[Milestone](https://github.com/wloche/smileagile/milestone/59)
 > - Dev environment fully operational
 
 ### Added
@@ -556,7 +557,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#752] Update homepage wording | documentation
 
 ## [0.57.x] - 2022-02-14
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/58)
+[Milestone](https://github.com/wloche/smileagile/milestone/58)
 > - Happy Valentines'!
 > - Image for a SpotOn team
 > - Docker image for UAT: 100% passing
@@ -570,7 +571,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#718] build a docker image for tests _(WIP)_ | DevOps
 
 ## [0.56.x] - 2022-02-07
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/57)
+[Milestone](https://github.com/wloche/smileagile/milestone/57)
 > - Images for a SpotOn teams
 
 ### Added
@@ -578,7 +579,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#718] build a docker image for tests _(WIP)_ | DevOps
 
 ## [0.55.x] - 2022-02-04
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/56)
+[Milestone](https://github.com/wloche/smileagile/milestone/56)
 > - Image for a SpotOn team
 
 ### Added
@@ -586,7 +587,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#708] Playing around Dockerfiles: bundle the app via a container | DevOps
 
 ## [0.54.x] - 2022-01-06
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/55)
+[Milestone](https://github.com/wloche/smileagile/milestone/55)
 > - Add a parameter to combine orgs chars within the same/consecutive weeks
 
 ### Added
@@ -596,7 +597,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#705] Organization 2 weeks aggregation: X axis is wrong | bug, chart, organization
 
 ## [0.53.x] - 2022-01-03
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/54)
+[Milestone](https://github.com/wloche/smileagile/milestone/54)
 > - !!Happy New Year!!
 > - No longer adds a note on missed podium
 > - You can share your teams within your company!
@@ -612,14 +613,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#700] (v0.53.1) My profile update error when coming from home | bug, users
 
 ## [0.52.x] - 2021-12-13
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/53)
+[Milestone](https://github.com/wloche/smileagile/milestone/53)
 > - A user can update her/his profile.
 
 ### Added
 - [#687] I can update my user profile | enhancement, users
 
 ## [0.51.x] - 2021-12-13
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/52)
+[Milestone](https://github.com/wloche/smileagile/milestone/52)
 > - Implementing CRUD API on organizations.
 
 ### Added
@@ -630,14 +631,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#407] EPIC: Can manage an organization via the web site | organization, teams
 
 ## [0.50.x] - 2021-11-12
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/51)
+[Milestone](https://github.com/wloche/smileagile/milestone/51)
 > - Explain the pricing strategy to come: propose a sponsorship. Discarding any pricing plan on user accounts.
 
 ### Changed
 - [#672] Discard the step 3 from the registration | users
 
 ## [0.49.x] - 2021-10-11
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/50)
+[Milestone](https://github.com/wloche/smileagile/milestone/50)
 > - Bug bix on favorite teams
 > - Celebrating 1 year at [SpotOn](https://www.spoton.com/)!
 
@@ -647,7 +648,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#670] Broken Javascripts | bug, DevOps
 
 ## [0.48.x] - 2021-09-13
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/49)
+[Milestone](https://github.com/wloche/smileagile/milestone/49)
 > - Got too many teams (because of the organizations), flag your favorite ones to rank them up!
 
 ### Added
@@ -657,7 +658,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#663] Be resilient on wrong JWT format | bug, security
 
 ## [0.47.x] - 2021-09-09
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/48)
+[Milestone](https://github.com/wloche/smileagile/milestone/48)
 > - It's possible to tweak the charts: /views/teams/:team_id/chart?nb_sprints=15
 
 ### Added
@@ -665,7 +666,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#657] Add icon for Core team data-set teams | data-set, teams
 
 ## [0.46.x] - 2021-09-02
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/47)
+[Milestone](https://github.com/wloche/smileagile/milestone/47)
 > - Removed the AWS registration Watch Out message
 > - Expose supported languages (fixed)
 
@@ -677,7 +678,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#629] Expose supported languages by the platform | localization, refactoring
 
 ## [0.45.x] - 2021-08-26
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/46)
+[Milestone](https://github.com/wloche/smileagile/milestone/46)
 > - Roles and permissions refactoring, Adding ADMIN
 > - Expose supported languages by the platform
 
@@ -693,7 +694,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#641] PHP Deprecated after Lcobucci\JWT upgrade | bug, refactoring
 
 ## [0.44.x] - 2021-08-19
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/45)
+[Milestone](https://github.com/wloche/smileagile/milestone/45)
 > - Follow-up on UI to create an organization
 > - Prefixing the answers with the scoring (0 to 5). Thanks Michael for your feedback!
 
@@ -702,14 +703,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#627] Add the scoring in front of the answers | votes
 
 ## [0.43.x] - 2021-08-01
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/44)
+[Milestone](https://github.com/wloche/smileagile/milestone/44)
 > - Adding the UI to create an organization
 
 ### Added
 - [#619] Organization creation via the UI | enhancement, organization
 
 ## [0.42.x] - 2021-03-29
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/43)
+[Milestone](https://github.com/wloche/smileagile/milestone/43)
 > - Note on registration to make sure the newcomer already is known from AWS
 > - Add a (missing!) check on team_id <> survey
 
@@ -727,7 +728,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#586] Support XCode 3.x | bug
 
 ## [0.41.x] - 2020-09-03
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/42)
+[Milestone](https://github.com/wloche/smileagile/milestone/42)
 > - Large rework of the teams' list.
 > - Optimizations based on Lighthouse's report
 > - UX and UI tweaks
@@ -750,7 +751,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#558] Undefined index: HTTP_USER_AGENT | DevOps, bug
 
 ## [0.40.x] - 2020-07-16
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/41)
+[Milestone](https://github.com/wloche/smileagile/milestone/41)
 > Allow deletion of a survey with no votes
 
 ### Added
@@ -760,21 +761,21 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#536] Allow deletion of a survey with no votes | enhancement, Surveys
 
 ## [0.39.x] - 2020-07-10
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/40)
+[Milestone](https://github.com/wloche/smileagile/milestone/40)
 > Team creation debugging (Thx a lot [Phil](https://www.linkedin.com/in/philip-jones-03938190/) for that!)
 
 ### Fixed
 - [#534] Cannot create a team! | bug, teams
 
 ## [0.38.x] - 2020-07-05
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/39)
+[Milestone](https://github.com/wloche/smileagile/milestone/39)
 > Rewarding the first 3 voters
 
 ### Added
 - [#523] Rewarding the first 3 voters | UX, enhancement, votes
 
 ## [0.37.x] - 2020-07-05
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/38)
+[Milestone](https://github.com/wloche/smileagile/milestone/38)
 > "Forgot your password?" flow
 
 ### Added
@@ -788,7 +789,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#522] JS error on MSIE 11 | bug
 
 ## [0.36.x] - 2020-06-25
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/37)
+[Milestone](https://github.com/wloche/smileagile/milestone/37)
 > API to add an organization
 
 ### Added
@@ -802,7 +803,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#518] HTML error on MSIE 11 | bug
 
 ## [0.35.x] - 2020-06-24
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/36)
+[Milestone](https://github.com/wloche/smileagile/milestone/36)
 > Allow multiple owners on a team
 
 ### Added
@@ -822,14 +823,14 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#504] Cannot deploy 0.35.0 | bug, DevOps
 
 ## [0.34.x] - 2020-06-07
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/35)
+[Milestone](https://github.com/wloche/smileagile/milestone/35)
 > Changelog: nicer layout
 
 ### Added
 - [#461] Changelog: nicer layout | organization
 
 ## [0.33.x] - 2020-06-02
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/34)
+[Milestone](https://github.com/wloche/smileagile/milestone/34)
 > Edit an organization
 
 ### Added
@@ -845,7 +846,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.32.x] - 2020-04-25
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/33)
+[Milestone](https://github.com/wloche/smileagile/milestone/33)
 > List the organizations
 
 ### Added
@@ -856,7 +857,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.31.x] - 2020-04-21
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/32)
+[Milestone](https://github.com/wloche/smileagile/milestone/32)
 > Debug user registration and team creation
 
 ### Added
@@ -868,7 +869,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.30.x] - 2020-04-17 [YANKED]
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/31)
+[Milestone](https://github.com/wloche/smileagile/milestone/31)
 > Hardcoded wording based on sprints
 > Mount an EFS as a shared container
 
@@ -877,7 +878,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.29.x] - 2020-04-17
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/30)
+[Milestone](https://github.com/wloche/smileagile/milestone/30)
 > Hardcoded wording based on sprints
 > Import Data to replicate a team
 > Mount an EFS as a shared container
@@ -891,7 +892,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.28.x] - 2020-04-08
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/29)
+[Milestone](https://github.com/wloche/smileagile/milestone/29)
 > Update name and valid_from of a survey
 
 ### Added
@@ -900,7 +901,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.27.x] - 2020-04-08
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/28)
+[Milestone](https://github.com/wloche/smileagile/milestone/28)
 > Organizations: implement the charts
 
 ### Added
@@ -916,7 +917,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#142] 401 should not redirect to the view on API calls | bug
 
 ## [0.26.x] - 2020-04-05
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/27)
+[Milestone](https://github.com/wloche/smileagile/milestone/27)
 > Ease comments export
 > Debug the vote stats
 > Use webmaster@smileagile.com which works
@@ -934,49 +935,49 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 
 
 ## [0.25.x] - 2020-03-27
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/26)
+[Milestone](https://github.com/wloche/smileagile/milestone/26)
 > Export data
 
 ## [0.24.x] - 2020-03-26
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/25)
+[Milestone](https://github.com/wloche/smileagile/milestone/25)
 > Add an image to the teams
 
 ## [0.23.x] - 2020-02-29
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/24)
+[Milestone](https://github.com/wloche/smileagile/milestone/24)
 > Doc "step by step" for SM
 
 ## [0.22.x] - 2020-02-26
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/23)
+[Milestone](https://github.com/wloche/smileagile/milestone/23)
 > Twitter contact + Debug initial survey
 
 ## [0.21.x] - 2020-02-23
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/22)
+[Milestone](https://github.com/wloche/smileagile/milestone/22)
 > Send emails to the user to validate the email and confirm the account validation
 
 ## [0.20.x] - 2020-02-19
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/21)
+[Milestone](https://github.com/wloche/smileagile/milestone/21)
 > Unblock just registered users
 
 ## [0.19.x] - 2020-02-19 [YANKED]
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/20)
+[Milestone](https://github.com/wloche/smileagile/milestone/20)
 > Propose a simple way to change language
 > UI refactoring on the Survey creation
 > Use OG metas
 
 ## [0.18.x] - 2020-01-22
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/19)
+[Milestone](https://github.com/wloche/smileagile/milestone/19)
 > Token session is secured and HTTP only, use CDN again
 
 ## [0.17.x] - 2020-01-16
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/18)
+[Milestone](https://github.com/wloche/smileagile/milestone/18)
 > Minimize the JS+CSS. Add ETag and Expires and static files
 
 ## [0.16.x] - 2020-01-16
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/17)
+[Milestone](https://github.com/wloche/smileagile/milestone/17)
 > SEO optimizations
 
 ## [0.15.x] - 2020-01-09
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/16)
+[Milestone](https://github.com/wloche/smileagile/milestone/16)
 > Translations focus and auto-promotion
 
 ### Added
@@ -986,513 +987,514 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#233] Russian translations updated by @ezmeev | translations
 
 ## [0.14.x] - 2020-01-08
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/15)
+[Milestone](https://github.com/wloche/smileagile/milestone/15)
 > See the comments on votes, Dashboard with all my teams, Documentation to prepare a launch
 
 ## [0.13.x] - 2019-12-14
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/14)
+[Milestone](https://github.com/wloche/smileagile/milestone/14)
 > Make the site back again!
 
 ## [0.12.x] - 2019-12-13 [YANKED]
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/13)
+[Milestone](https://github.com/wloche/smileagile/milestone/13)
 > Implement HTTPS
 
 ## [0.11.x] - 2019-12-11
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/12)
+[Milestone](https://github.com/wloche/smileagile/milestone/12)
 > - Permissions: authorizations, a logout button
 > - HTTPS on AWS
 > - Surveys: the votes count on the open ones, a better helper to create one
 
 ## [0.10.x] - 2019-12-11
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/11)
+[Milestone](https://github.com/wloche/smileagile/milestone/11)
 > Provide a helper when creating a survey
 
 ## [0.9.x] - 2019-11-06
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/10)
+[Milestone](https://github.com/wloche/smileagile/milestone/10)
 > Web View to create a survey
 
 ## [0.8.x] - 2019-11-02
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/9)
+[Milestone](https://github.com/wloche/smileagile/milestone/9)
 > Implement the translations on the Vote view (the only one so far!)
 
 ### Changed
 - [#82] Russian translations improved by @ezmeev | translations
 
 ## [0.7.x] - 2019-10-29
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/8)
+[Milestone](https://github.com/wloche/smileagile/milestone/8)
 > Enhance the charts with few surveys UI Refactoring
 
 ## [0.6.x] - 2019-10-02
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/7)
+[Milestone](https://github.com/wloche/smileagile/milestone/7)
 > Provide a web page to vote!
 
 ## [0.5.x] - 2019-10-02
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/5)
+[Milestone](https://github.com/wloche/smileagile/milestone/5)
 > Refactoring the Voting endpoint (no longer use the query parameters)
 
 ## [0.4.x] - 2019-09-23
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/1)
+[Milestone](https://github.com/wloche/smileagile/milestone/1)
 > Can create a new team (w/o SQL file!!). Enforce sanitizing the data on voting
 
 ## [0.3.x] - 2019-09-23
-[Milestone](https://github.com/wloche/team_happiness_service/milestone/2)
+[Milestone](https://github.com/wloche/smileagile/milestone/2)
 > - Make sure happiness and comment parameters are valid (INT from 0 to 5, and comment is 500 chars max)
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/team_happiness_service/compare/v1.11.4...HEAD
-[1.11.x]: https://github.com/wloche/team_happiness_service/compare/v1.10.1...v1.11.4
-[1.10.x]: https://github.com/wloche/team_happiness_service/compare/v1.9.2...v1.10.1
-[1.9.x]: https://github.com/wloche/team_happiness_service/compare/v1.8.2...v1.9.2
-[1.8.x]: https://github.com/wloche/team_happiness_service/compare/v1.7.0...v1.8.2
-[1.7.x]: https://github.com/wloche/team_happiness_service/compare/v1.6.1...v1.7.0
-[1.6.x]: https://github.com/wloche/team_happiness_service/compare/v1.5.1...v1.6.1
-[1.5.x]: https://github.com/wloche/team_happiness_service/compare/v1.4.3...v1.5.1
-[1.4.x]: https://github.com/wloche/team_happiness_service/compare/v1.3.0...v1.4.3
-[1.3.x]: https://github.com/wloche/team_happiness_service/compare/v1.2.2...v1.3.0
-[1.2.x]: https://github.com/wloche/team_happiness_service/compare/v1.1.7...v1.2.2
-[1.1.x]: https://github.com/wloche/team_happiness_service/compare/v1.0.0...v1.1.7
-[1.0.x]: https://github.com/wloche/team_happiness_service/compare/v0.68.0...v1.0.0
-[0.68.x]: https://github.com/wloche/team_happiness_service/compare/v0.67.0...v0.68.0
-[0.67.x]: https://github.com/wloche/team_happiness_service/compare/v0.66.0...v0.67.0
-[0.66.x]: https://github.com/wloche/team_happiness_service/compare/V0.65.0...v0.66.0
-[0.65.x]: https://github.com/wloche/team_happiness_service/compare/v0.64.3...V0.65.0
-[0.64.x]: https://github.com/wloche/team_happiness_service/compare/v0.63.0...v0.64.3
-[0.63.x]: https://github.com/wloche/team_happiness_service/compare/v0.62.0...v0.63.0
-[0.62.x]: https://github.com/wloche/team_happiness_service/compare/v0.61.1...v0.62.0
-[0.61.x]: https://github.com/wloche/team_happiness_service/compare/v0.60.1...v0.61.1
-[0.60.x]: https://github.com/wloche/team_happiness_service/compare/v0.59.2...v0.60.1
-[0.59.x]: https://github.com/wloche/team_happiness_service/compare/v0.58.0...v0.59.2
-[0.58.x]: https://github.com/wloche/team_happiness_service/compare/v0.57.1...v0.58.0
-[0.57.x]: https://github.com/wloche/team_happiness_service/compare/v0.56.0...v0.57.1
-[0.56.x]: https://github.com/wloche/team_happiness_service/compare/v0.55.0...v0.56.0
-[0.55.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.55.0
-[0.54.x]: https://github.com/wloche/team_happiness_service/milestone/55
-[0.53.x]: https://github.com/wloche/team_happiness_service/milestone/54
-[0.52.x]: https://github.com/wloche/team_happiness_service/milestone/53
-[0.51.x]: https://github.com/wloche/team_happiness_service/milestone/52
-[0.50.x]: https://github.com/wloche/team_happiness_service/milestone/51
-[0.49.x]: https://github.com/wloche/team_happiness_service/milestone/50
-[0.48.x]: https://github.com/wloche/team_happiness_service/milestone/49
-[0.47.x]: https://github.com/wloche/team_happiness_service/milestone/48
-[0.46.x]: https://github.com/wloche/team_happiness_service/milestone/47
-[0.45.x]: https://github.com/wloche/team_happiness_service/milestone/46
-[0.44.x]: https://github.com/wloche/team_happiness_service/milestone/45
-[0.43.x]: https://github.com/wloche/team_happiness_service/milestone/44
-[0.42.x]: https://github.com/wloche/team_happiness_service/milestone/43
-[0.41.x]: https://github.com/wloche/team_happiness_service/compare/v0.40...v0.41
-[0.40.x]: https://github.com/wloche/team_happiness_service/compare/v0.39...v0.40
-[0.39.x]: https://github.com/wloche/team_happiness_service/compare/v0.38...v0.39
-[0.38.x]: https://github.com/wloche/team_happiness_service/compare/v0.37...v0.38
-[0.37.x]: https://github.com/wloche/team_happiness_service/compare/v0.36...v0.37
-[0.36.x]: https://github.com/wloche/team_happiness_service/compare/v0.35...v0.36
-[0.35.x]: https://github.com/wloche/team_happiness_service/compare/v0.34...v0.35
-[0.34.x]: https://github.com/wloche/team_happiness_service/compare/v0.33...v0.34
-[0.33.x]: https://github.com/wloche/team_happiness_service/compare/v0.32...v0.33
-[0.32.x]: https://github.com/wloche/team_happiness_service/compare/v0.31...v0.32
-[0.31.x]: https://github.com/wloche/team_happiness_service/compare/v0.30...v0.31
-[0.30.x]: https://github.com/wloche/team_happiness_service/compare/v0.29...v0.30
-[0.29.x]: https://github.com/wloche/team_happiness_service/compare/v0.28...v0.29
-[0.28.x]: https://github.com/wloche/team_happiness_service/compare/v0.27...v0.28
-[0.27.x]: https://github.com/wloche/team_happiness_service/compare/v0.26...v0.27
-[0.26.x]: https://github.com/wloche/team_happiness_service/compare/v0.25...v0.26
-[0.25.x]: https://github.com/wloche/team_happiness_service/compare/v0.24...v0.25
-[0.24.x]: https://github.com/wloche/team_happiness_service/compare/v0.23...v0.24
-[0.23.x]: https://github.com/wloche/team_happiness_service/compare/v0.22...v0.23
-[0.22.x]: https://github.com/wloche/team_happiness_service/compare/v0.21...v0.22
-[0.21.x]: https://github.com/wloche/team_happiness_service/compare/v0.20...v0.21
-[0.20.x]: https://github.com/wloche/team_happiness_service/compare/v0.19...v0.20
-[0.19.x]: https://github.com/wloche/team_happiness_service/compare/v0.18...v0.19
-[0.18.x]: https://github.com/wloche/team_happiness_service/compare/v0.17...v0.18
-[0.17.x]: https://github.com/wloche/team_happiness_service/compare/v0.16...v0.17
-[0.16.x]: https://github.com/wloche/team_happiness_service/compare/v0.15...v0.16
-[0.15.x]: https://github.com/wloche/team_happiness_service/compare/v0.14...v0.15
-[0.14.x]: https://github.com/wloche/team_happiness_service/compare/v0.13...v0.14
-[0.13.x]: https://github.com/wloche/team_happiness_service/compare/v0.12...v0.13
-[0.12.x]: https://github.com/wloche/team_happiness_service/compare/v0.11...v0.12
-[0.11.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.11
-[0.10.x]: https://github.com/wloche/team_happiness_service/milestone/11
-[0.9.x]: https://github.com/wloche/team_happiness_service/compare/V0.8...v0.9
-[0.8.x]: https://github.com/wloche/team_happiness_service/compare/v0.7.0...V0.8
-[0.7.x]: https://github.com/wloche/team_happiness_service/compare/v0.6.0...v0.7.0
-[0.6.x]: https://github.com/wloche/team_happiness_service/compare/v0.5.2...v0.6.0
-[0.5.x]: https://github.com/wloche/team_happiness_service/compare/v0.4.1...v0.5.2
-[0.4.x]: https://github.com/wloche/team_happiness_service/compare/v0.3.63...v0.4.1
-[0.3.x]: https://github.com/wloche/team_happiness_service/releases/tag/v0.3.63
-[#1336]: https://github.com/wloche/team_happiness_service/issues/1336
-[#1334]: https://github.com/wloche/team_happiness_service/issues/1334
-[#1332]: https://github.com/wloche/team_happiness_service/issues/1332
-[#1330]: https://github.com/wloche/team_happiness_service/issues/1330
-[#1325]: https://github.com/wloche/team_happiness_service/issues/1325
-[#1322]: https://github.com/wloche/team_happiness_service/issues/1322
-[#1320]: https://github.com/wloche/team_happiness_service/issues/1320
-[#1318]: https://github.com/wloche/team_happiness_service/issues/1318
-[#1316]: https://github.com/wloche/team_happiness_service/issues/1316
-[#1313]: https://github.com/wloche/team_happiness_service/issues/1313
-[#1312]: https://github.com/wloche/team_happiness_service/issues/1312
-[#1309]: https://github.com/wloche/team_happiness_service/issues/1309
-[#1305]: https://github.com/wloche/team_happiness_service/issues/1305
-[#1302]: https://github.com/wloche/team_happiness_service/issues/1302
-[#1301]: https://github.com/wloche/team_happiness_service/issues/1301
-[#1298]: https://github.com/wloche/team_happiness_service/issues/1298
-[#1297]: https://github.com/wloche/team_happiness_service/issues/1297
-[#1296]: https://github.com/wloche/team_happiness_service/issues/1296
-[#1295]: https://github.com/wloche/team_happiness_service/issues/1295
-[#1292]: https://github.com/wloche/team_happiness_service/issues/1292
-[#1279]: https://github.com/wloche/team_happiness_service/issues/1279
-[#1276]: https://github.com/wloche/team_happiness_service/issues/1276
-[#1274]: https://github.com/wloche/team_happiness_service/issues/1274
-[#1272]: https://github.com/wloche/team_happiness_service/issues/1272
-[#1271]: https://github.com/wloche/team_happiness_service/issues/1271
-[#1270]: https://github.com/wloche/team_happiness_service/issues/1270
-[#1269]: https://github.com/wloche/team_happiness_service/issues/1269
-[#1265]: https://github.com/wloche/team_happiness_service/issues/1265
-[#1262]: https://github.com/wloche/team_happiness_service/issues/1262
-[#1261]: https://github.com/wloche/team_happiness_service/issues/1261
-[#1260]: https://github.com/wloche/team_happiness_service/issues/1260
-[#1259]: https://github.com/wloche/team_happiness_service/issues/1259
-[#1258]: https://github.com/wloche/team_happiness_service/issues/1258
-[#1254]: https://github.com/wloche/team_happiness_service/issues/1254
-[#1251]: https://github.com/wloche/team_happiness_service/issues/1251
-[#1248]: https://github.com/wloche/team_happiness_service/issues/1248
-[#1247]: https://github.com/wloche/team_happiness_service/issues/1247
-[#1244]: https://github.com/wloche/team_happiness_service/issues/1244
-[#1240]: https://github.com/wloche/team_happiness_service/issues/1240
-[#1237]: https://github.com/wloche/team_happiness_service/issues/1237
-[#1235]: https://github.com/wloche/team_happiness_service/issues/1235
-[#1233]: https://github.com/wloche/team_happiness_service/issues/1233
-[#1230]: https://github.com/wloche/team_happiness_service/issues/1230
-[#1228]: https://github.com/wloche/team_happiness_service/issues/1228
-[#1217]: https://github.com/wloche/team_happiness_service/issues/1217
-[#1215]: https://github.com/wloche/team_happiness_service/issues/1215
-[#1210]: https://github.com/wloche/team_happiness_service/issues/1210
-[#1205]: https://github.com/wloche/team_happiness_service/issues/1205
-[#1199]: https://github.com/wloche/team_happiness_service/issues/1199
-[#1191]: https://github.com/wloche/team_happiness_service/issues/1191
-[#1185]: https://github.com/wloche/team_happiness_service/issues/1185
-[#1183]: https://github.com/wloche/team_happiness_service/issues/1183
-[#1179]: https://github.com/wloche/team_happiness_service/issues/1179
-[#1175]: https://github.com/wloche/team_happiness_service/issues/1175
-[#1173]: https://github.com/wloche/team_happiness_service/issues/1173
-[#1172]: https://github.com/wloche/team_happiness_service/issues/1172
-[#1169]: https://github.com/wloche/team_happiness_service/issues/1169
-[#1165]: https://github.com/wloche/team_happiness_service/issues/1165
-[#1162]: https://github.com/wloche/team_happiness_service/issues/1162
-[#1159]: https://github.com/wloche/team_happiness_service/issues/1159
-[#1158]: https://github.com/wloche/team_happiness_service/issues/1158
-[#1154]: https://github.com/wloche/team_happiness_service/issues/1154
-[#1152]: https://github.com/wloche/team_happiness_service/issues/1152
-[#1151]: https://github.com/wloche/team_happiness_service/issues/1151
-[#1150]: https://github.com/wloche/team_happiness_service/issues/1150
-[#1149]: https://github.com/wloche/team_happiness_service/issues/1149
-[#1148]: https://github.com/wloche/team_happiness_service/issues/1148
-[#1147]: https://github.com/wloche/team_happiness_service/issues/1147
-[#1146]: https://github.com/wloche/team_happiness_service/issues/1146
-[#1145]: https://github.com/wloche/team_happiness_service/issues/1145
-[#1144]: https://github.com/wloche/team_happiness_service/issues/1144
-[#1143]: https://github.com/wloche/team_happiness_service/issues/1143
-[#1142]: https://github.com/wloche/team_happiness_service/issues/1142
-[#1140]: https://github.com/wloche/team_happiness_service/issues/1140
-[#1136]: https://github.com/wloche/team_happiness_service/issues/1136
-[#1135]: https://github.com/wloche/team_happiness_service/issues/1135
-[#1134]: https://github.com/wloche/team_happiness_service/issues/1134
-[#1133]: https://github.com/wloche/team_happiness_service/issues/1133
-[#1132]: https://github.com/wloche/team_happiness_service/issues/1132
-[#1131]: https://github.com/wloche/team_happiness_service/issues/1131
-[#1130]: https://github.com/wloche/team_happiness_service/issues/1130
-[#1128]: https://github.com/wloche/team_happiness_service/issues/1128
-[#1122]: https://github.com/wloche/team_happiness_service/issues/1122
-[#1120]: https://github.com/wloche/team_happiness_service/issues/1120
-[#1119]: https://github.com/wloche/team_happiness_service/issues/1119
-[#1118]: https://github.com/wloche/team_happiness_service/issues/1118
-[#1117]: https://github.com/wloche/team_happiness_service/issues/1117
-[#1116]: https://github.com/wloche/team_happiness_service/issues/1116
-[#1113]: https://github.com/wloche/team_happiness_service/issues/1113
-[#1110]: https://github.com/wloche/team_happiness_service/issues/1110
-[#1108]: https://github.com/wloche/team_happiness_service/issues/1108
-[#1107]: https://github.com/wloche/team_happiness_service/issues/1107
-[#1106]: https://github.com/wloche/team_happiness_service/issues/1106
-[#1105]: https://github.com/wloche/team_happiness_service/issues/1105
-[#1104]: https://github.com/wloche/team_happiness_service/issues/1104
-[#1102]: https://github.com/wloche/team_happiness_service/issues/1102
-[#1100]: https://github.com/wloche/team_happiness_service/issues/1100
-[#1097]: https://github.com/wloche/team_happiness_service/issues/1097
-[#1094]: https://github.com/wloche/team_happiness_service/issues/1094
-[#1093]: https://github.com/wloche/team_happiness_service/issues/1093
-[#1091]: https://github.com/wloche/team_happiness_service/issues/1091
-[#1092]: https://github.com/wloche/team_happiness_service/issues/1092
-[#1333]: https://github.com/wloche/team_happiness_service/issues/1333
-[#1338]: https://github.com/wloche/team_happiness_service/issues/1338
-[#1341]: https://github.com/wloche/team_happiness_service/issues/1341
-[#1342]: https://github.com/wloche/team_happiness_service/issues/1342
-[#1345]: https://github.com/wloche/team_happiness_service/issues/1345
-[#982]: https://github.com/wloche/team_happiness_service/issues/982
-[#115]: https://github.com/wloche/team_happiness_service/issues/115
-[#78]: https://github.com/wloche/team_happiness_service/issues/78
-[#1348]: https://github.com/wloche/team_happiness_service/issues/1348
-[#1354]: https://github.com/wloche/team_happiness_service/issues/1354
-[#1356]: https://github.com/wloche/team_happiness_service/issues/1356
-[#1090]: https://github.com/wloche/team_happiness_service/issues/1090
-[#1089]: https://github.com/wloche/team_happiness_service/issues/1089
-[#1087]: https://github.com/wloche/team_happiness_service/issues/1087
-[#1085]: https://github.com/wloche/team_happiness_service/issues/1085
-[#1084]: https://github.com/wloche/team_happiness_service/issues/1084
-[#1081]: https://github.com/wloche/team_happiness_service/issues/1081
-[#1078]: https://github.com/wloche/team_happiness_service/issues/1078
-[#1074]: https://github.com/wloche/team_happiness_service/issues/1074
-[#1073]: https://github.com/wloche/team_happiness_service/issues/1073
-[#1072]: https://github.com/wloche/team_happiness_service/issues/1072
-[#1071]: https://github.com/wloche/team_happiness_service/issues/1071
-[#1070]: https://github.com/wloche/team_happiness_service/issues/1070
-[#1069]: https://github.com/wloche/team_happiness_service/issues/1069
-[#1068]: https://github.com/wloche/team_happiness_service/issues/1068
-[#1065]: https://github.com/wloche/team_happiness_service/issues/1065
-[#1059]: https://github.com/wloche/team_happiness_service/issues/1059
-[#1058]: https://github.com/wloche/team_happiness_service/issues/1058
-[#1057]: https://github.com/wloche/team_happiness_service/issues/1057
-[#1054]: https://github.com/wloche/team_happiness_service/issues/1054
-[#1051]: https://github.com/wloche/team_happiness_service/issues/1051
-[#1049]: https://github.com/wloche/team_happiness_service/issues/1049
-[#1045]: https://github.com/wloche/team_happiness_service/issues/1045
-[#1044]: https://github.com/wloche/team_happiness_service/issues/1044
-[#1041]: https://github.com/wloche/team_happiness_service/issues/1041
-[#1038]: https://github.com/wloche/team_happiness_service/issues/1038
-[#1036]: https://github.com/wloche/team_happiness_service/issues/1036
-[#1032]: https://github.com/wloche/team_happiness_service/issues/1032
-[#1031]: https://github.com/wloche/team_happiness_service/issues/1031
-[#1028]: https://github.com/wloche/team_happiness_service/issues/1028
-[#1025]: https://github.com/wloche/team_happiness_service/issues/1025
-[#1024]: https://github.com/wloche/team_happiness_service/issues/1024
-[#1023]: https://github.com/wloche/team_happiness_service/issues/1023
-[#1017]: https://github.com/wloche/team_happiness_service/issues/1017
-[#1016]: https://github.com/wloche/team_happiness_service/issues/1016
-[#1014]: https://github.com/wloche/team_happiness_service/issues/1014
-[#1013]: https://github.com/wloche/team_happiness_service/issues/1013
-[#1012]: https://github.com/wloche/team_happiness_service/issues/1012
-[#1011]: https://github.com/wloche/team_happiness_service/issues/1011
-[#1009]: https://github.com/wloche/team_happiness_service/issues/1009
-[#1000]: https://github.com/wloche/team_happiness_service/issues/1000
-[#997]: https://github.com/wloche/team_happiness_service/issues/997
-[#996]: https://github.com/wloche/team_happiness_service/issues/996
-[#995]: https://github.com/wloche/team_happiness_service/issues/995
-[#994]: https://github.com/wloche/team_happiness_service/issues/994
-[#993]: https://github.com/wloche/team_happiness_service/issues/993
-[#992]: https://github.com/wloche/team_happiness_service/issues/992
-[#991]: https://github.com/wloche/team_happiness_service/issues/991
-[#990]: https://github.com/wloche/team_happiness_service/issues/990
-[#985]: https://github.com/wloche/team_happiness_service/issues/985
-[#984]: https://github.com/wloche/team_happiness_service/issues/984
-[#983]: https://github.com/wloche/team_happiness_service/issues/983
-[#981]: https://github.com/wloche/team_happiness_service/issues/981
-[#978]: https://github.com/wloche/team_happiness_service/issues/978
-[#977]: https://github.com/wloche/team_happiness_service/issues/977
-[#974]: https://github.com/wloche/team_happiness_service/issues/974
-[#968]: https://github.com/wloche/team_happiness_service/issues/968
-[#967]: https://github.com/wloche/team_happiness_service/issues/967
-[#966]: https://github.com/wloche/team_happiness_service/issues/966
-[#965]: https://github.com/wloche/team_happiness_service/issues/965
-[#964]: https://github.com/wloche/team_happiness_service/issues/964
-[#954]: https://github.com/wloche/team_happiness_service/issues/954
-[#951]: https://github.com/wloche/team_happiness_service/issues/951
-[#949]: https://github.com/wloche/team_happiness_service/issues/949
-[#948]: https://github.com/wloche/team_happiness_service/issues/948
-[#946]: https://github.com/wloche/team_happiness_service/issues/946
-[#942]: https://github.com/wloche/team_happiness_service/issues/942
-[#935]: https://github.com/wloche/team_happiness_service/issues/935
-[#932]: https://github.com/wloche/team_happiness_service/issues/932
-[#929]: https://github.com/wloche/team_happiness_service/issues/929
-[#928]: https://github.com/wloche/team_happiness_service/issues/928
-[#927]: https://github.com/wloche/team_happiness_service/issues/927
-[#926]: https://github.com/wloche/team_happiness_service/issues/926
-[#925]: https://github.com/wloche/team_happiness_service/issues/925
-[#924]: https://github.com/wloche/team_happiness_service/issues/924
-[#923]: https://github.com/wloche/team_happiness_service/issues/923
-[#922]: https://github.com/wloche/team_happiness_service/issues/922
-[#921]: https://github.com/wloche/team_happiness_service/issues/921
-[#920]: https://github.com/wloche/team_happiness_service/issues/920
-[#919]: https://github.com/wloche/team_happiness_service/issues/919
-[#916]: https://github.com/wloche/team_happiness_service/issues/916
-[#913]: https://github.com/wloche/team_happiness_service/issues/913
-[#910]: https://github.com/wloche/team_happiness_service/issues/910
-[#908]: https://github.com/wloche/team_happiness_service/issues/908
-[#906]: https://github.com/wloche/team_happiness_service/issues/906
-[#904]: https://github.com/wloche/team_happiness_service/issues/904
-[#902]: https://github.com/wloche/team_happiness_service/issues/902
-[#900]: https://github.com/wloche/team_happiness_service/issues/900
-[#897]: https://github.com/wloche/team_happiness_service/issues/897
-[#893]: https://github.com/wloche/team_happiness_service/issues/893
-[#890]: https://github.com/wloche/team_happiness_service/issues/890
-[#888]: https://github.com/wloche/team_happiness_service/issues/888
-[#887]: https://github.com/wloche/team_happiness_service/issues/887
-[#884]: https://github.com/wloche/team_happiness_service/issues/884
-[#879]: https://github.com/wloche/team_happiness_service/issues/879
-[#875]: https://github.com/wloche/team_happiness_service/issues/875
-[#873]: https://github.com/wloche/team_happiness_service/issues/873
-[#872]: https://github.com/wloche/team_happiness_service/issues/872
-[#870]: https://github.com/wloche/team_happiness_service/issues/870
-[#867]: https://github.com/wloche/team_happiness_service/issues/867
-[#865]: https://github.com/wloche/team_happiness_service/issues/865
-[#862]: https://github.com/wloche/team_happiness_service/issues/862
-[#859]: https://github.com/wloche/team_happiness_service/issues/859
-[#855]: https://github.com/wloche/team_happiness_service/issues/855
-[#854]: https://github.com/wloche/team_happiness_service/issues/854
-[#845]: https://github.com/wloche/team_happiness_service/issues/845
-[#844]: https://github.com/wloche/team_happiness_service/issues/844
-[#842]: https://github.com/wloche/team_happiness_service/issues/842
-[#840]: https://github.com/wloche/team_happiness_service/issues/840
-[#838]: https://github.com/wloche/team_happiness_service/issues/838
-[#835]: https://github.com/wloche/team_happiness_service/issues/835
-[#833]: https://github.com/wloche/team_happiness_service/issues/833
-[#832]: https://github.com/wloche/team_happiness_service/issues/832
-[#830]: https://github.com/wloche/team_happiness_service/issues/830
-[#827]: https://github.com/wloche/team_happiness_service/issues/827
-[#825]: https://github.com/wloche/team_happiness_service/issues/825
-[#823]: https://github.com/wloche/team_happiness_service/issues/823
-[#820]: https://github.com/wloche/team_happiness_service/issues/820
-[#814]: https://github.com/wloche/team_happiness_service/issues/814
-[#812]: https://github.com/wloche/team_happiness_service/issues/812
-[#811]: https://github.com/wloche/team_happiness_service/issues/811
-[#809]: https://github.com/wloche/team_happiness_service/issues/809
-[#807]: https://github.com/wloche/team_happiness_service/issues/807
-[#803]: https://github.com/wloche/team_happiness_service/issues/803
-[#798]: https://github.com/wloche/team_happiness_service/issues/798
-[#797]: https://github.com/wloche/team_happiness_service/issues/797
-[#794]: https://github.com/wloche/team_happiness_service/issues/794
-[#792]: https://github.com/wloche/team_happiness_service/issues/792
-[#789]: https://github.com/wloche/team_happiness_service/issues/789
-[#784]: https://github.com/wloche/team_happiness_service/issues/784
-[#780]: https://github.com/wloche/team_happiness_service/issues/780
-[#776]: https://github.com/wloche/team_happiness_service/issues/776
-[#774]: https://github.com/wloche/team_happiness_service/issues/774
-[#772]: https://github.com/wloche/team_happiness_service/issues/772
-[#764]: https://github.com/wloche/team_happiness_service/issues/764
-[#762]: https://github.com/wloche/team_happiness_service/issues/762
-[#752]: https://github.com/wloche/team_happiness_service/issues/752
-[#751]: https://github.com/wloche/team_happiness_service/issues/751
-[#748]: https://github.com/wloche/team_happiness_service/issues/748
-[#745]: https://github.com/wloche/team_happiness_service/issues/745
-[#743]: https://github.com/wloche/team_happiness_service/issues/743
-[#735]: https://github.com/wloche/team_happiness_service/issues/735
-[#728]: https://github.com/wloche/team_happiness_service/issues/728
-[#723]: https://github.com/wloche/team_happiness_service/issues/723
-[#720]: https://github.com/wloche/team_happiness_service/issues/720
-[#718]: https://github.com/wloche/team_happiness_service/issues/718
-[#712]: https://github.com/wloche/team_happiness_service/issues/712
-[#708]: https://github.com/wloche/team_happiness_service/issues/708
-[#705]: https://github.com/wloche/team_happiness_service/issues/705
-[#702]: https://github.com/wloche/team_happiness_service/issues/702
-[#700]: https://github.com/wloche/team_happiness_service/issues/700
-[#693]: https://github.com/wloche/team_happiness_service/issues/693
-[#691]: https://github.com/wloche/team_happiness_service/issues/691
-[#690]: https://github.com/wloche/team_happiness_service/issues/690
-[#687]: https://github.com/wloche/team_happiness_service/issues/687
-[#685]: https://github.com/wloche/team_happiness_service/issues/685
-[#681]: https://github.com/wloche/team_happiness_service/issues/681
-[#679]: https://github.com/wloche/team_happiness_service/issues/679
-[#676]: https://github.com/wloche/team_happiness_service/issues/676
-[#674]: https://github.com/wloche/team_happiness_service/issues/674
-[#672]: https://github.com/wloche/team_happiness_service/issues/672
-[#670]: https://github.com/wloche/team_happiness_service/issues/670
-[#666]: https://github.com/wloche/team_happiness_service/issues/666
-[#665]: https://github.com/wloche/team_happiness_service/issues/665
-[#663]: https://github.com/wloche/team_happiness_service/issues/663
-[#657]: https://github.com/wloche/team_happiness_service/issues/657
-[#656]: https://github.com/wloche/team_happiness_service/issues/656
-[#645]: https://github.com/wloche/team_happiness_service/issues/645
-[#641]: https://github.com/wloche/team_happiness_service/issues/641
-[#639]: https://github.com/wloche/team_happiness_service/issues/639
-[#634]: https://github.com/wloche/team_happiness_service/issues/634
-[#632]: https://github.com/wloche/team_happiness_service/issues/632
-[#630]: https://github.com/wloche/team_happiness_service/issues/630
-[#629]: https://github.com/wloche/team_happiness_service/issues/629
-[#627]: https://github.com/wloche/team_happiness_service/issues/627
-[#626]: https://github.com/wloche/team_happiness_service/issues/626
-[#623]: https://github.com/wloche/team_happiness_service/issues/623
-[#622]: https://github.com/wloche/team_happiness_service/issues/622
-[#619]: https://github.com/wloche/team_happiness_service/issues/619
-[#615]: https://github.com/wloche/team_happiness_service/issues/615
-[#613]: https://github.com/wloche/team_happiness_service/issues/613
-[#612]: https://github.com/wloche/team_happiness_service/issues/612
-[#607]: https://github.com/wloche/team_happiness_service/issues/607
-[#605]: https://github.com/wloche/team_happiness_service/issues/605
-[#602]: https://github.com/wloche/team_happiness_service/issues/602
-[#597]: https://github.com/wloche/team_happiness_service/issues/597
-[#594]: https://github.com/wloche/team_happiness_service/issues/594
-[#592]: https://github.com/wloche/team_happiness_service/issues/592
-[#590]: https://github.com/wloche/team_happiness_service/issues/590
-[#588]: https://github.com/wloche/team_happiness_service/issues/588
-[#586]: https://github.com/wloche/team_happiness_service/issues/586
-[#584]: https://github.com/wloche/team_happiness_service/issues/584
-[#568]: https://github.com/wloche/team_happiness_service/issues/568
-[#562]: https://github.com/wloche/team_happiness_service/issues/562
-[#558]: https://github.com/wloche/team_happiness_service/issues/558
-[#556]: https://github.com/wloche/team_happiness_service/issues/556
-[#555]: https://github.com/wloche/team_happiness_service/issues/555
-[#552]: https://github.com/wloche/team_happiness_service/issues/552
-[#549]: https://github.com/wloche/team_happiness_service/issues/549
-[#548]: https://github.com/wloche/team_happiness_service/issues/548
-[#546]: https://github.com/wloche/team_happiness_service/issues/546
-[#543]: https://github.com/wloche/team_happiness_service/issues/543
-[#539]: https://github.com/wloche/team_happiness_service/issues/539
-[#536]: https://github.com/wloche/team_happiness_service/issues/536
-[#534]: https://github.com/wloche/team_happiness_service/issues/534
-[#526]: https://github.com/wloche/team_happiness_service/issues/526
-[#524]: https://github.com/wloche/team_happiness_service/issues/524
-[#523]: https://github.com/wloche/team_happiness_service/issues/523
-[#522]: https://github.com/wloche/team_happiness_service/issues/522
-[#518]: https://github.com/wloche/team_happiness_service/issues/518
-[#514]: https://github.com/wloche/team_happiness_service/issues/514
-[#512]: https://github.com/wloche/team_happiness_service/issues/512
-[#504]: https://github.com/wloche/team_happiness_service/issues/504
-[#499]: https://github.com/wloche/team_happiness_service/issues/499
-[#497]: https://github.com/wloche/team_happiness_service/issues/497
-[#492]: https://github.com/wloche/team_happiness_service/issues/492
-[#488]: https://github.com/wloche/team_happiness_service/issues/488
-[#485]: https://github.com/wloche/team_happiness_service/issues/485
-[#482]: https://github.com/wloche/team_happiness_service/issues/482
-[#479]: https://github.com/wloche/team_happiness_service/issues/479
-[#476]: https://github.com/wloche/team_happiness_service/issues/476
-[#473]: https://github.com/wloche/team_happiness_service/issues/473
-[#468]: https://github.com/wloche/team_happiness_service/issues/468
-[#464]: https://github.com/wloche/team_happiness_service/issues/464
-[#463]: https://github.com/wloche/team_happiness_service/issues/463
-[#461]: https://github.com/wloche/team_happiness_service/issues/461
-[#460]: https://github.com/wloche/team_happiness_service/issues/460
-[#458]: https://github.com/wloche/team_happiness_service/issues/458
-[#451]: https://github.com/wloche/team_happiness_service/issues/451
-[#449]: https://github.com/wloche/team_happiness_service/issues/449
-[#446]: https://github.com/wloche/team_happiness_service/issues/446
-[#442]: https://github.com/wloche/team_happiness_service/issues/442
-[#439]: https://github.com/wloche/team_happiness_service/issues/439
-[#438]: https://github.com/wloche/team_happiness_service/issues/438
-[#437]: https://github.com/wloche/team_happiness_service/issues/437
-[#436]: https://github.com/wloche/team_happiness_service/issues/436
-[#428]: https://github.com/wloche/team_happiness_service/issues/428
-[#425]: https://github.com/wloche/team_happiness_service/issues/425
-[#421]: https://github.com/wloche/team_happiness_service/issues/421
-[#419]: https://github.com/wloche/team_happiness_service/issues/419
-[#416]: https://github.com/wloche/team_happiness_service/issues/416
-[#415]: https://github.com/wloche/team_happiness_service/issues/415
-[#410]: https://github.com/wloche/team_happiness_service/issues/410
-[#408]: https://github.com/wloche/team_happiness_service/issues/408
-[#407]: https://github.com/wloche/team_happiness_service/issues/407
-[#405]: https://github.com/wloche/team_happiness_service/issues/405
-[#403]: https://github.com/wloche/team_happiness_service/issues/403
-[#398]: https://github.com/wloche/team_happiness_service/issues/398
-[#389]: https://github.com/wloche/team_happiness_service/issues/389
-[#387]: https://github.com/wloche/team_happiness_service/issues/387
-[#386]: https://github.com/wloche/team_happiness_service/issues/386
-[#384]: https://github.com/wloche/team_happiness_service/issues/384
-[#383]: https://github.com/wloche/team_happiness_service/issues/383
-[#362]: https://github.com/wloche/team_happiness_service/issues/362
-[#359]: https://github.com/wloche/team_happiness_service/issues/359
-[#354]: https://github.com/wloche/team_happiness_service/issues/354
-[#348]: https://github.com/wloche/team_happiness_service/issues/348
-[#338]: https://github.com/wloche/team_happiness_service/issues/338
-[#312]: https://github.com/wloche/team_happiness_service/issues/312
-[#233]: https://github.com/wloche/team_happiness_service/issues/233
-[#230]: https://github.com/wloche/team_happiness_service/issues/230
-[#170]: https://github.com/wloche/team_happiness_service/issues/170
-[#169]: https://github.com/wloche/team_happiness_service/issues/169
-[#142]: https://github.com/wloche/team_happiness_service/issues/142
-[#82]: https://github.com/wloche/team_happiness_service/issues/82
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.11.4...HEAD
+[1.11.x]: https://github.com/wloche/smileagile/compare/v1.10.1...v1.11.4
+[1.10.x]: https://github.com/wloche/smileagile/compare/v1.9.2...v1.10.1
+[1.9.x]: https://github.com/wloche/smileagile/compare/v1.8.2...v1.9.2
+[1.8.x]: https://github.com/wloche/smileagile/compare/v1.7.0...v1.8.2
+[1.7.x]: https://github.com/wloche/smileagile/compare/v1.6.1...v1.7.0
+[1.6.x]: https://github.com/wloche/smileagile/compare/v1.5.1...v1.6.1
+[1.5.x]: https://github.com/wloche/smileagile/compare/v1.4.3...v1.5.1
+[1.4.x]: https://github.com/wloche/smileagile/compare/v1.3.0...v1.4.3
+[1.3.x]: https://github.com/wloche/smileagile/compare/v1.2.2...v1.3.0
+[1.2.x]: https://github.com/wloche/smileagile/compare/v1.1.7...v1.2.2
+[1.1.x]: https://github.com/wloche/smileagile/compare/v1.0.0...v1.1.7
+[1.0.x]: https://github.com/wloche/smileagile/compare/v0.68.0...v1.0.0
+[0.68.x]: https://github.com/wloche/smileagile/compare/v0.67.0...v0.68.0
+[0.67.x]: https://github.com/wloche/smileagile/compare/v0.66.0...v0.67.0
+[0.66.x]: https://github.com/wloche/smileagile/compare/V0.65.0...v0.66.0
+[0.65.x]: https://github.com/wloche/smileagile/compare/v0.64.3...V0.65.0
+[0.64.x]: https://github.com/wloche/smileagile/compare/v0.63.0...v0.64.3
+[0.63.x]: https://github.com/wloche/smileagile/compare/v0.62.0...v0.63.0
+[0.62.x]: https://github.com/wloche/smileagile/compare/v0.61.1...v0.62.0
+[0.61.x]: https://github.com/wloche/smileagile/compare/v0.60.1...v0.61.1
+[0.60.x]: https://github.com/wloche/smileagile/compare/v0.59.2...v0.60.1
+[0.59.x]: https://github.com/wloche/smileagile/compare/v0.58.0...v0.59.2
+[0.58.x]: https://github.com/wloche/smileagile/compare/v0.57.1...v0.58.0
+[0.57.x]: https://github.com/wloche/smileagile/compare/v0.56.0...v0.57.1
+[0.56.x]: https://github.com/wloche/smileagile/compare/v0.55.0...v0.56.0
+[0.55.x]: https://github.com/wloche/smileagile/releases/tag/v0.55.0
+[0.54.x]: https://github.com/wloche/smileagile/milestone/55
+[0.53.x]: https://github.com/wloche/smileagile/milestone/54
+[0.52.x]: https://github.com/wloche/smileagile/milestone/53
+[0.51.x]: https://github.com/wloche/smileagile/milestone/52
+[0.50.x]: https://github.com/wloche/smileagile/milestone/51
+[0.49.x]: https://github.com/wloche/smileagile/milestone/50
+[0.48.x]: https://github.com/wloche/smileagile/milestone/49
+[0.47.x]: https://github.com/wloche/smileagile/milestone/48
+[0.46.x]: https://github.com/wloche/smileagile/milestone/47
+[0.45.x]: https://github.com/wloche/smileagile/milestone/46
+[0.44.x]: https://github.com/wloche/smileagile/milestone/45
+[0.43.x]: https://github.com/wloche/smileagile/milestone/44
+[0.42.x]: https://github.com/wloche/smileagile/milestone/43
+[0.41.x]: https://github.com/wloche/smileagile/compare/v0.40...v0.41
+[0.40.x]: https://github.com/wloche/smileagile/compare/v0.39...v0.40
+[0.39.x]: https://github.com/wloche/smileagile/compare/v0.38...v0.39
+[0.38.x]: https://github.com/wloche/smileagile/compare/v0.37...v0.38
+[0.37.x]: https://github.com/wloche/smileagile/compare/v0.36...v0.37
+[0.36.x]: https://github.com/wloche/smileagile/compare/v0.35...v0.36
+[0.35.x]: https://github.com/wloche/smileagile/compare/v0.34...v0.35
+[0.34.x]: https://github.com/wloche/smileagile/compare/v0.33...v0.34
+[0.33.x]: https://github.com/wloche/smileagile/compare/v0.32...v0.33
+[0.32.x]: https://github.com/wloche/smileagile/compare/v0.31...v0.32
+[0.31.x]: https://github.com/wloche/smileagile/compare/v0.30...v0.31
+[0.30.x]: https://github.com/wloche/smileagile/compare/v0.29...v0.30
+[0.29.x]: https://github.com/wloche/smileagile/compare/v0.28...v0.29
+[0.28.x]: https://github.com/wloche/smileagile/compare/v0.27...v0.28
+[0.27.x]: https://github.com/wloche/smileagile/compare/v0.26...v0.27
+[0.26.x]: https://github.com/wloche/smileagile/compare/v0.25...v0.26
+[0.25.x]: https://github.com/wloche/smileagile/compare/v0.24...v0.25
+[0.24.x]: https://github.com/wloche/smileagile/compare/v0.23...v0.24
+[0.23.x]: https://github.com/wloche/smileagile/compare/v0.22...v0.23
+[0.22.x]: https://github.com/wloche/smileagile/compare/v0.21...v0.22
+[0.21.x]: https://github.com/wloche/smileagile/compare/v0.20...v0.21
+[0.20.x]: https://github.com/wloche/smileagile/compare/v0.19...v0.20
+[0.19.x]: https://github.com/wloche/smileagile/compare/v0.18...v0.19
+[0.18.x]: https://github.com/wloche/smileagile/compare/v0.17...v0.18
+[0.17.x]: https://github.com/wloche/smileagile/compare/v0.16...v0.17
+[0.16.x]: https://github.com/wloche/smileagile/compare/v0.15...v0.16
+[0.15.x]: https://github.com/wloche/smileagile/compare/v0.14...v0.15
+[0.14.x]: https://github.com/wloche/smileagile/compare/v0.13...v0.14
+[0.13.x]: https://github.com/wloche/smileagile/compare/v0.12...v0.13
+[0.12.x]: https://github.com/wloche/smileagile/compare/v0.11...v0.12
+[0.11.x]: https://github.com/wloche/smileagile/releases/tag/v0.11
+[0.10.x]: https://github.com/wloche/smileagile/milestone/11
+[0.9.x]: https://github.com/wloche/smileagile/compare/V0.8...v0.9
+[0.8.x]: https://github.com/wloche/smileagile/compare/v0.7.0...V0.8
+[0.7.x]: https://github.com/wloche/smileagile/compare/v0.6.0...v0.7.0
+[0.6.x]: https://github.com/wloche/smileagile/compare/v0.5.2...v0.6.0
+[0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
+[0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
+[0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1336]: https://github.com/wloche/smileagile/issues/1336
+[#1334]: https://github.com/wloche/smileagile/issues/1334
+[#1332]: https://github.com/wloche/smileagile/issues/1332
+[#1330]: https://github.com/wloche/smileagile/issues/1330
+[#1325]: https://github.com/wloche/smileagile/issues/1325
+[#1322]: https://github.com/wloche/smileagile/issues/1322
+[#1320]: https://github.com/wloche/smileagile/issues/1320
+[#1318]: https://github.com/wloche/smileagile/issues/1318
+[#1316]: https://github.com/wloche/smileagile/issues/1316
+[#1313]: https://github.com/wloche/smileagile/issues/1313
+[#1312]: https://github.com/wloche/smileagile/issues/1312
+[#1309]: https://github.com/wloche/smileagile/issues/1309
+[#1305]: https://github.com/wloche/smileagile/issues/1305
+[#1302]: https://github.com/wloche/smileagile/issues/1302
+[#1301]: https://github.com/wloche/smileagile/issues/1301
+[#1298]: https://github.com/wloche/smileagile/issues/1298
+[#1297]: https://github.com/wloche/smileagile/issues/1297
+[#1296]: https://github.com/wloche/smileagile/issues/1296
+[#1295]: https://github.com/wloche/smileagile/issues/1295
+[#1292]: https://github.com/wloche/smileagile/issues/1292
+[#1279]: https://github.com/wloche/smileagile/issues/1279
+[#1276]: https://github.com/wloche/smileagile/issues/1276
+[#1274]: https://github.com/wloche/smileagile/issues/1274
+[#1272]: https://github.com/wloche/smileagile/issues/1272
+[#1271]: https://github.com/wloche/smileagile/issues/1271
+[#1270]: https://github.com/wloche/smileagile/issues/1270
+[#1269]: https://github.com/wloche/smileagile/issues/1269
+[#1265]: https://github.com/wloche/smileagile/issues/1265
+[#1262]: https://github.com/wloche/smileagile/issues/1262
+[#1261]: https://github.com/wloche/smileagile/issues/1261
+[#1260]: https://github.com/wloche/smileagile/issues/1260
+[#1259]: https://github.com/wloche/smileagile/issues/1259
+[#1258]: https://github.com/wloche/smileagile/issues/1258
+[#1254]: https://github.com/wloche/smileagile/issues/1254
+[#1251]: https://github.com/wloche/smileagile/issues/1251
+[#1248]: https://github.com/wloche/smileagile/issues/1248
+[#1247]: https://github.com/wloche/smileagile/issues/1247
+[#1244]: https://github.com/wloche/smileagile/issues/1244
+[#1240]: https://github.com/wloche/smileagile/issues/1240
+[#1237]: https://github.com/wloche/smileagile/issues/1237
+[#1235]: https://github.com/wloche/smileagile/issues/1235
+[#1233]: https://github.com/wloche/smileagile/issues/1233
+[#1230]: https://github.com/wloche/smileagile/issues/1230
+[#1228]: https://github.com/wloche/smileagile/issues/1228
+[#1217]: https://github.com/wloche/smileagile/issues/1217
+[#1215]: https://github.com/wloche/smileagile/issues/1215
+[#1210]: https://github.com/wloche/smileagile/issues/1210
+[#1205]: https://github.com/wloche/smileagile/issues/1205
+[#1199]: https://github.com/wloche/smileagile/issues/1199
+[#1191]: https://github.com/wloche/smileagile/issues/1191
+[#1185]: https://github.com/wloche/smileagile/issues/1185
+[#1183]: https://github.com/wloche/smileagile/issues/1183
+[#1179]: https://github.com/wloche/smileagile/issues/1179
+[#1175]: https://github.com/wloche/smileagile/issues/1175
+[#1173]: https://github.com/wloche/smileagile/issues/1173
+[#1172]: https://github.com/wloche/smileagile/issues/1172
+[#1169]: https://github.com/wloche/smileagile/issues/1169
+[#1165]: https://github.com/wloche/smileagile/issues/1165
+[#1162]: https://github.com/wloche/smileagile/issues/1162
+[#1159]: https://github.com/wloche/smileagile/issues/1159
+[#1158]: https://github.com/wloche/smileagile/issues/1158
+[#1154]: https://github.com/wloche/smileagile/issues/1154
+[#1152]: https://github.com/wloche/smileagile/issues/1152
+[#1151]: https://github.com/wloche/smileagile/issues/1151
+[#1150]: https://github.com/wloche/smileagile/issues/1150
+[#1149]: https://github.com/wloche/smileagile/issues/1149
+[#1148]: https://github.com/wloche/smileagile/issues/1148
+[#1147]: https://github.com/wloche/smileagile/issues/1147
+[#1146]: https://github.com/wloche/smileagile/issues/1146
+[#1145]: https://github.com/wloche/smileagile/issues/1145
+[#1144]: https://github.com/wloche/smileagile/issues/1144
+[#1143]: https://github.com/wloche/smileagile/issues/1143
+[#1142]: https://github.com/wloche/smileagile/issues/1142
+[#1140]: https://github.com/wloche/smileagile/issues/1140
+[#1136]: https://github.com/wloche/smileagile/issues/1136
+[#1135]: https://github.com/wloche/smileagile/issues/1135
+[#1134]: https://github.com/wloche/smileagile/issues/1134
+[#1133]: https://github.com/wloche/smileagile/issues/1133
+[#1132]: https://github.com/wloche/smileagile/issues/1132
+[#1131]: https://github.com/wloche/smileagile/issues/1131
+[#1130]: https://github.com/wloche/smileagile/issues/1130
+[#1128]: https://github.com/wloche/smileagile/issues/1128
+[#1122]: https://github.com/wloche/smileagile/issues/1122
+[#1120]: https://github.com/wloche/smileagile/issues/1120
+[#1119]: https://github.com/wloche/smileagile/issues/1119
+[#1118]: https://github.com/wloche/smileagile/issues/1118
+[#1117]: https://github.com/wloche/smileagile/issues/1117
+[#1116]: https://github.com/wloche/smileagile/issues/1116
+[#1113]: https://github.com/wloche/smileagile/issues/1113
+[#1110]: https://github.com/wloche/smileagile/issues/1110
+[#1108]: https://github.com/wloche/smileagile/issues/1108
+[#1107]: https://github.com/wloche/smileagile/issues/1107
+[#1106]: https://github.com/wloche/smileagile/issues/1106
+[#1105]: https://github.com/wloche/smileagile/issues/1105
+[#1104]: https://github.com/wloche/smileagile/issues/1104
+[#1102]: https://github.com/wloche/smileagile/issues/1102
+[#1100]: https://github.com/wloche/smileagile/issues/1100
+[#1097]: https://github.com/wloche/smileagile/issues/1097
+[#1094]: https://github.com/wloche/smileagile/issues/1094
+[#1093]: https://github.com/wloche/smileagile/issues/1093
+[#1091]: https://github.com/wloche/smileagile/issues/1091
+[#1092]: https://github.com/wloche/smileagile/issues/1092
+[#1333]: https://github.com/wloche/smileagile/issues/1333
+[#1338]: https://github.com/wloche/smileagile/issues/1338
+[#1341]: https://github.com/wloche/smileagile/issues/1341
+[#1342]: https://github.com/wloche/smileagile/issues/1342
+[#1345]: https://github.com/wloche/smileagile/issues/1345
+[#982]: https://github.com/wloche/smileagile/issues/982
+[#115]: https://github.com/wloche/smileagile/issues/115
+[#78]: https://github.com/wloche/smileagile/issues/78
+[#1348]: https://github.com/wloche/smileagile/issues/1348
+[#1354]: https://github.com/wloche/smileagile/issues/1354
+[#1356]: https://github.com/wloche/smileagile/issues/1356
+[#1358]: https://github.com/wloche/smileagile/issues/1358
+[#1090]: https://github.com/wloche/smileagile/issues/1090
+[#1089]: https://github.com/wloche/smileagile/issues/1089
+[#1087]: https://github.com/wloche/smileagile/issues/1087
+[#1085]: https://github.com/wloche/smileagile/issues/1085
+[#1084]: https://github.com/wloche/smileagile/issues/1084
+[#1081]: https://github.com/wloche/smileagile/issues/1081
+[#1078]: https://github.com/wloche/smileagile/issues/1078
+[#1074]: https://github.com/wloche/smileagile/issues/1074
+[#1073]: https://github.com/wloche/smileagile/issues/1073
+[#1072]: https://github.com/wloche/smileagile/issues/1072
+[#1071]: https://github.com/wloche/smileagile/issues/1071
+[#1070]: https://github.com/wloche/smileagile/issues/1070
+[#1069]: https://github.com/wloche/smileagile/issues/1069
+[#1068]: https://github.com/wloche/smileagile/issues/1068
+[#1065]: https://github.com/wloche/smileagile/issues/1065
+[#1059]: https://github.com/wloche/smileagile/issues/1059
+[#1058]: https://github.com/wloche/smileagile/issues/1058
+[#1057]: https://github.com/wloche/smileagile/issues/1057
+[#1054]: https://github.com/wloche/smileagile/issues/1054
+[#1051]: https://github.com/wloche/smileagile/issues/1051
+[#1049]: https://github.com/wloche/smileagile/issues/1049
+[#1045]: https://github.com/wloche/smileagile/issues/1045
+[#1044]: https://github.com/wloche/smileagile/issues/1044
+[#1041]: https://github.com/wloche/smileagile/issues/1041
+[#1038]: https://github.com/wloche/smileagile/issues/1038
+[#1036]: https://github.com/wloche/smileagile/issues/1036
+[#1032]: https://github.com/wloche/smileagile/issues/1032
+[#1031]: https://github.com/wloche/smileagile/issues/1031
+[#1028]: https://github.com/wloche/smileagile/issues/1028
+[#1025]: https://github.com/wloche/smileagile/issues/1025
+[#1024]: https://github.com/wloche/smileagile/issues/1024
+[#1023]: https://github.com/wloche/smileagile/issues/1023
+[#1017]: https://github.com/wloche/smileagile/issues/1017
+[#1016]: https://github.com/wloche/smileagile/issues/1016
+[#1014]: https://github.com/wloche/smileagile/issues/1014
+[#1013]: https://github.com/wloche/smileagile/issues/1013
+[#1012]: https://github.com/wloche/smileagile/issues/1012
+[#1011]: https://github.com/wloche/smileagile/issues/1011
+[#1009]: https://github.com/wloche/smileagile/issues/1009
+[#1000]: https://github.com/wloche/smileagile/issues/1000
+[#997]: https://github.com/wloche/smileagile/issues/997
+[#996]: https://github.com/wloche/smileagile/issues/996
+[#995]: https://github.com/wloche/smileagile/issues/995
+[#994]: https://github.com/wloche/smileagile/issues/994
+[#993]: https://github.com/wloche/smileagile/issues/993
+[#992]: https://github.com/wloche/smileagile/issues/992
+[#991]: https://github.com/wloche/smileagile/issues/991
+[#990]: https://github.com/wloche/smileagile/issues/990
+[#985]: https://github.com/wloche/smileagile/issues/985
+[#984]: https://github.com/wloche/smileagile/issues/984
+[#983]: https://github.com/wloche/smileagile/issues/983
+[#981]: https://github.com/wloche/smileagile/issues/981
+[#978]: https://github.com/wloche/smileagile/issues/978
+[#977]: https://github.com/wloche/smileagile/issues/977
+[#974]: https://github.com/wloche/smileagile/issues/974
+[#968]: https://github.com/wloche/smileagile/issues/968
+[#967]: https://github.com/wloche/smileagile/issues/967
+[#966]: https://github.com/wloche/smileagile/issues/966
+[#965]: https://github.com/wloche/smileagile/issues/965
+[#964]: https://github.com/wloche/smileagile/issues/964
+[#954]: https://github.com/wloche/smileagile/issues/954
+[#951]: https://github.com/wloche/smileagile/issues/951
+[#949]: https://github.com/wloche/smileagile/issues/949
+[#948]: https://github.com/wloche/smileagile/issues/948
+[#946]: https://github.com/wloche/smileagile/issues/946
+[#942]: https://github.com/wloche/smileagile/issues/942
+[#935]: https://github.com/wloche/smileagile/issues/935
+[#932]: https://github.com/wloche/smileagile/issues/932
+[#929]: https://github.com/wloche/smileagile/issues/929
+[#928]: https://github.com/wloche/smileagile/issues/928
+[#927]: https://github.com/wloche/smileagile/issues/927
+[#926]: https://github.com/wloche/smileagile/issues/926
+[#925]: https://github.com/wloche/smileagile/issues/925
+[#924]: https://github.com/wloche/smileagile/issues/924
+[#923]: https://github.com/wloche/smileagile/issues/923
+[#922]: https://github.com/wloche/smileagile/issues/922
+[#921]: https://github.com/wloche/smileagile/issues/921
+[#920]: https://github.com/wloche/smileagile/issues/920
+[#919]: https://github.com/wloche/smileagile/issues/919
+[#916]: https://github.com/wloche/smileagile/issues/916
+[#913]: https://github.com/wloche/smileagile/issues/913
+[#910]: https://github.com/wloche/smileagile/issues/910
+[#908]: https://github.com/wloche/smileagile/issues/908
+[#906]: https://github.com/wloche/smileagile/issues/906
+[#904]: https://github.com/wloche/smileagile/issues/904
+[#902]: https://github.com/wloche/smileagile/issues/902
+[#900]: https://github.com/wloche/smileagile/issues/900
+[#897]: https://github.com/wloche/smileagile/issues/897
+[#893]: https://github.com/wloche/smileagile/issues/893
+[#890]: https://github.com/wloche/smileagile/issues/890
+[#888]: https://github.com/wloche/smileagile/issues/888
+[#887]: https://github.com/wloche/smileagile/issues/887
+[#884]: https://github.com/wloche/smileagile/issues/884
+[#879]: https://github.com/wloche/smileagile/issues/879
+[#875]: https://github.com/wloche/smileagile/issues/875
+[#873]: https://github.com/wloche/smileagile/issues/873
+[#872]: https://github.com/wloche/smileagile/issues/872
+[#870]: https://github.com/wloche/smileagile/issues/870
+[#867]: https://github.com/wloche/smileagile/issues/867
+[#865]: https://github.com/wloche/smileagile/issues/865
+[#862]: https://github.com/wloche/smileagile/issues/862
+[#859]: https://github.com/wloche/smileagile/issues/859
+[#855]: https://github.com/wloche/smileagile/issues/855
+[#854]: https://github.com/wloche/smileagile/issues/854
+[#845]: https://github.com/wloche/smileagile/issues/845
+[#844]: https://github.com/wloche/smileagile/issues/844
+[#842]: https://github.com/wloche/smileagile/issues/842
+[#840]: https://github.com/wloche/smileagile/issues/840
+[#838]: https://github.com/wloche/smileagile/issues/838
+[#835]: https://github.com/wloche/smileagile/issues/835
+[#833]: https://github.com/wloche/smileagile/issues/833
+[#832]: https://github.com/wloche/smileagile/issues/832
+[#830]: https://github.com/wloche/smileagile/issues/830
+[#827]: https://github.com/wloche/smileagile/issues/827
+[#825]: https://github.com/wloche/smileagile/issues/825
+[#823]: https://github.com/wloche/smileagile/issues/823
+[#820]: https://github.com/wloche/smileagile/issues/820
+[#814]: https://github.com/wloche/smileagile/issues/814
+[#812]: https://github.com/wloche/smileagile/issues/812
+[#811]: https://github.com/wloche/smileagile/issues/811
+[#809]: https://github.com/wloche/smileagile/issues/809
+[#807]: https://github.com/wloche/smileagile/issues/807
+[#803]: https://github.com/wloche/smileagile/issues/803
+[#798]: https://github.com/wloche/smileagile/issues/798
+[#797]: https://github.com/wloche/smileagile/issues/797
+[#794]: https://github.com/wloche/smileagile/issues/794
+[#792]: https://github.com/wloche/smileagile/issues/792
+[#789]: https://github.com/wloche/smileagile/issues/789
+[#784]: https://github.com/wloche/smileagile/issues/784
+[#780]: https://github.com/wloche/smileagile/issues/780
+[#776]: https://github.com/wloche/smileagile/issues/776
+[#774]: https://github.com/wloche/smileagile/issues/774
+[#772]: https://github.com/wloche/smileagile/issues/772
+[#764]: https://github.com/wloche/smileagile/issues/764
+[#762]: https://github.com/wloche/smileagile/issues/762
+[#752]: https://github.com/wloche/smileagile/issues/752
+[#751]: https://github.com/wloche/smileagile/issues/751
+[#748]: https://github.com/wloche/smileagile/issues/748
+[#745]: https://github.com/wloche/smileagile/issues/745
+[#743]: https://github.com/wloche/smileagile/issues/743
+[#735]: https://github.com/wloche/smileagile/issues/735
+[#728]: https://github.com/wloche/smileagile/issues/728
+[#723]: https://github.com/wloche/smileagile/issues/723
+[#720]: https://github.com/wloche/smileagile/issues/720
+[#718]: https://github.com/wloche/smileagile/issues/718
+[#712]: https://github.com/wloche/smileagile/issues/712
+[#708]: https://github.com/wloche/smileagile/issues/708
+[#705]: https://github.com/wloche/smileagile/issues/705
+[#702]: https://github.com/wloche/smileagile/issues/702
+[#700]: https://github.com/wloche/smileagile/issues/700
+[#693]: https://github.com/wloche/smileagile/issues/693
+[#691]: https://github.com/wloche/smileagile/issues/691
+[#690]: https://github.com/wloche/smileagile/issues/690
+[#687]: https://github.com/wloche/smileagile/issues/687
+[#685]: https://github.com/wloche/smileagile/issues/685
+[#681]: https://github.com/wloche/smileagile/issues/681
+[#679]: https://github.com/wloche/smileagile/issues/679
+[#676]: https://github.com/wloche/smileagile/issues/676
+[#674]: https://github.com/wloche/smileagile/issues/674
+[#672]: https://github.com/wloche/smileagile/issues/672
+[#670]: https://github.com/wloche/smileagile/issues/670
+[#666]: https://github.com/wloche/smileagile/issues/666
+[#665]: https://github.com/wloche/smileagile/issues/665
+[#663]: https://github.com/wloche/smileagile/issues/663
+[#657]: https://github.com/wloche/smileagile/issues/657
+[#656]: https://github.com/wloche/smileagile/issues/656
+[#645]: https://github.com/wloche/smileagile/issues/645
+[#641]: https://github.com/wloche/smileagile/issues/641
+[#639]: https://github.com/wloche/smileagile/issues/639
+[#634]: https://github.com/wloche/smileagile/issues/634
+[#632]: https://github.com/wloche/smileagile/issues/632
+[#630]: https://github.com/wloche/smileagile/issues/630
+[#629]: https://github.com/wloche/smileagile/issues/629
+[#627]: https://github.com/wloche/smileagile/issues/627
+[#626]: https://github.com/wloche/smileagile/issues/626
+[#623]: https://github.com/wloche/smileagile/issues/623
+[#622]: https://github.com/wloche/smileagile/issues/622
+[#619]: https://github.com/wloche/smileagile/issues/619
+[#615]: https://github.com/wloche/smileagile/issues/615
+[#613]: https://github.com/wloche/smileagile/issues/613
+[#612]: https://github.com/wloche/smileagile/issues/612
+[#607]: https://github.com/wloche/smileagile/issues/607
+[#605]: https://github.com/wloche/smileagile/issues/605
+[#602]: https://github.com/wloche/smileagile/issues/602
+[#597]: https://github.com/wloche/smileagile/issues/597
+[#594]: https://github.com/wloche/smileagile/issues/594
+[#592]: https://github.com/wloche/smileagile/issues/592
+[#590]: https://github.com/wloche/smileagile/issues/590
+[#588]: https://github.com/wloche/smileagile/issues/588
+[#586]: https://github.com/wloche/smileagile/issues/586
+[#584]: https://github.com/wloche/smileagile/issues/584
+[#568]: https://github.com/wloche/smileagile/issues/568
+[#562]: https://github.com/wloche/smileagile/issues/562
+[#558]: https://github.com/wloche/smileagile/issues/558
+[#556]: https://github.com/wloche/smileagile/issues/556
+[#555]: https://github.com/wloche/smileagile/issues/555
+[#552]: https://github.com/wloche/smileagile/issues/552
+[#549]: https://github.com/wloche/smileagile/issues/549
+[#548]: https://github.com/wloche/smileagile/issues/548
+[#546]: https://github.com/wloche/smileagile/issues/546
+[#543]: https://github.com/wloche/smileagile/issues/543
+[#539]: https://github.com/wloche/smileagile/issues/539
+[#536]: https://github.com/wloche/smileagile/issues/536
+[#534]: https://github.com/wloche/smileagile/issues/534
+[#526]: https://github.com/wloche/smileagile/issues/526
+[#524]: https://github.com/wloche/smileagile/issues/524
+[#523]: https://github.com/wloche/smileagile/issues/523
+[#522]: https://github.com/wloche/smileagile/issues/522
+[#518]: https://github.com/wloche/smileagile/issues/518
+[#514]: https://github.com/wloche/smileagile/issues/514
+[#512]: https://github.com/wloche/smileagile/issues/512
+[#504]: https://github.com/wloche/smileagile/issues/504
+[#499]: https://github.com/wloche/smileagile/issues/499
+[#497]: https://github.com/wloche/smileagile/issues/497
+[#492]: https://github.com/wloche/smileagile/issues/492
+[#488]: https://github.com/wloche/smileagile/issues/488
+[#485]: https://github.com/wloche/smileagile/issues/485
+[#482]: https://github.com/wloche/smileagile/issues/482
+[#479]: https://github.com/wloche/smileagile/issues/479
+[#476]: https://github.com/wloche/smileagile/issues/476
+[#473]: https://github.com/wloche/smileagile/issues/473
+[#468]: https://github.com/wloche/smileagile/issues/468
+[#464]: https://github.com/wloche/smileagile/issues/464
+[#463]: https://github.com/wloche/smileagile/issues/463
+[#461]: https://github.com/wloche/smileagile/issues/461
+[#460]: https://github.com/wloche/smileagile/issues/460
+[#458]: https://github.com/wloche/smileagile/issues/458
+[#451]: https://github.com/wloche/smileagile/issues/451
+[#449]: https://github.com/wloche/smileagile/issues/449
+[#446]: https://github.com/wloche/smileagile/issues/446
+[#442]: https://github.com/wloche/smileagile/issues/442
+[#439]: https://github.com/wloche/smileagile/issues/439
+[#438]: https://github.com/wloche/smileagile/issues/438
+[#437]: https://github.com/wloche/smileagile/issues/437
+[#436]: https://github.com/wloche/smileagile/issues/436
+[#428]: https://github.com/wloche/smileagile/issues/428
+[#425]: https://github.com/wloche/smileagile/issues/425
+[#421]: https://github.com/wloche/smileagile/issues/421
+[#419]: https://github.com/wloche/smileagile/issues/419
+[#416]: https://github.com/wloche/smileagile/issues/416
+[#415]: https://github.com/wloche/smileagile/issues/415
+[#410]: https://github.com/wloche/smileagile/issues/410
+[#408]: https://github.com/wloche/smileagile/issues/408
+[#407]: https://github.com/wloche/smileagile/issues/407
+[#405]: https://github.com/wloche/smileagile/issues/405
+[#403]: https://github.com/wloche/smileagile/issues/403
+[#398]: https://github.com/wloche/smileagile/issues/398
+[#389]: https://github.com/wloche/smileagile/issues/389
+[#387]: https://github.com/wloche/smileagile/issues/387
+[#386]: https://github.com/wloche/smileagile/issues/386
+[#384]: https://github.com/wloche/smileagile/issues/384
+[#383]: https://github.com/wloche/smileagile/issues/383
+[#362]: https://github.com/wloche/smileagile/issues/362
+[#359]: https://github.com/wloche/smileagile/issues/359
+[#354]: https://github.com/wloche/smileagile/issues/354
+[#348]: https://github.com/wloche/smileagile/issues/348
+[#338]: https://github.com/wloche/smileagile/issues/338
+[#312]: https://github.com/wloche/smileagile/issues/312
+[#233]: https://github.com/wloche/smileagile/issues/233
+[#230]: https://github.com/wloche/smileagile/issues/230
+[#170]: https://github.com/wloche/smileagile/issues/170
+[#169]: https://github.com/wloche/smileagile/issues/169
+[#142]: https://github.com/wloche/smileagile/issues/142
+[#82]: https://github.com/wloche/smileagile/issues/82

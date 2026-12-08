@@ -6,8 +6,8 @@
 #
 # docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build:8.4 - < Dockerfile-build
-# docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4 arg1 arg2
-# docker run --env-file ~/.docker-build.env -v ${HOME}/PhpstormProjects/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4 arg1 arg2
+# docker run --env-file ~/.docker-build.env -v ${HOME}/smileagile:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4 arg1 arg2
+# docker run --env-file ~/.docker-build.env -v ${HOME}/PhpstormProjects/smileagile:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4 arg1 arg2
 
 FROM smileagile/php-8.4-apache:8.4
 

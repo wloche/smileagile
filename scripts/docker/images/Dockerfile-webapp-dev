@@ -9,8 +9,8 @@
 
 # DOCKER_BUILDKIT=1 docker build -t smileagile/webapp-uat:0.56.0 -f Dockerfile-webapp-uat --build-arg APP_VERSION=0.56.0 .
 
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4
-#// docker run --env-file ~/.docker-build.env -v ${HOME}/team_happiness_service:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/smileagile:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips --rm -ti smileagile/build:8.4
+#// docker run --env-file ~/.docker-build.env -v ${HOME}/smileagile:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
 
 
 

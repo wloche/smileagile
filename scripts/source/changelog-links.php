@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../src/classes/Core/Env.php';
 
-const REPOSITORY = 'https://github.com/wloche/team_happiness_service';
+const REPOSITORY = 'https://github.com/wloche/smileagile';
 
 $file = __DIR__ . '/../../CHANGELOG.md';
 $check = in_array('--check', $argv, true);
