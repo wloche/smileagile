@@ -2,7 +2,7 @@
 :smiling_imp: Dev only!! :smiling_imp:
 
 ## Pre-requisites:
-- Git repo is cloned:`gh repo clone wloche/team_happiness_service`
+- Git repo is cloned:`gh repo clone wloche/smileagile`
 - docker is working / Docker Desktop
   - [Docker Desktop overview](https://docs.docker.com/desktop/)
   - [Install Docker Compose](https://docs.docker.com/compose/install/)
@@ -173,7 +173,7 @@ Report generated successfully
 Check out ~/docs/coverage-report
 ```
 
-Result web page can be found at `~/team_happiness_service/docs/coverage-report/index.html`
+Result web page can be found at `~/smileagile/docs/coverage-report/index.html`
 ![Tests coverage as of 0.58.0](public/assets/images/documentation/code-coverage-0.58.0.png)
 
 ## Testing the MCP server
@@ -312,7 +312,7 @@ Script ./scripts/source/phpdoc.sh handling the doc event returned with error cod
 # Building the app
 
 ## Pre-requisites
-- Git repo is cloned:`gh repo clone wloche/team_happiness_service`
+- Git repo is cloned:`gh repo clone wloche/smileagile`
 - docker is working / Docker Desktop
     - [Docker Desktop overview](https://docs.docker.com/desktop/)
     - [Install Docker Compose](https://docs.docker.com/compose/install/)
@@ -334,11 +334,11 @@ Build a specific flavor?
 make build -- -f uat
 ```
 
-> Check out `~/happy_zips` folder, it contains `team_happiness-Major.minor.patch.zip`.
+> Check out `~/happy_zips` folder, it contains `smileagile-Major.minor.patch-prod.zip`.
 
 ### Debug the build!
 ```shell
-ROOT_DIR=~/PhpstormProjects/team_happiness_service
+ROOT_DIR=~/PhpstormProjects/smileagile
 cd scripts/docker/images/
 docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
 DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug

@@ -4,7 +4,7 @@
 # docker build -t smileagile/php-8.4-apache:8.4 - < Dockerfile-php-8.4-apache
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build:8.4 - < Dockerfile-build
 #
-# ROOT_DIR=/Users/wilfriedloche/PhpstormProjects/team_happiness_service
+# ROOT_DIR=~/PhpstormProjects/smileagile
 # cd scripts/docker/images/
 # docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
 # DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug

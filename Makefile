@@ -1,6 +1,6 @@
 # Do itt All, and Smile :)
 #
-# - make build: create ~/happy_zips /team_happiness-Major.minor.patch.zip
+# - make build: create ~/happy_zips/smileagile-Major.minor.patch-prod.zip
 # clean: discard smileagile/php-8.4-apache and smileagile/build images
 
 # https://stackoverflow.com/questions/322936/common-gnu-makefile-directory-path

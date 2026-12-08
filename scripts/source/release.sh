@@ -97,15 +97,15 @@ HOST_ZIP_FOLDER="${HOST_ZIP_FOLDER:-${ZIP_FOLDER}}"
 # Extracting from Git tag
 tput bold; echo "Extracting from Git tag ${tag}"; tput sgr0
 
-rm -rf ${TMP_FOLDER}; mkdir -p ${TMP_FOLDER}/team_happiness_service
+rm -rf ${TMP_FOLDER}; mkdir -p ${TMP_FOLDER}/smileagile
 cd $SCRIPT_FOLDER/../..
-#git archive --format=tar https://github.com/wloche/team_happiness_service.git /tree/${tag} -o ${TMP_FOLDER}/happy-${tag}.tar
+#git archive --format=tar https://github.com/wloche/smileagile.git /tree/${tag} -o ${TMP_FOLDER}/happy-${tag}.tar
 git archive --format=tar "${tag}" -o "${TMP_FOLDER}/happy-${tag}.tar"
 
 # Extracting locally
-cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}"
+cd ${TMP_FOLDER}/smileagile || die "Cannot change dir to ${TMP_FOLDER}"
 tar xf "../happy-${tag}.tar"
-cd ${TMP_FOLDER}/team_happiness_service || die "Cannot change dir to ${TMP_FOLDER}/team_happiness_service"
+cd ${TMP_FOLDER}/smileagile || die "Cannot change dir to ${TMP_FOLDER}/smileagile"
 
 # Check isEnv is true
 deployedEnv "$flavor"

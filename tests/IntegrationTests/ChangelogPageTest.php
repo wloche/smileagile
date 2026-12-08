@@ -83,7 +83,7 @@ class ChangelogPageTest extends IntegrationTest
 
         $page = self::page();
         foreach ($issues[1] as $issue) {
-            $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
+            $this->assertStringContainsString('<a href="https://github.com/wloche/smileagile/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
         }
     }
 
@@ -113,7 +113,7 @@ class ChangelogPageTest extends IntegrationTest
 
         $page = self::page();
         foreach ($issues[1] as $issue) {
-            $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
+            $this->assertStringContainsString('<a href="https://github.com/wloche/smileagile/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
         }
     }
 
@@ -194,9 +194,9 @@ class ChangelogPageTest extends IntegrationTest
     {
         $page = self::page();
 
-        $this->assertStringNotContainsString(']: https://github.com/wloche/team_happiness_service/', $page);
+        $this->assertStringNotContainsString(']: https://github.com/wloche/smileagile/', $page);
         $this->assertDoesNotMatchRegularExpression('/<a [^>]*>[^<]*<a /', $page);
-        $this->assertStringContainsString('<a href="https://github.com/wloche/team_happiness_service/issues/1071" rel="noreferrer" target="_blank" class="is-link">#1071</a>', $page);
+        $this->assertStringContainsString('<a href="https://github.com/wloche/smileagile/issues/1071" rel="noreferrer" target="_blank" class="is-link">#1071</a>', $page);
     }
 
     /**
