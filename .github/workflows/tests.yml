@@ -1,4 +1,4 @@
-# The tests on every pull request and on master: the dev stack's images, a database created from database.sql
+# The tests on every pull request and on main: the dev stack's images, a database created from database.sql
 # (scripts/docker/docker-compose-ci.yml, also runnable locally), then phpunit and PHPStan. Nothing secret: the database's root
 # password is drawn for the run, the app's is database.sql's dev one.
 # Run by hand (Actions, "Run workflow"), the suite runs several times in a row: a flaky test's hunt.
@@ -9,7 +9,7 @@ name: Tests
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
     inputs:
       runs:
@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
   schedule:
-    # The 1st of each month, on master: the images from scratch
+    # The 1st of each month, on main: the images from scratch
     - cron: '0 5 1 * *'
 
 permissions:

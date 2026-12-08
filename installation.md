@@ -68,7 +68,7 @@ Both scripts first delete PHPStan's cache of the folder listings: with Docker De
 doesn't see a folder's modification time change, so a file added or removed would go unseen.
 
 ### The tests in CI
-GitHub Actions runs them, then PHPStan, on every pull request and on `master` (`.github/workflows/tests.yml`): the dev images built,
+GitHub Actions runs them, then PHPStan, on every pull request and on `main` (`.github/workflows/tests.yml`): the dev images built,
 then `scripts/docker/docker-compose-ci.yml`, a stack thrown away after the run (no port, no volume) that readies the
 checkout (`logs/` writable, the skills' zips, `composer install`) and creates the database from `database.sql`, the
 demo data included. The pull request shows the result before its merge.
@@ -77,7 +77,7 @@ demo data included. The pull request shows the result before its merge.
 - **A flaky test**: Actions → *Tests* → *Run workflow*, `runs`: the suite that many times in a row on one database
 - **The images**: built as `make dev_image` by `docker buildx bake` (`scripts/docker/docker-bake.hcl`), their layers in
   GitHub Actions' cache (one scope per image; 10 GB per repository, an entry unused for 7 days evicted): only what changed
-  is rebuilt, a new `php:8.4-apache` included. From scratch once a month (the 1st, on `master`) and by hand (*Run
+  is rebuilt, a new `php:8.4-apache` included. From scratch once a month (the 1st, on `main`) and by hand (*Run
   workflow*, `no_cache`), so the system packages don't stay frozen
 - **Locally**, beside the dev stack, on a clean checkout (f.e. `git worktree add /tmp/ci HEAD`, its `Env.php` in dev mode):
   ```shell
