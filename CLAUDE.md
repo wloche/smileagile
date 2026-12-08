@@ -80,7 +80,7 @@ is often a stale page: hard reload.
   the demo; see `mcp.md`
 
 ## Release
-No release branch (it fails the deployment): the release commit goes on `master`, then the version is tagged
+No release branch (it fails the deployment): the release commit goes on `main`, then the version is tagged
 (`scripts/source/release-tag.sh`), built (`make build`) and deployed with the EB CLI. The version is in
 `Core\Env::VERSION_*`.
 

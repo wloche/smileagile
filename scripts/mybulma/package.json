@@ -40,7 +40,7 @@
   "bugs": {
     "url": "https://github.com/wloche/team_happiness_service/issues"
   },
-  "homepage": "https://github.com/wloche/team_happiness_service/blob/master/installation.md#generating-the-css-files",
+  "homepage": "https://github.com/wloche/team_happiness_service/blob/main/installation.md#generating-the-css-files",
   "allowScripts": {
     "@parcel/watcher": false
   }
