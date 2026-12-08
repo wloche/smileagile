@@ -150,6 +150,30 @@ class UserInputTest extends IntegrationTest
     }
 
     /**
+     * A password reset: 204, no body; the password changed, the link's uuid too (used once)
+     *
+     * @param array $user
+     */
+    #[Test]
+    #[Depends('signUpOnlyItsFields')]
+    #[Depends('resetPasswordWithoutPassword')]
+    public function resetPassword(array $user): void
+    {
+        $password = self::PASSWORD . '-reset';
+        $response = $this->getHttp()->post("/api/users/reset-password/{$user['uuid']}", [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => ['email' => self::EMAIL, 'password' => $password, 'password_confirm' => $password],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertSame('', (string) $response->getBody());
+
+        $saved = self::saved();
+        $this->assertNotSame($user['hash'], $saved['hash'] ?? null, 'The password changed');
+        $this->assertNotSame($user['uuid'], $saved['uuid'] ?? null, 'The link used once');
+    }
+
+    /**
      * A profile update without its names: refused (416), the profile unchanged
      */
     #[Test]

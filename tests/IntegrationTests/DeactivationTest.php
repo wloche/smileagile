@@ -76,7 +76,7 @@ class DeactivationTest extends IntegrationTest
         $this->assertFalse((new \OAuth\Repositories\RefreshTokenRepository(Env::getDb()))->isRefreshTokenRevoked($refreshToken));
 
         //--- Deactivated by an admin
-        $this->assertEquals(201, $this->setActive($user->getId(), false)->getStatusCode());
+        $this->assertEquals(200, $this->setActive($user->getId(), false)->getStatusCode());
 
         //--- The web session: the API 401, the views the login page, the public pages as a guest; the cookie cleared
         $api = self::guest()->get('/api/users/current/tokens', ['headers' => ['Cookie' => 'token=' . $jwt]]);
@@ -98,7 +98,7 @@ class DeactivationTest extends IntegrationTest
         $this->assertEquals(0, (int) Env::getDb()->query('SELECT COUNT(*) FROM api_token WHERE revoked_on IS NULL AND user_id = ' . $user->getId())->fetchColumn());
 
         //--- Reactivated: the old tokens stay revoked, a new one works
-        $this->assertEquals(201, $this->setActive($user->getId(), true)->getStatusCode());
+        $this->assertEquals(200, $this->setActive($user->getId(), true)->getStatusCode());
         $this->assertEquals(401, $this->initialize($token)->getStatusCode(), 'The old token stays revoked');
         $this->assertTrue((new \OAuth\Repositories\AccessTokenRepository(Env::getDb()))->isAccessTokenRevoked($accessToken), 'The OAuth consent too');
         $this->assertEquals(200, $this->initialize($this->createToken($jwt))->getStatusCode(), 'A new token works');

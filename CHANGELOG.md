@@ -16,7 +16,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.12.x] - 2026-12-04
+## [1.12.x] - 2026-12-08
 Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/97)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
@@ -28,6 +28,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1341]: MCP: a survey's `date` in `list_surveys`, `get_morale_trend` and `get_comment_history`: its start, else its creation day, the one placing it in a department's periods; `organization-retrospective-scripting` places each sprint by it | enhancement, MCP, Skills
 
 ### Changed
+- [#78]: **Breaking:** API: the changes no longer answer `201 Created`: `200` with the record (a survey's, an ownership's, a user's `PATCH`, the maintenance switch), `204` without (sign-out, password reset) | bug, API
 - [#1330]: Tests: fictitious email addresses in the ownership rules' test, no personal ones | testing
 - [#1332]: Scripts: no personal email address in the QA data, the author-change script removed; the Docker images' labels, the authors included, with the OCI keys; the translators' name fixed | DevOps
 - [#115]: Code: the unused `Core\Controller\Service` class removed; the REST controllers derive `Core\Controller\Api`, under `/api` | enhancement, refactoring
@@ -1224,6 +1225,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1345]: https://github.com/wloche/team_happiness_service/issues/1345
 [#982]: https://github.com/wloche/team_happiness_service/issues/982
 [#115]: https://github.com/wloche/team_happiness_service/issues/115
+[#78]: https://github.com/wloche/team_happiness_service/issues/78
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087

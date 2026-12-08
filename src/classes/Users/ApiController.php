@@ -135,7 +135,7 @@ class ApiController extends \Core\Controller\Api
         security: [],
         tags: ['Account'],
         responses: [
-            new OA\Response(response: 201, description: 'Signed out'),
+            new OA\Response(response: 204, description: 'Signed out'),
         ],
     )]
     public function logout(Request $request, Response $response, array $args): Response
@@ -149,7 +149,7 @@ class ApiController extends \Core\Controller\Api
             throw new RuntimeException('Cannot delete the lang cookie');
         }
 
-        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -336,7 +336,7 @@ class ApiController extends \Core\Controller\Api
             ],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The password set'),
+            new OA\Response(response: 204, description: 'The password set'),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 401, description: 'An unknown or expired link, another email, or the passwords different'),
         ],
@@ -386,7 +386,7 @@ class ApiController extends \Core\Controller\Api
         $newUser->computeHash($password);
         $mapper->updatePassword($newUser);
 
-        return $response->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -831,7 +831,7 @@ class ApiController extends \Core\Controller\Api
             example: [['op' => 'replace', 'path' => '/is_active', 'value' => 1]],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The user', content: new OA\JsonContent(ref: '#/components/schemas/User')),
+            new OA\Response(response: 200, description: 'The user', content: new OA\JsonContent(ref: '#/components/schemas/User')),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
             new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
@@ -921,7 +921,7 @@ class ApiController extends \Core\Controller\Api
         $mapper->update($user);
         $response->getBody()->write($user->toPublicJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_OK);
     }
 
     /**

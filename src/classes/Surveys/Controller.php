@@ -207,7 +207,7 @@ class Controller extends \Core\Controller
             example: [['op' => 'replace', 'path' => '/is_closed', 'value' => 1]],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The survey updated', content: new OA\JsonContent(ref: '#/components/schemas/Survey')),
+            new OA\Response(response: 200, description: 'The survey updated', content: new OA\JsonContent(ref: '#/components/schemas/Survey')),
             new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
             new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
@@ -261,7 +261,7 @@ class Controller extends \Core\Controller
         $mapper->update($survey);
         $response->getBody()->write($survey->toJson());
 
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_OK);
     }
 
     /**
