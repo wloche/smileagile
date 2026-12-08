@@ -159,7 +159,7 @@ class NewAccountNoticeTest extends IntegrationTest
         $this->assertStringNotContainsString('<b>Lovelace', $html);
 
         //--- Nothing secret
-        foreach ([$account->getUuid(), $account->getApiKey(), 'password-hash'] as $secret) {
+        foreach ([$account->getUuid(), 'password-hash'] as $secret) {
             $this->assertStringNotContainsString($secret, $all);
         }
     }

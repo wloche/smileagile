@@ -55,9 +55,9 @@ class DatabaseUpgrade00019Test extends IntegrationTest
 
         //--- Raw UTF-8 bytes in a latin1 column, as written through PHP 7's latin1 connection
         $raw = static fn (string $text): string => 'cast(0x' . bin2hex($text) . ' as char charset latin1)';
-        $db->exec('INSERT INTO ' . self::SCHEMA . ".`user` (user_id, uuid, email, firstname, lastname, hash, api_key)
-            VALUES (1, 'u1', 'a@example.com', " . $raw('Amélie') . ", 'Doe', 'h', 'k'),
-                   (2, 'u2', 'b@example.com', 'Bob', " . $raw('Müller') . ", 'h', 'k')");
+        $db->exec('INSERT INTO ' . self::SCHEMA . ".`user` (user_id, uuid, email, firstname, lastname, hash)
+            VALUES (1, 'u1', 'a@example.com', " . $raw('Amélie') . ", 'Doe', 'h'),
+                   (2, 'u2', 'b@example.com', 'Bob', " . $raw('Müller') . ", 'h')");
         $db->exec('INSERT INTO ' . self::SCHEMA . '.vote (vote_id, survey_id, happiness, comment) VALUES
             (1, 1, 3, ' . $raw('Привет, всё хорошо 😀') . "),
             (2, 1, 4, 'plain ASCII'),

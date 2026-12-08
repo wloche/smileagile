@@ -75,9 +75,9 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /**
      * @var string[] Never sent to a client ({@see \Core\Entity::toPublicJson()}): the password hash; the uuid, token of
-     * the email validation and password reset links; the api_key
+     * the email validation and password reset links
      */
-    public const array SECRET_FIELDS = ['hash', 'uuid', 'api_key'];
+    public const array SECRET_FIELDS = ['hash', 'uuid'];
 
     /** Hashing algorithm */
     private const string HASHING_ALGORITHM = 'sha256';
@@ -111,7 +111,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
 
     /** The password's: empty without one (a social login's sign-up) */
     protected string $hash = '';
-    protected string $api_key;
 
     /** The database's datetimes, as texts: empty when unknown */
     protected string $created_on = '';
@@ -166,9 +165,8 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
             $this->user_id = (int) $data['user_id'];
         }
 
-        //--- Create also a UUID, an api_key if needed
-        $this->uuid    = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
-        $this->api_key = isset($data['api_key']) ? (string) $data['api_key'] : $this->generateUuid();
+        //--- Create also a UUID if needed
+        $this->uuid = isset($data['uuid']) ? (string) $data['uuid'] : $this->generateUuid();
 
         $this->email      = $data['email'];
         $this->firstname  = $data['firstname'];
@@ -234,14 +232,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     public function getUuid(): string
     {
         return $this->uuid;
-    }
-    /**
-     * Get api_key
-     * @return string
-     */
-    public function getApiKey(): string
-    {
-        return $this->api_key;
     }
 
     /**
@@ -690,7 +680,6 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
                 $includeKey ? ['user_id' => $this->getUserId()] : [],
                 [
                     'uuid'      => $this->getUuid(),
-                    'api_key'   => $this->getApiKey(),
 
                     'email'      => $this->getEmail(),
                     'firstname'  => $this->getFirstname(),

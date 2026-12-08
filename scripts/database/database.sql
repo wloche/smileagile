@@ -50,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '27');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '28');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -70,7 +70,6 @@ CREATE TABLE `team_happiness`.`user` (
                                            `is_email_validated` tinyint NOT NULL default 0,
                                            `is_active` tinyint NOT NULL default 0,
                                            `hash` VARCHAR(255) NOT NULL,
-                                           `api_key` VARCHAR(36) NOT NULL,
                                            `created_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `updated_on` DATETIME NOT NULL  DEFAULT NOW(),
                                            `validated_on` DATETIME,
@@ -78,7 +77,6 @@ CREATE TABLE `team_happiness`.`user` (
                                            `auto_activated_on` DATETIME,
                                            `confirmed_on` DATETIME,
                                            PRIMARY KEY (`user_id`),
-                                           UNIQUE INDEX `api_key_UNIQUE` (`uuid` ASC),
                                            UNIQUE INDEX `uuid_UNIQUE` (`uuid` ASC),
                                            UNIQUE INDEX `email_UNIQUE` (`email` ASC),
                                            CONSTRAINT `is_email_validated_CHECK` CHECK (is_email_validated = 0 or is_email_validated = 1),
@@ -389,7 +387,7 @@ CREATE TABLE `team_happiness`.`user_daily_count` (
 );
 
 /* INSERT Initial User*/
-INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('wilfried.wl.loche+smileagile@gmail.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
+INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`) VALUES ('wilfried.wl.loche+smileagile@gmail.com', uuid(), 'Wilfried', 'Loche', '###', 1, 1);
 COMMIT;
 
 
@@ -411,8 +409,8 @@ insert into `team_happiness`.`role` (user_id, role) values (
                                                                'ADMIN');
 
 /* INSERT Initial User*/
-INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `api_key`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`)
- VALUES ('unit-tests@smileagile.com', uuid(), uuid(), 'Wilfried', 'Loche', '###', 1, 1);
+INSERT INTO `team_happiness`.`user` (`email`, `uuid`, `firstname`, `lastname`, `hash`, `is_active`, `is_email_validated`)
+ VALUES ('unit-tests@smileagile.com', uuid(), 'Wilfried', 'Loche', '###', 1, 1);
 insert into `team_happiness`.`role` (user_id, role) values (
                                                                (select user_id from `team_happiness`.`user`
                                                                 where email = 'unit-tests@smileagile.com'),

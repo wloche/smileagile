@@ -51,7 +51,7 @@ class UserInputTest extends IntegrationTest
             'json' => [
                 'email' => self::EMAIL, 'firstname' => 'Unit', 'lastname' => 'INPUT', 'password' => self::PASSWORD,
                 'is_active' => 1, 'is_email_validated' => 1, 'plan' => 'enterprise', 'plan_expires' => '2099-12-31',
-                'uuid' => str_repeat('a', 36), 'api_key' => str_repeat('b', 36),
+                'uuid' => str_repeat('a', 36),
             ],
         ]);
         $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode());
@@ -63,7 +63,6 @@ class UserInputTest extends IntegrationTest
         $this->assertSame('beta', $user['plan']);
         $this->assertNull($user['plan_expires']);
         $this->assertNotEquals(str_repeat('a', 36), $user['uuid']);
-        $this->assertNotEquals(str_repeat('b', 36), $user['api_key']);
 
         return $user;
     }

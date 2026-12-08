@@ -169,8 +169,8 @@ class TeamPeersTest extends IntegrationTest
     private function user(string $firstname, string $email, bool $sharing): \Users\Entity
     {
         $db = Env::getDb();
-        $db->prepare("INSERT INTO user (uuid, api_key, email, firstname, lastname, hash, is_email_validated, is_active, is_sharing_teams_with_peers)
-            VALUES (UUID(), UUID(), :email, :firstname, 'Peers', '', 1, 1, :sharing)")
+        $db->prepare("INSERT INTO user (uuid, email, firstname, lastname, hash, is_email_validated, is_active, is_sharing_teams_with_peers)
+            VALUES (UUID(), :email, :firstname, 'Peers', '', 1, 1, :sharing)")
             ->execute(['email' => $email, 'firstname' => $firstname, 'sharing' => (int) $sharing]);
         $userId = (int) $db->lastInsertId();
         $db->prepare('INSERT INTO role (user_id, role) VALUES (:user_id, :role)')

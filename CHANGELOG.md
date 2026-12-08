@@ -33,6 +33,7 @@ Milestone: [V1.12.0](https://github.com/wloche/team_happiness_service/milestone/
 - [#1336]: License: the copyright years up to 2026, ISC in `composer.json` and the API's documentation (was "proprietary") | documentation
 
 ### Fixed
+- [#982]: Accounts: the unused `user.api_key` column dropped, its index, a copy of the uuid's, too | bug, refactoring, users
 - [#1342]: MCP: `get_organization_overview` shows what the department's morale page shows: per period, its split, its status against its usual range and its teams' figures; `organization_report` uses it, no longer failing on the teams its user doesn't own | bug, MCP, organization, Skills
 
 ### Security
@@ -1220,6 +1221,7 @@ Milestones: [V1.2.0](https://github.com/wloche/team_happiness_service/milestone/
 [#1341]: https://github.com/wloche/team_happiness_service/issues/1341
 [#1342]: https://github.com/wloche/team_happiness_service/issues/1342
 [#1345]: https://github.com/wloche/team_happiness_service/issues/1345
+[#982]: https://github.com/wloche/team_happiness_service/issues/982
 [#1090]: https://github.com/wloche/team_happiness_service/issues/1090
 [#1089]: https://github.com/wloche/team_happiness_service/issues/1089
 [#1087]: https://github.com/wloche/team_happiness_service/issues/1087

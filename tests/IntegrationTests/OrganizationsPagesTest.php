@@ -135,8 +135,8 @@ class OrganizationsPagesTest extends IntegrationTest
     {
         self::deleteFixtures();
         $db = Env::getDb();
-        $db->prepare("INSERT INTO user (uuid, api_key, email, firstname, lastname, hash, is_email_validated, is_active)
-            VALUES (UUID(), UUID(), :email, 'Org', 'Owner', '', 1, 1)")->execute(['email' => self::PREFIX . 'owner@example.com']);
+        $db->prepare("INSERT INTO user (uuid, email, firstname, lastname, hash, is_email_validated, is_active)
+            VALUES (UUID(), :email, 'Org', 'Owner', '', 1, 1)")->execute(['email' => self::PREFIX . 'owner@example.com']);
         $ownerId = (int) $db->lastInsertId();
         $db->prepare("INSERT INTO organization (user_id, uuid, name, day_shift, aggregated_weeks) VALUES (:user, UUID(), :name, 0, 1)")
             ->execute(['user' => $ownerId, 'name' => self::PREFIX . 'theirs']);
