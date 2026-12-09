@@ -98,7 +98,7 @@ In `McpServer\Resources` ([#924](https://github.com/wloche/smileagile/issues/924
 | `smileagile://docs/api-reference` | `text/markdown` | The REST API's reference (`/views/guest/documentation/API`) |
 | `smileagile://docs/faq` | `text/markdown` | The FAQ (`/views/guest/faq`) |
 
-- **The chart** is drawn by the app's code (`Charts\Controller::drawGrid()`): the same image as `/views/teams/{id}/chart`, with the same access (`teams.canReadOwn`). Always **PNG**, the format AI clients display, also for a team whose chart is SVG in the app. Another user's team: the same "Resource not found" error as an unknown team.
+- **The chart** is drawn by the app's code (`Charts\ViewsController::drawGrid()`): the same image as `/views/teams/{id}/chart`, with the same access (`teams.canReadOwn`). Always **PNG**, the format AI clients display, also for a team whose chart is SVG in the app. Another user's team: the same "Resource not found" error as an unknown team.
 - **The documentation** is the content of the app's pages, rendered by Twig (English, the default locale; the template with `content_only`: its content alone, its own variables set) and converted to Markdown (`league/html-to-markdown`): no layout nor navigation, icons by their name (f.e. `[stop]`), absolute URLs for the screenshots. Its guides are one list, `Guest\Guides`, shared with `/llms-full.txt` (the same Markdown, the guides one after the other, its addresses the one it's reached at).
 
 In Claude Code, mention a resource with `@`, f.e. `@smileagile-dev:smileagile://docs/scrum-master-step-by-step`.

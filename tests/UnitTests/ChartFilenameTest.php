@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\UnitTests;
 
-use Charts\Controller;
+use Charts\ViewsController;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Core\UnitTest;
@@ -49,15 +49,15 @@ class ChartFilenameTest extends UnitTest
     #[DataProvider('names')]
     public function theFilenameIsCleaned(?string $filename, string $contentType, string $expected): void
     {
-        $this->assertSame($expected, Controller::contentDisposition($filename, $contentType));
+        $this->assertSame($expected, ViewsController::contentDisposition($filename, $contentType));
     }
 
     #[Test]
     public function aLongNameIsCapped(): void
     {
-        $header = Controller::contentDisposition(str_repeat('é', 300), 'image/png');
+        $header = ViewsController::contentDisposition(str_repeat('é', 300), 'image/png');
 
         preg_match("/filename\\*=UTF-8''(.+)$/", $header, $matches);
-        $this->assertSame(Controller::MAX_FILENAME, mb_strlen(rawurldecode($matches[1])), 'Its extension included');
+        $this->assertSame(ViewsController::MAX_FILENAME, mb_strlen(rawurldecode($matches[1])), 'Its extension included');
     }
 }

@@ -25,6 +25,7 @@ Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
 
 ### Changed
 - [#114]: Code: the surveys' and the votes' controllers derive `Core\Controller\Api`, the charts' `Core\Controller\Views`; the protocol endpoints at the root (health, OpenAPI, MCP, OAuth) stay on `Core\Controller` | enhancement, refactoring
+- [#537]: Code: the controllers named by the class they derive, as the other domains': `Surveys\ApiController`, `Votes\ApiController` and `Charts\ViewsController` (each was `Controller`) | refactoring, Surveys
 
 ## [1.12.x] - 2026-12-08
 Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98)
@@ -1447,6 +1448,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#546]: https://github.com/wloche/smileagile/issues/546
 [#543]: https://github.com/wloche/smileagile/issues/543
 [#539]: https://github.com/wloche/smileagile/issues/539
+[#537]: https://github.com/wloche/smileagile/issues/537
 [#536]: https://github.com/wloche/smileagile/issues/536
 [#534]: https://github.com/wloche/smileagile/issues/534
 [#526]: https://github.com/wloche/smileagile/issues/526

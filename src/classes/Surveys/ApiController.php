@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Controller
+ * Class ApiController
  *
  * @package Surveys
  */
@@ -25,13 +25,13 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use OpenApi\Attributes as OA;
 
 /**
- * Class Controller
+ * Class ApiController
  *
  * A team's surveys, the REST routes (under /api)
  *
  * @package Surveys
  */
-class Controller extends \Core\Controller\Api
+class ApiController extends \Core\Controller\Api
 {
     /**
      * Get all the Surveys

@@ -130,13 +130,13 @@ class ChartController extends \Core\Controller\Views
         //--- PNG or SVG: its file name's extension, as a team's
         $grid = new Grid(Settings::getInstance(), $votes, \Charts\FormatterGrid::strategy($resource->getChartFilename()));
 
-        $grid->draw($labels, \Charts\Controller::getScale($request), $ranges);
+        $grid->draw($labels, \Charts\ViewsController::getScale($request), $ranges);
 
         $response->getBody()->write($grid->getImage());
 
         return $response
             ->withHeader('Content-Type', $grid->getContentType())
-            ->withHeader('Content-Disposition', \Charts\Controller::contentDisposition(\Core\Request::getQueryParam($request, 'filename'), $grid->getContentType()));
+            ->withHeader('Content-Disposition', \Charts\ViewsController::contentDisposition(\Core\Request::getQueryParam($request, 'filename'), $grid->getContentType()));
     }
 
 }
