@@ -21,7 +21,7 @@ use OpenApi\Attributes as OA;
  * Class ApiController
  *
  * A team's or a department's public chart link (its token): read, created (one each), revoked. A department's is
- * published by an owner of all its teams only, and works while they are theirs ({@see \Organizations\ChartController::drawByToken()})
+ * published by an owner of all its teams only, and works while they are theirs ({@see \Organizations\ChartViewsController::drawByToken()})
  *
  * @package Tokens
  */
@@ -252,7 +252,7 @@ class ApiController extends Api
             : $mapper->getByTeam($resource->getId());
         $link = $entity->toLink(\Core\Request::baseUrl($request));
         if ($resource instanceof \Organizations\Entity) {
-            //--- Refused while its publisher doesn't own every team (Organizations\ChartController::drawByToken())
+            //--- Refused while its publisher doesn't own every team (Organizations\ChartViewsController::drawByToken())
             $link['not_owned_teams'] = array_values((new \OrganizationsTeams\Mapper($this->getModule('db')))
                 ->getTeamsNotOwnedBy($resource->getId(), (int) $entity->getUserId()));
         }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Controller
+ * Class ChartViewsController
  *
  * @package Organizations
  */
@@ -18,13 +18,13 @@ use Core\Exception\NotFound;
 use Core\Exception\Range;
 
 /**
- * Class Controller
+ * Class ChartViewsController
  *
  * A department's chart: the viewer's (the morale page's, its download), or a public link's, with no viewer
  *
  * @package Organizations
  */
-class ChartController extends \Core\Controller\Views
+class ChartViewsController extends \Core\Controller\Views
 {
 
     /**

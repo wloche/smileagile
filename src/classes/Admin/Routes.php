@@ -37,17 +37,17 @@ class Routes extends Abstracts
             ->setArgument('permission', 'directoryReviewer.canReset');
 
         //- The confidential OAuth clients (f.e. Gemini Enterprise's): their secret shown once
-        /* @uses OAuthClientsController::getAll() */
-        $group->get('/admin/oauth-clients', OAuthClientsController::class . ':getAll')
+        /* @uses OAuthClientsApiController::getAll() */
+        $group->get('/admin/oauth-clients', OAuthClientsApiController::class . ':getAll')
             ->setArgument('permission', 'oauthClients.canManage');
-        /* @uses OAuthClientsController::create() */
-        $group->post('/admin/oauth-clients', OAuthClientsController::class . ':create')
+        /* @uses OAuthClientsApiController::create() */
+        $group->post('/admin/oauth-clients', OAuthClientsApiController::class . ':create')
             ->setArgument('permission', 'oauthClients.canManage');
-        /* @uses OAuthClientsController::rotateSecret() */
-        $group->post('/admin/oauth-clients/{client_id:[0-9a-f]{32}}/secret', OAuthClientsController::class . ':rotateSecret')
+        /* @uses OAuthClientsApiController::rotateSecret() */
+        $group->post('/admin/oauth-clients/{client_id:[0-9a-f]{32}}/secret', OAuthClientsApiController::class . ':rotateSecret')
             ->setArgument('permission', 'oauthClients.canManage');
-        /* @uses OAuthClientsController::delete() */
-        $group->delete('/admin/oauth-clients/{client_id:[0-9a-f]{32}}', OAuthClientsController::class . ':delete')
+        /* @uses OAuthClientsApiController::delete() */
+        $group->delete('/admin/oauth-clients/{client_id:[0-9a-f]{32}}', OAuthClientsApiController::class . ':delete')
             ->setArgument('permission', 'oauthClients.canManage');
     }
 

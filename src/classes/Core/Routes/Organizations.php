@@ -7,9 +7,9 @@
 declare(strict_types=1);
 namespace Core\Routes;
 
-use Organizations\ChartController as OrganizationsChartController;
-use Organizations\ViewsController as OrganizationsViewsController;
-use Organizations\ApiController as OrganizationsApiController;
+use Organizations\ChartViewsController as OrganizationsChartViewsController;
+use Organizations\ViewsController      as OrganizationsViewsController;
+use Organizations\ApiController        as OrganizationsApiController;
 
 use Slim\Routing\RouteCollectorProxy;
 
@@ -42,11 +42,11 @@ class Organizations extends Abstracts
             ->setArgument('permission', 'organizations.canReadOwn');
 
         //- Chart
-        /* @uses OrganizationsChartController::draw() */
-        $group->get('/organizations/{id:[0-9]+}/chart', OrganizationsChartController::class . ':draw')
+        /* @uses OrganizationsChartViewsController::draw() */
+        $group->get('/organizations/{id:[0-9]+}/chart', OrganizationsChartViewsController::class . ':draw')
             ->setArgument('permission', 'organizations.canReadOwn');
-        /* @uses OrganizationsChartController::drawByToken() */
-        $group->get('/organizations/{id:[0-9]+}/chart/token/{token}', OrganizationsChartController::class . ':drawByToken')
+        /* @uses OrganizationsChartViewsController::drawByToken() */
+        $group->get('/organizations/{id:[0-9]+}/chart/token/{token}', OrganizationsChartViewsController::class . ':drawByToken')
             ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST);
     }
 

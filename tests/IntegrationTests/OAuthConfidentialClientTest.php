@@ -22,7 +22,7 @@ use Tests\Core\IntegrationTest;
 /**
  * Class OAuthConfidentialClientTest
  *
- * A confidential OAuth client (Admin\OAuthClientsController), as Gemini Enterprise's: created by a site administrator,
+ * A confidential OAuth client (Admin\OAuthClientsApiController), as Gemini Enterprise's: created by a site administrator,
  * its secret shown once; the authorization code without PKCE (with it too), the token endpoint checking the secret in
  * HTTP Basic or in the body (without it: invalid_request, a wrong one: invalid_client); its secret rotated, the previous one refused; deleted, its users disconnected; never
  * removed as unused. A client registered dynamically with a secret, as the Gemini app's. The public clients unchanged (OAuthTest)
