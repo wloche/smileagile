@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.12.x] - 2026-12-08
-Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98)
+Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98), [V1.12.2](https://github.com/wloche/smileagile/milestone/100)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
 
@@ -37,6 +37,7 @@ Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12
 - [#1348]: Tests: the one-time tests of the database upgrades 19 and 28 removed, both live in production | refactoring, testing
 - [#1356]: Repository: the default branch renamed `main` (was `master`), the tests run on it | DevOps
 - [#1358]: Repository: renamed `smileagile` (was `team_happiness_service`), the links on the new address | DevOps
+- [#114]: Code: the surveys' and the votes' controllers derive `Core\Controller\Api`, the charts' `Core\Controller\Views`; the protocol endpoints at the root (health, OpenAPI, MCP, OAuth) stay on `Core\Controller` | enhancement, refactoring
 
 ### Fixed
 - [#982]: Accounts: the unused `user.api_key` column dropped, its index, a copy of the uuid's, too | bug, refactoring, users
@@ -1497,5 +1498,6 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#169]: https://github.com/wloche/smileagile/issues/169
 [#142]: https://github.com/wloche/smileagile/issues/142
 [#115]: https://github.com/wloche/smileagile/issues/115
+[#114]: https://github.com/wloche/smileagile/issues/114
 [#82]: https://github.com/wloche/smileagile/issues/82
 [#78]: https://github.com/wloche/smileagile/issues/78

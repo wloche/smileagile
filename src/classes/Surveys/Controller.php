@@ -27,9 +27,11 @@ use OpenApi\Attributes as OA;
 /**
  * Class Controller
  *
+ * A team's surveys, the REST routes (under /api)
+ *
  * @package Surveys
  */
-class Controller extends \Core\Controller
+class Controller extends \Core\Controller\Api
 {
     /**
      * Get all the Surveys
