@@ -21,4 +21,5 @@ fi
 cd "$(dirname "$0")"
 cd ../..
 
-docker run --rm -v $(pwd):/data phpdoc/phpdoc:3 -d ./ -t docs/php/ --ignore=vendor/ --setting=graphs.enabled=true --parseprivate --sourcecode
+rm -rf "docs/php"; mkdir "docs/php"
+docker run --rm -v $(pwd):/data phpdoc/phpdoc:3
