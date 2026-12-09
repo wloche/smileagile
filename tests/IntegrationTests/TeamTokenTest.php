@@ -180,6 +180,7 @@ class TeamTokenTest extends IntegrationTest
 
         $this->assertEquals('image/png', $response->getHeaderLine('Content-Type'));
         $this->assertEquals('inline; filename="morale.png"', $response->getHeaderLine('Content-Disposition'));
+        $this->assertEquals('no-cache', $response->getHeaderLine('Cache-Control'), 'Checked again on each view: a revoked link stops at once');
 
         $this->resetUserId();
     }

@@ -23,12 +23,14 @@ use OpenApi\Attributes as OA;
 #[OA\Schema(
     schema: 'ChartLink',
     description: "A team's public chart link: `/views/teams/{team_id}/chart/token/{jwt}`, readable without signing in",
-    required: ['token_id', 'resource', 'resource_id', 'jwt'],
+    required: ['token_id', 'resource', 'resource_id', 'jwt', 'url', 'expires_on'],
     properties: [
         new OA\Property(property: 'token_id', type: 'integer'),
         new OA\Property(property: 'resource', type: 'string', enum: ['teams']),
         new OA\Property(property: 'resource_id', type: 'integer', description: 'The team'),
         new OA\Property(property: 'jwt', type: 'string', description: "The link's token"),
+        new OA\Property(property: 'url', type: 'string', format: 'uri', description: 'The link: the chart, a PNG image'),
+        new OA\Property(property: 'expires_on', type: 'string', format: 'date-time', description: 'When the link stops working (UTC), about 6 months after its creation'),
     ],
 )]
 class Entity extends DatabaseEntity
@@ -152,6 +154,42 @@ class Entity extends DatabaseEntity
     public function getJwt(): ?string
     {
         return $this->jwt;
+    }
+
+    /**
+     * The link's path: its team's chart, readable without signing in
+     *
+     * @return string
+     */
+    public function getPath(): string
+    {
+        return "/views/{$this->getResource()}/{$this->getResourceId()}/chart/token/{$this->getJwt()}";
+    }
+
+    /**
+     * When the link stops working: its token's expiry, UTC
+     *
+     * @return string F.e. "2027-06-06T14:00:00Z"
+     *
+     * @throws \Core\Exception\Env
+     */
+    public function getExpiresOn(): string
+    {
+        return \Auth\Jwt::parse((string) $this->getJwt())->claims()->get('exp')
+            ->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\\TH:i:s\\Z');
+    }
+
+    /**
+     * The link as the API and the MCP tools give it: the token, its address and its expiry
+     *
+     * @param string $baseUrl F.e. "https://www.smileagile.io" ({@see \Core\Request::baseUrl()})
+     * @return array
+     *
+     * @throws \Core\Exception\Env
+     */
+    public function toLink(string $baseUrl): array
+    {
+        return $this->toArray() + ['url' => $baseUrl . $this->getPath(), 'expires_on' => $this->getExpiresOn()];
     }
 
     /**

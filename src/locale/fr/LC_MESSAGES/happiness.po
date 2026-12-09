@@ -5718,3 +5718,36 @@ msgstr ""
 "compétence, puis choisis le "
 "dossier d'une compétence. Fais-le pour chaque compétence : Gemini prend une "
 "compétence à la fois."
+
+msgid "Share the chart"
+msgstr "Partager le graphique"
+
+msgid "Share the chart as a public link"
+msgstr "Partager le graphique en lien public"
+
+msgid "Anyone with the link sees the team's morale chart, without signing in: on Confluence, a wiki, a slide. It works for about 6 months, until you revoke it."
+msgstr "Toute personne qui a le lien voit le graphique du moral de l'équipe, sans se connecter : sur Confluence, un wiki, une présentation. Il fonctionne environ 6 mois, jusqu'à ce que tu le révoques."
+
+msgid "Publish a public link"
+msgstr "Publier un lien public"
+
+msgid "The chart's public link"
+msgstr "Le lien public du graphique"
+
+msgid "Expires on %s."
+msgstr "Expire le %s."
+
+msgid "Expired on %s: it no longer works."
+msgstr "Expiré le %s : il ne fonctionne plus."
+
+msgid "Renew the link"
+msgstr "Renouveler le lien"
+
+msgid "Renew the link? A new one replaces it: the current one stops working, update where you shared it."
+msgstr "Renouveler le lien ? Un nouveau le remplace : l'actuel ne fonctionne plus, mets-le à jour là où tu l'as partagé."
+
+msgid "Revoke the link"
+msgstr "Révoquer le lien"
+
+msgid "Revoke the link? It stops working at once, wherever you shared it."
+msgstr "Révoquer le lien ? Il ne fonctionne plus aussitôt, partout où tu l'as partagé."

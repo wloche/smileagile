@@ -60,7 +60,7 @@ class ApiController extends Api
 
         $mapper = new Mapper($this->getModule('db'));
         $entity = $mapper->getByTeam($resource->getId());
-        $response->getBody()->write($entity->toJson());
+        $response->getBody()->write((string) json_encode($entity->toLink(\Core\Request::baseUrl($request))));
         return $response
             ->withHeader('Content-Type', 'application/json')
             ->withStatus(StatusCodeInterface::STATUS_OK);
@@ -125,7 +125,7 @@ class ApiController extends Api
             throw $e;
         }
 
-        $response->getBody()->write($newEntity->toJson());
+        $response->getBody()->write((string) json_encode($newEntity->toLink(\Core\Request::baseUrl($request))));
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
     }
 

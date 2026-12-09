@@ -83,7 +83,9 @@ class Controller extends \Core\Controller\Views
             throw new Exception\Forbidden('Token has been revoked');
         }
 
-        return $this->draw($request, $response, $args);
+        //--- Checked again on each view, not the guest pages' day in a cache (Auth\AclMiddleware): a revoked link stops
+        //--- at once, a wiki shows the latest sprint
+        return $this->draw($request, $response, $args)->withHeader('Cache-Control', \Auth\CacheControl::NO_CACHE);
     }
 
     /**

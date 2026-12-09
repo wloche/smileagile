@@ -75,6 +75,7 @@ trait TokenTrait
 
         $this->assertObjectHasProperty('jwt', $token);
         $this->assertNotEmpty($token->getJwt());
+        $this->assertLink($json, $token);
 
         return $token;
     }
@@ -128,6 +129,7 @@ trait TokenTrait
 
         $this->assertObjectHasProperty('jwt', $token);
         $this->assertNotEmpty($token->getJwt());
+        $this->assertLink($json, $token);
 
         return $token;
     }
@@ -157,6 +159,26 @@ trait TokenTrait
         //--- Basic
         $this->assertEquals(StatusCodeInterface::STATUS_NO_CONTENT, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'Expected an empty body');
+    }
+
+    /**
+     * The link as the morale page needs it: its address (the chart, from the request's host) and its expiry, about 6
+     * months ahead (Settings' chart.expiration), UTC
+     *
+     * @param array $json The API's answer
+     * @param TokensEntity $token
+     */
+    private function assertLink(array $json, TokensEntity $token): void
+    {
+        $this->assertArrayHasKey('url', $json);
+        $this->assertStringEndsWith($token->getPath(), $json['url']);
+        $this->assertMatchesRegularExpression('#^https?://[^/]+/views/#', $json['url']);
+
+        $this->assertArrayHasKey('expires_on', $json);
+        $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $json['expires_on']);
+        $days = (strtotime($json['expires_on']) - time()) / 86400;
+        $this->assertGreaterThan(170, $days, 'About 6 months ahead');
+        $this->assertLessThan(185, $days, 'About 6 months ahead');
     }
 
 }
