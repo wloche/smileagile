@@ -206,7 +206,7 @@ class TeamTokenTest extends IntegrationTest
     }
 
     /**
-     * The public chart: its number of sprints capped (Charts\Controller::MAX_SPRINTS), a huge one drawn as the most
+     * The public chart: its number of sprints capped (Charts\ViewsController::MAX_SPRINTS), a huge one drawn as the most
      *
      * @param Entity       $team
      * @param TokensEntity $token

@@ -1,6 +1,6 @@
 <?php
 /**
- * Class OAuthClientsController
+ * Class OAuthClientsApiController
  *
  * @package Admin
  */
@@ -19,7 +19,7 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 /**
- * Class OAuthClientsController
+ * Class OAuthClientsApiController
  *
  * The confidential OAuth clients, a site administrator's: an AI assistant connecting with a client ID and a secret
  * entered by its own administrator (f.e. a company's Gemini Enterprise: no dynamic registration). The secret is shown
@@ -54,7 +54,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
         new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string')),
     ],
 )]
-class OAuthClientsController extends \Core\Controller\Api
+class OAuthClientsApiController extends \Core\Controller\Api
 {
 
     /**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Controller
+ * Class ViewsController
  *
  * @package Charts
  */
@@ -16,13 +16,13 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Core\Settings;
 
 /**
- * Class Controller
+ * Class ViewsController
  *
  * A team's morale page and its chart's image (under /views)
  *
  * @package Charts
  */
-class Controller extends \Core\Controller\Views
+class ViewsController extends \Core\Controller\Views
 {
     /** The most sprints drawn: the chart's (a public link's too) and the morale page's */
     public const int MAX_SPRINTS = 50;

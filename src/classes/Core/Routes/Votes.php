@@ -7,7 +7,7 @@
 declare(strict_types=1);
 namespace Core\Routes;
 
-use Votes\Controller as VotesApiController;
+use Votes\ApiController as VotesApiController;
 
 use Slim\Routing\RouteCollectorProxy;
 

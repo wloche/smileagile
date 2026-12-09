@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Controller
+ * Class ApiController
  *
  * @package Votes
  */
@@ -20,13 +20,13 @@ use \Slim\Exception\HttpBadRequestException;
 use OpenApi\Attributes as OA;
 
 /**
- * Class Controller
+ * Class ApiController
  *
  * A survey's votes, the REST routes the vote page calls (anonymous, under /surveys)
  *
  * @package Votes
  */
-class Controller extends \Core\Controller\Api
+class ApiController extends \Core\Controller\Api
 {
     /**
      * Create a Vote on a given survey_uuid

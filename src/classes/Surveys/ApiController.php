@@ -1,6 +1,6 @@
 <?php
 /**
- * Class Controller
+ * Class ApiController
  *
  * @package Surveys
  */
@@ -25,13 +25,13 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use OpenApi\Attributes as OA;
 
 /**
- * Class Controller
+ * Class ApiController
  *
  * A team's surveys, the REST routes (under /api)
  *
  * @package Surveys
  */
-class Controller extends \Core\Controller\Api
+class ApiController extends \Core\Controller\Api
 {
     /**
      * Get all the Surveys
@@ -42,7 +42,7 @@ class Controller extends \Core\Controller\Api
      *
      * @return Response
      *
-     * @throws NotFound
+     * @throws Runtime  No team resource
      * @throws Range The limit not positive
      */
     #[OA\Get(
@@ -66,21 +66,13 @@ class Controller extends \Core\Controller\Api
     )]
     public function getAll(Request $request, Response $response, array $args): Response
     {
-        $team_id = (int) $args['team_id'];
-
-        try {
-            $mapper = new \Teams\Mapper($this->getModule('db'));
-            $team = $mapper->getById($team_id);
-        } catch (NotFound $e) {
-            $this->getModule('logger')->error("GET team #$team_id: team does not exist");
-            throw new NotFound( "Team does not exist");
-        }
+        $team = self::team($request);
 
         $is_closed = \Core\Request::getQueryParam($request, 'is_closed', \Core\Request::TYPE_BOOL);
         $limit = \Core\Request::getQueryParam($request, 'limit', \Core\Request::TYPE_INT)
             ?: (int) Settings::getInstance()->sprints->num;
         $mapper = new Mapper($this->getModule('db'));
-        $surveys = $mapper->getByTeamId($team_id, $is_closed, $limit);
+        $surveys = $mapper->getByTeamId($team->getTeamId(), $is_closed, $limit);
 
         $res = [];
         /* @var $survey Entity */
@@ -137,15 +129,7 @@ class Controller extends \Core\Controller\Api
     )]
     public function create(Request $request, Response $response, array $args): Response
     {
-        $team_id = (int)$args['team_id'];
-
-        try {
-            $mapper = new \Teams\Mapper($this->getModule('db'));
-            $team = $mapper->getById($team_id);
-        } catch (NotFound $e) {
-            $this->getModule('logger')->error("POST team #$team_id a new survey, team does not exist");
-            throw new NotFound( "Team does not exist");
-        }
+        $team = self::team($request);
 
         //--- Its creator's daily limit (Users\Limits): checked now, counted once created (not a name taken)
         $userId = (int) $request->getAttribute('loggedUserId');
@@ -221,10 +205,7 @@ class Controller extends \Core\Controller\Api
     )]
     public function update(Request $request, Response $response, array $args): Response
     {
-        $resource = $request->getAttribute('resource');
-        if (!$resource instanceof \Teams\Entity) {
-            throw new Runtime('\Teams\Entity expected, got ' . get_class($resource));
-        }
+        $team = self::team($request);
 
         $survey_uuid = $args['survey_uuid'];
 
@@ -241,7 +222,7 @@ class Controller extends \Core\Controller\Api
             throw new NotFound("Survey does not exist");
         }
 
-        if ($survey->getTeamId() !== $resource->getId()) {
+        if ($survey->getTeamId() !== $team->getTeamId()) {
             throw new Conflict("Survey's team_id <> team_id");
         }
 
@@ -303,8 +284,7 @@ class Controller extends \Core\Controller\Api
         $mapperSurveys = new Mapper($this->getModule('db'));
         $survey = $mapperSurveys->getByUuid($survey_uuid);
 
-        /** @var \Teams\Entity $team */
-        $team = $request->getAttribute('resource');
+        $team = self::team($request);
 
         if ($survey->getTeamId() !== $team->getTeamId()) {
             trigger_error(
@@ -324,6 +304,26 @@ class Controller extends \Core\Controller\Api
         $mapperSurveys->delete($survey);
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+    }
+
+    /**
+     * The path's team: loaded and its permission checked by the middlewares ({@see \Core\ResourcesMiddleware}, a
+     * missing team a 404), never read again from {team_id}
+     *
+     * @param Request $request
+     *
+     * @return \Teams\Entity
+     *
+     * @throws Runtime No team resource
+     */
+    private static function team(Request $request): \Teams\Entity
+    {
+        $team = $request->getAttribute('resource');
+        if (!$team instanceof \Teams\Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($team));
+        }
+
+        return $team;
     }
 
     /**

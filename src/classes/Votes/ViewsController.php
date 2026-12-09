@@ -105,7 +105,7 @@ class ViewsController extends \Core\Controller\Views
         }
 
         //--- Its closed surveys, the latest first: their votes per score and comments (as the morale page's)
-        $sprints = array_reverse(\Charts\Controller::getSprints($this->getModule('db'), $resource, self::COMMENTS_LIMIT));
+        $sprints = array_reverse(\Charts\ViewsController::getSprints($this->getModule('db'), $resource, self::COMMENTS_LIMIT));
 
         $this->getModule('view')->render($response, 'teams.comments.html', [
             'page_title' => $resource->getName(),

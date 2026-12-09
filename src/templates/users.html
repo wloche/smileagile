@@ -75,7 +75,7 @@ for the site administrators -#}
 </article>
 {% endif %}
 
-{#- The confidential OAuth clients (Admin\OAuthClientsController, users.oauth-clients.js): an AI assistant whose
+{#- The confidential OAuth clients (Admin\OAuthClientsApiController, users.oauth-clients.js): an AI assistant whose
 administrator enters a client ID and a secret (f.e. Gemini Enterprise), for the site administrators. The secret shown
 once, at the creation and at each new secret; deleting a client disconnects its users -#}
 {% if hasRole('ADMIN') %}

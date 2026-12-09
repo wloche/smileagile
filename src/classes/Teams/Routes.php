@@ -12,10 +12,10 @@ use Core\Routes\Abstracts;
 use Teams\ViewsController as TeamsViewsController;
 use Teams\ApiController as TeamsApiController;
 
-use Surveys\Controller      as SurveysApiController;
+use Surveys\ApiController as SurveysApiController;
 
 use Votes\ViewsController as VotesViewsController;
-use Charts\Controller as ChartsViewsController;
+use Charts\ViewsController as ChartsViewsController;
 
 use Slim\Routing\RouteCollectorProxy;
 
@@ -101,8 +101,8 @@ class Routes extends Abstracts
         $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}', SurveysApiController::class . ':delete')
             ->setArgument('permission', 'teams.surveys.canDeleteOwn');
         //- An open survey's votes
-        /* @uses \Votes\Controller::deleteAll() */
-        $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}/votes', \Votes\Controller::class . ':deleteAll')
+        /* @uses \Votes\ApiController::deleteAll() */
+        $group->delete('/teams/{team_id:[0-9]+}/surveys/{survey_uuid}/votes', \Votes\ApiController::class . ':deleteAll')
             ->setArgument('permission', 'teams.surveys.canDeleteOwn');
     }
 
