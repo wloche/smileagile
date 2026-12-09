@@ -22,9 +22,11 @@ use OpenApi\Attributes as OA;
 /**
  * Class Controller
  *
+ * A survey's votes, the REST routes the vote page calls (anonymous, under /surveys)
+ *
  * @package Votes
  */
-class Controller extends \Core\Controller
+class Controller extends \Core\Controller\Api
 {
     /**
      * Create a Vote on a given survey_uuid
