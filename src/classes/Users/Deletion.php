@@ -41,6 +41,7 @@ final class Deletion
         'message'        => 'kept, without its author',
         'oauth_client'   => 'kept, without its creator (set null: a confidential client created by an administrator)',
         'message_user'   => 'deleted',
+        'token'          => 'kept, without its publisher (set null: a department\'s chart link then refused)',
     ];
 
     /**
@@ -138,7 +139,8 @@ final class Deletion
                 'UPDATE message SET owner_id = NULL WHERE owner_id = :user_id',
                 'DELETE FROM message_user WHERE user_id = :user_id',
                 'DELETE FROM role WHERE user_id = :user_id',
-                //--- Cascade: api_token (OAuth codes and tokens), mcp_access_log, user_identity
+                //--- Cascade: api_token (OAuth codes and tokens), mcp_access_log, user_identity; set null: the chart links
+                //--- they published (token.user_id: a department's then refused)
                 'DELETE FROM user WHERE user_id = :user_id',
             ] as $sql) {
                 $this->db->prepare($sql)->execute(['user_id' => $userId]);

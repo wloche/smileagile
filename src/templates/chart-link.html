@@ -1,0 +1,75 @@
+{#
+A chart's public link: published, copied, renewed, revoked (chart-link.js); hidden until the Share button opens it.
+- chart_link_api: its API, f.e. /api/teams/12/token
+- chart_link_scope: 'team' or 'organization' (a department's: published by an owner of all its teams only)
+- chart_link_not_owned: a department's teams the viewer doesn't own (Team ID => name): none, they may publish
+#}
+{% set not_owned = chart_link_not_owned ?? [] %}
+<div class="box is-hidden" id="chart-link" data-api="{{ chart_link_api }}">
+    <h2 class="title is-6 mb-3">{% trans "Share the chart as a public link" %}</h2>
+    {% if chart_link_scope == 'organization' %}
+    <p class="mb-3">{% trans "Anyone with the link sees the department's morale chart, without signing in: on Confluence, a wiki, a slide. It works for about 6 months, until revoked, and while its publisher owns all the department's teams." %}</p>
+    <div class="notification is-info is-light" id="chart-link-risk">
+        {% trans "The small numbers stay hidden, as on this page. But someone who knows a team's votes, from its own chart for instance, could work out the other teams' by subtracting them from the department's." %}
+    </div>
+    {% else %}
+    <p class="mb-3">{% trans "Anyone with the link sees the team's morale chart, without signing in: on Confluence, a wiki, a slide. It works for about 6 months, until you revoke it." %}</p>
+    {% endif %}
+
+    {% if not_owned %}
+    {% set not_owned_format %}{% trans "Only an owner of every team of the department publishes its link. Not yours: %s." %}{% endset %}
+    <div class="notification is-warning is-light" id="chart-link-not-owned">
+        {{ not_owned_format|trim|format(not_owned|join(', ')) }}
+    </div>
+    {% endif %}
+
+    <p class="is-hidden" id="chart-link-loading"><span class="icon"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i></span></p>
+
+    <div class="is-hidden" id="chart-link-none">
+        {% if not not_owned %}
+        <button type="button" class="button is-primary is-small" id="chart-link-publish">{% trans "Publish a public link" %}</button>
+        {% endif %}
+    </div>
+
+    <div class="is-hidden" id="chart-link-published">
+        <div class="field has-addons">
+            <div class="control is-expanded">
+                {% set link_label %}{% trans "The chart's public link" %}{% endset %}
+                <input class="input is-small is-family-monospace" type="text" id="chart-link-url" readonly aria-label="{{ link_label|trim }}">
+            </div>
+            <div class="control">
+                <button type="button" class="button is-dark is-small" id="chart-link-copy" data-copied="{% trans 'Copied' %}">{% trans "Copy" %}</button>
+            </div>
+        </div>
+        <p class="mb-3">
+            <span id="chart-link-expiry"></span>
+            <span class="tag is-hidden" id="chart-link-warning"></span>
+        </p>
+        <div class="notification is-danger is-light is-hidden" id="chart-link-refused"></div>
+        <div class="buttons">
+            {% if not not_owned %}
+            <button type="button" class="button is-small" id="chart-link-renew">{% trans "Renew" %}</button>
+            {% endif %}
+            <button type="button" class="button is-small is-danger is-outlined" id="chart-link-revoke">{% trans "Revoke" %}</button>
+        </div>
+    </div>
+
+    <div class="notification is-danger is-light is-hidden" id="chart-link-error">
+        {% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}
+    </div>
+
+    {#- Labels used by chart-link.js -#}
+    <span class="is-hidden" id="chart-link-labels"
+          data-expires-on="{% trans 'Expires on %s.' %}"
+          data-expired-on="{% trans 'Expired on %s: it no longer works.' %}"
+          data-expires-soon="{% trans 'Expires %s' %}"
+          data-expired="{% trans 'Expired' %}"
+          data-refused="{% trans "It no longer works: its publisher doesn't own all the department's teams anymore (%s). Revoke it; an owner of all of them may publish it again." %}"
+          data-renew="{% trans 'Renew' %}"
+          data-renew-title="{% trans 'Renew the link' %}"
+          data-renew-confirm="{% trans 'Renew the link? A new one replaces it: the current one stops working, update where you shared it.' %}"
+          data-revoke="{% trans 'Revoke' %}"
+          data-revoke-title="{% trans 'Revoke the link' %}"
+          data-revoke-confirm="{% trans 'Revoke the link? It stops working at once, wherever you shared it.' %}"></span>
+</div>
+{% include 'confirm.html' %}

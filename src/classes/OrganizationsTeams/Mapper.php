@@ -51,6 +51,32 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * The department's teams a user doesn't own: none, they may publish its chart's public link
+     *
+     * @param int $organizationId
+     * @param int $userId
+     * @return array<int, string> Team ID => its name, by name
+     */
+    public function getTeamsNotOwnedBy(int $organizationId, int $userId): array
+    {
+        $stmt = $this->db->prepare("SELECT t.team_id, t.name
+            from organization_team ot
+                join team t on t.team_id = ot.team_id
+            where ot.organization_id = :organization_id
+              and not exists (select 1 from ownership o
+                              where o.resource = 'teams' and o.team_id = ot.team_id and o.user_id = :user_id)
+            order by t.name, t.team_id");
+        $stmt->execute(['organization_id' => $organizationId, 'user_id' => $userId]);
+
+        $teams = [];
+        while ($row = $stmt->fetch()) {
+            $teams[(int) $row['team_id']] = (string) $row['name'];
+        }
+
+        return $teams;
+    }
+
+    /**
      * Save an organization/team
      *
      * @param Entity $entity

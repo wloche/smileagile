@@ -80,8 +80,9 @@ Edit a organization
         <div class="field-body">
             <div class="field">
                 <p class="control">
-                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ organization.getChartFilename() }}" />
+                    <input type="text" name="chart_filename" id="chart_filename" class="input is-info" placeholder="{% trans 'Filename here...' %}" value="{{ organization.getChartFilename() }}" data-handler="imageFilename" />
                 </p>
+                <p class="help is-danger invalid is-hidden">{% trans "This filename must use `.png` or `.svg` extension." %}</p>
             </div>
         </div>
     </div>

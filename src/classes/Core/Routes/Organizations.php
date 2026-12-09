@@ -45,6 +45,9 @@ class Organizations extends Abstracts
         /* @uses OrganizationsChartController::draw() */
         $group->get('/organizations/{id:[0-9]+}/chart', OrganizationsChartController::class . ':draw')
             ->setArgument('permission', 'organizations.canReadOwn');
+        /* @uses OrganizationsChartController::drawByToken() */
+        $group->get('/organizations/{id:[0-9]+}/chart/token/{token}', OrganizationsChartController::class . ':drawByToken')
+            ->setArgument('permission', \Auth\Acl::PRIVILEGE_GUEST);
     }
 
     /** @inheritDoc */

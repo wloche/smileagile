@@ -59,17 +59,17 @@ abstract class FormatterGrid
     }
 
     /**
-     * Strategy on choosing the appropriate subclass of {@link self}
+     * Strategy on choosing the appropriate subclass of {@link self}: from the chart's file name (a team's, a department's)
      *
-     * @param \Teams\Entity $team
+     * @param string|null $filename Its extension: png or svg
      *
      * @return FormatterGrid
      * @throws Runtime
      */
-    final public static function strategy(\Teams\Entity $team): FormatterGrid
+    final public static function strategy(?string $filename): FormatterGrid
     {
         //--- No file name: a PNG
-        switch (pathinfo((string) $team->getChartFilename(), PATHINFO_EXTENSION)) {
+        switch (pathinfo((string) $filename, PATHINFO_EXTENSION)) {
             case 'png':
             case '':
                 $formatterGrid = new GdGrid();
@@ -78,7 +78,7 @@ abstract class FormatterGrid
                 $formatterGrid = new SvgGrid();
                 break;
             default:
-                throw new Runtime("Chart filename extension not supported: '{$team->getChartFilename()}'");
+                throw new Runtime("Chart filename extension not supported: '$filename'");
         }
         return $formatterGrid;
     }

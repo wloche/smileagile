@@ -51,37 +51,7 @@ class Controller extends \Core\Controller\Views
             throw new Exception\Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
         }
 
-        $jwt = $args['token'];
-
-        try {
-            $token = \Auth\Jwt::parse($jwt);
-        } catch (\Exception $e) {
-            throw new Exception\Forbidden('Token is invalid');
-        }
-
-        if (!$token->hasBeenIssuedBy($request->getUri()->getHost())) {
-            throw new Exception\Forbidden('Token has been issued for another service');
-        }
-        if ($token->isExpired(new \DateTime())) {
-            throw new Exception\Unauthorized('Token has expired');
-        }
-
-        if (
-            $token->claims()->get('resource') !== $resource->getResourceId()
-            || $token->claims()->get('resource-id') !== $resource->getId()
-        ) {
-            throw new Exception\Forbidden('Resource not allowed via this token');
-        }
-
-        //--- Revoked or replaced: only the team's stored token opens its chart
-        try {
-            $stored = (new \Tokens\Mapper($this->getModule('db')))->getByTeam($resource->getId());
-        } catch (Exception\NotFound $e) {
-            throw new Exception\Forbidden('Token has been revoked');
-        }
-        if (!hash_equals((string) $stored->getJwt(), $jwt)) {
-            throw new Exception\Forbidden('Token has been revoked');
-        }
+        \Tokens\Link::verify($request, $resource, (string) $args['token'], $this->getModule('db'));
 
         //--- Checked again on each view, not the guest pages' day in a cache (Auth\AclMiddleware): a revoked link stops
         //--- at once, a wiki shows the latest sprint
@@ -106,7 +76,7 @@ class Controller extends \Core\Controller\Views
 
         //--- Team exists
         $grid = self::drawGrid(
-            $this->getModule('db'), $team, self::getNbSprints($request), FormatterGrid::strategy($team), self::getScale($request)
+            $this->getModule('db'), $team, self::getNbSprints($request), FormatterGrid::strategy($team->getChartFilename()), self::getScale($request)
         );
 
         $response->getBody()->write($grid->getImage());

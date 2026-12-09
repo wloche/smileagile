@@ -113,13 +113,132 @@ msgstr ""
 msgid "The SmileAgile.io Changelog"
 msgstr ""
 
+#: /tmp/cache/i18n/chart-link.html.php:53
+msgid "Share the chart as a public link"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:61
+msgid ""
+"Anyone with the link sees the department's morale chart, without signing in: "
+"on Confluence, a wiki, a slide. It works for about 6 months, until revoked, "
+"and while its publisher owns all the department's teams."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:65
+msgid ""
+"The small numbers stay hidden, as on this page. But someone who knows a "
+"team's votes, from its own chart for instance, could work out the other "
+"teams' by subtracting them from the department's."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:72
+msgid ""
+"Anyone with the link sees the team's morale chart, without signing in: on "
+"Confluence, a wiki, a slide. It works for about 6 months, until you revoke "
+"it."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:84
+#, php-format
+msgid ""
+"Only an owner of every team of the department publishes its link. Not yours: "
+"%s."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:106
+msgid "Publish a public link"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:119
+msgid "The chart's public link"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:129
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:155
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:180
+#: /tmp/cache/i18n/user.profile.html.php:748
+msgid "Copied"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:132
+#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:153
+#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:178
+#: /tmp/cache/i18n/user.profile.html.php:751
+msgid "Copy"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:147
+#: /tmp/cache/i18n/chart-link.html.php:186
+#: /tmp/cache/i18n/user.profile.html.php:978
+msgid "Renew"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:153
+#: /tmp/cache/i18n/chart-link.html.php:198
+#: /tmp/cache/i18n/user.profile.html.php:942
+msgid "Revoke"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:160
+#: /tmp/cache/i18n/user.profile.html.php:600
+#: /tmp/cache/i18n/user.profile.html.php:763
+#: /tmp/cache/i18n/user.profile.html.php:1193
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:166
+#, php-format
+msgid "Expires on %s."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:170
+#, php-format
+msgid "Expired on %s: it no longer works."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:174
+#: /tmp/cache/i18n/user.profile.html.php:970
+#, php-format
+msgid "Expires %s"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:178
+#: /tmp/cache/i18n/user.profile.html.php:930
+msgid "Expired"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:182
+#, php-format
+msgid ""
+"It no longer works: its publisher doesn't own all the department's teams "
+"anymore (%s). Revoke it; an owner of all of them may publish it again."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:190
+msgid "Renew the link"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:194
+msgid ""
+"Renew the link? A new one replaces it: the current one stops working, update "
+"where you shared it."
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:202
+msgid "Revoke the link"
+msgstr ""
+
+#: /tmp/cache/i18n/chart-link.html.php:206
+msgid "Revoke the link? It stops working at once, wherever you shared it."
+msgstr ""
+
 #: /tmp/cache/i18n/confirm.html.php:50 /tmp/cache/i18n/teams.html.php:277
 #: /tmp/cache/i18n/teams.html.php:312
 msgid "close"
 msgstr ""
 
 #: /tmp/cache/i18n/confirm.html.php:62
-#: /tmp/cache/i18n/organization.html.php:327 /tmp/cache/i18n/team.html.php:494
+#: /tmp/cache/i18n/organization.html.php:331 /tmp/cache/i18n/team.html.php:494
 #: /tmp/cache/i18n/teams.html.php:295 /tmp/cache/i18n/teams.html.php:378
 #: /tmp/cache/i18n/users.forgotten-password.html.php:120
 msgid "Cancel"
@@ -2060,20 +2179,6 @@ msgstr ""
 msgid "Others"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:153
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:178
-#: /tmp/cache/i18n/teams.morale.html.php:209
-#: /tmp/cache/i18n/user.profile.html.php:751
-msgid "Copy"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:155
-#: /tmp/cache/i18n/guest.skills-step-by-step.html.php:180
-#: /tmp/cache/i18n/teams.morale.html.php:206
-#: /tmp/cache/i18n/user.profile.html.php:748
-msgid "Copied"
-msgstr ""
-
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:293
 msgid ""
 "SmileAgile has an MCP server: an AI assistant (Claude, ChatGPT, Cursor...) "
@@ -3551,7 +3656,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:389
 #: /tmp/cache/i18n/organizations.html.php:117
-#: /tmp/cache/i18n/organizations.morale.html.php:145
+#: /tmp/cache/i18n/organizations.morale.html.php:173
 #: src/classes/Organizations/ViewsController.php:72
 msgid "My departments"
 msgstr ""
@@ -3882,24 +3987,28 @@ msgstr ""
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:225
+#: /tmp/cache/i18n/organization.html.php:221 /tmp/cache/i18n/team.html.php:213
+msgid "This filename must use `.png` or `.svg` extension."
+msgstr ""
+
+#: /tmp/cache/i18n/organization.html.php:229
 msgid "Attached teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:237 /tmp/cache/i18n/user.html.php:496
+#: /tmp/cache/i18n/organization.html.php:241 /tmp/cache/i18n/user.html.php:496
 #: /tmp/cache/i18n/user.profile.html.php:1007
 msgid "Teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:294
+#: /tmp/cache/i18n/organization.html.php:298
 msgid "Not yours: ask an administrator to remove it."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:316
+#: /tmp/cache/i18n/organization.html.php:320
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:332 /tmp/cache/i18n/team.html.php:499
+#: /tmp/cache/i18n/organization.html.php:336 /tmp/cache/i18n/team.html.php:499
 #: /tmp/cache/i18n/users.auth.html.php:210
 #: /tmp/cache/i18n/users.forgotten-password.html.php:125
 #: /tmp/cache/i18n/users.reset-password.html.php:235
@@ -3943,13 +4052,13 @@ msgid "The last periods' votes per score"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:207
-#: /tmp/cache/i18n/organizations.morale.html.php:117
+#: /tmp/cache/i18n/organizations.morale.html.php:145
 #, php-format
 msgid "%d team"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:209
-#: /tmp/cache/i18n/organizations.morale.html.php:119
+#: /tmp/cache/i18n/organizations.morale.html.php:147
 #, php-format
 msgid "%d teams"
 msgstr ""
@@ -3970,7 +4079,7 @@ msgid "Morale"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations-card.html.php:325
-#: /tmp/cache/i18n/organizations.morale.html.php:158
+#: /tmp/cache/i18n/organizations.morale.html.php:186
 msgid "Settings"
 msgstr ""
 
@@ -4010,63 +4119,76 @@ msgstr ""
 msgid "As an administrator, you see the other users' departments: read only."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:63
+#: /tmp/cache/i18n/organizations.morale.html.php:65
 msgid ""
 "The usual range: the average of the 4 previous periods, give or take their "
 "variation."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:68
+#: /tmp/cache/i18n/organizations.morale.html.php:70
 msgid "Its teams"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:73
+#: /tmp/cache/i18n/organizations.morale.html.php:75
 msgid "Too few votes: hidden, so nobody can tell who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:78
+#: /tmp/cache/i18n/organizations.morale.html.php:80
 msgid "No closed survey in this period."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:83
+#: /tmp/cache/i18n/organizations.morale.html.php:85
 msgid ""
 "Too few votes in this period: hidden, so nobody can tell who voted what."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:108
+#: /tmp/cache/i18n/organizations.morale.html.php:136
 #, php-format
 msgid "%d week per period"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:110
+#: /tmp/cache/i18n/organizations.morale.html.php:138
 #, php-format
 msgid "%d weeks per period"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:123
+#: /tmp/cache/i18n/organizations.morale.html.php:151
 msgid "Morale, period after period"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:174
+#: /tmp/cache/i18n/organizations.morale.html.php:202
 #: /tmp/cache/i18n/teams.morale.html.php:146
 msgid "Download the chart"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:192
+#: /tmp/cache/i18n/organizations.morale.html.php:211
+#, php-format
+msgid ""
+"Only an owner of every team of the department shares its chart. Not yours: "
+"%s."
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:224
+#: /tmp/cache/i18n/organizations.morale.html.php:239
+#: /tmp/cache/i18n/teams.morale.html.php:153
+msgid "Share the chart"
+msgstr ""
+
+#: /tmp/cache/i18n/organizations.morale.html.php:270
 msgid "Periods shown"
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:246
+#: /tmp/cache/i18n/organizations.morale.html.php:324
 msgid ""
 "No closed survey yet in its teams: the department's morale shows here once a "
 "survey is closed."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:257
+#: /tmp/cache/i18n/organizations.morale.html.php:335
 msgid "Click a period to see its votes and its teams."
 msgstr ""
 
-#: /tmp/cache/i18n/organizations.morale.html.php:268
+#: /tmp/cache/i18n/organizations.morale.html.php:346
 msgid "Votes per period and score"
 msgstr ""
 
@@ -4238,10 +4360,6 @@ msgstr ""
 #: /tmp/cache/i18n/team.html.php:206
 #, php-format
 msgid "e.g. %%TEAM%% Happiness.svg"
-msgstr ""
-
-#: /tmp/cache/i18n/team.html.php:213
-msgid "This filename must use `.png` or `.svg` extension."
 msgstr ""
 
 #: /tmp/cache/i18n/team.html.php:223
@@ -4643,101 +4761,20 @@ msgstr ""
 msgid "Morale, sprint after sprint"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:153
-msgid "Share the chart"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:173
-msgid "Share the chart as a public link"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:177
-msgid ""
-"Anyone with the link sees the team's morale chart, without signing in: on "
-"Confluence, a wiki, a slide. It works for about 6 months, until you revoke "
-"it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:185
-msgid "Publish a public link"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:196
-msgid "The chart's public link"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:219
-#: /tmp/cache/i18n/teams.morale.html.php:253
-#: /tmp/cache/i18n/user.profile.html.php:978
-msgid "Renew"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:223
-#: /tmp/cache/i18n/teams.morale.html.php:265
-#: /tmp/cache/i18n/user.profile.html.php:942
-msgid "Revoke"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:231
-#: /tmp/cache/i18n/user.profile.html.php:600
-#: /tmp/cache/i18n/user.profile.html.php:763
-#: /tmp/cache/i18n/user.profile.html.php:1193
-msgid "Sorry, an error occurred. Please, try again in a few minutes!"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:237
-#, php-format
-msgid "Expires on %s."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:241
-#, php-format
-msgid "Expired on %s: it no longer works."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:245
-#: /tmp/cache/i18n/user.profile.html.php:970
-#, php-format
-msgid "Expires %s"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:249
-#: /tmp/cache/i18n/user.profile.html.php:930
-msgid "Expired"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:257
-msgid "Renew the link"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:261
-msgid ""
-"Renew the link? A new one replaces it: the current one stops working, update "
-"where you shared it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:269
-msgid "Revoke the link"
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:273
-msgid "Revoke the link? It stops working at once, wherever you shared it."
-msgstr ""
-
-#: /tmp/cache/i18n/teams.morale.html.php:293
+#: /tmp/cache/i18n/teams.morale.html.php:183
 msgid "Sprints shown"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:347
+#: /tmp/cache/i18n/teams.morale.html.php:237
 msgid ""
 "No closed survey yet: the team's morale shows here once a survey is closed."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:358
+#: /tmp/cache/i18n/teams.morale.html.php:248
 msgid "Click a sprint to see its votes and comments."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:369
+#: /tmp/cache/i18n/teams.morale.html.php:259
 msgid "Votes per sprint and score"
 msgstr ""
 
@@ -6047,7 +6084,7 @@ msgstr ""
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: src/classes/Organizations/ViewsController.php:220
+#: src/classes/Organizations/ViewsController.php:233
 msgid "Create a department"
 msgstr ""
 

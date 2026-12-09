@@ -21,6 +21,7 @@ Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
 
 ### Added
 - [#850]: Morale page: the chart shared as a public link, published, copied, renewed and revoked from the page, its expiry shown (a warning a month before); the API's link gives its `url` and `expires_on`; the public chart no longer kept a day in a cache: a revoked link stops at once | enhancement, UI, teams, chart
+- [#1362]: Departments: the morale chart shared as a public link, by an owner of all its teams only (else the Share button greyed), refused once a team isn't theirs; the API's `/api/organizations/{id}/token`; the chart a PNG or an SVG as its file name says, as a team's (always an SVG before) | enhancement, UI, organization, chart
 
 ### Changed
 - [#114]: Code: the surveys' and the votes' controllers derive `Core\Controller\Api`, the charts' `Core\Controller\Views`; the protocol endpoints at the root (health, OpenAPI, MCP, OAuth) stay on `Core\Controller` | enhancement, refactoring
@@ -1130,6 +1131,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356
 [#1354]: https://github.com/wloche/smileagile/issues/1354

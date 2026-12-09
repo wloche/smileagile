@@ -1,6 +1,6 @@
 {#
 The morale of an organization: its periods (morale.html); a period's votes and its teams on a click, counts only (no
-comment), the small teams hidden (Organizations\Morale)
+comment), the small teams hidden (Organizations\Morale); its chart shared as a public link (chart-link.html)
 #}
 {% set morale_items = periods %}
 {% set morale_image = '/views/organizations/' ~ organization.getId() ~ '/chart?nb_periods=' ~ nb_periods %}
@@ -17,6 +17,13 @@ comment), the small teams hidden (Organizations\Morale)
     'hiddenPeriod': hidden_period|trim
 } %}
 {% extends "morale.html" %}
+
+{% block javascript %}
+{{ parent() }}
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/chart-link.min.js') }}"></script>
+{% endblock %}
 
 {% block morale_subtitle %}
 {% set weeks_format %}{% if weeks == 1 %}{% trans "%d week per period" %}{% else %}{% trans "%d weeks per period" %}{% endif %}{% endset %}
@@ -39,6 +46,27 @@ comment), the small teams hidden (Organizations\Morale)
                 <span class="icon is-small"><i class="fas fa-download" aria-hidden="true"></i></span>
                 <span>{% trans "Download the chart" %}</span>
             </a>
+            {% if teams_not_owned and not link_published %}
+            {#- Not an owner of every team: nothing to publish, the reason on hover (a disabled button shows no title) -#}
+            {% set share_refused_format %}{% trans "Only an owner of every team of the department shares its chart. Not yours: %s." %}{% endset %}
+            {% set share_refused = share_refused_format|trim|format(teams_not_owned|join(', ')) %}
+            <span title="{{ share_refused }}">
+                <button type="button" class="button is-small" id="chart-link-toggle" disabled aria-describedby="chart-link-refused-why">
+                    <span class="icon is-small"><i class="fas fa-share-nodes" aria-hidden="true"></i></span>
+                    <span>{% trans "Share the chart" %}</span>
+                </button>
+                <span class="is-sr-only" id="chart-link-refused-why">{{ share_refused }}</span>
+            </span>
+            {% else %}
+            <button type="button" class="button is-small" id="chart-link-toggle" aria-expanded="false" aria-controls="chart-link">
+                <span class="icon is-small"><i class="fas fa-share-nodes" aria-hidden="true"></i></span>
+                <span>{% trans "Share the chart" %}</span>
+            </button>
+            {% endif %}
+{% endblock %}
+
+{% block morale_panel %}
+{% include 'chart-link.html' with {'chart_link_api': '/api/organizations/' ~ organization.getId() ~ '/token', 'chart_link_scope': 'organization', 'chart_link_not_owned': teams_not_owned} %}
 {% endblock %}
 
 {% block morale_shown %}
