@@ -16,8 +16,9 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.13.x] - 2026-12-08
+## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
+> - Teams' and departments' charts shared as public links
 
 ### Added
 - [#850]: Morale page: the chart shared as a public link, published, copied, renewed and revoked from the page, its expiry shown (a warning a month before) | enhancement, UI, teams, chart
@@ -1052,7 +1053,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/smileagile/compare/v1.12.1...HEAD
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.13.0...HEAD
+[1.13.x]: https://github.com/wloche/smileagile/compare/v1.12.1...v1.13.0
 [1.12.x]: https://github.com/wloche/smileagile/compare/v1.11.4...v1.12.1
 [1.11.x]: https://github.com/wloche/smileagile/compare/v1.10.1...v1.11.4
 [1.10.x]: https://github.com/wloche/smileagile/compare/v1.9.2...v1.10.1
