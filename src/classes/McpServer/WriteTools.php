@@ -241,14 +241,12 @@ class WriteTools
             $this->log('create_chart_link', null, $teamId);
         }
 
-        $jwt = (string) $token->getJwt();
-
         return [
             'team_id'    => $teamId,
             'name'       => $team->getName(),
             'created'    => $created,
-            'url'        => $this->baseUrl() . "/views/teams/$teamId/chart/token/$jwt",
-            'expires_on' => \Auth\Jwt::parse($jwt)->claims()->get('exp')->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z'),
+            'url'        => $this->baseUrl() . $token->getPath(),
+            'expires_on' => $token->getExpiresOn(),
         ];
     }
 

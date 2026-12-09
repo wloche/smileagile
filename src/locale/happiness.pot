@@ -2062,12 +2062,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:153
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:178
+#: /tmp/cache/i18n/teams.morale.html.php:209
 #: /tmp/cache/i18n/user.profile.html.php:751
 msgid "Copy"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:155
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:180
+#: /tmp/cache/i18n/teams.morale.html.php:206
 #: /tmp/cache/i18n/user.profile.html.php:748
 msgid "Copied"
 msgstr ""
@@ -3541,7 +3543,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:376
 #: /tmp/cache/i18n/teams.comments.html.php:123
-#: /tmp/cache/i18n/teams.html.php:491 /tmp/cache/i18n/teams.morale.html.php:94
+#: /tmp/cache/i18n/teams.html.php:491 /tmp/cache/i18n/teams.morale.html.php:122
 #: /tmp/cache/i18n/user.profile.html.php:1034
 #: src/classes/Teams/ViewsController.php:103
 msgid "My teams"
@@ -3634,65 +3636,65 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:86
+#: /tmp/cache/i18n/morale.html.php:87
 #: /tmp/cache/i18n/teams.comments.html.php:80 /tmp/cache/i18n/vote.html.php:108
 msgid "Extremely Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:91
+#: /tmp/cache/i18n/morale.html.php:92
 #: /tmp/cache/i18n/teams.comments.html.php:85 /tmp/cache/i18n/vote.html.php:113
 msgid "Very Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:96
+#: /tmp/cache/i18n/morale.html.php:97
 #: /tmp/cache/i18n/teams.comments.html.php:90 /tmp/cache/i18n/vote.html.php:118
 msgid "Unhappy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:101
+#: /tmp/cache/i18n/morale.html.php:102
 #: /tmp/cache/i18n/teams.comments.html.php:95 /tmp/cache/i18n/vote.html.php:123
 msgid "Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:106
+#: /tmp/cache/i18n/morale.html.php:107
 #: /tmp/cache/i18n/teams.comments.html.php:100
 #: /tmp/cache/i18n/vote.html.php:128
 msgid "Very Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:111
+#: /tmp/cache/i18n/morale.html.php:112
 #: /tmp/cache/i18n/teams.comments.html.php:105
 #: /tmp/cache/i18n/vote.html.php:133
 msgid "Extremely Happy"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:157
+#: /tmp/cache/i18n/morale.html.php:163
 msgid "Scale of the bars"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:166
+#: /tmp/cache/i18n/morale.html.php:172
 msgid "Number of votes"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:198
+#: /tmp/cache/i18n/morale.html.php:204
 msgid "Happiness chart"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:208 /tmp/cache/i18n/morale.html.php:249
-#: /tmp/cache/i18n/morale.html.php:300
+#: /tmp/cache/i18n/morale.html.php:214 /tmp/cache/i18n/morale.html.php:255
+#: /tmp/cache/i18n/morale.html.php:306
 #: /tmp/cache/i18n/teams.comments.html.php:192
 msgid "Average"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:211
+#: /tmp/cache/i18n/morale.html.php:217
 msgid "Usual range"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:229
+#: /tmp/cache/i18n/morale.html.php:235
 msgid "Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:305
+#: /tmp/cache/i18n/morale.html.php:311
 #: /tmp/cache/i18n/organizations-card.html.php:217
 #: /tmp/cache/i18n/teams-card.html.php:324
 #: /tmp/cache/i18n/teams.comments.html.php:184
@@ -3700,7 +3702,7 @@ msgstr ""
 msgid "%d vote"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:310
+#: /tmp/cache/i18n/morale.html.php:316
 #: /tmp/cache/i18n/organizations-card.html.php:219
 #: /tmp/cache/i18n/teams-card.html.php:318
 #: /tmp/cache/i18n/teams.comments.html.php:186
@@ -3708,29 +3710,29 @@ msgstr ""
 msgid "%d votes"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:315
+#: /tmp/cache/i18n/morale.html.php:321
 #: /tmp/cache/i18n/teams.comments.html.php:202
 msgid "No vote"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:320
+#: /tmp/cache/i18n/morale.html.php:326
 msgid "Comments"
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:325
+#: /tmp/cache/i18n/morale.html.php:331
 #: /tmp/cache/i18n/teams.comments.html.php:298
 msgid "No comment for this sprint."
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:330
+#: /tmp/cache/i18n/morale.html.php:336
 msgid "Above the usual range."
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:335
+#: /tmp/cache/i18n/morale.html.php:341
 msgid "Within the usual range."
 msgstr ""
 
-#: /tmp/cache/i18n/morale.html.php:340
+#: /tmp/cache/i18n/morale.html.php:346
 msgid "Below the usual range."
 msgstr ""
 
@@ -4046,7 +4048,7 @@ msgid "Morale, period after period"
 msgstr ""
 
 #: /tmp/cache/i18n/organizations.morale.html.php:174
-#: /tmp/cache/i18n/teams.morale.html.php:118
+#: /tmp/cache/i18n/teams.morale.html.php:146
 msgid "Download the chart"
 msgstr ""
 
@@ -4419,7 +4421,7 @@ msgid "Add the team to your list"
 msgstr ""
 
 #: /tmp/cache/i18n/teams-card.html.php:555
-#: /tmp/cache/i18n/teams.morale.html.php:104
+#: /tmp/cache/i18n/teams.morale.html.php:132
 msgid "All comments"
 msgstr ""
 
@@ -4631,30 +4633,111 @@ msgid ""
 "surveys."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:62
+#: /tmp/cache/i18n/teams.morale.html.php:64
 msgid ""
 "The usual range: the average of the 4 previous sprints, give or take their "
 "variation."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:79
+#: /tmp/cache/i18n/teams.morale.html.php:107
 msgid "Morale, sprint after sprint"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:136
+#: /tmp/cache/i18n/teams.morale.html.php:153
+msgid "Share the chart"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:173
+msgid "Share the chart as a public link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:177
+msgid ""
+"Anyone with the link sees the team's morale chart, without signing in: on "
+"Confluence, a wiki, a slide. It works for about 6 months, until you revoke "
+"it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:185
+msgid "Publish a public link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:196
+msgid "The chart's public link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:219
+#: /tmp/cache/i18n/teams.morale.html.php:253
+#: /tmp/cache/i18n/user.profile.html.php:978
+msgid "Renew"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:223
+#: /tmp/cache/i18n/teams.morale.html.php:265
+#: /tmp/cache/i18n/user.profile.html.php:942
+msgid "Revoke"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:231
+#: /tmp/cache/i18n/user.profile.html.php:600
+#: /tmp/cache/i18n/user.profile.html.php:763
+#: /tmp/cache/i18n/user.profile.html.php:1193
+msgid "Sorry, an error occurred. Please, try again in a few minutes!"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:237
+#, php-format
+msgid "Expires on %s."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:241
+#, php-format
+msgid "Expired on %s: it no longer works."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:245
+#: /tmp/cache/i18n/user.profile.html.php:970
+#, php-format
+msgid "Expires %s"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:249
+#: /tmp/cache/i18n/user.profile.html.php:930
+msgid "Expired"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:257
+msgid "Renew the link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:261
+msgid ""
+"Renew the link? A new one replaces it: the current one stops working, update "
+"where you shared it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:269
+msgid "Revoke the link"
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:273
+msgid "Revoke the link? It stops working at once, wherever you shared it."
+msgstr ""
+
+#: /tmp/cache/i18n/teams.morale.html.php:293
 msgid "Sprints shown"
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:190
+#: /tmp/cache/i18n/teams.morale.html.php:347
 msgid ""
 "No closed survey yet: the team's morale shows here once a survey is closed."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:201
+#: /tmp/cache/i18n/teams.morale.html.php:358
 msgid "Click a sprint to see its votes and comments."
 msgstr ""
 
-#: /tmp/cache/i18n/teams.morale.html.php:212
+#: /tmp/cache/i18n/teams.morale.html.php:369
 msgid "Votes per sprint and score"
 msgstr ""
 
@@ -5049,12 +5132,6 @@ msgid ""
 "It's your only way to sign in: set a password first, with Forgotten password."
 msgstr ""
 
-#: /tmp/cache/i18n/user.profile.html.php:600
-#: /tmp/cache/i18n/user.profile.html.php:763
-#: /tmp/cache/i18n/user.profile.html.php:1193
-msgid "Sorry, an error occurred. Please, try again in a few minutes!"
-msgstr ""
-
 #: /tmp/cache/i18n/user.profile.html.php:606
 msgid ""
 "Disconnect this account? You will not be able to sign in with it anymore."
@@ -5182,16 +5259,8 @@ msgstr ""
 msgid "Revoked"
 msgstr ""
 
-#: /tmp/cache/i18n/user.profile.html.php:930
-msgid "Expired"
-msgstr ""
-
 #: /tmp/cache/i18n/user.profile.html.php:938
 msgid "Connected (OAuth)"
-msgstr ""
-
-#: /tmp/cache/i18n/user.profile.html.php:942
-msgid "Revoke"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:946
@@ -5220,18 +5289,9 @@ msgstr ""
 msgid "No inactive token: the expired or revoked ones show here."
 msgstr ""
 
-#: /tmp/cache/i18n/user.profile.html.php:970
-#, php-format
-msgid "Expires %s"
-msgstr ""
-
 #: /tmp/cache/i18n/user.profile.html.php:974
 #, php-format
 msgid "Expired %s"
-msgstr ""
-
-#: /tmp/cache/i18n/user.profile.html.php:978
-msgid "Renew"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:982

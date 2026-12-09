@@ -1,11 +1,19 @@
 {#
-The morale of a team: its last closed surveys (morale.html); a sprint's votes and comments on a click
+The morale of a team: its last closed surveys (morale.html); a sprint's votes and comments on a click; its chart shared
+as a public link (teams.chart-link.js, /api/teams/{id}/token)
 #}
 {% set morale_items = sprints %}
 {% set morale_image = '/views/teams/' ~ team.getId() ~ '/chart?nb_sprints=' ~ nb_sprints %}
 {% set range_help %}{% trans "The usual range: the average of the 4 previous sprints, give or take their variation." %}{% endset %}
 {% set morale_i18n = {'rangeHelp': range_help|trim} %}
 {% extends "morale.html" %}
+
+{% block javascript %}
+{{ parent() }}
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/dates.min.js') }}"></script>
+<script defer src="{{ asset('/assets/js/teams.chart-link.min.js') }}"></script>
+{% endblock %}
 
 {% block morale_subtitle %}{% trans "Morale, sprint after sprint" %}{% endblock %}
 
@@ -22,6 +30,62 @@ The morale of a team: its last closed surveys (morale.html); a sprint's votes an
                 <span class="icon is-small"><i class="fas fa-download" aria-hidden="true"></i></span>
                 <span>{% trans "Download the chart" %}</span>
             </a>
+            <button type="button" class="button is-small" id="chart-link-toggle" aria-expanded="false" aria-controls="chart-link">
+                <span class="icon is-small"><i class="fas fa-share-nodes" aria-hidden="true"></i></span>
+                <span>{% trans "Share the chart" %}</span>
+            </button>
+{% endblock %}
+
+{#- The chart's public link: published, copied, renewed, revoked (teams.chart-link.js); hidden until asked -#}
+{% block morale_panel %}
+<div class="box is-hidden" id="chart-link" data-team="{{ team.getId() }}">
+    <h2 class="title is-6 mb-3">{% trans "Share the chart as a public link" %}</h2>
+    <p class="mb-3">{% trans "Anyone with the link sees the team's morale chart, without signing in: on Confluence, a wiki, a slide. It works for about 6 months, until you revoke it." %}</p>
+
+    <p class="is-hidden" id="chart-link-loading"><span class="icon"><i class="fas fa-spinner fa-pulse" aria-hidden="true"></i></span></p>
+
+    <div class="is-hidden" id="chart-link-none">
+        <button type="button" class="button is-primary is-small" id="chart-link-publish">{% trans "Publish a public link" %}</button>
+    </div>
+
+    <div class="is-hidden" id="chart-link-published">
+        <div class="field has-addons">
+            <div class="control is-expanded">
+                {% set link_label %}{% trans "The chart's public link" %}{% endset %}
+                <input class="input is-small is-family-monospace" type="text" id="chart-link-url" readonly aria-label="{{ link_label|trim }}">
+            </div>
+            <div class="control">
+                <button type="button" class="button is-dark is-small" id="chart-link-copy" data-copied="{% trans 'Copied' %}">{% trans "Copy" %}</button>
+            </div>
+        </div>
+        <p class="mb-3">
+            <span id="chart-link-expiry"></span>
+            <span class="tag is-hidden" id="chart-link-warning"></span>
+        </p>
+        <div class="buttons">
+            <button type="button" class="button is-small" id="chart-link-renew">{% trans "Renew" %}</button>
+            <button type="button" class="button is-small is-danger is-outlined" id="chart-link-revoke">{% trans "Revoke" %}</button>
+        </div>
+    </div>
+
+    <div class="notification is-danger is-light is-hidden" id="chart-link-error">
+        {% trans "Sorry, an error occurred. Please, try again in a few minutes!" %}
+    </div>
+
+    {#- Labels used by teams.chart-link.js -#}
+    <span class="is-hidden" id="chart-link-labels"
+          data-expires-on="{% trans 'Expires on %s.' %}"
+          data-expired-on="{% trans 'Expired on %s: it no longer works.' %}"
+          data-expires-soon="{% trans 'Expires %s' %}"
+          data-expired="{% trans 'Expired' %}"
+          data-renew="{% trans 'Renew' %}"
+          data-renew-title="{% trans 'Renew the link' %}"
+          data-renew-confirm="{% trans 'Renew the link? A new one replaces it: the current one stops working, update where you shared it.' %}"
+          data-revoke="{% trans 'Revoke' %}"
+          data-revoke-title="{% trans 'Revoke the link' %}"
+          data-revoke-confirm="{% trans 'Revoke the link? It stops working at once, wherever you shared it.' %}"></span>
+</div>
+{% include 'confirm.html' %}
 {% endblock %}
 
 {% block morale_shown %}

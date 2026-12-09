@@ -6,7 +6,8 @@ The page sets:
   [teams]
 - morale_image: the image chart's URL (without JavaScript)
 - morale_i18n: its words for the script (rangeHelp, the details' own)
-- the blocks: morale_subtitle, morale_links, morale_shown, morale_empty, morale_hint, morale_caption
+- the blocks: morale_subtitle, morale_links, morale_shown, morale_panel (under the toolbar), morale_empty, morale_hint,
+  morale_caption
 #}
 {% extends "layout.html" %}
 
@@ -35,6 +36,8 @@ The page sets:
         {% block morale_shown %}{% endblock %}
     </div>
 </div>
+
+{% block morale_panel %}{% endblock %}
 
 {% if morale_items|length == 0 %}
 <div class="notification is-info is-light">
