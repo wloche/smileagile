@@ -117,6 +117,24 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * The chart's file name: its format (Charts\FormatterGrid::strategy()), a PNG or an SVG; empty, a PNG
+     *
+     * @param mixed $filename
+     * @return string
+     *
+     * @throws Range
+     */
+    private static function validChartFilename(mixed $filename): string
+    {
+        $filename = is_scalar($filename) ? trim((string) $filename) : '';
+        if ($filename !== '' && !in_array(pathinfo($filename, PATHINFO_EXTENSION), ['png', 'svg'], true)) {
+            throw new Range('"chart_filename" must end with .png or .svg');
+        }
+
+        return $filename;
+    }
+
+    /**
      * Set primary key (organization_id)
      */
     public function setId(int $id): void
@@ -265,7 +283,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
      *
      * @inheritDoc
      *
-     * @throws Range Without a name, or too long
+     * @throws Range Without a name, or too long; a chart's file name not a PNG nor an SVG
      */
     public function fromArray(array $values): self
     {
@@ -274,7 +292,7 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
         $newEntity->setName(self::validName($values['name'] ?? null));
         $newEntity->setDayShift((int) ($values['day_shift'] ?? 0));
         $newEntity->setAggregatedWeeks((int) ($values['aggregated_weeks'] ?? 1));
-        $newEntity->setChartFilename((string) ($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME));
+        $newEntity->setChartFilename(self::validChartFilename($values['chart_filename'] ?? self::DEFAULT_CHART_FILENAME));
 
         return $newEntity;
     }

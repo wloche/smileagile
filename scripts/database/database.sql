@@ -50,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '28');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '29');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -227,6 +227,7 @@ CREATE TABLE `team_happiness`.`token` (
                                           `resource` ENUM('teams', 'organizations')  NOT NULL,
                                           `team_id` INT,
                                           `organization_id` INT,
+                                          `user_id` INT, -- who published it (a department's link: its teams still theirs)
                                           `jwt` text NOT NULL,
 
                                           `created_on` DATETIME NOT NULL  DEFAULT NOW(),
@@ -238,6 +239,8 @@ CREATE TABLE `team_happiness`.`token` (
                                               FOREIGN KEY (team_id) REFERENCES `team`(`team_id`),
                                           constraint token_organization_FK
                                               FOREIGN KEY (organization_id) REFERENCES `organization`(`organization_id`),
+                                          constraint token_user_FK
+                                              FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE SET NULL,
 
                                           constraint token_team_UNIQUE
                                               unique (resource, team_id),

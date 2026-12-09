@@ -115,6 +115,17 @@ class ViewsController extends \Core\Controller\Views
         }
         unset($team);
 
+        //--- Its public link: published by an owner of all its teams only (the others named); one published stays open
+        //--- to its revocation
+        $notOwned = (new \OrganizationsTeams\Mapper($db))
+            ->getTeamsNotOwnedBy($resource->getId(), (int) $request->getAttribute('loggedUserId'));
+        try {
+            (new \Tokens\Mapper($db))->getByOrganization($resource->getId());
+            $linkPublished = true;
+        } catch (NotFound) {
+            $linkPublished = false;
+        }
+
         $this->getModule('view')->render($response, 'organizations.morale.html', [
             'page_title'   => $resource->getName(),
             'organization' => $resource,
@@ -123,6 +134,8 @@ class ViewsController extends \Core\Controller\Views
             'weeks'        => $morale['weeks'],
             'nb_periods'   => $periods,
             'is_owner'     => $resource->getUserId() === (int) $request->getAttribute('loggedUserId'),
+            'teams_not_owned' => $notOwned,
+            'link_published'  => $linkPublished,
         ]);
 
         return $response;

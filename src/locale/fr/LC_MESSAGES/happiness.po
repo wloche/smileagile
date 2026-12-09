@@ -5751,3 +5751,18 @@ msgstr "Révoquer le lien"
 
 msgid "Revoke the link? It stops working at once, wherever you shared it."
 msgstr "Révoquer le lien ? Il ne fonctionne plus aussitôt, partout où tu l'as partagé."
+
+msgid "Anyone with the link sees the department's morale chart, without signing in: on Confluence, a wiki, a slide. It works for about 6 months, until revoked, and while its publisher owns all the department's teams."
+msgstr "Toute personne qui a le lien voit le graphique du moral du département, sans se connecter : sur Confluence, un wiki, une présentation. Il fonctionne environ 6 mois, jusqu'à sa révocation, et tant que la personne qui l'a publié possède toutes les équipes du département."
+
+msgid "The small numbers stay hidden, as on this page. But someone who knows a team's votes, from its own chart for instance, could work out the other teams' by subtracting them from the department's."
+msgstr "Les petits nombres restent masqués, comme sur cette page. Mais quelqu'un qui connaît les votes d'une équipe, par son propre graphique par exemple, pourrait retrouver ceux des autres équipes en les soustrayant de ceux du département."
+
+msgid "Only an owner of every team of the department publishes its link. Not yours: %s."
+msgstr "Seule une personne qui possède toutes les équipes du département publie son lien. Pas les tiennes : %s."
+
+msgid "It no longer works: its publisher doesn't own all the department's teams anymore (%s). Revoke it; an owner of all of them may publish it again."
+msgstr "Il ne fonctionne plus : la personne qui l'a publié ne possède plus toutes les équipes du département (%s). Révoque-le ; une personne qui les possède toutes pourra le publier à nouveau."
+
+msgid "Only an owner of every team of the department shares its chart. Not yours: %s."
+msgstr "Seule une personne qui possède toutes les équipes du département partage son graphique. Pas les tiennes : %s."

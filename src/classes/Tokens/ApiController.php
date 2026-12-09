@@ -20,7 +20,8 @@ use OpenApi\Attributes as OA;
 /**
  * Class ApiController
  *
- * A team's public chart link (its token): read, created (one per team), revoked
+ * A team's or a department's public chart link (its token): read, created (one each), revoked. A department's is
+ * published by an owner of all its teams only, and works while they are theirs ({@see \Organizations\ChartController::drawByToken()})
  *
  * @package Tokens
  */
@@ -56,14 +57,7 @@ class ApiController extends Api
     )]
     public function getForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::team($request);
-
-        $mapper = new Mapper($this->getModule('db'));
-        $entity = $mapper->getByTeam($resource->getId());
-        $response->getBody()->write((string) json_encode($entity->toLink(\Core\Request::baseUrl($request))));
-        return $response
-            ->withHeader('Content-Type', 'application/json')
-            ->withStatus(StatusCodeInterface::STATUS_OK);
+        return $this->read($request, $response, self::team($request));
     }
 
     /**
@@ -97,36 +91,7 @@ class ApiController extends Api
     )]
     public function createForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::team($request);
-
-        $jwt = new \Auth\Jwt($request);
-        $jwt->withResource($resource);
-
-        $entity = new Entity(
-            [
-                'resource'     => \Auth\Acl::RESOURCE_TEAMS,
-                'resource_id'  => $resource->getId(),
-                'jwt'          => $jwt->get()->toString()
-            ]
-        );
-
-        try {
-            $mapper = new Mapper($this->getModule('db'));
-            $newEntity = $mapper->save($entity);
-        } catch (\PDOException $e) {
-
-            trigger_error($e->getMessage());
-
-            if ($e->getCode() === '23000') {
-                $this->getModule('logger')->error($e->getMessage());
-                throw new Exception\Unprocessable("Token {$entity->getResource()}/{$entity->getResourceId()} already exists");
-            }
-
-            throw $e;
-        }
-
-        $response->getBody()->write((string) json_encode($newEntity->toLink(\Core\Request::baseUrl($request))));
-        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+        return $this->create($request, $response, self::team($request));
     }
 
     /**
@@ -158,10 +123,204 @@ class ApiController extends Api
     )]
     public function revokeForTeam(Request $request, Response $response, array $args): Response
     {
-        $resource = self::team($request);
+        return $this->revoke($response, self::team($request));
+    }
 
+    /**
+     * Get the token for a department
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     */
+    #[OA\Get(
+        path: '/api/organizations/{id}/token',
+        operationId: 'getOrganizationChartLink',
+        summary: "Get a department's public chart link",
+        tags: ['Organizations'],
+        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 200, description: 'Its chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
+    public function getForOrganization(Request $request, Response $response, array $args): Response
+    {
+        return $this->read($request, $response, self::organization($request));
+    }
+
+    /**
+     * Create a token for a department: by an owner of all its teams
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\Forbidden
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     * @throws Exception\Unprocessable
+     */
+    #[OA\Post(
+        path: '/api/organizations/{id}/token',
+        operationId: 'createOrganizationChartLink',
+        summary: "Publish a department's chart link",
+        description: "Anyone with the link sees its morale chart, without signing in, as its owner does (the small numbers hidden; a team's votes known, the others' may be worked out by subtracting them). Only an owner of every team of the department publishes it; the link works while they are theirs (else 403)",
+        tags: ['Organizations'],
+        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 201, description: 'The chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, description: 'Not this department, or a team of it not yours', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OA\Response(response: 422, description: 'Published already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+        ],
+    )]
+    public function createForOrganization(Request $request, Response $response, array $args): Response
+    {
+        $organization = self::organization($request);
+
+        $notOwned = (new \OrganizationsTeams\Mapper($this->getModule('db')))
+            ->getTeamsNotOwnedBy($organization->getId(), (int) $request->getAttribute('loggedUserId'));
+        if ($notOwned) {
+            throw new Exception\Forbidden('Only an owner of every team of the department publishes its link; not yours: ' . implode(', ', $notOwned));
+        }
+
+        return $this->create($request, $response, $organization);
+    }
+
+    /**
+     * Revoke the token for a department
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws Exception\NotFound
+     * @throws Exception\Runtime
+     */
+    #[OA\Delete(
+        path: '/api/organizations/{id}/token',
+        operationId: 'revokeOrganizationChartLink',
+        summary: "Revoke a department's chart link",
+        tags: ['Organizations'],
+        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        responses: [
+            new OA\Response(response: 204, description: 'Revoked: the link no longer works'),
+            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
+    public function revokeForOrganization(Request $request, Response $response, array $args): Response
+    {
+        return $this->revoke($response, self::organization($request));
+    }
+
+    /**
+     * The link of a team or a department
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param \Teams\Entity|\Organizations\Entity $resource
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     */
+    private function read(Request $request, Response $response, \Teams\Entity|\Organizations\Entity $resource): Response
+    {
         $mapper = new Mapper($this->getModule('db'));
-        $mapper->deleteByResourceAndId(\Auth\Acl::RESOURCE_TEAMS, $resource->getId());
+        $entity = $resource instanceof \Organizations\Entity
+            ? $mapper->getByOrganization($resource->getId())
+            : $mapper->getByTeam($resource->getId());
+        $link = $entity->toLink(\Core\Request::baseUrl($request));
+        if ($resource instanceof \Organizations\Entity) {
+            //--- Refused while its publisher doesn't own every team (Organizations\ChartController::drawByToken())
+            $link['not_owned_teams'] = array_values((new \OrganizationsTeams\Mapper($this->getModule('db')))
+                ->getTeamsNotOwnedBy($resource->getId(), (int) $entity->getUserId()));
+        }
+        $response->getBody()->write((string) json_encode($link));
+        return $response
+            ->withHeader('Content-Type', 'application/json')
+            ->withStatus(StatusCodeInterface::STATUS_OK);
+    }
+
+    /**
+     * A new link for a team or a department, its publisher kept
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param \Teams\Entity|\Organizations\Entity $resource
+     * @return Response
+     *
+     * @throws Exception\Env
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     * @throws Exception\Unprocessable Published already
+     */
+    private function create(Request $request, Response $response, \Teams\Entity|\Organizations\Entity $resource): Response
+    {
+        $jwt = new \Auth\Jwt($request);
+        $jwt->withResource($resource);
+
+        $entity = new Entity(
+            [
+                'resource'     => $resource->getResourceId(),
+                'resource_id'  => $resource->getId(),
+                'jwt'          => $jwt->get()->toString(),
+                'user_id'      => $request->getAttribute('loggedUserId'),
+            ]
+        );
+
+        try {
+            $mapper = new Mapper($this->getModule('db'));
+            $newEntity = $mapper->save($entity);
+        } catch (\PDOException $e) {
+
+            trigger_error($e->getMessage());
+
+            if ($e->getCode() === '23000') {
+                $this->getModule('logger')->error($e->getMessage());
+                throw new Exception\Unprocessable("Token {$entity->getResource()}/{$entity->getResourceId()} already exists");
+            }
+
+            throw $e;
+        }
+
+        $response->getBody()->write((string) json_encode($newEntity->toLink(\Core\Request::baseUrl($request))));
+        return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * The link of a team or a department revoked
+     *
+     * @param Response $response
+     * @param \Teams\Entity|\Organizations\Entity $resource
+     * @return Response
+     *
+     * @throws Exception\NotFound
+     * @throws Exception\Runtime
+     */
+    private function revoke(Response $response, \Teams\Entity|\Organizations\Entity $resource): Response
+    {
+        (new Mapper($this->getModule('db')))->deleteByResourceAndId($resource->getResourceId(), $resource->getId());
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
@@ -178,6 +337,24 @@ class ApiController extends Api
         $resource = $request->getAttribute('resource');
         if (!$resource instanceof \Teams\Entity) {
             throw new Exception\Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
+        }
+
+        return $resource;
+    }
+
+    /**
+     * The path's department, as loaded and checked by the ACL
+     *
+     * @param Request $request
+     * @return \Organizations\Entity
+     *
+     * @throws Exception\Runtime Not a department
+     */
+    private static function organization(Request $request): \Organizations\Entity
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof \Organizations\Entity) {
+            throw new Exception\Runtime('\Organizations\Entity expected, got ' . get_debug_type($resource));
         }
 
         return $resource;

@@ -245,6 +245,11 @@ class OrganizationTest extends IntegrationTest
 
         //--- No name
         $this->assertEquals(416, $put(['teams' => []])->getStatusCode());
+
+        //--- The chart's file name: a PNG or an SVG
+        $this->assertEquals(416, $put(['name' => self::ORGANIZATION_NAME, 'chart_filename' => '%%NAME%% Happiness.jpg'])->getStatusCode());
+        $this->assertEquals(416, $put(['name' => self::ORGANIZATION_NAME, 'chart_filename' => 'Happiness'])->getStatusCode());
+        $this->assertEquals(StatusCodeInterface::STATUS_OK, $put(['name' => self::ORGANIZATION_NAME, 'chart_filename' => '%%NAME%% Happiness.svg'])->getStatusCode());
     }
 
     /**

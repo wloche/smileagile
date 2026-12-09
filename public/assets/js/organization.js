@@ -29,6 +29,11 @@ class Organization {
             }
         });
 
+        //--- The chart's file name: a PNG or an SVG
+        $('.input[data-handler="imageFilename"]').on("keyup change", function () {
+            new Organization().toggleValidateElement($(this), "imageFilename");
+        });
+
         $("#button-submit").click(
             function () {
                 new Organization().submit();
@@ -72,6 +77,7 @@ class Organization {
     }
 
     submit() {
+        $('.input[data-handler="imageFilename"]').trigger("change");
         if (!this.isFormValid()) {
             return;
         }
@@ -144,11 +150,20 @@ class Organization {
         return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
     }
 
+    // Its extension only, as the API checks it (any letter before: the download cleans the name); empty, a PNG
+    isValidImageFilename(filename) {
+        const name = filename.trim();
+        return name === "" || /\.(png|svg)$/.test(name);
+    }
+
     toggleValidateElement(elt, handler) {
         let bl = true;
         switch (handler) {
             case 'email':
                 bl = this.isValidEmail(elt.val());
+                break;
+            case 'imageFilename':
+                bl = this.isValidImageFilename(elt.val());
                 break;
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();
@@ -177,10 +192,7 @@ class Organization {
 
     toggleValidElement(elt, isValid) {
         const eltHelp = elt.parents(".field").find(".help.invalid");
-        if (!elt.val()) {
-            //--- Empty value
-            eltHelp.hide();
-        } else if (isValid) {
+        if (isValid) {
             eltHelp.hide();
             elt.removeClass("is-danger");
         } else {

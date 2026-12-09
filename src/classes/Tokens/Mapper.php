@@ -36,6 +36,22 @@ class Mapper extends \Core\Mapper
     }
 
     /**
+     * Get a token by department
+     *
+     * @param int $organizationId
+     *
+     * @return Entity
+     *
+     * @throws Exception\NotFound
+     * @throws Exception\Range
+     * @throws Exception\Runtime
+     */
+    public function getByOrganization(int $organizationId): Entity
+    {
+        return $this->getByResourceAndId(\Auth\Acl::RESOURCE_ORGANIZATIONS, $organizationId);
+    }
+
+    /**
      * Get a token by a resource
      *
      * @param string $resource
@@ -81,8 +97,8 @@ class Mapper extends \Core\Mapper
         $entity = clone $token;
 
         $sql = 'insert into token
-            (resource, team_id, organization_id, jwt) values
-            (:resource, :team_id, :organization_id, :jwt)';
+            (resource, team_id, organization_id, user_id, jwt) values
+            (:resource, :team_id, :organization_id, :user_id, :jwt)';
 
         $data = [
           'resource' => $entity->getResource(),
@@ -94,6 +110,7 @@ class Mapper extends \Core\Mapper
               ($entity->getResource() === \Auth\Acl::RESOURCE_ORGANIZATIONS)
                   ? $entity->getResourceId()
                   : null,
+          'user_id' => $entity->getUserId(),
           'jwt' => $entity->getJwt(),
         ];
         $stmt = $this->db->prepare($sql);

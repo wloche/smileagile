@@ -1,9 +1,10 @@
 /**
- * A team's chart shared as a public link, on its morale page: published, copied, renewed, revoked
- * (/api/teams/{id}/token). Loaded when the panel opens: a team has one link or none (404). The link works for about
- * 6 months: its expiry shown, a warning a month before; renewing replaces it (revoked, then published again).
- *
- * @namespace Teams
+ * A team's or a department's chart shared as a public link, on its morale page (chart-link.html): published, copied,
+ * renewed, revoked (its API in data-api, f.e. /api/teams/{id}/token). Loaded when the panel opens: one link or none
+ * (404). The link works for about 6 months: its expiry shown, a warning a month before; renewing replaces it (revoked,
+ * then published again). A department's: published by an owner of all its teams only (else the Share button greyed,
+ * or, a link published, Publish and Renew left out), refused once its publisher no longer owns them all
+ * (not_owned_teams: said why).
  */
 
 /** A link expiring within these days: a warning, Renew put forward */
@@ -18,7 +19,7 @@ class ChartLink {
         if (!this.panel.length) {
             return;
         }
-        this.url = "/api/teams/" + encodeURIComponent(this.panel.attr("data-team")) + "/token";
+        this.url = this.panel.attr("data-api");
         this.loaded = false;
 
         $("#chart-link-toggle").click(function () {
@@ -102,6 +103,10 @@ class ChartLink {
         }
         this.show("published");
         $("#chart-link-url").val(link.url);
+
+        const refused = link.not_owned_teams || [];
+        $("#chart-link-refused").text(refused.length ? this.label("refused").replace("%s", refused.join(", ")) : "")
+            .toggleClass("is-hidden", !refused.length);
 
         const expires = new Date(link.expires_on);
         const now = new Date();

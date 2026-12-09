@@ -38,6 +38,17 @@ class Routes extends Abstracts
         $group->delete('/teams/{id:[0-9]+}/token', ApiController::class . ':revokeForTeam')
             ->setArgument('permission', 'teams.canUpdateOwn');
 
+        /* @uses ApiController::getForOrganization() */
+        $group->get('/organizations/{id:[0-9]+}/token', ApiController::class . ':getForOrganization')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
+
+        /* @uses ApiController::createForOrganization() */
+        $group->post('/organizations/{id:[0-9]+}/token', ApiController::class . ':createForOrganization')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
+
+        /* @uses ApiController::revokeForOrganization() */
+        $group->delete('/organizations/{id:[0-9]+}/token', ApiController::class . ':revokeForOrganization')
+            ->setArgument('permission', 'organizations.canUpdateOwn');
     }
 
 }

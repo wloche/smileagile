@@ -20,7 +20,8 @@ use Tests\Core\IntegrationTest;
  *
  * The organizations' cards and morale page: their periods as dates, a big team shown, a small one hidden, and the
  * hidden numbers never sent to the browser; with teams the viewer doesn't own, the hidden numbers not revealed by the
- * viewer's own teams (the page, the AI assistants' overview), nor by removing a team
+ * viewer's own teams (the page, the AI assistants' overview), nor by removing a team; its chart shared as a public link
+ * by an owner of every team only
  *
  * @package Tests\IntegrationTests
  */
@@ -42,6 +43,7 @@ class OrganizationsPagesTest extends IntegrationTest
     public static function deleteFixtures(): void
     {
         $db = Env::getDb();
+        $db->exec("DELETE t FROM token t JOIN organization o ON o.organization_id = t.organization_id WHERE o.name LIKE '" . self::PREFIX . "%'");
         $db->exec("DELETE ot FROM organization_team ot JOIN organization o ON o.organization_id = ot.organization_id WHERE o.name LIKE '" . self::PREFIX . "%'");
         $db->exec("DELETE FROM organization WHERE name LIKE '" . self::PREFIX . "%'");
         $db->exec("DELETE v FROM vote v JOIN survey s ON s.survey_id = v.survey_id JOIN team t ON t.team_id = s.team_id WHERE t.name LIKE '" . self::PREFIX . "%'");
@@ -159,6 +161,8 @@ class OrganizationsPagesTest extends IntegrationTest
     public function theChartIsDatedAndUsesTheOrganizationsDayShift(): void
     {
         $organizationId = $this->organization();
+        Env::getDb()->prepare('UPDATE organization SET chart_filename = :name WHERE organization_id = :id')
+            ->execute(['name' => '%%NAME%%.svg', 'id' => $organizationId]);
 
         $response = $this->getHttp()->get("/views/organizations/$organizationId/chart?lang=en&nb_periods=4");
         $this->assertSame(200, $response->getStatusCode());
@@ -167,7 +171,7 @@ class OrganizationsPagesTest extends IntegrationTest
     }
 
     /**
-     * The department's chart: an SVG, its file name cleaned and with its extension
+     * The department's chart: a PNG by default (its file name's), its file name cleaned and with its extension
      */
     #[Test]
     public function theChartsFilenameIsCleaned(): void
@@ -175,15 +179,33 @@ class OrganizationsPagesTest extends IntegrationTest
         $organizationId = $this->organization();
 
         foreach ([
-            'a";x=y.png'         => 'inline; filename="axy.svg"',
-            "a\nb"               => 'inline; filename="a-b.svg"',
-            'Mythical Créatures' => "inline; filename=\"Mythical-Cr_atures.svg\"; filename*=UTF-8''Mythical-Cr%C3%A9atures.svg",
-            ''                   => 'inline; filename="happiness.svg"',
+            'a";x=y.svg'         => 'inline; filename="axy.png"',
+            "a\nb"               => 'inline; filename="a-b.png"',
+            'Mythical Créatures' => "inline; filename=\"Mythical-Cr_atures.png\"; filename*=UTF-8''Mythical-Cr%C3%A9atures.png",
+            ''                   => 'inline; filename="happiness.png"',
         ] as $filename => $expected) {
             $response = $this->getHttp()->get("/views/organizations/$organizationId/chart?filename=" . rawurlencode((string) $filename), ['http_errors' => false]);
             $this->assertSame(200, $response->getStatusCode(), (string) $filename);
-            $this->assertSame('image/svg+xml', $response->getHeaderLine('Content-Type'));
+            $this->assertSame('image/png', $response->getHeaderLine('Content-Type'));
             $this->assertSame($expected, $response->getHeaderLine('Content-Disposition'), (string) $filename);
+        }
+    }
+
+    /**
+     * The department's chart in its file name's format, as a team's: PNG or SVG
+     */
+    #[Test]
+    public function theChartsFormatIsItsFilenames(): void
+    {
+        $organizationId = $this->organization();
+
+        foreach (['%%NAME%% Happiness.png' => 'image/png', '%%NAME%% Happiness.svg' => 'image/svg+xml', '' => 'image/png'] as $name => $type) {
+            Env::getDb()->prepare('UPDATE organization SET chart_filename = :name WHERE organization_id = :id')
+                ->execute(['name' => $name, 'id' => $organizationId]);
+
+            $response = $this->getHttp()->get("/views/organizations/$organizationId/chart");
+            $this->assertSame($type, $response->getHeaderLine('Content-Type'), $name);
+            $this->assertSame($type === 'image/png' ? "\x89PNG" : '<?xm', substr((string) $response->getBody(), 0, 4), $name);
         }
     }
 
@@ -378,6 +400,110 @@ class OrganizationsPagesTest extends IntegrationTest
         $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
         $this->assertSame([$mine], $this->teamsOf($organizationId));
         $this->assertNotContains($theirs, $this->teamsOf($organizationId));
+    }
+
+    /**
+     * A department's public link: published by its owner (every team theirs), drawn with no viewer even signed in (the
+     * owner's chart), not cached; revoked, refused at once
+     */
+    #[Test]
+    public function theDepartmentsLinkIsPublishedThenRevoked(): void
+    {
+        $organizationId = $this->organization();
+        $api = "/api/organizations/$organizationId/token";
+
+        $this->assertSame(404, $this->getHttp()->get($api, ['http_errors' => false])->getStatusCode(), 'None yet');
+        $this->assertStringContainsString('aria-controls="chart-link"', $this->sharePanelButton($organizationId), 'Shared by its owner');
+
+        $created = $this->getHttp()->post($api, ['http_errors' => false]);
+        $this->assertSame(201, $created->getStatusCode(), (string) $created->getBody());
+        $link = json_decode((string) $created->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('organizations', $link['resource']);
+        $this->assertStringContainsString("/views/organizations/$organizationId/chart/token/", $link['url']);
+        $this->assertNotEmpty($link['expires_on']);
+        $this->assertArrayNotHasKey('user_id', $link, 'Its publisher not exposed');
+
+        $read = json_decode((string) $this->getHttp()->get($api)->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame($link['url'], $read['url']);
+        $this->assertSame([], $read['not_owned_teams']);
+
+        //--- Anyone: the owner's chart (every team theirs: the same hiding), not cached; signed in, the same
+        $public = $this->publicChart($link['url']);
+        $this->assertSame(200, $public->getStatusCode());
+        $this->assertSame('image/png', $public->getHeaderLine('Content-Type'));
+        $this->assertSame(\Auth\CacheControl::NO_CACHE, $public->getHeaderLine('Cache-Control'));
+        $owners = (string) $this->getHttp()->get("/views/organizations/$organizationId/chart")->getBody();
+        $this->assertSame($owners, (string) $public->getBody(), "The owner's chart");
+        $this->assertSame($owners, (string) $this->getHttp()->get((string) parse_url($link['url'], PHP_URL_PATH))->getBody(), 'Signed in: the same');
+
+        $this->assertSame(204, $this->getHttp()->delete($api)->getStatusCode());
+        $this->assertSame(403, $this->publicChart($link['url'])->getStatusCode(), 'Revoked: refused at once');
+        $this->assertSame(404, $this->getHttp()->get($api, ['http_errors' => false])->getStatusCode());
+    }
+
+    /**
+     * A department's link: published by an owner of every team only (the Share button greyed, the others named); once a
+     * team isn't its publisher's, refused, the panel saying why, the button kept to revoke it
+     */
+    #[Test]
+    public function onlyAnOwnerOfEveryTeamSharesTheDepartment(): void
+    {
+        [$organizationId, , $theirs] = $this->mixedOrganization();
+        $api = "/api/organizations/$organizationId/token";
+        $db = Env::getDb();
+
+        $this->withTemporaryRoles(self::USER_2, [\Auth\Acl::ROLE_ORGANIZATIONS_OWNER], function () use ($organizationId, $api, $theirs, $db): void {
+            //--- "theirs" is user #1's: refused, the button greyed with the reason
+            $refused = $this->getHttp()->post($api, ['http_errors' => false]);
+            $this->assertSame(403, $refused->getStatusCode());
+            $this->assertStringContainsString(self::PREFIX . 'theirs', (string) $refused->getBody());
+            $button = $this->sharePanelButton($organizationId);
+            $this->assertStringContainsString('disabled', $button);
+            $this->assertStringContainsString(self::PREFIX . 'theirs', $button, 'Why');
+
+            //--- Theirs too: published
+            $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user, 'teams', :team)")
+                ->execute(['user' => self::USER_2, 'team' => $theirs]);
+            $created = $this->getHttp()->post($api, ['http_errors' => false]);
+            $this->assertSame(201, $created->getStatusCode(), (string) $created->getBody());
+            $url = json_decode((string) $created->getBody(), true, 512, JSON_THROW_ON_ERROR)['url'];
+            $this->assertSame(200, $this->publicChart($url)->getStatusCode());
+
+            //--- No longer theirs: the link refused, the panel says why, the button open to revoke it
+            $db->prepare("DELETE FROM ownership WHERE user_id = :user AND resource = 'teams' AND team_id = :team")
+                ->execute(['user' => self::USER_2, 'team' => $theirs]);
+            $this->assertSame(403, $this->publicChart($url)->getStatusCode());
+            $read = json_decode((string) $this->getHttp()->get($api)->getBody(), true, 512, JSON_THROW_ON_ERROR);
+            $this->assertSame([self::PREFIX . 'theirs'], $read['not_owned_teams']);
+            $this->assertStringNotContainsString('disabled', $this->sharePanelButton($organizationId), 'Open, to revoke it');
+            $this->assertSame(204, $this->getHttp()->delete($api)->getStatusCode());
+        });
+    }
+
+    /**
+     * The morale page's "Share the chart" button
+     *
+     * @param int $organizationId
+     * @return string Its HTML, after the Download button: with a greyed one's reason
+     */
+    private function sharePanelButton(int $organizationId): string
+    {
+        $html = (string) $this->getHttp()->get("/views/organizations/$organizationId/morale?lang=en")->getBody();
+        $this->assertStringContainsString('id="chart-link-toggle"', $html, 'A Share button');
+        $from = (int) strpos($html, 'id="morale-download"');
+
+        return substr($html, $from, (int) strpos($html, 'id="chart-link"', $from) - $from);
+    }
+
+    /**
+     * A public link opened without signing in
+     *
+     * @param string $url
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    private function publicChart(string $url): \Psr\Http\Message\ResponseInterface
+    {
+        return (new \GuzzleHttp\Client(['http_errors' => false, 'allow_redirects' => false]))->get($url);
     }
 
     /**

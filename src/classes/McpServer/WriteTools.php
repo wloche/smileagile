@@ -236,6 +236,7 @@ class WriteTools
                 'resource'    => \Auth\Acl::RESOURCE_TEAMS,
                 'resource_id' => $teamId,
                 'jwt'         => $jwt,
+                'user_id'     => $this->access->getUserId(),
             ]));
             $created = true;
             $this->log('create_chart_link', null, $teamId);
