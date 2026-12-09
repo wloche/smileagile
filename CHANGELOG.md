@@ -16,8 +16,17 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.13.x] - 2026-12-08
+Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
+
+### Added
+- [#850]: Morale page: the chart shared as a public link, published, copied, renewed and revoked from the page, its expiry shown (a warning a month before); the API's link gives its `url` and `expires_on`; the public chart no longer kept a day in a cache: a revoked link stops at once | enhancement, UI, teams, chart
+
+### Changed
+- [#114]: Code: the surveys' and the votes' controllers derive `Core\Controller\Api`, the charts' `Core\Controller\Views`; the protocol endpoints at the root (health, OpenAPI, MCP, OAuth) stay on `Core\Controller` | enhancement, refactoring
+
 ## [1.12.x] - 2026-12-08
-Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98), [V1.12.2](https://github.com/wloche/smileagile/milestone/100)
+Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12.1](https://github.com/wloche/smileagile/milestone/98)
 > - [#1084]: Epic: Exposing Skills and Prompts via MCP
 > - [#1334]: Epic: the Git repository public
 
@@ -27,7 +36,6 @@ Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12
 - [#1333]: Skills: `organization-retrospective-scripting`, a department's cross-team retrospective: the signals its teams share apart from each team's own, never ranking them; the comments of the teams the user owns only | enhancement, Skills, organization
 - [#1341]: MCP: a survey's `date` in `list_surveys`, `get_morale_trend` and `get_comment_history`: its start, else its creation day, the one placing it in a department's periods; `organization-retrospective-scripting` places each sprint by it | enhancement, MCP, Skills
 - [#1354]: Repository: `SECURITY.md`, how to report a vulnerability (the security email, GitHub's private reporting) | security, DevOps
-- [#850]: Morale page: the chart shared as a public link, published, copied, renewed and revoked from the page, its expiry shown (a warning a month before); the API's link gives its `url` and `expires_on`; the public chart no longer kept a day in a cache: a revoked link stops at once | enhancement, UI, teams, chart
 
 ### Changed
 - [#78]: **Breaking:** API: the changes no longer answer `201 Created`: `200` with the record (a survey's, an ownership's, a user's `PATCH`, the maintenance switch), `204` without (sign-out, password reset) | bug, API
@@ -38,7 +46,6 @@ Milestones: [V1.12.0](https://github.com/wloche/smileagile/milestone/97), [V1.12
 - [#1348]: Tests: the one-time tests of the database upgrades 19 and 28 removed, both live in production | refactoring, testing
 - [#1356]: Repository: the default branch renamed `main` (was `master`), the tests run on it | DevOps
 - [#1358]: Repository: renamed `smileagile` (was `team_happiness_service`), the links on the new address | DevOps
-- [#114]: Code: the surveys' and the votes' controllers derive `Core\Controller\Api`, the charts' `Core\Controller\Views`; the protocol endpoints at the root (health, OpenAPI, MCP, OAuth) stay on `Core\Controller` | enhancement, refactoring
 
 ### Fixed
 - [#982]: Accounts: the unused `user.api_key` column dropped, its index, a copy of the uuid's, too | bug, refactoring, users
