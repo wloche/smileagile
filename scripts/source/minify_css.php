@@ -2,7 +2,8 @@
 /**
  * Minify the CSS
  *
- * @uses https://github.com/yui/yuicompressor/releases
+ * @uses \Scripts\YuiCompressor
+ * @link https://github.com/yui/yuicompressor/releases YUI Compressor
  *
  * @package Tools
  */

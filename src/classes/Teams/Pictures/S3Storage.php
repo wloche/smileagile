@@ -19,7 +19,8 @@ use Aws\S3\S3Client;
  * too, and its size (no file to read it from), f.e. `media/teams/0f3a…c4-1200x630.jpg`. Never changed once written:
  * cached for a year.
  *
- * @see aws-deployment.md: the bucket, CloudFront's origin and behavior, the role's policy
+ * @see https://github.com/wloche/smileagile/blob/main/aws-deployment.md#10-team-pictures-in-s3 The bucket, CloudFront's
+ *      origin and behavior, the role's policy
  *
  * @package Teams\Pictures
  */
