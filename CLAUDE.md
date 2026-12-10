@@ -20,7 +20,7 @@ The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`)
 | What | Command |
 |-|-|
 | Tests | `docker exec -w /var/www/src smileagile-web-dev ./vendor/bin/phpunit --no-coverage` |
-| Static analysis | `docker exec -w /var/www/src smileagile-web-dev composer phpstan` (level 6, `phpstan-baseline.neon`: only a new error fails; also in CI) |
+| Static analysis | `docker exec -w /var/www/src smileagile-web-dev composer phpstan` (level 6, the deprecation rules; `phpstan-baseline.neon`: the deprecated uses left, only a new error fails; also in CI) |
 | CSS (after a `.scss` change) | `cd scripts/mybulma && npm run css-build && npm run min-css-build` |
 | Translations' templates | `docker exec -w /var/www/src smileagile-web-dev ./scripts/source/i18n.sh` (`happiness.pot`, `vote.pot`) |
 | A `.po` compiled | `msgfmt -o src/locale/fr/LC_MESSAGES/happiness.mo src/locale/fr/LC_MESSAGES/happiness.po` (no `-c`: old warnings) |

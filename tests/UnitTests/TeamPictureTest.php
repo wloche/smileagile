@@ -105,7 +105,7 @@ class TeamPictureTest extends UnitTest
     public function aSmallerPictureIsRefusedNotResized(): void
     {
         $this->expectException(Unprocessable::class);
-        $this->expectExceptionMessage('The picture must be 1200×630 px at least, not 1000×500');
+        $this->expectExceptionMessageIs('The picture must be 1200×630 px at least, not 1000×500');
 
         Picture::check($this->image(1000, 500));
     }
@@ -114,7 +114,7 @@ class TeamPictureTest extends UnitTest
     public function aPictureTooShortIsRefused(): void
     {
         $this->expectException(Unprocessable::class);
-        $this->expectExceptionMessage('not 1600×600');
+        $this->expectExceptionMessageIsOrContains('not 1600×600');
 
         Picture::check($this->image(1600, 600));
     }
@@ -123,7 +123,7 @@ class TeamPictureTest extends UnitTest
     public function anotherTypeIsRefused(): void
     {
         $this->expectException(Unprocessable::class);
-        $this->expectExceptionMessage('The picture must be a JPEG or a PNG');
+        $this->expectExceptionMessageIs('The picture must be a JPEG or a PNG');
 
         Picture::check($this->image(1200, 630, 'gif'));
     }
@@ -136,7 +136,7 @@ class TeamPictureTest extends UnitTest
         file_put_contents($path, str_repeat('x', Picture::MAX_BYTES + 1));
 
         $this->expectException(Unprocessable::class);
-        $this->expectExceptionMessage('The picture weighs more than 5 MB');
+        $this->expectExceptionMessageIs('The picture weighs more than 5 MB');
 
         Picture::check($path);
     }
