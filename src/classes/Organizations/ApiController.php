@@ -20,7 +20,7 @@ use Core\Exception\BadRequest;
 use Core\Exception\NotImplemented;
 use Core\Exception\Conflict;
 use Core\Exception\Runtime;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -42,14 +42,14 @@ class ApiController extends \Core\Controller\Api
      * @return Response
      * @throws Range
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/organizations',
         operationId: 'listDepartments',
         summary: 'List your departments',
         tags: ['Departments'],
         responses: [
-            new OA\Response(response: 200, description: 'Your departments', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Department'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 200, description: 'Your departments', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Department'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
         ],
     )]
     public function getAll(Request $request, Response $response): Response
@@ -69,17 +69,17 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/organizations/{id}',
         operationId: 'getDepartment',
         summary: 'Get a department',
         tags: ['Departments'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'The department', content: new OA\JsonContent(ref: '#/components/schemas/Department')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The department', content: new OAS\MediaType\Json(ref: '#/components/schemas/Department')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getOne(Request $request, Response $response): Response
@@ -107,20 +107,20 @@ class ApiController extends \Core\Controller\Api
      * @throws Forbidden A team not the user's
      * @throws NotImplemented
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/organizations',
         operationId: 'createDepartment',
         summary: 'Create a department',
         description: 'With your teams; you become its owner',
         tags: ['Departments'],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/DepartmentInput')),
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/DepartmentInput')),
         responses: [
-            new OA\Response(response: 201, description: 'The department created', content: new OA\JsonContent(ref: '#/components/schemas/Department')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, description: 'A team not yours', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 409, description: 'A department with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 201, description: 'The department created', content: new OAS\MediaType\Json(ref: '#/components/schemas/Department')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, description: 'A team not yours', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 409, description: 'A department with this name exists', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -182,22 +182,22 @@ class ApiController extends \Core\Controller\Api
      * @throws Range
      * @throws Forbidden A team neither the user's nor attached already, or a team removed the user can't read
      */
-    #[OA\Put(
+    #[OAS\Operation\Put(
         path: '/api/organizations/{id}',
         operationId: 'updateDepartment',
         summary: 'Update a department and its teams',
         description: "Its teams replaced by `teams`: yours, or attached already; a team that isn't yours can't be removed (an administrator removes it)",
         tags: ['Departments'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/DepartmentInput')),
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/DepartmentInput')),
         responses: [
-            new OA\Response(response: 200, description: 'The department updated', content: new OA\JsonContent(ref: '#/components/schemas/Department')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, description: "Not this department, a team not yours added, or one removed", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'A department with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 200, description: 'The department updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Department')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, description: "Not this department, a team not yours added, or one removed", content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'A department with this name exists', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
         ],
     )]
     public function update(Request $request, Response $response, array $args): Response
@@ -301,17 +301,17 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequest
      * @throws Range
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/organizations/{id}/teams',
         operationId: 'listDepartmentTeams',
         summary: "List a department's teams",
         tags: ['Departments'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'Its teams', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/DepartmentTeam'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'Its teams', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/DepartmentTeam'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getTeams(Request $request, Response $response): Response
@@ -342,21 +342,21 @@ class ApiController extends \Core\Controller\Api
      * @throws Range
      * @throws Forbidden
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/organizations/{id}/teams',
         operationId: 'addDepartmentTeam',
         summary: 'Add one of your teams to a department',
         tags: ['Departments'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/DepartmentTeam')),
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/DepartmentTeam')),
         responses: [
-            new OA\Response(response: 201, description: 'The team added', content: new OA\JsonContent(ref: '#/components/schemas/DepartmentTeam')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, description: "Not this department, or a team not yours", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'In the department already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, description: 'An unknown team', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 201, description: 'The team added', content: new OAS\MediaType\Json(ref: '#/components/schemas/DepartmentTeam')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, description: "Not this department, or a team not yours", content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'In the department already', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, description: 'An unknown team', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function addTeam(Request $request, Response $response, array $args): Response
@@ -423,19 +423,19 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws Range|Conflict
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/organizations/{id}',
         operationId: 'deleteDepartment',
         summary: 'Delete a department',
         description: 'Not in production (`403`)',
         tags: ['Departments'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, ref: '#/components/responses/Conflict'),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, ref: '#/components/responses/Conflict'),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response

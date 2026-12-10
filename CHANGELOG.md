@@ -27,6 +27,7 @@ Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14
 - [#1288]: Code documentation: phpDocumentor's settings in a config file, the AI assistants' worktrees left out | documentation, question
 - [#889]: Code: the routes' permissions no longer set with Slim's deprecated route arguments | enhancement, refactoring, DevOps
 - [#1368]: Code: the deprecated PHP calls replaced; static analysis reports any new one | refactoring, testing
+- [#1369]: API: its description generated with swagger-php's new attributes, the same as before | documentation, refactoring, API
 
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
@@ -1148,6 +1149,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
 [#1368]: https://github.com/wloche/smileagile/issues/1368
+[#1369]: https://github.com/wloche/smileagile/issues/1369
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356

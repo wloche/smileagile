@@ -11,19 +11,19 @@ namespace OrganizationsTeams;
 
 use \Core\Exception\Range;
 use Core\Exception\Runtime;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package OrganizationsTeams
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'DepartmentTeam',
     required: ['organization_id', 'team_id'],
     properties: [
-        new OA\Property(property: 'organization_id', type: 'integer'),
-        new OA\Property(property: 'team_id', type: 'integer'),
+        new OAS\Property(property: 'organization_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
     ],
 )]
 class Entity extends \Core\DatabaseEntity

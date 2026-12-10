@@ -44,4 +44,4 @@ if ($logger->warnings !== []) {
 
 file_put_contents("$folder/openapi.yaml", $openapi->toYaml());
 file_put_contents("$folder/openapi.json", $openapi->toJson(JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
-echo "OpenAPI {$openapi->info->version}, server $server: $folder/openapi.yaml, $folder/openapi.json\n";
+echo "OpenAPI {$openapi->toArray()['info']['version']}, server $server: $folder/openapi.yaml, $folder/openapi.json\n";

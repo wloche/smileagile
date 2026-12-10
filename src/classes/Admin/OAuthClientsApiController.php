@@ -14,9 +14,9 @@ use Core\Exception\NotFound;
 use Fig\Http\Message\StatusCodeInterface;
 use OAuth\Controller as OAuthController;
 use OAuth\Repositories\ClientRepository;
-use OpenApi\Attributes as OA;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
+use OpenApi\Spec as OAS;
 
 /**
  * Class OAuthClientsApiController
@@ -28,30 +28,30 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  *
  * @package Admin
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'OAuthClient',
     description: 'A confidential OAuth client: never its secret',
     required: ['client_id', 'name', 'redirect_uris', 'created_on', 'consents'],
     properties: [
-        new OA\Property(property: 'client_id', type: 'string', pattern: '^[0-9a-f]{32}$'),
-        new OA\Property(property: 'name', type: 'string', example: 'Gemini Enterprise, Acme'),
-        new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string')),
-        new OA\Property(property: 'secret_created_on', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'created_on', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'created_by', type: ['string', 'null'], description: 'The administrator who created it'),
-        new OA\Property(property: 'consents', type: 'integer', description: 'Its users connected'),
-        new OA\Property(property: 'last_used_on', ref: '#/components/schemas/Timestamp'),
+        new OAS\Property(property: 'client_id', schema: new OAS\Schema(type: 'string', pattern: '^[0-9a-f]{32}$')),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', example: 'Gemini Enterprise, Acme')),
+        new OAS\Property(property: 'redirect_uris', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'string'))),
+        new OAS\Property(property: 'secret_created_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'created_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'created_by', schema: new OAS\Schema(type: ['string', 'null'], description: 'The administrator who created it')),
+        new OAS\Property(property: 'consents', schema: new OAS\Schema(type: 'integer', description: 'Its users connected')),
+        new OAS\Property(property: 'last_used_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'OAuthClientSecret',
     description: 'A confidential client\'s ID and secret: the secret shown this once',
     required: ['client_id', 'client_secret'],
     properties: [
-        new OA\Property(property: 'client_id', type: 'string', pattern: '^[0-9a-f]{32}$'),
-        new OA\Property(property: 'client_secret', type: 'string', pattern: '^[0-9a-f]{64}$'),
-        new OA\Property(property: 'name', type: 'string'),
-        new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string')),
+        new OAS\Property(property: 'client_id', schema: new OAS\Schema(type: 'string', pattern: '^[0-9a-f]{32}$')),
+        new OAS\Property(property: 'client_secret', schema: new OAS\Schema(type: 'string', pattern: '^[0-9a-f]{64}$')),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'redirect_uris', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'string'))),
     ],
 )]
 class OAuthClientsApiController extends \Core\Controller\Api
@@ -66,16 +66,16 @@ class OAuthClientsApiController extends \Core\Controller\Api
      *
      * @return Response
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/admin/oauth-clients',
         operationId: 'listOAuthClients',
         summary: 'List the confidential OAuth clients',
         description: 'The clients created by an administrator (f.e. Gemini Enterprise\'s), never their secret: their users connected, their last use',
         tags: ['Administration'],
         responses: [
-            new OA\Response(response: 200, description: 'The clients', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/OAuthClient'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 200, description: 'The clients', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/OAuthClient'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function getAll(Request $request, Response $response, array $args): Response
@@ -97,24 +97,24 @@ class OAuthClientsApiController extends \Core\Controller\Api
      * @throws BadRequest A name or a redirect URI refused
      * @throws \Random\RandomException
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/admin/oauth-clients',
         operationId: 'createOAuthClient',
         summary: 'Create a confidential OAuth client',
         description: 'Its client ID and secret, for the AI assistant\'s administrator: the secret in this response only',
         tags: ['Administration'],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             required: ['name', 'redirect_uris'],
             properties: [
-                new OA\Property(property: 'name', type: 'string', maxLength: OAuthController::MAX_NAME_LENGTH, example: 'Gemini Enterprise, Acme'),
-                new OA\Property(property: 'redirect_uris', type: 'array', items: new OA\Items(type: 'string'), maxItems: OAuthController::MAX_REDIRECT_URIS, example: ['https://vertexaisearch.cloud.google.com/oauth-redirect']),
+                new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', maxLength: OAuthController::MAX_NAME_LENGTH, example: 'Gemini Enterprise, Acme')),
+                new OAS\Property(property: 'redirect_uris', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'string'), maxItems: OAuthController::MAX_REDIRECT_URIS, example: ['https://vertexaisearch.cloud.google.com/oauth-redirect'])),
             ],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The client, its secret included', content: new OA\JsonContent(ref: '#/components/schemas/OAuthClientSecret')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 201, description: 'The client, its secret included', content: new OAS\MediaType\Json(ref: '#/components/schemas/OAuthClientSecret')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -154,18 +154,18 @@ class OAuthClientsApiController extends \Core\Controller\Api
      * @throws NotFound Not a confidential client
      * @throws \Random\RandomException
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/admin/oauth-clients/{client_id}/secret',
         operationId: 'rotateOAuthClientSecret',
         summary: "Rotate a confidential OAuth client's secret",
         description: 'A new secret, in this response only; the previous one refused at once (to enter in the AI assistant), its users still connected',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'client_id', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
+        parameters: [new OAS\Parameter(name: 'client_id', in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
         responses: [
-            new OA\Response(response: 200, description: 'The new secret', content: new OA\JsonContent(ref: '#/components/schemas/OAuthClientSecret')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The new secret', content: new OAS\MediaType\Json(ref: '#/components/schemas/OAuthClientSecret')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function rotateSecret(Request $request, Response $response, array $args): Response
@@ -192,18 +192,18 @@ class OAuthClientsApiController extends \Core\Controller\Api
      *
      * @throws NotFound Not a confidential client
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/admin/oauth-clients/{client_id}',
         operationId: 'deleteOAuthClient',
         summary: 'Delete a confidential OAuth client',
         description: 'Its users disconnected (their connections revoked); the AI assistant can no longer connect with it',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'client_id', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
+        parameters: [new OAS\Parameter(name: 'client_id', in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[0-9a-f]{32}$'))],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response

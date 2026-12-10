@@ -14,7 +14,7 @@ use \Core\Locale;
 
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -35,22 +35,22 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws \Core\Exception\Runtime
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/locales',
         operationId: 'getLocales',
         summary: "The server's languages",
         description: 'The installed locales, and the one a language picks',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'locale', description: 'An `Accept-Language` value', in: 'query', schema: new OA\Schema(type: 'string', example: 'fr-FR'))],
+        parameters: [new OAS\Parameter(name: 'locale', description: 'An `Accept-Language` value', in: 'query', schema: new OAS\Schema(type: 'string', example: 'fr-FR'))],
         responses: [
-            new OA\Response(response: 200, description: 'The locales', content: new OA\JsonContent(properties: [
-                new OA\Property(property: 'installed_locales', type: 'array', items: new OA\Items(type: 'string')),
-                new OA\Property(property: 'requested_locale', type: ['string', 'null']),
-                new OA\Property(property: 'used_locale', type: ['string', 'null']),
-                new OA\Property(property: 'translation', type: 'string', description: 'A word translated, to check'),
+            new OAS\Response(response: 200, description: 'The locales', content: new OAS\MediaType\Json(properties: [
+                new OAS\Property(property: 'installed_locales', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'string'))),
+                new OAS\Property(property: 'requested_locale', schema: new OAS\Schema(type: ['string', 'null'])),
+                new OAS\Property(property: 'used_locale', schema: new OAS\Schema(type: ['string', 'null'])),
+                new OAS\Property(property: 'translation', schema: new OAS\Schema(type: 'string', description: 'A word translated, to check')),
             ])),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function getLocales(Request $request, Response $response, array $args): Response
@@ -90,24 +90,24 @@ class ApiController extends \Core\Controller\Api
      *
      * @return Response The reviewer's state after the reset
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/admin/directory-reviewer/reset',
         operationId: 'resetDirectoryReviewer',
         summary: "Reset the directory reviewer's demo",
         description: "Its copy of the demo department back to the demo's, what the reviewer added gone, the account kept",
         tags: ['Administration'],
         responses: [
-            new OA\Response(response: 200, description: 'The reviewer and its copy', content: new OA\JsonContent(properties: [
-                new OA\Property(property: 'user_id', type: ['integer', 'null']),
-                new OA\Property(property: 'email', type: 'string'),
-                new OA\Property(property: 'connected_on', ref: '#/components/schemas/Timestamp'),
-                new OA\Property(property: 'last_mcp_use', ref: '#/components/schemas/Timestamp'),
-                new OA\Property(property: 'teams', type: 'integer'),
-                new OA\Property(property: 'surveys', type: 'integer'),
-                new OA\Property(property: 'added_surveys', type: 'integer'),
+            new OAS\Response(response: 200, description: 'The reviewer and its copy', content: new OAS\MediaType\Json(properties: [
+                new OAS\Property(property: 'user_id', schema: new OAS\Schema(type: ['integer', 'null'])),
+                new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string')),
+                new OAS\Property(property: 'connected_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+                new OAS\Property(property: 'last_mcp_use', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+                new OAS\Property(property: 'teams', schema: new OAS\Schema(type: 'integer')),
+                new OAS\Property(property: 'surveys', schema: new OAS\Schema(type: 'integer')),
+                new OAS\Property(property: 'added_surveys', schema: new OAS\Schema(type: 'integer')),
             ])),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function resetDirectoryReviewer(Request $request, Response $response, array $args): Response

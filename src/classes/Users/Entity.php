@@ -20,55 +20,55 @@ use DateInterval;
 use DateTime;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Users
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'User',
     required: ['user_id', 'email', 'firstname', 'lastname'],
     properties: [
-        new OA\Property(property: 'user_id', type: 'integer'),
-        new OA\Property(property: 'email', type: 'string', format: 'email'),
-        new OA\Property(property: 'firstname', type: 'string'),
-        new OA\Property(property: 'middlename', type: 'string'),
-        new OA\Property(property: 'lastname', type: 'string'),
-        new OA\Property(property: 'language', type: ['string', 'null'], enum: [...self::LANGUAGES, null]),
-        new OA\Property(property: 'plan', type: 'string', example: 'beta'),
-        new OA\Property(property: 'plan_expires', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'is_email_validated', type: 'integer', enum: [0, 1]),
-        new OA\Property(property: 'is_active', type: 'integer', enum: [0, 1], description: 'Activated by an administrator'),
-        new OA\Property(property: 'is_sharing_teams_with_peers', type: 'integer', enum: [0, 1]),
-        new OA\Property(property: 'is_sharing_teams_across_org', type: 'integer', enum: [0, 1]),
+        new OAS\Property(property: 'user_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string', format: 'email')),
+        new OAS\Property(property: 'firstname', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'middlename', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'lastname', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'language', schema: new OAS\Schema(type: ['string', 'null'], enum: [...self::LANGUAGES, null])),
+        new OAS\Property(property: 'plan', schema: new OAS\Schema(type: 'string', example: 'beta')),
+        new OAS\Property(property: 'plan_expires', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'is_email_validated', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
+        new OAS\Property(property: 'is_active', schema: new OAS\Schema(type: 'integer', enum: [0, 1], description: 'Activated by an administrator')),
+        new OAS\Property(property: 'is_sharing_teams_with_peers', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
+        new OAS\Property(property: 'is_sharing_teams_across_org', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Profile',
     required: ['firstname', 'lastname'],
     properties: [
-        new OA\Property(property: 'firstname', type: 'string'),
-        new OA\Property(property: 'middlename', type: 'string'),
-        new OA\Property(property: 'lastname', type: 'string'),
-        new OA\Property(property: 'language', type: 'string', enum: self::LANGUAGES),
-        new OA\Property(property: 'is_sharing_teams_with_peers', type: 'boolean'),
-        new OA\Property(property: 'is_sharing_teams_across_org', type: 'boolean'),
+        new OAS\Property(property: 'firstname', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'middlename', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'lastname', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'language', schema: new OAS\Schema(type: 'string', enum: self::LANGUAGES)),
+        new OAS\Property(property: 'is_sharing_teams_with_peers', schema: new OAS\Schema(type: 'boolean')),
+        new OAS\Property(property: 'is_sharing_teams_across_org', schema: new OAS\Schema(type: 'boolean')),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Credentials',
     required: ['email', 'password'],
     properties: [
-        new OA\Property(property: 'email', type: 'string', format: 'email'),
-        new OA\Property(property: 'password', type: 'string', format: 'password'),
+        new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string', format: 'email')),
+        new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password')),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'AccountWorkflow',
     description: 'The account not usable yet: its email to validate, or its activation awaited',
-    properties: [new OA\Property(property: 'location', type: 'string', example: '/views/users/account-workflow/9f3c2a7e5b1d4c8a0e6f2b9d7a1c3e5f8b0d')],
+    properties: [new OAS\Property(property: 'location', schema: new OAS\Schema(type: 'string', example: '/views/users/account-workflow/9f3c2a7e5b1d4c8a0e6f2b9d7a1c3e5f8b0d'))],
 )]
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {

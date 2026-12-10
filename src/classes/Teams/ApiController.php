@@ -22,7 +22,7 @@ use Core\Exception\Range;
 
 use Psr\Http\Message\UploadedFileInterface;
 use Fig\Http\Message\StatusCodeInterface;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Controller
@@ -41,15 +41,15 @@ class ApiController extends \Core\Controller\Api
      * @return Response
      * @throws Range
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams',
         operationId: 'listTeams',
         summary: 'List your teams',
         description: 'The teams you own, and the ones shared with you',
         tags: ['Teams'],
         responses: [
-            new OA\Response(response: 200, description: 'Your teams', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Team'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 200, description: 'Your teams', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Team'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
         ],
     )]
     public function getAll(Request $request, Response $response): Response
@@ -82,17 +82,17 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFound
      * @throws Range
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{team_id}',
         operationId: 'getTeam',
         summary: 'Get a team',
         tags: ['Teams'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
         responses: [
-            new OA\Response(response: 200, description: 'The team', content: new OA\JsonContent(ref: '#/components/schemas/Team')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The team', content: new OAS\MediaType\Json(ref: '#/components/schemas/Team')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getOne(Request $request, Response $response, array $args): Response
@@ -121,20 +121,20 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequest
      * @throws Range
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/teams',
         operationId: 'createTeam',
         summary: 'Create a team',
         description: 'You become its owner. A new account owns a few teams until an administrator confirms it; a daily limit applies',
         tags: ['Teams'],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/TeamInput')),
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/TeamInput')),
         responses: [
-            new OA\Response(response: 201, description: 'The team created', content: new OA\JsonContent(ref: '#/components/schemas/Team')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 409, description: 'A team with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, description: 'Without a name, or too long', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
+            new OAS\Response(response: 201, description: 'The team created', content: new OAS\MediaType\Json(ref: '#/components/schemas/Team')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 409, description: 'A team with this name exists', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, description: 'Without a name, or too long', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -185,18 +185,18 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws Range
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/teams/{team_id}',
         operationId: 'deleteTeam',
         summary: 'Delete a team',
         description: 'Not in production (`403`)',
         tags: ['Teams'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response
@@ -238,21 +238,21 @@ class ApiController extends \Core\Controller\Api
      * @throws BadRequest
      * @throws Range Without a name, or too long
      */
-    #[OA\Put(
+    #[OAS\Operation\Put(
         path: '/api/teams/{team_id}',
         operationId: 'updateTeam',
         summary: 'Update a team',
         tags: ['Teams'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/TeamInput')),
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/TeamInput')),
         responses: [
-            new OA\Response(response: 200, description: 'The team updated', content: new OA\JsonContent(ref: '#/components/schemas/Team')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'A team with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, description: 'Without a name, or too long', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 200, description: 'The team updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Team')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'A team with this name exists', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, description: 'Without a name, or too long', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function update(Request $request, Response $response, array $args): Response
@@ -297,41 +297,41 @@ class ApiController extends \Core\Controller\Api
      * @throws Range
      * @throws Runtime
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{team_id}/export',
         operationId: 'exportTeam',
         summary: 'Export a team',
         description: 'The team, its last 52 surveys and their votes (a score and a comment each, never who voted)',
         tags: ['Teams'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
         responses: [
-            new OA\Response(response: 200, description: 'The export', content: new OA\JsonContent(
+            new OAS\Response(response: 200, description: 'The export', content: new OAS\MediaType\Json(
                 properties: [
-                    new OA\Property(property: 'team', type: 'object', properties: [
-                        new OA\Property(property: 'team_id', type: 'integer'),
-                        new OA\Property(property: 'name', type: 'string'),
-                        new OA\Property(property: 'survey_pattern', type: 'string'),
-                        new OA\Property(property: 'chart_filename', type: ['string', 'null']),
-                    ]),
-                    new OA\Property(property: 'surveys', type: 'array', items: new OA\Items(type: 'object', properties: [
-                        new OA\Property(property: 'survey_id', type: 'integer'),
-                        new OA\Property(property: 'name', type: 'string'),
-                        new OA\Property(property: 'is_anonymous', type: 'integer', enum: [0, 1]),
-                        new OA\Property(property: 'is_closed', type: 'integer', enum: [0, 1]),
-                        new OA\Property(property: 'team_id', type: 'integer'),
-                        new OA\Property(property: 'valid_from', type: ['string', 'null'], format: 'date'),
-                        new OA\Property(property: 'valid_to', type: ['string', 'null'], format: 'date'),
+                    new OAS\Property(property: 'team', schema: new OAS\Schema(type: 'object', properties: [
+                        new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+                        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                        new OAS\Property(property: 'survey_pattern', schema: new OAS\Schema(type: 'string')),
+                        new OAS\Property(property: 'chart_filename', schema: new OAS\Schema(type: ['string', 'null'])),
                     ])),
-                    new OA\Property(property: 'votes', type: 'array', items: new OA\Items(type: 'object', properties: [
-                        new OA\Property(property: 'survey_id', type: 'integer'),
-                        new OA\Property(property: 'happiness', type: 'integer', minimum: 0, maximum: 5),
-                        new OA\Property(property: 'comment', type: ['string', 'null']),
-                    ])),
+                    new OAS\Property(property: 'surveys', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'object', properties: [
+                        new OAS\Property(property: 'survey_id', schema: new OAS\Schema(type: 'integer')),
+                        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                        new OAS\Property(property: 'is_anonymous', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
+                        new OAS\Property(property: 'is_closed', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
+                        new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+                        new OAS\Property(property: 'valid_from', schema: new OAS\Schema(type: ['string', 'null'], format: 'date')),
+                        new OAS\Property(property: 'valid_to', schema: new OAS\Schema(type: ['string', 'null'], format: 'date')),
+                    ]))),
+                    new OAS\Property(property: 'votes', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'object', properties: [
+                        new OAS\Property(property: 'survey_id', schema: new OAS\Schema(type: 'integer')),
+                        new OAS\Property(property: 'happiness', schema: new OAS\Schema(type: 'integer', minimum: 0, maximum: 5)),
+                        new OAS\Property(property: 'comment', schema: new OAS\Schema(type: ['string', 'null'])),
+                    ]))),
                 ],
             )),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function export(Request $request, Response $response, array $args): Response
@@ -392,31 +392,31 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws \Core\Exception\Unprocessable Not a JPEG or PNG of 1200×630 at least, 5 MB at most
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/teams/{team_id}/picture',
         operationId: 'uploadTeamPicture',
         summary: "Upload a team's picture",
         description: "The vote page's sharing image: a JPEG or PNG, 1200×630 at least, 5 MB at most, never resized. Without a file, nothing changes (`204`)",
         tags: ['Teams'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
-        requestBody: new OA\RequestBody(required: true, content: new OA\MediaType(
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType(
             mediaType: 'multipart/form-data',
-            schema: new OA\Schema(properties: [new OA\Property(property: 'picture', type: 'string', format: 'binary')]),
+            schema: new OAS\Schema(properties: [new OAS\Property(property: 'picture', schema: new OAS\Schema(type: 'string', format: 'binary'))]),
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The picture saved', content: new OA\JsonContent(properties: [
-                new OA\Property(property: 'picture_name', type: 'string'),
-                new OA\Property(property: 'url', type: 'string'),
-                new OA\Property(property: 'width', type: 'integer'),
-                new OA\Property(property: 'height', type: 'integer'),
-                new OA\Property(property: 'may_be_cropped', type: 'boolean', description: 'Not 1.91:1: the chats may crop it'),
+            new OAS\Response(response: 201, description: 'The picture saved', content: new OAS\MediaType\Json(properties: [
+                new OAS\Property(property: 'picture_name', schema: new OAS\Schema(type: 'string')),
+                new OAS\Property(property: 'url', schema: new OAS\Schema(type: 'string')),
+                new OAS\Property(property: 'width', schema: new OAS\Schema(type: 'integer')),
+                new OAS\Property(property: 'height', schema: new OAS\Schema(type: 'integer')),
+                new OAS\Property(property: 'may_be_cropped', schema: new OAS\Schema(type: 'boolean', description: 'Not 1.91:1: the chats may crop it')),
             ])),
-            new OA\Response(response: 204, description: 'No file: nothing changed'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 422, description: 'Not a JPEG or PNG of 1200×630 at least, 5 MB at most', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
+            new OAS\Response(response: 204, description: 'No file: nothing changed'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 422, description: 'Not a JPEG or PNG of 1200×630 at least, 5 MB at most', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
         ],
     )]
     public function uploadPicture(Request $request, Response $response, array $args): Response

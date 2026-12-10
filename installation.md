@@ -180,9 +180,10 @@ Result web page can be found at `~/smileagile/docs/coverage-report/index.html`
 See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
 
 ## The API's OpenAPI description
-Generated from the code (`ApiDocs\Spec`): an attribute on each API route's controller method (`#[OA\Get(...)]`), the
-schemas on the entities. `OpenApiTest` fails on a route not described, a description without a route, a server-only
-route not tagged so, or a description that isn't valid OpenAPI 3.1.
+Generated from the code (`ApiDocs\Spec`): an attribute on each API route's controller method
+(`#[OAS\Operation\Get(...)]`, swagger-php's `OpenApi\Spec`), the schemas on the entities. `OpenApiTest` fails on a
+route not described, a description without a route, a server-only route not tagged so, or a description that isn't
+valid OpenAPI 3.1.
 
 - The dev stack serves the full one, generated at each request: <http://localhost:8080/openapi.yaml> (or `.json`), the
   server-only routes too; the reference page: <http://localhost:8080/views/guest/documentation/API>

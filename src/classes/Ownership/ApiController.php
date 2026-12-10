@@ -25,7 +25,7 @@ use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use PDOException;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -51,17 +51,17 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Range
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{resource_id}/ownership',
         operationId: 'listTeamOwners',
         summary: "List a team's owners",
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'Its owners', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Ownership'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'Its owners', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Ownership'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getAll(Request $request, Response $response, array $args): Response
@@ -89,17 +89,17 @@ class ApiController extends Api
      * @throws Range
      * @throws Runtime
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{resource_id}/ownership/{ownership_id}',
         operationId: 'getTeamOwner',
         summary: "Get one of a team's owners",
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer')), new OA\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer')), new OAS\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'The ownership', content: new OA\JsonContent(ref: '#/components/schemas/Ownership')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The ownership', content: new OAS\MediaType\Json(ref: '#/components/schemas/Ownership')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getOne(Request $request, Response $response, array $args): Response
@@ -127,29 +127,29 @@ class ApiController extends Api
      * @throws Range
      * @throws NotFound
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/teams/{resource_id}/ownership',
         operationId: 'addTeamOwner',
         summary: 'Add an owner to a team',
         description: 'Yours (`"user_id": "current"`), or another user\'s when you own the team',
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             required: ['user_id', 'resource', 'team_id'],
             properties: [
-                new OA\Property(property: 'user_id', oneOf: [new OA\Schema(type: 'integer'), new OA\Schema(type: 'string', enum: ['current'])]),
-                new OA\Property(property: 'resource', type: 'string', enum: ['teams']),
-                new OA\Property(property: 'team_id', type: 'integer', description: "The path's"),
+                new OAS\Property(property: 'user_id', schema: new OAS\Schema(oneOf: [new OAS\Schema(type: 'integer'), new OAS\Schema(type: 'string', enum: ['current'])])),
+                new OAS\Property(property: 'resource', schema: new OAS\Schema(type: 'string', enum: ['teams'])),
+                new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer', description: "The path's")),
             ],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The ownership created', content: new OA\JsonContent(ref: '#/components/schemas/Ownership')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: "An owner already, an unknown user, or not the path's team", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 201, description: 'The ownership created', content: new OAS\MediaType\Json(ref: '#/components/schemas/Ownership')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: "An owner already, an unknown user, or not the path's team", content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -204,17 +204,17 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Range
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/teams/{resource_id}/ownership/{ownership_id}',
         operationId: 'removeTeamOwner',
         summary: 'Remove an owner from a team',
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer')), new OA\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer')), new OAS\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 204, description: 'Removed'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Removed'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response
@@ -242,22 +242,22 @@ class ApiController extends Api
      * @throws Runtime
      * @throws NotImplemented
      */
-    #[OA\Put(
+    #[OAS\Operation\Put(
         path: '/api/teams/{resource_id}/ownership',
         operationId: 'setTeamOwners',
         summary: "Replace a team's owners",
         description: 'All of them, each checked before any change',
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Ownership'))),
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Ownership'))),
         responses: [
-            new OA\Response(response: 200, description: 'Its owners', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Ownership'))),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, ref: '#/components/responses/Conflict'),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 200, description: 'Its owners', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Ownership'))),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, ref: '#/components/responses/Conflict'),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
         ],
     )]
     public function update(Request $request, Response $response, array $args): Response
@@ -310,25 +310,25 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Forbidden Another user's
      */
-    #[OA\Patch(
+    #[OAS\Operation\Patch(
         path: '/api/teams/{resource_id}/ownership/{ownership_id}',
         operationId: 'updateTeamOwner',
         summary: 'Mark a team as your favorite, or not',
         description: 'Your own ownership only: JSON Patch, `replace` on `/is_favorite`',
         tags: ['Ownership'],
-        parameters: [new OA\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer')), new OA\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        parameters: [new OAS\Parameter(name: 'resource_id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer')), new OAS\Parameter(name: 'ownership_id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             type: 'array',
-            items: new OA\Items(ref: '#/components/schemas/Patch'),
+            items: new OAS\Schema\Items(ref: '#/components/schemas/Patch'),
             example: [['op' => 'replace', 'path' => '/is_favorite', 'value' => true]],
         )),
         responses: [
-            new OA\Response(response: 200, description: 'The ownership updated', content: new OA\JsonContent(ref: '#/components/schemas/Ownership')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+            new OAS\Response(response: 200, description: 'The ownership updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Ownership')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 501, ref: '#/components/responses/NotImplemented'),
         ],
     )]
     public function patch(Request $request, Response $response, array $args): Response

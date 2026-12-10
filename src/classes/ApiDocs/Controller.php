@@ -40,7 +40,7 @@ class Controller extends \Core\Controller
      */
     public function spec(Request $request, Response $response, array $args): Response
     {
-        if (!Env::isDev() || !class_exists(\OpenApi\Generator::class)) {
+        if (!Env::isDev() || !class_exists(\OpenApi\Builder::class)) {
             throw new NotFound('Not found');
         }
 

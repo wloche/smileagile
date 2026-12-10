@@ -14,24 +14,24 @@ use Core\DatabaseEntity;
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Ownership
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Ownership',
     description: "A user owning a team",
     required: ['user_id', 'resource', 'team_id'],
     properties: [
-        new OA\Property(property: 'ownership_id', type: 'integer'),
-        new OA\Property(property: 'user_id', type: 'integer'),
-        new OA\Property(property: 'resource', type: 'string', enum: ['teams']),
-        new OA\Property(property: 'team_id', type: 'integer'),
-        new OA\Property(property: 'organization_id', type: ['integer', 'null']),
-        new OA\Property(property: 'is_favorite', type: ['integer', 'null'], enum: [0, 1, null], description: "Its owner's favorite"),
+        new OAS\Property(property: 'ownership_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'user_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'resource', schema: new OAS\Schema(type: 'string', enum: ['teams'])),
+        new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'organization_id', schema: new OAS\Schema(type: ['integer', 'null'])),
+        new OAS\Property(property: 'is_favorite', schema: new OAS\Schema(type: ['integer', 'null'], enum: [0, 1, null], description: "Its owner's favorite")),
     ],
 )]
 class Entity extends DatabaseEntity

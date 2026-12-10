@@ -12,7 +12,7 @@ namespace McpServer\AccessLog;
 use Core\Exception\BadRequest;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -37,48 +37,48 @@ class ApiController extends \Core\Controller\Api
      *
      * @throws BadRequest
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/mcp/access-logs',
         operationId: 'listMcpAccessLogs',
         summary: "The AI assistants' accesses",
         description: 'The reads of comments and the changes made through the MCP server, the latest first',
         tags: ['Administration'],
         parameters: [
-            new OA\Parameter(name: 'user_id', in: 'query', schema: new OA\Schema(type: 'integer', minimum: 1)),
-            new OA\Parameter(name: 'survey_uuid', in: 'query', schema: new OA\Schema(type: 'string')),
-            new OA\Parameter(name: 'from', description: 'UTC, inclusive', in: 'query', schema: new OA\Schema(type: 'string', format: 'date')),
-            new OA\Parameter(name: 'to', description: 'UTC, inclusive', in: 'query', schema: new OA\Schema(type: 'string', format: 'date')),
-            new OA\Parameter(name: 'limit', in: 'query', schema: new OA\Schema(type: 'integer', default: 50, maximum: 100, minimum: 1)),
+            new OAS\Parameter(name: 'user_id', in: 'query', schema: new OAS\Schema(type: 'integer', minimum: 1)),
+            new OAS\Parameter(name: 'survey_uuid', in: 'query', schema: new OAS\Schema(type: 'string')),
+            new OAS\Parameter(name: 'from', description: 'UTC, inclusive', in: 'query', schema: new OAS\Schema(type: 'string', format: 'date')),
+            new OAS\Parameter(name: 'to', description: 'UTC, inclusive', in: 'query', schema: new OAS\Schema(type: 'string', format: 'date')),
+            new OAS\Parameter(name: 'limit', in: 'query', schema: new OAS\Schema(type: 'integer', default: 50, maximum: 100, minimum: 1)),
         ],
         responses: [
-            new OA\Response(response: 200, description: 'The entries', content: new OA\JsonContent(type: 'array', items: new OA\Items(properties: [
-                new OA\Property(property: 'mcp_access_log_id', type: 'integer'),
-                new OA\Property(property: 'created_on', ref: '#/components/schemas/Timestamp'),
-                new OA\Property(property: 'tool', type: 'string', example: 'get_survey_comments'),
-                new OA\Property(property: 'user', type: 'object', properties: [
-                    new OA\Property(property: 'user_id', type: 'integer'),
-                    new OA\Property(property: 'name', type: 'string'),
-                    new OA\Property(property: 'email', type: 'string'),
-                ]),
-                new OA\Property(property: 'token', type: 'object', properties: [
-                    new OA\Property(property: 'api_token_id', type: 'integer'),
-                    new OA\Property(property: 'name', type: 'string'),
-                    new OA\Property(property: 'token_prefix', type: 'string'),
-                ]),
-                new OA\Property(property: 'survey', type: ['object', 'null'], properties: [
-                    new OA\Property(property: 'survey_uuid', type: 'string'),
-                    new OA\Property(property: 'name', type: 'string'),
-                    new OA\Property(property: 'team_id', type: 'integer'),
-                    new OA\Property(property: 'team_name', type: 'string'),
-                ]),
-                new OA\Property(property: 'team', type: ['object', 'null'], properties: [
-                    new OA\Property(property: 'team_id', type: 'integer'),
-                    new OA\Property(property: 'name', type: 'string'),
-                ]),
+            new OAS\Response(response: 200, description: 'The entries', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(properties: [
+                new OAS\Property(property: 'mcp_access_log_id', schema: new OAS\Schema(type: 'integer')),
+                new OAS\Property(property: 'created_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+                new OAS\Property(property: 'tool', schema: new OAS\Schema(type: 'string', example: 'get_survey_comments')),
+                new OAS\Property(property: 'user', schema: new OAS\Schema(type: 'object', properties: [
+                    new OAS\Property(property: 'user_id', schema: new OAS\Schema(type: 'integer')),
+                    new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                    new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string')),
+                ])),
+                new OAS\Property(property: 'token', schema: new OAS\Schema(type: 'object', properties: [
+                    new OAS\Property(property: 'api_token_id', schema: new OAS\Schema(type: 'integer')),
+                    new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                    new OAS\Property(property: 'token_prefix', schema: new OAS\Schema(type: 'string')),
+                ])),
+                new OAS\Property(property: 'survey', schema: new OAS\Schema(type: ['object', 'null'], properties: [
+                    new OAS\Property(property: 'survey_uuid', schema: new OAS\Schema(type: 'string')),
+                    new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                    new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+                    new OAS\Property(property: 'team_name', schema: new OAS\Schema(type: 'string')),
+                ])),
+                new OAS\Property(property: 'team', schema: new OAS\Schema(type: ['object', 'null'], properties: [
+                    new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+                    new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string')),
+                ])),
             ]))),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function getAll(Request $request, Response $response, array $args): Response

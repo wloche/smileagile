@@ -11,7 +11,7 @@ namespace ApiTokens;
 
 use Core\DatabaseEntity;
 use Core\Exception\Range;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
@@ -21,28 +21,28 @@ use OpenApi\Attributes as OA;
  *
  * @package ApiTokens
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'AccessToken',
     description: 'A personal access token, for the MCP server (`/mcp`): never its value, but at its creation',
     required: ['api_token_id', 'name', 'token_prefix', 'scope', 'is_oauth', 'status'],
     properties: [
-        new OA\Property(property: 'api_token_id', type: 'integer'),
-        new OA\Property(property: 'name', type: 'string', maxLength: self::MAX_NAME_LENGTH, example: 'Claude Code'),
-        new OA\Property(property: 'token_prefix', type: 'string', example: 'sa_1a2b', description: 'Its first characters, to recognize it'),
-        new OA\Property(property: 'scope', type: 'string', enum: self::SCOPES),
-        new OA\Property(property: 'is_oauth', type: 'boolean', description: "An AI assistant's connection (OAuth), not a token created here"),
-        new OA\Property(property: 'status', type: 'string', enum: [self::STATUS_ACTIVE, self::STATUS_REVOKED, self::STATUS_EXPIRED]),
-        new OA\Property(property: 'expires_on', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'last_used_on', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'revoked_on', ref: '#/components/schemas/Timestamp'),
-        new OA\Property(property: 'created_on', ref: '#/components/schemas/Timestamp'),
+        new OAS\Property(property: 'api_token_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', maxLength: self::MAX_NAME_LENGTH, example: 'Claude Code')),
+        new OAS\Property(property: 'token_prefix', schema: new OAS\Schema(type: 'string', example: 'sa_1a2b', description: 'Its first characters, to recognize it')),
+        new OAS\Property(property: 'scope', schema: new OAS\Schema(type: 'string', enum: self::SCOPES)),
+        new OAS\Property(property: 'is_oauth', schema: new OAS\Schema(type: 'boolean', description: "An AI assistant's connection (OAuth), not a token created here")),
+        new OAS\Property(property: 'status', schema: new OAS\Schema(type: 'string', enum: [self::STATUS_ACTIVE, self::STATUS_REVOKED, self::STATUS_EXPIRED])),
+        new OAS\Property(property: 'expires_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'last_used_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'revoked_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
+        new OAS\Property(property: 'created_on', schema: new OAS\Schema(ref: '#/components/schemas/Timestamp')),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'NewAccessToken',
     allOf: [
-        new OA\Schema(ref: '#/components/schemas/AccessToken'),
-        new OA\Schema(required: ['token'], properties: [new OA\Property(property: 'token', type: 'string', description: 'Its value: shown this once only')]),
+        new OAS\Schema(ref: '#/components/schemas/AccessToken'),
+        new OAS\Schema(required: ['token'], properties: [new OAS\Property(property: 'token', schema: new OAS\Schema(type: 'string', description: 'Its value: shown this once only'))]),
     ],
 )]
 class Entity extends DatabaseEntity
