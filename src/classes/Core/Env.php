@@ -25,7 +25,7 @@ class Env
     /** Minor version */
     private const int VERSION_MINOR = 14;
     /** Patch version */
-    private const int VERSION_PATCH = 0;
+    private const int VERSION_PATCH = 1;
     /** The version, a constant: usable where only constants are (f.e. the OpenAPI description's attributes) */
     public const string VERSION = self::VERSION_MAJOR . '.' . self::VERSION_MINOR . '.' . self::VERSION_PATCH;
 
