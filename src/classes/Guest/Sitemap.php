@@ -47,7 +47,7 @@ final class Sitemap
         foreach ($routes as $route) {
             $path = $route->getPattern();
             if (in_array('GET', $route->getMethods(), true)
-                && $route->getArgument('permission') === Acl::PRIVILEGE_GUEST
+                && \Auth\Permission::of($route) === Acl::PRIVILEGE_GUEST
                 && !str_contains($path, '{')
                 && ($path === '/' || str_starts_with($path, '/views/'))
                 && self::isAllowed($path, $allowed, $disallowed)) {

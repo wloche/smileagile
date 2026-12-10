@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.14.x] - 2026-12-10
-Milestone: [V1.14.0](https://github.com/wloche/smileagile/milestone/99)
+Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101)
 > - Antigravity: SmileAgile's plugin installed from GitHub in one command
 
 ### Added
@@ -25,6 +25,7 @@ Milestone: [V1.14.0](https://github.com/wloche/smileagile/milestone/99)
 
 ### Changed
 - [#1288]: Code documentation: phpDocumentor's settings in a config file, the AI assistants' worktrees left out | documentation, question
+- [#889]: Code: the routes' permissions no longer set with Slim's deprecated route arguments | enhancement, refactoring, DevOps
 
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
@@ -1350,6 +1351,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#897]: https://github.com/wloche/smileagile/issues/897
 [#893]: https://github.com/wloche/smileagile/issues/893
 [#890]: https://github.com/wloche/smileagile/issues/890
+[#889]: https://github.com/wloche/smileagile/issues/889
 [#888]: https://github.com/wloche/smileagile/issues/888
 [#887]: https://github.com/wloche/smileagile/issues/887
 [#884]: https://github.com/wloche/smileagile/issues/884

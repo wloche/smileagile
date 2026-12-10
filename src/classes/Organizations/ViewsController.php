@@ -229,7 +229,48 @@ class ViewsController extends \Core\Controller\Views
      */
     public function form(Request $request, Response $response, array $args): Response
     {
-        if (isset($args['operation']) && $args['operation'] === 'new') {
+        return $this->renderForm($request, $response, $args, false);
+    }
+
+    /**
+     * Generate the form to create an organization
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception
+     * @throws \ReflectionException
+     */
+    public function formNew(Request $request, Response $response, array $args): Response
+    {
+        return $this->renderForm($request, $response, $args, true);
+    }
+
+    /**
+     * The form, to create an organization or to edit it
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @param bool $new
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Range
+     * @throws \Core\Exception
+     * @throws \ReflectionException
+     */
+    private function renderForm(Request $request, Response $response, array $args, bool $new): Response
+    {
+        if ($new) {
             $title = _('Create a department');
             $resource = (new Entity([], true))
                 ->setChartFilename('%%NAME%% Happiness.png');

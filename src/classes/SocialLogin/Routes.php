@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace SocialLogin;
 
 use Auth\Acl;
+use Auth\Permission;
 use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
@@ -27,20 +28,26 @@ class Routes extends Abstracts
     public static function views(RouteCollectorProxy $group): void
     {
         /* @uses ViewsController::start() The controller reads the login cookie itself (link from My Profile) */
-        $group->get('/users/auth/' . self::PROVIDER, ViewsController::class . ':start')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/users/auth/' . self::PROVIDER, ViewsController::class . ':start'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         /* @uses ViewsController::callback() POST: providers answering with a form (response_mode=form_post) */
-        $group->map(['GET', 'POST'], '/users/auth/' . self::PROVIDER . '/callback', ViewsController::class . ':callback')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->map(['GET', 'POST'], '/users/auth/' . self::PROVIDER . '/callback', ViewsController::class . ':callback'),
+            Acl::PRIVILEGE_GUEST
+        );
     }
 
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses ApiController::unlink() */
-        $group->delete('/users/current/identities/' . self::PROVIDER, ApiController::class . ':unlink')
-            ->setArgument('permission', 'users.canUpdateOwn');
+        Permission::set(
+            $group->delete('/users/current/identities/' . self::PROVIDER, ApiController::class . ':unlink'),
+            'users.canUpdateOwn'
+        );
     }
 
 }

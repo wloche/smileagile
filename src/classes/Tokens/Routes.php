@@ -7,6 +7,7 @@
 declare(strict_types=1);
 namespace Tokens;
 
+use Auth\Permission;
 use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
@@ -27,28 +28,40 @@ class Routes extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses ApiController::getForTeam() */
-        $group->get('/teams/{id:[0-9]+}/token', ApiController::class . ':getForTeam')
-            ->setArgument('permission', 'teams.canUpdateOwn');
+        Permission::set(
+            $group->get('/teams/{id:[0-9]+}/token', ApiController::class . ':getForTeam'),
+            'teams.canUpdateOwn'
+        );
 
         /* @uses ApiController::createForTeam() */
-        $group->post('/teams/{id:[0-9]+}/token', ApiController::class . ':createForTeam')
-            ->setArgument('permission', 'teams.canUpdateOwn');
+        Permission::set(
+            $group->post('/teams/{id:[0-9]+}/token', ApiController::class . ':createForTeam'),
+            'teams.canUpdateOwn'
+        );
 
         /* @uses ApiController::revokeForTeam() */
-        $group->delete('/teams/{id:[0-9]+}/token', ApiController::class . ':revokeForTeam')
-            ->setArgument('permission', 'teams.canUpdateOwn');
+        Permission::set(
+            $group->delete('/teams/{id:[0-9]+}/token', ApiController::class . ':revokeForTeam'),
+            'teams.canUpdateOwn'
+        );
 
         /* @uses ApiController::getForOrganization() */
-        $group->get('/organizations/{id:[0-9]+}/token', ApiController::class . ':getForOrganization')
-            ->setArgument('permission', 'organizations.canUpdateOwn');
+        Permission::set(
+            $group->get('/organizations/{id:[0-9]+}/token', ApiController::class . ':getForOrganization'),
+            'organizations.canUpdateOwn'
+        );
 
         /* @uses ApiController::createForOrganization() */
-        $group->post('/organizations/{id:[0-9]+}/token', ApiController::class . ':createForOrganization')
-            ->setArgument('permission', 'organizations.canUpdateOwn');
+        Permission::set(
+            $group->post('/organizations/{id:[0-9]+}/token', ApiController::class . ':createForOrganization'),
+            'organizations.canUpdateOwn'
+        );
 
         /* @uses ApiController::revokeForOrganization() */
-        $group->delete('/organizations/{id:[0-9]+}/token', ApiController::class . ':revokeForOrganization')
-            ->setArgument('permission', 'organizations.canUpdateOwn');
+        Permission::set(
+            $group->delete('/organizations/{id:[0-9]+}/token', ApiController::class . ':revokeForOrganization'),
+            'organizations.canUpdateOwn'
+        );
     }
 
 }

@@ -87,7 +87,7 @@ class LlmsTxtTest extends IntegrationTest
         $paths = LlmsTxt::getPaths();
         $guest = [];
         foreach ((new \Core\App())->get()->getRouteCollector()->getRoutes() as $route) {
-            if ($route->getArgument('permission') === Acl::PRIVILEGE_GUEST) {
+            if (\Auth\Permission::of($route) === Acl::PRIVILEGE_GUEST) {
                 $guest[] = $route->getPattern();
             }
             if (str_starts_with($route->getPattern(), '/views/guest/documentation') || $route->getPattern() === '/views/guest/faq') {

@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Core\Routes;
 
 use Auth\Acl;
+use Auth\Permission;
 use Guest\ViewsController as GuestViewsController;
 
 use Slim\Routing\RouteCollectorProxy;
@@ -25,50 +26,65 @@ class Guest extends Abstracts
     {
         //--- Guests
         /* @uses GuestViewsController::pricing() */
-        $group->get('/guest/pricing', GuestViewsController::class . ':pricing')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->get('/guest/pricing', GuestViewsController::class . ':pricing'), Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::about() */
-        $group->get('/guest/about', GuestViewsController::class . ':about')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->get('/guest/about', GuestViewsController::class . ':about'), Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::documentation() */
-        $group->get('/guest/documentation', GuestViewsController::class . ':documentation')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.documentation');
+        Permission::set(
+            $group->get('/guest/documentation', GuestViewsController::class . ':documentation')
+                ->setName('guest.documentation'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::smStepByStep() */
-        $group->get('/guest/documentation/ScrumMaster-StepByStep', GuestViewsController::class . ':smStepByStep')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.smStepByStep');
+        Permission::set(
+            $group->get('/guest/documentation/ScrumMaster-StepByStep', GuestViewsController::class . ':smStepByStep')
+                ->setName('guest.smStepByStep'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::mcpStepByStep() */
-        $group->get('/guest/documentation/MCP-StepByStep', GuestViewsController::class . ':mcpStepByStep')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.mcpStepByStep');
+        Permission::set(
+            $group->get('/guest/documentation/MCP-StepByStep', GuestViewsController::class . ':mcpStepByStep')
+                ->setName('guest.mcpStepByStep'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::skillsStepByStep() */
-        $group->get('/guest/documentation/Skills-StepByStep', GuestViewsController::class . ':skillsStepByStep')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.skillsStepByStep');
+        Permission::set(
+            $group->get('/guest/documentation/Skills-StepByStep', GuestViewsController::class . ':skillsStepByStep')
+                ->setName('guest.skillsStepByStep'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::apiReference() */
-        $group->get('/guest/documentation/API', GuestViewsController::class . ':apiReference')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.apiReference');
+        Permission::set(
+            $group->get('/guest/documentation/API', GuestViewsController::class . ':apiReference')
+                ->setName('guest.apiReference'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::faq() */
-        $group->get('/guest/faq', GuestViewsController::class . ':faq')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.faq');
+        Permission::set(
+            $group->get('/guest/faq', GuestViewsController::class . ':faq')
+                ->setName('guest.faq'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::privacy() */
-        $group->get('/guest/privacy', GuestViewsController::class . ':privacy')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.privacy');
+        Permission::set(
+            $group->get('/guest/privacy', GuestViewsController::class . ':privacy')
+                ->setName('guest.privacy'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::terms() */
-        $group->get('/guest/terms', GuestViewsController::class . ':terms')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.terms');
+        Permission::set(
+            $group->get('/guest/terms', GuestViewsController::class . ':terms')
+                ->setName('guest.terms'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses GuestViewsController::contact() */
-        $group->get('/guest/contact', GuestViewsController::class . ':contact')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->get('/guest/contact', GuestViewsController::class . ':contact'), Acl::PRIVILEGE_GUEST);
         /* @uses GuestViewsController::changelog() */
-        $group->get('/guest/changelog', GuestViewsController::class . ':changelog')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST)
-            ->setName('guest.changelog');
+        Permission::set(
+            $group->get('/guest/changelog', GuestViewsController::class . ':changelog')
+                ->setName('guest.changelog'),
+            Acl::PRIVILEGE_GUEST
+        );
     }
 
     /** @inheritDoc */

@@ -11,6 +11,7 @@ use Users\ViewsController as UsersViewsController;
 use Users\ApiController as UsersApiController;
 
 use Auth\Acl;
+use Auth\Permission;
 use Slim\Routing\RouteCollectorProxy;
 
 /**
@@ -26,36 +27,43 @@ class Users extends Abstracts
     {
         //--- Guest
         /* @uses \Users\ViewsController::auth() */
-        $group->get('/users/auth', UsersViewsController::class . ':auth')
-            ->setName('users.login')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/users/auth', UsersViewsController::class . ':auth')
+                ->setName('users.login'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses \Users\ViewsController::forgottenPassword() */
-        $group->get('/users/forgotten-password', UsersViewsController::class . ':forgottenPassword')
-            ->setName('users.forgotten-password')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/users/forgotten-password', UsersViewsController::class . ':forgottenPassword')
+                ->setName('users.forgotten-password'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses \Users\ViewsController::resetPassword() */
-        $group->get('/users/reset-password/{user_uuid}', UsersViewsController::class . ':resetPassword')
-            ->setName('users.reset-password')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/users/reset-password/{user_uuid}', UsersViewsController::class . ':resetPassword')
+                ->setName('users.reset-password'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses \Users\ViewsController::signup() */
-        $group->get('/users/signup', UsersViewsController::class . ':signup')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->get('/users/signup', UsersViewsController::class . ':signup'), Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ViewsController::accountWorkflow() */
-        $group->get('/users/account-workflow/{user_uuid}', UsersViewsController::class . ':accountWorkflow')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/users/account-workflow/{user_uuid}', UsersViewsController::class . ':accountWorkflow'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         //--- Logged Users
         /* @uses \Users\ViewsController::current() */
-        $group->get('/users/current', UsersViewsController::class . ':current')
-            ->setArgument('permission', 'users.canReadOwn');
+        Permission::set($group->get('/users/current', UsersViewsController::class . ':current'), 'users.canReadOwn');
 
         //--- Users Admin
         /* @uses \Users\ViewsController::getAll() */
-        $group->get('/users', UsersViewsController::class . ':getAll')
-            ->setArgument('permission', 'users.canReadAny');
+        Permission::set($group->get('/users', UsersViewsController::class . ':getAll'), 'users.canReadAny');
         /* @uses \Users\ViewsController::update() */
-        $group->get('/users/{user_id:[0-9]+}', UsersViewsController::class . ':update')
-            ->setArgument('permission', 'users.canUpdateAny');
+        Permission::set(
+            $group->get('/users/{user_id:[0-9]+}', UsersViewsController::class . ':update'),
+            'users.canUpdateAny'
+        );
     }
 
     /** @inheritDoc */
@@ -63,54 +71,71 @@ class Users extends Abstracts
     {
         //--- Guest
         /* @uses \Users\ApiController::auth() */
-        $group->post('/users/auth', UsersApiController::class . ':auth')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->post('/users/auth', UsersApiController::class . ':auth'), Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::logout() */
-        $group->delete('/users/auth', UsersApiController::class . ':logout')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->delete('/users/auth', UsersApiController::class . ':logout'), Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::create() */
-        $group->post('/users', UsersApiController::class . ':create')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set($group->post('/users', UsersApiController::class . ':create'), Acl::PRIVILEGE_GUEST);
         /* @uses \Users\ApiController::emailValidation() */
-        $group->post('/users/email-validation', UsersApiController::class . ':emailValidation')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->post('/users/email-validation', UsersApiController::class . ':emailValidation'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         /* @uses \Users\ApiController::resetPassword() */
-        $group->post('/users/reset-password/{user_uuid}', UsersApiController::class . ':resetPassword')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->post('/users/reset-password/{user_uuid}', UsersApiController::class . ':resetPassword'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         /* @uses \Users\ApiController::forgottenPassword() */
-        $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->post('/users/forgotten-password', UsersApiController::class . ':forgottenPassword'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         /* @uses \Users\ApiController::setPassword() */
-        $group->patch('/users/{user_id:[0-9]+}/password', UsersApiController::class . ':setPassword')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST_LOCAL);
+        Permission::set(
+            $group->patch('/users/{user_id:[0-9]+}/password', UsersApiController::class . ':setPassword'),
+            Acl::PRIVILEGE_GUEST_LOCAL
+        );
 
         //--- Logged Users
         /* @uses \Users\ApiController::update_current() */
-        $group->put('/users/current', UsersApiController::class . ':update_current')
-            ->setArgument('permission', 'users.canUpdateOwn');
+        Permission::set(
+            $group->put('/users/current', UsersApiController::class . ':update_current'),
+            'users.canUpdateOwn'
+        );
 
         /* @uses \Users\ApiController::delete_current() */
-        $group->delete('/users/current', UsersApiController::class . ':delete_current')
-            ->setArgument('permission', 'users.canDeleteOwn');
+        Permission::set(
+            $group->delete('/users/current', UsersApiController::class . ':delete_current'),
+            'users.canDeleteOwn'
+        );
 
         //--- Anonymous
         /* @uses \Users\ApiController::patch_current() */
-        $group->patch('/users/current', UsersApiController::class . ':patch_current')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->patch('/users/current', UsersApiController::class . ':patch_current'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         //--- Users Admin
         /* @uses \Users\ApiController::delete() */
-        $group->delete('/users/{user_id:[0-9]+}', UsersApiController::class . ':delete')
-            ->setArgument('permission', 'users.canDeleteAny');
+        Permission::set(
+            $group->delete('/users/{user_id:[0-9]+}', UsersApiController::class . ':delete'),
+            'users.canDeleteAny'
+        );
         /* @uses \Users\ApiController::update() */
-        $group->put('/users/{user_id:[0-9]+}', UsersApiController::class . ':update')
-            ->setArgument('permission', 'users.canUpdateAny');
+        Permission::set(
+            $group->put('/users/{user_id:[0-9]+}', UsersApiController::class . ':update'),
+            'users.canUpdateAny'
+        );
         /* @uses \Users\ApiController::patch() */
-        $group->patch('/users/{user_id:[0-9]+}', UsersApiController::class . ':patch')
-            ->setArgument('permission', 'users.canUpdateAny');
+        Permission::set(
+            $group->patch('/users/{user_id:[0-9]+}', UsersApiController::class . ':patch'),
+            'users.canUpdateAny'
+        );
     }
 
 }

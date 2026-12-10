@@ -17,7 +17,6 @@ use Core\Exception\Unauthorized;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Slim\Routing\Route;
 use Slim\Routing\RouteContext;
 use Laminas\Permissions\Acl\Resource\GenericResource;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
@@ -72,8 +71,7 @@ class AclMiddleware implements MiddlewareInterface
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        /** @var Route $route */
-        $permission = (string) $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        $permission = Permission::of($route);
         $this->permission = $permission;
 
         $token = $request->getAttribute('token');
