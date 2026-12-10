@@ -30,7 +30,7 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 use Core\Patch;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Controller
@@ -53,15 +53,15 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings',
         operationId: 'listSettings',
         summary: 'List the settings',
         tags: ['Administration'],
         responses: [
-            new OA\Response(response: 200, description: 'The settings', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Setting'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 200, description: 'The settings', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Setting'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function getAll(Request $request, Response $response, array $args): Response
@@ -88,16 +88,16 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings/{domain}',
         operationId: 'listDomainSettings',
         summary: "List a domain's settings",
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'domain', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'sprints'))],
+        parameters: [new OAS\Parameter(name: 'domain', in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'sprints'))],
         responses: [
-            new OA\Response(response: 200, description: 'Its settings', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Setting'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 200, description: 'Its settings', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Setting'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
         ],
     )]
     public function getByDomain(Request $request, Response $response, array $args): Response
@@ -122,35 +122,35 @@ class ApiController extends Api
      * @throws \ReflectionException
      * @link ResourceInterface
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings/{domain}/{key}',
         operationId: 'getSetting',
         summary: 'Get a setting',
         tags: ['Administration'],
         parameters: [
-            new OA\Parameter(name: 'domain', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'sprints')),
-            new OA\Parameter(name: 'key', in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'num')),
+            new OAS\Parameter(name: 'domain', in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'sprints')),
+            new OAS\Parameter(name: 'key', in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[a-z_-]+$', example: 'num')),
         ],
         responses: [
-            new OA\Response(response: 200, description: 'The setting', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The setting', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings/env/is_under_maintenance',
         operationId: 'getMaintenance',
         summary: 'Is the site under maintenance?',
         security: [],
         tags: [\ApiDocs\Spec::SERVER_ONLY],
         responses: [
-            new OA\Response(response: 200, description: 'The setting: `1`, under maintenance', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The setting: `1`, under maintenance', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings/database/version',
         operationId: 'getDatabaseVersion',
         summary: "The database schema's version",
@@ -158,9 +158,9 @@ class ApiController extends Api
         security: [],
         tags: [\ApiDocs\Spec::SERVER_ONLY],
         responses: [
-            new OA\Response(response: 200, description: 'The setting', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The setting', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getByDomainKey(Request $request, Response $response, array $args): Response
@@ -185,17 +185,17 @@ class ApiController extends Api
      * @throws Range
      * @throws Runtime
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/settings/{id}',
         operationId: 'getSettingById',
         summary: 'Get a setting by its ID',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'The setting', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'The setting', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getOne(Request $request, Response $response, array $args): Response
@@ -221,19 +221,19 @@ class ApiController extends Api
      * @throws Runtime
      * @throws UnprocessableException
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/settings',
         operationId: 'createSetting',
         summary: 'Create a setting',
         tags: ['Administration'],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
         responses: [
-            new OA\Response(response: 201, description: 'The setting created', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
-            new OA\Response(response: 422, description: 'It exists already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 201, description: 'The setting created', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 422, description: 'It exists already', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -272,17 +272,17 @@ class ApiController extends Api
      * @throws Runtime
      * @throws Range
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/settings/{id}',
         operationId: 'deleteSetting',
         summary: 'Delete a setting',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response
@@ -310,23 +310,23 @@ class ApiController extends Api
      * @throws Conflict
      * @throws UnprocessableException|BadRequestException
      */
-    #[OA\Put(
+    #[OAS\Operation\Put(
         path: '/api/settings/{id}',
         operationId: 'updateSetting',
         summary: 'Update a setting',
         description: 'Its ID, domain and key unchanged',
         tags: ['Administration'],
-        parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
+        parameters: [new OAS\Parameter(name: 'id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
         responses: [
-            new OA\Response(response: 200, description: 'The setting updated', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, ref: '#/components/responses/Conflict'),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
-            new OA\Response(response: 422, description: 'Its ID, domain or key changed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 200, description: 'The setting updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, ref: '#/components/responses/Conflict'),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 422, description: 'Its ID, domain or key changed', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function update(Request $request, Response $response, array $args): Response
@@ -376,24 +376,24 @@ class ApiController extends Api
      * @throws RuntimeException
      * @throws ForbiddenException
      */
-    #[OA\Patch(
+    #[OAS\Operation\Patch(
         path: '/api/settings/env/is_under_maintenance',
         operationId: 'setMaintenance',
         summary: 'Put the site under maintenance, or back',
         description: 'JSON Patch, `replace` on `/value`: 1, under maintenance (the pages read only); 0, back',
         security: [],
         tags: [\ApiDocs\Spec::SERVER_ONLY],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             type: 'array',
-            items: new OA\Items(ref: '#/components/schemas/Patch'),
+            items: new OAS\Schema\Items(ref: '#/components/schemas/Patch'),
             example: [['op' => 'replace', 'path' => '/value', 'value' => 0]],
         )),
         responses: [
-            new OA\Response(response: 200, description: 'The setting updated', content: new OA\JsonContent(ref: '#/components/schemas/Setting')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+            new OAS\Response(response: 200, description: 'The setting updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Setting')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 501, ref: '#/components/responses/NotImplemented'),
         ],
     )]
     public function patchByDomainKey(Request $request, Response $response, array $args): Response

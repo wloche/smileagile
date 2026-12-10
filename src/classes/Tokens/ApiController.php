@@ -15,7 +15,7 @@ use Core\Exception;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -42,17 +42,17 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{id}/token',
         operationId: 'getChartLink',
         summary: "Get a team's public chart link",
         tags: ['Teams'],
-        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'Its chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'Its chart link', content: new OAS\MediaType\Json(ref: '#/components/schemas/ChartLink')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getForTeam(Request $request, Response $response, array $args): Response
@@ -74,19 +74,19 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/teams/{id}/token',
         operationId: 'createChartLink',
         summary: "Publish a team's chart link",
         description: 'Anyone with the link sees its morale chart, without signing in',
         tags: ['Teams'],
-        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 201, description: 'The chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 422, description: 'Published already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 201, description: 'The chart link', content: new OAS\MediaType\Json(ref: '#/components/schemas/ChartLink')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 422, description: 'Published already', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function createForTeam(Request $request, Response $response, array $args): Response
@@ -108,17 +108,17 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/teams/{id}/token',
         operationId: 'revokeChartLink',
         summary: "Revoke a team's chart link",
         tags: ['Teams'],
-        parameters: [new OA\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The team's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 204, description: 'Revoked: the link no longer works'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Revoked: the link no longer works'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function revokeForTeam(Request $request, Response $response, array $args): Response
@@ -140,17 +140,17 @@ class ApiController extends Api
      * @throws Exception\Range
      * @throws Exception\Runtime
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/organizations/{id}/token',
         operationId: 'getOrganizationChartLink',
         summary: "Get a department's public chart link",
         tags: ['Organizations'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 200, description: 'Its chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'Its chart link', content: new OAS\MediaType\Json(ref: '#/components/schemas/ChartLink')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function getForOrganization(Request $request, Response $response, array $args): Response
@@ -173,19 +173,19 @@ class ApiController extends Api
      * @throws Exception\Runtime
      * @throws Exception\Unprocessable
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/organizations/{id}/token',
         operationId: 'createOrganizationChartLink',
         summary: "Publish a department's chart link",
         description: "Anyone with the link sees its morale chart, without signing in, as its owner does (the small numbers hidden; a team's votes known, the others' may be worked out by subtracting them). Only an owner of every team of the department publishes it; the link works while they are theirs (else 403)",
         tags: ['Organizations'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 201, description: 'The chart link', content: new OA\JsonContent(ref: '#/components/schemas/ChartLink')),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, description: 'Not this department, or a team of it not yours', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 422, description: 'Published already', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 201, description: 'The chart link', content: new OAS\MediaType\Json(ref: '#/components/schemas/ChartLink')),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, description: 'Not this department, or a team of it not yours', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 422, description: 'Published already', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function createForOrganization(Request $request, Response $response, array $args): Response
@@ -213,17 +213,17 @@ class ApiController extends Api
      * @throws Exception\NotFound
      * @throws Exception\Runtime
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/organizations/{id}/token',
         operationId: 'revokeOrganizationChartLink',
         summary: "Revoke a department's chart link",
         tags: ['Organizations'],
-        parameters: [new OA\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        parameters: [new OAS\Parameter(name: 'id', description: "The department's ID", in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
         responses: [
-            new OA\Response(response: 204, description: 'Revoked: the link no longer works'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 204, description: 'Revoked: the link no longer works'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function revokeForOrganization(Request $request, Response $response, array $args): Response

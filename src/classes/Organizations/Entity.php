@@ -12,36 +12,36 @@ namespace Organizations;
 use \Core\Exception\Range;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
 use Laminas\Permissions\Acl\ProprietaryInterface;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Organizations
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Department',
     description: 'A department (an organization): teams, their morale together',
     required: ['organization_id', 'uuid', 'name'],
     properties: [
-        new OA\Property(property: 'organization_id', type: 'integer'),
-        new OA\Property(property: 'user_id', type: 'integer', description: 'Its owner'),
-        new OA\Property(property: 'uuid', ref: '#/components/schemas/Uuid'),
-        new OA\Property(property: 'name', type: 'string', example: 'Engineering'),
-        new OA\Property(property: 'day_shift', type: 'integer', description: "Days taken off a survey's opening date to pick its week (3: opened Monday to Wednesday, the previous week)"),
-        new OA\Property(property: 'aggregated_weeks', type: 'integer', minimum: 1, description: "Weeks aggregated in the department's chart"),
-        new OA\Property(property: 'chart_filename', type: ['string', 'null']),
+        new OAS\Property(property: 'organization_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'user_id', schema: new OAS\Schema(type: 'integer', description: 'Its owner')),
+        new OAS\Property(property: 'uuid', schema: new OAS\Schema(ref: '#/components/schemas/Uuid')),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', example: 'Engineering')),
+        new OAS\Property(property: 'day_shift', schema: new OAS\Schema(type: 'integer', description: "Days taken off a survey's opening date to pick its week (3: opened Monday to Wednesday, the previous week)")),
+        new OAS\Property(property: 'aggregated_weeks', schema: new OAS\Schema(type: 'integer', minimum: 1, description: "Weeks aggregated in the department's chart")),
+        new OAS\Property(property: 'chart_filename', schema: new OAS\Schema(type: ['string', 'null'])),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'DepartmentInput',
     required: ['name'],
     properties: [
-        new OA\Property(property: 'name', type: 'string', example: 'Engineering'),
-        new OA\Property(property: 'day_shift', type: 'integer'),
-        new OA\Property(property: 'aggregated_weeks', type: 'integer', minimum: 1),
-        new OA\Property(property: 'chart_filename', type: 'string'),
-        new OA\Property(property: 'teams', type: 'array', items: new OA\Items(type: 'integer'), description: 'Its teams: yours, or attached already'),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', example: 'Engineering')),
+        new OAS\Property(property: 'day_shift', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'aggregated_weeks', schema: new OAS\Schema(type: 'integer', minimum: 1)),
+        new OAS\Property(property: 'chart_filename', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'teams', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'integer'), description: 'Its teams: yours, or attached already')),
     ],
 )]
 class Entity extends \Core\DatabaseEntity implements ResourceInterface, ProprietaryInterface

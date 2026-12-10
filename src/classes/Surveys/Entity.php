@@ -11,25 +11,25 @@ namespace Surveys;
 
 use Core\Exception\NotImplemented;
 use Core\Exception\Range;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Surveys
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Survey',
     required: ['survey_id', 'uuid', 'name', 'is_anonymous', 'is_closed', 'team_id'],
     properties: [
-        new OA\Property(property: 'survey_id', type: 'integer', example: 351),
-        new OA\Property(property: 'uuid', ref: '#/components/schemas/Uuid', description: 'Its voting link: `/views/surveys/{uuid}/votes`'),
-        new OA\Property(property: 'name', type: 'string', example: 'Sprint 2026 WK48 Phoenix'),
-        new OA\Property(property: 'is_anonymous', type: 'integer', enum: [0, 1]),
-        new OA\Property(property: 'is_closed', type: 'integer', enum: [0, 1], description: 'Closed: no more votes; its results and comments readable'),
-        new OA\Property(property: 'team_id', type: 'integer'),
-        new OA\Property(property: 'valid_from', type: ['string', 'null'], format: 'date'),
-        new OA\Property(property: 'valid_to', type: ['string', 'null'], format: 'date'),
+        new OAS\Property(property: 'survey_id', schema: new OAS\Schema(type: 'integer', example: 351)),
+        new OAS\Property(property: 'uuid', schema: new OAS\Schema(ref: '#/components/schemas/Uuid', description: 'Its voting link: `/views/surveys/{uuid}/votes`')),
+        new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', example: 'Sprint 2026 WK48 Phoenix')),
+        new OAS\Property(property: 'is_anonymous', schema: new OAS\Schema(type: 'integer', enum: [0, 1])),
+        new OAS\Property(property: 'is_closed', schema: new OAS\Schema(type: 'integer', enum: [0, 1], description: 'Closed: no more votes; its results and comments readable')),
+        new OAS\Property(property: 'team_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'valid_from', schema: new OAS\Schema(type: ['string', 'null'], format: 'date')),
+        new OAS\Property(property: 'valid_to', schema: new OAS\Schema(type: ['string', 'null'], format: 'date')),
     ],
 )]
 class Entity extends \Core\DatabaseEntity

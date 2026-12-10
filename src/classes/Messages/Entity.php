@@ -15,29 +15,29 @@ use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\ProprietaryInterface;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Messages
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Message',
     description: 'An email to the users, by role',
     required: ['roles', 'subject', 'body'],
     properties: [
-        new OA\Property(property: 'message_id', type: 'integer'),
-        new OA\Property(property: 'roles', type: 'string', description: 'Its recipients: roles, comma separated', example: 'TEAMS.OWNER'),
-        new OA\Property(property: 'subject', type: 'string'),
-        new OA\Property(property: 'body', type: 'string'),
-        new OA\Property(property: 'owner_id', type: ['integer', 'null'], description: 'The administrator who wrote it'),
+        new OAS\Property(property: 'message_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'roles', schema: new OAS\Schema(type: 'string', description: 'Its recipients: roles, comma separated', example: 'TEAMS.OWNER')),
+        new OAS\Property(property: 'subject', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'body', schema: new OAS\Schema(type: 'string')),
+        new OAS\Property(property: 'owner_id', schema: new OAS\Schema(type: ['integer', 'null'], description: 'The administrator who wrote it')),
     ],
 )]
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'MessageSent',
     required: ['emails'],
-    properties: [new OA\Property(property: 'emails', type: 'array', items: new OA\Items(type: 'string'), description: 'Its recipients')],
+    properties: [new OAS\Property(property: 'emails', schema: new OAS\Schema(type: 'array', items: new OAS\Schema\Items(type: 'string'), description: 'Its recipients'))],
 )]
 class Entity extends DatabaseEntity implements ResourceInterface, ProprietaryInterface
 {

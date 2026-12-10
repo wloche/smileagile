@@ -15,21 +15,21 @@ use Core\Exception\NotImplemented;
 use Core\Exception\Range;
 use Core\Exception\Runtime;
 use Laminas\Permissions\Acl\Resource\ResourceInterface;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class Entity
  *
  * @package Settings
  */
-#[OA\Schema(
+#[OAS\Schema(
     schema: 'Setting',
     required: ['domain', 'key', 'value'],
     properties: [
-        new OA\Property(property: 'setting_id', type: 'integer'),
-        new OA\Property(property: 'domain', type: 'string', example: 'sprints'),
-        new OA\Property(property: 'key', type: 'string', example: 'num'),
-        new OA\Property(property: 'value', type: 'string', description: 'A text: a number or a boolean kept as its text', example: '12'),
+        new OAS\Property(property: 'setting_id', schema: new OAS\Schema(type: 'integer')),
+        new OAS\Property(property: 'domain', schema: new OAS\Schema(type: 'string', example: 'sprints')),
+        new OAS\Property(property: 'key', schema: new OAS\Schema(type: 'string', example: 'num')),
+        new OAS\Property(property: 'value', schema: new OAS\Schema(type: 'string', description: 'A text: a number or a boolean kept as its text', example: '12')),
     ],
 )]
 class Entity extends DatabaseEntity implements ResourceInterface

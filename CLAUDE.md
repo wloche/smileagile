@@ -60,7 +60,7 @@ is often a stale page: hard reload.
 ## Code conventions
 - No ticket numbers in the code's comments or docblocks: the commits and the pull requests carry them (`tests/UnitTests/TicketNumbersTest.php` checks it)
 - Comments in the codebase's style: short, what and why, `//---` for a step
-- An API route gets its OpenAPI attribute on its controller method (`#[OA\Get(...)]`, `ApiDocs\Spec`; the server-only
+- An API route gets its OpenAPI attribute on its controller method (`#[OAS\Operation\Get(...)]`, `ApiDocs\Spec`; the server-only
   ones tagged `Spec::SERVER_ONLY`): `tests/UnitTests/OpenApiTest.php` checks every route is described
 - Templates' SEO: `layout.html` builds the title (50-60 characters with the brand), the description (160 at most), the
   canonical address and the sharing tags from `seo_label`, `og_description`, `og_include`, `og_page`;

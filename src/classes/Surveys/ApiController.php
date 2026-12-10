@@ -22,7 +22,7 @@ use Core\Settings;
 use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -45,23 +45,23 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime  No team resource
      * @throws Range The limit not positive
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/api/teams/{team_id}/surveys',
         operationId: 'listSurveys',
         summary: "List a team's surveys",
         description: 'The latest first',
         tags: ['Surveys'],
         parameters: [
-            new OA\Parameter(ref: '#/components/parameters/team_id'),
-            new OA\Parameter(name: 'is_closed', description: 'The closed ones only (true), the open ones only (false)', in: 'query', schema: new OA\Schema(type: 'boolean')),
-            new OA\Parameter(name: 'limit', description: 'How many, the settings\' number of sprints by default', in: 'query', schema: new OA\Schema(type: 'integer', minimum: 1)),
+            new OAS\Parameter(ref: '#/components/parameters/team_id'),
+            new OAS\Parameter(name: 'is_closed', description: 'The closed ones only (true), the open ones only (false)', in: 'query', schema: new OAS\Schema(type: 'boolean')),
+            new OAS\Parameter(name: 'limit', description: 'How many, the settings\' number of sprints by default', in: 'query', schema: new OAS\Schema(type: 'integer', minimum: 1)),
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Its surveys', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/Survey'))),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 416, description: 'The limit not positive', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 200, description: 'Its surveys', content: new OAS\MediaType\Json(type: 'array', items: new OAS\Schema\Items(ref: '#/components/schemas/Survey'))),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 416, description: 'The limit not positive', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function getAll(Request $request, Response $response, array $args): Response
@@ -100,31 +100,31 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception
      * @throws \Core\Exception\BadRequest
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/api/teams/{team_id}/surveys',
         operationId: 'createSurvey',
         summary: 'Create a survey',
         description: 'Its voting link from its UUID. A daily limit applies',
         tags: ['Surveys'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id')],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             required: ['name'],
             properties: [
-                new OA\Property(property: 'name', type: 'string', example: 'Sprint 2026 WK48 Phoenix'),
-                new OA\Property(property: 'is_closed', type: 'boolean', description: 'A past sprint imported'),
-                new OA\Property(property: 'valid_from', type: 'string', format: 'date'),
-                new OA\Property(property: 'valid_to', type: 'string', format: 'date'),
+                new OAS\Property(property: 'name', schema: new OAS\Schema(type: 'string', example: 'Sprint 2026 WK48 Phoenix')),
+                new OAS\Property(property: 'is_closed', schema: new OAS\Schema(type: 'boolean', description: 'A past sprint imported')),
+                new OAS\Property(property: 'valid_from', schema: new OAS\Schema(type: 'string', format: 'date')),
+                new OAS\Property(property: 'valid_to', schema: new OAS\Schema(type: 'string', format: 'date')),
             ],
         )),
         responses: [
-            new OA\Response(response: 201, description: 'The survey created', content: new OA\JsonContent(ref: '#/components/schemas/Survey')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'A survey with this name exists', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
-            new OA\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
+            new OAS\Response(response: 201, description: 'The survey created', content: new OAS\MediaType\Json(ref: '#/components/schemas/Survey')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'A survey with this name exists', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 429, ref: '#/components/responses/TooManyRequests'),
         ],
     )]
     public function create(Request $request, Response $response, array $args): Response
@@ -180,27 +180,27 @@ class ApiController extends \Core\Controller\Api
      * @throws \Core\Exception\Range
      * @throws Conflict
      */
-    #[OA\Patch(
+    #[OAS\Operation\Patch(
         path: '/api/teams/{team_id}/surveys/{survey_uuid}',
         operationId: 'updateSurvey',
         summary: 'Update a survey: close it, reopen it, rename it',
         description: 'JSON Patch, `replace` only, on `/is_closed`, `/name` or `/valid_from`',
         tags: ['Surveys'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id'), new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id'), new OAS\Parameter(ref: '#/components/parameters/survey_uuid')],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             type: 'array',
-            items: new OA\Items(ref: '#/components/schemas/Patch'),
+            items: new OAS\Schema\Items(ref: '#/components/schemas/Patch'),
             example: [['op' => 'replace', 'path' => '/is_closed', 'value' => 1]],
         )),
         responses: [
-            new OA\Response(response: 200, description: 'The survey updated', content: new OA\JsonContent(ref: '#/components/schemas/Survey')),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: "Not this team's survey", content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, ref: '#/components/responses/Range'),
-            new OA\Response(response: 501, ref: '#/components/responses/NotImplemented'),
+            new OAS\Response(response: 200, description: 'The survey updated', content: new OAS\MediaType\Json(ref: '#/components/schemas/Survey')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: "Not this team's survey", content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 501, ref: '#/components/responses/NotImplemented'),
         ],
     )]
     public function update(Request $request, Response $response, array $args): Response
@@ -262,18 +262,18 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime
      * @throws Forbidden
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/teams/{team_id}/surveys/{survey_uuid}',
         operationId: 'deleteSurvey',
         summary: 'Delete a survey without votes',
         tags: ['Surveys'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id'), new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id'), new OAS\Parameter(ref: '#/components/parameters/survey_uuid')],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 416, description: 'The survey has votes', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 416, description: 'The survey has votes', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function delete(Request $request, Response $response, array $args): Response

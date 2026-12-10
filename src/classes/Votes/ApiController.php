@@ -17,7 +17,7 @@ use Fig\Http\Message\StatusCodeInterface;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use \Slim\Exception\HttpBadRequestException;
-use OpenApi\Attributes as OA;
+use OpenApi\Spec as OAS;
 
 /**
  * Class ApiController
@@ -44,26 +44,26 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFound Survey does not exist
      * @throws Range    Vote cannot be inserted
      */
-    #[OA\Post(
+    #[OAS\Operation\Post(
         path: '/surveys/{survey_uuid}/votes',
         operationId: 'vote',
         summary: 'Vote',
         description: 'Anonymous, from the voting link: no sign-in. The survey open',
         security: [],
         tags: ['Votes'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/VoteInput')),
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/survey_uuid')],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/VoteInput')),
         responses: [
-            new OA\Response(
+            new OAS\Response(
                 response: 201,
                 description: 'The vote, its undo token to change it',
-                headers: [new OA\Header(header: 'X-Total-Count', description: "The survey's votes so far", schema: new OA\Schema(type: 'integer'))],
-                content: new OA\JsonContent(ref: '#/components/schemas/Vote'),
+                headers: [new OAS\Header(header: 'X-Total-Count', description: "The survey's votes so far", schema: new OAS\Schema(type: 'integer'))],
+                content: new OAS\MediaType\Json(ref: '#/components/schemas/Vote'),
             ),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'The survey is closed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, description: 'A score not from 0 to 5, a comment over 500 characters', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'The survey is closed', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, description: 'A score not from 0 to 5, a comment over 500 characters', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function post(Request $request, Response $response, array $args): Response
@@ -118,7 +118,7 @@ class ApiController extends \Core\Controller\Api
      * @throws NotFound Survey does not exist
      * @throws Range    Vote cannot be inserted
      */
-    #[OA\Put(
+    #[OAS\Operation\Put(
         path: '/surveys/{survey_uuid}/votes/{undo_token}',
         operationId: 'changeVote',
         summary: 'Change your vote',
@@ -126,21 +126,21 @@ class ApiController extends \Core\Controller\Api
         security: [],
         tags: ['Votes'],
         parameters: [
-            new OA\Parameter(ref: '#/components/parameters/survey_uuid'),
-            new OA\Parameter(name: 'undo_token', description: "The vote's undo token", in: 'path', required: true, schema: new OA\Schema(type: 'string', pattern: '^[a-z0-9]{36}$')),
+            new OAS\Parameter(ref: '#/components/parameters/survey_uuid'),
+            new OAS\Parameter(name: 'undo_token', description: "The vote's undo token", in: 'path', required: true, schema: new OAS\Schema(type: 'string', pattern: '^[a-z0-9]{36}$')),
         ],
-        requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/VoteInput')),
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(ref: '#/components/schemas/VoteInput')),
         responses: [
-            new OA\Response(
+            new OAS\Response(
                 response: 200,
                 description: 'The vote changed',
-                headers: [new OA\Header(header: 'X-Total-Count', description: "The survey's votes so far", schema: new OA\Schema(type: 'integer'))],
-                content: new OA\JsonContent(ref: '#/components/schemas/Vote'),
+                headers: [new OAS\Header(header: 'X-Total-Count', description: "The survey's votes so far", schema: new OAS\Schema(type: 'integer'))],
+                content: new OAS\MediaType\Json(ref: '#/components/schemas/Vote'),
             ),
-            new OA\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'The survey is closed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
-            new OA\Response(response: 416, description: 'An unknown undo token, a score not from 0 to 5, a comment over 500 characters', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'The survey is closed', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 416, description: 'An unknown undo token, a score not from 0 to 5, a comment over 500 characters', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function put(Request $request, Response $response, array $args): Response
@@ -200,16 +200,16 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime  Missing {survey_id} in the path
      * @throws NotFound Survey does not exist
      */
-    #[OA\Get(
+    #[OAS\Operation\Get(
         path: '/surveys/{survey_uuid}/votes/count',
         operationId: 'countVotes',
         summary: "Count a survey's votes",
         security: [],
         tags: ['Votes'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/survey_uuid')],
         responses: [
-            new OA\Response(response: 200, description: 'Its votes so far', content: new OA\JsonContent(properties: [new OA\Property(property: 'count', type: 'integer')])),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 200, description: 'Its votes so far', content: new OAS\MediaType\Json(properties: [new OAS\Property(property: 'count', schema: new OAS\Schema(type: 'integer'))])),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
         ],
     )]
     public function count(Request $request, Response $response, array $args): Response
@@ -240,19 +240,19 @@ class ApiController extends \Core\Controller\Api
      * @throws Runtime  Missing {survey_id} in the path, or no team resource
      * @throws NotFound Survey does not exist, or another team's
      */
-    #[OA\Delete(
+    #[OAS\Operation\Delete(
         path: '/api/teams/{team_id}/surveys/{survey_uuid}/votes',
         operationId: 'deleteVotes',
         summary: "Delete an open survey's votes",
         description: "All of them: the team's owners only",
         tags: ['Votes'],
-        parameters: [new OA\Parameter(ref: '#/components/parameters/team_id'), new OA\Parameter(ref: '#/components/parameters/survey_uuid')],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id'), new OAS\Parameter(ref: '#/components/parameters/survey_uuid')],
         responses: [
-            new OA\Response(response: 204, description: 'Deleted'),
-            new OA\Response(response: 401, ref: '#/components/responses/Unauthorized'),
-            new OA\Response(response: 403, ref: '#/components/responses/Forbidden'),
-            new OA\Response(response: 404, ref: '#/components/responses/NotFound'),
-            new OA\Response(response: 409, description: 'The survey is closed', content: new OA\JsonContent(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 204, description: 'Deleted'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'The survey is closed', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function deleteAll(Request $request, Response $response, array $args): Response
