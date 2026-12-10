@@ -17,6 +17,12 @@ echo "Version from local Env.php: $version"
 
 php scripts/source/changelog-links.php --check || echo "WARNING: CHANGELOG.md's links are not up to date (php scripts/source/changelog-links.php)"
 
+#--- The Antigravity plugin as committed (installed from the tag's address): rebuilt from its sources, the skills, the version
+built=$(mktemp -d) || die "Cannot create a temporary folder"
+bash scripts/source/antigravity-plugin.sh "$built" >/dev/null 2>&1 && diff -rq "$built/smileagile" dist/antigravity/smileagile >/dev/null \
+  || echo "WARNING: dist/antigravity is not up to date (./scripts/source/antigravity-plugin.sh dist/antigravity)"
+rm -rf "$built"
+
 git tag -f "v${version}" || die "Cannot tag v${version}"
 git push origin "v${version}" || die "Cannot push the tag v${version}"
 

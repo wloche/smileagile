@@ -16,7 +16,8 @@ use Tests\Core\UnitTest;
  * Class AntigravityPluginTest
  *
  * The Antigravity plugin's sources (plugins/antigravity, assembled by scripts/source/antigravity-plugin.sh): the
- * Marketplace's rules `agy plugin validate --strict` checks, for CI (without agy)
+ * Marketplace's rules `agy plugin validate --strict` checks, for CI (without agy); and its build, committed in
+ * dist/antigravity (installed from the repository's address), in step with them
  *
  * @package Tests\UnitTests
  */
@@ -28,6 +29,9 @@ class AntigravityPluginTest extends UnitTest
 
     /** @var string The skills, copied in */
     private const SKILLS = __DIR__ . '/../../skills';
+
+    /** @var string The built plugin, committed: `./scripts/source/antigravity-plugin.sh dist/antigravity` */
+    private const BUILT = __DIR__ . '/../../dist/antigravity/smileagile';
 
     /**
      * The manifest: the Marketplace's fields and their constraints
@@ -49,6 +53,7 @@ class AntigravityPluginTest extends UnitTest
         $this->assertFileExists(self::PLUGIN . '/' . $plugin['logo'], 'A bundled logo');
         $this->assertStringStartsWith('https://', $plugin['author']['url']);
         $this->assertStringStartsWith('https://', $plugin['homepage']);
+        $this->assertSame('https://github.com/wloche/smileagile', $plugin['repository'] ?? null, 'Where it is installed from');
         $this->assertFileExists(self::PLUGIN . '/README.md');
     }
 
@@ -80,6 +85,61 @@ class AntigravityPluginTest extends UnitTest
             $this->assertSame(1, preg_match('/^description:\s*(.+)$/m', $match[1], $description), "$folder: a description");
             $this->assertLessThanOrEqual(1024, mb_strlen(trim($description[1])), "$folder: its description");
         }
+    }
+
+    /**
+     * The committed build: the sources as they are, the skills, the service's version; nothing else. Out of step when
+     * a skill, a source or the version changed without a rebuild
+     */
+    #[Test]
+    public function theBuiltPlugin(): void
+    {
+        $rebuild = 'Rebuilt by ./scripts/source/antigravity-plugin.sh dist/antigravity';
+        $this->assertDirectoryExists(self::BUILT, $rebuild);
+
+        //--- The manifest: the source's, with the service's version
+        $built = json_decode((string) file_get_contents(self::BUILT . '/plugin.json'), true);
+        $this->assertIsArray($built);
+        $this->assertSame(\Core\Env::getVersion(), $built['version'] ?? null, "The service's version. $rebuild");
+        unset($built['version']);
+        $this->assertSame(self::json('plugin.json'), $built, "The manifest. $rebuild");
+
+        //--- The other files: the sources', then the skills'
+        $expected = [];
+        foreach (self::files(self::PLUGIN) as $file) {
+            $expected[$file] = self::PLUGIN . '/' . $file;
+        }
+        foreach (glob(self::SKILLS . '/*/SKILL.md') ?: [] as $path) {
+            $expected['skills/' . basename(dirname($path)) . '/SKILL.md'] = $path;
+        }
+        unset($expected['plugin.json']);
+        ksort($expected);
+
+        $files = array_values(array_diff(self::files(self::BUILT), ['plugin.json']));
+        $this->assertSame(array_keys($expected), $files, "The files. $rebuild");
+        foreach ($expected as $file => $source) {
+            $this->assertFileEquals($source, self::BUILT . '/' . $file, "$file. $rebuild");
+        }
+    }
+
+    /**
+     * A folder's files, their paths relative to it, sorted
+     *
+     * @param string $folder
+     *
+     * @return list<string>
+     */
+    private static function files(string $folder): array
+    {
+        $files = [];
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($folder, \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            /** @var \SplFileInfo $file */
+            $files[] = substr($file->getPathname(), strlen($folder) + 1);
+        }
+        sort($files);
+
+        return $files;
     }
 
     /**

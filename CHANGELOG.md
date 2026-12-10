@@ -16,6 +16,12 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.14.x] - 2026-12-09
+Milestone: [V1.14.0](https://github.com/wloche/smileagile/milestone/99)
+
+### Added
+- [#1291]: Antigravity: SmileAgile's plugin, the MCP server and the skills in one install by its address (`agy plugin install`) | enhancement, MCP, Skills
+
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
 > - Teams' and departments' charts shared as public links
@@ -1164,6 +1170,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1296]: https://github.com/wloche/smileagile/issues/1296
 [#1295]: https://github.com/wloche/smileagile/issues/1295
 [#1292]: https://github.com/wloche/smileagile/issues/1292
+[#1291]: https://github.com/wloche/smileagile/issues/1291
 [#1279]: https://github.com/wloche/smileagile/issues/1279
 [#1276]: https://github.com/wloche/smileagile/issues/1276
 [#1274]: https://github.com/wloche/smileagile/issues/1274
