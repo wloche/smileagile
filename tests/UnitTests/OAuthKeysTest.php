@@ -88,7 +88,7 @@ class OAuthKeysTest extends UnitTest
     public function invalidKey(\Closure $value, string $message): void
     {
         $this->expectException(EnvException::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         Keys::parsePrivateKey($value(self::pem()));
     }

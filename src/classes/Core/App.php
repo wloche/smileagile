@@ -53,7 +53,7 @@ class App
 
             $file_handler = new \Monolog\Handler\StreamHandler(
                 dirname(__DIR__, 3) . '/logs/app2.log',
-                \Monolog\Logger::INFO
+                \Monolog\Level::Info
             );
             $logger->pushHandler($file_handler);
 

@@ -99,7 +99,7 @@ class JwtAuthenticationTest extends UnitTest
     public function overHttpElsewhere(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('Insecure use of middleware over HTTP denied by configuration.');
+        $this->expectExceptionMessageIs('Insecure use of middleware over HTTP denied by configuration.');
 
         $this->process($this->request('http://www.example.com/views/teams')->withCookieParams(['token' => $this->issue(3, 'www.example.com')]));
     }

@@ -42,7 +42,8 @@
         "zircote/swagger-php": "^7.11",
         "ext-curl": "*",
         "ext-xdebug": "*",
-        "phpstan/phpstan": "^2.3"
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-deprecation-rules": "^2.0"
     },
     "scripts": {
         "test": "mkdir -p ./logs/coverages; XDEBUG_MODE=coverage ./vendor/bin/phpunit",

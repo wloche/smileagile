@@ -154,6 +154,29 @@ class ChangelogTest extends UnitTest
     }
 
     /**
+     * The release's day in the locale's date format (its `%x`), as strftime() wrote it: its numbers, its separators
+     */
+    #[Test]
+    public function localeDay(): void
+    {
+        $release = $this->releases()[0];
+        $previous = setlocale(LC_ALL, '0');
+        try {
+            foreach ([
+                'C.UTF-8' => '11/02/26', 'en_US.utf8' => '11/02/2026', 'fr_FR.utf8' => '02/11/2026',
+                'de_DE.utf8' => '02.11.2026', 'hi_IN.utf8' => '2/11/26', 'sr_RS.utf8' => '02.11.2026.',
+            ] as $locale => $expected) {
+                if (setlocale(LC_ALL, $locale) === false) {
+                    $this->fail("$locale not installed");
+                }
+                $this->assertSame($expected, $release->getLocaleDay(), $locale);
+            }
+        } finally {
+            setlocale(LC_ALL, $previous ?: 'C');
+        }
+    }
+
+    /**
      * @return ChangelogSection[] The releases of {@link self::CHANGELOG}
      */
     private function releases(): array

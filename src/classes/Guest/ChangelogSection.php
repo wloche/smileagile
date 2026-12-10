@@ -144,7 +144,35 @@ class ChangelogSection
         if (!$this->day) {
             return '...';
         }
-        return strftime('%x', $this->day->getTimestamp());
+        return $this->day->format(self::localeDateFormat());
+    }
+
+    /**
+     * The locale's date format (its `%x`, f.e. `%d/%m/%Y`) as a date() format (`d/m/Y`): strftime() is deprecated
+     *
+     * @return string
+     */
+    private static function localeDateFormat(): string
+    {
+        $conversions = [
+            'd' => 'd', '-d' => 'j', 'e' => 'j', 'm' => 'm', '-m' => 'n', 'y' => 'y', 'Y' => 'Y', 'D' => 'm/d/y',
+            'F' => 'Y-m-d', '%' => '\\%',
+        ];
+
+        $format = '';
+        preg_match_all('/%(-?.)|(.)/su', nl_langinfo(D_FMT) ?: '%Y-%m-%d', $tokens, PREG_SET_ORDER);
+        foreach ($tokens as $token) {
+            if ($token[1] === '') {
+                //--- A literal, escaped: a letter is a date() format character
+                $format .= '\\' . $token[2];
+            } elseif (isset($conversions[$token[1]])) {
+                $format .= $conversions[$token[1]];
+            } else {
+                //--- Not a number (a name, an era): the ISO date
+                return 'Y-m-d';
+            }
+        }
+        return $format;
     }
 
     /**

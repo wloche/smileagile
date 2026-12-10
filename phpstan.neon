@@ -1,7 +1,9 @@
 # PHPStan: `composer phpstan`, also in CI (.github/workflows/tests.yml). Level 6: the declared types checked. The
-# baseline (phpstan-baseline.neon) is empty: an error is fixed, or ignored below with its reason; the baseline is for
-# a level raised (`composer phpstan-baseline`), then emptied again.
+# deprecation rules: a call to a deprecated class, method or function fails, as an error. The baseline
+# (phpstan-baseline.neon) holds the deprecated uses left (`composer phpstan-baseline`), removed as they're replaced; any
+# other error is fixed, or ignored below with its reason.
 includes:
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
     - phpstan-baseline.neon
 
 parameters:
