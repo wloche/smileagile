@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace Auth;
 
 use Psr\Http\Message\ServerRequestInterface;
-use Slim\Routing\Route;
 use Slim\Routing\RouteContext;
 
 /**
@@ -34,8 +33,7 @@ final class RequestAclRule
         $routeContext = RouteContext::fromRequest($request);
         $route = $routeContext->getRoute();
 
-        /** @var Route $route */
-        $permission = $route->getArgument('permission', Acl::PRIVILEGE_NONE);
+        $permission = Permission::of($route);
         return (
             $permission !== Acl::PRIVILEGE_NONE
             && $permission !== Acl::PRIVILEGE_GUEST

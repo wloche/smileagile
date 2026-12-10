@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace McpServer;
 
+use Auth\Permission;
 use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
@@ -28,8 +29,10 @@ class Routes extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses AccessLog\ApiController::getAll() */
-        $group->get('/mcp/access-logs', AccessLog\ApiController::class . ':getAll')
-            ->setArgument('permission', 'mcp.accessLogs.canRead');
+        Permission::set(
+            $group->get('/mcp/access-logs', AccessLog\ApiController::class . ':getAll'),
+            'mcp.accessLogs.canRead'
+        );
     }
 
 }

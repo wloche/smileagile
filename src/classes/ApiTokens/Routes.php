@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace ApiTokens;
 
+use Auth\Permission;
 use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
@@ -28,20 +29,22 @@ class Routes extends Abstracts
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses ApiController::getAll() */
-        $group->get('/users/current/tokens', ApiController::class . ':getAll')
-            ->setArgument('permission', 'users.canReadOwn');
+        Permission::set($group->get('/users/current/tokens', ApiController::class . ':getAll'), 'users.canReadOwn');
 
         /* @uses ApiController::create() */
-        $group->post('/users/current/tokens', ApiController::class . ':create')
-            ->setArgument('permission', 'users.canUpdateOwn');
+        Permission::set($group->post('/users/current/tokens', ApiController::class . ':create'), 'users.canUpdateOwn');
 
         /* @uses ApiController::renew() */
-        $group->post('/users/current/tokens/{id:[0-9]+}/renew', ApiController::class . ':renew')
-            ->setArgument('permission', 'users.canUpdateOwn');
+        Permission::set(
+            $group->post('/users/current/tokens/{id:[0-9]+}/renew', ApiController::class . ':renew'),
+            'users.canUpdateOwn'
+        );
 
         /* @uses ApiController::revoke() */
-        $group->delete('/users/current/tokens/{id:[0-9]+}', ApiController::class . ':revoke')
-            ->setArgument('permission', 'users.canUpdateOwn');
+        Permission::set(
+            $group->delete('/users/current/tokens/{id:[0-9]+}', ApiController::class . ':revoke'),
+            'users.canUpdateOwn'
+        );
     }
 
 }

@@ -185,7 +185,44 @@ class ViewsController extends \Core\Controller\Views
      */
     public function form(Request $request, Response $response, array $args): Response
     {
-        if (isset($args['operation']) && $args['operation'] === 'new') {
+        return $this->renderForm($request, $response, $args, false);
+    }
+
+    /**
+     * Generate the form to create a team
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Range
+     */
+    public function formNew(Request $request, Response $response, array $args): Response
+    {
+        return $this->renderForm($request, $response, $args, true);
+    }
+
+    /**
+     * The form, to create a team or to edit it
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @param bool $new
+     *
+     * @return Response
+     *
+     * @throws NotFound
+     * @throws Runtime
+     * @throws \Core\Exception\Range
+     */
+    private function renderForm(Request $request, Response $response, array $args, bool $new): Response
+    {
+        if ($new) {
             $title = _('Create a team');
             $resource = (new Entity([], true))
             ->setSurveyPattern('%%TEAM%% Sprint %%LAST+1%%')

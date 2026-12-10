@@ -11,6 +11,7 @@ use Votes\ViewsController as VotesViewsController;
 use Votes\ApiController   as VotesApiController;
 
 use Auth\Acl;
+use Auth\Permission;
 use Slim\Routing\RouteCollectorProxy;
 
 /**
@@ -26,22 +27,30 @@ class Surveys extends Abstracts
     {
         //- Votes
         /* @uses VotesViewsController::form() */
-        $group->get('/surveys/{survey_uuid}/votes', VotesViewsController::class . ':form')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/surveys/{survey_uuid}/votes', VotesViewsController::class . ':form'),
+            Acl::PRIVILEGE_GUEST
+        );
     }
 
     /** @inheritDoc */
     public static function api(RouteCollectorProxy $group): void
     {
         /* @uses VotesApiController::post() */
-        $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->post('/surveys/{survey_uuid}/votes', VotesApiController::class . ':post'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses VotesApiController::put() */
-        $group->put('/surveys/{survey_uuid}/votes/{undo_token:[a-z0-9]{36}}', VotesApiController::class . ':put')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->put('/surveys/{survey_uuid}/votes/{undo_token:[a-z0-9]{36}}', VotesApiController::class . ':put'),
+            Acl::PRIVILEGE_GUEST
+        );
         /* @uses VotesApiController::count() */
-        $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count')
-            ->setArgument('permission', Acl::PRIVILEGE_GUEST);
+        Permission::set(
+            $group->get('/surveys/{survey_uuid}/votes/count', VotesApiController::class . ':count'),
+            Acl::PRIVILEGE_GUEST
+        );
     }
 
 }

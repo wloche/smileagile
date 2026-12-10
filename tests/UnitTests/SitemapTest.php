@@ -49,9 +49,8 @@ class SitemapTest extends UnitTest
         $route = $this->createStub(RouteInterface::class);
         $route->method('getPattern')->willReturn($pattern);
         $route->method('getMethods')->willReturn($methods);
-        $route->method('getArgument')->willReturnMap([['permission', null, $permission]]);
 
-        return $route;
+        return \Auth\Permission::set($route, $permission);
     }
 
     #[Test]

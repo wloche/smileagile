@@ -7,6 +7,7 @@
 declare(strict_types=1);
 namespace Admin;
 
+use Auth\Permission;
 use Core\Routes\Abstracts;
 use Slim\Routing\RouteCollectorProxy;
 
@@ -28,27 +29,36 @@ class Routes extends Abstracts
     {
         //- locales
         /* @uses TeamsApiController::getAll() */
-        $group->get('/locales', ApiController::class . ':getLocales')
-            ->setArgument('permission', 'locales.canRead');
+        Permission::set($group->get('/locales', ApiController::class . ':getLocales'), 'locales.canRead');
 
         //- The directory reviewer's data: its copy of the demo reset
         /* @uses ApiController::resetDirectoryReviewer() */
-        $group->post('/admin/directory-reviewer/reset', ApiController::class . ':resetDirectoryReviewer')
-            ->setArgument('permission', 'directoryReviewer.canReset');
+        Permission::set(
+            $group->post('/admin/directory-reviewer/reset', ApiController::class . ':resetDirectoryReviewer'),
+            'directoryReviewer.canReset'
+        );
 
         //- The confidential OAuth clients (f.e. Gemini Enterprise's): their secret shown once
         /* @uses OAuthClientsApiController::getAll() */
-        $group->get('/admin/oauth-clients', OAuthClientsApiController::class . ':getAll')
-            ->setArgument('permission', 'oauthClients.canManage');
+        Permission::set(
+            $group->get('/admin/oauth-clients', OAuthClientsApiController::class . ':getAll'),
+            'oauthClients.canManage'
+        );
         /* @uses OAuthClientsApiController::create() */
-        $group->post('/admin/oauth-clients', OAuthClientsApiController::class . ':create')
-            ->setArgument('permission', 'oauthClients.canManage');
+        Permission::set(
+            $group->post('/admin/oauth-clients', OAuthClientsApiController::class . ':create'),
+            'oauthClients.canManage'
+        );
         /* @uses OAuthClientsApiController::rotateSecret() */
-        $group->post('/admin/oauth-clients/{client_id:[0-9a-f]{32}}/secret', OAuthClientsApiController::class . ':rotateSecret')
-            ->setArgument('permission', 'oauthClients.canManage');
+        Permission::set(
+            $group->post('/admin/oauth-clients/{client_id:[0-9a-f]{32}}/secret', OAuthClientsApiController::class . ':rotateSecret'),
+            'oauthClients.canManage'
+        );
         /* @uses OAuthClientsApiController::delete() */
-        $group->delete('/admin/oauth-clients/{client_id:[0-9a-f]{32}}', OAuthClientsApiController::class . ':delete')
-            ->setArgument('permission', 'oauthClients.canManage');
+        Permission::set(
+            $group->delete('/admin/oauth-clients/{client_id:[0-9a-f]{32}}', OAuthClientsApiController::class . ':delete'),
+            'oauthClients.canManage'
+        );
     }
 
 }

@@ -211,7 +211,7 @@ class OpenApiTest extends UnitTest
                         : (preg_match('/^[a-z_]+$/', $segment[1]) ? $segment[1] : '{' . $segment[0] . '}');
                 }
                 foreach ($route->getMethods() as $method) {
-                    $routes["$method $path"] = (string) $route->getArgument('permission');
+                    $routes["$method $path"] = \Auth\Permission::of($route);
                 }
             }
         }

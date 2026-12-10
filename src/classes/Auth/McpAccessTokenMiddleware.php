@@ -59,7 +59,7 @@ final class McpAccessTokenMiddleware implements MiddlewareInterface
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = RouteContext::fromRequest($request)->getRoute();
-        if ($route === null || $route->getArgument('permission') !== self::PERMISSION) {
+        if (Permission::of($route) !== self::PERMISSION) {
             return $handler->handle($request);
         }
 
