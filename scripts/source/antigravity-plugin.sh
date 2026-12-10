@@ -8,7 +8,9 @@
 # Then checked with `agy plugin validate --strict` when agy is installed.
 #
 # Usage: ./scripts/source/antigravity-plugin.sh <folder> [MCP server URL]
-# - <folder>/smileagile: the plugin, rebuilt from scratch (f.e. outside the repository, or zips/)
+# - <folder>/smileagile: the plugin, rebuilt from scratch; dist/antigravity the committed one, installed by its address
+#   (`agy plugin install https://github.com/wloche/smileagile/tree/main/dist/antigravity/smileagile`): rebuilt when a
+#   skill, a source or the version changes (AntigravityPluginTest fails until then, release-tag.sh warns)
 # - the MCP server URL: production's by default; f.e. http://localhost:8080/mcp to try it on the dev stack
 #   (`agy plugin install <folder>/smileagile`)
 

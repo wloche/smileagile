@@ -172,7 +172,10 @@ the privacy, the troubleshooting
                 </p>
                 <h4 class="title is-5" id="connect-antigravity">Antigravity (agy)</h4>
                 <p>{% trans "With a personal Google account, Gemini's command line is now Antigravity's (agy): Gemini CLI no longer accepts these accounts." %}</p>
-                <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
+                <p>{% trans "The simplest: SmileAgile's plugin, its MCP server and its skills in one install, in a terminal:" %}</p>
+                <pre class="docs-code" {{ copy_labels|trim|raw }}>agy plugin install https://github.com/wloche/smileagile/tree/main/dist/antigravity/smileagile</pre>
+                <p>{% trans "Then, in Antigravity, /plugin, smileagile (Installed), Sign in: SmileAgile asks you to log in and to allow the access." %}</p>
+                <p>{% trans "Or the MCP server alone, with your token instead of sa_...:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>agy mcp add --header "Authorization: Bearer sa_..." smileagile {{ mcp_url }}</pre>
                 <p>{% trans "Or without the header: then, in Antigravity, /mcp, smileagile, Authenticate. SmileAgile asks you to log in and to allow the access, then a code is shown: paste it into Antigravity." %}</p>
                 <p>{% trans "In a command (agy -p), Antigravity can't ask before using a tool: allow SmileAgile's tools for it, f.e.:" %}</p>
