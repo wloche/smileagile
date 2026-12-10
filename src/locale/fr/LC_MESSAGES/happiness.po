@@ -5766,3 +5766,12 @@ msgstr "Il ne fonctionne plus : la personne qui l'a publié ne possède plus tou
 
 msgid "Only an owner of every team of the department shares its chart. Not yours: %s."
 msgstr "Seule une personne qui possède toutes les équipes du département partage son graphique. Pas les tiennes : %s."
+
+msgid "The simplest: SmileAgile's plugin, its MCP server and its skills in one install, in a terminal:"
+msgstr "Le plus simple : le plugin de SmileAgile, son serveur MCP et ses compétences en une installation, dans un terminal :"
+
+msgid "Then, in Antigravity, /plugin, smileagile (Installed), Sign in: SmileAgile asks you to log in and to allow the access."
+msgstr "Puis, dans Antigravity, /plugin, smileagile (Installed), Sign in : SmileAgile te demande de te connecter et d'autoriser l'accès."
+
+msgid "Or the MCP server alone, with your token instead of sa_...:"
+msgstr "Ou le serveur MCP seul, avec ton jeton à la place de sa_... :"

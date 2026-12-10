@@ -14,6 +14,7 @@
     "url": "https://www.smileagile.io"
   },
   "homepage": "https://www.smileagile.io/views/guest/documentation/MCP-StepByStep",
+  "repository": "https://github.com/wloche/smileagile",
   "license": "ISC",
   "keywords": ["agile", "scrum", "retrospective", "team-morale", "surveys", "mcp"]
 }
