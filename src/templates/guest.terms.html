@@ -1,6 +1,8 @@
 {#
-Terms and conditions. Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
-To confirm by the owner before publishing: the governing law.
+Terms and conditions. Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text (the privacy policy shares it).
+The data processing section is the processing agreement (GDPR article 28) with the standard contractual clauses: the
+privacy policy (guest.privacy.html) says the same about the roles and the transfers. Its periods: the privacy policy's.
+The limits: Auth\McpAccessTokenMiddleware::RATE_LIMIT_PER_MINUTE (the MCP step by step), Users\Limits (the teams page).
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
 {#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
@@ -21,6 +23,8 @@ To confirm by the owner before publishing: the governing law.
 <div class="content">
     <p>{% trans "By signing up to SmileAgile, you accept these terms and conditions, and the privacy policy." %}
         <a href="{{ url_for('guest.privacy') }}">{% trans "Privacy policy" %}</a></p>
+    {#- No company behind the service: the party is its operator -#}
+    <p>{% trans 'In these terms, "SmileAgile" means the service and the individual who runs it.' %}</p>
 </div>
 
 {% set on_this_page %}{% trans "On this page" %}{% endset %}
@@ -29,18 +33,32 @@ To confirm by the owner before publishing: the governing law.
 {% set toc_account %}{% trans "Your account" %}{% endset %}
 {% set toc_use %}{% trans "Acceptable use" %}{% endset %}
 {% set toc_content %}{% trans "Your content" %}{% endset %}
+{% set toc_chart_links %}{% trans "Public chart links" %}{% endset %}
+{% set toc_organization %}{% trans "Your organization's part" %}{% endset %}
+{% set toc_data_processing %}{% trans "Data processing" %}{% endset %}
+{% set toc_providers %}{% trans "Other providers" %}{% endset %}
+{% set toc_source_code %}{% trans "Source code" %}{% endset %}
 {% set toc_liability %}{% trans "Liability" %}{% endset %}
 {% set toc_termination %}{% trans "Termination" %}{% endset %}
 {% set toc_changes %}{% trans "Changes" %}{% endset %}
+{% set toc_law %}{% trans "Governing law" %}{% endset %}
+{% set toc_general %}{% trans "General" %}{% endset %}
 {% set toc_contact %}{% trans "Contact" %}{% endset %}
 {% set sections = [
     ['service', toc_service|trim],
     ['account', toc_account|trim],
     ['use', toc_use|trim],
     ['content', toc_content|trim],
+    ['chart-links', toc_chart_links|trim],
+    ['organization', toc_organization|trim],
+    ['data-processing', toc_data_processing|trim],
+    ['providers', toc_providers|trim],
+    ['source-code', toc_source_code|trim],
     ['liability', toc_liability|trim],
     ['termination', toc_termination|trim],
     ['changes', toc_changes|trim],
+    ['law', toc_law|trim],
+    ['general', toc_general|trim],
     ['contact', toc_contact|trim]
 ] %}
 <div class="columns is-desktop is-variable is-6">
@@ -68,7 +86,10 @@ To confirm by the owner before publishing: the governing law.
             <div class="message-header">{% trans "The service" %}</div>
             <div class="message-body content">
                 <p>{% trans "SmileAgile measures the morale of agile teams: anonymous surveys, their results and trends, and an MCP server for AI assistants." %}</p>
-                <p>{% trans "It is provided as is: its availability is not guaranteed, and its features may change. The plans are described on the Pricing page." %}</p>
+                <p>
+                    {% trans "SmileAgile is free: every feature, at no cost. Its features may change." %}
+                    <a href="/views/guest/pricing">{% trans "Pricing" %}</a>
+                </p>
             </div>
         </article>
 
@@ -77,7 +98,8 @@ To confirm by the owner before publishing: the governing law.
             <div class="message-body content">
                 <ul>
                     <li>{% trans "An account is for one person, with accurate information." %}</li>
-                    <li>{% trans "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, active at once. The administrators may refuse, deactivate or delete an account, f.e. a fake or an abusive profile." %}</li>
+                    <li>{% trans "You must be of legal age where you live to create an account. An account found to belong to a minor is deleted." %}</li>
+                    <li>{% trans "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, is active at once. The administrators may refuse, deactivate or delete an account, for example a fake or an abusive profile." %}</li>
                     <li>{% trans "Keep your password, your personal access tokens and your connected accounts safe: you are responsible for what is done with them." %}</li>
                 </ul>
             </div>
@@ -89,7 +111,12 @@ To confirm by the owner before publishing: the governing law.
                 <ul>
                     <li>{% trans "Never try to find out who voted what: the votes are anonymous, on purpose." %}</li>
                     <li>{% trans "No illegal, hateful or abusive content, in the teams, the surveys or the comments." %}</li>
+                    <li>{% trans "No names, nor details that identify someone, in the comments." %}</li>
                     <li>{% trans "No attack, no overload, no automated use beyond the API and the MCP server, within their limits." %}</li>
+                    <li>
+                        {% trans "The limits: the MCP server's rate limit is in its step-by-step guide; the daily limits of new teams, surveys and pictures are shown on the Teams page." %}
+                        <a href="{{ url_for('guest.mcpStepByStep') }}#troubleshooting">{% trans "MCP step by step" %}</a>
+                    </li>
                     <li>{% trans "The AI assistants you connect act with your permissions, under your responsibility." %}</li>
                 </ul>
             </div>
@@ -98,15 +125,83 @@ To confirm by the owner before publishing: the governing law.
         <article class="message is-info" id="content">
             <div class="message-header">{% trans "Your content" %}</div>
             <div class="message-body content">
-                <p>{% trans "The teams, surveys and comments belong to their authors. You let SmileAgile store and show them, only to provide the service." %}</p>
+                <p>{% trans "The teams, surveys and comments belong to their authors. You let SmileAgile store them, back them up (a day) and show them, and send them to the AI assistants you connect, only to provide the service." %}</p>
                 <p>{% trans "The team's owners read the comments of their team, and are responsible for how they use them." %}</p>
+                <p>{% trans "Export a team at any time from its Export/Import page. When you delete your account, your teams and departments stay with their other owners, or are deleted." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="chart-links">
+            <div class="message-header">{% trans "Public chart links" %}</div>
+            <div class="message-body content">
+                <p>{% trans "A public chart link is shared by its publisher, who chooses who receives it and can revoke it at any time." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="organization">
+            <div class="message-header">{% trans "Your organization's part" %}</div>
+            <div class="message-body content">
+                <p>{% trans "You use SmileAgile for your organization (your employer, or a client) and accept these terms on its behalf." %}</p>
+                <ul>
+                    <li>{% trans "Your organization needs a legal basis to run the surveys, for example its legitimate interest in its teams' well-being." %}</li>
+                    <li>{% trans "When you share a survey's link, tell your team what is collected and why, and where the privacy policy is." %}</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="message is-info" id="data-processing">
+            <div class="message-header">{% trans "Data processing" %}</div>
+            <div class="message-body content">
+                <p>{% trans "For its teams' votes and comments, your organization is the controller and SmileAgile its processor: this section is their data processing agreement (GDPR, article 28)." %}</p>
+                <ul>
+                    <li>{% trans "SmileAgile processes them only to provide the service, on your instructions (the features you use), never for its own purposes." %}</li>
+                    <li>{% trans "The people with access to them are bound to confidentiality." %}</li>
+                    <li>{% trans "Their security: the measures described in the privacy policy." %}</li>
+                    <li>{% trans "The sub-processor: Amazon Web Services (us-east-1, Virginia, United States), certified under the Data Privacy Framework and bound by its standard contractual clauses. A new sub-processor is announced as a change of these terms." %}</li>
+                    <li>{% trans "A personal data breach is reported to you without undue delay." %}</li>
+                    <li>{% trans "SmileAgile helps you answer the voters' requests and meet your obligations as the controller." %}</li>
+                    <li>{% trans "The data is deleted with the team or the account; its backups, after a day." %}</li>
+                    <li>{% trans "The information that shows compliance is given on request:" %} <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a></li>
+                </ul>
+                <p>{% trans "SmileAgile is run from outside the European Union, and its data is hosted in the United States. For an organization in the European Union, the United Kingdom or Switzerland:" %}</p>
+                <ul>
+                    <li>{% trans "the European Commission's standard contractual clauses (module 2, controller to processor) are part of these terms;" %}</li>
+                    <li>{% trans "with the United Kingdom's addendum and the Swiss adaptations;" %}</li>
+                    <li>{% trans "the organization sends the data (the data exporter), SmileAgile receives it (the data importer)." %}</li>
+                </ul>
+                <p>{% trans "What these clauses leave open:" %}</p>
+                <ul>
+                    <li>{% trans "a new sub-processor is allowed once announced, like any change of these terms;" %}</li>
+                    <li>{% trans "the clauses follow the law and the courts of the organization's country in the European Union, or Ireland's;" %}</li>
+                    <li>{% trans "their annexes are this section and the privacy policy." %}</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="message is-info" id="providers">
+            <div class="message-header">{% trans "Other providers" %}</div>
+            <div class="message-body content">
+                <p>{% trans "Other providers' services work under their own terms: Google (Sign in with Google), Amazon Web Services (the hosting), and the providers of the AI assistants you connect." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="source-code">
+            <div class="message-header">{% trans "Source code" %}</div>
+            <div class="message-body content">
+                <p>
+                    {% trans "SmileAgile's source code is public, under its license (ISC):" %}
+                    <a href="https://github.com/wloche/smileagile" rel="noopener">github.com/wloche/smileagile</a>
+                </p>
             </div>
         </article>
 
         <article class="message is-info" id="liability">
             <div class="message-header">{% trans "Liability" %}</div>
             <div class="message-body content">
-                <p>{% trans "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business. Export your teams' data regularly if it matters to you." %}</p>
+                <p>{% trans "You use SmileAgile at your own risk. Export your teams' data regularly if it matters to you." %}</p>
+                <p>{% trans 'SMILEAGILE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ITS AVAILABILITY, ITS ACCURACY OR ITS FITNESS FOR A PURPOSE. THE IMPLIED WARRANTIES ARE DISCLAIMED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.' %}</p>
+                <p>{% trans "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business, and its total liability is capped at 100 US dollars: the service is free." %}</p>
+                <p>{% trans "These limits do not apply to gross negligence, willful misconduct or fraud, to the mandatory protections of a consumer in the European Union, nor to the GDPR (article 82) and the commitments of the data processing section." %}</p>
             </div>
         </article>
 
@@ -120,7 +215,27 @@ To confirm by the owner before publishing: the governing law.
         <article class="message is-info" id="changes">
             <div class="message-header">{% trans "Changes" %}</div>
             <div class="message-body content">
-                <p>{% trans "These terms may change with the product: the date above tells the last update, and the significant changes are announced in the app." %}</p>
+                <p>{% trans "These terms may change with the product: the date at the top shows when they were last updated." %}</p>
+                <p>{% trans "A significant change is announced in the app 60 days before it applies; one required by the law or for security applies at once. Using SmileAgile afterwards means accepting it; until then, you can close your account." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="law">
+            <div class="message-header">{% trans "Governing law" %}</div>
+            <div class="message-body content">
+                <p>{% trans "These terms are governed by the laws of the State of Illinois (United States); disputes go before its state and federal courts." %}</p>
+                <p>{% trans "A consumer in the European Union keeps the mandatory protections of their country's law, and can go before its courts." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="general">
+            <div class="message-header">{% trans "General" %}</div>
+            <div class="message-body content">
+                <ul>
+                    <li>{% trans "If a clause is held invalid, the others still apply." %}</li>
+                    <li>{% trans "SmileAgile is not liable for a failure caused by events beyond its reasonable control (force majeure), for example an outage of its hosting provider." %}</li>
+                    <li>{% trans "These terms and the privacy policy are the entire agreement between you and SmileAgile about the service." %}</li>
+                </ul>
             </div>
         </article>
 
@@ -128,7 +243,7 @@ To confirm by the owner before publishing: the governing law.
             <div class="message-header">{% trans "Contact" %}</div>
             <div class="message-body content">
                 <p>
-                    {% trans "SmileAgile (smileagile.io) is run by Wilfried Loche." %}
+                    {% trans "SmileAgile (smileagile.io) is run by Wilfried Loche, an individual outside the European Union." %}
                     <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>
                 </p>
             </div>
