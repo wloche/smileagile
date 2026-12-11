@@ -16,8 +16,9 @@ use Aws\S3\S3Client;
  *
  * The teams' pictures in an S3 bucket (production), served by CloudFront: its behavior `/media/*` reads the bucket
  * (Origin Access Control), the instance only writes, with its role (no keys). A name is the object's key, its web path
- * too, and its size (no file to read it from), f.e. `media/teams/0f3a…c4-1200x630.jpg`. Never changed once written:
- * cached for a year.
+ * too, and its size (no file to read it from), f.e. `media/teams/0f3a…c4-1200x630.jpg`. Never changed once written,
+ * cached a day: a removed picture leaves CloudFront's cache within a day (its name unique, a new picture is a new
+ * address).
  *
  * @see https://github.com/wloche/smileagile/blob/main/aws-deployment.md#10-team-pictures-in-s3 The bucket, CloudFront's
  *      origin and behavior, the role's policy
@@ -28,6 +29,9 @@ class S3Storage implements Storage
 {
     /** The objects' prefix: their key, their path behind CloudFront */
     public const string PREFIX = 'media/teams/';
+
+    /** Its objects' cache: a day, a removed picture gone from CloudFront by then (before 1.14.2: a year) */
+    public const string CACHE_CONTROL = 'public, max-age=86400, immutable';
 
 
     private S3Client $client;
@@ -62,7 +66,7 @@ class S3Storage implements Storage
             'Key'          => $key,
             'SourceFile'   => $path,
             'ContentType'  => $mimeType,
-            'CacheControl' => 'public, max-age=31536000, immutable',
+            'CacheControl' => self::CACHE_CONTROL,
         ]);
 
         return $key;

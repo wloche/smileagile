@@ -199,7 +199,7 @@ class TeamPictureTest extends UnitTest
     }
 
     #[Test]
-    public function theS3StorageWritesUnderItsPrefixCachedForAYear(): void
+    public function theS3StorageWritesUnderItsPrefixCachedADay(): void
     {
         $commands = [];
         $mock = new MockHandler();
@@ -227,7 +227,7 @@ class TeamPictureTest extends UnitTest
         $this->assertSame('a-bucket', $put['Bucket']);
         $this->assertSame($name, $put['Key']);
         $this->assertSame('image/jpeg', $put['ContentType']);
-        $this->assertSame('public, max-age=31536000, immutable', $put['CacheControl']);
+        $this->assertSame('public, max-age=86400, immutable', $put['CacheControl'], 'A removed picture gone from CloudFront within a day');
 
         $storage->delete($name);
         $this->assertSame('DeleteObject', $commands[1]->getName());

@@ -17,13 +17,14 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.14.x] - 2026-12-11
-Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101)
+Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101), [V1.14.2](https://github.com/wloche/smileagile/milestone/102)
 > - Antigravity: SmileAgile's plugin installed from GitHub in one command
 > - Rework deprecated methods on Slim, PHP calls, swagger-php, and jQuery
 > - Terms of use and Privacy policy updated
 
 ### Added
 - [#1291]: Antigravity: SmileAgile's plugin, the MCP server and the skills in one install by its address (`agy plugin install`) | enhancement, MCP, Skills
+- [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
 
 ### Changed
 - [#1288]: Code documentation: phpDocumentor no longer reports any errors | documentation, question
@@ -1225,6 +1226,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1217]: https://github.com/wloche/smileagile/issues/1217
 [#1215]: https://github.com/wloche/smileagile/issues/1215
 [#1213]: https://github.com/wloche/smileagile/issues/1213
+[#1076]: https://github.com/wloche/smileagile/issues/1076
 [#1212]: https://github.com/wloche/smileagile/issues/1212
 [#1210]: https://github.com/wloche/smileagile/issues/1210
 [#1205]: https://github.com/wloche/smileagile/issues/1205

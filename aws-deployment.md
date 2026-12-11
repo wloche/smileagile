@@ -908,7 +908,7 @@ A team's picture is the vote page's sharing image (`og:image`): what a chat show
 2. CloudFront: edit the behavior `/css/*`, its path pattern to **`/assets/*`** (its settings stay: step 3.1, 3); delete `/js/*` and `/images/*`. Check: `curl -sI https://www.smileagile.io/assets/css/<version>/smileagile.min.css` is a `Hit` the second time; `curl -sI https://www.smileagile.io/images/favicon-v2-192.png` a `301` to `/assets/images/…`
 3. The bucket, its origin and `/media/*`, the WAF's body size, the role, the property (steps 10.1 to 10.4), then the checks (step 10.6)
 
-What the app does (`Teams\Picture`, `Teams\Pictures\*`): it checks a picture (1200×630 px at least, JPEG or PNG, 5 MB at most; never resized), names it after its content and its size (`media/teams/<hash>-<width>x<height>.jpg`: a new picture, a new address, nothing to invalidate), writes it with `Cache-Control: public, max-age=31536000, immutable`, and deletes the previous one.
+What the app does (`Teams\Picture`, `Teams\Pictures\*`): it checks a picture (1200×630 px at least, JPEG or PNG, 5 MB at most; never resized), names it after its content and its size (`media/teams/<hash>-<width>x<height>.jpg`: a new picture, a new address, nothing to invalidate), writes it with `Cache-Control: public, max-age=86400, immutable` (a day: a removed picture leaves CloudFront's cache within a day; a year before 1.14.2), and deletes the previous one. A picture is also deleted when its owner removes it (the team's settings, `DELETE /api/teams/<id>/picture`), with its team, or with its owner's account.
 
 ### 10.1 The bucket
 In the distribution's region, `us-east-1`; private (the default: Block Public Access on, ACLs disabled), encrypted with S3's keys (the default):
@@ -964,13 +964,14 @@ As step 2.7, first (see the order above). The deploy installs the AWS SDK for PH
 | Check | Expected |
 |---|---|
 | A team's settings → a 1200×630 JPEG → Submit | Saved; the preview's address starts with `/media/teams/` |
-| `curl -sI https://www.smileagile.io/media/teams/<hash>-<size>.jpg` | `200`, `content-type: image/jpeg`, `cache-control: public, max-age=31536000, immutable`; a second time `x-cache: Hit from cloudfront` |
+| `curl -sI https://www.smileagile.io/media/teams/<hash>-<size>.jpg` | `200`, `content-type: image/jpeg`, `cache-control: public, max-age=86400, immutable`; a second time `x-cache: Hit from cloudfront` |
 | `curl -sI https://smileagile-media.s3.us-east-1.amazonaws.com/media/teams/<hash>-<size>.jpg` | `403`: the bucket stays private |
 | The vote link pasted in a chat (or [opengraph.to](https://www.opengraph.to)) | The team's picture, its size in `og:image:width` and `og:image:height` |
 | Another picture for the same team | A new `/media/teams/` address; the previous object gone (`aws s3 ls s3://smileagile-media/media/teams/`) |
 | A 1000×500 picture | Refused before the upload; the API answers `422` |
 | A 1600×900 picture | Saved, with the warning that the chats may crop it |
 | A deploy, then the vote page | The picture is still there |
+| The settings → **Remove the picture** → confirmed | The preview gone; the object gone from the bucket; the vote link's `og:image` back to SmileAgile's; its address still answered by CloudFront's cache a day at most |
 
 ### 10.7 Rollback
 Deploy the previous version (step 6): the teams with an S3 picture fall back to the site's sharing image (the previous version looks for them on the disk). The bucket can stay; nothing else depends on it.
@@ -984,6 +985,7 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | The upload fails: `500`, `logs/app-<date>.log`: `AccessDenied` on `PutObject` | The instance's role can't write the bucket | Step 10.3 (the bucket's name, the `media/teams/*` prefix) |
 | The picture's address `/media/teams/…` answers `403` | The bucket's policy doesn't let CloudFront read (Origin Access Control) | Step 10.2, 1: apply the policy CloudFront offers |
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
+| A removed or replaced picture's address still answers | CloudFront's cache: a day; a year for the pictures uploaded before 1.14.2 | Wait, or by hand: `aws cloudfront create-invalidation --distribution-id <id> --paths "/media/teams/<name>"` (1,000 paths a month free) |
 
 ## 11. The smileagile.io mailboxes: receiving (SES), sending as contact@ and support@
 The app sends from `no-reply@smileagile.io` (SES, step 2.8) but nothing receives at the domain: the contact and support addresses are personal ones. Here, **SES receives** the emails to `contact@`, `support@` and `security@smileagile.io` (the people's), `dmarc@`, `postmaster@` and `abuse@` (the technical ones, never shown), stores each one in a private **S3 bucket**, and a **Lambda forwards** it to the service's Gmail mailbox, `smileagile.io@gmail.com`. Gmail then **sends as** `contact@` and `support@smileagile.io`, new emails and answers, through the SES SMTP endpoint (step 11.5). Everything stays in AWS, in `us-east-1` (one of the regions where SES receives), for a few cents a month (#1069).

@@ -56,6 +56,18 @@ final class Storages
     }
 
     /**
+     * Delete a picture in its storage (S3 or the local folder); none (an empty `picture_name`): nothing to do
+     *
+     * @param string|null $name A `picture_name`
+     */
+    public static function delete(?string $name): void
+    {
+        if ((string) $name !== '') {
+            self::forName((string) $name)?->delete((string) $name);
+        }
+    }
+
+    /**
      * The web path of a picture, from /public: CloudFront's `/media/…` for S3, `/assets/images/teams/…` for a local file
      *
      * @param string $name A `picture_name`

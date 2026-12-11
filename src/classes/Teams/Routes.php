@@ -99,6 +99,11 @@ class Routes extends Abstracts
             $group->post('/teams/{team_id:[0-9]+}/picture', TeamsApiController::class . ':uploadPicture'),
             'teams.canUpdateOwn'
         );
+        /* @uses TeamsApiController::deletePicture() */
+        Permission::set(
+            $group->delete('/teams/{team_id:[0-9]+}/picture', TeamsApiController::class . ':deletePicture'),
+            'teams.canUpdateOwn'
+        );
         /* @uses TeamsApiController::exportImport() */
         Permission::set(
             $group->get('/teams/{team_id:[0-9]+}/export', TeamsApiController::class . ':export'),
