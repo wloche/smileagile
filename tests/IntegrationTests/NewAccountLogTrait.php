@@ -25,7 +25,7 @@ trait NewAccountLogTrait
      */
     private static function logFile(): string
     {
-        return \Core\App::logFile();
+        return \Core\Logger::file();
     }
 
     /**

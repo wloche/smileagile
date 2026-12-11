@@ -1,5 +1,5 @@
 #!/bin/bash
-# Apache's logs, kept 30 days (the privacy policy's period, Core\App::LOG_DAYS): rotated daily, not past 10 MB as the
+# Apache's logs, kept 30 days (the privacy policy's period, Core\Logger::DAYS): rotated daily, not past 10 MB as the
 # platform's rule does (months with little traffic). Its hourly task still runs it: "daily" rotates once a day.
 # Run after each deployment and instance launch; .platform/confighooks/postdeploy after a configuration change.
 set -euo pipefail
