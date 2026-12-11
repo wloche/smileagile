@@ -56,14 +56,22 @@ final class Storages
     }
 
     /**
-     * Delete a picture in its storage (S3 or the local folder); none (an empty `picture_name`): nothing to do
+     * Delete a picture in its storage (S3 or the local folder); none (an empty `picture_name`): nothing to do. Never
+     * throws: called once the team is changed, a failure leaves an orphan file and a warning, not a failed request
+     * (f.e. the instance's credentials not fetched: the SDK's CredentialsException, not an AwsException)
      *
      * @param string|null $name A `picture_name`
+     * @param Storage|null $storage By default, its own ({@see forName()})
      */
-    public static function delete(?string $name): void
+    public static function delete(?string $name, ?Storage $storage = null): void
     {
-        if ((string) $name !== '') {
-            self::forName((string) $name)?->delete((string) $name);
+        if ((string) $name === '') {
+            return;
+        }
+        try {
+            ($storage ?? self::forName((string) $name))?->delete((string) $name);
+        } catch (\Throwable $e) {
+            trigger_error(__METHOD__ . "(): cannot delete $name: " . get_class($e) . ': ' . $e->getMessage(), E_USER_WARNING);
         }
     }
 
