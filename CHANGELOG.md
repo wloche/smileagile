@@ -34,6 +34,9 @@ Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14
 ### Fixed
 - [#1375]: Sign-in and forgotten password: email fields checked as the other forms | bug, UI
 
+### Security
+- [#1372]: Dependencies: PHPMailer 7.5.0, Guzzle 8.7.0 and lcobucci/jwt 5.7.0, their 14 security advisories fixed | security, DevOps
+
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
 > - Teams' and departments' charts shared as public links
@@ -1156,6 +1159,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1368]: https://github.com/wloche/smileagile/issues/1368
 [#1369]: https://github.com/wloche/smileagile/issues/1369
 [#1370]: https://github.com/wloche/smileagile/issues/1370
+[#1372]: https://github.com/wloche/smileagile/issues/1372
 [#1375]: https://github.com/wloche/smileagile/issues/1375
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
