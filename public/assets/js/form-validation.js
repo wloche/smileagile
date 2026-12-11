@@ -1,23 +1,20 @@
 /**
  * Generic Form validation logic
  *
+ * A form with the `validation-form` class: its inputs checked as they're typed, mandatory (`data-validate="require"`)
+ * and by their handler (`data-handler`, f.e. `email`), each with its help (`.help.mandatory`, `.help.invalid`).
+ * Checked at load too, unless the form waits for its submission (`data-validate="submit"`, f.e. the sign-in's)
+ *
  * @namespace Core
  */
 class FormValidation
 {
 
     init() {
-        $('.input[data-handler]').on("keyup", function (event) {
-            const handler = $(this).attr("data-handler");
-            if (handler) {
-                new FormValidation().toggleValidateElement($(this), handler);
-            }
+        //--- On input, not on a key released: a field entered by Tab isn't flagged; a paste, an autofill checked
+        $('.input[data-validate="require"], .input[data-handler]').on("input", function () {
+            new FormValidation().check($(this));
         });
-
-        $('.input[data-validate="require"]').on("keyup", function (event) {
-            new FormValidation().toggleMandatoryElement($(this));
-        });
-
 
         $(".notification .delete").each(function (index) {
             $(this).on("click", function () {
@@ -26,31 +23,73 @@ class FormValidation
         });
 
         new FormValidation().reset();
-        $('.validation-form input').trigger('keyup');
+        $('.validation-form:not([data-validate="submit"]) input').trigger('input');
     }
 
+    /**
+     * The messages hidden, not the page's information
+     */
     reset() {
-        $(".notification").hide().removeClass("is-hidden");
+        $(".notification").not(".is-information").hide().removeClass("is-hidden");
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
+    }
+
+    /**
+     * Every field checked, its help shown: then the form valid or not, the first invalid one focused
+     *
+     * @return {boolean}
+     */
+    validate() {
+        $('.validation-form .input[data-validate="require"], .validation-form .input[data-handler]').each(function () {
+            new FormValidation().check($(this));
+        });
+
+        return this.isFormValid();
+    }
+
+    /**
+     * A field: mandatory first, then its handler (an empty optional field is valid); its label no longer red once valid
+     */
+    check(elt) {
+        this.checkValue(elt);
+        if (!elt.hasClass("is-danger")) {
+            elt.parents(".field").find(".label").removeClass("has-text-danger");
+        }
+    }
+
+    checkValue(elt) {
+        if (elt.attr("data-validate") === "require" && !this.toggleMandatoryElement(elt)) {
+            elt.parents(".field").find(".help.invalid").hide();
+            return;
+        }
+
+        const handler = elt.attr("data-handler");
+        if (!handler) {
+            return;
+        }
+        if (elt.val() === "") {
+            elt.parents(".field").find(".help.invalid").hide();
+            elt.removeClass("is-danger");
+            return;
+        }
+        this.toggleValidateElement(elt, handler);
     }
 
     isFormValid() {
         //--- Removing any previously error marked
         $('.validation-form .label.has-text-danger').removeClass("has-text-danger")
 
-        const count = $('.validation-form .input.is-danger').length;
-        if (count) {
-            //--- Add red mark on labels
-            $('.validation-form .input.is-danger').each(
-                function( index ) {
-                    $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    this.focus();
-                }
-            );
+        const invalid = $('.validation-form .input.is-danger');
+        if (invalid.length) {
+            //--- Add red mark on labels, the first one focused
+            invalid.each(function () {
+                $(this).parents(".field").find(".label").addClass("has-text-danger");
+            });
+            invalid.first().trigger("focus");
         }
 
-        return count === 0;
+        return invalid.length === 0;
     }
 
     // https://www.w3resource.com/javascript/form/email-validation.php
