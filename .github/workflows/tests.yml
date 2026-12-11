@@ -94,7 +94,7 @@ jobs:
         if: failure()
         run: |
           $COMPOSE logs --no-color --tail 200
-          tail -n 200 logs/app2.log || true
+          tail -n 200 logs/app-*.log || true
 
       - name: Stop
         if: always()

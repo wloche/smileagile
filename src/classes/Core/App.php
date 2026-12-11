@@ -31,10 +31,27 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 class App
 {
+    /** Days of the app's log kept (a file a day); the server's logs too (.platform/hooks/postdeploy/10_logrotate.sh) */
+    public const int LOG_DAYS = 30;
+    /** The app's log, before its date: logs/app-YYYY-MM-DD.log ({@see logFile()}) */
+    private const string LOG_FILE = 'logs/app.log';
+
     /** Instance of the Slim application */
     private \Slim\App $app;
     /** Singleton: the Slim application */
     private static ?\Slim\App $instance = null;
+
+    /**
+     * The app's log of a day, as Monolog's RotatingFileHandler names it
+     *
+     * @param \DateTimeInterface|null $day Today by default
+     *
+     * @return string Its path
+     */
+    public static function logFile(?\DateTimeInterface $day = null): string
+    {
+        return dirname(__DIR__, 3) . '/' . str_replace('.log', '-' . ($day ?? new \DateTimeImmutable())->format('Y-m-d') . '.log', self::LOG_FILE);
+    }
 
     /**
      * App constructor
@@ -51,8 +68,10 @@ class App
         $container->set('logger', function($c) {
             $logger = new \Monolog\Logger('my_logger');
 
-            $file_handler = new \Monolog\Handler\StreamHandler(
-                dirname(__DIR__, 3) . '/logs/app2.log',
+            //--- A file a day, logs/app-YYYY-MM-DD.log, the last LOG_DAYS kept (the privacy policy's period)
+            $file_handler = new \Monolog\Handler\RotatingFileHandler(
+                dirname(__DIR__, 3) . '/' . self::LOG_FILE,
+                self::LOG_DAYS,
                 \Monolog\Level::Info
             );
             $logger->pushHandler($file_handler);

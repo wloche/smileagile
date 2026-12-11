@@ -21,11 +21,11 @@ trait NewAccountLogTrait
 {
 
     /**
-     * @return string The app's log
+     * @return string The app's log, today's
      */
     private static function logFile(): string
     {
-        return dirname(__DIR__, 2) . '/logs/app2.log';
+        return \Core\App::logFile();
     }
 
     /**

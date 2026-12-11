@@ -12,7 +12,8 @@ namespace McpServer\AccessLog;
 /**
  * Class Mapper
  *
- * The access log of the MCP server, table `mcp_access_log`: f.e. every read of the vote comments.
+ * The access log of the MCP server, table `mcp_access_log`: f.e. every read of the vote comments; kept
+ * {@see RETENTION_DAYS} days (the privacy policy's period).
  *
  * @package McpServer\AccessLog
  */
@@ -23,6 +24,8 @@ class Mapper extends \Core\Mapper
     public const int MAX_LIMIT = 100;
     /** Default number of entries */
     public const int DEFAULT_LIMIT = 50;
+    /** Days an entry is kept: an access journal, a year at most */
+    public const int RETENTION_DAYS = 365;
 
     /**
      * Log an access
@@ -35,6 +38,7 @@ class Mapper extends \Core\Mapper
      */
     public function log(int $apiTokenId, int $userId, string $tool, ?int $surveyId = null, ?int $teamId = null): void
     {
+        $this->purge();
         $this->db->prepare('insert into mcp_access_log (api_token_id, user_id, tool, survey_id, team_id) values (:api_token_id, :user_id, :tool, :survey_id, :team_id)')
             ->execute([
                 'api_token_id' => $apiTokenId,
@@ -43,6 +47,19 @@ class Mapper extends \Core\Mapper
                 'survey_id'    => $surveyId,
                 'team_id'      => $teamId,
             ]);
+    }
+
+    /**
+     * Delete the entries older than {@see RETENTION_DAYS} days
+     *
+     * @return int The entries deleted
+     */
+    public function purge(): int
+    {
+        $stmt = $this->db->prepare('delete from mcp_access_log where created_on < NOW() - INTERVAL ' . self::RETENTION_DAYS . ' DAY');
+        $stmt->execute();
+
+        return $stmt->rowCount();
     }
 
     /**

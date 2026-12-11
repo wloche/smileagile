@@ -11,6 +11,7 @@ namespace Tests\IntegrationTests;
 
 use Auth\Acl;
 use Core\Env;
+use McpServer\AccessLog;
 use McpServer\ReadOnlyTools;
 use Mcp\Server\Exception\ToolCallException;
 use Tests\Core\IntegrationTest;
@@ -483,6 +484,32 @@ class McpCommentsTest extends IntegrationTest
             $this->assertSame('This tool needs a personal access token', $e->getMessage());
         }
         $this->assertCount($logged, self::accessLog($fixtures['closed']['survey_id']), 'Nothing logged');
+    }
+
+    /**
+     * The log keeps a year: an entry older is deleted by the next one logged, a younger kept
+     *
+     * @param array $fixtures
+     */
+    #[Test]
+    #[Depends('createFixtures')]
+    public function logKeptAYear(array $fixtures): void
+    {
+        $insert = Env::getDb()->prepare('insert into mcp_access_log (api_token_id, user_id, tool, survey_id, created_on)
+            values (:api_token_id, :user_id, :tool, :survey_id, NOW() - INTERVAL :days DAY)');
+        foreach (['old' => AccessLog\Mapper::RETENTION_DAYS + 1, 'kept' => AccessLog\Mapper::RETENTION_DAYS - 1] as $tool => $days) {
+            $insert->execute(['api_token_id' => $fixtures['token']['api_token_id'], 'user_id' => $this->userId, 'tool' => self::NAME . " $tool",
+                'survey_id' => $fixtures['closed']['survey_id'], 'days' => $days]);
+        }
+
+        $token = $fixtures['token']['token'];
+        $result = $this->callTool($token, $this->mcpSession($token), 'get_survey_comments', ['survey_uuid' => $fixtures['closed']['uuid']]);
+        $this->assertFalse($result['isError'], $result['text']);
+
+        $tools = array_column(self::accessLog($fixtures['closed']['survey_id']), 'tool');
+        $this->assertNotContains(self::NAME . ' old', $tools, 'Older than a year: deleted');
+        $this->assertContains(self::NAME . ' kept', $tools, 'Younger: kept');
+        $this->assertContains('get_survey_comments', $tools);
     }
 
     /**

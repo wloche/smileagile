@@ -454,6 +454,15 @@ aws elasticbeanstalk wait environment-updated --environment-ids <environment-id>
 aws elasticbeanstalk update-environment --environment-id <environment-id> --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
 ```
 
+**Logs, kept 30 days** (the privacy policy's period): Apache's rotated daily into `/var/log/httpd/rotated`, 30 kept (`.platform/hooks/postdeploy/10_logrotate.sh` replaces the platform's rule, rotated past 10 MB: months with little traffic); the app's, a file a day, `logs/app-<date>.log`, 30 kept (`Core\App::LOG_DAYS`), and erased at each deployment. Enhanced health's request log (`/var/log/httpd/healthd/`, a file an hour, the visitors' IPs) is cleaned hourly by the platform: about 2 hours kept. No copy elsewhere: no streaming to CloudWatch, no publication to S3 (`LogPublicationControl`), no CloudFront logging (`DistributionConfig.Logging`). The MCP access log (the database) is kept a year (`McpServer\AccessLog\Mapper::RETENTION_DAYS`). To check them:
+```bash
+aws elasticbeanstalk describe-configuration-settings --application-name <application-name> --environment-name <environment-name> --query "ConfigurationSettings[0].OptionSettings[?OptionName=='LogPublicationControl' || OptionName=='StreamLogs']"
+```
+On the instance: the rule, the files and the oldest line.
+```bash
+cat /etc/logrotate.elasticbeanstalk.hourly/*httpd*; ls -la /var/log/httpd/ /var/log/httpd/rotated/ /var/app/current/logs/; head -1 /var/log/httpd/access_log
+```
+
 **Managed platform updates:** free weekly security updates of the platform (minor and patch versions).
 ```bash
 aws elasticbeanstalk update-environment --environment-id <environment-id> --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
@@ -758,7 +767,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 | `SQLSTATE[08004] [1040] Too many connections` | `db.t4g.micro` allows few connections | Custom parameter group: raise `max_connections` (for example 150) |
 | `aws ssm start-session`: `TargetNotConnected` | Instance role without the Session Manager policy | Step 2.8: `attach-role-policy`, then wait a few minutes |
 | Login loops back to the login page | HTTP instead of HTTPS (`Secure` cookie), or `Host` header not forwarded | Step 3.1: HTTPS, origin request policy **AllViewerAndCloudFrontHeaders-2022-06** |
-| Redirect loop (`Location` = the URL requested) | The origin doesn't get `X-Forwarded-Proto: https` (`http => https` in `logs/app2.log`) | Origin request policy **AllViewerAndCloudFrontHeaders-2022-06** and `.platform/httpd/conf.d/cloudfront.conf` in the zip |
+| Redirect loop (`Location` = the URL requested) | The origin doesn't get `X-Forwarded-Proto: https` (`http => https` in `logs/app-<date>.log`) | Origin request policy **AllViewerAndCloudFrontHeaders-2022-06** and `.platform/httpd/conf.d/cloudfront.conf` in the zip |
 | Redirect loop (to `www.smileagile.io`) | CloudFront sends the origin host name, the app redirects to `www.smileagile.io` | Origin request policy forwarding the `Host` header (AllViewer family) |
 | `Insecure use of middleware over HTTP denied by configuration` | Plain HTTP with a host name not in `Env::getRelaxedHosts()` | Use `www.smileagile.io` through CloudFront; for a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
 | Nobody can log in, "invalid password" | `PWD_PEPPER` differs from the old value | Put back the old value (step 0.3) |
@@ -885,10 +894,10 @@ Deploy the previous version (step 6). The database can stay on version 20: the p
 ### 9.7 Troubleshooting
 | Symptom | Cause | Fix |
 |---|---|---|
-| No Google button; a `404` on `/views/users/auth/google`, and in `logs/app2.log`: `Social login: google sign in refused, not configured: GOOGLE_CLIENT_ID… empty` | `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` missing or blank | Step 9.2 |
+| No Google button; a `404` on `/views/users/auth/google`, and in `logs/app-<date>.log`: `Social login: google sign in refused, not configured: GOOGLE_CLIENT_ID… empty` | `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` missing or blank | Step 9.2 |
 | Google: `Error 400: redirect_uri_mismatch` | The redirect URI isn't registered exactly (`https`, `www`, no trailing slash) | Step 9.1, 3 |
 | Google: "access blocked", or only some users can sign in | The app is still in "Testing" | Step 9.1, 2: Publish |
-| Back on the sign in page with "The sign in with Google failed" | `logs/app2.log`: `Social login (google, …)` says why: the token endpoint (wrong secret), the ID token (clock, keys), the state (an expired or replayed flow, cookies blocked) | Depends on the log line |
+| Back on the sign in page with "The sign in with Google failed" | `logs/app-<date>.log`: `Social login (google, …)` says why: the token endpoint (wrong secret), the ID token (clock, keys), the state (an expired or replayed flow, cookies blocked) | Depends on the log line |
 | Signed in, but the next page shows the login | The login cookie is `SameSite=strict`: the callback answers with a page that reloads from the site. Check that page isn't cached (CloudFront: CachingDisabled) | Step 9.3 |
 
 ## 10. Team pictures in S3
@@ -972,7 +981,7 @@ Deploy the previous version (step 6): the teams with an S3 picture fall back to 
 | The upload fails: `403`, `server: CloudFront`, `x-cache: Error from cloudfront` | The WAF blocked the body: web ACL → **Sampled requests**, `POST /api/teams/<id>/picture`, action `BLOCK`, rule `SizeRestrictions_BODY` | Step 10.2, 3: the rule on Count |
 | The same, the rule `CrossSiteScripting_BODY` | An image's binary content taken for an HTML or a script fragment | The same: that rule on Count |
 | The same, another rule (f.e. `GenericLFI_BODY`, `GenericRFI_BODY`) | The same kind of false positive on an image's bytes | That rule on Count |
-| The upload fails: `500`, `logs/app2.log`: `AccessDenied` on `PutObject` | The instance's role can't write the bucket | Step 10.3 (the bucket's name, the `media/teams/*` prefix) |
+| The upload fails: `500`, `logs/app-<date>.log`: `AccessDenied` on `PutObject` | The instance's role can't write the bucket | Step 10.3 (the bucket's name, the `media/teams/*` prefix) |
 | The picture's address `/media/teams/…` answers `403` | The bucket's policy doesn't let CloudFront read (Origin Access Control) | Step 10.2, 1: apply the policy CloudFront offers |
 | The picture saved locally in production (its address `/assets/images/teams/…`) | `TEAM_PICTURES_BUCKET` not set | Step 10.4 |
 
