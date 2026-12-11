@@ -5874,3 +5874,152 @@ msgstr "Tu peux aussi déposer une réclamation auprès de ta propre autorité d
 
 msgid "This policy may change with the product: the date at the top shows when it was last updated, and significant changes are announced in the app."
 msgstr "Cette politique peut évoluer avec le produit : la date en haut indique sa dernière mise à jour, et les changements importants sont annoncés dans l'application."
+
+msgid "Your organization's part"
+msgstr "Le rôle de ton organisation"
+
+msgid "Data processing"
+msgstr "Traitement des données"
+
+msgid "Other providers"
+msgstr "Autres fournisseurs"
+
+msgid "Source code"
+msgstr "Code source"
+
+msgid "Governing law"
+msgstr "Droit applicable"
+
+msgid "General"
+msgstr "Dispositions générales"
+
+msgid "SmileAgile is free: every feature, at no cost. Its features may change."
+msgstr "SmileAgile est gratuit : toutes ses fonctionnalités, sans frais. Ses fonctionnalités peuvent évoluer."
+
+msgid "You must be of legal age where you live to create an account. An account found to belong to a minor is deleted."
+msgstr "Tu dois être majeur dans ton pays pour créer un compte. Un compte qui s'avère appartenir à un mineur est supprimé."
+
+msgid "An administrator activates every new account, but an account of a company's Google Workspace, or a Google account signing up while connecting an AI assistant, is active at once. The administrators may refuse, deactivate or delete an account, for example a fake or an abusive profile."
+msgstr "Un administrateur active chaque nouveau compte, sauf un compte Google Workspace d'entreprise, ou un compte Google qui s'inscrit en connectant un assistant IA, actif immédiatement. Les administrateurs peuvent refuser, désactiver ou supprimer un compte, par exemple un faux profil ou un profil abusif."
+
+msgid "No names, nor details that identify someone, in the comments."
+msgstr "Aucun nom, ni détail qui identifie quelqu'un, dans les commentaires."
+
+msgid "The limits: the MCP server's rate limit is in its step-by-step guide; the daily limits of new teams, surveys and pictures are shown on the Teams page."
+msgstr "Les limites : celle du nombre de requêtes du serveur MCP figure dans son guide pas à pas ; les limites quotidiennes de nouvelles équipes, de sondages et d'images sont affichées sur la page Équipes."
+
+msgid "MCP step by step"
+msgstr "MCP pas à pas"
+
+msgid "The teams, surveys and comments belong to their authors. You let SmileAgile store them, back them up (a day) and show them, and send them to the AI assistants you connect, only to provide the service."
+msgstr "Les équipes, sondages et commentaires appartiennent à leurs auteurs. Tu autorises SmileAgile à les stocker, les sauvegarder (un jour) et les afficher, et à les transmettre aux assistants IA que tu connectes, uniquement pour fournir le service."
+
+msgid "Export a team at any time from its Export/Import page. When you delete your account, your teams and departments stay with their other owners, or are deleted."
+msgstr "Exporte une équipe à tout moment depuis sa page Export/Import. Quand tu supprimes ton compte, tes équipes et tes départements restent à leurs autres propriétaires, ou sont supprimés."
+
+msgid "A public chart link is shared by its publisher, who chooses who receives it and can revoke it at any time."
+msgstr "Un lien public de graphique est partagé par la personne qui l'a publié : elle choisit qui le reçoit et peut le révoquer à tout moment."
+
+msgid "You use SmileAgile for your organization (your employer, or a client) and accept these terms on its behalf."
+msgstr "Tu utilises SmileAgile pour ton organisation (ton employeur, ou un client) et tu acceptes ces conditions en son nom."
+
+msgid "Your organization needs a legal basis to run the surveys, for example its legitimate interest in its teams' well-being."
+msgstr "Ton organisation a besoin d'une base légale pour lancer les sondages, par exemple son intérêt légitime pour le bien-être de ses équipes."
+
+msgid "When you share a survey's link, tell your team what is collected and why, and where the privacy policy is."
+msgstr "Quand tu partages le lien d'un sondage, dis à ton équipe ce qui est collecté et pourquoi, et où se trouve la politique de confidentialité."
+
+msgid "For its teams' votes and comments, your organization is the controller and SmileAgile its processor: this section is their data processing agreement (GDPR, article 28)."
+msgstr "Pour les votes et les commentaires de ses équipes, ton organisation est responsable du traitement et SmileAgile son sous-traitant : cette section est leur accord de traitement des données (RGPD, article 28)."
+
+msgid "SmileAgile processes them only to provide the service, on your instructions (the features you use), never for its own purposes."
+msgstr "SmileAgile les traite uniquement pour fournir le service, sur tes instructions (les fonctionnalités que tu utilises), jamais pour ses propres fins."
+
+msgid "The people with access to them are bound to confidentiality."
+msgstr "Les personnes qui y ont accès sont tenues à la confidentialité."
+
+msgid "Their security: the measures described in the privacy policy."
+msgstr "Leur sécurité : les mesures décrites dans la politique de confidentialité."
+
+msgid "The sub-processor: Amazon Web Services (us-east-1, Virginia, United States), certified under the Data Privacy Framework and bound by its standard contractual clauses. A new sub-processor is announced as a change of these terms."
+msgstr "Le sous-traitant ultérieur : Amazon Web Services (us-east-1, Virginie, États-Unis), certifié au titre du Data Privacy Framework et lié par ses clauses contractuelles types. Un nouveau sous-traitant ultérieur est annoncé comme un changement de ces conditions."
+
+msgid "A personal data breach is reported to you without undue delay."
+msgstr "Une violation de données personnelles t'est notifiée dans les meilleurs délais."
+
+msgid "SmileAgile helps you answer the voters' requests and meet your obligations as the controller."
+msgstr "SmileAgile t'aide à répondre aux demandes des votants et à respecter tes obligations de responsable du traitement."
+
+msgid "The data is deleted with the team or the account; its backups, after a day."
+msgstr "Les données sont supprimées avec l'équipe ou le compte ; leurs sauvegardes, après un jour."
+
+msgid "The information that shows compliance is given on request:"
+msgstr "Les informations qui démontrent la conformité sont fournies sur demande :"
+
+
+
+msgid "Other providers' services work under their own terms: Google (Sign in with Google), Amazon Web Services (the hosting), and the providers of the AI assistants you connect."
+msgstr "Les services d'autres fournisseurs fonctionnent selon leurs propres conditions : Google (la connexion avec Google), Amazon Web Services (l'hébergement), et les fournisseurs des assistants IA que tu connectes."
+
+msgid "SmileAgile's source code is public, under its license (ISC):"
+msgstr "Le code source de SmileAgile est public, sous sa licence (ISC) :"
+
+msgid "You use SmileAgile at your own risk. Export your teams' data regularly if it matters to you."
+msgstr "Tu utilises SmileAgile à tes propres risques. Exporte régulièrement les données de tes équipes si elles comptent pour toi."
+
+msgid "SMILEAGILE IS PROVIDED \"AS IS\" AND \"AS AVAILABLE\", WITHOUT WARRANTY OF ITS AVAILABILITY, ITS ACCURACY OR ITS FITNESS FOR A PURPOSE. THE IMPLIED WARRANTIES ARE DISCLAIMED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT."
+msgstr "SMILEAGILE EST FOURNI « EN L'ÉTAT » ET « SELON SA DISPONIBILITÉ », SANS GARANTIE DE SA DISPONIBILITÉ, DE SON EXACTITUDE NI DE SON ADÉQUATION À UN USAGE. LES GARANTIES IMPLICITES SONT EXCLUES, Y COMPRIS CELLES DE QUALITÉ MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER ET D'ABSENCE DE CONTREFAÇON."
+
+msgid "Within the limits of the law, SmileAgile is not liable for indirect damages, nor for the loss of data or of business, and its total liability is capped at 100 US dollars: the service is free."
+msgstr "Dans les limites de la loi, SmileAgile n'est pas responsable des dommages indirects, ni des pertes de données ou d'activité, et sa responsabilité totale est plafonnée à 100 dollars américains : le service est gratuit."
+
+msgid "These limits do not apply to gross negligence, willful misconduct or fraud, to the mandatory protections of a consumer in the European Union, nor to the GDPR (article 82) and the commitments of the data processing section."
+msgstr "Ces limites ne s'appliquent pas à la faute lourde, à la faute intentionnelle ni à la fraude, aux protections impératives d'un consommateur de l'Union européenne, ni au RGPD (article 82) et aux engagements de la section sur le traitement des données."
+
+msgid "These terms may change with the product: the date at the top shows when they were last updated."
+msgstr "Ces conditions peuvent évoluer avec le produit : la date en haut indique leur dernière mise à jour."
+
+msgid "A significant change is announced in the app 60 days before it applies; one required by the law or for security applies at once. Using SmileAgile afterwards means accepting it; until then, you can close your account."
+msgstr "Un changement important est annoncé dans l'application 60 jours avant de s'appliquer ; celui qu'impose la loi ou la sécurité s'applique immédiatement. Utiliser SmileAgile ensuite vaut acceptation ; d'ici là, tu peux clôturer ton compte."
+
+msgid "These terms are governed by the laws of the State of Illinois (United States); disputes go before its state and federal courts."
+msgstr "Ces conditions sont régies par le droit de l'État de l'Illinois (États-Unis) ; les litiges relèvent de ses tribunaux d'État et fédéraux."
+
+msgid "A consumer in the European Union keeps the mandatory protections of their country's law, and can go before its courts."
+msgstr "Un consommateur de l'Union européenne conserve les protections impératives du droit de son pays, et peut saisir ses tribunaux."
+
+msgid "If a clause is held invalid, the others still apply."
+msgstr "Si une clause est jugée invalide, les autres continuent de s'appliquer."
+
+msgid "SmileAgile is not liable for a failure caused by events beyond its reasonable control (force majeure), for example an outage of its hosting provider."
+msgstr "SmileAgile n'est pas responsable d'une défaillance causée par des événements échappant à son contrôle raisonnable (force majeure), par exemple une panne de son hébergeur."
+
+msgid "These terms and the privacy policy are the entire agreement between you and SmileAgile about the service."
+msgstr "Ces conditions et la politique de confidentialité constituent l'intégralité de l'accord entre toi et SmileAgile sur le service."
+
+msgid "SmileAgile is run from outside the European Union, and its data is hosted in the United States. For an organization in the European Union, the United Kingdom or Switzerland:"
+msgstr "SmileAgile est édité hors de l'Union européenne, et ses données sont hébergées aux États-Unis. Pour une organisation de l'Union européenne, du Royaume-Uni ou de Suisse :"
+
+msgid "the European Commission's standard contractual clauses (module 2, controller to processor) are part of these terms;"
+msgstr "les clauses contractuelles types de la Commission européenne (module 2, de responsable du traitement à sous-traitant) font partie de ces conditions ;"
+
+msgid "with the United Kingdom's addendum and the Swiss adaptations;"
+msgstr "avec l'avenant du Royaume-Uni et les adaptations suisses ;"
+
+msgid "the organization sends the data (the data exporter), SmileAgile receives it (the data importer)."
+msgstr "l'organisation envoie les données (l'exportateur), SmileAgile les reçoit (l'importateur)."
+
+msgid "What these clauses leave open:"
+msgstr "Ce que ces clauses laissent ouvert :"
+
+msgid "a new sub-processor is allowed once announced, like any change of these terms;"
+msgstr "un nouveau sous-traitant ultérieur est autorisé une fois annoncé, comme tout changement de ces conditions ;"
+
+msgid "the clauses follow the law and the courts of the organization's country in the European Union, or Ireland's;"
+msgstr "les clauses suivent le droit et les tribunaux du pays de l'organisation dans l'Union européenne, ou ceux de l'Irlande ;"
+
+msgid "their annexes are this section and the privacy policy."
+msgstr "leurs annexes sont cette section et la politique de confidentialité."
+
+msgid "In these terms, \"SmileAgile\" means the service and the individual who runs it."
+msgstr "Dans ces conditions, « SmileAgile » désigne le service et le particulier qui l'édite."

@@ -16,7 +16,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:110
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:203
 #: /tmp/cache/i18n/guest.sm-step-by-step.html.php:174
-#: /tmp/cache/i18n/guest.terms.html.php:114
+#: /tmp/cache/i18n/guest.terms.html.php:118
 #: /tmp/cache/i18n/user.profile.html.php:169
 msgid "On this page"
 msgstr ""
@@ -342,7 +342,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:73
 #: /tmp/cache/i18n/emails/users.new-account.html.php:73
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:73
-#: /tmp/cache/i18n/layout.html.php:351 /tmp/cache/i18n/layout.html.php:583
+#: /tmp/cache/i18n/guest.terms.html.php:288 /tmp/cache/i18n/layout.html.php:351
+#: /tmp/cache/i18n/layout.html.php:583
 #: src/classes/Guest/ViewsController.php:358
 msgid "Pricing"
 msgstr ""
@@ -368,8 +369,8 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.identity-linked.html.php:77
 #: /tmp/cache/i18n/emails/users.new-account.html.php:77
 #: /tmp/cache/i18n/emails/users.validate-email.html.php:77
-#: /tmp/cache/i18n/guest.terms.html.php:154
-#: /tmp/cache/i18n/guest.terms.html.php:352 /tmp/cache/i18n/layout.html.php:363
+#: /tmp/cache/i18n/guest.terms.html.php:193
+#: /tmp/cache/i18n/guest.terms.html.php:633 /tmp/cache/i18n/layout.html.php:363
 #: /tmp/cache/i18n/layout.html.php:576
 #: src/classes/Guest/ViewsController.php:339
 msgid "Contact"
@@ -2748,6 +2749,8 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:140
 #: /tmp/cache/i18n/guest.privacy.html.php:428
+#: /tmp/cache/i18n/guest.terms.html.php:143
+#: /tmp/cache/i18n/guest.terms.html.php:385
 msgid "Public chart links"
 msgstr ""
 
@@ -2783,12 +2786,13 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:180
 #: /tmp/cache/i18n/guest.privacy.html.php:703
-#: /tmp/cache/i18n/guest.terms.html.php:149
-#: /tmp/cache/i18n/guest.terms.html.php:339
+#: /tmp/cache/i18n/guest.terms.html.php:178
+#: /tmp/cache/i18n/guest.terms.html.php:576
 msgid "Changes"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:266
+#: /tmp/cache/i18n/guest.terms.html.php:639
 msgid ""
 "SmileAgile (smileagile.io) is run by Wilfried Loche, an individual outside "
 "the European Union."
@@ -3672,122 +3676,363 @@ msgid ""
 "privacy policy."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:119
-#: /tmp/cache/i18n/guest.terms.html.php:229
+#: /tmp/cache/i18n/guest.terms.html.php:111
+msgid ""
+"In these terms, \"SmileAgile\" means the service and the individual who runs "
+"it."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:123
+#: /tmp/cache/i18n/guest.terms.html.php:275
 msgid "The service"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:124
-#: /tmp/cache/i18n/guest.terms.html.php:246
+#: /tmp/cache/i18n/guest.terms.html.php:128
+#: /tmp/cache/i18n/guest.terms.html.php:296
 msgid "Your account"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:129
-#: /tmp/cache/i18n/guest.terms.html.php:269
+#: /tmp/cache/i18n/guest.terms.html.php:133
+#: /tmp/cache/i18n/guest.terms.html.php:323
 msgid "Acceptable use"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:134
-#: /tmp/cache/i18n/guest.terms.html.php:296
+#: /tmp/cache/i18n/guest.terms.html.php:138
+#: /tmp/cache/i18n/guest.terms.html.php:364
 msgid "Your content"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:139
-#: /tmp/cache/i18n/guest.terms.html.php:313
+#: /tmp/cache/i18n/guest.terms.html.php:148
+#: /tmp/cache/i18n/guest.terms.html.php:398
+msgid "Your organization's part"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:153
+#: /tmp/cache/i18n/guest.terms.html.php:421
+msgid "Data processing"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:158
+#: /tmp/cache/i18n/guest.terms.html.php:510
+msgid "Other providers"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:163
+#: /tmp/cache/i18n/guest.terms.html.php:523
+msgid "Source code"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:168
+#: /tmp/cache/i18n/guest.terms.html.php:538
 msgid "Liability"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:144
-#: /tmp/cache/i18n/guest.terms.html.php:326
+#: /tmp/cache/i18n/guest.terms.html.php:173
+#: /tmp/cache/i18n/guest.terms.html.php:563
 msgid "Termination"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:234
+#: /tmp/cache/i18n/guest.terms.html.php:183
+#: /tmp/cache/i18n/guest.terms.html.php:593
+msgid "Governing law"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:188
+#: /tmp/cache/i18n/guest.terms.html.php:610
+msgid "General"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:280
 msgid ""
 "SmileAgile measures the morale of agile teams: anonymous surveys, their "
 "results and trends, and an MCP server for AI assistants."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:238
-msgid ""
-"It is provided as is: its availability is not guaranteed, and its features "
-"may change. The plans are described on the Pricing page."
+#: /tmp/cache/i18n/guest.terms.html.php:285
+msgid "SmileAgile is free: every feature, at no cost. Its features may change."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:252
+#: /tmp/cache/i18n/guest.terms.html.php:302
 msgid "An account is for one person, with accurate information."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:256
+#: /tmp/cache/i18n/guest.terms.html.php:306
+msgid ""
+"You must be of legal age where you live to create an account. An account "
+"found to belong to a minor is deleted."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:310
 msgid ""
 "An administrator activates every new account, but an account of a company's "
 "Google Workspace, or a Google account signing up while connecting an AI "
-"assistant, active at once. The administrators may refuse, deactivate or "
-"delete an account, f.e. a fake or an abusive profile."
+"assistant, is active at once. The administrators may refuse, deactivate or "
+"delete an account, for example a fake or an abusive profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:260
+#: /tmp/cache/i18n/guest.terms.html.php:314
 msgid ""
 "Keep your password, your personal access tokens and your connected accounts "
 "safe: you are responsible for what is done with them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:275
+#: /tmp/cache/i18n/guest.terms.html.php:329
 msgid ""
 "Never try to find out who voted what: the votes are anonymous, on purpose."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:279
+#: /tmp/cache/i18n/guest.terms.html.php:333
 msgid ""
 "No illegal, hateful or abusive content, in the teams, the surveys or the "
 "comments."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:283
+#: /tmp/cache/i18n/guest.terms.html.php:337
+msgid "No names, nor details that identify someone, in the comments."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:341
 msgid ""
 "No attack, no overload, no automated use beyond the API and the MCP server, "
 "within their limits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:287
+#: /tmp/cache/i18n/guest.terms.html.php:346
+msgid ""
+"The limits: the MCP server's rate limit is in its step-by-step guide; the "
+"daily limits of new teams, surveys and pictures are shown on the Teams page."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:351
+msgid "MCP step by step"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:355
 msgid ""
 "The AI assistants you connect act with your permissions, under your "
 "responsibility."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:301
+#: /tmp/cache/i18n/guest.terms.html.php:369
 msgid ""
 "The teams, surveys and comments belong to their authors. You let SmileAgile "
-"store and show them, only to provide the service."
+"store them, back them up (a day) and show them, and send them to the AI "
+"assistants you connect, only to provide the service."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:305
+#: /tmp/cache/i18n/guest.terms.html.php:373
 msgid ""
 "The team's owners read the comments of their team, and are responsible for "
 "how they use them."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:318
+#: /tmp/cache/i18n/guest.terms.html.php:377
 msgid ""
-"Within the limits of the law, SmileAgile is not liable for indirect damages, "
-"nor for the loss of data or of business. Export your teams' data regularly "
-"if it matters to you."
+"Export a team at any time from its Export/Import page. When you delete your "
+"account, your teams and departments stay with their other owners, or are "
+"deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:331
+#: /tmp/cache/i18n/guest.terms.html.php:390
+msgid ""
+"A public chart link is shared by its publisher, who chooses who receives it "
+"and can revoke it at any time."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:403
+msgid ""
+"You use SmileAgile for your organization (your employer, or a client) and "
+"accept these terms on its behalf."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:408
+msgid ""
+"Your organization needs a legal basis to run the surveys, for example its "
+"legitimate interest in its teams' well-being."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:412
+msgid ""
+"When you share a survey's link, tell your team what is collected and why, "
+"and where the privacy policy is."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:426
+msgid ""
+"For its teams' votes and comments, your organization is the controller and "
+"SmileAgile its processor: this section is their data processing agreement "
+"(GDPR, article 28)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:431
+msgid ""
+"SmileAgile processes them only to provide the service, on your instructions "
+"(the features you use), never for its own purposes."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:435
+msgid "The people with access to them are bound to confidentiality."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:439
+msgid "Their security: the measures described in the privacy policy."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:443
+msgid ""
+"The sub-processor: Amazon Web Services (us-east-1, Virginia, United States), "
+"certified under the Data Privacy Framework and bound by its standard "
+"contractual clauses. A new sub-processor is announced as a change of these "
+"terms."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:447
+msgid "A personal data breach is reported to you without undue delay."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:451
+msgid ""
+"SmileAgile helps you answer the voters' requests and meet your obligations "
+"as the controller."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:455
+msgid ""
+"The data is deleted with the team or the account; its backups, after a day."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:459
+msgid "The information that shows compliance is given on request:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:470
+msgid ""
+"SmileAgile is run from outside the European Union, and its data is hosted in "
+"the United States. For an organization in the European Union, the United "
+"Kingdom or Switzerland:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:475
+msgid ""
+"the European Commission's standard contractual clauses (module 2, controller "
+"to processor) are part of these terms;"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:479
+msgid "with the United Kingdom's addendum and the Swiss adaptations;"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:483
+msgid ""
+"the organization sends the data (the data exporter), SmileAgile receives it "
+"(the data importer)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:488
+msgid "What these clauses leave open:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:493
+msgid ""
+"a new sub-processor is allowed once announced, like any change of these "
+"terms;"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:497
+msgid ""
+"the clauses follow the law and the courts of the organization's country in "
+"the European Union, or Ireland's;"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:501
+msgid "their annexes are this section and the privacy policy."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:515
+msgid ""
+"Other providers' services work under their own terms: Google (Sign in with "
+"Google), Amazon Web Services (the hosting), and the providers of the AI "
+"assistants you connect."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:529
+msgid "SmileAgile's source code is public, under its license (ISC):"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:543
+msgid ""
+"You use SmileAgile at your own risk. Export your teams' data regularly if it "
+"matters to you."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:547
+msgid ""
+"SMILEAGILE IS PROVIDED \"AS IS\" AND \"AS AVAILABLE\", WITHOUT WARRANTY OF "
+"ITS AVAILABILITY, ITS ACCURACY OR ITS FITNESS FOR A PURPOSE. THE IMPLIED "
+"WARRANTIES ARE DISCLAIMED, INCLUDING MERCHANTABILITY, FITNESS FOR A "
+"PARTICULAR PURPOSE AND NON-INFRINGEMENT."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:551
+msgid ""
+"Within the limits of the law, SmileAgile is not liable for indirect damages, "
+"nor for the loss of data or of business, and its total liability is capped "
+"at 100 US dollars: the service is free."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:555
+msgid ""
+"These limits do not apply to gross negligence, willful misconduct or fraud, "
+"to the mandatory protections of a consumer in the European Union, nor to the "
+"GDPR (article 82) and the commitments of the data processing section."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:568
 msgid ""
 "You can stop using SmileAgile at any time, and delete your account in My "
 "Profile. SmileAgile may close an account that breaks these terms."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:344
+#: /tmp/cache/i18n/guest.terms.html.php:581
 msgid ""
-"These terms may change with the product: the date above tells the last "
-"update, and the significant changes are announced in the app."
+"These terms may change with the product: the date at the top shows when they "
+"were last updated."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.terms.html.php:358
-msgid "SmileAgile (smileagile.io) is run by Wilfried Loche."
+#: /tmp/cache/i18n/guest.terms.html.php:585
+msgid ""
+"A significant change is announced in the app 60 days before it applies; one "
+"required by the law or for security applies at once. Using SmileAgile "
+"afterwards means accepting it; until then, you can close your account."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:598
+msgid ""
+"These terms are governed by the laws of the State of Illinois (United "
+"States); disputes go before its state and federal courts."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:602
+msgid ""
+"A consumer in the European Union keeps the mandatory protections of their "
+"country's law, and can go before its courts."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:616
+msgid "If a clause is held invalid, the others still apply."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:620
+msgid ""
+"SmileAgile is not liable for a failure caused by events beyond its "
+"reasonable control (force majeure), for example an outage of its hosting "
+"provider."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.terms.html.php:624
+msgid ""
+"These terms and the privacy policy are the entire agreement between you and "
+"SmileAgile about the service."
 msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:95
