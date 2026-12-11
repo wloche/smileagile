@@ -2875,7 +2875,9 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:374
-msgid "An email is required to create an account; the rest is optional."
+msgid ""
+"Your name and your email are required to create an account: without them, no "
+"account."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:378
@@ -3068,10 +3070,11 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:604
 msgid ""
-"Deleting your account deletes your data. Kept without your name: the "
-"messages you sent as an administrator, the chart links you published (a "
-"department's then stops working), the AI assistants' clients you created as "
-"an administrator."
+"Deleting your account deletes your data, and the teams and departments "
+"nobody else owns, with their chart links. Kept without your name: the "
+"messages you sent as an administrator, the chart links of the teams and "
+"departments their other owners keep (a department's then stops working), the "
+"AI assistants' clients you created as an administrator."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:617

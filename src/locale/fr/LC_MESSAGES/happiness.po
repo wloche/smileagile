@@ -5866,8 +5866,8 @@ msgstr "L'adresse IP qui enregistre la connexion d'un assistant IA : gardée ave
 msgid "A public chart link: about 6 months, or until it is revoked."
 msgstr "Un lien public de graphique : environ 6 mois, ou jusqu'à sa révocation."
 
-msgid "Deleting your account deletes your data. Kept without your name: the messages you sent as an administrator, the chart links you published (a department's then stops working), the AI assistants' clients you created as an administrator."
-msgstr "Supprimer ton compte supprime tes données. Gardés sans ton nom : les messages que tu as envoyés en tant qu'administrateur, les liens de graphique que tu as publiés (celui d'un département cesse alors de fonctionner), les clients d'assistants IA que tu as créés en tant qu'administrateur."
+msgid "Deleting your account deletes your data, and the teams and departments nobody else owns, with their chart links. Kept without your name: the messages you sent as an administrator, the chart links of the teams and departments their other owners keep (a department's then stops working), the AI assistants' clients you created as an administrator."
+msgstr "Supprimer ton compte supprime tes données, et les équipes et les départements que personne d'autre ne possède, avec leurs liens de graphique. Gardés sans ton nom : les messages que tu as envoyés en tant qu'administrateur, les liens de graphique des équipes et des départements que leurs autres propriétaires gardent (celui d'un département cesse alors de fonctionner), les clients d'assistants IA que tu as créés en tant qu'administrateur."
 
 msgid "You can also complain to your own data protection authority (in France, the CNIL)."
 msgstr "Tu peux aussi déposer une réclamation auprès de ta propre autorité de protection des données (en France, la CNIL)."
