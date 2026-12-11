@@ -6,6 +6,7 @@ Edit a team
 {% block javascript %}
 <script defer src="{{ asset('/assets/js/team.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
 <script defer src="{{ asset('/assets/js/form-validation.min.js') }}" xmlns="http://www.w3.org/1999/html"></script>
+<script defer src="{{ asset('/assets/js/confirm.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -99,7 +100,16 @@ Edit a team
                 {% if picture_may_be_cropped %}
                 <p class="help is-warning mb-3" id="picture-cropped-current"><i class="fas fa-crop-simple" aria-hidden="true"></i> {{ cropped|trim }}</p>
                 {% endif %}
+                {#- Removed at once, confirmed first (confirm.html): the vote link's preview back to SmileAgile's image -#}
+                <button type="button" class="button is-danger is-outlined is-small mb-3" id="button-remove-picture"
+                        data-confirm="{% trans "Remove the team's picture? The vote link's preview goes back to SmileAgile's image." %}"
+                        data-confirm-title="{% trans 'Remove the picture' %}"
+                        data-confirm-item="{{ team.getName() }}">
+                    <span class="icon"><i class="fas fa-trash-can" aria-hidden="true"></i></span>
+                    <span>{% trans 'Remove the picture' %}</span>
+                </button>
                 {% endif %}
+                <p class="help is-success is-hidden mb-3" id="picture-removed">{% trans "The picture is removed: the vote link's preview shows SmileAgile's image." %}</p>
                 <div id="file-picture" class="file has-name">
                     <label class="file-label">
                         <input class="file-input" type="file" id="picture" name="picture" accept="image/jpeg,image/png" />
@@ -219,4 +229,5 @@ Edit a team
     </div>
 
 </form>
+{% include 'confirm.html' %}
 {% endblock %}

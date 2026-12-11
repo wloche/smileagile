@@ -219,7 +219,11 @@ class ApiController extends \Core\Controller\Api
         $ownerMapper->delete($owner);
 
         $mapper = new Mapper($this->getModule('db'));
+        $picture = $mapper->getById($team_id)->getPictureName();
         $mapper->delete($team_id);
+
+        //--- Its picture, once the team is deleted (S3 or the local folder)
+        Pictures\Storages::delete($picture);
 
         return $response->withStatus(204);
     }
@@ -455,8 +459,8 @@ class ApiController extends \Core\Controller\Api
 
         $previous = (string) $resource->getPictureName();
         (new Mapper($this->getModule('db')))->updatePicture($resource->setPictureName($name));
-        if ($previous !== '' && $previous !== $name) {
-            Pictures\Storages::forName($previous)?->delete($previous);
+        if ($previous !== $name) {
+            Pictures\Storages::delete($previous);
         }
 
         $response->getBody()->write(json_encode([
@@ -468,6 +472,53 @@ class ApiController extends \Core\Controller\Api
         ]));
 
         return $response->withHeader('Content-Type', 'application/json')->withStatus(StatusCodeInterface::STATUS_CREATED);
+    }
+
+    /**
+     * Remove the team's picture: deleted from its storage (S3 or the local folder), `picture_name` emptied; the vote
+     * link's preview back to the site's image. No picture: nothing to do
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     * @return Response
+     * @throws NotFound
+     * @throws Runtime
+     */
+    #[OAS\Operation\Delete(
+        path: '/api/teams/{team_id}/picture',
+        operationId: 'deleteTeamPicture',
+        summary: "Remove a team's picture",
+        description: "The vote page's sharing image goes back to SmileAgile's. No picture: nothing to do (`204` too)",
+        tags: ['Teams'],
+        parameters: [new OAS\Parameter(ref: '#/components/parameters/team_id')],
+        responses: [
+            new OAS\Response(response: 204, description: 'Removed, or no picture'),
+            new OAS\Response(response: 401, ref: '#/components/responses/Unauthorized'),
+            new OAS\Response(response: 403, ref: '#/components/responses/Forbidden'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+        ],
+    )]
+    public function deletePicture(Request $request, Response $response, array $args): Response
+    {
+        $resource = $request->getAttribute('resource');
+        if (!$resource instanceof Entity) {
+            throw new Runtime('\Teams\Entity expected, got ' . get_debug_type($resource));
+        }
+
+        $team_id = (int) $args['team_id'];
+        if ($resource->getId() !== $team_id) {
+            throw new NotFound('Team does not exist');
+        }
+
+        $picture = $resource->getPictureName();
+        if ((string) $picture !== '') {
+            //--- The team first: a storage's failure leaves an orphan file, never a team pointing to nothing
+            (new Mapper($this->getModule('db')))->updatePicture($resource->setPictureName(null));
+            Pictures\Storages::delete($picture);
+        }
+
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**

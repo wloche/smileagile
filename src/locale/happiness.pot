@@ -238,7 +238,7 @@ msgid "close"
 msgstr ""
 
 #: /tmp/cache/i18n/confirm.html.php:62
-#: /tmp/cache/i18n/organization.html.php:331 /tmp/cache/i18n/team.html.php:494
+#: /tmp/cache/i18n/organization.html.php:331 /tmp/cache/i18n/team.html.php:520
 #: /tmp/cache/i18n/teams.html.php:295 /tmp/cache/i18n/teams.html.php:378
 #: /tmp/cache/i18n/users.forgotten-password.html.php:128
 msgid "Cancel"
@@ -4333,7 +4333,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/organization.html.php:94
 #: /tmp/cache/i18n/team.export-import.html.php:94
-#: /tmp/cache/i18n/team.html.php:114 /tmp/cache/i18n/teams.html.php:221
+#: /tmp/cache/i18n/team.html.php:118 /tmp/cache/i18n/teams.html.php:221
 #: /tmp/cache/i18n/teams.html.php:264 /tmp/cache/i18n/user.html.php:128
 #: /tmp/cache/i18n/user.html.php:149 /tmp/cache/i18n/user.profile.html.php:162
 #: /tmp/cache/i18n/users.html.php:115
@@ -4392,7 +4392,7 @@ msgstr ""
 msgid "Number of weeks to aggregate:"
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:206 /tmp/cache/i18n/team.html.php:198
+#: /tmp/cache/i18n/organization.html.php:206 /tmp/cache/i18n/team.html.php:202
 msgid "Filename for the chart:"
 msgstr ""
 
@@ -4400,7 +4400,7 @@ msgstr ""
 msgid "Filename here..."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:221 /tmp/cache/i18n/team.html.php:213
+#: /tmp/cache/i18n/organization.html.php:221 /tmp/cache/i18n/team.html.php:217
 msgid "This filename must use `.png` or `.svg` extension."
 msgstr ""
 
@@ -4421,7 +4421,7 @@ msgstr ""
 msgid "You have no teams yet."
 msgstr ""
 
-#: /tmp/cache/i18n/organization.html.php:336 /tmp/cache/i18n/team.html.php:499
+#: /tmp/cache/i18n/organization.html.php:336 /tmp/cache/i18n/team.html.php:525
 #: /tmp/cache/i18n/users.auth.html.php:211
 #: /tmp/cache/i18n/users.forgotten-password.html.php:133
 #: /tmp/cache/i18n/users.reset-password.html.php:235
@@ -4650,19 +4650,19 @@ msgid "Report an issue"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:81
-#: /tmp/cache/i18n/team.html.php:85
+#: /tmp/cache/i18n/team.html.php:89
 msgid ""
 "A team with this name already exist. Please, choose another name and submit "
 "again."
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:86
-#: /tmp/cache/i18n/team.html.php:90 /tmp/cache/i18n/teams.html.php:256
+#: /tmp/cache/i18n/team.html.php:94 /tmp/cache/i18n/teams.html.php:256
 msgid "You are not allowed to update this team!"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:91
-#: /tmp/cache/i18n/team.html.php:111 /tmp/cache/i18n/teams.html.php:261
+#: /tmp/cache/i18n/team.html.php:115 /tmp/cache/i18n/teams.html.php:261
 msgid "Sorry, an error occurred when updating this team."
 msgstr ""
 
@@ -4679,7 +4679,7 @@ msgid "Cloned team name:"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:135
-#: /tmp/cache/i18n/team.html.php:181
+#: /tmp/cache/i18n/team.html.php:185
 msgid "Team name here..."
 msgstr ""
 
@@ -4712,177 +4712,192 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:95
+#: /tmp/cache/i18n/team.html.php:99
 msgid ""
 "You've reached a limit: teams or pictures for today, or the 3 teams of a new "
 "account until an administrator confirms it. Retry later."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:101
+#: /tmp/cache/i18n/team.html.php:105
 #, php-format
 msgid ""
 "The picture was not saved: it must be %s px at least, a JPEG or a PNG, 5 MB "
 "at most. The team's other settings are saved."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:122
+#: /tmp/cache/i18n/team.html.php:126
 msgid "The pattern can use one of the following:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:126
+#: /tmp/cache/i18n/team.html.php:130
 msgid ": will be replaced by the team name"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:130
+#: /tmp/cache/i18n/team.html.php:134
 msgid ": will be replaced by the current year"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:134
+#: /tmp/cache/i18n/team.html.php:138
 msgid ": will be replaced by the current week number"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:138
+#: /tmp/cache/i18n/team.html.php:142
 msgid ": will be replaced by the previous week number"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:142
+#: /tmp/cache/i18n/team.html.php:146
 msgid ": will be replaced by the last found index, incremented"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:146
+#: /tmp/cache/i18n/team.html.php:150
 msgid ": will be replaced by the last found index, incremented by n"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:153
+#: /tmp/cache/i18n/team.html.php:157
 msgid "Here are some examples:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:166 /tmp/cache/i18n/teams-card.html.php:142
+#: /tmp/cache/i18n/team.html.php:170 /tmp/cache/i18n/teams-card.html.php:142
 #: /tmp/cache/i18n/teams-card.html.php:144
 msgid "Team's settings"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:173
+#: /tmp/cache/i18n/team.html.php:177
 msgid "Team name:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:188
+#: /tmp/cache/i18n/team.html.php:192
 msgid "The team name is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:206
+#: /tmp/cache/i18n/team.html.php:210
 #, php-format
 msgid "e.g. %%TEAM%% Happiness.svg"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:223
+#: /tmp/cache/i18n/team.html.php:227
 msgid "Picture for the team:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:233
+#: /tmp/cache/i18n/team.html.php:237
 #, php-format
 msgid ""
 "Larger than %s px: depending on where the vote link is pasted (Slack, Teams, "
 "WhatsApp...), it may be cropped. Keep what matters in its center."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:248
+#: /tmp/cache/i18n/team.html.php:252
 msgid "The team picture"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:270
+#: /tmp/cache/i18n/team.html.php:267
+msgid ""
+"Remove the team's picture? The vote link's preview goes back to SmileAgile's "
+"image."
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:271 /tmp/cache/i18n/team.html.php:280
+msgid "Remove the picture"
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:288
+msgid ""
+"The picture is removed: the vote link's preview shows SmileAgile's image."
+msgstr ""
+
+#: /tmp/cache/i18n/team.html.php:296
 msgid "Choose a file..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:275
+#: /tmp/cache/i18n/team.html.php:301
 msgid "No file uploaded"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:285
+#: /tmp/cache/i18n/team.html.php:311
 #, php-format
 msgid ""
 "%s px at least, JPEG or PNG, 5 MB at most: the image shown when the vote "
 "link is pasted in a chat or an email."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:298
+#: /tmp/cache/i18n/team.html.php:324
 #, php-format
 msgid "This picture is %1$s px: it must be %2$s px at least."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:312
+#: /tmp/cache/i18n/team.html.php:338
 msgid "This file is not a JPEG nor a PNG."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:316
+#: /tmp/cache/i18n/team.html.php:342
 msgid "This picture weighs more than 5 MB."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:324
+#: /tmp/cache/i18n/team.html.php:350
 msgid "Surveys' settings"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:331
+#: /tmp/cache/i18n/team.html.php:357
 msgid "Pattern of the surveys:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:339
+#: /tmp/cache/i18n/team.html.php:365
 msgid "Pattern here..."
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:346
+#: /tmp/cache/i18n/team.html.php:372
 msgid "The pattern of the surveys is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:356
+#: /tmp/cache/i18n/team.html.php:382
 msgid "Wording"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:372 /tmp/cache/i18n/vote.html.php:263
+#: /tmp/cache/i18n/team.html.php:398 /tmp/cache/i18n/vote.html.php:263
 msgid "1. On a scale of 0 to 5, how happy are you with the last sprint?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:376 /tmp/cache/i18n/vote.html.php:341
+#: /tmp/cache/i18n/team.html.php:402 /tmp/cache/i18n/vote.html.php:341
 msgid "2. What happened during this sprint that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:390 /tmp/cache/i18n/vote.html.php:269
+#: /tmp/cache/i18n/team.html.php:416 /tmp/cache/i18n/vote.html.php:269
 msgid "1. On a scale of 0 to 5, how happy were you the previous week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:394 /tmp/cache/i18n/vote.html.php:347
+#: /tmp/cache/i18n/team.html.php:420 /tmp/cache/i18n/vote.html.php:347
 msgid "2. What happened the previous week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:408 /tmp/cache/i18n/vote.html.php:275
+#: /tmp/cache/i18n/team.html.php:434 /tmp/cache/i18n/vote.html.php:275
 msgid "1. On a scale of 0 to 5, how happy are you with this week?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:412 /tmp/cache/i18n/vote.html.php:353
+#: /tmp/cache/i18n/team.html.php:438 /tmp/cache/i18n/vote.html.php:353
 msgid "2. What happened this week that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:426 /tmp/cache/i18n/vote.html.php:281
+#: /tmp/cache/i18n/team.html.php:452 /tmp/cache/i18n/vote.html.php:281
 msgid "1. On a scale of 0 to 5, how happy are you since the last survey?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:430 /tmp/cache/i18n/vote.html.php:359
+#: /tmp/cache/i18n/team.html.php:456 /tmp/cache/i18n/vote.html.php:359
 msgid "2. What happened since the last survey that made you feel that way?"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:441
+#: /tmp/cache/i18n/team.html.php:467
 msgid "Ownership"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:448
+#: /tmp/cache/i18n/team.html.php:474
 msgid "Owners:"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:459
+#: /tmp/cache/i18n/team.html.php:485
 msgid "No owners? How's that even possible?!"
 msgstr ""
 
-#: /tmp/cache/i18n/team.html.php:505
+#: /tmp/cache/i18n/team.html.php:531
 msgid "Export/Import"
 msgstr ""
 

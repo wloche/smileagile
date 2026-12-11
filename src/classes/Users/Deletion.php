@@ -153,7 +153,7 @@ final class Deletion
         }
 
         foreach ($pictures as $picture) {
-            self::deletePicture($picture);
+            \Teams\Pictures\Storages::delete($picture);
         }
 
         return $counts;
@@ -205,17 +205,6 @@ final class Deletion
         }
 
         return $owned;
-    }
-
-    /**
-     * Delete a team's picture, in its storage
-     *
-     * @param string $picture
-     */
-    private static function deletePicture(string $picture): void
-    {
-        //--- In its storage: S3 or the local folder (Teams\Pictures\Storages)
-        \Teams\Pictures\Storages::forName($picture)?->delete($picture);
     }
 
 }

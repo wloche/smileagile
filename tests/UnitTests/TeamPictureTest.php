@@ -199,7 +199,7 @@ class TeamPictureTest extends UnitTest
     }
 
     #[Test]
-    public function theS3StorageWritesUnderItsPrefixCachedForAYear(): void
+    public function theS3StorageWritesUnderItsPrefixCachedADay(): void
     {
         $commands = [];
         $mock = new MockHandler();
@@ -227,11 +227,45 @@ class TeamPictureTest extends UnitTest
         $this->assertSame('a-bucket', $put['Bucket']);
         $this->assertSame($name, $put['Key']);
         $this->assertSame('image/jpeg', $put['ContentType']);
-        $this->assertSame('public, max-age=31536000, immutable', $put['CacheControl']);
+        $this->assertSame('public, max-age=86400, immutable', $put['CacheControl'], 'A removed picture gone from CloudFront within a day');
 
         $storage->delete($name);
         $this->assertSame('DeleteObject', $commands[1]->getName());
         $this->assertSame($name, $commands[1]['Key']);
+    }
+
+    /**
+     * Storages::delete() never throws: the instance's credentials not fetched (the SDK's CredentialsException, not an
+     * AwsException, S3Storage::delete() lets it through): a warning; no picture: nothing to do
+     */
+    #[Test]
+    public function deletingNeverThrows(): void
+    {
+        $mock = new MockHandler();
+        $mock->append(function (): never {
+            throw new \Aws\Exception\CredentialsException('Error retrieving credentials from the instance profile metadata service');
+        });
+        $storage = new S3Storage('a-bucket', new S3Client(['region' => 'us-east-1', 'version' => '2006-03-01',
+            'handler' => $mock, 'credentials' => ['key' => 'test', 'secret' => 'test']]));
+        $name = S3Storage::PREFIX . '0123456789abcdef-1200x630.jpg';
+        $warnings = [];
+        set_error_handler(function (int $level, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        }, E_USER_WARNING);
+        try {
+            Storages::delete(null, $storage);
+            Storages::delete('', $storage);
+            $this->assertSame([], $warnings, 'No picture: nothing to do');
+
+            Storages::delete($name, $storage);
+            $this->assertCount(1, $warnings);
+            $this->assertStringContainsString("cannot delete $name", (string) reset($warnings));
+            $this->assertStringContainsString('CredentialsException', (string) reset($warnings));
+        } finally {
+            restore_error_handler();
+        }
     }
 
 }
