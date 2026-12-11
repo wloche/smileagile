@@ -56,31 +56,13 @@ class UsersAuth {
         });
     }
 
+    /**
+     * The email and the password checked (FormValidation): each field marked, its help shown, the first one focused
+     *
+     * @return {boolean}
+     */
     check() {
-        let email = $("#email").val();
-        if (email === '') {
-            $("#missing-email").fadeIn( "slow");
-
-            $([document.documentElement, document.body]).animate({
-                scrollTop: $("#missing-email").offset().top
-            }, 1000);
-            return false;
-        } else {
-            $( "#missing-email" ).fadeOut("fast");
-        }
-
-        let password = $("#password").val();
-        if (password === '') {
-            $("#missing-password").fadeIn( "slow");
-
-            $([document.documentElement, document.body]).animate({
-                scrollTop: $("#missing-password").offset().top
-            }, 1000);
-            return false;
-        } else {
-            $( "#missing-password" ).fadeOut("fast");
-        }
-        return true;
+        return new FormValidation().validate();
     }
 
     /** @see https://github.com/js-cookie/js-cookie */
@@ -124,12 +106,6 @@ class UsersAuth {
     }
 
     init() {
-        $(".notification .delete").each(function (index) {
-            $(this).on("click", function () {
-                $(this).parent().fadeOut();
-            });
-        });
-
         $("#button-submit").on("click",
             function () {
                 new UsersAuth().submit();
@@ -148,8 +124,6 @@ class UsersAuth {
     }
 
     resetForm() {
-        $("#missing-email").hide();
-        $("#missing-password").hide();
         $("#submitted-complete").hide();
         $("#submitted-error").hide();
         $("#submitted-error-404").hide();

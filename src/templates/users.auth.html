@@ -4,6 +4,7 @@ Authentication page
 {% extends "layout.html" %}
 
 {% block javascript %}
+<script defer src="{{ asset('/assets/js/form-validation.min.js') }}"></script>
 <script defer src="{{ asset('/assets/js/users.auth.min.js') }}"></script>
 {% endblock %}
 
@@ -37,46 +38,40 @@ Authentication page
 {% endif %}
 {% include "users.social-login.html" %}
 
-<form name="auth">
+{#- Checked when submitted, not at load: the fields marked then, each with its help #}
+<form name="auth" class="validation-form" data-validate="submit">
     <div id="page-information" class="notification is-information">
         {% trans "Don't remember your password?" %}
         <a accesskey="f" class="is-link" href="{{ url_for('users.forgotten-password') }}">{% trans "Forgotten password" %}</a>
     </div>
 
-    <div id="missing-email" class="notification is-warning">
-        <button class="delete" type="button"></button>
-        {% trans "Your email is required." %}
-    </div>
-
-    <div id="missing-password" class="notification is-warning">
-        <button class="delete" type="button"></button>
-        {% trans "Your password is required." %}
-    </div>
-
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Email" %}</label>
+            <label class="label" for="email">{% trans "Email" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="email" name="email" id="email" placeholder="{% trans 'Email' %}" autocomplete="email">
+                    <input class="input is-primary" type="email" name="email" id="email" data-validate="require" data-handler="email" placeholder="{% trans 'Email' %}" autocomplete="email">
                     <span class="icon is-small is-left"><i class="fas fa-envelope"></i></span>
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The email is mandatory" %}</p>
+                <p class="help is-danger invalid is-hidden">{% trans "This email is invalid" %}</p>
             </div>
         </div>
     </div>
 
     <div class="field is-horizontal">
         <div class="field-label is-normal">
-            <label class="label">{% trans "Password" %}</label>
+            <label class="label" for="password">{% trans "Password" %}</label>
         </div>
         <div class="field-body">
             <div class="field">
                 <p class="control has-icons-left">
-                    <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" autocomplete="current-password">
+                    <input class="input is-primary" type="password" name="password" id="password" data-validate="require" placeholder="{% trans 'Password' %}" autocomplete="current-password">
                     <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                 </p>
+                <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
             </div>
         </div>
     </div>

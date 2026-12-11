@@ -31,6 +31,9 @@ Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14
 - [#1369]: API: its description generated with swagger-php's new attributes, the same as before | documentation, refactoring, API
 - [#1370]: Front: jQuery's deprecated event shorthands replaced by `.on()` and `.trigger()` | refactoring, UI
 
+### Fixed
+- [#1375]: Sign-in and forgotten password: email fields checked as the other forms | bug, UI
+
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
 > - Teams' and departments' charts shared as public links
@@ -1153,6 +1156,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1368]: https://github.com/wloche/smileagile/issues/1368
 [#1369]: https://github.com/wloche/smileagile/issues/1369
 [#1370]: https://github.com/wloche/smileagile/issues/1370
+[#1375]: https://github.com/wloche/smileagile/issues/1375
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356
