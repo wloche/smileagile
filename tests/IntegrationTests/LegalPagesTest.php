@@ -51,7 +51,7 @@ class LegalPagesTest extends IntegrationTest
     {
         $this->unsetUserId();
 
-        foreach (['/views/guest/privacy' => 11, '/views/guest/terms' => 8] as $page => $count) {
+        foreach (['/views/guest/privacy' => 14, '/views/guest/terms' => 8] as $page => $count) {
             $body = (string) $this->getHttp()->get("$page?lang=en")->getBody();
             preg_match_all('/<article class="message is-info" id="([a-z-]+)">/', $body, $sections);
             $this->assertCount($count, $sections[1], $page);

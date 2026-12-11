@@ -347,3 +347,6 @@ msgstr "शुभकामनाएँ!"
 
 msgid "Contact me"
 msgstr "मुझसे संपर्क करें"
+
+msgid "A comment is free text: write no names, nor details that identify someone."
+msgstr "टिप्पणी खुला पाठ है: इसमें किसी का नाम या ऐसी कोई जानकारी न लिखें जिससे किसी की पहचान हो सके।"

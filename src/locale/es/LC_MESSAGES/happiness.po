@@ -1512,3 +1512,6 @@ msgstr "¡Saludos!"
 
 msgid "Contact me"
 msgstr "Contactarme"
+
+msgid "A comment is free text: write no names, nor details that identify someone."
+msgstr "Un comentario es texto libre: no escribas nombres ni detalles que identifiquen a alguien."

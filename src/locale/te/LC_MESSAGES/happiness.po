@@ -347,3 +347,6 @@ msgstr "శుభాకాంక్షలు!"
 
 msgid "Contact me"
 msgstr "నన్ను సంప్రదించండి"
+
+msgid "A comment is free text: write no names, nor details that identify someone."
+msgstr "అభిప్రాయం స్వేచ్ఛా వచనం: ఎవరి పేర్లు గానీ, ఎవరినైనా గుర్తించగల వివరాలు గానీ రాయకండి."

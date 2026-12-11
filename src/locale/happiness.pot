@@ -104,8 +104,8 @@ msgid "Fixed"
 msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:494
-#: /tmp/cache/i18n/guest.privacy.html.php:160
-#: /tmp/cache/i18n/guest.privacy.html.php:495
+#: /tmp/cache/i18n/guest.privacy.html.php:175
+#: /tmp/cache/i18n/guest.privacy.html.php:648
 msgid "Security"
 msgstr ""
 
@@ -1122,7 +1122,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:104
 #: /tmp/cache/i18n/guest.privacy.html.php:120
-#: /tmp/cache/i18n/guest.privacy.html.php:268
+#: /tmp/cache/i18n/guest.privacy.html.php:306
 msgid "Voters"
 msgstr ""
 
@@ -1140,7 +1140,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.documentation.html.php:119
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:343
 #: /tmp/cache/i18n/guest.privacy.html.php:135
-#: /tmp/cache/i18n/guest.privacy.html.php:349
+#: /tmp/cache/i18n/guest.privacy.html.php:403
 #: /tmp/cache/i18n/user.profile.html.php:118
 msgid "AI assistants (MCP)"
 msgstr ""
@@ -1346,7 +1346,7 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:507
-#: /tmp/cache/i18n/guest.privacy.html.php:277
+#: /tmp/cache/i18n/guest.privacy.html.php:319
 msgid "The results are always shown aggregated, never who voted what."
 msgstr ""
 
@@ -1355,7 +1355,7 @@ msgid "The comments are listed by score, never in the order of the votes."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:515
-#: /tmp/cache/i18n/guest.privacy.html.php:281 /tmp/cache/i18n/vote.html.php:383
+#: /tmp/cache/i18n/guest.privacy.html.php:323 /tmp/cache/i18n/vote.html.php:383
 msgid ""
 "Your comments are read by your team's managers, who may analyze results and "
 "comments with AI tools. Anonymous votes stay anonymous."
@@ -1408,14 +1408,14 @@ msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:551
 #: /tmp/cache/i18n/guest.faq.html.php:84
-#: /tmp/cache/i18n/guest.privacy.html.php:285
+#: /tmp/cache/i18n/guest.privacy.html.php:331
 msgid ""
 "Your browser keeps a random code per survey (local storage), to prevent "
 "voting twice and to let you change your vote: nothing you typed."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.documentation.html.php:554
-#: /tmp/cache/i18n/guest.privacy.html.php:397
+#: /tmp/cache/i18n/guest.privacy.html.php:476
 #, php-format
 msgid ""
 "Signed in, your browser also keeps the scale you chose for the morale chart "
@@ -2732,264 +2732,418 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:115
-#: /tmp/cache/i18n/guest.privacy.html.php:243
+#: /tmp/cache/i18n/guest.privacy.html.php:261
 msgid "Who is responsible"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:125
-#: /tmp/cache/i18n/guest.privacy.html.php:293
+#: /tmp/cache/i18n/guest.privacy.html.php:339
 msgid "Accounts"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:130
-#: /tmp/cache/i18n/guest.privacy.html.php:332
+#: /tmp/cache/i18n/guest.privacy.html.php:386
 msgid "Sign in with Google"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:140
-#: /tmp/cache/i18n/guest.privacy.html.php:370
-msgid "Cookies"
+#: /tmp/cache/i18n/guest.privacy.html.php:428
+msgid "Public chart links"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:145
-#: /tmp/cache/i18n/guest.privacy.html.php:405
-msgid "Who else processes the data"
+#: /tmp/cache/i18n/guest.privacy.html.php:445
+msgid "Cookies"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:150
-#: /tmp/cache/i18n/guest.privacy.html.php:432
-msgid "How long"
+#: /tmp/cache/i18n/guest.privacy.html.php:484
+msgid "Why: the legal bases"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:155
-#: /tmp/cache/i18n/guest.privacy.html.php:459
-msgid "Your rights"
+#: /tmp/cache/i18n/guest.privacy.html.php:515
+msgid "Who else processes the data"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:160
+#: /tmp/cache/i18n/guest.privacy.html.php:542
+msgid "Outside the European Union"
 msgstr ""
 
 #: /tmp/cache/i18n/guest.privacy.html.php:165
-#: /tmp/cache/i18n/guest.privacy.html.php:550
+#: /tmp/cache/i18n/guest.privacy.html.php:565
+msgid "How long"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:170
+#: /tmp/cache/i18n/guest.privacy.html.php:612
+msgid "Your rights"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:180
+#: /tmp/cache/i18n/guest.privacy.html.php:703
 #: /tmp/cache/i18n/guest.terms.html.php:149
 #: /tmp/cache/i18n/guest.terms.html.php:339
 msgid "Changes"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:248
+#: /tmp/cache/i18n/guest.privacy.html.php:266
 msgid ""
-"SmileAgile (smileagile.io) is run by Wilfried Loche, responsible for your "
-"data."
+"SmileAgile (smileagile.io) is run by Wilfried Loche, an individual outside "
+"the European Union."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:253
+#: /tmp/cache/i18n/guest.privacy.html.php:271
+msgid ""
+"For the accounts, the sign-ins, the AI assistants' connections and the "
+"security logs, SmileAgile is the controller: it decides why and how they are "
+"processed."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:275
+msgid ""
+"For the teams' votes and comments, SmileAgile is the processor of the "
+"organization the account holder acts for: the organization decides to run "
+"the surveys and uses their results, SmileAgile processes them only to "
+"provide the service."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:281
+msgid "The terms of use describe this processing:"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:286
+#: /tmp/cache/i18n/guest.privacy.html.php:715
+#: /tmp/cache/i18n/layout.html.php:597
+#: /tmp/cache/i18n/users.signup.html.php:408
+#: src/classes/Guest/ViewsController.php:320
+msgid "Terms and conditions"
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:291
 msgid "For any question or request about your data:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:273
+#: /tmp/cache/i18n/guest.privacy.html.php:311
 msgid ""
-"Voting needs no account. SmileAgile records your score and your comment, and "
-"nothing that identifies you: no name, no email, no account."
+"Voting needs no account. SmileAgile records your score and your comment, "
+"without your name, your email or an account."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:298
+#: /tmp/cache/i18n/guest.privacy.html.php:315 /tmp/cache/i18n/vote.html.php:386
+msgid ""
+"A comment is free text: write no names, nor details that identify someone."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:327
+msgid ""
+"Your team's organization decides to run the surveys, and why: ask your Scrum "
+"Master."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:344
 msgid "Scrum Masters and managers have an account. SmileAgile keeps:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:303
+#: /tmp/cache/i18n/guest.privacy.html.php:349
 msgid "your name, your email and your language;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:307
+#: /tmp/cache/i18n/guest.privacy.html.php:353
 msgid "a hash of your password, never the password itself;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:311
+#: /tmp/cache/i18n/guest.privacy.html.php:357
 msgid "when your account was created, validated, and when you last signed in;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:315
+#: /tmp/cache/i18n/guest.privacy.html.php:361
 msgid ""
 "your roles, and the teams, surveys and departments you create, with their "
 "results and comments;"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:319
+#: /tmp/cache/i18n/guest.privacy.html.php:365
 msgid "the messages the administrators send you."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:324
+#: /tmp/cache/i18n/guest.privacy.html.php:370
 msgid ""
 "Your email is used to validate your account, reset your password and tell "
 "you about your account: never for advertising."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:337
+#: /tmp/cache/i18n/guest.privacy.html.php:374
+msgid ""
+"Your name and your email are required to create an account: without them, no "
+"account."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:378
+msgid "Accounts are for adults only; voting needs no account."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:391
 msgid ""
 "If you choose to sign in with Google, SmileAgile receives your name, your "
 "email and the ID of your Google account, to recognize you. Nothing else: no "
 "contacts, no files."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:341
+#: /tmp/cache/i18n/guest.privacy.html.php:395
 msgid ""
 "SmileAgile keeps none of the provider's access tokens: it can't act on your "
 "behalf at the provider. Disconnect it at any time in My Profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:354
+#: /tmp/cache/i18n/guest.privacy.html.php:408
+msgid ""
+"SmileAgile itself runs no AI on the votes nor the comments: only the AI "
+"assistants you connect read them."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:412
 msgid ""
 "If you connect an AI assistant, SmileAgile keeps its access (a personal "
 "access token, stored hashed, or a connection you approved), its scope and "
 "when it was last used."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:358
+#: /tmp/cache/i18n/guest.privacy.html.php:416
 msgid ""
 "Each reading of the comments and each change made by an AI assistant is "
 "logged, for the administrators to check."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:362
+#: /tmp/cache/i18n/guest.privacy.html.php:420
 msgid ""
 "The assistant reads what you can read, with your permissions. What it does "
 "with the data then depends on its provider: check its privacy settings. "
 "Revoke its access at any time in My Profile."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:376
+#: /tmp/cache/i18n/guest.privacy.html.php:433
+msgid ""
+"An owner of a team, or of every team of a department, may publish its morale "
+"chart as a public link: the aggregated results only, no comment, a "
+"department's small numbers hidden."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:437
+msgid ""
+"A link works about 6 months, and its publisher can revoke it at any time."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:451
 msgid "token: you are signed in. Until you log out, 1 hour at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:380
+#: /tmp/cache/i18n/guest.privacy.html.php:455
 msgid "lang: the language you chose in the footer. 1 hour at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:384
+#: /tmp/cache/i18n/guest.privacy.html.php:459
 msgid ""
 "theme: the theme you picked, light or dark, with the button at the top. 1 "
 "hour at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:388
+#: /tmp/cache/i18n/guest.privacy.html.php:463
 msgid "social_login: during a sign in with Google, 10 minutes at most."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:393
+#: /tmp/cache/i18n/guest.privacy.html.php:468
 msgid "No advertising nor tracking cookie, and none is needed to vote."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:411
+#: /tmp/cache/i18n/guest.privacy.html.php:472
+msgid ""
+"SmileAgile does no tracking: a browser's Do Not Track signal changes nothing."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:490
+msgid "Your account and the service: the terms of use you accept (a contract)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:494
+msgid ""
+"The security logs: SmileAgile's legitimate interest, to protect the service "
+"and stop abuse."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:498
+msgid ""
+"Sign in with Google and the AI assistants: your choice, withdrawn at any "
+"time in My Profile."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:502
+msgid ""
+"The votes and comments: the legal basis of the team's organization, which "
+"runs the surveys; SmileAgile processes them on its behalf."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:507
+msgid "No decision about you is made automatically."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:521
 msgid ""
 "Amazon Web Services: the hosting, the database and the emails, in the United "
 "States (us-east-1)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:415
+#: /tmp/cache/i18n/guest.privacy.html.php:525
 msgid "Google: only if you sign in with it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:419
+#: /tmp/cache/i18n/guest.privacy.html.php:529
 msgid "The provider of the AI assistant you connect, if you do."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:424
-msgid "Nobody else. Your data is never sold."
+#: /tmp/cache/i18n/guest.privacy.html.php:534
+msgid "Nobody else. Your data is never sold, nor shared for advertising."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:438
+#: /tmp/cache/i18n/guest.privacy.html.php:547
+msgid ""
+"SmileAgile is run from outside the European Union, and its data is hosted in "
+"the United States (Amazon Web Services, us-east-1, Virginia)."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:552
+msgid ""
+"The votes and comments of an organization in the European Union, the United "
+"Kingdom or Switzerland: the terms of use include the European Commission's "
+"standard contractual clauses."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:556
+msgid ""
+"Amazon Web Services is certified under the EU-U.S. Data Privacy Framework "
+"(with its UK Extension and the Swiss-U.S. framework); the standard "
+"contractual clauses of its data processing addendum also apply."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:571
 msgid ""
 "Your account data: as long as your account exists. It is deleted with your "
 "account."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:442
+#: /tmp/cache/i18n/guest.privacy.html.php:575
 msgid ""
 "The votes and comments: as long as their team exists, as part of its results."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:446
+#: /tmp/cache/i18n/guest.privacy.html.php:579
 msgid "The database backups: one day."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:450
+#: /tmp/cache/i18n/guest.privacy.html.php:583
 msgid ""
-"The server's technical logs, with the IP addresses of the requests: a "
-"limited time, for security and troubleshooting. They are never linked to the "
+"The server's technical logs: 30 days, for security and troubleshooting; the "
+"IP addresses of the requests, a few hours. They are never linked to the "
 "votes."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:464
+#: /tmp/cache/i18n/guest.privacy.html.php:587
+msgid "The log of the AI assistants' readings and changes: one year."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:591
+msgid ""
+"A connection you approved for an AI assistant: 90 days; a personal access "
+"token: the expiry you choose, one year at most."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:595
+msgid ""
+"The IP address that registers an AI assistant's connection: kept with that "
+"registration, removed after 7 days if no connection follows."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:599
+msgid "A public chart link: about 6 months, or until it is revoked."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:604
+msgid ""
+"Deleting your account deletes your data, and the teams and departments "
+"nobody else owns, with their chart links. Kept without your name: the "
+"messages you sent as an administrator, the chart links of the teams and "
+"departments their other owners keep (a department's then stops working), the "
+"AI assistants' clients you created as an administrator."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.privacy.html.php:617
 msgid ""
 "You can access your data, correct it, have it deleted, get a copy of it, "
 "object to its processing or restrict it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:468
+#: /tmp/cache/i18n/guest.privacy.html.php:621
 msgid ""
 "Delete your account at any time in My Profile: your data goes with it, and "
 "your teams stay with their other owners, or are deleted."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:473
+#: /tmp/cache/i18n/guest.privacy.html.php:626
 msgid "Write to:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:483
+#: /tmp/cache/i18n/guest.privacy.html.php:636
 msgid "You get an answer within one month."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:487
+#: /tmp/cache/i18n/guest.privacy.html.php:640
 msgid ""
-"In the European Union, you can also complain to your data protection "
-"authority."
+"You can also complain to your own data protection authority (in France, the "
+"CNIL)."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:501
+#: /tmp/cache/i18n/guest.privacy.html.php:654
 msgid "HTTPS everywhere."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:505
+#: /tmp/cache/i18n/guest.privacy.html.php:658
 msgid "The passwords and the access tokens are stored hashed."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:509
+#: /tmp/cache/i18n/guest.privacy.html.php:662
 msgid ""
 "An administrator activates every new account, to keep fake profiles out; "
 "signing up with your company's Google account, or with a Google account "
 "while connecting an AI assistant, it's active at once."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:517
+#: /tmp/cache/i18n/guest.privacy.html.php:670
 msgid "Found a vulnerability? Write to:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:529
+#: /tmp/cache/i18n/guest.privacy.html.php:682
 msgid "Tell what you found, and how to reproduce it."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:533
+#: /tmp/cache/i18n/guest.privacy.html.php:686
 msgid ""
 "Don't access nor change other people's data, and keep the flaw private until "
 "it's fixed."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:537
+#: /tmp/cache/i18n/guest.privacy.html.php:690
 msgid "You get an answer within two weeks."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:542
+#: /tmp/cache/i18n/guest.privacy.html.php:695
 msgid "The same contact, for the security tools:"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.privacy.html.php:555
+#: /tmp/cache/i18n/guest.privacy.html.php:708
 msgid ""
-"This policy may change with the product: the date above tells the last "
-"update, and the significant changes are announced in the app."
-msgstr ""
-
-#: /tmp/cache/i18n/guest.privacy.html.php:562
-#: /tmp/cache/i18n/layout.html.php:597
-#: /tmp/cache/i18n/users.signup.html.php:408
-#: src/classes/Guest/ViewsController.php:320
-msgid "Terms and conditions"
+"This policy may change with the product: the date at the top shows when it "
+"was last updated, and significant changes are announced in the app."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:56
@@ -4301,7 +4455,7 @@ msgid "Click on Export to get the JSON content"
 msgstr ""
 
 #: /tmp/cache/i18n/team.export-import.html.php:180
-#: /tmp/cache/i18n/vote.html.php:399
+#: /tmp/cache/i18n/vote.html.php:402
 msgid "Back"
 msgstr ""
 
@@ -5912,7 +6066,7 @@ msgstr ""
 msgid "The comment is too long: 500 chars max are permitted."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:411
+#: /tmp/cache/i18n/vote.html.php:414
 msgid "Vote"
 msgstr ""
 

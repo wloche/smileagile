@@ -24,7 +24,7 @@ class ViewsController extends \Core\Controller\Views
 {
 
     /** @var string Last update of the privacy policy and the terms and conditions: change it with their texts */
-    public const string LEGAL_LAST_UPDATE = '2026-10-30';
+    public const string LEGAL_LAST_UPDATE = '2026-12-11';
 
     /** @var int security.txt's expiry, in days: RFC 9116 recommends less than a year, generated so it never goes stale */
     public const int SECURITY_TXT_DAYS = 180;

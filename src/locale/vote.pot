@@ -158,11 +158,16 @@ msgid ""
 "comments with AI tools. Anonymous votes stay anonymous."
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:399
+#: /tmp/cache/i18n/vote.html.php:386
+msgid ""
+"A comment is free text: write no names, nor details that identify someone."
+msgstr ""
+
+#: /tmp/cache/i18n/vote.html.php:402
 msgid "Back"
 msgstr ""
 
-#: /tmp/cache/i18n/vote.html.php:411
+#: /tmp/cache/i18n/vote.html.php:414
 msgid "Vote"
 msgstr ""
 

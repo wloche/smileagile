@@ -6,6 +6,10 @@ the processors (Core\Settings), the sign-in providers (SocialLogin\Providers: Go
 added). Change Guest\ViewsController::LEGAL_LAST_UPDATE with the text.
 Voters: anonymous, vote.teammate_id is never set. If non-anonymous surveys (a Scrum Master's opt-in) are implemented,
 the Voters section must say so.
+The periods: Core\Logger::DAYS, McpServer\AccessLog\Mapper::RETENTION_DAYS, ApiTokens\Mapper::OAUTH_EXPIRATION_DAYS,
+ApiTokens\Entity::MAX_EXPIRATION_DAYS, OAuth\Repositories\ClientRepository::UNUSED_DAYS, Settings' chart expiration;
+what an account's deletion keeps: Users\Deletion::USER_REFERENCES. The roles, the transfers: the terms' data
+processing section (guest.terms.html) says the same.
 #}
 {#- The sharing tags: its own image and summary (page-og.html) -#}
 {#- Its title's label, 50-60 characters with the brand (layout.html's seo_title) -#}
@@ -34,8 +38,11 @@ the Voters section must say so.
 {% set toc_accounts %}{% trans "Accounts" %}{% endset %}
 {% set toc_social_login %}{% trans "Sign in with Google" %}{% endset %}
 {% set toc_ai_assistants %}{% trans "AI assistants (MCP)" %}{% endset %}
+{% set toc_chart_links %}{% trans "Public chart links" %}{% endset %}
 {% set toc_cookies %}{% trans "Cookies" %}{% endset %}
+{% set toc_legal_bases %}{% trans "Why: the legal bases" %}{% endset %}
 {% set toc_processors %}{% trans "Who else processes the data" %}{% endset %}
+{% set toc_transfers %}{% trans "Outside the European Union" %}{% endset %}
 {% set toc_retention %}{% trans "How long" %}{% endset %}
 {% set toc_rights %}{% trans "Your rights" %}{% endset %}
 {% set toc_security %}{% trans "Security" %}{% endset %}
@@ -46,8 +53,11 @@ the Voters section must say so.
     ['accounts', toc_accounts|trim],
     ['social-login', toc_social_login|trim],
     ['ai-assistants', toc_ai_assistants|trim],
+    ['chart-links', toc_chart_links|trim],
     ['cookies', toc_cookies|trim],
+    ['legal-bases', toc_legal_bases|trim],
     ['processors', toc_processors|trim],
+    ['transfers', toc_transfers|trim],
     ['retention', toc_retention|trim],
     ['rights', toc_rights|trim],
     ['security', toc_security|trim],
@@ -77,7 +87,15 @@ the Voters section must say so.
         <article class="message is-info" id="who">
             <div class="message-header">{% trans "Who is responsible" %}</div>
             <div class="message-body content">
-                <p>{% trans "SmileAgile (smileagile.io) is run by Wilfried Loche, responsible for your data." %}</p>
+                <p>{% trans "SmileAgile (smileagile.io) is run by Wilfried Loche, an individual outside the European Union." %}</p>
+                <ul>
+                    <li>{% trans "For the accounts, the sign-ins, the AI assistants' connections and the security logs, SmileAgile is the controller: it decides why and how they are processed." %}</li>
+                    <li>{% trans "For the teams' votes and comments, SmileAgile is the processor of the organization the account holder acts for: the organization decides to run the surveys and uses their results, SmileAgile processes them only to provide the service." %}</li>
+                </ul>
+                <p>
+                    {% trans "The terms of use describe this processing:" %}
+                    <a href="{{ url_for('guest.terms') }}">{% trans "Terms and conditions" %}</a>
+                </p>
                 <p>
                     {% trans "For any question or request about your data:" %}
                     <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>
@@ -88,9 +106,11 @@ the Voters section must say so.
         <article class="message is-info" id="voters">
             <div class="message-header">{% trans "Voters" %}</div>
             <div class="message-body content">
-                <p>{% trans "Voting needs no account. SmileAgile records your score and your comment, and nothing that identifies you: no name, no email, no account." %}</p>
+                <p>{% trans "Voting needs no account. SmileAgile records your score and your comment, without your name, your email or an account." %}</p>
+                <p>{% trans "A comment is free text: write no names, nor details that identify someone." %}</p>
                 <p>{% trans "The results are always shown aggregated, never who voted what." %}</p>
                 <p>{% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}</p>
+                <p>{% trans "Your team's organization decides to run the surveys, and why: ask your Scrum Master." %}</p>
                 <p>{% trans "Your browser keeps a random code per survey (local storage), to prevent voting twice and to let you change your vote: nothing you typed." %}</p>
             </div>
         </article>
@@ -107,6 +127,8 @@ the Voters section must say so.
                     <li>{% trans "the messages the administrators send you." %}</li>
                 </ul>
                 <p>{% trans "Your email is used to validate your account, reset your password and tell you about your account: never for advertising." %}</p>
+                <p>{% trans "Your name and your email are required to create an account: without them, no account." %}</p>
+                <p>{% trans "Accounts are for adults only; voting needs no account." %}</p>
             </div>
         </article>
 
@@ -121,9 +143,18 @@ the Voters section must say so.
         <article class="message is-info" id="ai-assistants">
             <div class="message-header">{% trans "AI assistants (MCP)" %}</div>
             <div class="message-body content">
+                <p>{% trans "SmileAgile itself runs no AI on the votes nor the comments: only the AI assistants you connect read them." %}</p>
                 <p>{% trans "If you connect an AI assistant, SmileAgile keeps its access (a personal access token, stored hashed, or a connection you approved), its scope and when it was last used." %}</p>
                 <p>{% trans "Each reading of the comments and each change made by an AI assistant is logged, for the administrators to check." %}</p>
                 <p>{% trans "The assistant reads what you can read, with your permissions. What it does with the data then depends on its provider: check its privacy settings. Revoke its access at any time in My Profile." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="chart-links">
+            <div class="message-header">{% trans "Public chart links" %}</div>
+            <div class="message-body content">
+                <p>{% trans "An owner of a team, or of every team of a department, may publish its morale chart as a public link: the aggregated results only, no comment, a department's small numbers hidden." %}</p>
+                <p>{% trans "A link works about 6 months, and its publisher can revoke it at any time." %}</p>
             </div>
         </article>
 
@@ -137,7 +168,21 @@ the Voters section must say so.
                     <li>{% trans "social_login: during a sign in with Google, 10 minutes at most." %}</li>
                 </ul>
                 <p>{% trans "No advertising nor tracking cookie, and none is needed to vote." %}</p>
+                <p>{% trans "SmileAgile does no tracking: a browser's Do Not Track signal changes nothing." %}</p>
                 <p>{% trans "Signed in, your browser also keeps the scale you chose for the morale chart (100% or votes, local storage)." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="legal-bases">
+            <div class="message-header">{% trans "Why: the legal bases" %}</div>
+            <div class="message-body content">
+                <ul>
+                    <li>{% trans "Your account and the service: the terms of use you accept (a contract)." %}</li>
+                    <li>{% trans "The security logs: SmileAgile's legitimate interest, to protect the service and stop abuse." %}</li>
+                    <li>{% trans "Sign in with Google and the AI assistants: your choice, withdrawn at any time in My Profile." %}</li>
+                    <li>{% trans "The votes and comments: the legal basis of the team's organization, which runs the surveys; SmileAgile processes them on its behalf." %}</li>
+                </ul>
+                <p>{% trans "No decision about you is made automatically." %}</p>
             </div>
         </article>
 
@@ -149,7 +194,18 @@ the Voters section must say so.
                     <li>{% trans "Google: only if you sign in with it." %}</li>
                     <li>{% trans "The provider of the AI assistant you connect, if you do." %}</li>
                 </ul>
-                <p>{% trans "Nobody else. Your data is never sold." %}</p>
+                <p>{% trans "Nobody else. Your data is never sold, nor shared for advertising." %}</p>
+            </div>
+        </article>
+
+        <article class="message is-info" id="transfers">
+            <div class="message-header">{% trans "Outside the European Union" %}</div>
+            <div class="message-body content">
+                <p>{% trans "SmileAgile is run from outside the European Union, and its data is hosted in the United States (Amazon Web Services, us-east-1, Virginia)." %}</p>
+                <ul>
+                    <li>{% trans "The votes and comments of an organization in the European Union, the United Kingdom or Switzerland: the terms of use include the European Commission's standard contractual clauses." %}</li>
+                    <li>{% trans "Amazon Web Services is certified under the EU-U.S. Data Privacy Framework (with its UK Extension and the Swiss-U.S. framework); the standard contractual clauses of its data processing addendum also apply." %}</li>
+                </ul>
             </div>
         </article>
 
@@ -160,8 +216,13 @@ the Voters section must say so.
                     <li>{% trans "Your account data: as long as your account exists. It is deleted with your account." %}</li>
                     <li>{% trans "The votes and comments: as long as their team exists, as part of its results." %}</li>
                     <li>{% trans "The database backups: one day." %}</li>
-                    <li>{% trans "The server's technical logs, with the IP addresses of the requests: a limited time, for security and troubleshooting. They are never linked to the votes." %}</li>
+                    <li>{% trans "The server's technical logs: 30 days, for security and troubleshooting; the IP addresses of the requests, a few hours. They are never linked to the votes." %}</li>
+                    <li>{% trans "The log of the AI assistants' readings and changes: one year." %}</li>
+                    <li>{% trans "A connection you approved for an AI assistant: 90 days; a personal access token: the expiry you choose, one year at most." %}</li>
+                    <li>{% trans "The IP address that registers an AI assistant's connection: kept with that registration, removed after 7 days if no connection follows." %}</li>
+                    <li>{% trans "A public chart link: about 6 months, or until it is revoked." %}</li>
                 </ul>
+                <p>{% trans "Deleting your account deletes your data, and the teams and departments nobody else owns, with their chart links. Kept without your name: the messages you sent as an administrator, the chart links of the teams and departments their other owners keep (a department's then stops working), the AI assistants' clients you created as an administrator." %}</p>
             </div>
         </article>
 
@@ -175,7 +236,7 @@ the Voters section must say so.
                     <a href="mailto:{{ adminEmail() }}?subject={{ adminEmailSubject() | url_encode }}">{{ adminEmail() }}</a>.
                     {% trans "You get an answer within one month." %}
                 </p>
-                <p>{% trans "In the European Union, you can also complain to your data protection authority." %}</p>
+                <p>{% trans "You can also complain to your own data protection authority (in France, the CNIL)." %}</p>
             </div>
         </article>
 
@@ -204,7 +265,7 @@ the Voters section must say so.
         <article class="message is-info" id="changes">
             <div class="message-header">{% trans "Changes" %}</div>
             <div class="message-body content">
-                <p>{% trans "This policy may change with the product: the date above tells the last update, and the significant changes are announced in the app." %}</p>
+                <p>{% trans "This policy may change with the product: the date at the top shows when it was last updated, and significant changes are announced in the app." %}</p>
                 <p><a href="{{ url_for('guest.terms') }}">{% trans "Terms and conditions" %}</a></p>
             </div>
         </article>
