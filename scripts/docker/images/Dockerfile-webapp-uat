@@ -30,7 +30,7 @@ RUN composer install --no-interaction --optimize-autoloader
 COPY apache/vhosts.conf /etc/apache2/sites-available/000-default.conf
 COPY php/local.ini /usr/local/etc/php/conf.d/local.ini
 
-# The logs: the app's, the tests' coverages, written by Apache
-RUN mkdir -p logs/coverages && touch logs/app2.log && chmod -R go+w logs
+# The logs: the app's (a file a day, created by Apache), the tests' coverages
+RUN mkdir -p logs/coverages && chmod -R go+w logs
 # The teams' pictures, stored locally (production: S3), written by Apache
 RUN chown -R www-data:www-data public/assets/images/teams

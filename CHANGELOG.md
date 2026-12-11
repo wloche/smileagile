@@ -30,6 +30,7 @@ Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14
 - [#1368]: Code: the deprecated PHP calls replaced; static analysis reports any new one | refactoring, testing
 - [#1369]: API: its description generated with swagger-php's new attributes, the same as before | documentation, refactoring, API
 - [#1370]: Front: jQuery's deprecated event shorthands replaced by `.on()` and `.trigger()` | refactoring, UI
+- [#1379]: Logs: the server's kept 30 days (Apache's rotated daily, the app's a file a day), the MCP access log a year | security, DevOps
 
 ### Fixed
 - [#1375]: Sign-in and forgotten password: email fields checked as the other forms | bug, UI
@@ -1161,6 +1162,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1370]: https://github.com/wloche/smileagile/issues/1370
 [#1372]: https://github.com/wloche/smileagile/issues/1372
 [#1375]: https://github.com/wloche/smileagile/issues/1375
+[#1379]: https://github.com/wloche/smileagile/issues/1379
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356

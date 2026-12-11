@@ -361,7 +361,7 @@ class SocialLoginTest extends IntegrationTest
         $this->assertEquals(404, self::guest()->get('/views/users/auth/unknown')->getStatusCode());
 
         //--- Google without its client ID and secret (as in DEV): refused, and an error logged
-        $logFile = __DIR__ . '/../../logs/app2.log';
+        $logFile = \Core\Logger::file();
         $size = is_file($logFile) ? filesize($logFile) : 0;
         $this->assertEquals(404, self::guest()->get('/views/users/auth/google')->getStatusCode());
         $this->assertEquals(404, self::guest()->get('/views/users/auth/google/callback?code=x&state=y')->getStatusCode());

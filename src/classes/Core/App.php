@@ -48,17 +48,7 @@ class App
         AppFactory::setContainer($container);
         $app = AppFactory::create();
 
-        $container->set('logger', function($c) {
-            $logger = new \Monolog\Logger('my_logger');
-
-            $file_handler = new \Monolog\Handler\StreamHandler(
-                dirname(__DIR__, 3) . '/logs/app2.log',
-                \Monolog\Level::Info
-            );
-            $logger->pushHandler($file_handler);
-
-            return $logger;
-        });
+        $container->set('logger', static fn () => Logger::create());
 
         try {
             $container->set('db', Env::getDb());

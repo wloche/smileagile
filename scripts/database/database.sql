@@ -50,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '29');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '30');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -348,6 +348,7 @@ CREATE TABLE `team_happiness`.`mcp_access_log` (
 
                                               PRIMARY KEY (`mcp_access_log_id`),
                                               INDEX `mcp_access_log_user_IDX` (`user_id` ASC, `created_on` ASC),
+                                              INDEX `mcp_access_log_created_IDX` (`created_on` ASC), -- the purge past a year, the dates filters
 
                                               constraint mcp_access_log_api_token_FK
                                                   FOREIGN KEY (api_token_id) REFERENCES `api_token`(`api_token_id`) ON DELETE CASCADE,
