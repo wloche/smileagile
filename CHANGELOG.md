@@ -19,15 +19,17 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.14.x] - 2026-12-10
 Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101)
 > - Antigravity: SmileAgile's plugin installed from GitHub in one command
+> - Rework deprecated methods on Slim, PHP calls, swagger-php, and jQuery
 
 ### Added
 - [#1291]: Antigravity: SmileAgile's plugin, the MCP server and the skills in one install by its address (`agy plugin install`) | enhancement, MCP, Skills
 
 ### Changed
-- [#1288]: Code documentation: phpDocumentor's settings in a config file, the AI assistants' worktrees left out | documentation, question
+- [#1288]: Code documentation: phpDocumentor no longer reports any errors | documentation, question
 - [#889]: Code: the routes' permissions no longer set with Slim's deprecated route arguments | enhancement, refactoring, DevOps
 - [#1368]: Code: the deprecated PHP calls replaced; static analysis reports any new one | refactoring, testing
 - [#1369]: API: its description generated with swagger-php's new attributes, the same as before | documentation, refactoring, API
+- [#1370]: Front: jQuery's deprecated event shorthands replaced by `.on()` and `.trigger()` | refactoring, UI
 
 ## [1.13.x] - 2026-12-09
 Milestone: [V1.13.0](https://github.com/wloche/smileagile/milestone/100)
@@ -1150,6 +1152,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
 [#1368]: https://github.com/wloche/smileagile/issues/1368
 [#1369]: https://github.com/wloche/smileagile/issues/1369
+[#1370]: https://github.com/wloche/smileagile/issues/1370
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356

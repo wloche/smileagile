@@ -13,7 +13,7 @@ class Tabs {
 
         Tabs.active = $("div.tabs li.is-active")[0];
 
-        $("div.tabs li").click(
+        $("div.tabs li").on("click",
             function () {
                 new Tabs().click($(this));
             }

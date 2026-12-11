@@ -7,26 +7,26 @@ class FormValidation
 {
 
     init() {
-        $('.input[data-handler]').keyup(function (event) {
+        $('.input[data-handler]').on("keyup", function (event) {
             const handler = $(this).attr("data-handler");
             if (handler) {
                 new FormValidation().toggleValidateElement($(this), handler);
             }
         });
 
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             new FormValidation().toggleMandatoryElement($(this));
         });
 
 
         $(".notification .delete").each(function (index) {
-            $(this).click(function () {
+            $(this).on("click", function () {
                 $(this).parent().fadeOut();
             });
         });
 
         new FormValidation().reset();
-        $('.validation-form input').keyup();
+        $('.validation-form input').trigger('keyup');
     }
 
     reset() {
@@ -45,7 +45,7 @@ class FormValidation
             $('.validation-form .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }

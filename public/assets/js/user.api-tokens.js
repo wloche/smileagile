@@ -20,19 +20,19 @@ const DAY_MS = 86400000;
 class ApiTokens {
 
     init() {
-        $("#api-token-create").click(function () {
+        $("#api-token-create").on("click", function () {
             new ApiTokens().create();
         });
-        $("#api-token-name").keydown(function (event) {
+        $("#api-token-name").on("keydown", function (event) {
             if (event.key === "Enter") {
                 event.preventDefault();
                 new ApiTokens().create();
             }
         });
-        $("#api-token-copy").click(function () {
+        $("#api-token-copy").on("click", function () {
             new ApiTokens().copy($(this));
         });
-        $("#api-tokens-tabs li").click(function (event) {
+        $("#api-tokens-tabs li").on("click", function (event) {
             event.preventDefault();
             new ApiTokens().select($(this).attr("data-filter"));
         });
@@ -129,7 +129,7 @@ class ApiTokens {
             if (token.status === "active") {
                 $("<button>").addClass("button is-small is-danger is-outlined").attr("type", "button")
                     .text(that.label("revoke"))
-                    .click(function () {
+                    .on("click", function () {
                         new ApiTokens().revoke(token, $(this));
                     })
                     .appendTo(actions);
@@ -184,7 +184,7 @@ class ApiTokens {
         }
         return $("<button>").addClass("button is-small is-warning").attr("type", "button")
             .text(this.label("renew"))
-            .click(function () {
+            .on("click", function () {
                 new ApiTokens().renew(token, $(this));
             });
     }

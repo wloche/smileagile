@@ -5,7 +5,7 @@
  */
 class Organization {
     init() {
-        $("#button-cancel").click(
+        $("#button-cancel").on("click",
             function () {
                 window.location.href = "/views/organizations";
             }
@@ -21,7 +21,7 @@ class Organization {
             $(this).attr("aria-expanded", help.hasClass("is-hidden") ? "false" : "true");
         });
 
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             const notEmpty = new Organization().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -34,7 +34,7 @@ class Organization {
             new Organization().toggleValidateElement($(this), "imageFilename");
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new Organization().submit();
             }
@@ -68,7 +68,7 @@ class Organization {
             $('#organization .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }

@@ -132,23 +132,23 @@ class Team {
 
     init() {
 
-        $("#button-cancel").click(
+        $("#button-cancel").on("click",
             function () {
                 window.location.href = "/views/teams";
             }
         );
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new Team().submit();
             }
         );
-        $("#button-export-import").click(
+        $("#button-export-import").on("click",
             function () {
                 window.location.href = "/views/teams/" + new Team().getTeamId() + "/exportImport";
             }
         );
 
-        $("#survey_pattern-info").click(function (event) {
+        $("#survey_pattern-info").on("click", function (event) {
             event.stopPropagation();
 
             $("#pattern-information").fadeIn( "slow");
@@ -157,7 +157,7 @@ class Team {
             }, 1000);
         });
 
-        $("form div.field input").keydown(function( event ) {
+        $("form div.field input").on("keydown", function( event ) {
             if (event.which == 13) {
                 event.preventDefault();
                 new Team().submit();
@@ -166,7 +166,7 @@ class Team {
 
         const fileInput = $('#file-picture input[type=file]');
         $('#file-picture .file-name').data("empty", $('#file-picture .file-name').text());
-        fileInput.change(function (event) {
+        fileInput.on("change", function (event) {
             event.preventDefault();
             new Team().checkPicture(this);
         });

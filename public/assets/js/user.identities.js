@@ -10,7 +10,7 @@ const IDENTITIES_URL = "/api/users/current/identities";
 class Identities {
 
     init() {
-        $(".identity-unlink").click(function () {
+        $(".identity-unlink").on("click", function () {
             new Identities().unlink($(this));
         });
     }

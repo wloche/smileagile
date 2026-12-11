@@ -9,7 +9,7 @@ class DeleteAccount {
         $("#delete-account-email").on("input", function () {
             new DeleteAccount().toggle();
         });
-        $("#delete-account-button").click(function () {
+        $("#delete-account-button").on("click", function () {
             new DeleteAccount().delete($(this));
         });
     }

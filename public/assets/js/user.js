@@ -5,13 +5,13 @@
  */
 class User {
     init() {
-        $("#button-cancel").click(
+        $("#button-cancel").on("click",
             function () {
                 window.location.href = new Main().getUrlParam('back_url', '/views/users');
             }
         );
         
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             const notEmpty = new User().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -19,44 +19,44 @@ class User {
             }
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new User().submit();
             }
         );
         //--- My Profile (user.profile.html): a Save per section, saving its own fields only
         User.loaded = this.formData($("#user"));
-        $(".user-submit").click(
+        $(".user-submit").on("click",
             function () {
                 new User().submitSection($(this).closest("section"), $(this));
             }
         );
 
-        $("#button-activate").click(
+        $("#button-activate").on("click",
             function () {
                 new User().activate(true);
             }
         );
 
-        $("#button-confirm").click(
+        $("#button-confirm").on("click",
             function () {
                 new User().confirm();
             }
         );
-        $("#button-inactivate").click(
+        $("#button-inactivate").on("click",
             function () {
                 new User().activate(false);
             }
         );
 
-        $("#button-email-validate").click(
+        $("#button-email-validate").on("click",
             function () {
                 const uuid = $(this).attr("data-uuid");
                 window.location.href = "/views/users/account-workflow/" + uuid;
             }
         );
 
-        $("#button-delete").click(
+        $("#button-delete").on("click",
             function () {
                 new User().delete();
             }
@@ -106,7 +106,7 @@ class User {
             $('#user .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }
@@ -169,7 +169,7 @@ class User {
      */
     submitSection(section, button) {
         if (section.find(".input.is-danger").length) {
-            section.find(".input.is-danger").first().focus();
+            section.find(".input.is-danger").first().trigger("focus");
             return;
         }
         this.resetNotifications();

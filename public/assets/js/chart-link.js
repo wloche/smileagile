@@ -22,19 +22,19 @@ class ChartLink {
         this.url = this.panel.attr("data-api");
         this.loaded = false;
 
-        $("#chart-link-toggle").click(function () {
+        $("#chart-link-toggle").on("click", function () {
             that.toggle($(this));
         });
-        $("#chart-link-publish").click(function () {
+        $("#chart-link-publish").on("click", function () {
             that.publish($(this));
         });
-        $("#chart-link-copy").click(function () {
+        $("#chart-link-copy").on("click", function () {
             that.copy($(this));
         });
-        $("#chart-link-renew").click(function () {
+        $("#chart-link-renew").on("click", function () {
             that.renew($(this));
         });
-        $("#chart-link-revoke").click(function () {
+        $("#chart-link-revoke").on("click", function () {
             that.revoke($(this));
         });
     }
