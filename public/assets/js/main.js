@@ -44,7 +44,7 @@ class Main {
 
     init() {
         if ($("#logout")) {
-            $("#logout").click(
+            $("#logout").on("click",
                 function () {
                     new Main().logout();
                 }
@@ -52,7 +52,7 @@ class Main {
         }
 
         if ($("#login")) {
-            $("#login").click(
+            $("#login").on("click",
                 function () {
                     new Main().login();
                 }
@@ -60,7 +60,7 @@ class Main {
         }
 
         if ($("#profile")) {
-            $("#profile").click(
+            $("#profile").on("click",
                 function () {
                     new Main().profile();
                 }
@@ -68,7 +68,7 @@ class Main {
         }
 
         // Check for click events on the navbar burger icon
-        $(".navbar-burger").click(
+        $(".navbar-burger").on("click",
             function() {
                 // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
                 $(".navbar-burger").toggleClass("is-active");
@@ -81,14 +81,14 @@ class Main {
         }
 
         //--- The vote page's language selector: the page reloaded in the one picked (?lang=, its cookie)
-        $("#language-select-lang").change(function () {
+        $("#language-select-lang").on("change", function () {
             $(this).closest("form").trigger("submit");
         });
 
         //--- The footer's language, signed in: the profile's too (the emails, the next sign-in), then the page in it;
         //--- a guest, or without JavaScript: the link alone (?lang=, its cookie)
         if ($("#logout").length) {
-            $("#languages a[hreflang]").click(function (event) {
+            $("#languages a[hreflang]").on("click", function (event) {
                 new Main().setLanguage($(this), event);
             });
         }
@@ -131,10 +131,10 @@ class Main {
 
         //--- Light, Dark or System: a radio group, a click or the arrow keys (the current one focusable, as a radio)
         const choices = $("#theme [data-theme-choice]");
-        choices.click(function () {
+        choices.on("click", function () {
             new Main().setTheme($(this).attr("data-theme-choice"));
         });
-        choices.keydown(function (event) {
+        choices.on("keydown", function (event) {
             const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
             if (!step) {
                 return;

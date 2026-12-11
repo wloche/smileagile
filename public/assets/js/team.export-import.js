@@ -120,22 +120,22 @@ class TeamExportImport {
         const teamId = this.getTeamId();
 
         $(".notification .delete").each(function (index) {
-            $(this).click(function () {
+            $(this).on("click", function () {
                 $(this).parent().fadeOut();
             });
         });
 
-        $("#button-back").click(
+        $("#button-back").on("click",
             function () {
                 window.location.href = "/views/teams/" + teamId;
             }
         );
-        $("#button-export").click(
+        $("#button-export").on("click",
             function () {
                 new TeamExportImport().export();
             }
         );
-        $("#button-import").click(
+        $("#button-import").on("click",
             function () {
                 new TeamExportImport().import();
             }

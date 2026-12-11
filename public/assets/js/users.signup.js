@@ -5,7 +5,7 @@
  */
 class UsersSignup {
     init() {
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             const notEmpty = new UsersSignup().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -13,7 +13,7 @@ class UsersSignup {
             }
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new UsersSignup().submit();
             }
@@ -152,7 +152,7 @@ class UsersSignupSteps {
             $('div.step-content[content-step-id="' + step_id + '"] .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }

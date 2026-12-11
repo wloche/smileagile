@@ -125,25 +125,25 @@ class UsersAuth {
 
     init() {
         $(".notification .delete").each(function (index) {
-            $(this).click(function () {
+            $(this).on("click", function () {
                 $(this).parent().fadeOut();
             });
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new UsersAuth().submit();
             }
         );
 
-        $("form div.field input").keydown(function( event ) {
+        $("form div.field input").on("keydown", function( event ) {
             if (event.which == 13) {
                 event.preventDefault();
                 new UsersAuth().submit();
             }
         });
 
-        $('#email').focus();
+        $('#email').trigger('focus');
         this.resetForm();
     }
 

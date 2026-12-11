@@ -26,20 +26,20 @@ class Votes {
             }
 
             $(".notification .delete").each(function( index ) {
-                $( this ).click(function() {
+                $( this ).on("click", function() {
                     $( this ).parent().fadeOut();
                 });
             });
             this.resetForm();
 
-            $("input[name='happiness']").change(function() {
+            $("input[name='happiness']").on("change", function() {
                 new Votes().isValidHappiness();
             });
-            $("#comment").change(function() {
+            $("#comment").on("change", function() {
                 new Votes().isValidComment();
             });
 
-            $("#button-vote").click(
+            $("#button-vote").on("click",
                 function () {
                     new Votes().submit();
                 }

@@ -7,10 +7,10 @@
 class Users {
 
     init() {
-        $(".users-action").click(function () {
+        $(".users-action").on("click", function () {
             new Users().act($(this));
         });
-        $("#directory-reviewer-reset").click(function () {
+        $("#directory-reviewer-reset").on("click", function () {
             new Users().resetDirectoryReviewer($(this));
         });
     }

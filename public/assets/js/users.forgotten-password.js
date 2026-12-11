@@ -5,13 +5,13 @@
  */
 class ForgottenPassword {
     init() {
-        $("#button-cancel").click(
+        $("#button-cancel").on("click",
             function () {
                 window.location.href = "/views/users/auth";
             }
         );
 
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             const notEmpty = new ForgottenPassword().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -19,7 +19,7 @@ class ForgottenPassword {
             }
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new ForgottenPassword().submit();
             }
@@ -38,7 +38,7 @@ class ForgottenPassword {
             $('#organization .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }

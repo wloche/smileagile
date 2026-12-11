@@ -83,48 +83,48 @@ class Surveys {
 class Teams {
 
     init() {
-        $("button.favorite").click(function () {
+        $("button.favorite").on("click", function () {
             new Teams().favorite($(this));
         });
 
         //--- Starting a survey: its name from the team's pattern, in the modal
-        $("button.add-survey").click(function () {
+        $("button.add-survey").on("click", function () {
             Teams.openStartSurvey($(this));
         });
-        $("#modal-start-survey button.start").click(function () {
+        $("#modal-start-survey button.start").on("click", function () {
             new Surveys().start();
         });
-        $("#start-survey-name").keydown(function (e) {
+        $("#start-survey-name").on("keydown", function (e) {
             if (e.which == 13) {
                 e.preventDefault();
                 new Surveys().start();
             }
         });
 
-        $("button.revert-survey").click(function () {
+        $("button.revert-survey").on("click", function () {
             new Surveys().revert($(this));
         });
 
         //--- Closing a survey: confirmed first, its name in the modal
-        $("button.close-survey").click(function () {
+        $("button.close-survey").on("click", function () {
             Teams.closing = $(this);
             $("#team-close-survey").text($(this).closest('.team-card').find('.team-card-name').text().trim() + ': ' + $(this).attr('data-name'));
             $("#modal-close-survey").addClass('is-active');
         });
-        $("#modal-close-survey button.close").click(function () {
+        $("#modal-close-survey button.close").on("click", function () {
             $(this).addClass('is-loading');
             new Surveys().close(Teams.closing);
         });
 
-        $("button.add-team").click(function () {
+        $("button.add-team").on("click", function () {
             new Teams().add($(this));
         });
 
         //--- The modal: closed by its cross, Cancel, Escape
-        $(".modal .delete, .modal .cancel, .modal .modal-background").click(function () {
+        $(".modal .delete, .modal .cancel, .modal .modal-background").on("click", function () {
             $(this).parents(".modal").removeClass('is-active');
         });
-        $("body").keydown(function (e) {
+        $("body").on("keydown", function (e) {
             if (e.which == 27) {
                 $(".modal.is-active").removeClass('is-active');
             }
@@ -140,7 +140,7 @@ class Teams {
             Teams.flash(e.trigger, 'has-failed');
         });
         //--- A survey just created: its link copied from the notice
-        $('#copy_survey_link').click(function () {
+        $('#copy_survey_link').on("click", function () {
             const button = $(".team-card.is-updated button.clipboard");
             if (button.length) {
                 button.trigger("click");
@@ -151,7 +151,7 @@ class Teams {
         Teams.showUpdated();
 
         //--- The order of the cards
-        $("#teams-sort").change(function () {
+        $("#teams-sort").on("change", function () {
             Teams.sort($(this).val());
         });
     }

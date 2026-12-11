@@ -5,7 +5,7 @@
  */
 class UsersSubAuth {
     init(url, callbackDone) {
-        $('.input[data-validate="require"]').keyup(function (event) {
+        $('.input[data-validate="require"]').on("keyup", function (event) {
             const notEmpty = new UsersSubAuth().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -13,7 +13,7 @@ class UsersSubAuth {
             }
         });
 
-        $("#button-submit").click(
+        $("#button-submit").on("click",
             function () {
                 new UsersSubAuth().submit(url, callbackDone);
             }
@@ -40,7 +40,7 @@ class UsersSubAuth {
             $('#user .input.is-danger').each(
                 function( index ) {
                     $(this).parents(".field").find(".label").addClass("has-text-danger");
-                    $(this).focus();
+                    this.focus();
                 }
             );
         }
