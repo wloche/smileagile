@@ -31,6 +31,7 @@ Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14
 - [#1369]: API: its description generated with swagger-php's new attributes, the same as before | documentation, refactoring, API
 - [#1370]: Front: jQuery's deprecated event shorthands replaced by `.on()` and `.trigger()` | refactoring, UI
 - [#1379]: Logs: the server's kept 30 days (Apache's rotated daily, the app's a file a day), the MCP access log a year | security, DevOps
+- [#1212]: Privacy policy: the legal bases, SmileAgile's two roles, the data outside the EU, a period for each data kept, the public chart links; the vote page asks for no names in the comments | documentation, security, localization
 
 ### Fixed
 - [#1375]: Sign-in and forgotten password: email fields checked as the other forms | bug, UI
@@ -1163,6 +1164,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1372]: https://github.com/wloche/smileagile/issues/1372
 [#1375]: https://github.com/wloche/smileagile/issues/1375
 [#1379]: https://github.com/wloche/smileagile/issues/1379
+[#1212]: https://github.com/wloche/smileagile/issues/1212
 [#1362]: https://github.com/wloche/smileagile/issues/1362
 [#1358]: https://github.com/wloche/smileagile/issues/1358
 [#1356]: https://github.com/wloche/smileagile/issues/1356

@@ -159,10 +159,11 @@ once voted, a thank you and a link to the product
             <p class="help is-danger invalid is-hidden">{% trans "The comment is too long: 500 chars max are permitted." %}</p>
         </div>
 
-        {#- Transparency for the voters: who reads the comments, and with which tools -#}
+        {#- Transparency for the voters: who reads the comments, with which tools; no names in them (the privacy policy) -#}
         <div class="notification is-light vote-privacy is-size-7">
             <span class="icon is-small mr-1"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
             {% trans "Your comments are read by your team's managers, who may analyze results and comments with AI tools. Anonymous votes stay anonymous." %}
+            {% trans "A comment is free text: write no names, nor details that identify someone." %}
         </div>
 
         <div class="field is-grouped">

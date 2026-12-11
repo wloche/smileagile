@@ -1515,3 +1515,6 @@ msgstr "Всего доброго!"
 
 msgid "Contact me"
 msgstr "Связаться со мной"
+
+msgid "A comment is free text: write no names, nor details that identify someone."
+msgstr "Комментарий — это свободный текст: не пишите имён и деталей, по которым можно узнать человека."

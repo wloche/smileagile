@@ -392,3 +392,6 @@ msgstr "Viele Grüße!"
 
 msgid "Contact me"
 msgstr "Kontakt"
+
+msgid "A comment is free text: write no names, nor details that identify someone."
+msgstr "Ein Kommentar ist freier Text: Schreiben Sie keine Namen und keine Details, die jemanden erkennbar machen."
