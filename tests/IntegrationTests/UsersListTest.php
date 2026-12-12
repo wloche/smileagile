@@ -65,6 +65,7 @@ class UsersListTest extends IntegrationTest
             'pending-old'   => [1, 0, null, true, false],
             'pending-norole' => [1, 0, null, false, false],
             'to-confirm'    => [1, 1, 'NOW()', true, true],
+            'to-confirm-new' => [1, 1, 'NOW()', true, true],
             'active'        => [1, 1, 'NOW()', true, false],
             'unconfirmed'   => [0, 0, null, false, false],
             'deactivated'   => [1, 0, 'NOW()', true, false],
@@ -76,7 +77,7 @@ class UsersListTest extends IntegrationTest
                 'middlename' => $name === 'active' ? 'Middlelisted' : '',
             ]));
             self::$ids[$name] = $user->getId();
-            //--- The oldest first: a day apart
+            //--- In this order, a day apart: the last one the newest
             $db->exec(sprintf(
                 'UPDATE user SET is_email_validated = %d, is_active = %d, validated_on = %s, auto_activated_on = %s,
                     created_on = NOW() - INTERVAL %d DAY WHERE user_id = %d',
@@ -89,16 +90,16 @@ class UsersListTest extends IntegrationTest
     }
 
     /**
-     * The tabs' counts under the search; the pending ones first, the oldest first; activating needs a role
+     * The tabs' counts under the search; the pending ones first, the newest first; activating needs a role
      */
     #[Test]
     public function thePendingOnesFirst(): void
     {
         $page = self::page('?q=' . self::PREFIX);
 
-        $this->assertSame(['pending' => 2, 'to-confirm' => 1, 'active' => 1, 'inactive' => 2], self::counts($page));
+        $this->assertSame(['pending' => 2, 'to-confirm' => 2, 'active' => 1, 'inactive' => 2], self::counts($page));
         $this->assertStringContainsString('<li class="is-active" data-tab="pending">', $page, 'Some pending: their tab first');
-        $this->assertSame([self::$ids['pending-old'], self::$ids['pending-norole']], self::rows($page), 'The oldest first');
+        $this->assertSame([self::$ids['pending-norole'], self::$ids['pending-old']], self::rows($page), 'The newest first');
 
         $old = self::row($page, 'pending-old');
         $this->assertMatchesRegularExpression('/data-path="\/is_active" data-value="1" data-confirm="[^"]+" data-confirm-title="Activate the account" data-confirm-item="[^"]+">/', $old, 'Activate, confirmed first (its title, its user)');
@@ -114,7 +115,7 @@ class UsersListTest extends IntegrationTest
     public function theTabs(): void
     {
         $toConfirm = self::page('?tab=to-confirm&q=' . self::PREFIX);
-        $this->assertSame([self::$ids['to-confirm']], self::rows($toConfirm));
+        $this->assertSame([self::$ids['to-confirm-new'], self::$ids['to-confirm']], self::rows($toConfirm), 'The newest first');
         $this->assertStringContainsString('data-path="/confirmed" data-value="1"', $toConfirm);
         $this->assertStringContainsString('data-path="/is_active" data-value="0"', $toConfirm, 'Active: inactivate');
 
@@ -135,7 +136,7 @@ class UsersListTest extends IntegrationTest
     #[Test]
     public function theSearchAndTheAddress(): void
     {
-        $this->assertSame(['pending' => 2, 'to-confirm' => 1, 'active' => 1, 'inactive' => 2], self::counts(self::page('?q=ACME-LIST.example')), 'A domain, case insensitive');
+        $this->assertSame(['pending' => 2, 'to-confirm' => 2, 'active' => 1, 'inactive' => 2], self::counts(self::page('?q=ACME-LIST.example')), 'A domain, case insensitive');
         $this->assertSame(['pending' => 0, 'to-confirm' => 0, 'active' => 0, 'inactive' => 1], self::counts(self::page('?q=' . self::PREFIX . 'deactivated')));
 
         $page = self::page('?tab=inactive&q=' . self::PREFIX . 'deactivated');

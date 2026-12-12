@@ -12,7 +12,8 @@ namespace Users;
 /**
  * Class Listing
  *
- * The users' administration page: the users in tabs, the one needing an action first, a search; each row with what an
+ * The users' administration page: the users in tabs, the one needing an action first, the newest registrations first
+ * (the incoming ones on top, the old ones below), a search; each row with what an
  * administrator decides on (its roles, how it signs in, what it owns), in a query each, not one per user.
  *
  * The tabs:
@@ -99,10 +100,9 @@ final class Listing
             $tab = $counts[self::PENDING] ? self::PENDING : ($counts[self::TO_CONFIRM] ? self::TO_CONFIRM : self::ACTIVE);
         }
 
-        //--- The ones waiting the longest first; the active ones, the last signed in first
+        //--- The newest registrations first (the incoming ones on top); the active ones, the last signed in first
         $shown = $byTab[$tab];
         usort($shown, match ($tab) {
-            self::PENDING, self::TO_CONFIRM => fn (Entity $a, Entity $b) => [$a->getCreatedOn(), $a->getId()] <=> [$b->getCreatedOn(), $b->getId()],
             self::ACTIVE => fn (Entity $a, Entity $b) => [$b->getConnectedOn(), $b->getId()] <=> [$a->getConnectedOn(), $a->getId()],
             default => fn (Entity $a, Entity $b) => [$b->getCreatedOn(), $b->getId()] <=> [$a->getCreatedOn(), $a->getId()],
         });
