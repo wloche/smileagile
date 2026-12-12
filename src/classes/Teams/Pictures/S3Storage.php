@@ -30,7 +30,7 @@ class S3Storage implements Storage
     /** The objects' prefix: their key, their path behind CloudFront */
     public const string PREFIX = 'media/teams/';
 
-    /** Its objects' cache: a day, a removed picture gone from CloudFront by then (before 1.14.2: a year) */
+    /** Its objects' cache: a day, a removed picture gone from CloudFront by then (before 1.15.0: a year) */
     public const string CACHE_CONTROL = 'public, max-age=86400, immutable';
 
 
