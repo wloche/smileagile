@@ -6023,3 +6023,12 @@ msgstr "leurs annexes sont cette section et la politique de confidentialité."
 
 msgid "In these terms, \"SmileAgile\" means the service and the individual who runs it."
 msgstr "Dans ces conditions, « SmileAgile » désigne le service et le particulier qui l'édite."
+
+msgid "Remove the team's picture? The vote link's preview goes back to SmileAgile's image."
+msgstr "Retirer l'image de l'équipe ? L'aperçu du lien de vote reprend l'image de SmileAgile."
+
+msgid "Remove the picture"
+msgstr "Retirer l'image"
+
+msgid "The picture is removed: the vote link's preview shows SmileAgile's image."
+msgstr "L'image est retirée : l'aperçu du lien de vote affiche l'image de SmileAgile."

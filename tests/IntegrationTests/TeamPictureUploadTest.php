@@ -21,9 +21,11 @@ use Tests\Core\IntegrationTest;
  *
  * A team's picture uploaded through its settings, in dev: the local folder (no S3 outside production). Checked (1200×630
  * at least, JPEG or PNG), a new name per picture, the previous one deleted; refused otherwise (422), the team's picture
- * unchanged; a larger one may be cropped by the chats: the settings say it.
+ * unchanged; a larger one may be cropped by the chats: the settings say it. Removed by its owner only, the vote link's
+ * image back to SmileAgile's; deleted with its team.
  *
- * Fixtures: a team named `team-picture-test-`, the first administrator's, deleted before and after with its pictures.
+ * Fixtures: teams named `team-picture-test-`, the first administrator's, deleted before and after with their surveys
+ * and pictures.
  *
  * @package Tests\IntegrationTests
  */
@@ -49,9 +51,28 @@ class TeamPictureUploadTest extends IntegrationTest
             foreach (glob(dirname(__DIR__, 2) . '/public/assets/images/teams/' . $team['team_id'] . '_*') as $file) {
                 $storage->delete(basename($file));
             }
+            $db->prepare('DELETE FROM survey WHERE team_id = ?')->execute([$team['team_id']]);
             $db->prepare('DELETE FROM ownership WHERE team_id = ?')->execute([$team['team_id']]);
             $db->prepare('DELETE FROM team WHERE team_id = ?')->execute([$team['team_id']]);
         }
+    }
+
+    /**
+     * A team of the first administrator
+     *
+     * @param string $suffix Its name after the prefix
+     *
+     * @return int Its ID
+     */
+    private function team(string $suffix): int
+    {
+        $db = Env::getDb();
+        $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . $suffix]);
+        $teamId = (int) $db->lastInsertId();
+        $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user_id, 'teams', :team_id)")
+            ->execute(['user_id' => 1, 'team_id' => $teamId]);
+
+        return $teamId;
     }
 
     /**
@@ -97,10 +118,7 @@ class TeamPictureUploadTest extends IntegrationTest
     public function uploadReplaceRefuse(): void
     {
         $db = Env::getDb();
-        $db->prepare("INSERT INTO team (uuid, name) VALUES (UUID(), :name)")->execute(['name' => self::PREFIX . 'team']);
-        $teamId = (int) $db->lastInsertId();
-        $db->prepare("INSERT INTO ownership (user_id, resource, team_id) VALUES (:user_id, 'teams', :team_id)")
-            ->execute(['user_id' => $this->userId, 'team_id' => $teamId]);
+        $teamId = $this->team('team');
         $folder = dirname(__DIR__, 2) . '/public/assets/images/teams/';
         $pictureName = fn () => $db->query("SELECT picture_name FROM team WHERE team_id = $teamId")->fetchColumn();
 
@@ -147,6 +165,79 @@ class TeamPictureUploadTest extends IntegrationTest
         $this->assertStringContainsString('id="picture-cropped-current"', $page, 'Larger: the chats may crop it');
         $this->assertStringContainsString('it may be cropped', $page);
         $this->assertStringContainsString('accept="image/jpeg,image/png"', $page);
+    }
+
+    /**
+     * Removed by its owner: the file and `picture_name` gone, the settings and the vote link without it; no picture:
+     * nothing to do (204)
+     */
+    #[Test]
+    public function remove(): void
+    {
+        $db = Env::getDb();
+        $teamId = $this->team('remove');
+        $folder = dirname(__DIR__, 2) . '/public/assets/images/teams/';
+        $db->prepare("INSERT INTO survey (uuid, name, is_anonymous, team_id) VALUES (:uuid, 'Sprint 1', 1, :team_id)")
+            ->execute(['uuid' => $surveyUuid = bin2hex(random_bytes(18)), 'team_id' => $teamId]);
+        $ogImage = function () use ($surveyUuid): string {
+            $page = (string) $this->getHttp()->get("/views/surveys/$surveyUuid/votes?lang=en")->getBody();
+            preg_match('/<meta property="og:image" content="([^"]+)"/', $page, $match);
+
+            return $match[1] ?? '';
+        };
+
+        $response = $this->upload($teamId, self::png(1200, 630));
+        $this->assertSame(201, $response->getStatusCode(), (string) $response->getBody());
+        $name = json_decode((string) $response->getBody(), true)['picture_name'];
+        $this->assertStringEndsWith('/assets/images/teams/' . $name, $ogImage(), "The vote link: the team's picture");
+        $this->assertStringContainsString('id="button-remove-picture"', (string) $this->getHttp()->get("/views/teams/$teamId")->getBody());
+
+        //--- Its owner: removed
+        $this->assertSame(204, $this->getHttp()->delete("/api/teams/$teamId/picture")->getStatusCode());
+        $this->assertFileDoesNotExist($folder . $name);
+        $this->assertNull($db->query("SELECT picture_name FROM team WHERE team_id = $teamId")->fetchColumn() ?: null);
+        $page = (string) $this->getHttp()->get("/views/teams/$teamId")->getBody();
+        $this->assertStringNotContainsString('team-picture-preview', $page);
+        $this->assertStringNotContainsString('id="button-remove-picture"', $page);
+        $this->assertStringEndsWith(Env::getDefaultOgImage('en'), $ogImage(), "The vote link: SmileAgile's image");
+
+        //--- No picture: nothing to do
+        $this->assertSame(204, $this->getHttp()->delete("/api/teams/$teamId/picture")->getStatusCode());
+    }
+
+    /**
+     * Another user (not an owner, not an administrator): refused (403), the picture kept
+     */
+    #[Test]
+    public function removeRefusedToAnotherUser(): void
+    {
+        $this->userId = 2;
+        $teamId = $this->team('refused');
+        $name = $teamId . '_' . bin2hex(random_bytes(8)) . '.png';
+        $file = dirname(__DIR__, 2) . '/public/assets/images/teams/' . $name;
+        file_put_contents($file, self::png(1200, 630));
+        Env::getDb()->prepare('UPDATE team SET picture_name = ? WHERE team_id = ?')->execute([$name, $teamId]);
+
+        $this->assertSame(403, $this->getHttp()->delete("/api/teams/$teamId/picture", ['http_errors' => false])->getStatusCode());
+        $this->assertFileExists($file);
+        $this->assertSame($name, Env::getDb()->query("SELECT picture_name FROM team WHERE team_id = $teamId")->fetchColumn());
+    }
+
+    /**
+     * Deleting a team (outside production) deletes its picture
+     */
+    #[Test]
+    public function deletedWithItsTeam(): void
+    {
+        $teamId = $this->team('deleted');
+        $response = $this->upload($teamId, self::png(1200, 630));
+        $this->assertSame(201, $response->getStatusCode(), (string) $response->getBody());
+        $name = json_decode((string) $response->getBody(), true)['picture_name'];
+        $this->assertFileExists(dirname(__DIR__, 2) . '/public/assets/images/teams/' . $name);
+
+        $this->assertSame(204, $this->getHttp()->delete("/api/teams/$teamId")->getStatusCode());
+        $this->assertFalse(Env::getDb()->query("SELECT 1 FROM team WHERE team_id = $teamId")->fetchColumn());
+        $this->assertFileDoesNotExist(dirname(__DIR__, 2) . '/public/assets/images/teams/' . $name);
     }
 
 }

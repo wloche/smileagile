@@ -126,6 +126,33 @@ class Team {
         image.src = url;
     }
 
+    /**
+     * Remove the team's picture, confirmed first (confirm.js): its preview gone, the vote link back to SmileAgile's
+     * image; the form's other fields untouched
+     *
+     * @param {jQuery} button
+     */
+    removePicture(button) {
+        const team = this;
+        Confirm.askFor(button).then(function (confirmed) {
+            if (!confirmed) {
+                return;
+            }
+            button.addClass("is-loading").prop("disabled", true);
+            $.ajax({
+                url: "/api/teams/" + team.getTeamId() + "/picture",
+                type: "DELETE"
+            }).done(function () {
+                $(".team-picture-preview, #picture-cropped-current").remove();
+                button.remove();
+                $("#picture-removed").removeClass("is-hidden");
+            }).fail(function (jqXHR) {
+                button.removeClass("is-loading").prop("disabled", false);
+                team.showError(jqXHR.status);
+            });
+        });
+    }
+
     submitted(teamId) {
         window.location.href = "/views/teams?updated_team=" + teamId;
     }
@@ -162,6 +189,10 @@ class Team {
                 event.preventDefault();
                 new Team().submit();
             }
+        });
+
+        $("#button-remove-picture").on("click", function () {
+            new Team().removePicture($(this));
         });
 
         const fileInput = $('#file-picture input[type=file]');
