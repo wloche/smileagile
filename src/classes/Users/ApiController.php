@@ -153,7 +153,8 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
-     * If the UUID, Email and Password are valid, update 'is_email_validated' to `true`
+     * The email confirmed: the link's token (Users\EmailConfirmation, single use, a week), the account's email and
+     * password
      *
      * @param Request $request
      * @param Response $response
@@ -171,13 +172,13 @@ class ApiController extends \Core\Controller\Api
         path: '/api/users/email-validation',
         operationId: 'validateEmail',
         summary: "Validate an account's email",
-        description: "From the validation email's link",
+        description: "From the confirmation email's link: its token, single use, valid for a week (a new email, Resend, replaces it)",
         security: [],
         tags: ['Account'],
         requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
-            required: ['uuid', 'email', 'password'],
+            required: ['token', 'email', 'password'],
             properties: [
-                new OAS\Property(property: 'uuid', schema: new OAS\Schema(ref: '#/components/schemas/Uuid', description: "The link's")),
+                new OAS\Property(property: 'token', schema: new OAS\Schema(type: 'string', description: "The link's")),
                 new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string', format: 'email')),
                 new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password')),
             ],
@@ -185,7 +186,7 @@ class ApiController extends \Core\Controller\Api
         responses: [
             new OAS\Response(response: 204, description: 'Validated'),
             new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
-            new OAS\Response(response: 404, description: 'Wrong credentials', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 404, description: 'Wrong credentials, or the link expired or already used', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
             new OAS\Response(response: 416, ref: '#/components/responses/Range'),
         ],
     )]
@@ -198,11 +199,14 @@ class ApiController extends \Core\Controller\Api
         //--- Check via email and credentials
         $user = $this->getCheckUserEmailPassword($parsedBody);
 
-        //-- Passed: check uuid/token
-        if ($user->getUuid() !== ($parsedBody['uuid'] ?? null)) {
-            $this->getModule('logger')->error('Uuid not matching');
-            throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #UUID' : ''));
+        //--- The link's token (a page loaded before the tokens: its `uuid`)
+        $token = $parsedBody['token'] ?? $parsedBody['uuid'] ?? '';
+        $confirmation = new EmailConfirmation($this->getModule('db'));
+        if (!is_string($token) || !$confirmation->isValid($user, $token)) {
+            $this->getModule('logger')->error('Email confirmation: the link expired, already used, or not the account\'s');
+            throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #TOKEN' : ''));
         }
+        $confirmation->consume($user->getId());
 
         $mapper = new Mapper($this->getModule('db'));
         $wasValidated = (bool) $user->getIsEmailValidated();
@@ -246,6 +250,70 @@ class ApiController extends \Core\Controller\Api
         }
 
         return $user;
+    }
+
+    /**
+     * The confirmation email again: a new link, the previous one no longer valid; one every 5 minutes at most
+     *
+     * @param Request $request
+     * @param Response $response
+     * @param array $args
+     *
+     * @return Response
+     *
+     * @throws ConflictException
+     * @throws NotFoundException
+     * @throws RuntimeException
+     */
+    #[OAS\Operation\Post(
+        path: '/api/users/email-validation/resend',
+        operationId: 'resendEmailValidation',
+        summary: 'Resend the confirmation email',
+        description: 'A new link (the previous one no longer valid), to the account\'s email; one every 5 minutes at most',
+        security: [],
+        tags: ['Account'],
+        requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
+            required: ['uuid'],
+            properties: [new OAS\Property(property: 'uuid', schema: new OAS\Schema(ref: '#/components/schemas/Uuid', description: 'The account workflow page\'s'))],
+        )),
+        responses: [
+            new OAS\Response(response: 204, description: 'Sent'),
+            new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
+            new OAS\Response(response: 404, ref: '#/components/responses/NotFound'),
+            new OAS\Response(response: 409, description: 'The email already confirmed', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
+            new OAS\Response(response: 429, description: 'Sent less than 5 minutes ago: retry after `Retry-After` seconds', headers: [new OAS\Header(header: 'Retry-After', description: 'Seconds', schema: new OAS\Schema(type: 'integer'))]),
+        ],
+    )]
+    public function resendEmailValidation(Request $request, Response $response, array $args): Response
+    {
+        $parsedBody = \Core\Request::getParsedObject($request);
+        $uuid = is_string($parsedBody['uuid'] ?? null) ? $parsedBody['uuid'] : '';
+
+        $user = (new Mapper($this->getModule('db')))->getByUuid($uuid);
+        if ($user->getIsEmailValidated()) {
+            throw new ConflictException('The email is already confirmed');
+        }
+
+        $confirmation = new EmailConfirmation($this->getModule('db'));
+        $wait = $confirmation->secondsBeforeResend($user->getId());
+        if ($wait > 0) {
+            return $response->withHeader('Retry-After', (string) $wait)->withStatus(StatusCodeInterface::STATUS_TOO_MANY_REQUESTS);
+        }
+
+        try {
+            (new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL))
+                ->setToken($confirmation->issue($user->getId()))
+                ->setToUSer($user)
+                ->send();
+        } catch (RuntimeException $e) {
+            trigger_error(__METHOD__ . "(user #{$user->getId()}): " . $e->getMessage(), E_USER_WARNING);
+            //--- Not sent (f.e. no SMTP in dev): said, the link kept (Resend waits as long)
+            if ($e->getMessage() !== 'Message could not be sent' || Env::isProd()) {
+                throw $e;
+            }
+        }
+
+        return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
 
     /**
@@ -572,9 +640,10 @@ class ApiController extends \Core\Controller\Api
         }
 
         try {
-            //--- Send validation email
+            //--- The confirmation email, its link's token
             $message = new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL);
             $message
+                ->setToken((new EmailConfirmation($this->getModule('db')))->issue($newUser->getId()))
                 ->setToUSer($user)
                 ->send();
         } catch (\Core\Exception\Runtime $e) {

@@ -65,7 +65,35 @@ Create a survey for a team
     {% trans "The token you have is no longer valid. Please check the link from the email." %}
 </div>
 {% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_NOT_VALIDATED') %}
-    {% include 'users.sub-auth.html' with {'uuid': user.getUuid()} %}
+    {%- if confirmation == constant('Users\\ViewsController::CONFIRMATION_FORM') %}
+    {#- From the email's link: confirmed with the account's email and password #}
+    {% include 'users.sub-auth.html' with {'token': token} %}
+    {%- else %}
+    {#- From the sign-in, the sign-up, or an expired link: the email sent, Resend (users.account-workflow.js) #}
+    <div class="notification is-information" id="confirmation-{{ confirmation }}">
+        {% if confirmation == constant('Users\\ViewsController::CONFIRMATION_EXPIRED') %}
+        {% trans "This link has expired or was already used: ask for a new one." %}
+        {% else %}
+        {% set sent_pattern %}{% trans "Confirm your email: we sent a link to %s. Check your inbox, and your spam folder." %}{% endset %}
+        {{ sent_pattern|trim|format('<strong>' ~ (user.getMaskedEmail()|e) ~ '</strong>')|raw }}
+        {% endif %}
+    </div>
+    <div class="notification is-success is-hidden" id="resend-done">{% trans "A new link is on its way: check your inbox." %}</div>
+    <div class="notification is-warning is-hidden" id="resend-wait">
+        {# One shown by the script, the minutes from the answer's Retry-After #}
+        <span class="is-hidden" id="resend-wait-one">{% trans "A link was sent less than 5 minutes ago: ask again in a minute." %}</span>
+        <span class="is-hidden" id="resend-wait-many">{% trans "A link was sent less than 5 minutes ago: ask again in %d minutes." %}</span>
+    </div>
+    <div class="notification is-danger is-hidden" id="resend-error">{% trans "Sorry, the email couldn't be sent: try again in a few minutes." %}</div>
+    <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+            <button class="button is-primary" type="button" id="button-resend" data-uuid="{{ user.getUuid() }}">
+                <span class="icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+                <span>{% trans "Resend the email" %}</span>
+            </button>
+        </div>
+    </div>
+    {%- endif %}
 {% elseif state == constant('Users\\ViewsController::ACCOUNT_EMAIL_VALIDATED') %}
     <div class="notification is-information">
         {% trans "The administrator will check your registration and proceed with the activation of your account." %}

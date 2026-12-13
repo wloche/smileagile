@@ -32,6 +32,15 @@ class ViewsController extends \Core\Controller\Views
     /** Account is active: the use can login */
     public const int ACCOUNT_ACTIVE = 4;
 
+    /** The email to confirm: the form, from the email's link */
+    public const string CONFIRMATION_FORM = 'form';
+
+    /** The email to confirm: the link expired or already used */
+    public const string CONFIRMATION_EXPIRED = 'expired';
+
+    /** The email to confirm: sent, check the inbox (from the sign-in, the sign-up) */
+    public const string CONFIRMATION_SENT = 'sent';
+
     /**
      * Authentication/Login
      *
@@ -169,14 +178,34 @@ class ViewsController extends \Core\Controller\Views
             $state = self::ACCOUNT_EMAIL_NOT_VALIDATED;
         }
 
+        //--- The email to confirm: the form from the email's link (its token), else the email sent, Resend
+        $token = '';
+        $confirmation = null;
+        if ($state === self::ACCOUNT_EMAIL_NOT_VALIDATED) {
+            $emailConfirmation = new EmailConfirmation($this->getModule('db'));
+            $token = \Core\Request::getQueryParam($request, 'token', \Core\Request::TYPE_STRING, '');
+            if ($token !== '') {
+                $confirmation = $emailConfirmation->isValid($user, $token) ? self::CONFIRMATION_FORM : self::CONFIRMATION_EXPIRED;
+            } elseif ($emailConfirmation->isLegacy($user)) {
+                //--- A link sent before the tokens: the account's UUID
+                $confirmation = self::CONFIRMATION_FORM;
+                $token = $user->getUuid();
+            } else {
+                $confirmation = self::CONFIRMATION_SENT;
+            }
+        }
+
         $this->getModule('view')->render($response, 'users.account-workflow.html', [
-            'page_title' => _('Email validation'),
-            'state'      => $state,
-            'authPassed' => $authPassed,
-            'user'       => $user
+            'page_title'   => _('Email validation'),
+            'state'        => $state,
+            'authPassed'   => $authPassed,
+            'user'         => $user,
+            'confirmation' => $confirmation,
+            'token'        => $confirmation === self::CONFIRMATION_FORM ? $token : '',
         ]);
 
-        return $response;
+        //--- An account's state, its email: never in a shared cache
+        return $response->withHeader('Cache-Control', \Auth\CacheControl::PRIVATE_NO_STORE);
     }
 
     /**

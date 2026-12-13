@@ -21,6 +21,7 @@ Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
 
 ### Added
 - [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
+- [#251]: Account: an unconfirmed email at sign-in explained, with a Resend button; a confirmation link per email, single use, valid a week | enhancement, users, UX
 
 ### Changed
 - [#1385]: Users' administration: the newest registrations first in Awaiting activation and Auto-activated, to confirm | enhancement, users
@@ -1236,6 +1237,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1213]: https://github.com/wloche/smileagile/issues/1213
 [#1076]: https://github.com/wloche/smileagile/issues/1076
 [#1385]: https://github.com/wloche/smileagile/issues/1385
+[#251]: https://github.com/wloche/smileagile/issues/251
 [#1212]: https://github.com/wloche/smileagile/issues/1212
 [#1210]: https://github.com/wloche/smileagile/issues/1210
 [#1205]: https://github.com/wloche/smileagile/issues/1205

@@ -459,7 +459,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.activated-account.html.php:89
 #: /tmp/cache/i18n/layout.html.php:506 /tmp/cache/i18n/teams.html.php:242
 #: /tmp/cache/i18n/users.account-workflow.html.php:216
-#: /tmp/cache/i18n/users.account-workflow.html.php:272
+#: /tmp/cache/i18n/users.account-workflow.html.php:336
 #: /tmp/cache/i18n/users.reset-password.html.php:115
 msgid "Log in"
 msgstr ""
@@ -468,7 +468,7 @@ msgstr ""
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:50
 #: /tmp/cache/i18n/emails/users.forgotten-password.html.php:66
 #: /tmp/cache/i18n/emails/users.forgotten-password.txt.php:48
-#: src/classes/Users/ViewsController.php:76
+#: src/classes/Users/ViewsController.php:85
 msgid "Forgotten Password"
 msgstr ""
 
@@ -522,7 +522,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:341
 #: /tmp/cache/i18n/layout.html.php:482
 #: /tmp/cache/i18n/user.profile.html.php:139
-#: src/classes/Users/ViewsController.php:272
+#: src/classes/Users/ViewsController.php:301
 msgid "My Profile"
 msgstr ""
 
@@ -4425,7 +4425,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.auth.html.php:211
 #: /tmp/cache/i18n/users.forgotten-password.html.php:133
 #: /tmp/cache/i18n/users.reset-password.html.php:235
-#: /tmp/cache/i18n/users.sub-auth.html.php:140
+#: /tmp/cache/i18n/users.sub-auth.html.php:138
 msgid "Submit"
 msgstr ""
 
@@ -5278,8 +5278,8 @@ msgstr ""
 #: /tmp/cache/i18n/users.reset-password.html.php:190
 #: /tmp/cache/i18n/users.signup.html.php:206
 #: /tmp/cache/i18n/users.signup.html.php:214
-#: /tmp/cache/i18n/users.sub-auth.html.php:115
-#: /tmp/cache/i18n/users.sub-auth.html.php:123
+#: /tmp/cache/i18n/users.sub-auth.html.php:113
+#: /tmp/cache/i18n/users.sub-auth.html.php:121
 msgid "Password"
 msgstr ""
 
@@ -5485,8 +5485,8 @@ msgstr ""
 #: /tmp/cache/i18n/users.reset-password.html.php:162
 #: /tmp/cache/i18n/users.signup.html.php:146
 #: /tmp/cache/i18n/users.signup.html.php:186
-#: /tmp/cache/i18n/users.sub-auth.html.php:87
-#: /tmp/cache/i18n/users.sub-auth.html.php:95
+#: /tmp/cache/i18n/users.sub-auth.html.php:85
+#: /tmp/cache/i18n/users.sub-auth.html.php:93
 msgid "Email"
 msgstr ""
 
@@ -5813,7 +5813,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.account-workflow.html.php:105
 #: /tmp/cache/i18n/users.auth.html.php:95
-#: /tmp/cache/i18n/users.sub-auth.html.php:80
+#: /tmp/cache/i18n/users.sub-auth.html.php:78
 msgid "Your authentication has passed, congrats!"
 msgstr ""
 
@@ -5835,18 +5835,50 @@ msgid ""
 "The token you have is no longer valid. Please check the link from the email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:243
+#: /tmp/cache/i18n/users.account-workflow.html.php:250
+msgid "This link has expired or was already used: ask for a new one."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:257
+#, php-format
+msgid ""
+"Confirm your email: we sent a link to %s. Check your inbox, and your spam "
+"folder."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:269
+msgid "A new link is on its way: check your inbox."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:276
+msgid "A link was sent less than 5 minutes ago: ask again in a minute."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:279
+#, php-format
+msgid "A link was sent less than 5 minutes ago: ask again in %d minutes."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:284
+msgid "Sorry, the email couldn't be sent: try again in a few minutes."
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:295
+msgid "Resend the email"
+msgstr ""
+
+#: /tmp/cache/i18n/users.account-workflow.html.php:307
 msgid ""
 "The administrator will check your registration and proceed with the "
 "activation of your account."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:246
+#: /tmp/cache/i18n/users.account-workflow.html.php:310
 msgid ""
 "You'll receive an email shortly to inform you when your account is active."
 msgstr ""
 
-#: /tmp/cache/i18n/users.account-workflow.html.php:260
+#: /tmp/cache/i18n/users.account-workflow.html.php:324
 #, php-format
 msgid "Your account is already active. You can proceed and Log in: %s."
 msgstr ""
@@ -5855,7 +5887,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.forgotten-password.html.php:85
 #: /tmp/cache/i18n/users.reset-password.html.php:132
 #: /tmp/cache/i18n/users.signup.html.php:373
-#: /tmp/cache/i18n/users.sub-auth.html.php:70
+#: /tmp/cache/i18n/users.sub-auth.html.php:68
 msgid ""
 "Sorry, an error occurred. Please, contact your admin for some investigation "
 "and/or try in a few minutes!"
@@ -5863,7 +5895,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/users.auth.html.php:90
 #: /tmp/cache/i18n/users.reset-password.html.php:137
-#: /tmp/cache/i18n/users.sub-auth.html.php:75
+#: /tmp/cache/i18n/users.sub-auth.html.php:73
 msgid ""
 "Your credentials have failed: either your email or your password are "
 "incorrect. Please try again."
@@ -5896,7 +5928,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.forgotten-password.html.php:113
 #: /tmp/cache/i18n/users.reset-password.html.php:172
 #: /tmp/cache/i18n/users.signup.html.php:196
-#: /tmp/cache/i18n/users.sub-auth.html.php:105
+#: /tmp/cache/i18n/users.sub-auth.html.php:103
 msgid "The email is mandatory"
 msgstr ""
 
@@ -5904,14 +5936,14 @@ msgstr ""
 #: /tmp/cache/i18n/users.forgotten-password.html.php:117
 #: /tmp/cache/i18n/users.reset-password.html.php:168
 #: /tmp/cache/i18n/users.signup.html.php:192
-#: /tmp/cache/i18n/users.sub-auth.html.php:101
+#: /tmp/cache/i18n/users.sub-auth.html.php:99
 msgid "This email is invalid"
 msgstr ""
 
 #: /tmp/cache/i18n/users.auth.html.php:200
 #: /tmp/cache/i18n/users.reset-password.html.php:196
 #: /tmp/cache/i18n/users.signup.html.php:220
-#: /tmp/cache/i18n/users.sub-auth.html.php:129
+#: /tmp/cache/i18n/users.sub-auth.html.php:127
 msgid "The password is mandatory"
 msgstr ""
 
@@ -6466,7 +6498,7 @@ msgstr ""
 msgid "%s: Account has been activated"
 msgstr ""
 
-#: src/classes/Core/Message/EmailValidation.php:23
+#: src/classes/Core/Message/EmailValidation.php:38
 #, php-format
 msgid "%s: Email validation"
 msgstr ""
@@ -6557,22 +6589,22 @@ msgstr ""
 msgid "The sign in with %s failed, please try again."
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:57
+#: src/classes/Users/ViewsController.php:66
 msgid "Authentication"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:108
+#: src/classes/Users/ViewsController.php:117
 msgid "Reset Password"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:127
+#: src/classes/Users/ViewsController.php:136
 msgid "Signing up"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:173
+#: src/classes/Users/ViewsController.php:199
 msgid "Email validation"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:203
+#: src/classes/Users/ViewsController.php:232
 msgid "Users administration"
 msgstr ""
