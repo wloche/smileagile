@@ -34,6 +34,7 @@ Milestones: [V1.15.0](https://github.com/wloche/smileagile/milestone/102), [V1.1
 - [#1389]: Forms: an email ending in 4 letters or more (.info, .consulting) or with an apostrophe accepted | bug, users
 - [#1390]: Sign-up: its messages shown again, its fields no longer in error before any typing; an email that has an account leads to a new password or the sign-in | bug, UX, users
 - [#1388]: Forms: a new team, a new department, My Profile, the email confirmation and the password reset no longer in error before any typing; a field filled by a password manager accepted | bug, UX, users, teams, organization
+- [#1393]: Account: a Resend whose email fails keeps the previous confirmation link, and can be asked again at once | bug, users
 
 ### Security
 - [#251]: Account: an email confirmed from its mailbox only: a link per email, single use, valid a week, instead of the account's identifier; the identifiers given before no longer lead to the account after a sign-in. Also an unconfirmed email at sign-in explained, with a Resend button | enhancement, users, UX, security
