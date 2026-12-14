@@ -24,6 +24,7 @@ Milestones: [V1.15.0](https://github.com/wloche/smileagile/milestone/102), [V1.1
 
 ### Added
 - [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
+- [#1393]: Dev: the app's emails caught by a local inbox (Mailpit), none delivered, in the dev, CI and UAT stacks; the tests follow an email's link | enhancement, testing, DevOps
 
 ### Changed
 - [#1385]: Users' administration: the newest registrations first in Awaiting activation and Auto-activated, to confirm | enhancement, users
@@ -1182,10 +1183,11 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1393]: https://github.com/wloche/smileagile/issues/1393
 [#1391]: https://github.com/wloche/smileagile/issues/1391
-[#1388]: https://github.com/wloche/smileagile/issues/1388
 [#1390]: https://github.com/wloche/smileagile/issues/1390
 [#1389]: https://github.com/wloche/smileagile/issues/1389
+[#1388]: https://github.com/wloche/smileagile/issues/1388
 [#1385]: https://github.com/wloche/smileagile/issues/1385
 [#1379]: https://github.com/wloche/smileagile/issues/1379
 [#1375]: https://github.com/wloche/smileagile/issues/1375

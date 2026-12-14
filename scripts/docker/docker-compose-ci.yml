@@ -28,6 +28,10 @@ services:
       # database.sql's own, the dev one (docker-compose-dev.yml)
       - RDS_PASSWORD=MySDB4TH
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      # The emails to the mail catcher (Core\Settings::setMailServer()), read by the tests through its API
+      - SMTP_HOST=smileagile-mail-ci
+      - SMTP_PORT=1025
+      - MAILPIT_URL=http://smileagile-mail-ci:8025
     volumes:
       - ${ROOT_DIR:?the checked-out project}:/var/www/src
     # A fresh checkout readied as the dev stack's: logs/ (the app's log, the tests' coverage, the dev emails) and the
@@ -57,6 +61,14 @@ services:
     depends_on:
       smileagile-db-ci:
         condition: service_healthy
+      smileagile-mail-ci:
+        condition: service_started
+
+  # The mail catcher: the emails caught, none delivered; no port, the tests read them on the network
+  smileagile-mail-ci:
+    image: axllent/mailpit:v1.35
+    networks:
+      - smileagile-network-ci
 
 networks:
   smileagile-network-ci:

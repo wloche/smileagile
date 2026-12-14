@@ -15,7 +15,8 @@ Longer docs: `installation.md` (dev setup, tools), `aws-deployment.md` (producti
 - Deployed on AWS Elastic Beanstalk, RDS, CloudFront
 
 ## Commands (dev)
-The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`), the app on http://localhost:8080.
+The dev stack: `make dev` (containers `smileagile-web-dev`, `smileagile-db-dev`, `smileagile-mail-dev`), the app on
+http://localhost:8080, its emails caught by Mailpit (none delivered): http://localhost:8025.
 
 | What | Command |
 |-|-|

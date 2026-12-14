@@ -86,9 +86,9 @@ class Mail
      */
     public function send(): void
     {
-        //--- No SMTP credentials (f.e. in dev): not sent, without a connection to the SMTP server
-        if (empty($_SERVER['SMTP_USERNAME']) || empty($_SERVER['SMTP_PASSWORD'])) {
-            trigger_error('No SMTP credentials (SMTP_USERNAME, SMTP_PASSWORD): ' . $this->template . ' not sent', E_USER_WARNING);
+        //--- No SMTP credentials nor mail catcher: not sent, without a connection to the SMTP server
+        if (!Settings::hasMailCatcher() && (empty($_SERVER['SMTP_USERNAME']) || empty($_SERVER['SMTP_PASSWORD']))) {
+            trigger_error('No SMTP credentials (SMTP_USERNAME, SMTP_PASSWORD) nor SMTP_HOST: ' . $this->template . ' not sent', E_USER_WARNING);
             throw new Runtime('Message could not be sent');
         }
 

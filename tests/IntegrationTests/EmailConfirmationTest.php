@@ -123,6 +123,37 @@ final class EmailConfirmationTest extends IntegrationTest
     }
 
     /**
+     * The email sent (Resend), caught by the dev and CI stacks' Mailpit: its link confirms
+     */
+    #[Test]
+    public function theEmailsLinkConfirms(): void
+    {
+        $mailpit = (string) getenv('MAILPIT_URL');
+        if ($mailpit === '') {
+            $this->markTestSkipped('No mail catcher (MAILPIT_URL, the dev and CI stacks)');
+        }
+        $inbox = new Client(['base_uri' => $mailpit, 'http_errors' => false]);
+        $query = ['query' => ['query' => 'to:' . self::EMAIL]];
+        $inbox->delete('/api/v1/search', $query);
+
+        $this->assertSame(204, $this->resendFor($this->user->getUuid())->getStatusCode());
+
+        $found = json_decode((string) $inbox->get('/api/v1/search', $query)->getBody(), true);
+        $this->assertSame(1, $found['messages_count'] ?? null, 'One email caught');
+        $email = json_decode((string) $inbox->get('/api/v1/message/' . $found['messages'][0]['ID'])->getBody(), true);
+        $this->assertMatchesRegularExpression(
+            '#/views/users/account-workflow/' . $this->user->getUuid() . '\?token=([0-9a-f]{64})#',
+            $email['Text'],
+            'Its link'
+        );
+        preg_match('#\?token=([0-9a-f]{64})#', $email['Text'], $link);
+
+        $this->assertSame(204, self::confirm($link[1])->getStatusCode());
+        $this->assertTrue($this->isConfirmed());
+        $inbox->delete('/api/v1/search', $query);
+    }
+
+    /**
      * Resend: a new link (the previous one no longer valid), one every 5 minutes; the email confirmed, an unknown
      * account: refused
      */
