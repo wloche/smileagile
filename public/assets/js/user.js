@@ -11,12 +11,9 @@ class User {
             }
         );
         
-        $('.input[data-validate="require"]').on("keyup", function (event) {
-            const notEmpty = new User().toggleMandatoryElement($(this));
-            const handler = $(this).attr("data-handler");
-            if (handler) {
-                new User().toggleValidateElement($(this), handler);
-            }
+        //--- On input, not on a key released: a paste, an autofill checked too
+        $('.input[data-validate="require"]').on("input", function () {
+            new User().checkField($(this));
         });
 
         $("#button-submit").on("click",
@@ -96,9 +93,21 @@ class User {
         return data;
     }
 
+    /** A field: mandatory first, then its handler's check */
+    checkField(elt) {
+        const handler = elt.attr("data-handler");
+        if (this.toggleMandatoryElement(elt) && handler) {
+            this.toggleValidateElement(elt, handler);
+        }
+    }
+
+    /** The fields' values checked (a field filled without typing too), then the invalid ones marked, focused */
     isFormValid() {
-        //--- Removing any previously error marked
+        //--- Removing any previously error marked; the values checked
         $('#user .label.has-text-danger').removeClass("has-text-danger")
+        $('#user .input[data-validate="require"]').each(function () {
+            new User().checkField($(this));
+        });
 
         const count = $('#user .input.is-danger').length;
         if (count) {
@@ -168,6 +177,9 @@ class User {
      * @param button jQuery Its Save
      */
     submitSection(section, button) {
+        section.find('.input[data-validate="require"]').each(function () {
+            new User().checkField($(this));
+        });
         if (section.find(".input.is-danger").length) {
             section.find(".input.is-danger").first().trigger("focus");
             return;
@@ -356,9 +368,6 @@ class User {
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
 
-        $('.input[data-validate="require"]').each(function (index) {
-            new User().toggleMandatoryElement($(this), false);
-        });
         $(".notification.is-hidden").hide().removeClass("is-hidden");
     }
 

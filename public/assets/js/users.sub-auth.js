@@ -5,12 +5,9 @@
  */
 class UsersSubAuth {
     init(url, callbackDone) {
-        $('.input[data-validate="require"]').on("keyup", function (event) {
-            const notEmpty = new UsersSubAuth().toggleMandatoryElement($(this));
-            const handler = $(this).attr("data-handler");
-            if (handler) {
-                new UsersSubAuth().toggleValidateElement($(this), handler);
-            }
+        //--- On input, not on a key released: a paste, an autofill checked too
+        $('.input[data-validate="require"]').on("input", function () {
+            new UsersSubAuth().checkField($(this));
         });
 
         $("#button-submit").on("click",
@@ -30,9 +27,21 @@ class UsersSubAuth {
         return o;
     }
 
+    /** A field: mandatory first, then its handler's check */
+    checkField(elt) {
+        const handler = elt.attr("data-handler");
+        if (this.toggleMandatoryElement(elt) && handler) {
+            this.toggleValidateElement(elt, handler);
+        }
+    }
+
+    /** The fields' values checked (a field filled without typing too), then the invalid ones marked, focused */
     isFormValid() {
-        //--- Removing any previously error marked
+        //--- Removing any previously error marked; the values checked
         $('#user .label.has-text-danger').removeClass("has-text-danger")
+        $('#user .input[data-validate="require"]').each(function () {
+            new UsersSubAuth().checkField($(this));
+        });
 
         const count = $('#user .input.is-danger').length;
         if (count) {
@@ -99,9 +108,6 @@ class UsersSubAuth {
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
 
-        $('.input[data-validate="require"]').each(function (index) {
-            new UsersSubAuth().toggleMandatoryElement($(this), false);
-        });
         $(".notification.is-hidden").hide().removeClass("is-hidden");
     }
 

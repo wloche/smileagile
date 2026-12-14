@@ -7,7 +7,8 @@ class Team {
     submit() {
         this.resetForm();
 
-        if (!new FormValidation().isFormValid()) {
+        //--- The values checked (the form isn't at load), the invalid ones marked
+        if (!new FormValidation().validate()) {
             return;
         }
 
