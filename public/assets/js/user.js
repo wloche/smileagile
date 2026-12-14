@@ -362,16 +362,11 @@ class User {
         $(".notification.is-hidden").hide().removeClass("is-hidden");
     }
 
-    // https://www.w3resource.com/javascript/form/email-validation.php
-    isValidEmail(email) {
-        return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
-    }
-
     toggleValidateElement(elt, handler) {
         let bl = true;
         switch (handler) {
             case 'email':
-                bl = this.isValidEmail(elt.val());
+                bl = Main.isValidEmail(elt.val());
                 break;
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();

@@ -92,11 +92,6 @@ class FormValidation
         return invalid.length === 0;
     }
 
-    // https://www.w3resource.com/javascript/form/email-validation.php
-    isValidEmail(email) {
-        return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
-    }
-
     isValidImageFilename(filename) {
         return (/^([%a-zA-Z0-9\.\-_ ]+)\.((png)|(svg))$/.test(filename));
     }
@@ -105,7 +100,7 @@ class FormValidation
         let bl = true;
         switch (handler) {
             case 'email':
-                bl = this.isValidEmail(elt.val());
+                bl = Main.isValidEmail(elt.val());
                 break;
             case 'imageFilename':
                 bl = this.isValidImageFilename(elt.val());

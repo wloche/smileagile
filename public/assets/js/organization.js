@@ -145,11 +145,6 @@ class Organization {
         $(".notification.is-hidden").hide().removeClass("is-hidden");
     }
 
-    // https://www.w3resource.com/javascript/form/email-validation.php
-    isValidEmail(email) {
-        return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
-    }
-
     // Its extension only, as the API checks it (any letter before: the download cleans the name); empty, a PNG
     isValidImageFilename(filename) {
         const name = filename.trim();
@@ -160,7 +155,7 @@ class Organization {
         let bl = true;
         switch (handler) {
             case 'email':
-                bl = this.isValidEmail(elt.val());
+                bl = Main.isValidEmail(elt.val());
                 break;
             case 'imageFilename':
                 bl = this.isValidImageFilename(elt.val());

@@ -8,6 +8,14 @@ class Main {
     /** The app's languages, the footer's links (hreflang) to a profile's (Users\Entity::LANGUAGES) */
     static LANGUAGES = { en: "en-US", fr: "fr-FR" };
 
+    /**
+     * An email's shape, for the forms: a name, an @, a domain with a dot and an ending of 2 characters or more (.info,
+     * .consulting); loose on purpose, the server judges (FILTER_VALIDATE_EMAIL)
+     */
+    static isValidEmail(email) {
+        return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(email);
+    }
+
     logout() {
         let jqxhr = $.ajax({
             url: "/api/users/auth",

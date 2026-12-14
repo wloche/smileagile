@@ -175,8 +175,13 @@ company's Google Workspace account, or a provider's from an AI assistant's conne
             <div id="submitted-error" class="notification is-danger is-hidden">
                 {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
             </div>
-            <div id="submitted-error-409" class="notification is-danger is-hidden">
-                {% trans "This email is already used. Please, go back and use another one. Then submit again." %}
+            {#- An account with this email: most likely forgotten, its password too #}
+            <div id="submitted-error-409" class="notification is-warning is-hidden">
+                <p>{% trans "You already have an account with this email. Forgot your password? Get a new one by email, or sign in." %}</p>
+                <div class="buttons is-centered mt-3">
+                    <a class="button is-primary" href="{{ url_for('users.forgotten-password') }}">{% trans "Get a new password" %}</a>
+                    <a class="button is-white" href="{{ url_for('users.login') }}">{% trans "Sign in" %}</a>
+                </div>
             </div>
             <div id="submitted-complete" class="notification is-success is-hidden">
                 <p class="is-info">{% trans "Once your email is confirmed, the administrator will proceed with your account." %}</p>

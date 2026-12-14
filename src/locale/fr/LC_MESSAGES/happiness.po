@@ -2445,11 +2445,6 @@ msgid ""
 "instructions to confirm your email."
 msgstr "Quand tu cliques sur « S'inscrire », un courriel t'est envoyé peu après : suis ses instructions pour confirmer ton adresse."
 
-#: /tmp/cache/i18n/users.signup.html.php:351
-msgid ""
-"This email is already used. Please, go back and use another one. Then submit again."
-msgstr "Ce courriel est déjà utilisé. Reviens en arrière pour en saisir un autre, puis valide à nouveau."
-
 #: /tmp/cache/i18n/users.signup.html.php:357
 msgid "Once your email is confirmed, the administrator will proceed with your account."
 msgstr "Une fois ton courriel confirmé, l'administrateur activera ton compte."
@@ -6055,3 +6050,12 @@ msgstr "Désolé, le courriel n'a pas pu partir : réessaie dans quelques minute
 
 msgid "Resend the email"
 msgstr "Renvoyer le courriel"
+
+msgid "You already have an account with this email. Forgot your password? Get a new one by email, or sign in."
+msgstr "Tu as déjà un compte avec ce courriel. Mot de passe oublié ? Demandes-en un nouveau par courriel, ou connecte-toi."
+
+msgid "Get a new password"
+msgstr "Obtenir un nouveau mot de passe"
+
+msgid "Sign in"
+msgstr "Se connecter"

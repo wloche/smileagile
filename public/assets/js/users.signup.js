@@ -31,6 +31,7 @@ class UsersSignup {
     }
 
     submit() {
+        this.resetNotifications();
         this.disableButtons();
         const data = this.serializedArrayToObject($("#user").serializeArray());
 
@@ -71,8 +72,9 @@ class UsersSignup {
         $("#button-submit").prop('disabled', false);
     }
 
+    /** The submit's messages hidden, Bulma's is-hidden (!important) swapped for an inline style: .show() works */
     resetNotifications() {
-        $(".notification").hide().removeClass("is-hidden");
+        $("#submitted-error, #submitted-error-409, #submitted-complete").hide().removeClass("is-hidden");
     }
 
     resetForm() {
@@ -84,16 +86,11 @@ class UsersSignup {
         });
     }
 
-    // https://www.w3resource.com/javascript/form/email-validation.php
-    isValidEmail(email) {
-        return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
-    }
-
     toggleValidateElement(elt, handler) {
         let bl = true;
         switch (handler) {
             case 'email':
-                bl = this.isValidEmail(elt.val());
+                bl = Main.isValidEmail(elt.val());
                 break;
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();
@@ -165,14 +162,6 @@ class UsersSignupSteps {
         }
         return [];
     }
-    onShowStep(step_id) {
-        // console.log("onShowStep(): " + step_id);
-        if (step_id == 3) {
-            new UsersSignup().resetNotifications()
-            //--- Too late to go back!
-            // $('a[data-nav="previous"]').attr("disabled", "disabled");
-        }
-    }
     onFinishSteps(step_id) {
         //--- Can no longer go back!
         // console.log("onFinishSteps: " + step_id);
@@ -191,7 +180,6 @@ window.addEventListener('load', function () {
         ".steps",
         {
             beforeNext: function (current_id) { return new UsersSignupSteps().beforeNextStep(current_id)},
-            onShow:     function (current_id) { return new UsersSignupSteps().onShowStep(current_id)},
             onFinish:   function (current_id) { return new UsersSignupSteps().onFinishSteps(current_id)},
             // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }
