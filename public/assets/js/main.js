@@ -16,6 +16,21 @@ class Main {
         return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(email);
     }
 
+    /**
+     * A wait's notification shown, from a Retry-After's seconds: its .wait-one text ("a minute"), or its .wait-many
+     * one, its %d the minutes left, rounded up (its pattern kept)
+     */
+    static showWait(notification, seconds) {
+        const minutes = Math.max(1, Math.ceil((seconds || 0) / 60));
+        const many = notification.find(".wait-many");
+        if (many.attr("data-pattern") === undefined) {
+            many.attr("data-pattern", many.text());
+        }
+        notification.find(".wait-one").toggleClass("is-hidden", minutes !== 1);
+        many.text(many.attr("data-pattern").replace("%d", String(minutes))).toggleClass("is-hidden", minutes === 1);
+        notification.removeClass("is-hidden").show();
+    }
+
     logout() {
         let jqxhr = $.ajax({
             url: "/api/users/auth",

@@ -17,16 +17,6 @@ window.addEventListener('load', function () {
         });
     }
 
-    //--- Too soon: the minutes left, rounded up (the pattern kept, its text replaced)
-    const many = $("#resend-wait-many");
-    const pattern = many.text();
-    function showWait(seconds) {
-        const minutes = Math.max(1, Math.ceil((seconds || 0) / 60));
-        $("#resend-wait-one").toggleClass("is-hidden", minutes !== 1);
-        many.text(pattern.replace("%d", String(minutes))).toggleClass("is-hidden", minutes === 1);
-        $("#resend-wait").removeClass("is-hidden");
-    }
-
     //--- The email again: a new link, one every few minutes
     $("#button-resend").on("click", function () {
         const button = $(this);
@@ -47,7 +37,8 @@ window.addEventListener('load', function () {
                 return;
             }
             if (jqXHR.status === 429) {
-                showWait(parseInt(jqXHR.getResponseHeader("Retry-After"), 10));
+                //--- Too soon: the minutes left
+                Main.showWait($("#resend-wait"), parseInt(jqXHR.getResponseHeader("Retry-After"), 10));
                 return;
             }
             $("#resend-error").removeClass("is-hidden");

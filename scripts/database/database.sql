@@ -15,6 +15,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'thUser'@'%';
 USE `team_happiness` ;
 
 /* DROP THEM ALL */
+DROP TABLE IF EXISTS `team_happiness`.`auth_attempt`;
 DROP TABLE IF EXISTS `team_happiness`.`user_daily_count`;
 DROP TABLE IF EXISTS `team_happiness`.`user_identity`;
 DROP TABLE IF EXISTS `team_happiness`.`mcp_access_log`;
@@ -50,7 +51,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '31');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '32');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -399,6 +400,19 @@ CREATE TABLE `team_happiness`.`email_confirmation` (
 
                                               constraint email_confirmation_user_FK
                                                   FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`auth_attempt` (
+                                              `attempt_id` BIGINT NOT NULL AUTO_INCREMENT,
+                                              `kind` ENUM('sign-in', 'reset') NOT NULL, -- a failed sign-in, a forgotten password's email
+                                              `account_hash` CHAR(64) NOT NULL, -- the email's HMAC: an address tried not stored readable
+                                              `ip` VARCHAR(45) NULL,
+                                              `created_on` DATETIME NOT NULL DEFAULT NOW(), -- kept a day (Users\SignInAttempts)
+
+                                              PRIMARY KEY (`attempt_id`),
+                                              INDEX `auth_attempt_account_IDX` (`kind`, `account_hash`, `created_on`),
+                                              INDEX `auth_attempt_ip_IDX` (`kind`, `ip`, `created_on`),
+                                              INDEX `auth_attempt_created_IDX` (`created_on`)
 );
 
 /* INSERT Initial User*/

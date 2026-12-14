@@ -123,6 +123,11 @@ class Error
             $response->getBody()->write($json);
         }
 
+        //--- A limit's wait (f.e. the sign-in's failed attempts)
+        if ($exception instanceof \Core\Exception\TooManyRequests && $exception->getRetryAfter() > 0) {
+            $response = $response->withHeader('Retry-After', (string) $exception->getRetryAfter());
+        }
+
         return $response->withStatus($code)
             ->withHeader('Content-Type', 'application/json');
     }

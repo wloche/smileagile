@@ -15,6 +15,11 @@ Authentication page
 <div id="submitted-error-404" class="notification is-danger">
     {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
 </div>
+<div id="submitted-error-429" class="notification is-warning is-hidden">
+    {#- Too many failed attempts: one shown by the script, the minutes from the answer's Retry-After #}
+    <span class="wait-one is-hidden">{% trans "Too many failed attempts: try again in a minute." %}</span>
+    <span class="wait-many is-hidden">{% trans "Too many failed attempts: try again in %d minutes." %}</span>
+</div>
 <div id="submitted-complete" class="notification is-success">
     {% trans "Your authentication has passed, congrats!" %}
 </div>

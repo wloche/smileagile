@@ -6059,3 +6059,13 @@ msgstr "Obtenir un nouveau mot de passe"
 
 msgid "Sign in"
 msgstr "Se connecter"
+
+msgid "Too many failed attempts: try again in a minute."
+msgstr "Trop de tentatives échouées : réessaie dans une minute."
+
+#, php-format
+msgid "Too many failed attempts: try again in %d minutes."
+msgstr "Trop de tentatives échouées : réessaie dans %d minutes."
+
+msgid "A failed sign-in and a forgotten password's email: the IP address and a fingerprint of the email (not readable), one day, to limit password guessing."
+msgstr "Une connexion échouée et le courriel d'un mot de passe oublié : l'adresse IP et une empreinte du courriel (illisible), un jour, pour limiter les essais de mots de passe."

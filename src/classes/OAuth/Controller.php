@@ -158,7 +158,7 @@ class Controller extends \Core\Controller
         $name = mb_substr($name !== '' ? $name : 'MCP client', 0, self::MAX_NAME_LENGTH);
 
         //--- The limit per IP; Anthropic's range shared by all of Claude's users: its own limit, for the whole range
-        $ip = self::clientIp($request);
+        $ip = \Core\Request::clientIp($request);
         $clients = new Repositories\ClientRepository($this->getModule('db'), $ip);
         //--- The clients never used, first (some clients register at every session)
         $clients->deleteUnused();
@@ -203,7 +203,7 @@ class Controller extends \Core\Controller
     {
         $db = $this->getModule('db');
         $redirectUri = $request->getQueryParams()['redirect_uri'] ?? null;
-        $server = Server::authorization($db, \Core\Request::baseUrl($request), self::clientIp($request), is_string($redirectUri) ? $redirectUri : null);
+        $server = Server::authorization($db, \Core\Request::baseUrl($request), \Core\Request::clientIp($request), is_string($redirectUri) ? $redirectUri : null);
         $request = self::withKnownScopes($request);
         $query = self::canonicalQuery($request);
 
@@ -300,7 +300,7 @@ class Controller extends \Core\Controller
         }
 
         try {
-            $response = Server::authorization($this->getModule('db'), \Core\Request::baseUrl($request), self::clientIp($request))->respondToAccessTokenRequest($request, $response);
+            $response = Server::authorization($this->getModule('db'), \Core\Request::baseUrl($request), \Core\Request::clientIp($request))->respondToAccessTokenRequest($request, $response);
         } catch (OAuthServerException $e) {
             $response = $e->generateHttpResponse($response);
         }
@@ -507,21 +507,6 @@ class Controller extends \Core\Controller
         $registered = (array) $authRequest->getClient()->getRedirectUri();
 
         return (string) ($authRequest->getRedirectUri() ?? $registered[0] ?? '');
-    }
-
-    /**
-     * The client's IP, for the registration rate limit: the last X-Forwarded-For hop (added by the load balancer)
-     *
-     * @param Request $request
-     *
-     * @return string|null
-     */
-    private static function clientIp(Request $request): ?string
-    {
-        $forwarded = array_filter(array_map('trim', explode(',', $request->getHeaderLine('X-Forwarded-For'))));
-        $ip = $forwarded ? end($forwarded) : ($request->getServerParams()['REMOTE_ADDR'] ?? null);
-
-        return $ip === null ? null : substr($ip, 0, 45);
     }
 
     /**
