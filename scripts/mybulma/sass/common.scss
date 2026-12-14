@@ -340,8 +340,10 @@ html:has(.docs-nav) {
   height: auto;
   border-radius: var(--bulma-radius-large);
 }
+/* The emails' width (their width attribute, 680), not auto: a lazy image keeps its place before it loads (an anchor's
+   jump, f.e. #add-team, lands right) */
 .docs-figure.is-narrow img {
-  width: auto;
+  width: 680px;
   max-width: 100%;
   margin: 0 auto;
 }

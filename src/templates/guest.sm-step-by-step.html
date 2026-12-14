@@ -102,6 +102,15 @@ The Scrum Master's guide, step by step: from signing up to the results, then goi
         <section class="box docs-section" id="add-team">
             <h2 class="title is-3"><span class="docs-step">2</span> {{ step_team|trim }}</h2>
             <p>{% trans "In My teams, click New team. Name it, then choose how its surveys are named and worded." %}</p>
+            {#- Signed in: straight to it (the page then not cached, as its menu: Auth\AclMiddleware) -#}
+            {% if isLogged() %}
+            <p>
+                <a class="button is-primary" href="/views/teams/new">
+                    <span class="icon"><i class="fas fa-plus" aria-hidden="true"></i></span>
+                    <span>{{ step_team|trim }}</span>
+                </a>
+            </p>
+            {% endif %}
             {% set alt %}{% trans "A new team's settings" %}{% endset %}
             {{ docs.shot('team', [819, 833], alt|trim, shots_language) }}
             <p>

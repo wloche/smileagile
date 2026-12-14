@@ -248,7 +248,7 @@ List the teams
             {% else %}
             <a href="/views/teams/new" class="button is-primary new-team">{% trans "New team" %}</a>
             {% endif %}
-            <a class="button is-white" href="{{ url_for('guest.smStepByStep') }}">
+            <a class="button is-white" href="{{ url_for('guest.smStepByStep') }}#add-team">
                 <span class="icon"><i class="fas fa-shoe-prints" aria-hidden="true"></i></span>
                 <span>{% trans "Scrum Master: Step by step" %}</span>
             </a>

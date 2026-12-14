@@ -137,7 +137,15 @@ class SocialLoginTest extends IntegrationTest
         //--- No team yet: the welcome, the guide, the documentation
         $teams = (string) self::guest()->get('/views/teams', ['headers' => ['Cookie' => 'token=' . $token]])->getBody();
         $this->assertStringContainsString('Welcome to SmileAgile!', $teams);
-        $this->assertStringContainsString('href="/views/guest/documentation/ScrumMaster-StepByStep"', $teams);
+        $this->assertStringContainsString('href="/views/guest/documentation/ScrumMaster-StepByStep#add-team"', $teams, 'The guide at its next step');
+        //--- The guide's step: signed in, straight to the new team; signed out, no such button
+        $step = '#<section class="box docs-section" id="add-team">.*?href="/views/teams/new".*?</section>#s';
+        $guide = self::guest()->get('/views/guest/documentation/ScrumMaster-StepByStep', ['headers' => ['Cookie' => 'token=' . $token]]);
+        $this->assertMatchesRegularExpression($step, (string) $guide->getBody(), 'Signed in: step 2 links to the new team');
+        $this->assertStringContainsString('no-store', $guide->getHeaderLine('Cache-Control'), 'Signed in: not cached');
+        $guide = self::guest()->get('/views/guest/documentation/ScrumMaster-StepByStep');
+        $this->assertDoesNotMatchRegularExpression($step, (string) $guide->getBody(), 'Signed out: no button');
+        $this->assertStringContainsString('Cookie', $guide->getHeaderLine('Vary'), 'Signed out: cached apart');
         $this->assertStringContainsString('href="/views/guest/documentation"', $teams);
 
         //--- The workflow page, its address an old one (a new uuid at the sign-in): signed in, My teams; signed out,
