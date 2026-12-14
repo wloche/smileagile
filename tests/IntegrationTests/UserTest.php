@@ -522,6 +522,8 @@ class UserTest extends IntegrationTest
     public function successfulAuth(Entity $user): void
     {
         $this->unsetUserId();
+        $mapper = new \Users\Mapper(Env::getDb());
+        $before = $mapper->getById($user->getId());
 
         $client = $this->getHttp();
         try {
@@ -548,6 +550,14 @@ class UserTest extends IntegrationTest
         $teams = (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]))
             ->get('/views/teams', ['headers' => ['Cookie' => 'token=' . $client->getCookieJar()->getCookieByName('token')->getValue()]]);
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $teams->getStatusCode(), 'Its teams page opens: it has a role. ' . $teams->getHeaderLine('Location'));
+
+        //--- A new uuid: an address given before no longer leads to the account
+        $after = $mapper->getById($user->getId());
+        $this->assertNotSame($before->getUuid(), $after->getUuid(), 'A new uuid at the sign-in');
+        $this->assertSame($before->getUpdatedOn(), $after->getUpdatedOn(), 'updated_on kept');
+        $reset = (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))
+            ->post('/api/users/reset-password/' . $before->getUuid(), ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'password_confirm' => self::PASSWORD]]);
+        $this->assertSame(StatusCodeInterface::STATUS_UNAUTHORIZED, $reset->getStatusCode(), 'An address given before: unknown');
 
         $this->resetUserId();
     }

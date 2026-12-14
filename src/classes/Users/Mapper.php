@@ -317,7 +317,8 @@ class Mapper extends \Core\Mapper
     }
 
     /**
-     * Update connected_on
+     * Update connected_on, at a sign-in, with a new uuid: the addresses given before (the emails' links, the account
+     * workflow page's) no longer lead to the account; updated_on kept
      *
      * @param Entity $user
      * @return Entity
@@ -330,11 +331,11 @@ class Mapper extends \Core\Mapper
     {
 
         $sql = 'update user
-            set connected_on = now()
+            set connected_on = now(), uuid = :uuid
             where user_id = :user_id';
 
         $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute(['user_id' => $user->getUserId()]);
+        $result = $stmt->execute(['user_id' => $user->getUserId(), 'uuid' => $user->resetUuid()->getUuid()]);
 
         if (!$result) {
             trigger_error(__METHOD__ . "({$user->getUserId()}): " . implode(' ', $stmt->errorInfo()), E_USER_WARNING);

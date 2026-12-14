@@ -164,13 +164,15 @@ class ViewsController extends \Core\Controller\Views
 
         $authPassed = \Core\Request::getQueryParam($request, 'auth-passed', \Core\Request::TYPE_BOOL, false);
 
+        //--- Someone signed in, the account active or the address an old one (a new uuid at each sign-in): nothing left
+        //--- to do here, My teams
+        if (($user === null || $user->getIsActive()) && \Auth\Jwt::loggedUserId($request) !== null) {
+            return $response->withHeader('Location', \SocialLogin\ViewsController::LANDING)->withStatus(302);
+        }
+
         if ($user === null) {
             $state = self::ACCOUNT_NOT_CREATED;
         } else if ($user->getIsActive()) {
-            //--- Active, and someone signed in: nothing left to do here ("already active, log in"), My teams
-            if (\Auth\Jwt::loggedUserId($request) !== null) {
-                return $response->withHeader('Location', \SocialLogin\ViewsController::LANDING)->withStatus(302);
-            }
             $state = self::ACCOUNT_ACTIVE;
         } elseif ($user->getIsEmailValidated()) {
             $state = self::ACCOUNT_EMAIL_VALIDATED;

@@ -40,7 +40,7 @@ class Env
     private const string _PROD = 'prod';
 
     /** _DEV, _UAT, _PROD */
-    private const string DEPLOYED_ENV = self::_PROD;
+    private const string DEPLOYED_ENV = self::_DEV;
 
     /**
      * Is-it a dev instance?

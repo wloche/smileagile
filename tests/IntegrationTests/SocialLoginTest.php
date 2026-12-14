@@ -140,7 +140,9 @@ class SocialLoginTest extends IntegrationTest
         $this->assertStringContainsString('href="/views/guest/documentation/ScrumMaster-StepByStep"', $teams);
         $this->assertStringContainsString('href="/views/guest/documentation"', $teams);
 
-        //--- The workflow page: signed in, My teams; signed out, "already active"
+        //--- The workflow page, its address an old one (a new uuid at the sign-in): signed in, My teams; signed out,
+        //--- no longer valid
+        $this->assertNotSame($user['uuid'], self::user($email)['uuid'], 'A new uuid at the sign-in');
         $response = self::guest()->get($workflow, ['headers' => ['Cookie' => 'token=' . $token], 'allow_redirects' => false]);
         $this->assertEquals(302, $response->getStatusCode());
         $this->assertEquals('/views/teams', $response->getHeaderLine('Location'));
