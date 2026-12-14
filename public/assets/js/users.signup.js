@@ -77,12 +77,23 @@ class UsersSignup {
         $("#submitted-error, #submitted-error-409, #submitted-complete").hide().removeClass("is-hidden");
     }
 
+    /** The helps hidden, the fields neutral: an empty field marked once typed in, or at Next (checkStep()) */
     resetForm() {
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
+    }
 
-        $('.input[data-validate="require"]').each(function (index) {
-            new UsersSignup().toggleMandatoryElement($(this), false);
+    /**
+     * A step's fields checked, as at their typing (a field never typed in, f.e. empty or filled by the browser):
+     * mandatory first, then the handler's check
+     */
+    checkStep(stepElt) {
+        stepElt.find('.input[data-validate="require"]').each(function () {
+            const signup = new UsersSignup();
+            const handler = $(this).attr("data-handler");
+            if (signup.toggleMandatoryElement($(this)) && handler) {
+                signup.toggleValidateElement($(this), handler);
+            }
         });
     }
 
@@ -140,8 +151,9 @@ class UsersSignup {
 class UsersSignupSteps {
     beforeNextStep(step_id) {
         // console.log("beforeNextStep(): " + step_id);
-        //--- Removing any previously error marked
+        //--- Removing any previously error marked; the step's fields checked
         $('div.step-content[content-step-id="' + step_id + '"] .label.has-text-danger').removeClass("has-text-danger")
+        new UsersSignup().checkStep($('div.step-content[content-step-id="' + step_id + '"]'));
 
         const count = $('div.step-content[content-step-id="' + step_id + '"] .input.is-danger').length;
         if (count) {
