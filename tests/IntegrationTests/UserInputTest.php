@@ -115,6 +115,78 @@ class UserInputTest extends IntegrationTest
     }
 
     /**
+     * Sign ups with an email not one
+     *
+     * @return array
+     */
+    public static function invalidEmailsProvider(): array
+    {
+        return [
+            'no email'     => [null],
+            'a list'       => [['unittest-input-list@example.com']],
+            'no domain'    => ['unittest-input-nodomain@'],
+            'no dot'       => ['unittest-input-nodot@example'],
+            'a space'      => ['unittest-input space@example.com'],
+        ];
+    }
+
+    /**
+     * A sign up without a valid email: refused (400), no account
+     *
+     * @param mixed $email
+     */
+    #[Test]
+    #[DataProvider('invalidEmailsProvider')]
+    public function signUpWithoutValidEmail(mixed $email): void
+    {
+        $response = $this->getHttp()->post('/api/users', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => ['email' => $email, 'password' => self::PASSWORD, 'firstname' => 'Unit', 'lastname' => 'INPUT'],
+        ]);
+        $this->assertEquals(StatusCodeInterface::STATUS_BAD_REQUEST, $response->getStatusCode());
+        $this->assertStringContainsString('email', (string) $response->getBody());
+        if (is_string($email)) {
+            $this->assertNull(self::saved($email), 'An account saved anyway');
+        }
+    }
+
+    /**
+     * Sign ups with an email the forms used to refuse: a long domain ending, an apostrophe
+     *
+     * @return array
+     */
+    public static function unusualEmailsProvider(): array
+    {
+        return [
+            'a long ending' => ['unittest-input@example.consulting'],
+            'an apostrophe' => ["unittest-input.o'brien@example.info"],
+        ];
+    }
+
+    /**
+     * A sign up with such an email: created (201); deleted after
+     *
+     * @param string $email
+     */
+    #[Test]
+    #[DataProvider('unusualEmailsProvider')]
+    public function signUpUnusualEmail(string $email): void
+    {
+        $response = $this->getHttp()->post('/api/users', [
+            'headers' => ['Content-Type' => 'application/json'],
+            'http_errors' => false,
+            'json' => ['email' => $email, 'password' => self::PASSWORD, 'firstname' => 'Unit', 'lastname' => 'INPUT'],
+        ]);
+        $saved = self::saved($email);
+        if ($saved !== null) {
+            (new \Users\Deletion(Env::getDb()))->delete((new \Users\Mapper(Env::getDb()))->getById((int) $saved['user_id']));
+        }
+        $this->assertEquals(StatusCodeInterface::STATUS_CREATED, $response->getStatusCode(), (string) $response->getBody());
+        $this->assertNotNull($saved, 'Saved');
+    }
+
+    /**
      * A sign in with a password not a text: as wrong credentials (404)
      *
      * @param array $user

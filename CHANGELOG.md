@@ -26,6 +26,10 @@ Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
 ### Changed
 - [#1385]: Users' administration: the newest registrations first in Awaiting activation and Auto-activated, to confirm | enhancement, users
 
+### Fixed
+- [#1389]: Forms: an email ending in 4 letters or more (.info, .consulting) or with an apostrophe accepted | bug, users
+- [#1390]: Sign-up: its messages shown again, its fields no longer in error before any typing; an email that has an account leads to a new password or the sign-in | bug, UX, users
+
 ## [1.14.x] - 2026-12-11
 Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101)
 > - Antigravity: SmileAgile's plugin installed from GitHub in one command
@@ -1238,6 +1242,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1076]: https://github.com/wloche/smileagile/issues/1076
 [#1385]: https://github.com/wloche/smileagile/issues/1385
 [#251]: https://github.com/wloche/smileagile/issues/251
+[#1389]: https://github.com/wloche/smileagile/issues/1389
+[#1390]: https://github.com/wloche/smileagile/issues/1390
 [#1212]: https://github.com/wloche/smileagile/issues/1212
 [#1210]: https://github.com/wloche/smileagile/issues/1210
 [#1205]: https://github.com/wloche/smileagile/issues/1205

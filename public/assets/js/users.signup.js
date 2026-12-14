@@ -13,6 +13,14 @@ class UsersSignup {
             }
         });
 
+        //--- Another email typed: the account's message gone, Sign Up (its intro, its terms) back
+        $("#email").on("input", function () {
+            if ($("#submitted-error-409").css("display") !== "none") {
+                $("#submitted-error-409").hide();
+                $("#button-submit, #signup-intro, #terms-acceptance").show();
+            }
+        });
+
         $("#button-submit").on("click",
             function () {
                 new UsersSignup().submit();
@@ -31,6 +39,7 @@ class UsersSignup {
     }
 
     submit() {
+        this.resetNotifications();
         this.disableButtons();
         const data = this.serializedArrayToObject($("#user").serializeArray());
 
@@ -43,7 +52,9 @@ class UsersSignup {
             new UsersSignup().submitted(jqXHR);
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
+                //--- Its own buttons the way out (a new password, the sign in): no Sign Up (its intro, its terms) with this email
                 $("#submitted-error-409").show();
+                $("#button-submit, #signup-intro, #terms-acceptance").hide();
             } else {
                 $("#submitted-error").show();
             }
@@ -71,29 +82,36 @@ class UsersSignup {
         $("#button-submit").prop('disabled', false);
     }
 
+    /** The submit's messages hidden, Bulma's is-hidden (!important) swapped for an inline style: .show() works */
     resetNotifications() {
-        $(".notification").hide().removeClass("is-hidden");
+        $("#submitted-error, #submitted-error-409, #submitted-complete").hide().removeClass("is-hidden");
     }
 
+    /** The helps hidden, the fields neutral: an empty field marked once typed in, or at Next (checkStep()) */
     resetForm() {
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
-
-        $('.input[data-validate="require"]').each(function (index) {
-            new UsersSignup().toggleMandatoryElement($(this), false);
-        });
     }
 
-    // https://www.w3resource.com/javascript/form/email-validation.php
-    isValidEmail(email) {
-        return (/^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(email));
+    /**
+     * A step's fields checked, as at their typing (a field never typed in, f.e. empty or filled by the browser):
+     * mandatory first, then the handler's check
+     */
+    checkStep(stepElt) {
+        stepElt.find('.input[data-validate="require"]').each(function () {
+            const signup = new UsersSignup();
+            const handler = $(this).attr("data-handler");
+            if (signup.toggleMandatoryElement($(this)) && handler) {
+                signup.toggleValidateElement($(this), handler);
+            }
+        });
     }
 
     toggleValidateElement(elt, handler) {
         let bl = true;
         switch (handler) {
             case 'email':
-                bl = this.isValidEmail(elt.val());
+                bl = Main.isValidEmail(elt.val());
                 break;
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();
@@ -143,8 +161,9 @@ class UsersSignup {
 class UsersSignupSteps {
     beforeNextStep(step_id) {
         // console.log("beforeNextStep(): " + step_id);
-        //--- Removing any previously error marked
+        //--- Removing any previously error marked; the step's fields checked
         $('div.step-content[content-step-id="' + step_id + '"] .label.has-text-danger').removeClass("has-text-danger")
+        new UsersSignup().checkStep($('div.step-content[content-step-id="' + step_id + '"]'));
 
         const count = $('div.step-content[content-step-id="' + step_id + '"] .input.is-danger').length;
         if (count) {
@@ -165,14 +184,6 @@ class UsersSignupSteps {
         }
         return [];
     }
-    onShowStep(step_id) {
-        // console.log("onShowStep(): " + step_id);
-        if (step_id == 3) {
-            new UsersSignup().resetNotifications()
-            //--- Too late to go back!
-            // $('a[data-nav="previous"]').attr("disabled", "disabled");
-        }
-    }
     onFinishSteps(step_id) {
         //--- Can no longer go back!
         // console.log("onFinishSteps: " + step_id);
@@ -191,7 +202,6 @@ window.addEventListener('load', function () {
         ".steps",
         {
             beforeNext: function (current_id) { return new UsersSignupSteps().beforeNextStep(current_id)},
-            onShow:     function (current_id) { return new UsersSignupSteps().onShowStep(current_id)},
             onFinish:   function (current_id) { return new UsersSignupSteps().onFinishSteps(current_id)},
             // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }

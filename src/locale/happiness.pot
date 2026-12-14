@@ -522,7 +522,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:341
 #: /tmp/cache/i18n/layout.html.php:482
 #: /tmp/cache/i18n/user.profile.html.php:139
-#: src/classes/Users/ViewsController.php:301
+#: src/classes/Users/ViewsController.php:303
 msgid "My Profile"
 msgstr ""
 
@@ -1432,7 +1432,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.faq.html.php:92
 #: /tmp/cache/i18n/guest.terms.html.php:107 /tmp/cache/i18n/layout.html.php:590
 #: /tmp/cache/i18n/user.profile.html.php:569
-#: /tmp/cache/i18n/users.signup.html.php:414
+#: /tmp/cache/i18n/users.signup.html.php:430
 #: /tmp/cache/i18n/users.social-login.html.php:115
 #: src/classes/Guest/ViewsController.php:299
 msgid "Privacy policy"
@@ -2820,7 +2820,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:286
 #: /tmp/cache/i18n/guest.privacy.html.php:715
 #: /tmp/cache/i18n/layout.html.php:597
-#: /tmp/cache/i18n/users.signup.html.php:408
+#: /tmp/cache/i18n/users.signup.html.php:424
 #: src/classes/Guest/ViewsController.php:320
 msgid "Terms and conditions"
 msgstr ""
@@ -6211,36 +6211,44 @@ msgid ""
 "instructions to confirm your email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:378
+#: /tmp/cache/i18n/users.signup.html.php:379
 msgid ""
-"This email is already used. Please, go back and use another one. Then submit "
-"again."
+"You already have an account with this email. Forgot your password? Get a new "
+"one by email, or sign in."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:383
+#: /tmp/cache/i18n/users.signup.html.php:387
+msgid "Get a new password"
+msgstr ""
+
+#: /tmp/cache/i18n/users.signup.html.php:393
+msgid "Sign in"
+msgstr ""
+
+#: /tmp/cache/i18n/users.signup.html.php:399
 msgid ""
 "Once your email is confirmed, the administrator will proceed with your "
 "account."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:387
+#: /tmp/cache/i18n/users.signup.html.php:403
 msgid "You'll receive an email when your account is activated."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:396
+#: /tmp/cache/i18n/users.signup.html.php:412
 msgid "Sign Up"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:403
+#: /tmp/cache/i18n/users.signup.html.php:419
 msgid ""
 "By signing up, you accept the terms and conditions and the privacy policy."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:424
+#: /tmp/cache/i18n/users.signup.html.php:440
 msgid "Previous"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:430
+#: /tmp/cache/i18n/users.signup.html.php:446
 msgid "Next"
 msgstr ""
 
@@ -6601,10 +6609,10 @@ msgstr ""
 msgid "Signing up"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:199
+#: src/classes/Users/ViewsController.php:201
 msgid "Email validation"
 msgstr ""
 
-#: src/classes/Users/ViewsController.php:232
+#: src/classes/Users/ViewsController.php:234
 msgid "Users administration"
 msgstr ""

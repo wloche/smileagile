@@ -623,6 +623,11 @@ class ApiController extends \Core\Controller\Api
     {
         $parsedBody = \Core\Request::getParsedObject($request);
 
+        //--- An email's shape, checked here too (the forms' check is loose)
+        if (!is_string($parsedBody['email'] ?? null) || filter_var($parsedBody['email'], FILTER_VALIDATE_EMAIL) === false) {
+            throw new BadRequestException('"email" is not a valid email');
+        }
+
         //--- A sign up's fields only: never its state (active, email validated), plan, UUID nor API key
         $user = new Entity(array_intersect_key($parsedBody, array_flip(['email', 'firstname', 'middlename', 'lastname', 'language'])));
         $user->computeHash(self::validPassword($parsedBody));
