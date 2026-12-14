@@ -24,7 +24,6 @@ Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
 
 ### Added
 - [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
-- [#251]: Account: an unconfirmed email at sign-in explained, with a Resend button; a confirmation link per email, single use, valid a week | enhancement, users, UX
 
 ### Changed
 - [#1385]: Users' administration: the newest registrations first in Awaiting activation and Auto-activated, to confirm | enhancement, users
@@ -33,6 +32,9 @@ Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
 ### Fixed
 - [#1389]: Forms: an email ending in 4 letters or more (.info, .consulting) or with an apostrophe accepted | bug, users
 - [#1390]: Sign-up: its messages shown again, its fields no longer in error before any typing; an email that has an account leads to a new password or the sign-in | bug, UX, users
+
+### Security
+- [#251]: Account: an email confirmed from its mailbox only: a link per email, single use, valid a week, instead of the account's identifier; the identifiers given before no longer lead to the account after a sign-in. Also an unconfirmed email at sign-in explained, with a Resend button | enhancement, users, UX, security
 
 ## [1.14.x] - 2026-12-11
 Milestones: [V1.14.0](https://github.com/wloche/smileagile/milestone/99), [V1.14.1](https://github.com/wloche/smileagile/milestone/101)
