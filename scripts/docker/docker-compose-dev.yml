@@ -1,6 +1,7 @@
 # --- Docker compose file for development --
 # MySQL: jdbc:mysql://localhost:3360/team_happiness
 # Web: http://localhost:8080/health
+# Emails: http://localhost:8025 (Mailpit: caught, none delivered)
 
 # Start it with `make dev`: the Makefile exports ROOT_DIR (the project folder), mounted on /var/www/src.
 # Without make: ROOT_DIR="$(pwd)/../.." docker compose -f docker-compose-dev.yml up
@@ -36,6 +37,11 @@ services:
       - RDS_PASSWORD=MySDB4TH
       # Project folder on the host, for the Chrome DevTools workspace (/.well-known/appspecific/com.chrome.devtools.json)
       - HOST_ROOT_DIR=${ROOT_DIR}
+      # The emails to the mail catcher, not to SES (Core\Settings::setMailServer())
+      - SMTP_HOST=smileagile-mail-dev
+      - SMTP_PORT=1025
+      # Its API, for the tests (the emails' links)
+      - MAILPIT_URL=http://smileagile-mail-dev:8025
     volumes:
       - ${ROOT_DIR}:/var/www/src
     command: >
@@ -46,7 +52,17 @@ services:
       - smileagile-network-dev
     depends_on:
       - smileagile-db-dev
+      - smileagile-mail-dev
     restart: on-failure:5
+
+  # The mail catcher: every email the app sends, shown in its inbox (http://localhost:8025), none delivered
+  smileagile-mail-dev:
+    container_name: smileagile-mail-dev
+    image: axllent/mailpit:v1.35
+    ports:
+      - 8025:8025
+    networks:
+      - smileagile-network-dev
 
 networks:
   smileagile-network-dev:

@@ -1,5 +1,5 @@
 # --- Docker compose file for the UAT: the release zip (`make build -- -f uat`), its database --
-# Web: http://localhost:8000/health, MySQL: localhost:3366
+# Web: http://localhost:8000/health, MySQL: localhost:3366, emails: http://localhost:8026 (Mailpit: caught, none delivered)
 #
 # `make uat_image`, then `make uat`: the Makefile exports APP_VERSION (Env.php at the last tag, or TAG=<tag>). The
 # credentials are in ~/.smileagile-uat.env, outside the repository (installation.md, "Testing the app")
@@ -39,6 +39,9 @@ services:
     environment:
       - RDS_HOSTNAME=smileagile-db-uat
       - RDS_USERNAME=thUser
+      # The emails to the mail catcher, not to SES (Core\Settings::setMailServer())
+      - SMTP_HOST=smileagile-mail-uat
+      - SMTP_PORT=1025
     # The database created (database.sql is replayable), thUser given RDS_PASSWORD (database.sql sets the dev one), then
     # Apache
     command: >
@@ -53,6 +56,17 @@ services:
     depends_on:
       smileagile-db-uat:
         condition: service_healthy
+      smileagile-mail-uat:
+        condition: service_started
+
+  # The mail catcher: the release's emails in its inbox (http://localhost:8026, the dev stack's on 8025), none delivered
+  smileagile-mail-uat:
+    container_name: smileagile-mail-uat
+    image: axllent/mailpit:v1.35
+    ports:
+      - 8026:8025
+    networks:
+      - smileagile-network-uat
 
 networks:
   smileagile-network-uat:

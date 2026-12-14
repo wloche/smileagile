@@ -182,6 +182,7 @@ The app reads these environment variables (`src/classes/Core/Env.php`):
 | `JWT_SECRET` | At least **32 characters** | `lcobucci/jwt` 5 and `firebase/php-jwt` 7 reject shorter keys: nobody could log in |
 | `PWD_PEPPER` | **The same value as before** | A different pepper makes **every existing password invalid** |
 | `SMTP_USERNAME` / `SMTP_PASSWORD` | The **Amazon SES SMTP credentials** (not an AWS access key) | Missing or wrong: no email (sign-up, email validation, password reset); see step 2.8, *Emails* |
+| `SMTP_HOST` | **Never set in production**: the dev, CI and UAT stacks' mail catcher (Mailpit) | Set: the emails go to that host, not to SES, without a login |
 | `ORIGIN_VERIFY_SECRET` | At least **32 characters**, the value of CloudFront's `X-Origin-Verify` header (step 12) | Missing: the site in maintenance (read only); different from CloudFront's: every request refused (`403`) |
 
 If the environment still exists, save its current values. First find its name and application (step 2.1 has more details):

@@ -293,7 +293,8 @@ final class Settings implements \ArrayAccess
     }
 
     /**
-     * Set Mail settings
+     * Set Mail settings: Amazon SES, logged in (SMTP_USERNAME, SMTP_PASSWORD); with SMTP_HOST (the dev, CI and UAT
+     * stacks), its mail catcher instead (Mailpit), without a login nor TLS: nothing delivered
      *
      * @param PHPMailer $mail
      * @throws \PHPMailer\PHPMailer\Exception
@@ -302,15 +303,46 @@ final class Settings implements \ArrayAccess
     {
         $mail->SMTPDebug = SMTP::DEBUG_OFF;
         $mail->isSMTP();
-        $mail->Host       = (self::getInstance())->mail->host;
-        $mail->SMTPAuth   = true;
         $mail->setFrom((self::getInstance())->mail->from, (self::getInstance())->service->name);
 
+        if (self::hasMailCatcher()) {
+            $mail->Host        = self::mailCatcherVar('SMTP_HOST');
+            $mail->Port        = (int) (self::mailCatcherVar('SMTP_PORT') ?: 1025);
+            $mail->SMTPAuth    = false;
+            $mail->SMTPSecure  = '';
+            $mail->SMTPAutoTLS = false;
+            return;
+        }
+
+        $mail->Host       = (self::getInstance())->mail->host;
+        $mail->SMTPAuth   = true;
         $mail->Username   = $_SERVER['SMTP_USERNAME'];
         $mail->Password   = $_SERVER['SMTP_PASSWORD'];
 
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (self::getInstance())->mail->port;
+    }
+
+    /**
+     * A mail catcher instead of SES (SMTP_HOST, set by the dev, CI and UAT stacks' compose files only); never in
+     * production, even with SMTP_HOST set
+     *
+     * @return bool
+     */
+    public static function hasMailCatcher(): bool
+    {
+        return !Env::isProd() && self::mailCatcherVar('SMTP_HOST') !== '';
+    }
+
+    /**
+     * A mail catcher's variable: from the server (php-fpm) or the container's environment (Apache's mod_php)
+     *
+     * @param string $name SMTP_HOST, SMTP_PORT
+     * @return string empty when not set
+     */
+    private static function mailCatcherVar(string $name): string
+    {
+        return (string) ($_SERVER[$name] ?? getenv($name) ?: '');
     }
 
     /**

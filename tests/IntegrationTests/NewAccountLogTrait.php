@@ -11,8 +11,8 @@ namespace Tests\IntegrationTests;
 /**
  * Trait NewAccountLogTrait
  *
- * The app logs each notice: "User #12: new account (awaiting, google), 1 of 1 administrators emailed". In dev, no SMTP
- * credentials: the emails fail at once, the notice is logged all the same. The tests read the log from its size before
+ * The app logs each notice: "User #12: new account (awaiting, google), 1 of 1 administrators emailed". In the dev and CI
+ * stacks, the emails caught by Mailpit; sent or not, the notice is logged. The tests read the log from its size before
  * the request.
  *
  * @package Tests\IntegrationTests

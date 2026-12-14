@@ -165,7 +165,8 @@ class NewAccountNoticeTest extends IntegrationTest
     }
 
     /**
-     * Never blocking the sign-up: a failed send (no SMTP credentials here), no administrator: logged, nothing thrown
+     * Never blocking the sign-up: a failed send (a mail server that refuses the connection), no administrator: logged,
+     * nothing thrown
      */
     #[Test]
     public function neverBlocking(): void
@@ -177,12 +178,17 @@ class NewAccountNoticeTest extends IntegrationTest
         $notice = new NewAccountNotice($db, new Logger('test', [$handler]));
         $request = new ServerRequest('GET', 'http://localhost:8080/');
 
-        //--- The send fails: each administrator's failure logged (the transport's own warning muted)
+        //--- The send fails (a closed port, not the stack's mail catcher): each administrator's failure logged (the
+        // transport's own warning muted)
+        $server = $_SERVER;
+        $_SERVER['SMTP_HOST'] = '127.0.0.1';
+        $_SERVER['SMTP_PORT'] = '1';
         set_error_handler(static fn () => true, E_USER_WARNING);
         try {
             $sent = $notice->send($request, $account, NewAccount::KIND_AWAITING, NewAccount::METHOD_EMAIL);
         } finally {
             restore_error_handler();
+            $_SERVER = $server;
         }
         $this->assertEquals(0, $sent);
         $this->assertTrue($handler->hasWarningThatContains("User #{$account->getId()}: new account (awaiting, email), the email to administrator #1 failed"));

@@ -17,6 +17,11 @@ make dev_image
 make dev
 ```
 
+The app on <http://localhost:8080>; its emails in Mailpit's inbox, <http://localhost:8025>: every email the app sends is
+caught there (its HTML, its links, its headers), none delivered, so dev can't email a real address. The web container's
+`SMTP_HOST` (`docker-compose-dev.yml`) sends them there instead of Amazon SES (`Core\Settings::setMailServer()`):
+production has no `SMTP_HOST`.
+
 ## Shell to apache-php
 ```shell script
 make dev_shell
@@ -74,6 +79,8 @@ checkout (`logs/` writable, the skills' zips, `composer install`) and creates th
 demo data included. The pull request shows the result before its merge.
 - **Nothing secret**: the database's root password is drawn for the run, the app's is `database.sql`'s dev one. `Env.php`
   switched to dev mode in the runner only
+- **The emails**: caught by the stack's Mailpit (no port); `EmailConfirmationTest` reads one through its API
+  (`MAILPIT_URL`) and follows its link
 - **A flaky test**: Actions → *Tests* → *Run workflow*, `runs`: the suite that many times in a row on one database
 - **The images**: built as `make dev_image` by `docker buildx bake` (`scripts/docker/docker-bake.hcl`), their layers in
   GitHub Actions' cache (one scope per image; 10 GB per repository, an entry unused for 7 days evicted): only what changed
@@ -396,6 +403,7 @@ Tests: 681, Assertions: 3711, Skipped: 26.
 ```
 
 Skipped there: the dev-only tests (the fake social login provider) and the sources' ones (`skills/`, not in a zip).
+The release's emails: in its Mailpit's inbox, <http://localhost:8026> (the dev stack's on 8025), none delivered.
 `make uat_mysql` opens the app's database; `make uat_logs`, `make uat_ps` show the stack.
 
 ## HowTo... Git
