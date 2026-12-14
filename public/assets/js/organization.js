@@ -21,16 +21,13 @@ class Organization {
             $(this).attr("aria-expanded", help.hasClass("is-hidden") ? "false" : "true");
         });
 
-        $('.input[data-validate="require"]').on("keyup", function (event) {
-            const notEmpty = new Organization().toggleMandatoryElement($(this));
-            const handler = $(this).attr("data-handler");
-            if (handler) {
-                new Organization().toggleValidateElement($(this), handler);
-            }
+        //--- On input, not on a key released: a paste, an autofill checked too
+        $('.input[data-validate="require"]').on("input", function () {
+            new Organization().checkField($(this));
         });
 
         //--- The chart's file name: a PNG or an SVG
-        $('.input[data-handler="imageFilename"]').on("keyup change", function () {
+        $('.input[data-handler="imageFilename"]').on("input change", function () {
             new Organization().toggleValidateElement($(this), "imageFilename");
         });
 
@@ -58,9 +55,21 @@ class Organization {
         return o;
     }
 
+    /** A field: mandatory first, then its handler's check */
+    checkField(elt) {
+        const handler = elt.attr("data-handler");
+        if (this.toggleMandatoryElement(elt) && handler) {
+            this.toggleValidateElement(elt, handler);
+        }
+    }
+
+    /** The fields' values checked (a field filled without typing too), then the invalid ones marked, focused */
     isFormValid() {
-        //--- Removing any previously error marked
+        //--- Removing any previously error marked; the values checked
         $('#organization .label.has-text-danger').removeClass("has-text-danger")
+        $('#organization .input[data-validate="require"]').each(function () {
+            new Organization().checkField($(this));
+        });
 
         const count = $('#organization .input.is-danger').length;
         if (count) {
@@ -139,9 +148,6 @@ class Organization {
         $(".help.mandatory").hide().removeClass("is-hidden");
         $(".help.invalid").hide().removeClass("is-hidden");
 
-        $('.input[data-validate="require"]').each(function (index) {
-            new Organization().toggleMandatoryElement($(this), false);
-        });
         $(".notification.is-hidden").hide().removeClass("is-hidden");
     }
 

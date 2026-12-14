@@ -17,7 +17,7 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 - [#437]: Provide 2FA | security
 
 ## [1.15.x] - 2026-12-13
-Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
+Milestones: [V1.15.0](https://github.com/wloche/smileagile/milestone/102), [V1.15.1](https://github.com/wloche/smileagile/milestone/103)
 > - Account: an unconfirmed email explained, with a Resend button; a confirmation link per email
 > - Sign-up: its messages back, the forgotten password first for an email that has an account; more emails accepted
 > - Teams: a team's picture removed from its settings; from an empty My teams, the guide at its next step
@@ -27,11 +27,12 @@ Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
 
 ### Changed
 - [#1385]: Users' administration: the newest registrations first in Awaiting activation and Auto-activated, to confirm | enhancement, users
-- [#1391]: First team: the guide opened at "2 Create a team" from an empty My teams, with a button to create it once signed in | enhancement, onboarding, documentation, UX
+- [#1391]: First team: the guide opened at "Create a team", with a button to create it once signed in | enhancement, onboarding, documentation, UX
 
 ### Fixed
 - [#1389]: Forms: an email ending in 4 letters or more (.info, .consulting) or with an apostrophe accepted | bug, users
 - [#1390]: Sign-up: its messages shown again, its fields no longer in error before any typing; an email that has an account leads to a new password or the sign-in | bug, UX, users
+- [#1388]: Forms: a new team, a new department, My Profile, the email confirmation and the password reset no longer in error before any typing; a field filled by a password manager accepted | bug, UX, users, teams, organization
 
 ### Security
 - [#251]: Account: an email confirmed from its mailbox only: a link per email, single use, valid a week, instead of the account's identifier; the identifiers given before no longer lead to the account after a sign-in. Also an unconfirmed email at sign-in explained, with a Resend button | enhancement, users, UX, security
@@ -1182,6 +1183,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
 [#1391]: https://github.com/wloche/smileagile/issues/1391
+[#1388]: https://github.com/wloche/smileagile/issues/1388
 [#1390]: https://github.com/wloche/smileagile/issues/1390
 [#1389]: https://github.com/wloche/smileagile/issues/1389
 [#1385]: https://github.com/wloche/smileagile/issues/1385

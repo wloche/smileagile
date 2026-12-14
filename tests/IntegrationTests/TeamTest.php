@@ -54,6 +54,16 @@ class TeamTest extends IntegrationTest
     ];
 
     /**
+     * The new team's form checked as typed and at its submission, not at load: its empty name not in error at once
+     */
+    #[Test]
+    public function newTeamFormNotCheckedAtLoad(): void
+    {
+        $page = (string) $this->getHttp()->get('/views/teams/new')->getBody();
+        $this->assertMatchesRegularExpression('#<form name="team" class="validation-form" data-validate="submit"#', $page);
+    }
+
+    /**
      * Test POST /teams
      *
      * @return Entity
