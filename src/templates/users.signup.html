@@ -169,8 +169,10 @@ company's Google Workspace account, or a provider's from an AI assistant's conne
         </div>
 
         <div class="step-content has-text-centered">
-            <p class="subtitle is-4">{% trans "Almost done!" %}</p>
-            <p class="is-info">{% trans "When you click on the Sign Up button, an email is sent shortly: follow the instructions to confirm your email." %}</p>
+            <div id="signup-intro">
+                <p class="subtitle is-4">{% trans "Almost done!" %}</p>
+                <p class="is-info">{% trans "When you click on the Sign Up button, an email is sent shortly: follow the instructions to confirm your email." %}</p>
+            </div>
 
             <div id="submitted-error" class="notification is-danger is-hidden">
                 {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}

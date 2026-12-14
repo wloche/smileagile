@@ -13,6 +13,14 @@ class UsersSignup {
             }
         });
 
+        //--- Another email typed: the account's message gone, Sign Up (its intro, its terms) back
+        $("#email").on("input", function () {
+            if ($("#submitted-error-409").css("display") !== "none") {
+                $("#submitted-error-409").hide();
+                $("#button-submit, #signup-intro, #terms-acceptance").show();
+            }
+        });
+
         $("#button-submit").on("click",
             function () {
                 new UsersSignup().submit();
@@ -44,7 +52,9 @@ class UsersSignup {
             new UsersSignup().submitted(jqXHR);
         }).fail(function (jqXHR) {
             if (jqXHR.status == 409) {
+                //--- Its own buttons the way out (a new password, the sign in): no Sign Up (its intro, its terms) with this email
                 $("#submitted-error-409").show();
+                $("#button-submit, #signup-intro, #terms-acceptance").hide();
             } else {
                 $("#submitted-error").show();
             }
