@@ -50,7 +50,7 @@ CREATE TABLE `team_happiness`.`setting` (
                                             UNIQUE INDEX `setting_domain_key_UNIQUE` (`domain` ASC, `key` ASC)
 );
 
-insert into setting (`domain`, `key`, `value`) values ('database', 'version', '30');
+insert into setting (`domain`, `key`, `value`) values ('database', 'version', '31');
 insert into setting (`domain`, `key`, `value`) values ('env', 'is_under_maintenance', '0');
 commit;
 
@@ -387,6 +387,17 @@ CREATE TABLE `team_happiness`.`user_daily_count` (
                                               PRIMARY KEY (`user_id`, `action`, `day`),
 
                                               constraint user_daily_count_user_FK
+                                                  FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
+);
+
+CREATE TABLE `team_happiness`.`email_confirmation` (
+                                              `user_id` INT NOT NULL,
+                                              `token_hash` CHAR(64) NOT NULL, -- the email's token, SHA-256: a token per sending, single use, a week
+                                              `sent_on` DATETIME NOT NULL DEFAULT NOW(),
+
+                                              PRIMARY KEY (`user_id`),
+
+                                              constraint email_confirmation_user_FK
                                                   FOREIGN KEY (user_id) REFERENCES `user`(`user_id`) ON DELETE CASCADE
 );
 

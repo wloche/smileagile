@@ -4,9 +4,9 @@
 
 <form name="user" id="user">
 
-    {% if uuid is not null %}
-        {# Context of email validation against the uuid/token #}
-        <input type="hidden" name="uuid" id="hash" value="{{ uuid }}" />
+    {% if token is defined and token %}
+        {#- The email confirmation: the link's token #}
+        <input type="hidden" name="token" id="token" value="{{ token }}" />
     {% endif %}
 
     <div id="submitted-error" class="notification is-danger is-hidden">

@@ -6032,3 +6032,26 @@ msgstr "Retirer l'image"
 
 msgid "The picture is removed: the vote link's preview shows SmileAgile's image."
 msgstr "L'image est retirée : l'aperçu du lien de vote affiche l'image de SmileAgile."
+
+msgid "This link has expired or was already used: ask for a new one."
+msgstr "Ce lien a expiré ou a déjà servi : demandes-en un nouveau."
+
+#, php-format
+msgid "Confirm your email: we sent a link to %s. Check your inbox, and your spam folder."
+msgstr "Confirme ton courriel : nous avons envoyé un lien à %s. Regarde dans ta boîte de réception, et dans les indésirables."
+
+msgid "A new link is on its way: check your inbox."
+msgstr "Un nouveau lien est en route : regarde dans ta boîte de réception."
+
+msgid "A link was sent less than 5 minutes ago: ask again in a minute."
+msgstr "Un lien est parti il y a moins de 5 minutes : redemande dans une minute."
+
+#, php-format
+msgid "A link was sent less than 5 minutes ago: ask again in %d minutes."
+msgstr "Un lien est parti il y a moins de 5 minutes : redemande dans %d minutes."
+
+msgid "Sorry, the email couldn't be sent: try again in a few minutes."
+msgstr "Désolé, le courriel n'a pas pu partir : réessaie dans quelques minutes."
+
+msgid "Resend the email"
+msgstr "Renvoyer le courriel"

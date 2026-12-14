@@ -254,6 +254,20 @@ class Entity extends \Core\DatabaseEntity implements ResourceInterface, Propriet
     }
 
     /**
+     * The email, masked (f.e. j***@example.com): its first letter and its domain, to show on a page anybody may open
+     * @return string
+     */
+    public function getMaskedEmail(): string
+    {
+        $at = strrpos($this->email, '@');
+        if ($at === false || $at === 0) {
+            return '***';
+        }
+
+        return mb_substr($this->email, 0, 1) . '***' . substr($this->email, $at);
+    }
+
+    /**
      * Set firstname
      * @param string $firstname
      * @return self

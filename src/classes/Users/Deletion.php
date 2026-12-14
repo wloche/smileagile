@@ -34,6 +34,7 @@ final class Deletion
         'mcp_access_log' => 'deleted (cascade)',
         'user_identity'  => 'deleted (cascade)',
         'user_daily_count' => 'deleted (cascade)',
+        'email_confirmation' => 'deleted (cascade)',
         'role'           => 'deleted',
         'ownership'      => 'deleted',
         'team'           => 'handed to another owner, or deleted with its content',

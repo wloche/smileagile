@@ -98,6 +98,11 @@ class UserTest extends IntegrationTest
         //--- Not at the bare sign-up (an unconfirmed email: a typo, a bot): once the email validated
         $this->assertEquals([], self::newAccountNotices($size, $user->getUserId()), 'The administrators not told yet');
 
+        //--- The confirmation email's link: a token of its own
+        $confirmation = new \Users\EmailConfirmation(Env::getDb());
+        $this->assertFalse($confirmation->isLegacy($user), 'A link sent');
+        $this->assertGreaterThan(0, $confirmation->secondsBeforeResend($user->getId()), 'Just sent');
+
         return $user;
     }
 
@@ -182,7 +187,7 @@ class UserTest extends IntegrationTest
                         [
                             "email"    => 'NOT-THE-EMAIL@smileagile.io',
                             "password" => self::PASSWORD,
-                            'uuid'     => $user->getUuid()
+                            'token'    => self::link($user)
                         ]
                 ]
             );
@@ -215,7 +220,7 @@ class UserTest extends IntegrationTest
                         [
                             "email"    => self::EMAIL,
                             "password" => 'NOT-THE-PASSWORD',
-                            'uuid'     => $user->getUuid()
+                            'token'    => self::link($user)
                         ]
                 ]
             );
@@ -227,7 +232,7 @@ class UserTest extends IntegrationTest
     }
 
     /**
-     * Try to validate the email via POST /api/users/email-validation: should fail (wrong UUID)
+     * Try to validate the email via POST /api/users/email-validation: should fail (not the link's token)
      *
      * @covers \Users\ApiController::emailValidation()
      *
@@ -239,7 +244,7 @@ class UserTest extends IntegrationTest
      */
     #[Test]
     #[Depends('createUser')]
-    public function validateEmailWrongUuid(Entity $user): void
+    public function validateEmailWrongToken(Entity $user): void
     {
         $this->unsetUserId();
 
@@ -252,11 +257,11 @@ class UserTest extends IntegrationTest
                         [
                             "email"    => self::EMAIL,
                             "password" => self::PASSWORD,
-                            'uuid'     => 'INVALID_UUID'
+                            'token'    => 'INVALID_TOKEN'
                         ]
                 ]
             );
-            $this->fail('emailValidation() should fail with valid credentials but wrong UUID');
+            $this->fail('emailValidation() should fail with valid credentials but not the link\'s token');
         } catch (\Exception $e) {
             $this->assertEquals(404, $e->getCode());
         }
@@ -304,6 +309,7 @@ class UserTest extends IntegrationTest
     {
         $this->unsetUserId();
         $size = self::logSize();
+        $token = self::link($user);
 
         try {
             $client = $this->getHttp();
@@ -314,7 +320,7 @@ class UserTest extends IntegrationTest
                         [
                             'email'    => self::EMAIL,
                             'password' => self::PASSWORD,
-                            'uuid'     => $user->getUuid()
+                            'token'    => $token
                         ]
                 ]
             );
@@ -326,10 +332,12 @@ class UserTest extends IntegrationTest
         $this->assertEquals(204, $response->getStatusCode());
         $this->assertEmpty((string) $response->getBody(), 'No response body expected');
 
-        //--- Now awaiting the activation: the administrators told, once (not at a second validation)
+        //--- Now awaiting the activation: the administrators told, once (not at a second validation, a new link)
         $this->assertEquals(['(awaiting, email)'], self::newAccountNotices($size, $user->getUserId()));
         $size = self::logSize();
-        $client->post('/api/users/email-validation', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'uuid' => $user->getUuid()]]);
+        $again = $client->post('/api/users/email-validation', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'token' => $token], 'http_errors' => false]);
+        $this->assertEquals(404, $again->getStatusCode(), 'A link used once');
+        $client->post('/api/users/email-validation', ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'token' => self::link($user)]]);
         $this->assertEquals([], self::newAccountNotices($size, $user->getUserId()), 'Told once');
 
         $this->resetUserId();
@@ -514,6 +522,8 @@ class UserTest extends IntegrationTest
     public function successfulAuth(Entity $user): void
     {
         $this->unsetUserId();
+        $mapper = new \Users\Mapper(Env::getDb());
+        $before = $mapper->getById($user->getId());
 
         $client = $this->getHttp();
         try {
@@ -540,6 +550,14 @@ class UserTest extends IntegrationTest
         $teams = (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'allow_redirects' => false, 'http_errors' => false]))
             ->get('/views/teams', ['headers' => ['Cookie' => 'token=' . $client->getCookieJar()->getCookieByName('token')->getValue()]]);
         $this->assertEquals(StatusCodeInterface::STATUS_OK, $teams->getStatusCode(), 'Its teams page opens: it has a role. ' . $teams->getHeaderLine('Location'));
+
+        //--- A new uuid: an address given before no longer leads to the account
+        $after = $mapper->getById($user->getId());
+        $this->assertNotSame($before->getUuid(), $after->getUuid(), 'A new uuid at the sign-in');
+        $this->assertSame($before->getUpdatedOn(), $after->getUpdatedOn(), 'updated_on kept');
+        $reset = (new \GuzzleHttp\Client(['base_uri' => 'http://localhost/', 'http_errors' => false]))
+            ->post('/api/users/reset-password/' . $before->getUuid(), ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD, 'password_confirm' => self::PASSWORD]]);
+        $this->assertSame(StatusCodeInterface::STATUS_UNAUTHORIZED, $reset->getStatusCode(), 'An address given before: unknown');
 
         $this->resetUserId();
     }
@@ -1079,6 +1097,19 @@ class UserTest extends IntegrationTest
         foreach (Entity::SECRET_FIELDS as $secret) {
             self::assertArrayNotHasKey($secret, $json, "No \"$secret\" in a user sent to a client");
         }
+    }
+
+
+    /**
+     * A confirmation link's token for the account, as Resend gets one (the previous one no longer valid)
+     *
+     * @param Entity $user
+     *
+     * @return string
+     */
+    private static function link(Entity $user): string
+    {
+        return (new \Users\EmailConfirmation(Env::getDb()))->issue($user->getId());
     }
 
 }

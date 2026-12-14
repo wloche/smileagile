@@ -81,6 +81,11 @@ class Users extends Abstracts
             $group->post('/users/email-validation', UsersApiController::class . ':emailValidation'),
             Acl::PRIVILEGE_GUEST
         );
+        /* @uses \Users\ApiController::resendEmailValidation() */
+        Permission::set(
+            $group->post('/users/email-validation/resend', UsersApiController::class . ':resendEmailValidation'),
+            Acl::PRIVILEGE_GUEST
+        );
 
         /* @uses \Users\ApiController::resetPassword() */
         Permission::set(
