@@ -41,11 +41,32 @@ final class EmailConfirmation
      */
     public function issue(int $userId): string
     {
-        $token = bin2hex(random_bytes(32));
-        $this->db->prepare('REPLACE INTO email_confirmation (user_id, token_hash, sent_on) VALUES (:user_id, :hash, NOW())')
-            ->execute(['user_id' => $userId, 'hash' => hash('sha256', $token)]);
+        $token = self::newToken();
+        $this->store($userId, $token);
 
         return $token;
+    }
+
+    /**
+     * A new link's token, not stored yet (store(), once its email is sent)
+     *
+     * @return string
+     */
+    public static function newToken(): string
+    {
+        return bin2hex(random_bytes(32));
+    }
+
+    /**
+     * A link's token stored: valid from now, the previous one no longer
+     *
+     * @param int $userId
+     * @param string $token
+     */
+    public function store(int $userId, #[\SensitiveParameter] string $token): void
+    {
+        $this->db->prepare('REPLACE INTO email_confirmation (user_id, token_hash, sent_on) VALUES (:user_id, :hash, NOW())')
+            ->execute(['user_id' => $userId, 'hash' => hash('sha256', $token)]);
     }
 
     /**

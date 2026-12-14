@@ -324,13 +324,14 @@ final class Settings implements \ArrayAccess
     }
 
     /**
-     * A mail catcher instead of SES (SMTP_HOST, set by the dev, CI and UAT stacks' compose files only)
+     * A mail catcher instead of SES (SMTP_HOST, set by the dev, CI and UAT stacks' compose files only); never in
+     * production, even with SMTP_HOST set
      *
      * @return bool
      */
     public static function hasMailCatcher(): bool
     {
-        return self::mailCatcherVar('SMTP_HOST') !== '';
+        return !Env::isProd() && self::mailCatcherVar('SMTP_HOST') !== '';
     }
 
     /**

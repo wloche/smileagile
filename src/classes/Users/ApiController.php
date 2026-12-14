@@ -300,11 +300,19 @@ class ApiController extends \Core\Controller\Api
             return $response->withHeader('Retry-After', (string) $wait)->withStatus(StatusCodeInterface::STATUS_TOO_MANY_REQUESTS);
         }
 
-        //--- Not sent: an error said (the dev stacks catch the emails: Mailpit)
-        (new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL))
-            ->setToken($confirmation->issue($user->getId()))
-            ->setToUSer($user)
-            ->send();
+        //--- The new link stored once its email is sent: not sent (SES, or the dev stacks' Mailpit, failing), an error
+        // said, the previous link still valid, Resend not delayed
+        $token = EmailConfirmation::newToken();
+        try {
+            (new EmailValidation($request, EmailValidation::TRANSPORT_EMAIL))
+                ->setToken($token)
+                ->setToUSer($user)
+                ->send();
+        } catch (RuntimeException $e) {
+            trigger_error(__METHOD__ . "(user #{$user->getId()}): " . $e->getMessage(), E_USER_WARNING);
+            throw $e;
+        }
+        $confirmation->store($user->getId(), $token);
 
         return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
     }
