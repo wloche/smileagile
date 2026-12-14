@@ -16,8 +16,11 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.15.x] - 2026-12-12
+## [1.15.x] - 2026-12-13
 Milestone: [V1.15.0](https://github.com/wloche/smileagile/milestone/102)
+> - Account: an unconfirmed email explained, with a Resend button; a confirmation link per email
+> - Sign-up: its messages back, the forgotten password first for an email that has an account; more emails accepted
+> - Teams: a team's picture removed from its settings; from an empty My teams, the guide at its next step
 
 ### Added
 - [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
@@ -1093,7 +1096,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/smileagile/compare/v1.14.1...HEAD
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.15.0...HEAD
+[1.15.x]: https://github.com/wloche/smileagile/compare/v1.14.1...v1.15.0
 [1.14.x]: https://github.com/wloche/smileagile/compare/v1.13.0...v1.14.1
 [1.13.x]: https://github.com/wloche/smileagile/compare/v1.12.1...v1.13.0
 [1.12.x]: https://github.com/wloche/smileagile/compare/v1.11.4...v1.12.1
@@ -1175,6 +1179,10 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1391]: https://github.com/wloche/smileagile/issues/1391
+[#1390]: https://github.com/wloche/smileagile/issues/1390
+[#1389]: https://github.com/wloche/smileagile/issues/1389
+[#1385]: https://github.com/wloche/smileagile/issues/1385
 [#1379]: https://github.com/wloche/smileagile/issues/1379
 [#1375]: https://github.com/wloche/smileagile/issues/1375
 [#1372]: https://github.com/wloche/smileagile/issues/1372
@@ -1240,12 +1248,6 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1217]: https://github.com/wloche/smileagile/issues/1217
 [#1215]: https://github.com/wloche/smileagile/issues/1215
 [#1213]: https://github.com/wloche/smileagile/issues/1213
-[#1076]: https://github.com/wloche/smileagile/issues/1076
-[#1385]: https://github.com/wloche/smileagile/issues/1385
-[#251]: https://github.com/wloche/smileagile/issues/251
-[#1389]: https://github.com/wloche/smileagile/issues/1389
-[#1390]: https://github.com/wloche/smileagile/issues/1390
-[#1391]: https://github.com/wloche/smileagile/issues/1391
 [#1212]: https://github.com/wloche/smileagile/issues/1212
 [#1210]: https://github.com/wloche/smileagile/issues/1210
 [#1205]: https://github.com/wloche/smileagile/issues/1205
@@ -1310,6 +1312,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1084]: https://github.com/wloche/smileagile/issues/1084
 [#1081]: https://github.com/wloche/smileagile/issues/1081
 [#1078]: https://github.com/wloche/smileagile/issues/1078
+[#1076]: https://github.com/wloche/smileagile/issues/1076
 [#1074]: https://github.com/wloche/smileagile/issues/1074
 [#1073]: https://github.com/wloche/smileagile/issues/1073
 [#1072]: https://github.com/wloche/smileagile/issues/1072
@@ -1565,6 +1568,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#348]: https://github.com/wloche/smileagile/issues/348
 [#338]: https://github.com/wloche/smileagile/issues/338
 [#312]: https://github.com/wloche/smileagile/issues/312
+[#251]: https://github.com/wloche/smileagile/issues/251
 [#233]: https://github.com/wloche/smileagile/issues/233
 [#230]: https://github.com/wloche/smileagile/issues/230
 [#170]: https://github.com/wloche/smileagile/issues/170
