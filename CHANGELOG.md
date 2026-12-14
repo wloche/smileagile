@@ -16,11 +16,12 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
-## [1.15.x] - 2026-12-13
+## [1.15.x] - 2026-12-14
 Milestones: [V1.15.0](https://github.com/wloche/smileagile/milestone/102), [V1.15.1](https://github.com/wloche/smileagile/milestone/103)
 > - Account: an unconfirmed email explained, with a Resend button; a confirmation link per email
 > - Sign-up: its messages back, the forgotten password first for an email that has an account; more emails accepted
 > - Teams: a team's picture removed from its settings; from an empty My teams, the guide at its next step
+> - Forms: none in error before any typing; a field filled by a password manager accepted
 
 ### Added
 - [#1076]: Teams: a team's picture removed from its settings, and deleted with its team | bug, enhancement, teams
@@ -1101,8 +1102,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/smileagile/compare/v1.15.0...HEAD
-[1.15.x]: https://github.com/wloche/smileagile/compare/v1.14.1...v1.15.0
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.15.1...HEAD
+[1.15.x]: https://github.com/wloche/smileagile/compare/v1.14.1...v1.15.1
 [1.14.x]: https://github.com/wloche/smileagile/compare/v1.13.0...v1.14.1
 [1.13.x]: https://github.com/wloche/smileagile/compare/v1.12.1...v1.13.0
 [1.12.x]: https://github.com/wloche/smileagile/compare/v1.11.4...v1.12.1
