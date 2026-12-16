@@ -107,6 +107,8 @@ class ApiTokens {
                 .text(that.label("tab-" + filter).replace("%s", split[filter].length));
         });
 
+        $("#api-tokens-panel").attr("aria-labelledby", "api-tokens-tab-" + selected);
+
         //--- An empty tab says so
         $("#api-tokens-table").toggleClass("is-hidden", shown.length === 0);
         $("#api-tokens-tab-empty").text(this.label("empty-" + selected))

@@ -136,12 +136,12 @@ troubleshooting
             <nav class="tabs is-boxed docs-tabs" aria-label="{{ assistants_label|trim }}">
                 <ul role="tablist">
                     {% for assistant in assistants %}
-                    <li{% if loop.first %} class="is-active"{% endif %}><a role="tab" href="#{{ assistant[0] }}" aria-controls="{{ assistant[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ assistant[1] }}</a></li>
+                    <li role="presentation"{% if loop.first %} class="is-active"{% endif %}><a role="tab" id="{{ assistant[0] }}-tab" href="#{{ assistant[0] }}" aria-controls="{{ assistant[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ assistant[1] }}</a></li>
                     {% endfor %}
                 </ul>
             </nav>
 
-            <div class="docs-tab-pane" id="install-claude" role="tabpanel">
+            <div class="docs-tab-pane" id="install-claude" role="tabpanel" aria-labelledby="install-claude-tab">
                 <h3 class="is-sr-only">Claude</h3>
                 <h4 class="title is-5" id="install-claude-code">Claude Code</h4>
                 <p>{% trans "In a terminal: download the skills and unzip them in your skills folder, for all your projects:" %}</p>
@@ -157,7 +157,7 @@ unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
                 <p>{% trans "On a Team or Enterprise plan, an owner may have to allow the skills first." %}</p>
             </div>
 
-            <div class="docs-tab-pane" id="install-gemini" role="tabpanel">
+            <div class="docs-tab-pane" id="install-gemini" role="tabpanel" aria-labelledby="install-gemini-tab">
                 <h3 class="is-sr-only">Gemini</h3>
                 <ol>
                     <li>{% trans "Download all the skills (above) and unzip them: a folder per skill." %}</li>
@@ -166,7 +166,7 @@ unzip -o smileagile-skills.zip -d ~/.claude/skills</pre>
                 </ol>
             </div>
 
-            <div class="docs-tab-pane" id="install-others" role="tabpanel">
+            <div class="docs-tab-pane" id="install-others" role="tabpanel" aria-labelledby="install-others-tab">
                 <h3 class="is-sr-only">{{ other_assistants|trim }}</h3>
                 <p>{% trans "Many AI assistants read the same skills format (a folder holding a SKILL.md file): unzip the skills where their documentation says." %}</p>
                 <p>{% trans "An assistant without skills: open a skill's SKILL.md (a text file), and paste its content at the start of your conversation, as instructions." %}</p>

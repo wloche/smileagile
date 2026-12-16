@@ -329,10 +329,12 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             {% set tokens_tabs_label %}{% trans "Your tokens" %}{% endset %}
             <div class="tabs is-hidden" id="api-tokens-tabs" data-selected="active">
                 <ul role="tablist" aria-label="{{ tokens_tabs_label|trim }}">
-                    <li class="is-active" data-filter="active"><a role="tab" href="#api-tokens-table" aria-selected="true"></a></li>
-                    <li data-filter="inactive"><a role="tab" href="#api-tokens-table" aria-selected="false"></a></li>
+                    <li role="presentation" class="is-active" data-filter="active"><a role="tab" id="api-tokens-tab-active" href="#api-tokens-panel" aria-controls="api-tokens-panel" aria-selected="true"></a></li>
+                    <li role="presentation" data-filter="inactive"><a role="tab" id="api-tokens-tab-inactive" href="#api-tokens-panel" aria-controls="api-tokens-panel" aria-selected="false"></a></li>
                 </ul>
             </div>
+            {#- The tabs' panel: the table and its tab's empty message, labelled by the selected tab (user.api-tokens.js) -#}
+            <div id="api-tokens-panel" role="tabpanel" aria-labelledby="api-tokens-tab-active">
             <div class="table-container">
             {#- Narrow cells: its 8 columns fit a narrow desktop -#}
             <table class="table is-fullwidth is-hoverable is-narrow is-hidden" id="api-tokens-table">
@@ -352,6 +354,7 @@ sign-in, the AI assistants, what they own, the account's deletion. An administra
             </div>
             <p class="is-hidden" id="api-tokens-empty">{% trans "No token yet." %}</p>
             <p class="is-hidden" id="api-tokens-tab-empty"></p>
+            </div>
 
             {#- Labels used by user.api-tokens.js -#}
             <span class="is-hidden" id="api-token-labels"
