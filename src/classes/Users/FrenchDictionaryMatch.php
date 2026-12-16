@@ -12,14 +12,18 @@ use ZxcvbnPhp\Matchers\DictionaryMatch;
 
 /**
  * zxcvbn's dictionaries in French (its own are English): the common French passwords, the frequent French words
- * (french-dictionaries.json, scripts/source/french-dictionaries.php), scored as its English ones, by their rank
+ * (french-passwords.txt, french-words.txt: scripts/source/french-dictionaries.php), scored as its English ones, by
+ * their rank: the line's number, the most common first
  *
  * @package Users
  */
 final class FrenchDictionaryMatch extends DictionaryMatch
 {
-    /** The ranked lists, by name, the most common first */
-    public const string FILE = __DIR__ . '/french-dictionaries.json';
+    /** The ranked lists, by name: a word per line, the most common first, a license beside each (.LICENSE) */
+    public const array FILES = [
+        'french_passwords' => __DIR__ . '/french-passwords.txt',
+        'french_words'     => __DIR__ . '/french-words.txt',
+    ];
 
     /** @var array<string, array<string, int>> The lists, as word => rank, loaded once */
     private static array $french = [];
@@ -44,9 +48,9 @@ final class FrenchDictionaryMatch extends DictionaryMatch
     private static function french(): array
     {
         if (self::$french === []) {
-            $lists = json_decode((string) file_get_contents(self::FILE), true);
-            foreach (is_array($lists) ? $lists : [] as $name => $words) {
-                self::$french[(string) $name] = array_combine(array_map('strval', $words), range(1, count($words)));
+            foreach (self::FILES as $name => $file) {
+                $words = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+                self::$french[$name] = $words === [] ? [] : array_combine($words, range(1, count($words)));
             }
         }
 

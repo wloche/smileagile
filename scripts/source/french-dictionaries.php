@@ -1,13 +1,13 @@
 <?php
 /**
- * Builds src/classes/Users/french-dictionaries.json, the French dictionaries zxcvbn scores a password against
- * (Users\FrenchDictionaryMatch), beside its English ones: ranked lists, the most common first, in lower case; each
- * accented word with its accent-free spelling too ("ete" for "été"), at the same rank
+ * Builds src/classes/Users/french-passwords.txt and french-words.txt, the French dictionaries zxcvbn scores a password
+ * against (Users\FrenchDictionaryMatch), beside its English ones: a word per line, the most common first, in lower case;
+ * each accented word followed by its accent-free spelling ("ete" after "été")
  *
- * The lists (their notices in french-dictionaries.LICENSE):
- * - french_passwords, SecLists' French passwords (from Richelieu, CC BY 4.0):
+ * The lists (their notices beside them, french-passwords.LICENSE, french-words.LICENSE):
+ * - french-passwords.txt, SecLists' French passwords (from Richelieu, CC BY 4.0):
  *   curl -sSfL -o /tmp/french-passwords.txt https://raw.githubusercontent.com/danielmiessler/SecLists/master/Passwords/Common-Credentials/Language-Specific/French-common-password-list-top-20000.txt
- * - french_words, FrequencyWords' French words (subtitles, CC BY-SA 4.0), the 30,000 most frequent, letters only:
+ * - french-words.txt, FrequencyWords' French words (subtitles, CC BY-SA 4.0), the 30,000 most frequent, letters only:
  *   curl -sSfL -o /tmp/fr_50k.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/fr_50k.txt
  *
  * Usage, in the dev container:
@@ -73,8 +73,8 @@ $dictionaries = [
     'french_passwords' => ranked(array_map(fn(string $line): string => rtrim($line, "\r"), $passwordLines), PHP_INT_MAX),
     'french_words'     => ranked($words, WORDS),
 ];
-file_put_contents(FrenchDictionaryMatch::FILE, json_encode($dictionaries, JSON_UNESCAPED_UNICODE) . "\n");
 foreach ($dictionaries as $name => $list) {
-    echo $name . ': ' . count($list) . PHP_EOL;
+    $file = FrenchDictionaryMatch::FILES[$name];
+    file_put_contents($file, implode("\n", $list) . "\n");
+    echo count($list) . ' lines written to ' . $file . PHP_EOL;
 }
-echo 'Written to ' . FrenchDictionaryMatch::FILE . PHP_EOL;

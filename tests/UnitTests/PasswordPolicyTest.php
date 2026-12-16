@@ -110,26 +110,31 @@ final class PasswordPolicyTest extends UnitTest
     }
 
     /**
-     * The French dictionaries: ranked lists, in lower case, unique; the words, accent-free too; their notice beside them
+     * The French dictionaries: a word per line, ranked, in lower case, unique; the words, accent-free too; each one's
+     * license beside it
      */
     #[Test]
     public function theFrenchDictionaries(): void
     {
-        $lists = json_decode((string) file_get_contents(\Users\FrenchDictionaryMatch::FILE), true);
-        $this->assertSame(['french_passwords', 'french_words'], array_keys($lists));
+        $lists = [];
+        foreach (\Users\FrenchDictionaryMatch::FILES as $name => $file) {
+            $lists[$name] = file($file, FILE_IGNORE_NEW_LINES);
+            $this->assertIsArray($lists[$name]);
+            $this->assertNotContains('', $lists[$name], $name . ': no empty line');
+            $this->assertSame(count($lists[$name]), count(array_unique($lists[$name])), $name . ': unique');
+            $this->assertSame($lists[$name], array_map('mb_strtolower', $lists[$name]), $name . ': in lower case');
+        }
         $this->assertGreaterThan(19000, count($lists['french_passwords']));
         $this->assertCount(30000, $lists['french_words']);
-        foreach ($lists as $name => $words) {
-            $words = array_map('strval', $words);
-            $this->assertSame(count($words), count(array_unique($words)), $name . ': unique');
-            $this->assertSame($words, array_map('mb_strtolower', $words), $name . ': in lower case');
-        }
+        $this->assertSame('azerty', $lists['french_passwords'][2], 'Ranked, the most common first');
         $this->assertContains('été', $lists['french_words']);
         $this->assertContains('ete', $lists['french_words'], 'The accent-free spelling');
 
-        $notice = (string) file_get_contents(dirname(\Users\FrenchDictionaryMatch::FILE) . '/french-dictionaries.LICENSE');
-        $this->assertStringContainsString('CC BY 4.0', $notice);
-        $this->assertStringContainsString('CC BY-SA 4.0', $notice);
+        $licenses = ['french_passwords' => 'CC BY 4.0', 'french_words' => 'CC BY-SA 4.0'];
+        foreach ($licenses as $name => $license) {
+            $notice = (string) file_get_contents(preg_replace('/\.txt$/', '.LICENSE', \Users\FrenchDictionaryMatch::FILES[$name]));
+            $this->assertStringContainsString($license, $notice, $name);
+        }
     }
 
     /**
