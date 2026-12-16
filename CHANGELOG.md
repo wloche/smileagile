@@ -19,6 +19,9 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.16.x] - 2026-12-14
 Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 
+### Added
+- [#1406]: Repository: how to contribute (`CONTRIBUTING.md`, a pull request template, a code of conduct, issue forms by type) | documentation
+
 ### Changed
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
@@ -1195,6 +1198,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1406]: https://github.com/wloche/smileagile/issues/1406
 [#1405]: https://github.com/wloche/smileagile/issues/1405
 [#1404]: https://github.com/wloche/smileagile/issues/1404
 [#1402]: https://github.com/wloche/smileagile/issues/1402

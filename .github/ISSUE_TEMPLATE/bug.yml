@@ -1,0 +1,51 @@
+name: Bug
+description: Something doesn't work as it should
+type: Bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A vulnerability? Never in a public issue: see [SECURITY.md](https://github.com/wloche/smileagile/blob/main/SECURITY.md).
+        Please don't paste votes, comments, emails nor other personal data.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: What you saw, and the error message if any
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - The web app
+        - The vote page
+        - The MCP server (an AI assistant)
+        - A skill
+        - The API
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: f.e. Safari on an iPhone, Chrome on Windows; or the AI assistant

@@ -1,0 +1,34 @@
+name: Feature
+description: An idea, a missing feature
+type: Feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: The story
+      description: Who needs it, what for
+      placeholder: |
+        As a Scrum Master,
+        I'd like ...
+        so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: Today
+      description: How you do without it, what it costs
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: How we'll know it's done
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways you considered

@@ -64,5 +64,9 @@ The demo team Phoenix, as in the [documentation](https://www.smileagile.io/views
 ## Stack
 PHP 8.4, Slim 4, Twig 3, MySQL 8.4, Bulma 1, jQuery 4; deployed on AWS Elastic Beanstalk, RDS, CloudFront.
 
+## Contributing
+An issue first, then a pull request: [CONTRIBUTING.md](CONTRIBUTING.md), with the [code of conduct](CODE_OF_CONDUCT.md).
+A vulnerability: never in a public issue, see [SECURITY.md](SECURITY.md).
+
 ## License
 [ISC](LICENSE)
