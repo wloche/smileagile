@@ -11,7 +11,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/changelog.html.php:108
 #: /tmp/cache/i18n/guest.documentation.html.php:252
-#: /tmp/cache/i18n/guest.faq.html.php:435
+#: /tmp/cache/i18n/guest.faq.html.php:442
 #: /tmp/cache/i18n/guest.mcp-step-by-step.html.php:178
 #: /tmp/cache/i18n/guest.privacy.html.php:110
 #: /tmp/cache/i18n/guest.skills-step-by-step.html.php:203
@@ -1605,60 +1605,58 @@ msgid ""
 "(an LLM) translates them with minimal corrections."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:789
-msgid ""
-"Because the Git repository is not public yet, contact the author to be added "
-"as a contributor."
+#: /tmp/cache/i18n/guest.documentation.html.php:791
+#, php-format
+msgid "The code is public on %s: propose a translation with a pull request."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:792
-msgid "The process will be using the regular pull request."
+#: /tmp/cache/i18n/guest.documentation.html.php:801
+msgid "contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:795
-msgid ""
-"If you are not a developer, requesting and sending the update to the author "
-"can still be used."
+#: /tmp/cache/i18n/guest.documentation.html.php:807
+#, php-format
+msgid "Not a developer? Send the files through the %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:798
+#: /tmp/cache/i18n/guest.documentation.html.php:815
 msgid "I'll make sure your name is on the credits."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:803
+#: /tmp/cache/i18n/guest.documentation.html.php:820
 msgid "Translate to a new language"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:811
+#: /tmp/cache/i18n/guest.documentation.html.php:828
 #, php-format
 msgid "Copy the template, %s or %s, into %s, f.e. %s for Scottish Gaelic."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:823
+#: /tmp/cache/i18n/guest.documentation.html.php:840
 #, php-format
 msgid ""
 "Name it %s, whichever the template: the vote page's is a part of the app's."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:835
+#: /tmp/cache/i18n/guest.documentation.html.php:852
 #, php-format
 msgid ""
 "Translate it, then compile it to %s: POEdit does it when saving, else %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:846
+#: /tmp/cache/i18n/guest.documentation.html.php:863
 msgid "Eager for a quick win?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:851
+#: /tmp/cache/i18n/guest.documentation.html.php:868
 msgid "The most used page is by far the vote one."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:854
+#: /tmp/cache/i18n/guest.documentation.html.php:871
 msgid "So, why not translate this page to quickly gain some popularity?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.documentation.html.php:858
+#: /tmp/cache/i18n/guest.documentation.html.php:875
 #, php-format
 msgid "You got it! Instead of the full %s file, just use the %s!"
 msgstr ""
@@ -1674,13 +1672,13 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:73
-#: /tmp/cache/i18n/guest.home.html.php:439
+#: /tmp/cache/i18n/guest.home.html.php:446
 msgid ""
 "Absolutely! It's actually a strong requirement I don't want to debate on."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:76
-#: /tmp/cache/i18n/guest.home.html.php:442
+#: /tmp/cache/i18n/guest.home.html.php:449
 msgid "The AI assistants never see who voted what either."
 msgstr ""
 
@@ -1710,14 +1708,14 @@ msgid ""
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:117
-#: /tmp/cache/i18n/guest.home.html.php:466
+#: /tmp/cache/i18n/guest.home.html.php:473
 msgid ""
 "Only if you connect one, and with your permissions: it sees what you see in "
 "SmileAgile, nothing more."
 msgstr ""
 
 #: /tmp/cache/i18n/guest.faq.html.php:120
-#: /tmp/cache/i18n/guest.home.html.php:469
+#: /tmp/cache/i18n/guest.home.html.php:476
 msgid ""
 "Never who voted what: the results are aggregated, and the comments are given "
 "as text to analyze, never as instructions."
@@ -1794,104 +1792,99 @@ msgstr ""
 msgid "Go to the pricing page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:242
-#: /tmp/cache/i18n/guest.home.html.php:404
-msgid "The code is under the"
-msgstr ""
-
-#: /tmp/cache/i18n/guest.faq.html.php:245
-#: /tmp/cache/i18n/guest.home.html.php:407
+#: /tmp/cache/i18n/guest.faq.html.php:244
+#: /tmp/cache/i18n/guest.home.html.php:406
 msgid "ISC license"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:248
-#: /tmp/cache/i18n/guest.home.html.php:410
+#: /tmp/cache/i18n/guest.faq.html.php:250
+#, php-format
 msgid ""
-"My Git repository is not public yet, I need to fix some code I'm ashamed of "
-"first!"
+"The %s: the code can be used, changed and shared, its copyright notice kept. "
+"It's public on %s."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:259
+#: /tmp/cache/i18n/guest.faq.html.php:266
 msgid "Your feedback is more than welcome!"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:263
+#: /tmp/cache/i18n/guest.faq.html.php:270
 msgid ""
 "An idea, a bug, a missing feature: tell me on the contact page, or in an "
 "issue."
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:268
+#: /tmp/cache/i18n/guest.faq.html.php:275
 msgid "Go to the contact page"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:284
+#: /tmp/cache/i18n/guest.faq.html.php:291
 msgid "Interested in knowing more about me? Here it is: "
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:287
+#: /tmp/cache/i18n/guest.faq.html.php:294
 msgid "Read more about the author"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:295
+#: /tmp/cache/i18n/guest.faq.html.php:302
 msgid "Anonymity and privacy"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:300
+#: /tmp/cache/i18n/guest.faq.html.php:307
 msgid "Using SmileAgile"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:305
+#: /tmp/cache/i18n/guest.faq.html.php:312
 msgid "The project"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:310
-#: /tmp/cache/i18n/guest.home.html.php:431
+#: /tmp/cache/i18n/guest.faq.html.php:317
+#: /tmp/cache/i18n/guest.home.html.php:438
 msgid "Are the votes really anonymous?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:315
+#: /tmp/cache/i18n/guest.faq.html.php:322
 msgid "How small can a team be?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:320
-#: /tmp/cache/i18n/guest.home.html.php:458
+#: /tmp/cache/i18n/guest.faq.html.php:327
+#: /tmp/cache/i18n/guest.home.html.php:465
 msgid "Can an AI assistant read my teams' data?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:325
+#: /tmp/cache/i18n/guest.faq.html.php:332
 msgid "Is it only for Scrum teams?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:330
+#: /tmp/cache/i18n/guest.faq.html.php:337
 msgid "Which languages?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:335
+#: /tmp/cache/i18n/guest.faq.html.php:342
 msgid "What's a department?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:340
+#: /tmp/cache/i18n/guest.faq.html.php:347
 msgid "Can I export my data, or delete my account?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:345
+#: /tmp/cache/i18n/guest.faq.html.php:352
 msgid "Is this a finalized product?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:350
+#: /tmp/cache/i18n/guest.faq.html.php:357
 msgid "So, is it free?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:355
-msgid "What is the licence?"
+#: /tmp/cache/i18n/guest.faq.html.php:362
+msgid "What is the license?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:360
+#: /tmp/cache/i18n/guest.faq.html.php:367
 msgid "Any missing features?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.faq.html.php:365
+#: /tmp/cache/i18n/guest.faq.html.php:372
 msgid "Who am I?"
 msgstr ""
 
@@ -2106,32 +2099,39 @@ msgstr ""
 msgid "Open Source"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:423
+#: /tmp/cache/i18n/guest.home.html.php:412
+#, php-format
+msgid ""
+"The code is public on %s, under the %s: anyone can check how the votes stay "
+"anonymous."
+msgstr ""
+
+#: /tmp/cache/i18n/guest.home.html.php:430
 msgid "What Scrum Masters Are Asking"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:449
+#: /tmp/cache/i18n/guest.home.html.php:456
 msgid "The local storage, the cookies: read more in the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:476
+#: /tmp/cache/i18n/guest.home.html.php:483
 msgid "Revoking its access, the voters' information: read more in the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:488
+#: /tmp/cache/i18n/guest.home.html.php:495
 #: /tmp/cache/i18n/guest.pricing.html.php:230
 msgid "More questions? Read the FAQ"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:497
+#: /tmp/cache/i18n/guest.home.html.php:504
 msgid "Ready to transform your next retrospective?"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:506
+#: /tmp/cache/i18n/guest.home.html.php:513
 msgid "Launch Your Next Survey"
 msgstr ""
 
-#: /tmp/cache/i18n/guest.home.html.php:508
+#: /tmp/cache/i18n/guest.home.html.php:515
 msgid "Create Your First Team Survey"
 msgstr ""
 
