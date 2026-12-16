@@ -46,7 +46,7 @@ class UserTest extends IntegrationTest
     /** @var string Email */
     private const EMAIL = 'unittest@smileagile.io';
     /** @var string Password */
-    private const PASSWORD = 's3cr3t-pwd';
+    private const PASSWORD = 's3cr3t-pwd-for-the-tests';
     /** @var string Language */
     private const LANGUAGE = 'fr-FR';
 

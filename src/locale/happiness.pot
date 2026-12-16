@@ -1432,7 +1432,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.faq.html.php:92
 #: /tmp/cache/i18n/guest.terms.html.php:107 /tmp/cache/i18n/layout.html.php:590
 #: /tmp/cache/i18n/user.profile.html.php:569
-#: /tmp/cache/i18n/users.signup.html.php:432
+#: /tmp/cache/i18n/users.signup.html.php:440
 #: /tmp/cache/i18n/users.social-login.html.php:115
 #: src/classes/Guest/ViewsController.php:299
 msgid "Privacy policy"
@@ -2820,7 +2820,7 @@ msgstr ""
 #: /tmp/cache/i18n/guest.privacy.html.php:286
 #: /tmp/cache/i18n/guest.privacy.html.php:719
 #: /tmp/cache/i18n/layout.html.php:597
-#: /tmp/cache/i18n/users.signup.html.php:426
+#: /tmp/cache/i18n/users.signup.html.php:434
 #: src/classes/Guest/ViewsController.php:320
 msgid "Terms and conditions"
 msgstr ""
@@ -4125,7 +4125,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:628 /tmp/cache/i18n/user.html.php:586
 #: /tmp/cache/i18n/user.profile.html.php:384
-#: /tmp/cache/i18n/users.signup.html.php:339
+#: /tmp/cache/i18n/users.signup.html.php:347
 msgid "English"
 msgstr ""
 
@@ -4135,7 +4135,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:638 /tmp/cache/i18n/user.html.php:584
 #: /tmp/cache/i18n/user.profile.html.php:392
-#: /tmp/cache/i18n/users.signup.html.php:347
+#: /tmp/cache/i18n/users.signup.html.php:355
 msgid "French"
 msgstr ""
 
@@ -4157,7 +4157,7 @@ msgstr ""
 
 #: /tmp/cache/i18n/layout.html.php:671 /tmp/cache/i18n/user.html.php:580
 #: /tmp/cache/i18n/user.profile.html.php:372
-#: /tmp/cache/i18n/users.signup.html.php:324
+#: /tmp/cache/i18n/users.signup.html.php:332
 msgid "Language"
 msgstr ""
 
@@ -4430,7 +4430,7 @@ msgstr ""
 #: /tmp/cache/i18n/organization.html.php:336 /tmp/cache/i18n/team.html.php:525
 #: /tmp/cache/i18n/users.auth.html.php:237
 #: /tmp/cache/i18n/users.forgotten-password.html.php:133
-#: /tmp/cache/i18n/users.reset-password.html.php:235
+#: /tmp/cache/i18n/users.reset-password.html.php:243
 #: /tmp/cache/i18n/users.sub-auth.html.php:164
 msgid "Submit"
 msgstr ""
@@ -5509,31 +5509,31 @@ msgid "To change it, contact an administrator."
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:326
-#: /tmp/cache/i18n/users.signup.html.php:262
 #: /tmp/cache/i18n/users.signup.html.php:270
+#: /tmp/cache/i18n/users.signup.html.php:278
 msgid "First Name"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:336
-#: /tmp/cache/i18n/users.signup.html.php:275
+#: /tmp/cache/i18n/users.signup.html.php:283
 msgid "The first name is mandatory"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:342
-#: /tmp/cache/i18n/users.signup.html.php:284
 #: /tmp/cache/i18n/users.signup.html.php:292
+#: /tmp/cache/i18n/users.signup.html.php:300
 msgid "Middle Name"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:354
-#: /tmp/cache/i18n/users.signup.html.php:302
 #: /tmp/cache/i18n/users.signup.html.php:310
+#: /tmp/cache/i18n/users.signup.html.php:318
 msgid "Last Name"
 msgstr ""
 
 #: /tmp/cache/i18n/user.profile.html.php:364
-#: /tmp/cache/i18n/users.signup.html.php:315
-#: /tmp/cache/i18n/users.signup.html.php:353
+#: /tmp/cache/i18n/users.signup.html.php:323
+#: /tmp/cache/i18n/users.signup.html.php:361
 msgid "The last Name is mandatory"
 msgstr ""
 
@@ -5891,7 +5891,7 @@ msgstr ""
 #: /tmp/cache/i18n/users.auth.html.php:85
 #: /tmp/cache/i18n/users.forgotten-password.html.php:85
 #: /tmp/cache/i18n/users.reset-password.html.php:132
-#: /tmp/cache/i18n/users.signup.html.php:375
+#: /tmp/cache/i18n/users.signup.html.php:383
 #: /tmp/cache/i18n/users.sub-auth.html.php:68
 msgid ""
 "Sorry, an error occurred. Please, contact your admin for some investigation "
@@ -5954,8 +5954,8 @@ msgid "This email is invalid"
 msgstr ""
 
 #: /tmp/cache/i18n/users.auth.html.php:226
-#: /tmp/cache/i18n/users.reset-password.html.php:196
-#: /tmp/cache/i18n/users.signup.html.php:220
+#: /tmp/cache/i18n/users.reset-password.html.php:200
+#: /tmp/cache/i18n/users.signup.html.php:224
 #: /tmp/cache/i18n/users.sub-auth.html.php:153
 msgid "The password is mandatory"
 msgstr ""
@@ -6161,6 +6161,35 @@ msgstr ""
 msgid "No user here."
 msgstr ""
 
+#: /tmp/cache/i18n/users.password-rules.html.php:52
+#, php-format
+msgid ""
+"%d characters at least: a passphrase is welcome. Not a common password, nor "
+"your email."
+msgstr ""
+
+#: /tmp/cache/i18n/users.password-rules.html.php:57
+#, php-format
+msgid "The password is too short: %d characters at least."
+msgstr ""
+
+#: /tmp/cache/i18n/users.password-rules.html.php:62
+#, php-format
+msgid "The password is too long: %d characters at most."
+msgstr ""
+
+#: /tmp/cache/i18n/users.password-rules.html.php:74
+msgid "This password is too common: choose another one."
+msgstr ""
+
+#: /tmp/cache/i18n/users.password-rules.html.php:78
+msgid "The password can't contain your email nor SmileAgile."
+msgstr ""
+
+#: /tmp/cache/i18n/users.password-rules.html.php:82
+msgid "This password is too easy to guess: add a few uncommon words."
+msgstr ""
+
 #: /tmp/cache/i18n/users.reset-password.html.php:84
 #: /tmp/cache/i18n/users.reset-password.html.php:142
 msgid ""
@@ -6173,20 +6202,20 @@ msgstr ""
 msgid "Your password is reset! You can proceed and Log in: %s."
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:206
 #: /tmp/cache/i18n/users.reset-password.html.php:214
-#: /tmp/cache/i18n/users.signup.html.php:230
+#: /tmp/cache/i18n/users.reset-password.html.php:222
 #: /tmp/cache/i18n/users.signup.html.php:238
+#: /tmp/cache/i18n/users.signup.html.php:246
 msgid "Confirm password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:220
-#: /tmp/cache/i18n/users.signup.html.php:244
+#: /tmp/cache/i18n/users.reset-password.html.php:228
+#: /tmp/cache/i18n/users.signup.html.php:252
 msgid "The confirmed password is mandatory"
 msgstr ""
 
-#: /tmp/cache/i18n/users.reset-password.html.php:224
-#: /tmp/cache/i18n/users.signup.html.php:248
+#: /tmp/cache/i18n/users.reset-password.html.php:232
+#: /tmp/cache/i18n/users.signup.html.php:256
 msgid "The confirmed password is not identical to the password"
 msgstr ""
 
@@ -6214,54 +6243,54 @@ msgstr ""
 msgid "Any emails matching the following domain names won't be able to do so:"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:364
+#: /tmp/cache/i18n/users.signup.html.php:372
 msgid "Almost done!"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:368
+#: /tmp/cache/i18n/users.signup.html.php:376
 msgid ""
 "When you click on the Sign Up button, an email is sent shortly: follow the "
 "instructions to confirm your email."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:381
+#: /tmp/cache/i18n/users.signup.html.php:389
 msgid ""
 "You already have an account with this email. Forgot your password? Get a new "
 "one by email, or sign in."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:389
+#: /tmp/cache/i18n/users.signup.html.php:397
 msgid "Get a new password"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:395
+#: /tmp/cache/i18n/users.signup.html.php:403
 msgid "Sign in"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:401
+#: /tmp/cache/i18n/users.signup.html.php:409
 msgid ""
 "Once your email is confirmed, the administrator will proceed with your "
 "account."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:405
+#: /tmp/cache/i18n/users.signup.html.php:413
 msgid "You'll receive an email when your account is activated."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:414
+#: /tmp/cache/i18n/users.signup.html.php:422
 msgid "Sign Up"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:421
+#: /tmp/cache/i18n/users.signup.html.php:429
 msgid ""
 "By signing up, you accept the terms and conditions and the privacy policy."
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:442
+#: /tmp/cache/i18n/users.signup.html.php:450
 msgid "Previous"
 msgstr ""
 
-#: /tmp/cache/i18n/users.signup.html.php:448
+#: /tmp/cache/i18n/users.signup.html.php:456
 msgid "Next"
 msgstr ""
 

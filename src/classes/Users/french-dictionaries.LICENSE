@@ -1,0 +1,16 @@
+french-dictionaries.json: built by scripts/source/french-dictionaries.php (lower case, the accent-free spellings added,
+the words' counts removed and the words trimmed to the 30,000 most frequent, letters only).
+
+french_passwords
+  From SecLists, https://github.com/danielmiessler/SecLists
+  (Passwords/Common-Credentials/Language-Specific/French-common-password-list-top-20000.txt), itself from
+  Richelieu, https://github.com/tarraschk/richelieu, maintained by Maxime Alay-Eddine and Paul Barbaste.
+  Licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0):
+  https://creativecommons.org/licenses/by/4.0/
+
+french_words
+  From FrequencyWords, https://github.com/hermitdave/FrequencyWords (content/2018/fr/fr_50k.txt), by Hermit Dave,
+  word frequencies from OpenSubtitles.
+  Licensed under the Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0):
+  https://creativecommons.org/licenses/by-sa/4.0/
+  This list, adapted from it, is shared under the same license (CC BY-SA 4.0), not under the project's ISC license.

@@ -6089,3 +6089,24 @@ msgstr "page de contact"
 #, php-format
 msgid "Not a developer? Send the files through the %s."
 msgstr "Pas développeur ? Envoie les fichiers par la %s."
+
+#, php-format
+msgid "%d characters at least: a passphrase is welcome. Not a common password, nor your email."
+msgstr "%d caractères au moins : une phrase secrète est bienvenue. Ni un mot de passe courant, ni ton courriel."
+
+#, php-format
+msgid "The password is too short: %d characters at least."
+msgstr "Le mot de passe est trop court : %d caractères au moins."
+
+#, php-format
+msgid "The password is too long: %d characters at most."
+msgstr "Le mot de passe est trop long : %d caractères au plus."
+
+msgid "This password is too common: choose another one."
+msgstr "Ce mot de passe est trop courant : choisis-en un autre."
+
+msgid "The password can't contain your email nor SmileAgile."
+msgstr "Le mot de passe ne peut contenir ni ton courriel ni SmileAgile."
+
+msgid "This password is too easy to guess: add a few uncommon words."
+msgstr "Ce mot de passe est trop facile à deviner : ajoute quelques mots moins courants."

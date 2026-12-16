@@ -17,6 +17,40 @@ class Main {
     }
 
     /**
+     * A new password's rule broken, of the ones the browser checks: its length (its data-min, data-max), in characters as
+     * the server counts them; the others (a common password, the email) are the server's
+     */
+    static passwordRule(elt) {
+        const length = [...elt.val()].length;
+        if (length < Number(elt.attr("data-min"))) {
+            return "too-short";
+        }
+        if (length > Number(elt.attr("data-max"))) {
+            return "too-long";
+        }
+        return null;
+    }
+
+    /** A password field's rule shown (its help, data-rule; the field marked), or none (the field neutral) */
+    static showPasswordRule(elt, rule) {
+        const helps = elt.parents(".field").find('.help.invalid[data-rule]');
+        helps.hide();
+        if (rule) {
+            helps.filter('[data-rule="' + rule + '"]').show();
+            elt.addClass("is-danger");
+        } else {
+            elt.removeClass("is-danger");
+        }
+    }
+
+    /** The password's rule a refusal names (a 400: '... rule "common": ...'), or null */
+    static refusedPasswordRule(jqXHR) {
+        const error = jqXHR.responseJSON ? jqXHR.responseJSON.error : null;
+        const match = jqXHR.status === 400 && typeof error === "string" ? /^"password" refused, rule "([a-z-]+)"/.exec(error) : null;
+        return match ? match[1] : null;
+    }
+
+    /**
      * A wait's notification shown, from a Retry-After's seconds: its .wait text for the minutes left, rounded up, at
      * most its last one (the texts translated on the server, the plural by the language's rule)
      */

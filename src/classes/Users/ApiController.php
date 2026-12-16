@@ -425,7 +425,7 @@ class ApiController extends \Core\Controller\Api
             required: ['email', 'password', 'password_confirm'],
             properties: [
                 new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string', format: 'email')),
-                new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password')),
+                new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password', minLength: PasswordPolicy::MIN_LENGTH, maxLength: PasswordPolicy::MAX_LENGTH, description: PasswordPolicy::DESCRIPTION)),
                 new OAS\Property(property: 'password_confirm', schema: new OAS\Schema(type: 'string', format: 'password')),
             ],
         )),
@@ -467,7 +467,7 @@ class ApiController extends \Core\Controller\Api
         }
 
         //--- Check the passwords are consistent
-        $password = self::validPassword($parsedBody);
+        $password = self::validPassword($parsedBody, $user->getEmail());
         if ($password !== ($parsedBody['password_confirm'] ?? null)) {
             trigger_error(__METHOD__ . "($uuid): Not same passwords", E_USER_WARNING);
             return $response
@@ -505,7 +505,7 @@ class ApiController extends \Core\Controller\Api
         path: '/api/users/{user_id}/password',
         operationId: 'setUserPassword',
         summary: "Set a user's password",
-        description: 'JSON Patch, `replace` on `/`, the password as its value',
+        description: "JSON Patch, `replace` on `/`, the password as its value: the sign-up's rules (a refusal names its rule)",
         security: [],
         tags: [\ApiDocs\Spec::SERVER_ONLY],
         parameters: [new OAS\Parameter(name: 'user_id', in: 'path', required: true, schema: new OAS\Schema(type: 'integer'))],
@@ -537,7 +537,7 @@ class ApiController extends \Core\Controller\Api
                 case '/':
                     //--- Actually update the password (hash)
                     $newUser = $resource->resetUuid();
-                    $newUser->computeHash(self::validPassword(['password' => $patch->getValue()]));
+                    $newUser->computeHash(self::validPassword(['password' => $patch->getValue()], $resource->getEmail()));
                     $mapper = new Mapper($this->getModule('db'));
                     $mapper->updatePassword($newUser);
                     break;
@@ -571,12 +571,12 @@ class ApiController extends \Core\Controller\Api
         path: '/backdoor/password',
         operationId: 'checkPassword',
         summary: 'Check a password',
-        description: 'The rules a new password follows',
+        description: 'The rules a new password follows (an optional `email`, the account\'s: not in the password)',
         security: [],
         tags: [\ApiDocs\Spec::SERVER_ONLY],
         requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
             required: ['password'],
-            properties: [new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password'))],
+            properties: [new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password', minLength: PasswordPolicy::MIN_LENGTH, maxLength: PasswordPolicy::MAX_LENGTH, description: PasswordPolicy::DESCRIPTION))],
         )),
         responses: [
             new OAS\Response(response: 200, description: 'Valid'),
@@ -597,7 +597,7 @@ class ApiController extends \Core\Controller\Api
                 'email'     => 'will@loche.info',
                 'plan'      => 'beta'
             ]
-        ))->computeHash(self::validPassword(\Core\Request::getParsedObject($request)));
+        ))->computeHash(self::validPassword($fields = \Core\Request::getParsedObject($request), is_string($fields['email'] ?? null) ? $fields['email'] : null));
 
         return $response
             ->withHeader('Content-Type', 'application/json')
@@ -631,7 +631,7 @@ class ApiController extends \Core\Controller\Api
             required: ['email', 'password', 'firstname', 'lastname'],
             properties: [
                 new OAS\Property(property: 'email', schema: new OAS\Schema(type: 'string', format: 'email')),
-                new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password')),
+                new OAS\Property(property: 'password', schema: new OAS\Schema(type: 'string', format: 'password', minLength: PasswordPolicy::MIN_LENGTH, maxLength: PasswordPolicy::MAX_LENGTH, description: PasswordPolicy::DESCRIPTION)),
                 new OAS\Property(property: 'firstname', schema: new OAS\Schema(type: 'string')),
                 new OAS\Property(property: 'middlename', schema: new OAS\Schema(type: 'string')),
                 new OAS\Property(property: 'lastname', schema: new OAS\Schema(type: 'string')),
@@ -656,7 +656,7 @@ class ApiController extends \Core\Controller\Api
 
         //--- A sign up's fields only: never its state (active, email validated), plan, UUID nor API key
         $user = new Entity(array_intersect_key($parsedBody, array_flip(['email', 'firstname', 'middlename', 'lastname', 'language'])));
-        $user->computeHash(self::validPassword($parsedBody));
+        $user->computeHash(self::validPassword($parsedBody, $parsedBody['email']));
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -1177,21 +1177,17 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
-     * The password of a request's fields: a text, not empty
+     * A new password, from a request's fields: the policy's rules followed (PasswordPolicy)
      *
-     * @param array $fields
+     * @param array       $fields
+     * @param string|null $email The account's, not in the password
      * @return string
      *
-     * @throws BadRequestException Missing, empty or not a text
+     * @throws BadRequestException Missing, not a text, or a rule broken (named in the message)
      */
-    private static function validPassword(#[\SensitiveParameter] array $fields): string
+    private static function validPassword(#[\SensitiveParameter] array $fields, ?string $email = null): string
     {
-        $password = $fields['password'] ?? null;
-        if (!is_string($password) || $password === '') {
-            throw new BadRequestException('"password" is mandatory, a text');
-        }
-
-        return $password;
+        return PasswordPolicy::check($fields['password'] ?? null, $email);
     }
 
     /**
