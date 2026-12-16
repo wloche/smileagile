@@ -13,6 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Core\UnitTest;
 use Users\PasswordPolicy;
+use ZxcvbnPhp\Zxcvbn;
 
 /**
  * The rules a new password follows (Users\PasswordPolicy): a length in characters, a blocklist, not the account's email
@@ -68,6 +69,35 @@ final class PasswordPolicyTest extends UnitTest
     public function aPassword(string $password, ?string $rule): void
     {
         $this->assertSame($rule, PasswordPolicy::brokenRule($password, self::EMAIL));
+    }
+
+    /**
+     * @return array<string, array{string}> French passwords zxcvbn's English dictionaries alone accept
+     */
+    public static function frenchOnly(): array
+    {
+        return [
+            'a phrase'           => ['bonjour mon amour'],
+            'a wish'             => ['joyeux anniversaire'],
+            'two words'          => ['les vacances'],
+            'two words, accents' => ['tournesol jaune'],
+            'words joined'       => ['jetaimetoujours'],
+            'words joined, two'  => ['soleilcouchant'],
+        ];
+    }
+
+    /**
+     * The French dictionaries in use: a French password the English ones alone accept, refused as guessable
+     */
+    #[Test]
+    #[DataProvider('frenchOnly')]
+    public function aFrenchOnlyGuessablePassword(string $password): void
+    {
+        $words = ['smileagile', self::EMAIL, 'ada', 'lovelace', 'example', 'com'];
+        $english = (new Zxcvbn())->passwordStrength($password, $words)['score'];
+        $this->assertGreaterThanOrEqual(PasswordPolicy::MIN_SCORE, $english, 'Accepted by the English dictionaries alone');
+        $this->assertLessThan(PasswordPolicy::MIN_SCORE, PasswordPolicy::score($password, self::EMAIL), 'Refused with the French ones');
+        $this->assertSame(PasswordPolicy::RULE_GUESSABLE, PasswordPolicy::brokenRule($password, self::EMAIL));
     }
 
     /**

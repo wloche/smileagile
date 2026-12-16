@@ -55,6 +55,8 @@ final class PasswordPolicyEndpointsTest extends IntegrationTest
             'common'    => ['qwertyuiop123', PasswordPolicy::RULE_COMMON],
             'the email' => [self::EMAIL . ' 2026', PasswordPolicy::RULE_PERSONAL],
             'guessable' => ['asecretpassword', PasswordPolicy::RULE_GUESSABLE],
+            // Accepted by zxcvbn's English dictionaries alone: the French ones in use
+            'guessable, in French' => ['joyeux anniversaire', PasswordPolicy::RULE_GUESSABLE],
         ];
     }
 
@@ -74,7 +76,7 @@ final class PasswordPolicyEndpointsTest extends IntegrationTest
     }
 
     /**
-     * The reset (the forgotten password's link): refused, the password unchanged; then accepted
+     * The reset (the forgotten password's link): refused, the password unchanged; then accepted, a French passphrase
      */
     #[Test]
     #[DataProvider('refused')]
@@ -87,7 +89,7 @@ final class PasswordPolicyEndpointsTest extends IntegrationTest
         $this->assertRefused($response, $rule);
         $this->assertSame($before, self::hash(), 'The password unchanged');
 
-        $response = self::guest()->post('/api/users/reset-password/' . $user->getUuid(), ['json' => ['email' => self::EMAIL, 'password' => self::PASSWORD . ' again', 'password_confirm' => self::PASSWORD . ' again']]);
+        $response = self::guest()->post('/api/users/reset-password/' . $user->getUuid(), ['json' => ['email' => self::EMAIL, 'password' => 'un vieux pont sur la rivière', 'password_confirm' => 'un vieux pont sur la rivière']]);
         $this->assertSame(204, $response->getStatusCode(), (string) $response->getBody());
     }
 
