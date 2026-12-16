@@ -10,11 +10,10 @@
 
 @use "sass:color";
 
-// The accents, a bit lighter to stand out on graphite
+// The accents, a bit lighter to stand out on graphite; not the AI's purple: white text on it, kept readable
 $lighter: (
   "primary": #4f46e5,
   "link": #4f46e5,
-  "ai": #a855f7,
 );
 
 // The colors with light variants (tweaks.scss)
@@ -41,7 +40,8 @@ $shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
   @each $name, $color in $lighter {
     --bulma-#{$name}-l: #{color.channel($color, "lightness", $space: hsl) + 5%};
   }
-  --bulma-link-text: var(--bulma-link);
+  // The links' text lighter still, readable on graphite (WCAG AA: 4.5:1); the buttons keep the link's color
+  --bulma-link-text: hsl(var(--bulma-link-h), var(--bulma-link-s), 74%);
 
   // The light variants, the messages: a dark tint of the color, with a light shade as text
   @each $name in $shaded {
@@ -71,10 +71,26 @@ $shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
     --bulma-navbar-divider-background-l: var(--bulma-border-l);
   }
 
-  // The grey helpers: compiled with the light theme's greys, the darkest ones are lightened
+  // The grey helpers: compiled with the light theme's greys, the darkest ones are lightened; the grey as the weak text
   .has-text-grey-darker,
   .has-text-grey-dark {
     color: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), 75%) !important;
+  }
+  .has-text-grey {
+    color: hsl(var(--bulma-scheme-h), var(--bulma-scheme-s), var(--bulma-text-weak-l)) !important;
+  }
+
+  // The indigo as text (an outlined button, the primary's text, a table of contents' current entry): the links' lighter
+  // shade, readable on graphite; the solid buttons keep the indigo behind their white text
+  .has-text-primary {
+    color: var(--bulma-link-text) !important;
+  }
+  .button.is-outlined:is(.is-primary, .is-link):not(:hover, :focus-visible, :active) {
+    border-color: var(--bulma-link-text);
+    color: var(--bulma-link-text);
+  }
+  .docs-toc a.is-active {
+    color: var(--bulma-link-text);
   }
 
   // The links in a colored notification: white, underlined
