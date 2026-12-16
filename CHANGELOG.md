@@ -16,10 +16,11 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 
 ## [1.16.x] - 2026-12-16
-Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
+Milestones: [V1.16.0](https://github.com/wloche/smileagile/milestone/104), [V1.16.1](https://github.com/wloche/smileagile/milestone/105)
 > - Accounts: a password policy, 12 characters at least, a common or easy-to-guess one refused, in English and French
 > - Sign-in: the failed attempts limited, the wait shown
 > - The code public on GitHub: its license linked, how to contribute
+> - Pages: more accessible, a "Skip to content" link, the links in the text underlined, stronger contrasts, larger targets on a phone
 
 ### Added
 - [#1406]: Repository: how to contribute (`CONTRIBUTING.md`, a pull request template, a code of conduct, issue forms by type) | documentation
@@ -1120,8 +1121,8 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 > - Implement the Counts on Votes
 > - First release to be published for a team test!! Create a new sprint Teammates can vote Close the sprint Check out the (wonderful) chart
 
-[Unreleased]: https://github.com/wloche/smileagile/compare/v1.16.0...HEAD
-[1.16.x]: https://github.com/wloche/smileagile/compare/v1.15.1...v1.16.0
+[Unreleased]: https://github.com/wloche/smileagile/compare/v1.16.1...HEAD
+[1.16.x]: https://github.com/wloche/smileagile/compare/v1.15.1...v1.16.1
 [1.15.x]: https://github.com/wloche/smileagile/compare/v1.14.1...v1.15.1
 [1.14.x]: https://github.com/wloche/smileagile/compare/v1.13.0...v1.14.1
 [1.13.x]: https://github.com/wloche/smileagile/compare/v1.12.1...v1.13.0
