@@ -21,6 +21,7 @@ Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 
 ### Changed
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
+- [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
 
 ### Security
 - [#1402]: Sign-in: the failed attempts limited, per account and address, the wait shown; a forgotten password's email once every 5 minutes per account | enhancement, security, users
@@ -1194,6 +1195,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1405]: https://github.com/wloche/smileagile/issues/1405
 [#1404]: https://github.com/wloche/smileagile/issues/1404
 [#1402]: https://github.com/wloche/smileagile/issues/1402
 [#1393]: https://github.com/wloche/smileagile/issues/1393

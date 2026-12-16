@@ -1,6 +1,6 @@
 # Deploying and restoring smileagile.io on AWS
 
-Step-by-step guide to bring www.smileagile.io back online with version **1.1.0** (PHP 8.4):
+Step-by-step guide to bring www.smileagile.io back online with version **1.16.0** (PHP 8.4):
 1. Restore the MySQL database from a snapshot of DB instance `<old-db-instance-id>` (MySQL 8.0.42)
 2. Deploy to the Elastic Beanstalk environment `<environment-id>` on the PHP 8.4 platform
 
@@ -200,21 +200,20 @@ aws elasticbeanstalk describe-applications --query "Applications[].[ApplicationN
 Without the old `PWD_PEPPER`, users must reset their password.
 
 ### 0.4 Build the release zip
-The release is built from the Git tag `v1.1.0`, which contains `DEPLOYED_ENV = self::_PROD` and version `1.1.0`.
+The release is built from the Git tag `v1.16.0`, which contains `DEPLOYED_ENV = self::_PROD` and version `1.16.0`.
 
-1. Make sure `~/.docker-build.env` exists and contains your `GITHUB_TOKEN`.
-2. Build:
+1. Build (from the local repository's tag, no GitHub token):
    ```bash
-   make build -- -t v1.1.0 -f prod
+   make build -- -t v1.16.0 -f prod
    ```
-3. Check the zip `~/happy_zips/smileagile-1.1.0-prod.zip`:
+2. Check the zip `~/happy_zips/smileagile-1.16.0-prod.zip`:
    ```bash
-   unzip -l ~/happy_zips/smileagile-1.1.0-prod.zip | grep -E "composer\.(json|lock)|\.ebextensions/" | head
+   unzip -l ~/happy_zips/smileagile-1.16.0-prod.zip | grep -E "composer\.(json|lock)|\.ebextensions/" | head
    ```
    ```bash
-   unzip -p ~/happy_zips/smileagile-1.1.0-prod.zip src/classes/Core/Env.php | grep -E "DEPLOYED_ENV =|VERSION_"
+   unzip -p ~/happy_zips/smileagile-1.16.0-prod.zip src/classes/Core/Env.php | grep -E "DEPLOYED_ENV =|VERSION_"
    ```
-   Expected: `composer.lock` is in the zip, `DEPLOYED_ENV = self::_PROD`, version constants `1`, `1`, `0`.
+   Expected: `composer.lock` is in the zip, `DEPLOYED_ENV = self::_PROD`, version constants `1`, `16`, `0`.
 
 ### 0.5 Test MySQL 8.4 in dev
 The restore (step 1.4) upgrades the database to MySQL 8.4, so test the app on 8.4 first:
@@ -369,7 +368,7 @@ Before every risky change (upgrade, DB migrations), take a **manual snapshot**, 
 
 ---
 
-## 2. Deploy version 1.1.0 on PHP 8.4
+## 2. Deploy version 1.16.0 on PHP 8.4
 
 ### 2.1 Check the environment `<environment-id>`
 ```bash
@@ -488,15 +487,15 @@ aws elasticbeanstalk create-storage-location --query S3Bucket --output text
 ```
 Upload the zip:
 ```bash
-aws s3 cp ~/happy_zips/smileagile-1.1.0-prod.zip s3://<bucket>/smileagile/smileagile-1.1.0-prod.zip
+aws s3 cp ~/happy_zips/smileagile-1.16.0-prod.zip s3://<bucket>/smileagile/smileagile-1.16.0-prod.zip
 ```
 Create the application version:
 ```bash
-aws elasticbeanstalk create-application-version --application-name <application> --version-label v1.1.0 --source-bundle S3Bucket=<bucket>,S3Key=smileagile/smileagile-1.1.0-prod.zip --process
+aws elasticbeanstalk create-application-version --application-name <application> --version-label v1.16.0 --source-bundle S3Bucket=<bucket>,S3Key=smileagile/smileagile-1.16.0-prod.zip --process
 ```
 Deploy it:
 ```bash
-aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label v1.1.0
+aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label v1.16.0
 ```
 Follow the deployment:
 ```bash
@@ -506,11 +505,11 @@ eb events -f
 EB CLI alternative: in `.elasticbeanstalk/config.yml`, add
 ```yaml
 deploy:
-  artifact: ~/happy_zips/smileagile-1.1.0-prod.zip
+  artifact: ~/happy_zips/smileagile-1.16.0-prod.zip
 ```
 then:
 ```bash
-eb deploy --label v1.1.0
+eb deploy --label v1.16.0
 ```
 
 Console alternative: environment overview → **Upload and deploy**.
@@ -576,7 +575,7 @@ composer --version
 | `php -m` | `gettext`, `gd`, `pdo_mysql`, `mbstring` | Composer fails with `requires ext-…`: install the missing PHP extension with a `.ebextensions` file |
 | `locale -a` | the 7 locales + `en_US` | Pages stay in English (see below) |
 | `zend.exception_ignore_args` | `On`: the stack traces without the calls' arguments. Set by `.ebextensions/02_php-settings.config` (`/etc/php.d/zz-smileagile.ini`): the app's secrets are marked `#[\SensitiveParameter]`, but not every library's (f.e. `lcobucci/jwt`'s parser shows the login cookie) | `ls /etc/php.d/zz-smileagile.ini`: missing, the deploy didn't apply `.ebextensions`; present, PHP-FPM not restarted since (`sudo systemctl restart php-fpm`) |
-| `/health` | `"version":"1.1.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
+| `/health` | `"version":"1.16.0"`, `"Database is connected"` | Check `RDS_*` and the security group |
 | `composer --version` | Composer 2, Elastic Beanstalk's: it installs `vendor/` at each deploy (`composer_options` in `.ebextensions/02_php-settings.config`: `--no-dev --optimize-autoloader`), not our images' (pinned there) | An old one: a newer platform version (step 2.4); `composer diagnose` audits its own dependencies |
 | Emails | A "Forgotten password" email arrives | See *Emails* below |
 
@@ -671,7 +670,7 @@ Load-balanced environment with an HTTPS listener (port 443) using the ACM certif
 
 | Check | Expected |
 |---|---|
-| `curl -s https://www.smileagile.io/health` | `"version":"1.1.0"`, `"Database is connected"`, database version |
+| `curl -s https://www.smileagile.io/health` | `"version":"1.16.0"`, `"Database is connected"`, database version |
 | `curl -sI http://smileagile.io` | Redirect to `https://www.smileagile.io` |
 | Log in with an existing account | Works: `PWD_PEPPER` and `JWT_SECRET` are right |
 | A survey vote page with `?lang=hi`, `?lang=de`, `?lang=te` | Translated (Hindi, German, Telugu) |
@@ -742,7 +741,7 @@ aws logs put-retention-policy --log-group-name <log-group> --retention-in-days 7
 
 | Problem | Rollback |
 |---|---|
-| Version 1.1.0 doesn't work | Deploy the previous version: `aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].VersionLabel"`, then `aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label <previous>` |
+| Version 1.16.0 doesn't work | Deploy the previous version: `aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].VersionLabel"`, then `aws elasticbeanstalk update-environment --environment-id <environment-id> --version-label <previous>` |
 | Platform change failed (option A) | Apply the saved configuration: `eb config <environment> --cfg before-php84` |
 | Blue/green | `eb swap` back to the old environment (keep it until everything is checked) |
 | MySQL 8.4 problem | Restore the last 8.0 snapshot to a new instance (Extended Support charges apply again), update `RDS_HOSTNAME` |

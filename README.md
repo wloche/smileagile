@@ -62,7 +62,7 @@ The demo team Phoenix, as in the [documentation](https://www.smileagile.io/views
 * [CLAUDE.md](CLAUDE.md): the project's conventions, for AI coding assistants
 
 ## Stack
-PHP 8.4, Slim 4, Twig 3, MySQL 8.4, Bulma 1, jQuery 3; deployed on AWS Elastic Beanstalk, RDS, CloudFront.
+PHP 8.4, Slim 4, Twig 3, MySQL 8.4, Bulma 1, jQuery 4; deployed on AWS Elastic Beanstalk, RDS, CloudFront.
 
 ## License
 [ISC](LICENSE)
