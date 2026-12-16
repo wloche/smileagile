@@ -178,9 +178,9 @@ Home template: the product's value first, then how it works, the AI assistants, 
                 <div class="column">
                     <h3 class="title is-5">{% trans "Open Source" %}</h3>
                     <p>
-                        {% trans "The code is under the" %}
-                        <a rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
-                        {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
+                        {% set isc %}{% trans "ISC license" %}{% endset %}
+                        {% set code %}{% trans "The code is public on %s, under the %s: anyone can check how the votes stay anonymous." %}{% endset %}
+                        {{ code|trim|format('<a rel="noopener" target="_blank" href="https://github.com/wloche/smileagile">GitHub</a>', '<a rel="noopener" target="_blank" href="https://github.com/wloche/smileagile/blob/main/LICENSE">' ~ (isc|trim) ~ '</a>')|raw }}
                     </p>
                 </div>
             </div>

@@ -81,9 +81,9 @@ topics and their questions, guest.documentation.js), jump links on a phone, a bo
 {% endset %}
 {% set answer_licence %}
 <p>
-    {% trans "The code is under the" %}
-    <a rel="noreferrer" target="_blank" href="https://en.wikipedia.org/wiki/ISC_license">{% trans "ISC license" %}</a>.
-    {% trans "My Git repository is not public yet, I need to fix some code I'm ashamed of first!" %}
+    {% set isc %}{% trans "ISC license" %}{% endset %}
+    {% set licence %}{% trans "The %s: the code can be used, changed and shared, its copyright notice kept. It's public on %s." %}{% endset %}
+    {{ licence|trim|format('<a rel="noopener" target="_blank" href="https://github.com/wloche/smileagile/blob/main/LICENSE">' ~ (isc|trim) ~ '</a>', '<a rel="noopener" target="_blank" href="https://github.com/wloche/smileagile">GitHub</a>')|raw }}
 </p>
 {% endset %}
 {% set answer_features %}
@@ -116,7 +116,7 @@ topics and their questions, guest.documentation.js), jump links on a phone, a bo
 {% set q_data %}{% trans "Can I export my data, or delete my account?" %}{% endset %}
 {% set q_finalized %}{% trans "Is this a finalized product?" %}{% endset %}
 {% set q_free %}{% trans "So, is it free?" %}{% endset %}
-{% set q_licence %}{% trans "What is the licence?" %}{% endset %}
+{% set q_licence %}{% trans "What is the license?" %}{% endset %}
 {% set q_features %}{% trans "Any missing features?" %}{% endset %}
 {% set q_author %}{% trans "Who am I?" %}{% endset %}
 {% set faq = [

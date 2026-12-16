@@ -6067,3 +6067,25 @@ msgstr[1] "Trop de tentatives échouées : réessaie dans %d minutes."
 
 msgid "A failed sign-in and a forgotten password's email: the IP address and a fingerprint of the email (not readable), one day, to limit password guessing."
 msgstr "Une connexion échouée et le courriel d'un mot de passe oublié : l'adresse IP et une empreinte du courriel (illisible), un jour, pour limiter les essais de mots de passe."
+
+#, php-format
+msgid "The code is public on %s, under the %s: anyone can check how the votes stay anonymous."
+msgstr "Le code est public sur %s, sous %s : chacun peut vérifier comment les votes restent anonymes."
+
+#, php-format
+msgid "The %s: the code can be used, changed and shared, its copyright notice kept. It's public on %s."
+msgstr "La %s : le code peut être utilisé, modifié et partagé, en gardant sa mention de copyright. Il est public sur %s."
+
+msgid "What is the license?"
+msgstr "Quelle est la licence ?"
+
+#, php-format
+msgid "The code is public on %s: propose a translation with a pull request."
+msgstr "Le code est public sur %s : propose une traduction par une pull request."
+
+msgid "contact page"
+msgstr "page de contact"
+
+#, php-format
+msgid "Not a developer? Send the files through the %s."
+msgstr "Pas développeur ? Envoie les fichiers par la %s."

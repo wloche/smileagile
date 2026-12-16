@@ -19,6 +19,9 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [1.16.x] - 2026-12-14
 Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 
+### Changed
+- [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
+
 ### Security
 - [#1402]: Sign-in: the failed attempts limited, per account and address, the wait shown; a forgotten password's email once every 5 minutes per account | enhancement, security, users
 
@@ -1191,6 +1194,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1404]: https://github.com/wloche/smileagile/issues/1404
 [#1402]: https://github.com/wloche/smileagile/issues/1402
 [#1393]: https://github.com/wloche/smileagile/issues/1393
 [#1391]: https://github.com/wloche/smileagile/issues/1391

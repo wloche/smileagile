@@ -265,10 +265,12 @@ AI assistants), the privacy and the anonymity, the roles, contributing (the code
                 {% set tooling %}{% trans "%s helps to edit the %s files, but it's no longer required: an AI assistant (an LLM) translates them with minimal corrections." %}{% endset %}
                 {{ tooling|trim|format('<a href="https://poedit.net/" rel="noreferrer" target="_blank">POEdit</a>', '<code>.po</code>')|raw }}
             </p>
-            <blockquote class="is-danger">
-                {% trans "Because the Git repository is not public yet, contact the author to be added as a contributor." %}
-                {% trans "The process will be using the regular pull request." %}
-                {% trans "If you are not a developer, requesting and sending the update to the author can still be used." %}
+            <blockquote class="is-info">
+                {% set contribute %}{% trans "The code is public on %s: propose a translation with a pull request." %}{% endset %}
+                {{ contribute|trim|format('<a rel="noopener" target="_blank" href="https://github.com/wloche/smileagile">GitHub</a>')|raw }}
+                {% set contact_page %}{% trans "contact page" %}{% endset %}
+                {% set send %}{% trans "Not a developer? Send the files through the %s." %}{% endset %}
+                {{ send|trim|format('<a href="/views/guest/contact">' ~ (contact_page|trim) ~ '</a>')|raw }}
                 {% trans "I'll make sure your name is on the credits." %}
             </blockquote>
 
