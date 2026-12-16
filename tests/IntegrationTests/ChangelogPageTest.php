@@ -72,16 +72,19 @@ class ChangelogPageTest extends IntegrationTest
     }
 
     /**
-     * The Unreleased section (`## [Unreleased]`, a link on GitHub): its entries' issues linked as a release's
+     * The Unreleased section (`## [Unreleased]`, a link on GitHub): its entries' issues linked as a release's; empty
+     * (right after a release), not shown
      */
     #[Test]
     public function unreleased(): void
     {
         $this->assertSame(1, preg_match('/^## \[Unreleased\]\n(.*?)\n## /ms', (string) file_get_contents(dirname(__DIR__, 2) . '/CHANGELOG.md'), $section));
         preg_match_all('/\[#([0-9]+)\]/', $section[1], $issues);
-        $this->assertNotEmpty($issues[1]);
 
         $page = self::page();
+        if ($issues[1] === []) {
+            $this->assertStringNotContainsString('fa-lightbulb', $page);
+        }
         foreach ($issues[1] as $issue) {
             $this->assertStringContainsString('<a href="https://github.com/wloche/smileagile/issues/' . $issue . '" rel="noreferrer" target="_blank" class="is-link">#' . $issue . '</a>', $page, $issue);
         }

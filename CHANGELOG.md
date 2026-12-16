@@ -14,7 +14,6 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 
 
 ## [Unreleased]
-- [#437]: Provide 2FA | security
 
 ## [1.16.x] - 2026-12-16
 Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
@@ -27,6 +26,7 @@ Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 
 ### Changed
 - [#766]: Pages: addressing accessibility report from Google Lighthouse | enhancement, SEO
+- [#1399]: Backlog: a public GitHub project, every issue by theme and priority; the changelog's empty Unreleased hidden | documentation
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
 
@@ -1209,6 +1209,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1404]: https://github.com/wloche/smileagile/issues/1404
 [#1402]: https://github.com/wloche/smileagile/issues/1402
 [#1401]: https://github.com/wloche/smileagile/issues/1401
+[#1399]: https://github.com/wloche/smileagile/issues/1399
 [#1393]: https://github.com/wloche/smileagile/issues/1393
 [#1391]: https://github.com/wloche/smileagile/issues/1391
 [#1390]: https://github.com/wloche/smileagile/issues/1390
@@ -1576,7 +1577,6 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#442]: https://github.com/wloche/smileagile/issues/442
 [#439]: https://github.com/wloche/smileagile/issues/439
 [#438]: https://github.com/wloche/smileagile/issues/438
-[#437]: https://github.com/wloche/smileagile/issues/437
 [#436]: https://github.com/wloche/smileagile/issues/436
 [#428]: https://github.com/wloche/smileagile/issues/428
 [#425]: https://github.com/wloche/smileagile/issues/425

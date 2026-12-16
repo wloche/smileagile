@@ -57,6 +57,8 @@ link each; the 0.x history by year, a link to its newest release. A link opens i
     <div class="message-body">{{ changelog.getDescription() |raw }}</div>
 </article>
 
+{#- Unreleased: shown when it lists something, gone right after a release -#}
+{% if changelog.getUnreleased()|trim is not empty %}
 <article class="message is-info changelog">
     <div class="message-header">
         <p>
@@ -68,6 +70,7 @@ link each; the 0.x history by year, a link to its newest release. A link opens i
     </div>
     <div class="message-body">{{ changelog.getUnreleased() |raw }}</div>
 </article>
+{% endif %}
 
 {# for release in changelog.getReleases() %}
 <article class="message is-info changelog">
