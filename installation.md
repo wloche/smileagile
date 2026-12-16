@@ -94,8 +94,7 @@ demo data included. The pull request shows the result before its merge.
   docker compose -p smileagile-ci -f docker-compose-ci.yml exec -w /var/www/src smileagile-web-ci ./vendor/bin/phpunit --no-coverage
   docker compose -p smileagile-ci -f docker-compose-ci.yml down -v
   ```
-- **The minutes**: a private repository, GitHub Free's allowance ($12 a month, ~2,000 minutes on Linux); without a payment
-  method, the runs stop when it's used up
+- **The minutes**: free, the repository public (GitHub's standard runners)
 
 ### Cloc
 ```shell
@@ -324,8 +323,7 @@ Script ./scripts/source/phpdoc.sh handling the doc event returned with error cod
 - docker is working / Docker Desktop
     - [Docker Desktop overview](https://docs.docker.com/desktop/)
     - [Install Docker Compose](https://docs.docker.com/compose/install/)
-- you created a git token, amd exposed it in `~/.docker-build.env`, a file containing `GITHUB_TOKEN=ghp_****`
-  - [New personal access token (classic)](https://github.com/settings/tokens/new), check `repo`: "Full control of private repositories"
+- no GitHub token: the zip is built from the local repository's tag (`git archive`)
 
 ## One single command!
 ```shell
@@ -350,7 +348,7 @@ ROOT_DIR=~/PhpstormProjects/smileagile
 cd scripts/docker/images/
 docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
 DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug
-docker run --env-file ~/.docker-build.env -v ${ROOT_DIR}:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
+docker run -v ${ROOT_DIR}:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
 ```
 
 ## Cleaning!

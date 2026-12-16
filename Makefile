@@ -108,13 +108,10 @@ endif
 
 
 build: image_build
-	# Building! Creating the zip file in ~/happy_zips
-ifeq ("$(wildcard ~/.docker-build.env)","")
-	$(error "missing ~/.docker-build.env file containing your GITHUB_TOKEN")
-endif
+	# Building! Creating the zip file in ~/happy_zips (from the local repository's tag: no GitHub token)
 	cd "${ROOT_DIR}/scripts/docker/images/"; \
 	mkdir -p ~/happy_zips; \
-	docker run --env-file ~/.docker-build.env \
+	docker run \
 	-e HOST_ZIP_FOLDER="$(HOME)/happy_zips" \
 	-v ${ROOT_DIR}:/var/www/src -v ~/happy_zips:/root/happy_zips \
 	-ti --rm smileagile/build:${PHP_VERSION} \
