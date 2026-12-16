@@ -81,10 +81,11 @@ company's Google Workspace account, or a provider's from an AI assistant's conne
                 <div class="field-body">
                     <div class="field">
                         <p class="control has-icons-left">
-                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require" autocomplete="new-password">
+                            <input class="input is-primary" type="password" name="password" id="password" placeholder="{% trans 'Password' %}" data-validate="require" data-handler="password" data-min="{{ constant('Users\\PasswordPolicy::MIN_LENGTH') }}" data-max="{{ constant('Users\\PasswordPolicy::MAX_LENGTH') }}" autocomplete="new-password">
                             <span class="icon is-small is-left"><i class="fas fa-lock"></i></span>
                         </p>
                         <p class="help is-danger mandatory is-hidden">{% trans "The password is mandatory" %}</p>
+                        {% include 'users.password-rules.html' %}
                     </div>
                 </div>
             </div>
@@ -174,6 +175,7 @@ company's Google Workspace account, or a provider's from an AI assistant's conne
                 <p class="is-info">{% trans "When you click on the Sign Up button, an email is sent shortly: follow the instructions to confirm your email." %}</p>
             </div>
 
+            {#- A password the server refused (a common one, the email): its rule, back at the Account step #}
             <div id="submitted-error" class="notification is-danger is-hidden">
                 {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
             </div>

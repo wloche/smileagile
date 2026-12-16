@@ -27,6 +27,7 @@ Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
 
 ### Security
+- [#1401]: Accounts: a password policy at the sign-up and the reset, 12 characters at least, a common or easy-to-guess one (English and French) or the email refused; the existing passwords kept | enhancement, security, users
 - [#1402]: Sign-in: the failed attempts limited, per account and address, the wait shown; a forgotten password's email once every 5 minutes per account | enhancement, security, users
 
 ## [1.15.x] - 2026-12-14
@@ -1202,6 +1203,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#1405]: https://github.com/wloche/smileagile/issues/1405
 [#1404]: https://github.com/wloche/smileagile/issues/1404
 [#1402]: https://github.com/wloche/smileagile/issues/1402
+[#1401]: https://github.com/wloche/smileagile/issues/1401
 [#1393]: https://github.com/wloche/smileagile/issues/1393
 [#1391]: https://github.com/wloche/smileagile/issues/1391
 [#1390]: https://github.com/wloche/smileagile/issues/1390

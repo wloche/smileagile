@@ -5,7 +5,8 @@
  */
 class UsersSignup {
     init() {
-        $('.input[data-validate="require"]').on("keyup", function (event) {
+        //--- On input, not on a key released: a paste, an autofill checked too
+        $('.input[data-validate="require"]').on("input", function (event) {
             const notEmpty = new UsersSignup().toggleMandatoryElement($(this));
             const handler = $(this).attr("data-handler");
             if (handler) {
@@ -51,7 +52,15 @@ class UsersSignup {
         }).done(function (data, textStatus, jqXHR) {
             new UsersSignup().submitted(jqXHR);
         }).fail(function (jqXHR) {
-            if (jqXHR.status == 409) {
+            if (Main.refusedPasswordRule(jqXHR)) {
+                //--- A rule the server checks (a common password, the email): back to the Account step, said on its field
+                new UsersSignup().enableButtons();
+                UsersSignupSteps.backToAccount();
+                Main.showPasswordRule($("#password"), Main.refusedPasswordRule(jqXHR));
+                $("#password").parents(".field").find(".label").addClass("has-text-danger");
+                $("#password").trigger("focus").trigger("select");
+                return;
+            } else if (jqXHR.status == 409) {
                 //--- Its own buttons the way out (a new password, the sign in): no Sign Up (its intro, its terms) with this email
                 $("#submitted-error-409").show();
                 $("#button-submit, #signup-intro, #terms-acceptance").hide();
@@ -116,6 +125,10 @@ class UsersSignup {
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();
                 break;
+            case 'password':
+                //--- A new password: its rule's help, not the generic one
+                Main.showPasswordRule(elt, Main.passwordRule(elt));
+                return;
             default:
                 console.debug(elt.attr("id") + ": " + handler + " is not implemented");
                 return;
@@ -133,6 +146,8 @@ class UsersSignup {
             if (showHelper) {
                 eltHelp.show();
             }
+            //--- Empty: mandatory only, no rule's help left (f.e. a password too short, then erased)
+            elt.parents(".field").find(".help.invalid").hide();
             elt.addClass("is-danger");
         }
         return val !== "";
@@ -159,6 +174,17 @@ class UsersSignup {
  * @namespace Users
  */
 class UsersSignupSteps {
+    /** The steps (bulma-steps), once attached */
+    static steps = null;
+
+    /** Back to the first step, the Account (its password refused), as Previous: each step left uncompleted */
+    static backToAccount() {
+        const steps = UsersSignupSteps.steps?.[0];
+        while (steps && steps.get_current_step_id() > 0) {
+            steps.previous_step();
+        }
+    }
+
     beforeNextStep(step_id) {
         // console.log("beforeNextStep(): " + step_id);
         //--- Removing any previously error marked; the step's fields checked
@@ -184,6 +210,13 @@ class UsersSignupSteps {
         }
         return [];
     }
+    /** A step shown: its first thing to do focused, the Profile's first name, the Activation's Sign Up */
+    onShowStep(step_id) {
+        const focused = {1: "#firstname", 2: "#button-submit"}[step_id];
+        if (focused) {
+            $(focused).trigger("focus");
+        }
+    }
     onFinishSteps(step_id) {
         //--- Can no longer go back!
         // console.log("onFinishSteps: " + step_id);
@@ -198,10 +231,11 @@ class UsersSignupSteps {
 window.addEventListener('load', function () {
     new UsersSignup().init();
 
-    bulmaSteps.attach(
+    UsersSignupSteps.steps = bulmaSteps.attach(
         ".steps",
         {
             beforeNext: function (current_id) { return new UsersSignupSteps().beforeNextStep(current_id)},
+            onShow:     function (current_id) { return new UsersSignupSteps().onShowStep(current_id)},
             onFinish:   function (current_id) { return new UsersSignupSteps().onFinishSteps(current_id)},
             // onError:    function (errors) { return new UsersSignupSteps().onErrorSteps(errors)},
         }

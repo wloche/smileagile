@@ -81,6 +81,12 @@ class UsersSubAuth {
                 $("#submitted-error-409").show();
             } else if (jqXHR.status == 404) {
                 $("#submitted-error-404").show();
+            } else if (Main.refusedPasswordRule(jqXHR)) {
+                //--- A rule the server checks (a common password, the email): on its field
+                const password = $("#password");
+                Main.showPasswordRule(password, Main.refusedPasswordRule(jqXHR));
+                password.parents(".field").find(".label").addClass("has-text-danger");
+                password.trigger("focus");
             } else if (jqXHR.status == 429) {
                 Main.showWait($("#submitted-error-429"), parseInt(jqXHR.getResponseHeader("Retry-After"), 10));
             } else {
@@ -122,6 +128,10 @@ class UsersSubAuth {
             case 'passwordConfirm':
                 bl = elt.val() === $("#password").val();
                 break;
+            case 'password':
+                //--- A new password: its rule's help, not the generic one
+                Main.showPasswordRule(elt, Main.passwordRule(elt));
+                return;
             default:
                 console.debug(elt.attr("id") + ": " + handler + " is not implemented");
                 return;
@@ -139,6 +149,8 @@ class UsersSubAuth {
             if (showHelper) {
                 eltHelp.show();
             }
+            //--- Empty: mandatory only, no rule's help left (f.e. a password too short, then erased)
+            elt.parents(".field").find(".help.invalid").hide();
             elt.addClass("is-danger");
         }
         return val !== "";
