@@ -127,12 +127,12 @@ the privacy, the troubleshooting
             <nav class="tabs is-boxed docs-tabs" aria-label="{{ clients_label|trim }}">
                 <ul role="tablist">
                     {% for client in clients %}
-                    <li{% if loop.first %} class="is-active"{% endif %}><a role="tab" href="#{{ client[0] }}" aria-controls="{{ client[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ client[1] }}</a></li>
+                    <li role="presentation"{% if loop.first %} class="is-active"{% endif %}><a role="tab" id="{{ client[0] }}-tab" href="#{{ client[0] }}" aria-controls="{{ client[0] }}" aria-selected="{{ loop.first ? 'true' : 'false' }}">{{ client[1] }}</a></li>
                     {% endfor %}
                 </ul>
             </nav>
 
-            <div class="docs-tab-pane" id="connect-claude" role="tabpanel">
+            <div class="docs-tab-pane" id="connect-claude" role="tabpanel" aria-labelledby="connect-claude-tab">
                 <h3 class="is-sr-only">Claude</h3>
                 <h4 class="title is-5" id="connect-claude-code">Claude Code</h4>
                 <p>{% trans "In a terminal, with your token instead of sa_...:" %}</p>
@@ -149,14 +149,14 @@ the privacy, the troubleshooting
                 <p>{% trans "On a Team or Enterprise plan, an owner adds the connector to your Claude organization first." %}</p>
             </div>
 
-            <div class="docs-tab-pane" id="connect-chatgpt" role="tabpanel">
+            <div class="docs-tab-pane" id="connect-chatgpt" role="tabpanel" aria-labelledby="connect-chatgpt-tab">
                 <h3 class="is-sr-only">ChatGPT</h3>
                 <p>{% trans "In ChatGPT's settings, turn on the developer mode (Apps or Connectors, Advanced settings), then create a connector with the address of the MCP server and the OAuth authentication." %}</p>
                 <p>{% trans "SmileAgile asks you to log in and to allow the access, as for claude.ai." %}</p>
                 <p>{% trans "The developer mode depends on your ChatGPT plan: check OpenAI's help." %}</p>
             </div>
 
-            <div class="docs-tab-pane" id="connect-gemini" role="tabpanel">
+            <div class="docs-tab-pane" id="connect-gemini" role="tabpanel" aria-labelledby="connect-gemini-tab">
                 <h3 class="is-sr-only">Gemini</h3>
                 <h4 class="title is-5" id="connect-gemini-app">Gemini (gemini.google.com, Mac)</h4>
                 <p>
@@ -191,7 +191,7 @@ the privacy, the troubleshooting
                 </p>
             </div>
 
-            <div class="docs-tab-pane" id="connect-cursor" role="tabpanel">
+            <div class="docs-tab-pane" id="connect-cursor" role="tabpanel" aria-labelledby="connect-cursor-tab">
                 <h3 class="is-sr-only">Cursor</h3>
                 <p>{% trans "In the file ~/.cursor/mcp.json, with your token instead of sa_...:" %}</p>
                 <pre class="docs-code" {{ copy_labels|trim|raw }}>{
@@ -205,7 +205,7 @@ the privacy, the troubleshooting
                 <p>{% trans "Or only the address, without the headers: Cursor then asks for your consent, as claude.ai does. Restart Cursor after changing the file." %}</p>
             </div>
 
-            <div class="docs-tab-pane" id="connect-others" role="tabpanel">
+            <div class="docs-tab-pane" id="connect-others" role="tabpanel" aria-labelledby="connect-others-tab">
                 <h3 class="is-sr-only">{{ other_clients|trim }}</h3>
                 <p>{% trans "Any client supporting remote MCP servers (Streamable HTTP) works: with a personal access token in the Authorization header, or with OAuth." %}</p>
             </div>
