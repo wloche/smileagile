@@ -48,4 +48,5 @@ body:
     id: environment
     attributes:
       label: Browser and device
-      placeholder: f.e. Safari on an iPhone, Chrome on Windows; or the AI assistant
+      description: With their versions; or the AI assistant, its app
+      placeholder: f.e. Safari 27 on an iPhone 18 Pro (iOS 27), Chrome 158 on Windows 11; Claude Desktop on macOS

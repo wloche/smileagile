@@ -10,8 +10,8 @@ body:
       description: Who needs it, what for
       placeholder: |
         As a Scrum Master,
-        I'd like ...
-        so that ...
+        I'd like my AI assistant to read my team's morale and its comments,
+        so that it prepares the retrospective with me
     validations:
       required: true
   - type: textarea
