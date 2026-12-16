@@ -9,10 +9,11 @@ Authentication page
 {% endblock %}
 
 {% block content %}
-<div id="submitted-error" class="notification is-danger">
+{#- The messages hidden from the start, shown by the script: nothing pushed down at load -#}
+<div id="submitted-error" class="notification is-danger is-hidden">
     {% trans "Sorry, an error occurred. Please, contact your admin for some investigation and/or try in a few minutes!" %}
 </div>
-<div id="submitted-error-404" class="notification is-danger">
+<div id="submitted-error-404" class="notification is-danger is-hidden">
     {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
 </div>
 <div id="submitted-error-429" class="notification is-warning is-hidden">
@@ -23,7 +24,7 @@ Authentication page
     <span class="wait is-hidden" data-minutes="{{ minutes }}">{{ wait|trim|format(minutes) }}</span>
     {% endfor %}
 </div>
-<div id="submitted-complete" class="notification is-success">
+<div id="submitted-complete" class="notification is-success is-hidden">
     {% trans "Your authentication has passed, congrats!" %}
 </div>
 

@@ -31,6 +31,9 @@ Milestones: [V1.16.0](https://github.com/wloche/smileagile/milestone/104), [V1.1
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
 
+### Fixed
+- [#1413]: Sign-in and sign-up: the page no longer jumps at load | bug, UX
+
 ### Security
 - [#1401]: Accounts: a password policy at the sign-up and the reset, 12 characters at least, a common or easy-to-guess one (English and French) or the email refused; the existing passwords kept | enhancement, security, users
 - [#1402]: Sign-in: the failed attempts limited, per account and address, the wait shown; a forgotten password's email once every 5 minutes per account | enhancement, security, users
@@ -1205,6 +1208,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1413]: https://github.com/wloche/smileagile/issues/1413
 [#1406]: https://github.com/wloche/smileagile/issues/1406
 [#1405]: https://github.com/wloche/smileagile/issues/1405
 [#1404]: https://github.com/wloche/smileagile/issues/1404
