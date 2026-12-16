@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A vulnerability
+    url: https://github.com/wloche/smileagile/security/advisories/new
+    about: Report it privately, never in a public issue (SECURITY.md)
+  - name: A question
+    url: https://www.smileagile.io/views/guest/contact
+    about: The contact page

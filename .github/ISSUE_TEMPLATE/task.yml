@@ -1,0 +1,20 @@
+name: Task
+description: Work that is neither a bug nor a feature (the docs, the tools, the infrastructure)
+type: Task
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why it's needed
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
