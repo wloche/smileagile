@@ -193,9 +193,17 @@ final class EmailConfirmationTest extends IntegrationTest
         $this->assertStringNotContainsString(self::EMAIL, $page);
         $this->assertStringContainsString('id="button-resend" data-uuid="' . $this->user->getUuid() . '"', $page);
         $this->assertStringNotContainsString('name="token"', $page, 'No form');
+        preg_match_all('#<span class="wait is-hidden" data-minutes="(\\d+)">([^<]*)</span>#', $page, $waits);
+        $this->assertSame(range(1, intdiv(EmailConfirmation::RESEND_DELAY, 60)), array_map('intval', $waits[1]), "Resend's wait: a text per minute");
+        $this->assertSame('A link was sent less than 5 minutes ago: ask again in 1 minute.', $waits[2][0]);
+        $this->assertSame('A link was sent less than 5 minutes ago: ask again in 2 minutes.', $waits[2][1]);
+        preg_match_all('#<span class="wait is-hidden" data-minutes="\\d+">([^<]*)</span>#', $this->page('?lang=fr'), $french);
+        $this->assertSame('Un lien est parti il y a moins de 5 minutes : redemande dans 1 minute.', $french[1][0], 'French: the singular for 1, its number kept');
+        $this->assertSame('Un lien est parti il y a moins de 5 minutes : redemande dans 2 minutes.', $french[1][1]);
 
         $page = $this->page('?token=' . $token);
         $this->assertStringContainsString('name="token" id="token" value="' . $token . '"', $page, 'The form, its token');
+        $this->assertMatchesRegularExpression('#<span class="wait is-hidden" data-minutes="' . intdiv(\Users\SignInAttempts::WINDOW, 60) . '">Too many failed attempts: try again in \\d+ minutes\\.</span>#', $page, "The form: the sign-in's wait texts, up to the window");
         $this->assertStringNotContainsString('id="button-resend"', $page);
     }
 

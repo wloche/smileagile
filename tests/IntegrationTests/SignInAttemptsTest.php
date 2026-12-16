@@ -197,6 +197,40 @@ final class SignInAttemptsTest extends IntegrationTest
     }
 
     /**
+     * The sign-in page's wait texts: one per minute of the window, the singular or the plural by the language's rule
+     * (its .po)
+     */
+    #[Test]
+    public function theWaitsTexts(): void
+    {
+        $minutes = intdiv(SignInAttempts::WINDOW, 60);
+        $english = self::waits('/views/users/auth?lang=en');
+        $this->assertCount($minutes, $english, 'A text per minute');
+        $this->assertSame('Too many failed attempts: try again in 1 minute.', $english[1]);
+        $this->assertSame('Too many failed attempts: try again in 2 minutes.', $english[2]);
+        $this->assertSame('Too many failed attempts: try again in ' . $minutes . ' minutes.', $english[$minutes]);
+
+        $french = self::waits('/views/users/auth?lang=fr');
+        $this->assertSame('Trop de tentatives échouées : réessaie dans 1 minute.', $french[1], 'French: the singular for 1, its number kept');
+        $this->assertSame('Trop de tentatives échouées : réessaie dans 2 minutes.', $french[2]);
+    }
+
+    /**
+     * A page's wait texts, by their minutes
+     *
+     * @param string $uri
+     *
+     * @return array<int, string>
+     */
+    private static function waits(string $uri): array
+    {
+        $page = (string) self::client('203.0.113.1')->get($uri)->getBody();
+        preg_match_all('#<span class="wait is-hidden" data-minutes="(\d+)">([^<]*)</span>#', $page, $matches);
+
+        return array_combine(array_map('intval', $matches[1]), array_map(fn(string $text): string => html_entity_decode($text, ENT_QUOTES), $matches[2]));
+    }
+
+    /**
      * @param string $email
      * @param string $password
      * @param string $ip

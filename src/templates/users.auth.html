@@ -16,9 +16,12 @@ Authentication page
     {% trans "Your credentials have failed: either your email or your password are incorrect. Please try again." %}
 </div>
 <div id="submitted-error-429" class="notification is-warning is-hidden">
-    {#- Too many failed attempts: one shown by the script, the minutes from the answer's Retry-After #}
-    <span class="wait-one is-hidden">{% trans "Too many failed attempts: try again in a minute." %}</span>
-    <span class="wait-many is-hidden">{% trans "Too many failed attempts: try again in %d minutes." %}</span>
+    {#- Too many failed attempts: a text per minute left, shown by the script from the answer's Retry-After; the
+        singular or the plural by the language's rule (its .po) #}
+    {% for minutes in 1..(constant('Users\\SignInAttempts::WINDOW') // 60) %}
+    {% set wait %}{% trans %}Too many failed attempts: try again in %d minute.{% plural minutes %}Too many failed attempts: try again in %d minutes.{% endtrans %}{% endset %}
+    <span class="wait is-hidden" data-minutes="{{ minutes }}">{{ wait|trim|format(minutes) }}</span>
+    {% endfor %}
 </div>
 <div id="submitted-complete" class="notification is-success">
     {% trans "Your authentication has passed, congrats!" %}

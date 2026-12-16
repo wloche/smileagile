@@ -6038,12 +6038,11 @@ msgstr "Confirme ton courriel : nous avons envoyé un lien à %s. Regarde dans t
 msgid "A new link is on its way: check your inbox."
 msgstr "Un nouveau lien est en route : regarde dans ta boîte de réception."
 
-msgid "A link was sent less than 5 minutes ago: ask again in a minute."
-msgstr "Un lien est parti il y a moins de 5 minutes : redemande dans une minute."
-
 #, php-format
-msgid "A link was sent less than 5 minutes ago: ask again in %d minutes."
-msgstr "Un lien est parti il y a moins de 5 minutes : redemande dans %d minutes."
+msgid "A link was sent less than 5 minutes ago: ask again in %d minute."
+msgid_plural "A link was sent less than 5 minutes ago: ask again in %d minutes."
+msgstr[0] "Un lien est parti il y a moins de 5 minutes : redemande dans %d minute."
+msgstr[1] "Un lien est parti il y a moins de 5 minutes : redemande dans %d minutes."
 
 msgid "Sorry, the email couldn't be sent: try again in a few minutes."
 msgstr "Désolé, le courriel n'a pas pu partir : réessaie dans quelques minutes."
@@ -6060,12 +6059,11 @@ msgstr "Obtenir un nouveau mot de passe"
 msgid "Sign in"
 msgstr "Se connecter"
 
-msgid "Too many failed attempts: try again in a minute."
-msgstr "Trop de tentatives échouées : réessaie dans une minute."
-
 #, php-format
-msgid "Too many failed attempts: try again in %d minutes."
-msgstr "Trop de tentatives échouées : réessaie dans %d minutes."
+msgid "Too many failed attempts: try again in %d minute."
+msgid_plural "Too many failed attempts: try again in %d minutes."
+msgstr[0] "Trop de tentatives échouées : réessaie dans %d minute."
+msgstr[1] "Trop de tentatives échouées : réessaie dans %d minutes."
 
 msgid "A failed sign-in and a forgotten password's email: the IP address and a fingerprint of the email (not readable), one day, to limit password guessing."
 msgstr "Une connexion échouée et le courriel d'un mot de passe oublié : l'adresse IP et une empreinte du courriel (illisible), un jour, pour limiter les essais de mots de passe."

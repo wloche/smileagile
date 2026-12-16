@@ -17,17 +17,16 @@ class Main {
     }
 
     /**
-     * A wait's notification shown, from a Retry-After's seconds: its .wait-one text ("a minute"), or its .wait-many
-     * one, its %d the minutes left, rounded up (its pattern kept)
+     * A wait's notification shown, from a Retry-After's seconds: its .wait text for the minutes left, rounded up, at
+     * most its last one (the texts translated on the server, the plural by the language's rule)
      */
     static showWait(notification, seconds) {
-        const minutes = Math.max(1, Math.ceil((seconds || 0) / 60));
-        const many = notification.find(".wait-many");
-        if (many.attr("data-pattern") === undefined) {
-            many.attr("data-pattern", many.text());
-        }
-        notification.find(".wait-one").toggleClass("is-hidden", minutes !== 1);
-        many.text(many.attr("data-pattern").replace("%d", String(minutes))).toggleClass("is-hidden", minutes === 1);
+        const waits = notification.find(".wait[data-minutes]");
+        const last = Number(waits.last().attr("data-minutes"));
+        const minutes = Math.min(Math.max(1, Math.ceil((seconds || 0) / 60)), last);
+        waits.each(function () {
+            $(this).toggleClass("is-hidden", Number($(this).attr("data-minutes")) !== minutes);
+        });
         notification.removeClass("is-hidden").show();
     }
 
