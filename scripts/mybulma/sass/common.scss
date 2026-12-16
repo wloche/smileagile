@@ -19,6 +19,30 @@ div.field p.control {
   margin: 0;
 }
 
+/* The links in running text (a paragraph, a list, a table): underlined, not told apart by their color only (WCAG
+   1.4.1); not the buttons, the tags, the menus nor the tabs, seen as such */
+main :is(p, li, td, dd, blockquote) a:not(.button, .tag, .tabs a, .menu a, .breadcrumb a, .pagination a, .dropdown a, .navbar a, .docs-toc a) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+/* "Skip to content" (layout.html): the keyboard's first stop, out of sight until focused */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--bulma-radius);
+  background-color: var(--bulma-scheme-main);
+  color: var(--bulma-text-strong);
+  box-shadow: var(--bulma-shadow);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 /** Footer **/
 .footer {
   padding: 1rem;
@@ -57,6 +81,13 @@ div.field p.control {
 }
 #languages a {
   color: var(--bulma-link-dark);
+}
+/* The footer's links: 24 px tall at least, a finger's target on a phone, apart from their neighbors once wrapped
+   (WCAG 2.5.8) */
+.footer a:not(.button) {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
 }
 
 /* Surveys */

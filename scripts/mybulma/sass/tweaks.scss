@@ -23,9 +23,10 @@ $shaded: ("primary", "link", "info", "success", "warning", "danger", "ai");
 :root {
   // The page: off-white, the boxes, cards, navbar and inputs on it: white (the scheme's main color)
   --bulma-body-background-color: #f9fafb;
-  // Graphite text (#111827)
+  // Graphite text (#111827); the weak one readable on the off-white page (Bulma 1: 48%, 4.49:1; WCAG AA: 4.5:1)
   --bulma-text-strong-l: 11%;
   --bulma-text-title-l: 11%;
+  --bulma-text-weak-l: 46%;
 
   // White text on these colors (Bulma 1: dark on the lighter ones)
   --bulma-primary-invert-l: 100%;
@@ -140,4 +141,9 @@ code {
 .message-body pre {
   background-color: var(--bulma-scheme-main);
   color: var(--bulma-code);
+}
+
+// The grey text (compiled with Bulma's 48%, under 4.5:1 on the off-white page): as the weak text
+.has-text-grey {
+  color: hsl(221, 14%, 46%) !important;
 }

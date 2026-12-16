@@ -3476,10 +3476,6 @@ msgstr "Clôture le sondage Phoenix et prépare ma rétrospective, avec le graph
 msgid "The assistant asks you before closing the survey. The comments become readable once it is closed: the Prepare my retrospective prompt then suggests topics to raise and a format."
 msgstr "L'assistant te demande avant de clôturer le sondage. Les commentaires deviennent lisibles une fois qu'il est clôturé : le prompt Préparer ma rétrospective propose alors des sujets à aborder et un format."
 
-#. #927: the MCP step by step documentation
-msgid "New in 1.2: connect your AI assistant (Claude, ChatGPT, Cursor...). It reads your teams' morale with your permissions, opens and closes the surveys, and helps you prepare retrospectives, health checks and reports."
-msgstr "Nouveau en 1.2 : connecte ton assistant IA (Claude, ChatGPT, Cursor...). Il lit le moral de tes équipes avec tes droits, ouvre et clôture les sondages, et t'aide à préparer tes rétrospectives, bilans de santé et rapports."
-
 msgid "Using an AI assistant? Connect it: "
 msgstr "Tu utilises un assistant IA ? Connecte-le : "
 
@@ -3967,9 +3963,6 @@ msgstr "Suis la tendance du moral sur un graphique, par équipe ou par départem
 msgid "Meet Your AI Retrospective Copilot"
 msgstr "Ton copilote IA pour les rétrospectives"
 
-msgid "New in 1.2"
-msgstr "Nouveau en 1.2"
-
 msgid "Connect your AI assistant (Claude, ChatGPT, Cursor...) to the SmileAgile <strong>MCP</strong> (Model Context Protocol) server. It works with your permissions: it sees what you see, nothing more."
 msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) au serveur <strong>MCP</strong> (Model Context Protocol) de SmileAgile. Il travaille avec tes droits : il voit ce que tu vois, rien de plus."
 
@@ -4233,8 +4226,8 @@ msgstr "Mais le processus était fastidieux, et Excel n'a jamais su montrer les 
 msgid "Completing the Vision: the AI Copilot"
 msgstr "La vision achevée : le copilote IA"
 
-msgid "The goal was never just to collect data, but to make acting on it effortless. The MCP server, new in 1.2, completes that vision."
-msgstr "Le but n'a jamais été de simplement collecter des données, mais de permettre d'agir sans effort. Le serveur MCP, nouveau en 1.2, achève cette vision."
+msgid "The goal was never just to collect data, but to make acting on it effortless. The MCP server completes that vision."
+msgstr "Le but n'a jamais été de simplement collecter des données, mais de permettre d'agir sans effort. Le serveur MCP achève cette vision."
 
 msgid "Connect your AI assistant (Claude, ChatGPT, Cursor...): it reads your teams' morale trends and the anonymous comments, and prepares your retrospectives, health checks and reports when you ask it to. Scrum Masters get their time back for what matters most: their people."
 msgstr "Connecte ton assistant IA (Claude, ChatGPT, Cursor...) : il lit les tendances du moral de tes équipes et les commentaires anonymes, et prépare tes rétrospectives, bilans de santé et rapports quand tu le lui demandes. Les Scrum Masters retrouvent du temps pour l'essentiel : leurs équipes."
@@ -6110,3 +6103,6 @@ msgstr "Le mot de passe ne peut contenir ni ton courriel ni SmileAgile."
 
 msgid "This password is too easy to guess: add a few uncommon words."
 msgstr "Ce mot de passe est trop facile à deviner : ajoute quelques mots moins courants."
+
+msgid "Skip to content"
+msgstr "Aller au contenu"

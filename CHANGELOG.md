@@ -26,6 +26,7 @@ Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
 - [#1406]: Repository: how to contribute (`CONTRIBUTING.md`, a pull request template, a code of conduct, issue forms by type) | documentation
 
 ### Changed
+- [#766]: Pages: addressing accessibility report from Google Lighthouse | enhancement, SEO
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
 
@@ -1473,6 +1474,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [#776]: https://github.com/wloche/smileagile/issues/776
 [#774]: https://github.com/wloche/smileagile/issues/774
 [#772]: https://github.com/wloche/smileagile/issues/772
+[#766]: https://github.com/wloche/smileagile/issues/766
 [#764]: https://github.com/wloche/smileagile/issues/764
 [#762]: https://github.com/wloche/smileagile/issues/762
 [#752]: https://github.com/wloche/smileagile/issues/752

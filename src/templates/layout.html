@@ -112,6 +112,8 @@
     <meta name="msapplication-config" content="/assets/images/browserconfig.xml" />
 </head>
 <body>
+{#- The keyboard's first stop: straight to the page's content, past the menu -#}
+<a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
 
 {% if isMSIE() %}
 <script defer src="{{ asset('/assets/js/modernizr-es6object.min.js') }}"></script>
@@ -265,7 +267,9 @@ if (window.addEventListener) {
 </section>
 {% endif %}
 
-{#- A page with its own sections (f.e. the home) overrides `main`, the others fill `content` -#}
+{#- A page with its own sections (f.e. the home) overrides `main`, the others fill `content`; either one the page's
+main landmark -#}
+<main id="main">
 {% block main %}
 <section class="section content">
 {% if page_title and not no_page_header %}
@@ -275,6 +279,7 @@ if (window.addEventListener) {
 {% endblock %}
 </section>
 {% endblock %}
+</main>
 
 <footer class="footer">
     <div class="content has-text-centered">

@@ -1545,3 +1545,6 @@ msgstr "Контактирај ме"
 
 msgid "A comment is free text: write no names, nor details that identify someone."
 msgstr "Коментар је слободан текст: не пишите имена ни детаље по којима се неко може препознати."
+
+msgid "Skip to content"
+msgstr "Пређи на садржај"
