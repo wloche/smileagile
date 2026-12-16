@@ -80,9 +80,12 @@ Create a survey for a team
     </div>
     <div class="notification is-success is-hidden" id="resend-done">{% trans "A new link is on its way: check your inbox." %}</div>
     <div class="notification is-warning is-hidden" id="resend-wait">
-        {# One shown by the script, the minutes from the answer's Retry-After #}
-        <span class="is-hidden" id="resend-wait-one">{% trans "A link was sent less than 5 minutes ago: ask again in a minute." %}</span>
-        <span class="is-hidden" id="resend-wait-many">{% trans "A link was sent less than 5 minutes ago: ask again in %d minutes." %}</span>
+        {#- A text per minute left, shown by the script from the answer's Retry-After; the singular or the plural by
+            the language's rule (its .po) #}
+        {% for minutes in 1..(constant('Users\\EmailConfirmation::RESEND_DELAY') // 60) %}
+        {% set wait %}{% trans %}A link was sent less than 5 minutes ago: ask again in %d minute.{% plural minutes %}A link was sent less than 5 minutes ago: ask again in %d minutes.{% endtrans %}{% endset %}
+        <span class="wait is-hidden" data-minutes="{{ minutes }}">{{ wait|trim|format(minutes) }}</span>
+        {% endfor %}
     </div>
     <div class="notification is-danger is-hidden" id="resend-error">{% trans "Sorry, the email couldn't be sent: try again in a few minutes." %}</div>
     <div class="field is-grouped is-grouped-centered">

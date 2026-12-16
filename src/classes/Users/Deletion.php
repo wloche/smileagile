@@ -146,6 +146,8 @@ final class Deletion
             ] as $sql) {
                 $this->db->prepare($sql)->execute(['user_id' => $userId]);
             }
+            //--- Its sign-ins' attempts (by its email, no user_id)
+            (new SignInAttempts($this->db))->forget($user->getEmail());
 
             $this->db->commit();
         } catch (\Throwable $e) {

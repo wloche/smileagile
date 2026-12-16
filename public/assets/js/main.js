@@ -16,6 +16,20 @@ class Main {
         return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/.test(email);
     }
 
+    /**
+     * A wait's notification shown, from a Retry-After's seconds: its .wait text for the minutes left, rounded up, at
+     * most its last one (the texts translated on the server, the plural by the language's rule)
+     */
+    static showWait(notification, seconds) {
+        const waits = notification.find(".wait[data-minutes]");
+        const last = Number(waits.last().attr("data-minutes"));
+        const minutes = Math.min(Math.max(1, Math.ceil((seconds || 0) / 60)), last);
+        waits.each(function () {
+            $(this).toggleClass("is-hidden", Number($(this).attr("data-minutes")) !== minutes);
+        });
+        notification.removeClass("is-hidden").show();
+    }
+
     logout() {
         let jqxhr = $.ajax({
             url: "/api/users/auth",

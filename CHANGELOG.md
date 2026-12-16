@@ -16,6 +16,12 @@ The entries are by the maintainer, [@wloche](https://github.com/wloche), unless 
 ## [Unreleased]
 - [#437]: Provide 2FA | security
 
+## [1.16.x] - 2026-12-14
+Milestone: [V1.16.0](https://github.com/wloche/smileagile/milestone/104)
+
+### Security
+- [#1402]: Sign-in: the failed attempts limited, per account and address, the wait shown; a forgotten password's email once every 5 minutes per account | enhancement, security, users
+
 ## [1.15.x] - 2026-12-14
 Milestones: [V1.15.0](https://github.com/wloche/smileagile/milestone/102), [V1.15.1](https://github.com/wloche/smileagile/milestone/103)
 > - Account: an unconfirmed email explained, with a Resend button; a confirmation link per email
@@ -1185,6 +1191,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1402]: https://github.com/wloche/smileagile/issues/1402
 [#1393]: https://github.com/wloche/smileagile/issues/1393
 [#1391]: https://github.com/wloche/smileagile/issues/1391
 [#1390]: https://github.com/wloche/smileagile/issues/1390

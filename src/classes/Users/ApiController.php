@@ -23,6 +23,7 @@ use Core\Exception\Env            as EnvException;
 use Core\Exception\Dev            as DevException;
 
 use Core\Exception\Unprocessable;
+use Core\Exception\TooManyRequests;
 use Core\Message\ForgottenPassword;
 use Core\Middleware\Localization;
 
@@ -81,6 +82,7 @@ class ApiController extends \Core\Controller\Api
             new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OAS\Response(response: 404, description: 'Wrong email or password', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
             new OAS\Response(response: 416, description: 'The email not validated, or the account not activated yet', content: new OAS\MediaType\Json(ref: '#/components/schemas/AccountWorkflow')),
+            new OAS\Response(response: 429, description: 'Too many failed sign-ins for this email or from this address: retry after `Retry-After` seconds', headers: [new OAS\Header(header: 'Retry-After', description: 'Seconds', schema: new OAS\Schema(type: 'integer'))], content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function auth(Request $request, Response $response, array $args): Response
@@ -88,7 +90,7 @@ class ApiController extends \Core\Controller\Api
         //---- Check the user credentials
         $parsedBody = \Core\Request::getParsedBody($request);
 
-        $user = $this->getCheckUserEmailPassword($parsedBody);
+        $user = $this->getCheckUserEmailPassword($request, $parsedBody);
 
         if (!$user->getIsEmailValidated()) {
             $this->getModule('logger')->error('User email not checked');
@@ -188,6 +190,7 @@ class ApiController extends \Core\Controller\Api
             new OAS\Response(response: 400, ref: '#/components/responses/BadRequest'),
             new OAS\Response(response: 404, description: 'Wrong credentials, or the link expired or already used', content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
             new OAS\Response(response: 416, ref: '#/components/responses/Range'),
+            new OAS\Response(response: 429, description: 'Too many failed sign-ins for this email or from this address: retry after `Retry-After` seconds', headers: [new OAS\Header(header: 'Retry-After', description: 'Seconds', schema: new OAS\Schema(type: 'integer'))], content: new OAS\MediaType\Json(ref: '#/components/schemas/Error')),
         ],
     )]
     public function emailValidation(Request $request, Response $response, array $args): Response
@@ -197,7 +200,7 @@ class ApiController extends \Core\Controller\Api
         $parsedBody = \Core\Request::getParsedBody($request);
 
         //--- Check via email and credentials
-        $user = $this->getCheckUserEmailPassword($parsedBody);
+        $user = $this->getCheckUserEmailPassword($request, $parsedBody);
 
         //--- The link's token (a page loaded before the tokens: its `uuid`)
         $token = $parsedBody['token'] ?? $parsedBody['uuid'] ?? '';
@@ -222,32 +225,46 @@ class ApiController extends \Core\Controller\Api
     }
 
     /**
-     * Get a user via the email and password
+     * Get a user via the email and password; the failed attempts limited (SignInAttempts), an unknown email as a known one
      *
+     * @param Request $request Its IP
      * @param mixed $parsedBody The request's body: its email and password, texts (otherwise, as wrong credentials)
      * @return Entity
      * @throws NotFoundException Wrong credentials
+     * @throws TooManyRequests Too many failed attempts: the password not checked
      * @throws EnvException
      * @throws RangeException
      */
-    private function getCheckUserEmailPassword(#[\SensitiveParameter] mixed $parsedBody): Entity
+    private function getCheckUserEmailPassword(Request $request, #[\SensitiveParameter] mixed $parsedBody): Entity
     {
         //--- An email and a password, texts: otherwise, as wrong credentials
         $email = is_array($parsedBody) && is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
         $password = is_array($parsedBody) && is_string($parsedBody['password'] ?? null) ? $parsedBody['password'] : '';
 
+        //--- Too many failures: refused before the password is checked
+        $attempts = new SignInAttempts($this->getModule('db'));
+        $ip = \Core\Request::clientIp($request);
+        $wait = $attempts->secondsBeforeSignIn($email, $ip);
+        if ($wait > 0) {
+            $this->getModule('logger')->warning("Sign-in limited, too many failures (IP $ip): retry in {$wait}s");
+            throw (new TooManyRequests('Too many failed sign-ins: retry later'))->setRetryAfter($wait);
+        }
+
         try {
             $mapper = new Mapper($this->getModule('db'));
             $user = $mapper->getByEmail($email);
         } catch (NotFoundException $e) {
+            $attempts->failed($email, $ip);
             $this->getModule('logger')->debug('Could not fetch user by email: ' . $email);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #email' : ''));
         }
 
         if ($password === '' || !$user->checkPassword($password)) {
+            $attempts->failed($email, $ip);
             $this->getModule('logger')->debug('Password not matching: ' . $email);
             throw new NotFoundException('Credentials error' . (!Env::isProd() ? ' #password' : ''));
         }
+        $attempts->succeeded($email, $ip);
 
         return $user;
     }
@@ -336,7 +353,7 @@ class ApiController extends \Core\Controller\Api
         path: '/api/users/forgotten-password',
         operationId: 'forgottenPassword',
         summary: 'Forgotten password',
-        description: 'An email with a link to set a new password, when the account exists; the same answer otherwise',
+        description: 'An email with a link to set a new password, when the account exists, one every 5 minutes at most; the same answer otherwise',
         security: [],
         tags: ['Account'],
         requestBody: new OAS\RequestBody(required: true, content: new OAS\MediaType\Json(
@@ -352,6 +369,13 @@ class ApiController extends \Core\Controller\Api
     {
         $parsedBody = \Core\Request::getParsedObject($request);
         $email = is_string($parsedBody['email'] ?? null) ? $parsedBody['email'] : '';
+
+        //--- One email every few minutes per account: the same answer (it doesn't say whether one was sent)
+        $attempts = new SignInAttempts($this->getModule('db'));
+        if ($attempts->secondsBeforeReset($email) > 0) {
+            $this->getModule('logger')->info('Forgotten password: an email sent less than ' . SignInAttempts::RESET_DELAY . 's ago, none sent');
+            return $response->withStatus(StatusCodeInterface::STATUS_NO_CONTENT);
+        }
 
         try {
             $mapper = new Mapper($this->getModule('db'));
@@ -370,6 +394,7 @@ class ApiController extends \Core\Controller\Api
             (new ForgottenPassword($request, EmailValidation::TRANSPORT_EMAIL))
                 ->setToUSer($user)
                 ->send();
+            $attempts->resetSent($email, \Core\Request::clientIp($request));
         } catch (RuntimeException $e) {
             trigger_error(__METHOD__ . "(user #{$user->getId()}): " . $e->getMessage(), E_USER_WARNING);
         }

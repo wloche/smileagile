@@ -214,6 +214,21 @@ class Request
     }
 
     /**
+     * The client's IP: the last X-Forwarded-For hop (the viewer's address, added by CloudFront), else the connection's
+     *
+     * @param ServerRequestInterface $request
+     *
+     * @return string|null
+     */
+    public static function clientIp(ServerRequestInterface $request): ?string
+    {
+        $forwarded = array_filter(array_map('trim', explode(',', $request->getHeaderLine('X-Forwarded-For'))));
+        $ip = $forwarded ? end($forwarded) : ($request->getServerParams()['REMOTE_ADDR'] ?? null);
+
+        return $ip === null ? null : substr($ip, 0, 45);
+    }
+
+    /**
      * Is an IPv4 address in a range? An IPv6 address, or none, isn't
      *
      * @param string|null $ip

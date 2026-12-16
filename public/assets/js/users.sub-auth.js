@@ -81,6 +81,8 @@ class UsersSubAuth {
                 $("#submitted-error-409").show();
             } else if (jqXHR.status == 404) {
                 $("#submitted-error-404").show();
+            } else if (jqXHR.status == 429) {
+                Main.showWait($("#submitted-error-429"), parseInt(jqXHR.getResponseHeader("Retry-After"), 10));
             } else {
                 $("#submitted-error").show();
             }
