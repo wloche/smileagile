@@ -206,8 +206,10 @@ class ViewsController extends \Core\Controller\Views
             'token'        => $confirmation === self::CONFIRMATION_FORM ? $token : '',
         ]);
 
-        //--- An account's state, its email: never in a shared cache
-        return $response->withHeader('Cache-Control', \Auth\CacheControl::PRIVATE_NO_STORE);
+        //--- An account's state, its email: never in a shared cache; an account's own page, never in the search engines
+        //--- (robots.txt lets the platforms read it for its link's preview)
+        return $response->withHeader('Cache-Control', \Auth\CacheControl::PRIVATE_NO_STORE)
+            ->withHeader('X-Robots-Tag', 'noindex');
     }
 
     /**

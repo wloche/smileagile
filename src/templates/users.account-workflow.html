@@ -1,6 +1,12 @@
 {#
-Create a survey for a team
+An account's steps, from the sign-up's or the email's link: created, its email confirmed, activated by an administrator
+- Its link shared (a chat, a note): its own title, summary and image (page-og.html); robots.txt lets the platforms read
+  it, its header keeps it out of the search engines (Users\ViewsController::accountWorkflow)
 #}
+{% set seo_label %}{% trans "Your account" %}{% endset %}
+{% set og_include = "page-og.html" %}
+{% set og_page = "account" %}
+{% set og_description %}{% trans "Your SmileAgile account, step by step: your email confirmed, its activation by an administrator, then your first team and its survey." %}{% endset %}
 {% extends "layout.html" %}
 
 {% block javascript %}

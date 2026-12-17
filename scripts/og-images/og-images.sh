@@ -2,7 +2,7 @@
 # Draws the social sharing images (Open Graph, 1200x630) into public/assets/images, from og.html, with Chrome headless:
 # og-SmileAgile-v5-en.png, -fr.png (the default), -changelog.png (English only, as the changelog), and a page in its
 # languages: -privacy-en.png, -privacy-fr.png, -terms-*, -faq-*, -documentation-*, -pricing-*, -about-*,
-# -contact-*, -scrum-master-*, -ai-assistants-*, -skills-* (the guides)
+# -contact-*, -scrum-master-*, -ai-assistants-*, -skills-* (the guides), -account-* (an account's steps)
 #
 # A backup plan: the images may be redrawn with Photoshop, same names. New images: a new version (v6), and their
 # references (Core\Env, changelog-og.html): the platforms and CloudFront cache the images.
@@ -23,7 +23,7 @@ cd "$(dirname "$0")" || die "Cannot change dir"
 
 VARIANTS="en fr changelog privacy-en privacy-fr terms-en terms-fr faq-en faq-fr documentation-en documentation-fr
           pricing-en pricing-fr about-en about-fr contact-en contact-fr scrum-master-en scrum-master-fr
-          ai-assistants-en ai-assistants-fr skills-en skills-fr"
+          ai-assistants-en ai-assistants-fr skills-en skills-fr account-en account-fr"
 
 for variant in ${*:-$VARIANTS}; do
   # --allow-file-access-from-files: the fonts are local files; the virtual time lets them load before the capture

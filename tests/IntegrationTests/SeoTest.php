@@ -31,6 +31,9 @@ class SeoTest extends IntegrationTest
         'fr' => "SmileAgile est un outil simple et anonyme pour les Scrum Masters : le moral de l'équipe, sprint après sprint, et de meilleures rétrospectives.",
     ];
 
+    /** An account's steps, an unknown account's: the page drawn all the same, its first step */
+    private const string ACCOUNT_WORKFLOW = '/views/users/account-workflow/00000000-0000-4000-8000-000000000000';
+
     /**
      * @return array
      */
@@ -99,7 +102,7 @@ class SeoTest extends IntegrationTest
         foreach (['/', '/views/guest/privacy', '/views/guest/terms', '/views/guest/faq', '/views/guest/documentation', '/views/guest/changelog', '/views/guest/pricing',
                   '/views/guest/about', '/views/guest/contact', '/views/guest/documentation/Skills-StepByStep',
                   '/views/guest/documentation/ScrumMaster-StepByStep', '/views/guest/documentation/MCP-StepByStep',
-                  '/views/users/signup'] as $path) {
+                  '/views/users/signup', self::ACCOUNT_WORKFLOW] as $path) {
             foreach (['en', 'fr'] as $language) {
                 $html = (string) self::guest()->get($path . '?lang=' . $language)->getBody();
                 preg_match('#<title>([^<]+)</title>#', $html, $title);
@@ -113,6 +116,27 @@ class SeoTest extends IntegrationTest
                 $this->assertNotSame(self::DEFAULT_DESCRIPTION[$language], $description, "$path, $language: its own description");
             }
         }
+    }
+
+    /**
+     * An account's steps (the sign-up's and the email's link): its link's preview, its own image in its language; read by
+     * the platforms (robots.txt allows it), never in the search engines (its noindex header)
+     */
+    #[Test]
+    public function accountWorkflow(): void
+    {
+        foreach (['en', 'fr'] as $language) {
+            $response = self::guest()->get(self::ACCOUNT_WORKFLOW . '?lang=' . $language);
+            $html = (string) $response->getBody();
+
+            $this->assertSame(200, $response->getStatusCode());
+            $this->assertSame('noindex', $response->getHeaderLine('X-Robots-Tag'));
+            $this->assertStringContainsString('<meta property="og:image" content="https://www.smileagile.io/assets/images/og-SmileAgile-v5-account-' . $language . '.png" />', $html);
+            $this->assertFileExists(dirname(__DIR__, 2) . '/public/assets/images/og-SmileAgile-v5-account-' . $language . '.png');
+        }
+
+        $robots = file_get_contents(dirname(__DIR__, 2) . '/public/robots.txt');
+        $this->assertStringContainsString("\nAllow: /views/users/account-workflow\n", $robots);
     }
 
     /**
