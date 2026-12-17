@@ -1,5 +1,11 @@
 # SmileAgile
 
+[![Tests](https://github.com/wloche/smileagile/actions/workflows/tests.yml/badge.svg)](https://github.com/wloche/smileagile/actions/workflows/tests.yml)
+[![Version](https://img.shields.io/github/v/tag/wloche/smileagile?sort=semver&label=version)](CHANGELOG.md)
+[![License: ISC](https://img.shields.io/github/license/wloche/smileagile)](LICENSE)
+[![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](installation.md)
+[![MCP server](https://img.shields.io/badge/MCP-server-4f46e5?logo=modelcontextprotocol&logoColor=white)](mcp.md)
+
 Anonymous team-morale surveys for Scrum Masters: after each sprint, the team votes from 0 to 5, with an optional
 comment; the Scrum Master follows the morale sprint after sprint and prepares the retrospectives.
 [www.smileagile.io](https://www.smileagile.io)
