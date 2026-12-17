@@ -6106,3 +6106,6 @@ msgstr "Ce mot de passe est trop facile à deviner : ajoute quelques mots moins 
 
 msgid "Skip to content"
 msgstr "Aller au contenu"
+
+msgid "Your SmileAgile account, step by step: your email confirmed, its activation by an administrator, then your first team and its survey."
+msgstr "Ton compte SmileAgile, étape par étape : ton courriel confirmé, son activation par un administrateur, puis ta première équipe et son sondage."

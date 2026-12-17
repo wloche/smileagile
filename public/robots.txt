@@ -3,6 +3,8 @@ Disallow: /views/teams
 Disallow: /views/users
 Disallow: /views/organizations
 Allow: /views/users/signup
+# An account's steps: read for its link's preview, kept out of the results by its noindex header
+Allow: /views/users/account-workflow
 Disallow: /views/surveys
 Disallow: /api
 Disallow: /health
