@@ -24,6 +24,7 @@ Milestones: [V1.16.0](https://github.com/wloche/smileagile/milestone/104), [V1.1
 
 ### Added
 - [#1406]: Repository: how to contribute (`CONTRIBUTING.md`, a pull request template, a code of conduct, issue forms by type) | documentation
+- [#1419]: Repository: badges in the README (the tests, the version, the license, PHP, the MCP server), its topics completed | documentation, enhancement
 
 ### Changed
 - [#579]: Sign-up: the account's link shared with its own preview, a title, a summary and an image | enhancement, users, SEO
@@ -1210,6 +1211,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1419]: https://github.com/wloche/smileagile/issues/1419
 [#1414]: https://github.com/wloche/smileagile/issues/1414
 [#1413]: https://github.com/wloche/smileagile/issues/1413
 [#1406]: https://github.com/wloche/smileagile/issues/1406
