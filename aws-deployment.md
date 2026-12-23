@@ -67,14 +67,10 @@ On `main`, up to date:
 Commit, push, and wait for the CI to pass.
 
 ### A.2 A snapshot, if the release upgrades the database
-Compare production's database version with the last upgrade's number:
 ```bash
-curl -s https://www.smileagile.io/health
+./scripts/source/release-check.sh before
 ```
-```bash
-ls scripts/database/upgrades | tail -1
-```
-The same number: nothing to do. A higher one: the deploy applies the upgrades (A.5), so take a snapshot first. Its name starts with `smileagile-before-`: the only one the deploy user may create (step 0.1b, 3).
+It compares production (its public pages, nothing written) with the local version and its last database upgrade. `no snapshot needed`: nothing to do. `SNAPSHOT NEEDED`: the deploy upgrades the database (A.5), so take a snapshot first, with the two commands it prints. Its name starts with `smileagile-before-`: the only one the deploy user may create (step 0.1b, 3). The zip is `TO DO` until the build (A.4).
 ```bash
 aws rds create-db-snapshot --db-instance-identifier smileagile-db --db-snapshot-identifier smileagile-before-<X-Y-Z>
 ```
@@ -102,16 +98,18 @@ make build
 ```
 It builds the last tag, from the local repository (no GitHub token), into `~/happy_zips/smileagile-<version>-prod.zip`, writes the zip's path in `.elasticbeanstalk/config.yml` (`deploy.artifact`, what the EB CLI deploys), and prints the deploy command. Another tag: `make build -- -t v<version>`.
 
-Check the zip:
-```bash
-unzip -p ~/happy_zips/smileagile-<version>-prod.zip src/classes/Core/Env.php | grep -E "DEPLOYED_ENV =|VERSION_"
-```
-Expected: `DEPLOYED_ENV = self::_PROD`, the version's three numbers.
+The build checks its zip (`scripts/source/release-zip-check.sh`): the version is the tag's, the production mode, the files the server needs. A refused zip stops it, with the reasons: it's kept aside as `….unchecked.zip`, `config.yml` and a former zip of the version are left as they were.
 
 To test the version as deployed before the production: the UAT stack, [installation.md](installation.md), "Testing the app".
 
 ### A.5 The deploy
 A new environment variable or an AWS resource the version needs is set **before** (step 2.6, or its section in part B).
+
+Once built, the check again, now with the zip `eb deploy` sends:
+```bash
+./scripts/source/release-check.sh before
+```
+Expected: `Ready to deploy <version>`. Then:
 ```bash
 eb deploy --label smileagile-v<version>-prod --staged --message "v<version>: <summary>"
 ```
@@ -130,9 +128,9 @@ eb logs --all
 
 ### A.6 Check
 ```bash
-curl -s https://www.smileagile.io/health
+./scripts/source/release-check.sh after
 ```
-Expected: the new version, `"Database is connected"`, the database version (the last upgrade's number), `"is_under_maintenance":false`. Then sign in, open a team's morale chart and a vote page; the whole list, after a larger change: step 6.
+Expected: `<version> is deployed`. It checks the version, the database and its last upgrade, the maintenance, the redirects, the home page and its CSS and JS, `/mcp` and the API's description. Run it on the release commit: the version expected is the local one. Then sign in, open a team's morale chart and a vote page; the whole list, after a larger change: step 6.
 
 ### A.7 Rollback
 The versions already deployed, the latest first:
