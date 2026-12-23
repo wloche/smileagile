@@ -29,6 +29,7 @@ http://localhost:8080, its emails caught by Mailpit (none delivered): http://loc
 | Sharing images (1200x630) | `scripts/og-images/og-images.sh [variant ...]` (Chrome headless, from `og.html`) |
 | Documentation screenshots | `scripts/screenshots/screenshots.sh [shot ...]` (Chrome headless, the dev stack's demo data) |
 | Skills' zips (`/skills.zip` in dev) | `docker exec -w /var/www/src smileagile-web-dev ./scripts/source/skills-zip.sh public/assets/skills` (`release.sh`: versioned) |
+| Production checked around a release | `./scripts/source/release-check.sh before` (a database snapshot needed? the zip to deploy), then `after` the deploy (public pages, read only) |
 | Antigravity's plugin (a skill, `plugins/antigravity` or the version changed) | `./scripts/source/antigravity-plugin.sh dist/antigravity` (committed; `AntigravityPluginTest` checks it) |
 
 In dev, `asset()` serves `public/assets/js/*.js`, not their `.min.js` (built by `make build`, `scripts/source/release.sh`),

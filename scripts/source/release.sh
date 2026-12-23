@@ -146,10 +146,15 @@ mkdir -p ${ZIP_FOLDER}
 ${SCRIPT_FOLDER}/yaml_update.py  --composer_file="composer.json" || die "composer.json update failed"
 
 zip_file=${ZIP_PREFIX}-${version}-${flavor}.zip
+# Built aside, renamed once checked: a refused zip never takes the place of the one the EB CLI deploys; and always a new
+# file, as zip adds to an existing one (the files removed since would stay)
+unchecked="${ZIP_FOLDER}/${ZIP_PREFIX}-${version}-${flavor}.unchecked.zip"
+rm -f "${unchecked}"
 # Without the Photoshop sources (f.e. src/images/*.psd): versioned in the repository, never read in production
-zip -qr ${ZIP_FOLDER}/${zip_file} .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml \
+zip -qr "${unchecked}" .ebextensions/ .platform/ public/ scripts/database src/ tests/ composer.json composer.lock CHANGELOG.md README.md phpunit.xml \
   -x '*.psd' '*.PSD' || die "zip failed"
-unzip -l "${ZIP_FOLDER}/${zip_file}" | grep -qiE '\.psd$' && die "A .psd file is in ${zip_file}"
+bash "${SCRIPT_FOLDER}/release-zip-check.sh" "${unchecked}" "${tag}" "${flavor}" || die "The zip is refused, see above: ${HOST_ZIP_FOLDER}/$(basename "${unchecked}")"
+mv -f "${unchecked}" "${ZIP_FOLDER}/${zip_file}" || die "Cannot rename ${unchecked}"
 echo "ZIP available here: "; tput bold; echo "${HOST_ZIP_FOLDER}/${zip_file}"; tput sgr0
 
 # Clean-up
