@@ -5515,6 +5515,9 @@ msgstr "API"
 msgid "API reference"
 msgstr "Référence de l'API"
 
+msgid "API server"
+msgstr "Serveur de l'API"
+
 msgid ""
 "SmileAgile's REST API, described in OpenAPI 3.1: the teams, their surveys "
 "and anonymous votes, the departments, the access, the errors."
