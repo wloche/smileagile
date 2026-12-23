@@ -23,6 +23,10 @@ $(function () {
         docExpansion: "none",
         defaultModelsExpandDepth: 0,
         //--- Same origin: "Try it out" signed in with the page's own cookie
-        withCredentials: true
+        withCredentials: true,
+        //--- The servers list: Swagger UI's label is empty, a name for the screen readers
+        onComplete: function () {
+            $("#servers", root).attr("aria-label", root.getAttribute("data-servers-label"));
+        }
     });
 });
