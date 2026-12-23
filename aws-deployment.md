@@ -9,7 +9,14 @@ SmileAgile isn't a critical service, so every choice below favours **lowest cost
 
 > - Prices are approximate, for `us-east-1`, and change over time: check the AWS pricing pages before deciding.
 > - Commands run on your Mac unless stated otherwise. Replace `<…>` placeholders with your values.
-> - `<application>` is the Elastic Beanstalk application, its environment `Smileagile-prod-env`: `aws elasticbeanstalk describe-environments --query "Environments[].[ApplicationName,EnvironmentName,EnvironmentId]" --output table`.
+> - `${EB_ENV}` and `${EB_APP}` are the Elastic Beanstalk environment and its application. Set them once in the shell that runs the commands, signed in (step 0.1); a new terminal: again.
+
+```bash
+EB_ENV=Smileagile-prod-env
+EB_APP=$(aws elasticbeanstalk describe-environments --environment-names "${EB_ENV}" --no-include-deleted --query "Environments[0].ApplicationName" --output text)
+echo "${EB_APP} ${EB_ENV}"
+```
+Another environment's name: `aws elasticbeanstalk describe-environments --query "Environments[].[ApplicationName,EnvironmentName,EnvironmentId]" --output table`.
 
 ## Target architecture (cheapest reasonable setup)
 
@@ -36,7 +43,7 @@ Traps that cost far more than the service itself (step 5):
 
 | Trap | Extra cost / month |
 |---|---|
-| **A MySQL version past its standard support** (8.0 since 31 July 2026): RDS Extended Support, billed per vCPU-hour (2 vCPUs for a `db.t4g.micro`) | **~$146** |
+| **A database restored without disabling RDS Extended Support** (C.1), once its MySQL version is past the standard support: billed per vCPU-hour (2 vCPUs for a `db.t4g.micro`) | **~$146** |
 | Application Load Balancer (+ its 2 public IPv4 addresses) | ~$16 + ~$7 |
 | Multi-AZ database | doubles the RDS price |
 | NAT Gateway left in the VPC | ~$33 |
@@ -79,7 +86,15 @@ aws rds wait db-snapshot-available --db-snapshot-identifier smileagile-before-<X
 ```bash
 ./scripts/source/release-tag.sh
 ```
-It tags the local `HEAD` `v<version>` (from `Env.php`) and pushes the tag: check that `HEAD` is the release commit. A `WARNING` (the CHANGELOG's links or Antigravity's plugin out of date, A.1) doesn't stop it: the tag is pushed all the same, and a pushed tag isn't moved. The fix goes in the next version.
+It tags the local `HEAD` `v<version>` (from `Env.php`) and pushes the tag: check that `HEAD` is the release commit. A `WARNING` (the CHANGELOG's links or Antigravity's plugin out of date, A.1) doesn't stop it: the tag is pushed all the same.
+
+**A tag to move** (a fix found once it's pushed):
+- **Not deployed yet:** the fix committed on `main` and pushed, the CI passed, then `release-tag.sh` again. It moves the local tag, but its push is refused: GitHub still has the former one. Replace it, this tag only, then build again (A.4):
+  ```bash
+  git push --force origin v<version>
+  ```
+  Without it, the build (from the local tag) isn't the code GitHub shows for the version. Another clone keeps the former tag until `git fetch --tags --force`.
+- **Deployed:** the tag stays, it says what ran in production. A new patch version instead (A.1).
 
 ### A.4 The build
 ```bash
@@ -122,7 +137,7 @@ Expected: the new version, `"Database is connected"`, the database version (the 
 ### A.7 Rollback
 The versions already deployed, the latest first:
 ```bash
-aws elasticbeanstalk describe-application-versions --application-name <application> --query "ApplicationVersions[].[VersionLabel,DateCreated]" --output table
+aws elasticbeanstalk describe-application-versions --application-name "${EB_APP}" --query "ApplicationVersions[].[VersionLabel,DateCreated]" --output table
 ```
 ```bash
 eb deploy --version smileagile-v<previous>-prod
@@ -273,7 +288,7 @@ The app reads these environment variables (`src/classes/Core/Env.php`), set as t
 
 To read the current ones (the secrets are shown):
 ```bash
-aws elasticbeanstalk describe-configuration-settings --application-name <application> --environment-name Smileagile-prod-env --query "ConfigurationSettings[0].OptionSettings[?Namespace=='aws:elasticbeanstalk:application:environment'].[OptionName,Value]" --output table
+aws elasticbeanstalk describe-configuration-settings --application-name "${EB_APP}" --environment-name "${EB_ENV}" --query "ConfigurationSettings[0].OptionSettings[?Namespace=='aws:elasticbeanstalk:application:environment'].[OptionName,Value]" --output table
 ```
 
 ---
@@ -291,7 +306,6 @@ aws elasticbeanstalk describe-configuration-settings --application-name <applica
 | Storage | gp3, 20 GiB | Same price as gp2, better baseline; 20 GiB is the minimum |
 | Public access | No | Only the app connects |
 | Deletion protection | On | |
-| RDS Extended Support | **Disabled** | ~$146/month once the version is past its standard support |
 | Performance Insights, Enhanced Monitoring, log exports | Off | Billed |
 | Tag | `project=smileagile` | Filter costs by project in Cost Explorer (Billing → Cost allocation tags) |
 
@@ -338,7 +352,7 @@ In the project's folder, once: region `us-east-1`, the SmileAgile application, n
 eb init
 ```
 ```bash
-eb use Smileagile-prod-env
+eb use "${EB_ENV}"
 ```
 
 ### 2.2 The platform
@@ -346,33 +360,33 @@ eb use Smileagile-prod-env
 ```bash
 aws elasticbeanstalk list-platform-versions --filters '[{"Type":"PlatformBranchName","Operator":"=","Values":["PHP 8.4 running on 64bit Amazon Linux 2023"]},{"Type":"PlatformStatus","Operator":"=","Values":["Ready"]}]' --query "PlatformSummaryList[].[PlatformVersion,PlatformArn]" --output table
 ```
-**Another PHP version**, on the same Amazon Linux: the current configuration saved first, to go back (`eb config Smileagile-prod-env --cfg before-platform`), then the update in place:
+**Another PHP version**, on the same Amazon Linux: the current configuration saved first, to go back (`eb config "${EB_ENV}" --cfg before-platform`), then the update in place:
 ```bash
-eb config save Smileagile-prod-env --cfg before-platform
+eb config save "${EB_ENV}" --cfg before-platform
 ```
 ```bash
-aws elasticbeanstalk update-environment --environment-name Smileagile-prod-env --platform-arn <platform-arn>
+aws elasticbeanstalk update-environment --environment-name "${EB_ENV}" --platform-arn <platform-arn>
 ```
 **Another Amazon Linux version**: not in place, a new environment next to the current one (C.3).
 
 ### 2.3 Capacity
 **A single instance, Graviton `t4g.micro`**: no load balancer (~$23/month with its IP addresses), HTTPS on CloudFront (step 3). `t4g.nano` (512 MiB) is cheaper but too tight for Apache + PHP + Composer.
 ```bash
-aws elasticbeanstalk update-environment --environment-name Smileagile-prod-env --option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.micro Namespace=aws:ec2:instances,OptionName=SupportedArchitectures,Value=arm64
+aws elasticbeanstalk update-environment --environment-name "${EB_ENV}" --option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.micro Namespace=aws:ec2:instances,OptionName=SupportedArchitectures,Value=arm64
 ```
 ```bash
-aws elasticbeanstalk wait environment-updated --environment-names Smileagile-prod-env
+aws elasticbeanstalk wait environment-updated --environment-names "${EB_ENV}"
 ```
 
 ### 2.4 Monitoring and logs
 **Monitoring:** basic health (enhanced health's CloudWatch custom metrics are billed), no log streaming to CloudWatch.
 ```bash
-aws elasticbeanstalk update-environment --environment-name Smileagile-prod-env --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
+aws elasticbeanstalk update-environment --environment-name "${EB_ENV}" --option-settings Namespace=aws:elasticbeanstalk:healthreporting:system,OptionName=SystemType,Value=basic Namespace=aws:elasticbeanstalk:cloudwatch:logs,OptionName=StreamLogs,Value=false
 ```
 
 **Logs, kept 30 days** (the privacy policy's period): Apache's rotated daily into `/var/log/httpd/rotated`, 30 kept (`.platform/hooks/postdeploy/10_logrotate.sh` replaces the platform's rule, rotated past 10 MB: months with little traffic); the app's, a file a day, `logs/app-<date>.log`, 30 kept (`Core\Logger::DAYS`), and erased at each deployment. Enhanced health's request log (`/var/log/httpd/healthd/`, a file an hour, the visitors' IPs) is cleaned hourly by the platform: about 2 hours kept. No copy elsewhere: no streaming to CloudWatch, no publication to S3 (`LogPublicationControl`), no CloudFront logging (`DistributionConfig.Logging`). The MCP access log (the database) is kept a year (`McpServer\AccessLog\Mapper::RETENTION_DAYS`). To check them:
 ```bash
-aws elasticbeanstalk describe-configuration-settings --application-name <application> --environment-name Smileagile-prod-env --query "ConfigurationSettings[0].OptionSettings[?OptionName=='LogPublicationControl' || OptionName=='StreamLogs']"
+aws elasticbeanstalk describe-configuration-settings --application-name "${EB_APP}" --environment-name "${EB_ENV}" --query "ConfigurationSettings[0].OptionSettings[?OptionName=='LogPublicationControl' || OptionName=='StreamLogs']"
 ```
 On the instance: the rule, the files and the oldest line.
 ```bash
@@ -382,7 +396,7 @@ cat /etc/logrotate.elasticbeanstalk.hourly/*httpd*; ls -la /var/log/httpd/ /var/
 ### 2.5 Managed platform updates
 Free weekly security updates of the platform (minor and patch versions):
 ```bash
-aws elasticbeanstalk update-environment --environment-name Smileagile-prod-env --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
+aws elasticbeanstalk update-environment --environment-name "${EB_ENV}" --option-settings Namespace=aws:elasticbeanstalk:managedactions,OptionName=ManagedActionsEnabled,Value=true Namespace=aws:elasticbeanstalk:managedactions,OptionName=PreferredStartTime,Value=Sun:08:00 Namespace=aws:elasticbeanstalk:managedactions:platformupdate,OptionName=UpdateLevel,Value=minor
 ```
 Managed updates need enhanced health: if the command is refused with basic health, keep enhanced health and only turn off its CloudWatch custom metrics (Configuration → Monitoring).
 
@@ -414,7 +428,7 @@ Elastic Beanstalk limits **all the properties together to 4,096 bytes**. Console
 
 Then, signed in (`aws login`), the running instance's ID (it changes when the environment replaces its instance; also in `eb health`, or the folder name of `eb logs --all`):
 ```bash
-aws ec2 describe-instances --filters "Name=tag:elasticbeanstalk:environment-name,Values=Smileagile-prod-env" "Name=instance-state-name,Values=running" --query "Reservations[].Instances[].InstanceId" --output text
+aws ec2 describe-instances --filters "Name=tag:elasticbeanstalk:environment-name,Values=${EB_ENV}" "Name=instance-state-name,Values=running" --query "Reservations[].Instances[].InstanceId" --output text
 ```
 ```bash
 aws ssm start-session --target <instance-id>
@@ -1166,7 +1180,7 @@ Or to a point in time (`--restore-time <2026-01-31T10:00:00Z>` instead of `--use
 ```bash
 aws rds restore-db-instance-to-point-in-time --source-db-instance-identifier smileagile-db --target-db-instance-identifier <new-instance> --use-latest-restorable-time --db-instance-class db.t4g.micro --no-multi-az --storage-type gp3 --no-publicly-accessible --vpc-security-group-ids <smileagile-db-sg-id> --deletion-protection --auto-minor-version-upgrade --copy-tags-to-snapshot --engine-lifecycle-support open-source-rds-extended-support-disabled --tags Key=project,Value=smileagile
 ```
-- **`--engine-lifecycle-support …-disabled`**: without it, a restore enrolls the instance in RDS Extended Support, billed once its version is past the standard support (step 1.1). In the console: **uncheck RDS Extended Support**
+- **`--engine-lifecycle-support …-disabled`**: without it, a restore enrolls the instance in RDS Extended Support, billed (~$146/month) once its version is past the standard support. In the console: **uncheck RDS Extended Support**
 - **`--allocated-storage 20`**: gp3's minimum; required if the snapshot is smaller (`Invalid storage size for engine name mysql and storage type gp3`)
 - Not in the environment's VPC: `--db-subnet-group-name <subnet-group>` too
 
@@ -1201,8 +1215,8 @@ eb create <new-environment> --single --instance_type t4g.micro --platform "PHP 8
 ```
 1. **Its settings**: steps 2.3 to 2.5, then its properties (steps 0.3, 2.6; from your password manager if the old one is gone)
 2. **The database**: its instance's security group is new, allow it (step 1.3)
-3. **Its address** is new: in `Core\Env::getRelaxedHosts()`, and as CloudFront's origin (step 3.1), with the `X-Origin-Verify` header (step 12.3). The current environment still there: `eb swap <new-environment> --destination_name Smileagile-prod-env` exchanges their addresses instead, nothing to change
-4. **Its name** in the commands of part B and in `.elasticbeanstalk/config.yml` (`eb use <new-environment>`)
+3. **Its address** is new: in `Core\Env::getRelaxedHosts()`, and as CloudFront's origin (step 3.1), with the `X-Origin-Verify` header (step 12.3). The current environment still there: `eb swap <new-environment> --destination_name "${EB_ENV}"` exchanges their addresses instead, nothing to change
+4. **Its name**: `EB_ENV` in this shell and at the top of this guide, `.elasticbeanstalk/config.yml` (`eb use <new-environment>`)
 5. **The version**: A.5. The first deploy may fail before the properties are set: set them, deploy again
 
 The instance's role (`aws-elasticbeanstalk-ec2-role`: Session Manager, the pictures) and the rest (CloudFront, S3, SES) don't depend on the environment.
