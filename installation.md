@@ -45,8 +45,14 @@ make dev_shell
 root@35d54aa167fb:/var/www/src# composer test
 ```
 
-Expected: `OK, but some tests were skipped!` (f.e. `CleanupTest`'s on a clean run: they only remove the leftovers of failed
-ones). One file or one test: `./vendor/bin/phpunit --no-coverage --filter SeoTest`.
+Expected: `OK, but some tests were skipped!`. The skipped ones should only be `CleanupTest`'s 7, in a row on the first line:
+```
+........................................SSSSSSS..............
+```
+They only remove the leftovers of a failed run: nothing to remove, skipped. An `S` anywhere else isn't expected: its reason,
+with `./vendor/bin/phpunit --no-coverage --display-skipped`.
+
+One file or one test: `./vendor/bin/phpunit --no-coverage --filter SeoTest`.
 
 ### Static analysis (PHPStan)
 ```shell
