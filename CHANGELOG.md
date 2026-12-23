@@ -32,6 +32,7 @@ Milestones: [V1.16.0](https://github.com/wloche/smileagile/milestone/104), [V1.1
 - [#1399]: Backlog: a public GitHub project, every issue by theme and priority; the changelog's empty Unreleased hidden | documentation
 - [#1404]: Pages: the code public on GitHub, its license and the translations' pull requests linked | documentation
 - [#1405]: Docs: the build without a GitHub token, the CI's minutes for a public repository | documentation, DevOps
+- [#1423]: Docs: the installation and AWS guides brought up to date, a release's steps added; the PHP 8.4 migration guide removed | documentation
 
 ### Fixed
 - [#1413]: Sign-in and sign-up: the page no longer jumps at load | bug, UX
@@ -1211,6 +1212,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1423]: https://github.com/wloche/smileagile/issues/1423
 [#1419]: https://github.com/wloche/smileagile/issues/1419
 [#1414]: https://github.com/wloche/smileagile/issues/1414
 [#1413]: https://github.com/wloche/smileagile/issues/1413

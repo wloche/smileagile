@@ -58,8 +58,7 @@ The demo team Phoenix, as in the [documentation](https://www.smileagile.io/views
 
 ## Documentation
 * [Installation](installation.md): the development setup, the tools
-* [AWS deployment](aws-deployment.md): the production
-* [Migration](migration.md): PHP 8.4
+* [AWS deployment](aws-deployment.md): a release, the production's setup, the recovery
 * [Database schema](scripts/database/schema.md)
 * [MCP server](mcp.md): the tools, OAuth, the security
 * [Skills](skills/README.md): for the assistants of Scrum Masters and Agile Coaches, f.e. a retrospective script from a

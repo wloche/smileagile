@@ -27,8 +27,11 @@ production has no `SMTP_HOST`.
 make dev_shell
 ```
 
-## Stop + remove containers
-`Ctrl` - C :)
+## Stop, remove the containers
+`Ctrl` - C stops them. To remove them too (the database's data stays, in `~/tmp/data8`):
+```shell script
+docker compose -p smileagile-dev down
+```
 
 ## Dev tools
 
@@ -42,24 +45,8 @@ make dev_shell
 root@35d54aa167fb:/var/www/src# composer test
 ```
 
-Expected result:
-```shell
-PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
-
-Runtime:       PHP 8.4.25
-Configuration: /var/www/src/phpunit.xml
-
-SSSSSSS........................................................  63 / 305 ( 20%)
-............................................................... 126 / 305 ( 41%)
-............................................................... 189 / 305 ( 61%)
-............................................................... 252 / 305 ( 82%)
-.....................................................           305 / 305 (100%)
-
-Time: 00:11.656, Memory: 32.00 MB
-
-OK, but some tests were skipped!
-Tests: 305, Assertions: 1099, Skipped: 7.
-```
+Expected: `OK, but some tests were skipped!` (f.e. `CleanupTest`'s on a clean run: they only remove the leftovers of failed
+ones). One file or one test: `./vendor/bin/phpunit --no-coverage --filter SeoTest`.
 
 ### Static analysis (PHPStan)
 ```shell
@@ -99,88 +86,14 @@ demo data included. The pull request shows the result before its merge.
 ### Cloc
 ```shell
 root@35d54aa167fb:/var/www/src# composer cloc
-root@35d54aa167fb:/var/www/src# ls -lrt ./docs/cloc.json 
--rw-r--r-- 1 root root 1730 Sep 24 02:13 ./docs/cloc.json
-root@35d54aa167fb:/var/www/src# cat docs/cloc.json 
 ```
+The lines of code per language, in `docs/cloc.json`.
 
-Extract of generated `docs/cloc.json`:
-```json
-{
-  "header" : {
-    "cloc_url"           : "github.com/AlDanial/cloc",
-    "cloc_version"       : "2.04",
-    "elapsed_seconds"    : 0.52787184715271,
-    "n_files"            : 354,
-    "n_lines"            : 82663,
-    "files_per_second"   : 670.617313481372,
-    "lines_per_second"   : 156596.720294663
-  },
-  "CSS" :{
-    "nFiles": 8,
-    "blank": 1387,
-    "comment": 60,
-    "code": 16397
-  },
-  "PHP" :
-  {
-    "nFiles": 182,
-    "blank": 3250,
-    "comment": 9646,
-    "code": 13549
-  },
-  "JavaScript" :
-  {
-    "nFiles": 30,
-    "blank": 2992,
-    "comment": 2630,
-    "code": 11589},
-  "PO File" :
-  {
-    "nFiles": 7,
-    "blank": 1678,
-    "comment": 2135,
-    "code": 4043
-  }
-}
-```
-
-## Tests Coverage
+## Tests coverage
 ```shell
 root@35d54aa167fb:/var/www/src# composer coverage
-Erasing any previous reports and logs
-PHPUnit in action!
-PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
-
-Runtime:       PHP 8.4.25
-Configuration: /var/www/src/phpunit.xml
-
-SSSSSSS........................................................  63 / 277 ( 22%)
-............................................................... 126 / 277 ( 45%)
-............................................................... 189 / 277 ( 68%)
-............................................................... 252 / 277 ( 90%)
-.........................                                       277 / 277 (100%)
-
-Time: 00:11.123, Memory: 32.00 MB
-
-OK, but some tests were skipped!
-Tests: 277, Assertions: 1067, Skipped: 7.
-Generating the doc
-/var/www/src/scripts/source
-Processing coverage (1/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_CleanupTest_getTeam-1790216076.0551.json
-Processing coverage (1/271) from IntegrationTests_CleanupTest_getTeam-1790216076.0551
-Processing coverage (2/271) from /var/www/src/logs/coverages/coverage-Tests_IntegrationTests_HealthTest_getHealth-1790216076.1729.json
-...
-Processing coverage (270/271) from UnitTests_VersionsTest_validVersionFromString with data set #8-1790216087.056
-Processing coverage (271/271) from /var/www/src/logs/coverages/coverage-Tests_UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648.json
-Processing coverage (271/271) from UnitTests_VersionsTest_validVersionFromString with data set #9-1790216087.0648
-Generating final report...
-Report generated successfully
-Check out ~/docs/coverage-report
 ```
-
-Result web page can be found at `~/smileagile/docs/coverage-report/index.html`
-![Tests coverage as of 0.58.0](public/assets/images/documentation/code-coverage-0.58.0.png)
+It runs the tests, then merges their coverage into a report: `docs/coverage-report/index.html`.
 
 ## Testing the MCP server
 See [mcp.md](mcp.md): how to connect Claude Code or the MCP Inspector to the dev environment.
@@ -272,32 +185,15 @@ an update:
 > `composer doc` or `./scripts/source/phpdoc.sh`:
 ```shell
 % ./scripts/source/phpdoc.sh
-phpDocumentor 3.9.0-v3.10.0+0cd9a39
-
-Parsing source files
-   0/182 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
-  19/182 [▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░]  10%
-  37/182 [▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░]  20%
-  73/182 [▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░]  40%
-  91/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  50%
- 110/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░]  60%
- 128/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░]  70%
- 146/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░]  80%
- 164/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░]  90%
- 182/182 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
-Applying transformations (can take a while)
-  0/23 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
-  3/23 [▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░]  13%
-  5/23 [▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░]  21%
-  6/23 [▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░]  26%
- 12/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░]  52%
- 17/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░]  73%
- 23/23 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+...
 All done in 5 seconds!
 ```
 
 > Watch out the Class Diagram!
 ![phpdoc](public/assets/images/documentation/code-phpdoc.png)
+
+Keep every class in a namespace, the scripts' too (`namespace Scripts;`): phpDocumentor writes an empty `namespace  {` for a
+class without one, which PlantUML rejects (`Generating the class diagram failed: Error line …`).
 
 ### Errors
 > In case `docker` is not installed:
@@ -316,6 +212,25 @@ FATAL ERROR: Run this command within your host './scripts/source/phpdoc.sh' inst
 Script ./scripts/source/phpdoc.sh handling the doc event returned with error code 1
 ```
 
+## The other tools
+Run on the host, from the repository's root:
+
+| What | Command |
+|-|-|
+| The sharing images (1200x630), from `og.html` | `scripts/og-images/og-images.sh [variant ...]` (Chrome headless) |
+| The documentation's screenshots, from the dev stack's demo data | `scripts/screenshots/screenshots.sh [shot ...]` (Chrome headless) |
+| The skills' zips, served by the dev stack | `docker exec -w /var/www/src smileagile-web-dev ./scripts/source/skills-zip.sh public/assets/skills` |
+| Antigravity's plugin, after a change of a skill, of `plugins/antigravity` or of the version | `./scripts/source/antigravity-plugin.sh dist/antigravity` |
+
+## Adding a language
+gettext only translates a language whose system locale is installed. A new language in `src/locale/` needs its locale:
+- in the images, the `locale.gen` list of `scripts/docker/images/Dockerfile-php-8.4-apache`, then `make dev_image`. As
+  `xx_YY.UTF-8`: `locale -a` then lists it as `xx_YY.utf8`, the format `Core\Locale` looks for
+- in production, checked with `locale -a`: [aws-deployment.md](aws-deployment.md), step 2.8
+
+## Looping by hand on our iterators
+`next()` on `Core\Entities` or `Core\Patches` returns nothing (PHP's `Iterator`): call `next()`, then `current()`.
+
 # Building the app
 
 ## Pre-requisites
@@ -332,7 +247,7 @@ make build
 
 Build a specific tag?
 ```shell
-make -- -t v0.61.0
+make build -- -t v1.16.1
 ```
 
 Build a specific flavor?
@@ -344,21 +259,16 @@ make build -- -f uat
 
 ### Debug the build!
 ```shell
-ROOT_DIR=~/PhpstormProjects/smileagile
+# From the repository's root
+ROOT_DIR=$(pwd)
 cd scripts/docker/images/
-docker build -t smileagile/php-8.4-apache:8.4 -f Dockerfile-php-8.4-apache .
+docker build -t smileagile/php-8.4-apache:8.4 - < Dockerfile-php-8.4-apache
 DOCKER_BUILDKIT=1 docker build -t smileagile/build-debug:8.4 - < Dockerfile-build-debug
 docker run -v ${ROOT_DIR}:/var/www/src -v ${HOME}/happy_zips:/root/happy_zips -ti --rm smileagile/build-debug:8.4 bash
 ```
 
 ## Cleaning!
-For building, 2 images have been created:
-```shell
-% docker images
-REPOSITORY                  TAG       IMAGE ID       CREATED             SIZE
-smileagile/build            7.4       650d34f8d610   About an hour ago   1.05GB
-smileagile/php-7.4-apache   7.4       22a0d5d5e982   About an hour ago   584MB
-```
+For building, 2 images have been created: `smileagile/build:8.4` and `smileagile/php-8.4-apache:8.4` (also the dev image's base).
 
 To remove them:
 ```shell
@@ -394,93 +304,72 @@ Another tag, f.e. `v1.8.0`: `make build -- -f uat -t v1.8.0`, then `make uat_ima
 ```shell
 make uat_shell
 root@35d54aa167fb:/var/www/src# composer test
-PHPUnit 13.3.4 by Sebastian Bergmann and contributors.
 ...
 OK, but some tests were skipped!
-Tests: 681, Assertions: 3711, Skipped: 26.
 ```
 
 Skipped there: the dev-only tests (the fake social login provider) and the sources' ones (`skills/`, not in a zip).
 The release's emails: in its Mailpit's inbox, <http://localhost:8026> (the dev stack's on 8025), none delivered.
 `make uat_mysql` opens the app's database; `make uat_logs`, `make uat_ps` show the stack.
 
-## HowTo... Git
-
-### Update a tag to a commit ID
-https://www.toolsqa.com/git/git-delete-tag/
+# Cleaning up Docker
+Everything SmileAgile's, the other projects' images and containers untouched:
 ```shell
-git tag -f v0.56.0 26c9ef5
-git push --force origin v0.56.0
+docker ps -a --filter 'name=smileagile' -q | xargs docker rm -f
+docker images 'smileagile/*' -q | sort -u | xargs docker rmi -f
 ```
-
-### Update a tag to the LAST commit ID
-https://www.toolsqa.com/git/git-delete-tag/
-```shell
-git fetch --prune --prune-tags
-COMMIT_ID=$(git rev-parse --short HEAD) 
-LAST_TAG=`git tag --sort=committerdate | tail -1` || die "Cannot get the Git Tags"
-echo "Tag ${LAST_TAG} will be forced to #${COMMIT_ID}"
-git tag -f ${LAST_TAG} $COMMIT_ID
-git push --force origin ${LAST_TAG}
-```
-
-# Cleanup Docker images and containers
-Source: [How To Remove Docker Images, Containers, and Volumes](https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-containers-and-volumes)
-- `docker system prune -a`
-- `docker images -a |  grep "smile"`
-- `docker rmi $(docker images -a -q)`
-- `docker ps -a | grep "smile" | awk '{print $1}' | xargs docker rm`
+`docker system prune -a` goes further: every unused image and container on the machine, whatever the project.
 
 # Troubleshooting
 When browsing to http://localhost:8080/health, you should have this output:
 ```json
 {
    "app":{
-      "name":"Smile Agile",
-      "version":"1.1.0",
-      "message":"Application is running, v1.1.0",
+      "name":"SmileAgile",
+      "version":"1.16.2",
+      "message":"Application is running, v1.16.2",
       "success":true
    },
    "database":{
       "message":"Database is connected",
-      "version":"14",
+      "version":"32",
       "success":true
    },
    "environment":{
       "type":"DEV",
-      "up_time":"23:28:44 up  3:44,  0 users,  load average: 0,00, 0,00, 0,00",
-      "is_under_maintenance":false
+      "up_time":"11:03:00 up 4 min,  0 users,  load average: 0.06, 0.04, 0.00",
+      "is_under_maintenance":false,
+      "maintenance_reason":null
    }
 }
 ```
+The app's version is `Env.php`'s, the database's the last upgrade's number (`scripts/database/upgrades`).
+
 But what if...
 
 ## Got the error `//ERROR// Run composer update!`
 Docker compose is up but the message `//ERROR// Run composer update!` pops up!
-The `php_error.log` has these errors:
-```shell
-[30-Nov-2022 17:14:56 America/New_York] PHP Warning:  require(/var/www/src/public/../vendor/autoload.php): failed to open stream: No such file or directory in /var/www/src/public/index.php on line 12
-[30-Nov-2022 17:14:56 America/New_York] PHP Fatal error:  require(): Failed opening required '/var/www/src/public/../vendor/autoload.php' (include_path='.:/usr/local/lib/php') in /var/www/src/public/index.php 
-```
+The `php_error.log` says `Failed opening required '/var/www/src/public/../vendor/autoload.php'`.
 
-You haven't run `composer update` yet.
+The dependencies aren't installed yet. `composer install`: `composer.lock`'s versions, the tested ones (`composer update`
+would change them).
 ```shell
 # In your host
 make dev_shell
 # In the dev container
-composer update
+composer install
 ```
 
 The folder `vendor` has been created and a message confirms it went well: `Generating autoload files`.
 
-## Got the error `//ERROR// Run composer update!`
+## Got `JWT_SECRET env variable is not set`
 Are you running a local/dev environment?
 - If so, update the configuration accordingly: file `src/classes/Core/Env.php`:
 ```php
     /** @var string _DEV, _UAT, _PROD */
     private const DEPLOYED_ENV = self::_DEV;
 ```
-- If not, make sure you set the `JWT_SECRET` environment variable
+- If not (UAT, production), make sure you set the `JWT_SECRET` environment variable
 
 ## Got `DI\\NotFoundException: Internal Server Error`
 ```json
@@ -515,17 +404,20 @@ and the MySQL dev container only has a self-signed one. The dev image disables t
 on an older image, add `--skip-ssl-verify-server-cert` to the command (the connection stays encrypted).
 
 ## Got `PDOException: SQLSTATE[08004] [1040] Too many connections`
+MySQL accepts 151 connections by default. To raise it, in the dev database:
 ```shell
+# In your host: a prompt as root (the dev password, scripts/docker/mysql/root_password.txt)
 make dev_db_shell
-echo "max_connections=500" >> /etc/mysql/mariadb.cnf
+mysql -uroot -p
 ```
-
-Quick check:
-```shell
-cat /etc/mysql/mariadb.cnf
+```sql
+SET PERSIST max_connections = 500;
 ```
+Applied at once, and kept with the database's data. Back to the default: `RESET PERSIST max_connections;`, then a restart.
 
 ## Cannot log in
+A new password for a user (here the demo's administrator, 1), without the current one: a route the container only may call. The
+password policy applies: 12 characters at least, not a common one (`400` otherwise).
 ```shell
 # In your host
 make dev_shell
@@ -539,16 +431,6 @@ curl --location --request PATCH 'http://localhost/api/users/1/password' \
 ]'
 ```
 
-# AWS CloudShell
-https://us-east-1.console.aws.amazon.com/cloudshell/home
-
-Use case: you put the service under maintenance...
-
-## A terminal on the production instance, its database
-Session Manager, no SSH key (`eb ssh` needs the environment's key pair in `~/.ssh`): see [aws-deployment.md](aws-deployment.md), step 2.8 (the instance's ID, `aws ssm start-session`, then `mysql` with the environment's properties, the password never typed).
-
-F.e. the site out of maintenance, on the instance (`cfg` and the `mysql` command of step 2.8, without `-e`):
-```sql
-SELECT * FROM setting WHERE domain = 'env' AND `key` = 'is_under_maintenance';
-UPDATE setting SET value = 0, updated_on = NOW() WHERE domain = 'env' AND `key` = 'is_under_maintenance';
-```
+# The production
+A release, the setup, a terminal on the instance and its database (the site in or out of maintenance), the recovery:
+[aws-deployment.md](aws-deployment.md).
