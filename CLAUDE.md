@@ -3,7 +3,7 @@
 Anonymous team-morale surveys for Scrum Masters: a team votes after each sprint (0 to 5, an optional comment), the
 Scrum Master follows the morale on a chart and prepares retrospectives; an MCP server lets AI assistants read it.
 
-Longer docs: `installation.md` (dev setup, tools), `aws-deployment.md` (production), `migration.md` (PHP 8.4),
+Longer docs: `installation.md` (dev setup, tools), `aws-deployment.md` (a release, production's setup, recovery),
 `mcp.md` (the MCP server), `CHANGELOG.md`.
 
 ## Stack
@@ -83,8 +83,8 @@ is often a stale page: hard reload.
 
 ## Release
 No release branch (it fails the deployment): the release commit goes on `main`, then the version is tagged
-(`scripts/source/release-tag.sh`), built (`make build`) and deployed with the EB CLI. The version is in
-`Core\Env::VERSION_*`.
+(`scripts/source/release-tag.sh`), built (`make build`) and deployed with the EB CLI: the steps in
+`aws-deployment.md`, part A. The version is in `Core\Env::VERSION_*`.
 
 `CHANGELOG.md` has a section per minor version, `[X.Y.x]`: a new minor opens its section, its patches add to it and
 move its date to the latest release. The section links its GitHub milestones, one per version (`VX.Y.0`, `VX.Y.1`...).
