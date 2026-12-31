@@ -24,9 +24,11 @@ $(function () {
         defaultModelsExpandDepth: 0,
         //--- Same origin: "Try it out" signed in with the page's own cookie
         withCredentials: true,
-        //--- The servers list: Swagger UI's label is empty, a name for the screen readers
+        //--- For the screen readers, once rendered: a name for the servers list (Swagger UI's label is empty); its title
+        //    a level 2, under the page's own h1 and above its groups' h3
         onComplete: function () {
             $("#servers", root).attr("aria-label", root.getAttribute("data-servers-label"));
+            $(".info h1.title", root).attr("aria-level", "2");
         }
     });
 });
