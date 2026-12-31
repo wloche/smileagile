@@ -238,6 +238,34 @@ img.screenshot {
   font-size: inherit;
 }
 
+/* Swagger UI's light mode: its colours below 4.5:1 darkened (the version badges, the links, Authorize), the methods'
+   badges with a dark text, as in its dark mode (already readable) */
+html:not(.dark-mode) .swagger-ui {
+  .info .title small {
+    background-color: #5f6675;
+  }
+  .info .title small.version-stamp {
+    background-color: #3f7300;
+  }
+  .info a {
+    color: #1f69c0;
+  }
+  .info a:hover {
+    color: #174f91;
+  }
+  .btn.authorize {
+    border-color: #1b7f4f;
+    color: #1b7f4f;
+  }
+  .btn.authorize svg {
+    color: #1b7f4f;
+  }
+  .opblock:is(.opblock-get, .opblock-post, .opblock-put, .opblock-patch, .opblock-delete) .opblock-summary-method {
+    color: #080a0b;
+    text-shadow: none;
+  }
+}
+
 /* The documentation's sub pages (documentation-nav.html): a bar recalling the documentation, sticky (under the navbar
    on a desktop, where the navbar sticks); on a phone, its entries scroll sideways. The anchors land under it, and the
    table of contents sticks under it */
