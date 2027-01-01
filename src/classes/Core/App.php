@@ -38,8 +38,10 @@ class App
 
     /**
      * App constructor
+     *
+     * @param bool|null $redirect The other hosts and http redirected ({@see Middleware\Redirect}): null, in production only
      */
-    public function __construct()
+    public function __construct(?bool $redirect = null)
     {
         // Create Container using PHP-DI
         $container = new Container();
@@ -71,7 +73,7 @@ class App
         $twig->addExtension(new \Core\Twig\AssetExtension());
         $container->set('view', $twig);
 
-        $app->addMiddleware(new \Core\Middleware\Redirect($container));
+        $app->addMiddleware(new \Core\Middleware\Maintenance($container));
         $app->addMiddleware($authAclMiddleware);
         $app->addMiddleware(new \Core\ResourcesMiddleware($container));
 
@@ -128,6 +130,9 @@ class App
 
         // The RoutingMiddleware should be added after our CORS middleware so routing is performed first
         $app->addRoutingMiddleware();
+
+        //--- Before the routes and the authentication: whatever the address, signed in or not
+        $app->addMiddleware(new \Core\Middleware\Redirect($container, $redirect ?? Env::isProd()));
 
         // Define Custom Error Handler
         $customErrorHandler = function (

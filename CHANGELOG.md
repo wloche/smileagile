@@ -40,6 +40,7 @@ Milestones: [V1.16.0](https://github.com/wloche/smileagile/milestone/104), [V1.1
 - [#1413]: Sign-in and sign-up: the page no longer jumps at load | bug, UX
 - [#1414]: Guides and My profile: the tabs read right by the screen readers | bug, UI
 - [#1415]: API reference: stronger contrasts in light mode, the servers list and the headings' order for the screen readers | bug, UI, API
+- [#1430]: Site: `smileagile.io` without `www` redirected straight to https, the signed-in pages too (an error before) | bug, security, DevOps
 
 ### Security
 - [#1401]: Accounts: a password policy at the sign-up and the reset, 12 characters at least, a common or easy-to-guess one (English and French) or the email refused; the existing passwords kept | enhancement, security, users
@@ -1215,6 +1216,7 @@ Milestones: [V1.2.0](https://github.com/wloche/smileagile/milestone/72), [V1.2.1
 [0.5.x]: https://github.com/wloche/smileagile/compare/v0.4.1...v0.5.2
 [0.4.x]: https://github.com/wloche/smileagile/compare/v0.3.63...v0.4.1
 [0.3.x]: https://github.com/wloche/smileagile/releases/tag/v0.3.63
+[#1430]: https://github.com/wloche/smileagile/issues/1430
 [#1426]: https://github.com/wloche/smileagile/issues/1426
 [#1423]: https://github.com/wloche/smileagile/issues/1423
 [#1419]: https://github.com/wloche/smileagile/issues/1419

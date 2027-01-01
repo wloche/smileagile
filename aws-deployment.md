@@ -520,7 +520,7 @@ HTTPS is **required**: in production, the `token` cookie is `Secure`, so logging
    The pages must never be a `Hit`: `curl -sI https://www.smileagile.io/health | grep -i x-cache`. `manifest.json`, `favicon.ico` and `robots.txt` are in the web root, not cached (tiny).
 4. **Route 53** → hosted zone `smileagile.io`:
    - `www` → A and AAAA records, **Alias** to the CloudFront distribution
-   - `smileagile.io` (apex) → the same aliases (the app redirects to `www`)
+   - `smileagile.io` (apex) → the same aliases (the app redirects to `https://www.smileagile.io`, whatever the page: `Core\Middleware\Redirect`, before the sign-in check). CloudFront's viewer protocol policy changes the scheme only, never the host
 
 The distribution is on CloudFront's **free plan**: its web ACL (the WAF, steps 8.4 and 10.2) is included, 5 behaviors at most, managed cache policies only.
 
@@ -594,6 +594,7 @@ After a change of this setup, or a recovery (part C):
 |---|---|
 | `curl -s https://www.smileagile.io/health` | The deployed version, `"Database is connected"`, the database version, `"is_under_maintenance":false` |
 | `curl -sI http://www.smileagile.io` | `301` to `https://www.smileagile.io/` |
+| `curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' https://smileagile.io/views/teams` | `301 https://www.smileagile.io/views/teams`: one redirect, never to `http://` |
 | Sign in with an existing account | Works: `PWD_PEPPER` and `JWT_SECRET` are right |
 | A survey's vote page with `?lang=hi`, `?lang=de`, `?lang=te` | Translated (Hindi, German, Telugu) |
 | A team's morale chart | Displayed |
@@ -623,9 +624,9 @@ After a change of this setup, or a recovery (part C):
 | `SQLSTATE[08004] [1040] Too many connections` | `db.t4g.micro` allows few connections | Custom parameter group: raise `max_connections` (for example 150) |
 | `aws ssm start-session`: `TargetNotConnected` | Instance role without the Session Manager policy | Step 2.8: `attach-role-policy`, then wait a few minutes |
 | Login loops back to the login page | HTTP instead of HTTPS (`Secure` cookie), or `Host` header not forwarded | Step 3.1: HTTPS, origin request policy **AllViewerAndCloudFrontHeaders-2022-06** |
-| Redirect loop (`Location` = the URL requested) | The origin doesn't get `X-Forwarded-Proto: https` (`http => https` in `logs/app-<date>.log`) | Origin request policy **AllViewerAndCloudFrontHeaders-2022-06** and `.platform/httpd/conf.d/cloudfront.conf` in the zip |
+| Redirect loop (`Location` = the URL requested) | The origin doesn't get `X-Forwarded-Proto: https` (`Redirect 'http://…' to 'https://…'` in `logs/app-<date>.log`) | Origin request policy **AllViewerAndCloudFrontHeaders-2022-06** and `.platform/httpd/conf.d/cloudfront.conf` in the zip |
 | Redirect loop (to `www.smileagile.io`) | CloudFront sends the origin host name, the app redirects to `www.smileagile.io` | Origin request policy forwarding the `Host` header (AllViewer family) |
-| `Insecure use of middleware over HTTP denied by configuration` | Plain HTTP with a host name not in `Env::getRelaxedHosts()` | Use `www.smileagile.io` through CloudFront; for a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
+| `Insecure use of middleware over HTTP denied by configuration` | Outside production (there, any other host is redirected first), plain HTTP with a host name not in `Env::getRelaxedHosts()` | For a new `*.elasticbeanstalk.com` name, add it to `getRelaxedHosts()` |
 | Nobody can log in, "invalid password" | `PWD_PEPPER` changed | Put back its value (step 0.3) |
 | A language's vote page stays in English | Its system locale missing | Step 2.8, the checks (`locale -a`) |
 | No emails; `554 Message rejected: Email address is not verified` in `/var/log/php-fpm/www-error.log` | The SES identity `smileagile.io` is `FAILED` (f.e. after a DNS error, SES stops checking) | Step 4: restart the DKIM and MAIL FROM checks |
