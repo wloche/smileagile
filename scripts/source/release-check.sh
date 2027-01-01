@@ -114,9 +114,9 @@ else
 
   if [ "$url" = "$PRODUCTION" ]; then
     check "Environment" "PROD" "$d_type"
-    # Followed to the end: the address and the status the visitor gets
-    for address in "http://www.smileagile.io/" "https://smileagile.io/"; do
-      check "$address" "200 ${PRODUCTION}/" "$(curl -sL -o /dev/null --max-time 20 -w '%{http_code} %{url_effective}' "$address")"
+    # Each redirect, not followed: once, straight to https on www; signed-in pages too
+    for address in "http://www.smileagile.io/" "https://smileagile.io/" "https://smileagile.io/views/teams"; do
+      check "$address" "301 ${PRODUCTION}/${address#*.io/}" "$(curl -s -o /dev/null --max-time 20 -w '%{http_code} %{redirect_url}' "$address")"
     done
   fi
 
